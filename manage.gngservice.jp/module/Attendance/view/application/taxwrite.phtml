@@ -1,0 +1,130 @@
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
+
+
+<h1 style='float:left;'>「<?php echo $this->data['employeename']?>」 様の源泉徴収票発行（<?php echo $this->data['wdate']?>）</h1>
+<p class='clearfix'></p>
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">各種申請管理</li>
+    <li class="breadcrumb-item"><a href='/application/tax'>源泉徴収票発行管理</a></li>
+    <li class="breadcrumb-item"><?php echo $this->data['employeename']?></li>
+    <li class="breadcrumb-item"><?php echo $this->data['wdate']?></li>
+  </ol>
+</nav>
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+    h2{font-size:14pt;margin-top:10px;}
+</style>
+<style type='text/css'>
+	.employee_insert .row{border-bottom:1px dotted #aaaaaa;padding-top:5px;padding-bottom:5px;margin-bottom:0;}
+	.employee_insert .col-sm-2{border-right:1px solid #aaaaaa;padding-top:3px;}
+	.form-group.row{border-bottom:1px solid #eeeeee;padding-top:10px;}
+	.red{color:red;}
+	.error_text{color:red;padding:0;margin:0;}
+</style>
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/application/taxinsert?idx=<?php echo $this->idx?>' id='employee_form' onsubmit='chk_employee_form(this);return false;'>
+<div class='card employee_insert'>
+	<div class='card-header'>社員情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 社員名</label>
+			<div class='col-sm-9'>
+				<?php echo $this->data['username']['employeename']?>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='card employee_insert' style='margin-top:20px;'>
+	<div class='card-header'>申請情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 発行年度</label>
+			<div class='col-sm-9'>
+				<?php echo $this->data['from']?>年～<?php echo $this->data['to']?>年
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> ファイル確認情報</label>
+			<div class='col-sm-9'>
+				<!-- <pre><?php print_r($this->data['ws'])?></pre> -->
+			<?php
+				for($i=$this->data['from'];$i<=$this->data['to'];$i++){
+					echo "<p>".$i."年度：";
+					unset($exi);
+					foreach($this->data['ws'] as $ws){
+						if($ws['year']==$i){
+							$exi=$ws;
+						}
+					}
+					if($exi):?>
+						<?php echo $exi['filename']?> <span class='badge badge-success'>ファイルあり</span>
+					<?php else:?>
+						<span class='badge badge-danger'>ファイルなし</span>
+					<?php endif;
+				}
+			?>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+
+<div class='card employee_insert' style='margin-top:20px;'>
+	<div class='card-header'>発行情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 有効期間</label>
+			<div class='col-sm-9'>
+				発行日から
+				<select name='expire_date'>
+					<?php for($i=1;$i<=31;$i++):?>
+						<option value='<?php echo $i?>'<?php if($i==7){echo " selected='selected'";}?>><?php echo $i?>日</option>
+					<?php endfor?>
+				</select>間有効
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 発行備考</label>
+			<div class='col-sm-9'>
+				<input type='text' class='form-control form-control-sm' name='paid_comment' value='' style='display:inline-block;width:400px;' placeholder='問題がある時、入力してください。'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> パスワード</label>
+			<div class='col-sm-9'>
+				<input type='text' class='form-control form-control-sm' name='password' value='<?php echo rand(111111,999999)?>' style='display:inline-block;width:200px;'/>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<div class='text-center' style='margin-top:20px;'>
+	<button class='btn btn-danger'>発行する</button>
+</div>
+
+</form>
+<script type='text/javascript'>
+function chk_employee_form(f){
+	if(f.password.value.length<6){
+		alert('発行会社を正しく入力してください。（６桁以上）');
+		f.password.focus();
+		return false;
+	}
+	if(confirm("発行します。よろしいですか？")){
+		f.submit();
+	}
+}
+</script>
+
+<script type='text/javascript'>
+</script>
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

@@ -1,0 +1,122 @@
+<html>
+<meta http-ｅquiv='Content-Type' content='text/html; charset=utf-8' />
+<style>
+@font-face {
+	font-family: 'MS Gothic';
+	font-style: normal;
+	src: local('MS Gothic'), url(https://manage.gngservice.jp/fonts/Msgothic.ttf) format('ttf');
+}
+@font-face {
+	font-family: 'MS Mincho';
+	font-style: normal;
+	src: local('MS Mincho'), url(http://managehome.gngservice.jp/fonts/MSMINCHO.TTF) format('ttf');
+}
+body,div,p,span,td { font-family:'MS Mincho','Meiryo','MS Gothic','NanumGothic', '나눔고딕', 'dotum', '돋움'; }
+td{padding-top:12px;padding-bottom:12px;font-size:15px;line-height:1.4em;}
+.page_break p{padding:0;margin:0;}
+</style>
+<body style='overflow:hidden;'>
+<div style='position:absolute;width:100%;background-color:white;opacity:0.01;height:1020px;z-index:9999'></div>
+<div id='samples' style='position:absolute;z-index:222;text-align:center;'></div>
+<div style='margin:25px;'>
+	<p style='clear:both;'></p>
+	<p style='margin:0;padding:0;padding-top:10px;padding-bottom:10px;font-weight:bold;font-size:26pt;text-align:center;'>在　職　証　明　書</p>
+
+	<table cellpadding='1' cellspacing='1' style='font-family:MS Gothic;width:100%;background-color:black;font-size:10pt;margin-top:15px;'>
+		<tr style='text-align:justify;background-color:white;'>
+			<td rowspan='3' style='width:92px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>就　労　者</p></td>
+			<td style='width:100px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>住　　所</p></td>
+			<td colspan='3' style='padding-left:15px;padding-right:15px;' id='member_address'>{{member_address}}</td>
+		</tr>
+		<tr style='text-align:justify;background-color:white;'>
+			<td style='width:100px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>氏　　名</p></td>
+			<td style='padding-left:15px;padding-right:15px;' id='member_name'>{{member_name}}</td>
+			<td style='width:82px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>性　　別</p></td>
+			<td style='padding-left:15px;padding-right:15px;' id='gender'>{{gender}}</td>
+		</tr>
+		<tr style='text-align:justify;background-color:white;'>
+			<td style='width:100px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>生年月日</p></td>
+			<td style='padding-left:15px;padding-right:15px;' id='birth'>{{birth}}</td>
+			<td style='width:82px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>職　　位</p></td>
+			<td style='padding-left:15px;padding-right:15px;' id='position'>{{position}}</td>
+		</tr>
+
+		<tr style='text-align:justify;background-color:white;'>
+			<td rowspan='3' style='width:92px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>勤　務　先</p></td>
+			<td style='width:100px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>名　　称</p></td>
+			<td style='padding-left:15px;padding-right:15px;' id='company_name'>{{company_name}}</td>
+			<td style='width:82px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>所　　属</p></td>
+			<td style='padding-left:15px;padding-right:15px;' id='depart_name'>{{depart_name}}</td>
+		</tr>
+		<tr style='text-align:justify;background-color:white;'>
+			<td style='width:100px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>住　　所</p></td>
+			<td colspan='3' style='padding-left:15px;padding-right:15px;' id='company_address'>{{company_address}}</td>
+		</tr>
+		<tr style='text-align:justify;background-color:white;'>
+			<td style='width:100px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>職務内容</p></td>
+			<td colspan='3' style='padding-left:15px;padding-right:15px;' id='tantou'>{{tantou}}</td>
+		</tr>
+
+		<tr style='text-align:justify;background-color:white;'>
+			<td style='width:92px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>就業年月日</p></td>
+			<td colspan='2' style='table-layout:fixed;text-align:left;text-justify:inter-character;padding-left:10px;'>
+				<p style='width:100%;padding:0;margin:0;text-align:left;text-justify:inter-character;' id='hiredate'>{{hiredate}}</p></td>
+			<td style='width:82px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>雇用形態</p></td>
+			<td style='padding-left:15px;padding-right:15px;'><span id='worktype_1'>{{worktype_1}}</span>（<span id='worktype_2'>{{worktype_2}}</span>）</td>
+		</tr>
+		<tr style='text-align:justify;background-color:white;'>
+			<td style='width:92px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>勤務　日数</p></td>
+			<td colspan='4' style='table-layout:fixed;text-align:left;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:left;text-justify:inter-character;padding-left:10px;' id='workdate'>{{workdate}}</p></td>
+		</tr>
+		<tr style='text-align:justify;background-color:white;'>
+			<td style='width:92px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>勤務　時間</p></td>
+			<td colspan='4' style='table-layout:fixed;text-align:left;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:left;text-justify:inter-character;padding-left:10px;'id='worktime'>{{worktime}}</p></td>
+		</tr>
+		<tr style='text-align:justify;background-color:white;'>
+			<td style='width:92px;table-layout:fixed;text-align:center;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:center;text-justify:inter-character;'>備　　　考</p></td>
+			<td colspan='4' style='table-layout:fixed;text-align:left;text-justify:inter-character;'>
+				<p style='width:100%;padding:0;margin:0;text-align:left;text-justify:inter-character;padding-left:10px;' id='comment'>{{comment}}</p></td>
+		</tr>
+
+	</table>
+	<div style='margin-top:20px;margin-left:20px;font-size:19px;'>上記の事項に相違ないごとを証明します。</div>
+
+	<div style='text-align:right;margin-top:15px;margin-right:40px;font-size:19px;' id='execute_date'>{{execute_date}}</div>
+	<div style='position:relative;width:100%;height:200px;'>
+		<div id='inshuu' style='position:absolute;bottom:30px;right:30px;'>{{innshuu}}</div>
+		<table style='position:absolute;right:20px;width:340px;margin-top:10px;'>
+			<tr>
+				<td style='vertical-align:top;'>住　所：</td>
+				<td><span id='corp_address_3'>{{corp_address_3}}</span><br/><span id='corp_address_4'>{{corp_address_4}}</span></td>
+			</tr>
+			<tr>
+				<td style='vertical-align:top;'>会社名：</td>
+				<td><span id='corp_executer_1'>{{corp_executer_1}}</span><br/><span id='corp_executer_2'>{{corp_executer_2}}</span>　　印</td>
+			</tr>
+		</table>
+	</div>
+
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/attendance.phtml';?>
+<?php
+$yobi = array("日","月","火","水","木","金","土");
+?>
+<div>
+	<h1 style='float:left;'><?php echo $this->attendancelist['worker_name']?></h1>
+	<div style='float:right;margin-bottom:5px;'>
+	</div>
+	<p class='clearfix'></p>
+</div>
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
+    <li class="breadcrumb-item"><a href='/attendance'>出退勤管理</a></li>
+    <li class="breadcrumb-item"><a href='/attendance/log_daily'>出退勤一覧</a></li>
+    <li class="breadcrumb-item active"><a href='/attendance/log_member?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo $this->dates?>'><?php echo $this->attendancelist['worker_name']?></a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+</style>
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css"/>
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);'/>
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>'/>
+
+
+<div class='' style='position:relative;height:34px;overflow:hidden;'>
+	<div style='position:relative;float:left;margin-top:2px;z-index:5;'>
+		<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+			<a href='/attendance/log_member?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo $this->dates?>-01' class="btn btn-secondary" onclick='showon();'>月</a>
+			<a href='/attendance/log_member_yearly?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo $this->dates?>' class="btn btn-secondary active" onclick='showon();'>年</a>
+		</div>
+	</div>
+	<div style='position:relative;float:right;z-index:5;'>
+	</div>
+	<p class='clearfix'></p>
+	<div style='text-align:center;position:relative;top:-33px;left:-70px;z-index:4;font-size:14pt;'>
+		<a href='/attendance/log_member_yearly?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo ($this->dates-1)?>'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー"/></a>
+		&nbsp; &nbsp;
+		<?php echo $this->dates?>年（<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['all_days']*8*60*60)['kanji']?>：<?php echo intval($this->attendancelist['all_days'])?>日） <a  onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt="" width="28" height="28" title="カレンダー" id='datepickerview'/></a>
+		&nbsp; &nbsp;
+		<a <?php
+		if(($this->dates+1)>date("Y")){
+			?>onclick='alert("未来の日付です。")'<?php 
+		}else{
+			?>href='/attendance/log_member_yearly?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo ($this->dates+1)?>'<?php
+		}
+		?>><img src="/icons/chevron-right.svg" alt="" width="28" height="28" title="カレンダー"/></a>
+	</div>
+</div>
+
+
+<div class='list' style='margin-top:10px;'>
+	<table class='table table-hover table-sm'>
+		<tr class='thead-dark'>
+			<th class='text-center' style='max-width:50px;'>日付</th>
+			<th class='text-center' style='max-width:;'>勤務時間</th>
+			<th class='text-center' colspan='2' style='max-width:;'>実時間</th>
+			<th class='text-center' style='max-width:;'>遅刻</th>
+			<th class='text-center' style='max-width:;'>早退</th>
+			<th class='text-center' style='max-width:;'>深夜勤務</th>
+			<th class='text-center' style='max-width:;'>休暇</th>
+		</tr>
+		<?php if(sizeof($this->attendancelist['datalist'])>0):
+			$i=1;
+			foreach($this->attendancelist['datalist'] as $l): ?>
+				<tr>
+					<td class='text-center'><a href='/attendance/log_member?dates=<?php echo (date("Y-m",strtotime($l['dates']."-01 01:01:01")))?>&employee_idx=<?php echo $this->employee_idx?>'><?php echo intval(date("m",strtotime($l['dates']."-01 01:01:01")))?>月</a></td>
+					<td class='text-center'><?php echo \Custom\Session\UserFunc::calc_hours($l['calc_full'])['kanji']?></td>
+					<td class='text-center'><?php echo \Custom\Session\UserFunc::calc_hours($l['calc_real'])['kanji']?></td>
+					<td class='text-center'><?php echo \Custom\Session\UserFunc::calc_hours($l['calc_real']-$l['eintai'])['all']?></td>
+					<td class='text-center'><?php echo ($l['calc_late'])?>回</td>
+					<td class='text-center'><?php echo ($l['calc_early'])?>回</td>
+					<td class='text-center'><?php echo \Custom\Session\UserFunc::calc_hours($l['work_night'])['kanji']?></td>
+					<td class='text-center'><?php echo ($l['calc_freeday'])?>日</td>
+				</tr>
+		<?php $i++; endforeach;
+		else:?>
+			<tr>
+				<td colspan='9' class='text-center'>データがありません。</td>
+			</tr>
+		<?php endif; ?>
+		<tr>
+			<td colspan='9' style='background-color:#444444;color:white;'>
+				     勤務時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['working_fulltime'])['kanji']?>
+				   　実時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['working_realtime'])['kanji']?>
+				   　遅刻：<?php echo $this->attendancelist['working_late']?>回
+				   　早退：<?php echo $this->attendancelist['working_early']?>回
+				   　休暇：<?php echo $this->attendancelist['working_freeday']?>日　
+			</td>
+		</tr>
+	</table>
+</div>
+
+<div class='text-center'>
+	<?php
+	?>
+</div>
+
+<script>
+$(function(){
+	$('#viewdate').datetimepicker({
+		format:'Y',
+		value:'<?php echo $this->dates?>',
+		onShow:function( ct ){
+			this.setOptions({
+				maxDate:$('#maxdate').val()?$('#maxdate').val():false
+			}),
+			setTimeout(function() {
+				$('.xdsoft_datetimepicker').css({
+				    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
+				    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
+				});
+				$('.xdsoft_prev').css({'display':'none'});
+				$('.xdsoft_today_button').css({'display':'none'});
+				$('.xdsoft_month').css({'display':'none'});
+				$('.xdsoft_next').css({'display':'none'});
+				$('.xdsoft_calendar').css({'display':'none'});
+//				console.log(getRealOffsetTop(document.getElementById("datepickerview"))+'px'+' '+getRealOffsetLeft(document.getElementById("datepickerview"))+'px');
+				$('.xdsoft_datetimepicker').css({
+					'visibility' : 'visible'
+				});
+			}, 100);
+		},
+		onChangeYear: function ( ct ) {
+			val=ct.getFullYear();
+			change_location(val);
+		},
+		onClose: function () {
+			$('.xdsoft_datetimepicker').css({
+				'visibility' : 'hidden'
+			});
+		},
+		timepicker:false
+	});
+	$('.xdsoft_datetimepicker').css({
+		'visibility' : 'hidden'
+	});
+	$.datetimepicker.setLocale('ja');
+});
+
+ function getRealOffsetTop(el){
+  return el ? el.offsetTop + getRealOffsetTop(el.offsetParent) : 0;
+ }
+ function getRealOffsetLeft(el){
+  return el ? el.offsetLeft + getRealOffsetLeft(el.offsetParent) : 0;
+ }
+ function change_location(val){
+ 	showon();
+ 	location.href='/attendance/log_member_yearly?employee_idx=<?php echo $this->employee_idx?>&dates='+val;
+ }
+</script>
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

@@ -1,0 +1,587 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1>
+	<?php if($this->data['idx']==''):?>
+		<?php echo $this->contractdata['client_name']?>様の<?php echo $this->projectdata['project_name']?>　注文書新規登録
+	<?php else:?>
+		<?php echo $this->data['order_code']?> 注文書修正
+	<?php endif?>
+</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">受発注管理</li>
+    <li class="breadcrumb-item"><a href='/order'>受発注一覧</a></li>
+    <li class="breadcrumb-item active"><?php echo $this->contractdata['client_name']?></li>
+    <li class="breadcrumb-item active"><?php echo $this->projectdata['project_name']?></li>
+    <?php if($this->data['idx']==''):?>
+	    <li class="breadcrumb-item active">注文書新規登録</li>
+    <?php else:?>
+	    <li class="breadcrumb-item active"><?php echo $this->data['order_code']?> 注文書修正</li>
+		
+    <?php endif?>
+		
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+
+.form-control::-webkit-input-placeholder { color: #bbbbbb; }  /* WebKit, Blink, Edge */
+.form-control:-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 4 to 18 */
+.form-control::-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 19+ */
+.form-control:-ms-input-placeholder { color: #bbbbbb; }  /* Internet Explorer 10-11 */
+.form-control::-ms-input-placeholder { color: #bbbbbb; }  /* Microsoft Edge */
+
+dl{margin-bottom:0;padding-bottom:0;}
+.none_border{padding-bottom:0 !important;margin-bottom:0 !important;border:0 !important;}
+
+.defaultInfo{display:none;}
+</style>
+
+<form method='post' onsubmit='chk_form(this);return false;'>
+<input type='hidden' name='idx' value='<?php echo $this->data['idx']?>'/>
+<input type='hidden' name='order_action' value='new'/>
+<input type='hidden' name='contract_idx' value='<?php echo $this->contractdata['idx']?>'/>
+<input type='hidden' name='project_idx' value='<?php echo $this->projectdata['idx']?>'/>
+<input type='hidden' name='client_idx' value='<?php echo $this->clientdata['idx']?>'/>
+<input type='hidden' name='client_member_idx' value='<?php echo $this->projectdata['client_member_idx']?>'/>
+	<div class='card' style='margin-top:10px;'>
+		<div class='card-header'>
+			<div class='float-left'>基本情報</div>
+			<div class='float-right'>
+			</div>
+			<p class='clearfix'></p>
+		</div>
+		<div class='card-body'>
+			<dl class="row" id='partner_box'>
+				<dt class="col-sm-3">パートナー</dt>
+				<dd class="col-sm-9">
+					<?php echo $this->clientdata['client_name']?>
+				</dd>
+				<dt class="col-sm-3">パートナー住所</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='corporate_address1' name='corporate_address1' value='<?php
+						if($this->data['corporate_address1']!=''){
+							echo $this->data['corporate_address1'];
+						}else{
+							echo $this->clientdata['address1'];
+						}?>' placeholder='' maxlength='30' style='width:300px;display:inline-block;'/>
+					<input type='text' class='form-control' id='corporate_address2' name='corporate_address2' value='<?php
+						if($this->data['corporate_address2']!=''){
+							echo $this->data['corporate_address2'];
+						}else{
+							echo $this->clientdata['address2'];
+						}?>' placeholder='' maxlength='30' style='width:300px;display:inline-block;'/>
+				</dd>
+				<dt class="col-sm-3">パートナー連絡先</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='corporate_tel' name='corporate_tel' value='<?php
+						if($this->data['corporate_tel']!=''){
+							echo $this->data['corporate_tel'];
+						}else{
+							echo $this->clientdata['tel'];
+						}?>' placeholder='03-1234-5678 (TEL)' maxlength='30' style='width:200px;display:inline-block;'/>
+					<input type='text' class='form-control' id='corporate_fax' name='corporate_fax' value='<?php
+						if($this->data['corporate_fax']!=''){
+							echo $this->data['corporate_fax'];
+						}else{
+							echo $this->clientdata['fax'];
+						}?>' placeholder='03-1234-5678 (FAX)' maxlength='30' style='width:200px;display:inline-block;'/>
+				</dd>
+
+				<dt class="col-sm-3">弊社住所</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='our_address1' name='our_address1' value='<?php
+						if($this->data['our_address1']!=''){
+							echo $this->data['our_address1'];
+						}else{
+							echo $this->config['corp']['address1'];
+						}?>' placeholder='' maxlength='30' style='width:300px;display:inline-block;'/>
+					<input type='text' class='form-control' id='our_address2' name='our_address2' value='<?php
+						if($this->data['our_address2']!=''){
+							echo $this->data['our_address2'];
+						}else{
+							echo $this->config['corp']['address2'];
+						}?>' placeholder='' maxlength='30' style='width:300px;display:inline-block;'/>
+				</dd>
+				<dt class="col-sm-3">弊社連絡先</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='our_tel' name='our_tel' value='<?php
+						if($this->data['our_tel']!=''){
+							echo $this->data['our_tel'];
+						}else{
+							echo $this->config['corp']['tel'];
+						}?>' placeholder='03-1234-5678 (TEL)' maxlength='30' style='width:200px;display:inline-block;'/>
+					<input type='text' class='form-control' id='our_fax' name='our_fax' value='<?php
+						if($this->data['our_fax']!=''){
+							echo $this->data['our_fax'];
+						}else{
+							echo $this->config['corp']['fax'];
+						}?>' placeholder='03-1234-5678 (FAX)' maxlength='30' style='width:200px;display:inline-block;'/>
+				</dd>
+
+				<dt class="col-sm-3">プロジェクト</dt>
+				<dd class="col-sm-9">
+					<?php echo $this->projectdata['project_name']?>
+				</dd>
+				<?php if($this->clientdata['client_type']=='B' && $this->clientdata['client_type_2']!='FREE'):?>
+				<dt class="col-sm-3">パートナー側の担当者</dt>
+				<dd class="col-sm-9">
+					<?php echo $this->projectdata['client_member_name']?>
+				</dd>
+				<?php endif?>
+
+				<dt class="col-sm-3">見積番号</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='estimate_code' name='estimate_code' value='<?php
+						if($this->data['estimate_code']!=''){
+							echo $this->data['estimate_code'];
+						}else{
+							echo $this->estimatedata['estimate_code'];
+						}?>' placeholder='' maxlength='30' style='width:200px;' readonly='readonly'/>
+				</dd>
+
+				<dt class="col-sm-3">注文番号</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='order_code' name='order_code' value='<?php
+						if($this->data['order_code']!=''){
+							echo $this->data['order_code'];
+						}else{
+							echo "O"
+								.$this->projectdata['project_code']
+								.substr("00".($this->neworderseq),-2,2)
+								;
+						}?>' placeholder='' maxlength='30' style='width:200px;'/>
+				</dd>
+
+				<dt class="col-sm-3">発行日</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='order_date' name='order_date' value='<?php if($this->data['order_date']==''){
+						echo date("Y-m-d");
+					}else{
+						if($this->data['email_signature']=='n'){
+							echo $this->data['order_date'];
+						}else{
+							echo date("Y-m-d");
+						}
+					}?>' placeholder='2020-06-01'/>
+				</dd>
+			</dl>
+		</div>
+	</div>
+	<script type='text/javascript'>
+		var x=document.getElementById("partner_box").getElementsByTagName("dt");
+		x[x.length-1].className='col-sm-3 none_border';
+		var x=document.getElementById("partner_box").getElementsByTagName("dd");
+		x[x.length-1].className='col-sm-9 none_border';
+	</script>
+
+	<div class='card' style='margin-top:10px;'>
+		<div class='card-header'>
+			<div class='float-left'>契約情報</div>
+			<div class='float-right'>
+			</div>
+			<p class='clearfix'></p>
+		</div>
+		<div class='card-body'>
+			<dl class="row">
+				<dt class="col-sm-3">業務</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='order_work' name='order_work' value='<?php if($this->data['order_name']==''){ echo $this->estimatedata['order_name']; }else {echo $this->data['order_name']; }?>'/>
+				</dd>
+				<dt class="col-sm-3">作業従事者</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='order_worker' name='order_worker' value='<?php if($this->data['order_worker']!=''){ echo $this->data['order_worker']; }else{ echo "下記詳細の通り"; }?>' style='width:200px;'/>
+				</dd>
+				<dt class="col-sm-3">作業期間</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='start_date' name='start_date' value='<?php if($this->data['start_date']==''){ echo $this->estimatedata['start_date']; }else {echo $this->data['start_date']; }?><?php echo $this->data['order_work_start_date']?>' style='width:200px;display:inline-block'/> ~ <input type='text' class='form-control' id='end_date' name='end_date' value='<?php if($this->data['end_date']==''){ echo $this->estimatedata['end_date']; }else {echo $this->data['end_date']; }?>' style='width:200px;display:inline-block'/>
+				</dd>
+				<dt class="col-sm-3">作業場所</dt>
+				<dd class="col-sm-9">
+					<p>注文書表記：<input type='text' class='form-control' id='work_space' name='work_space' value='<?php if($this->data['work_space']==''){ if($this->estimatedata['work_space']==''){ echo "弊社指定場所"; }else{ echo $this->estimatedata['work_space']; } }else { echo $this->data['work_space']; }?>'/></p>
+
+					<p style='margin-bottom:0;padding-bottom:0;'>注文請書表記：<input type='text' class='form-control' id='work_space_order' name='work_space_order' value='<?php if($this->data['work_space_order']==''){ if($this->estimatedata['work_space']==''){ echo "貴社指定場所"; }else{ echo $this->estimatedata['work_space']; } }else { echo $this->data['work_space_order']; }?>'/></p>
+				</dd>
+
+
+				<dt class="col-sm-3">単価</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='default_price' name='default_price' value='<?php if($this->data['default_price']==''){ echo $this->estimatedata['default_price']; }else {echo $this->data['default_price']; }?>' style='text-align:right;width:150px;display:inline-block' placeholder='350000' onchange='calc_excess(); calc_deduction()' onkeyup='calc_excess(); calc_deduction()'/> 円
+				</dd>
+				<dt class="col-sm-3">超過時間</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='excess_time' name='excess_time' value='<?php if($this->data['excess_time']==''){ echo $this->estimatedata['excess_time']; }else { echo $this->data['excess_time']; }?>' style='text-align:right;width:100px;display:inline-block' placeholder='190' onchange='calc_excess();' onkeyup='calc_excess();'/> 時間
+				</dd>
+				<dt class="col-sm-3">超過単価</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='excess_price' name='excess_price' value='<?php if($this->data['excess_price']==''){ echo $this->estimatedata['excess_price']; }else {echo $this->data['excess_price']; }?>' style='text-align:right;width:150px;display:inline-block' placeholder='1840'/> 円
+				</dd>
+				<dt class="col-sm-3">控除時間</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='deduction_time' name='deduction_time' value='<?php if($this->data['deduction_time']==''){ echo $this->estimatedata['deduction_time']; }else {echo $this->data['deduction_time']; }?>' style='text-align:right;width:100px;display:inline-block' placeholder='150' onchange='calc_deduction();' onkeyup='calc_deduction();'/> 時間
+				</dd>
+				<dt class="col-sm-3">控除単価</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='deduction_price' name='deduction_price' value='<?php if($this->data['deduction_price']==''){ echo $this->estimatedata['deduction_price']; }else {echo $this->data['deduction_price']; }?>' style='text-align:right;width:150px;display:inline-block' placeholder='2330'/> 円
+				</dd>
+				<dt class="col-sm-3">時間単位</dt>
+				<dd class="col-sm-9">
+					<select  class='form-control' id='minutes_level' name='minutes_level'>
+						<option value='5'>5分</option>
+						<option value='10'>10分</option>
+						<option value='15'>15分</option>
+						<option value='30'>30分</option>
+						<option value='60'>60分</option>
+					</select>
+				</dd>
+				<?php if($this->data['minutes_level']!=''):?>
+					<script type='text/javascript'>
+						$('#minutes_level').val("<?php echo $this->data['minutes_level']?>");
+					</script>
+				<?php else:?>
+					<script type='text/javascript'>
+						$('#minutes_level').val("<?php echo $this->estimatedata['minutes_level']?>");
+					</script>
+				<?php endif?>
+
+
+				<dt class="col-sm-3">成果物</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='work_result' name='work_result' value='<?php if($this->data['work_result']==''){ echo $this->estimatedata['work_result']; }else {echo $this->data['work_result']; }?>'/>
+				</dd>
+				<dt class="col-sm-3">貸与物等</dt>
+				<dd class="col-sm-9">
+					<textarea class='form-control' id='work_use_tool' name='work_use_tool' rows='5'><?php if($this->data['work_use_tool']==''){ echo $this->estimatedata['work_use_tool']; }else {echo $this->data['work_use_tool']; }?></textarea>
+				</dd>
+				<dt class="col-sm-3">支払方法</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='payment_method' name='payment_method' value='<?php if($this->data['payment_method']==''){ if($this->estimatedata['payment_method']==''){ echo "月単位で毎月末日締め翌月末日払い"; }else{ echo $this->estimatedata['payment_method']; } }else { echo $this->data['payment_method']; }?>'/>
+				</dd>
+
+				<dt class="col-sm-3">その他条件</dt>
+				<dd class="col-sm-9">
+					<p>
+						交通費 : 
+						<label><input type='radio' id='option_commute_type_komi' name='option_commute_type' value='込み'<?php if($this->data['option_commute_type']=='込み' || $this->estimatedata['option_commute_type']=='込み'){echo " checked='checked'";}?>/> 込み</label>
+						<label><input type='radio' id='option_commute_type_jibi' name='option_commute_type' value='実費'<?php if($this->data['option_commute_type']=='実費' || $this->estimatedata['option_commute_type']=='実費'){echo " checked='checked'";}?>/> 実費</label>
+						　備考 : <input type='text' class='form-control' id='option_commute_comment' name='option_commute_comment' value='<?php echo ($this->data['option_commute_comment']!='')?$this->data['option_commute_comment']:$this->estimatedata['option_commute_comment']?>' style='width:200px;display:inline-block;'/>
+					</p>
+					<p>
+						出張費(交通費) : 
+						<label><input type='radio' id='option_trip_commute_type_komi' name='option_trip_commute_type' value='込み'<?php if($this->data['option_trip_commute_type']=='込み' || $this->estimatedata['option_trip_commute_type']=='込み'){echo " checked='checked'";}?>/> 込み</label>
+						<label><input type='radio' id='option_trip_commute_type_jibi' name='option_trip_commute_type' value='実費'<?php if($this->data['option_trip_commute_type']=='実費' || $this->estimatedata['option_trip_commute_type']=='実費'){echo " checked='checked'";}?>/> 実費</label>
+						　備考 : <input type='text' class='form-control' id='option_trip_commute_comment' name='option_trip_commute_comment' value='<?php echo ($this->data['option_trip_commute_comment']!='')?$this->data['option_trip_commute_comment']:$this->estimatedata['option_trip_commute_comment']?>' style='width:200px;display:inline-block;'/>
+					</p>
+					<p>
+						出張費(宿泊費) : 
+						<label><input type='radio' id='option_trip_hotel_type_komi' name='option_trip_hotel_type' value='込み'<?php if($this->data['option_trip_hotel_type']=='込み' || $this->estimatedata['option_trip_hotel_type']=='込み'){echo " checked='checked'";}?>/> 込み</label>
+						<label><input type='radio' id='option_trip_hotel_type_jibi' name='option_trip_hotel_type' value='実費'<?php if($this->data['option_trip_hotel_type']=='実費' || $this->estimatedata['option_trip_hotel_type']=='実費'){echo " checked='checked'";}?>/> 実費</label>
+						　備考 : <input type='text' class='form-control' id='option_trip_hotel_comment' name='option_trip_hotel_comment' value='<?php echo ($this->data['option_trip_hotel_comment']!='')?$this->data['option_trip_hotel_comment']:$this->estimatedata['option_trip_hotel_comment']?>' style='width:200px;display:inline-block;'/>
+					</p>
+				</dd>
+				<dt class="col-sm-3" style='border-bottom:0;padding-bottom:0;margin-bottom:0;'>特記事項(追加事項）</dt>
+				<dd class="col-sm-9" style='border-bottom:0;padding-bottom:0;margin-bottom:0;'>
+					<p style='margin:0;padding:10px;border:1px solid #aaaaaa;'>
+						委託料は作業基本時間の場合です。<br/>
+						基準時間に過不足がある場合は以下の計算式により算出した単金にて調整いたします。（10円未満切捨て）<br/>
+						超過単価：<span id='prev_default_price_1'></span>円÷<span id='prev_excess_time'></span>時間=<span id='prev_excess_price'></span>円<br/>
+						控除単価：<span id='prev_default_price_2'></span>円÷<span id='prev_deduction_time'></span>時間=<span id='prev_deduction_price'></span>円<br/>
+						時間単位：<span id='prev_minutes_level'></span>分<br/>
+						</p>
+					<textarea class='form-control' id='order_remarks' name='order_remarks' rows='5' placeholder='追加事項'><?php echo ($this->data['order_remarks']!='')?$this->data['order_remarks']:$this->estimatedata['order_remarks']?></textarea>
+				</dd>
+			</dl>
+		</div>
+	</div>
+
+	<div class='card' style='margin-top:10px;'>
+		<div class='card-header'>
+			<div class='float-left'>技術者情報</div>
+			<div class='float-right'>
+			</div>
+			<p class='clearfix'></p>
+		</div>
+		<div class='card-body'>
+			<table class='table'>
+				<tr class='text-center'>
+					<th>技術者氏名</th>
+					<th>作業期間</th>
+					<th style='width:150px;'>月単価</th>
+					<th style='width:130px;'>人月</th>
+					<th style='width:150px;'>合計金額</th>
+					<th></th>
+				</tr>
+				<?php
+				$engineer_name=explode("_!_",$this->data['engineer_name']);
+				$engineer_date_start=explode("_!_",$this->data['engineer_date_start']);
+				$engineer_date_end=explode("_!_",$this->data['engineer_date_end']);
+				$engineer_price=explode("_!_",$this->data['engineer_price']);
+				$engineer_percent=explode("_!_",$this->data['engineer_percent']);
+				$engineer_total_price=explode("_!_",$this->data['engineer_total_price']);
+				if($engineer_name[0]==''){
+					$engineer_name=explode("_!_",$this->estimatedata['engineer_name']);
+					$engineer_date_start=explode("_!_",$this->estimatedata['engineer_date_start']);
+					$engineer_date_end=explode("_!_",$this->estimatedata['engineer_date_end']);
+					$engineer_price=explode("_!_",$this->estimatedata['engineer_price']);
+					$engineer_percent=explode("_!_",$this->estimatedata['engineer_percent']);
+					$engineer_total_price=explode("_!_",$this->estimatedata['engineer_total_price']);
+				}
+				for($i=0;$i<10;$i++):?>
+					<tr  class='text-center' <?php if($i>3):
+							?>style='display:none;'<?php
+						endif?>>
+						<td><input type='text' class='form-control' id='engineer_<?php echo $i?>_name' name='engineer_name[]' value='<?php if($engineer_name[$i]!=''){ echo $engineer_name[$i]; }else{ echo ""; }?>'/></td>
+						<td><input type='text' class='form-control' id='engineer_<?php echo $i?>_date_start' name='engineer_date_start[]' value='<?php if($engineer_date_start[$i]!=''){ echo $engineer_date_start[$i]; }else{ echo ""; }?>' style='width:150px;display:inline-block;'/> - <input type='text' class='form-control' id='engineer_<?php echo $i?>_date_end' name='engineer_date_end[]' value='<?php if($engineer_date_end[$i]!=''){ echo $engineer_date_end[$i]; }else{ echo ""; }?>' style='width:150px;display:inline-block;'/></td>
+						<td><input type='text' class='form-control' id='engineer_<?php echo $i?>_price' name='engineer_price[]' value='<?php if($engineer_price[$i]!=''){ echo $engineer_price[$i]; }else{ echo ""; }?>' style='display:inline-block;' onchange='calc_engineer_total(this);' onkeyup='calc_engineer_total(this);'/></td>
+						<td><input type='text' class='form-control' id='engineer_<?php echo $i?>_percent' name='engineer_percent[]' value='<?php if($engineer_percent[$i]!=''){ echo $engineer_percent[$i]; }else{ echo ""; }?>' style='display:inline-block;' onchange='calc_engineer_total(this);' onkeyup='calc_engineer_total(this);'/></td>
+						<td><input type='text' class='form-control' id='engineer_<?php echo $i?>_total_price' name='engineer_total_price[]' value='<?php if($engineer_total_price[$i]!=''){ echo $engineer_total_price[$i]; }else{ echo ""; }?>' style='display:inline-block;'/></td>
+						<td><?php
+							if($i>2 && $i<9):?>
+								<button class='btn btn-warning' onclick='open_lines(this);return false;'>+</button>
+							<?php endif?>
+						</td>
+					</tr>
+				<?php endfor?>
+				<tr class='text-center'>
+					<td colspan='3'></td>
+					<td>小計</td>
+					<td colspan='2' id='total_before_tax'></td>
+				</tr>
+				<tr class='text-center'>
+					<td colspan='3'></td>
+					<td>消費税</td>
+					<td colspan='2' id='total_tax'></td>
+				</tr>
+				<tr class='text-center'>
+					<td colspan='3'></td>
+					<td>合計(委託料)</td>
+					<td colspan='2' id='total_after_tax'></td>
+				</tr>
+			</table>
+		</div>
+
+	</div>
+
+	<p style='text-align:center;margin-top:20px;'>
+		<?php if($this->data['idx']==''):?>
+			<button onclick='save_new();return false;' class='btn btn-danger'>登録完了</button>
+		<?php endif?>
+		<?php if($this->data['idx']!='' && $this->data['email_signature']=='n'):?>
+			<button onclick='save_edit();return false;' class='btn btn-danger'>「<?php echo $this->data['estimate_code']?>」の注文書内容修正</button>
+		<?php endif?>	
+		<button class='btn btn-secondary' onclick='history.go(-1);return false;'>戻る</button>
+	</p>
+
+</form>
+
+<script type='text/javascript'>
+	function prev_calc(){
+		$('#prev_default_price_1').html(number_format($('#default_price').val()));
+		$('#prev_default_price_2').html(number_format($('#default_price').val()));
+		$('#prev_excess_time').html($('#excess_time').val());
+		$('#prev_excess_price').html(number_format($('#excess_price').val()));
+		$('#prev_deduction_time').html($('#deduction_time').val());
+		$('#prev_deduction_price').html(number_format($('#deduction_price').val()));
+		$('#prev_minutes_level').html($('#minutes_level').val());
+	}
+
+	function number_format(num, decimals){
+		var _decimals = decimals | 0;
+		var _shift = Math.pow(10, _decimals);
+		var _floor = Math.floor(num * _shift) / _shift;
+		var _integerPart = Math.floor(_floor);
+		var _decimalPart = (_floor.toString().split('.').length > 1) ? _floor.toString().split('.')[1] : '';
+		var _num = Math.abs(_integerPart).toString().split(/(?=(?:\d{3})+$)/).join();
+		if (_decimals > 0) {
+			var zeroStr = '';
+			for (var i = 0; i < _decimals; i ++) zeroStr += '0';
+				_num += '.' + (zeroStr + _decimalPart).slice(-_decimals);
+		}
+		return (num < 0) ? ('-' + _num) : _num;
+	}
+	function calc_excess(){
+		$('#excess_price').val(parseInt($('#default_price').val()/$('#excess_time').val()/10)*10);
+		prev_calc();
+	}
+	function calc_deduction(){
+		$('#deduction_price').val(parseInt($('#default_price').val()/$('#deduction_time').val()/10)*10);
+		prev_calc();
+	}
+
+	prev_calc();
+</script>
+<script type='text/javascript'>
+	function chk_form(f){
+		if(f.order_code.value.length==0){
+			alert("注文番号を入力してください。");
+			f.order_code.focus();
+			return false;
+		}
+		if(f.order_date.value.length==0){
+			alert("発行日を入力してください。");
+			f.order_date.focus();
+			return false;
+		}
+
+		if(f.order_work.value.length==0){
+			alert("業務を入力してください。");
+			f.order_work.focus();
+			return false;
+		}
+		if(f.order_worker.value.length==0){
+			alert("作業従事者を入力してください。");
+			f.order_worker.focus();
+			return false;
+		}
+		if(f.start_date.value.length==0){
+			alert("作業期間を入力してください。");
+			f.start_date.focus();
+			return false;
+		}
+		if(f.end_date.value.length==0){
+			alert("作業期間を入力してください。");
+			f.end_date.focus();
+			return false;
+		}
+		if(f.work_space.value.length==0){
+			alert("作業場所を入力してください。");
+			f.work_space.focus();
+			return false;
+		}
+
+
+		if(f.default_price.value.length==0){
+			alert("単価を入力してください。");
+			f.default_price.focus();
+			return false;
+		}
+		if(f.excess_time.value.length==0){
+			alert("超過時間を入力してください。");
+			f.excess_time.focus();
+			return false;
+		}
+		if(f.excess_price.value.length==0){
+			alert("超過単価を入力してください。");
+			f.excess_price.focus();
+			return false;
+		}
+		if(f.deduction_time.value.length==0){
+			alert("控除時間を入力してください。");
+			f.deduction_time.focus();
+			return false;
+		}
+		if(f.deduction_price.value.length==0){
+			alert("控除単価を入力してください。");
+			f.deduction_price.focus();
+			return false;
+		}
+		if(f.work_result.value.length==0){
+			alert("成果物を入力してください。");
+			f.work_result.focus();
+			return false;
+		}
+		if(f.payment_method.value.length==0){
+			alert("支払方法を入力してください。");
+			f.payment_method.focus();
+			return false;
+		}
+
+		if($('#engineer_0_name').val().length==0){
+			alert("技術者氏名を入力してください。");
+			$('#engineer_0_name').focus();
+			return false;
+		}
+		if($('#engineer_0_date_start').val().length==0){
+			alert("作業期間を入力してください。");
+			$('#engineer_0_date_start').focus();
+			return false;
+		}
+		if($('#engineer_0_date_end').val().length==0){
+			alert("作業期間を入力してください。");
+			$('#engineer_0_date_end').focus();
+			return false;
+		}
+		if($('#engineer_0_price').val().length==0){
+			alert("月単価を入力してください。");
+			$('#engineer_0_price').focus();
+			return false;
+		}
+		if($('#engineer_0_percent').val().length==0){
+			alert("人月を入力してください。");
+			$('#engineer_0_percent').focus();
+			return false;
+		}
+		if($('#engineer_0_total_price').val().length==0){
+			alert("合計金額	を入力してください。");
+			$('#engineer_0_total_price').focus();
+			return false;
+		}
+
+
+		if(confirm("登録します。よろしいですか？")){
+			f.submit();
+		}
+	}
+	function save_new(){
+		var fs=document.getElementsByTagName("form");
+		f=fs[1];
+		f.order_action.value='new';
+		chk_form(f);
+	}
+	function save_edit(){
+		var fs=document.getElementsByTagName("form");
+		f=fs[1];
+		f.order_action.value='edit';
+		chk_form(f);
+	}
+
+	function open_lines(ids){
+		now_trs=ids.parentNode.parentNode;
+		all_trs=now_trs.parentNode.getElementsByTagName("tr");
+		for(var i=0;i<all_trs.length;i++){
+			if(all_trs[i]==now_trs){
+				all_trs[i+1].style.display='';
+				ids.style.display='none';
+			}
+		}
+	}
+
+	function calc_engineer_total(ids){
+		var inputs=ids.parentNode.parentNode.getElementsByTagName("input");
+		for(var i=0;i<inputs.length;i++){
+			if(inputs[i].name=='engineer_price[]'){
+				cal_price=inputs[i].value;
+			}
+			if(inputs[i].name=='engineer_percent[]'){
+				cal_percent=inputs[i].value;
+			}
+			if(inputs[i].name=='engineer_total_price[]'){
+				cal_total=inputs[i];
+			}
+		}
+		cal_total.value=parseInt(cal_price*cal_percent);
+		calc_total_engineer();
+	}
+	function calc_total_engineer(){
+		var inputs=document.getElementsByTagName("input");
+		var arcal_total=0;
+		for(var i=0;i<inputs.length;i++){
+			if(inputs[i].name=='engineer_total_price[]'){
+				cal_total=parseInt(inputs[i].value);
+				if(cal_total>0){
+					arcal_total=parseInt(arcal_total)+parseInt(cal_total);
+				}
+			}
+		}
+		arcal_total=parseInt(arcal_total);
+		$('#total_before_tax').html(number_format(arcal_total));
+		$('#total_tax').html(number_format(arcal_total*0.1));
+		$('#total_after_tax').html(number_format(arcal_total+(arcal_total*0.1)));
+	}
+	calc_total_engineer();
+
+</script>
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

@@ -1,0 +1,30 @@
+<style>
+    @font-face {font-family: "Times New Roman";
+        src: url("/fonts/tnr.ttf") format("truetype"); /* iOS 4.1- */
+    }
+    .body{padding:0;margin:0;}
+    .container {
+        width:1195px;
+        height:700px;
+        margin: 0;
+        padding: 0px;
+        position:relative;
+        background-image:url("/images/certificate/diploma_base_tradional.png");
+        background-repeat:no-repeat;
+        overflow:hidden;
+    }
+    .container p{font-family: "Times New Roman", Georgia, tahoma, Arial, sans-serif;}
+    .namae{position:absolute;text-align:center;top:140px;width:1020px;font-size:40pt;}
+    .class{position:absolute;top:278px;left:620px;width:205px;text-align:center;font-size:34pt;}
+    .course{position:absolute;top:352px;left:310px;width:150px;text-align:center;font-size:30pt;}
+    .dates{position:absolute;top:440px;left:150px;font-size:25pt;}
+</style>
+<?php foreach($this->var as $v):
+    ?><div class="container">
+        <p class='namae'><?php echo $v['name']?></p>
+        <p class='class'><?php echo $v['class']?></p>
+        <p class='course'><?php echo $v['course']?></p>
+        <p class='dates'><?php echo $v['date']?></p>
+        <p></p>
+    </div><?php
+endforeach?>

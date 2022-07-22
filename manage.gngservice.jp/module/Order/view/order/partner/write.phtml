@@ -1,0 +1,580 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1>パートナー情報<?php if($this->data['idx']==''){ echo "登録"; }else{ echo "修正"; }?></h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">受発注管理</li>
+    <li class="breadcrumb-item"><a href='/order/partner'>パートナー社情報管理</a></li>
+    <?php if($this->data['idx']!=''):?>
+	    <li class="breadcrumb-item active"><a href='/order/partnerwrite?idx=<?php echo $this->data['idx']?>'><?php echo $this->data['client_name']?></a></li>
+    <?php endif?>
+    <li class="breadcrumb-item active"><?php if($this->data['idx']==''){ echo "登録"; }else{ echo "修正"; }?></li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+
+.form-control::-webkit-input-placeholder { color: #bbbbbb; }  /* WebKit, Blink, Edge */
+.form-control:-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 4 to 18 */
+.form-control::-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 19+ */
+.form-control:-ms-input-placeholder { color: #bbbbbb; }  /* Internet Explorer 10-11 */
+.form-control::-ms-input-placeholder { color: #bbbbbb; }  /* Microsoft Edge */
+dl{margin-bottom:0;padding-bottom:0;}
+.none_border{padding-bottom:0 !important;margin-bottom:0 !important;border:0 !important;}
+</style>
+
+
+<?php
+	$employeer_tel=explode("-",$this->data['tel']);
+	$employeer_fax=explode("-",$this->data['fax']);
+	$zipcode=explode("-",$this->data['zipcode']);
+
+?>
+<form method='post' onsubmit='chk_form(this);return false;'>
+	<input type='hidden' name='idx' value='<?php echo $this->data['idx']?>'/>
+
+
+	<div class='card' style='margin-top:10px;'>
+		<div class='card-header'>基本情報</div>
+		<div class='card-body'>
+			<dl class="row">
+
+				<dt class="col-sm-3">区分</dt>
+				<dd class="col-sm-9"><select class='form-control' id='client_type' name='client_type' onchange='set_default_employeer_type();'>
+					<option value='B'>協力社</option>
+					<option value='F'>個人事業主</option>
+					<option value='C'>顧客</option>
+				</select></dd>
+
+
+				<dt class="col-sm-3">基本契約締結日</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='contract_date' name='contract_date' value='<?php echo $this->data['contract_date']?>' placeholder='2019-07-01' style='width:140px;display:inline-block;'/>
+				</dd>
+
+				<dt class="col-sm-3" style=''>社名・名前</dt>
+				<dd class="col-sm-9" style=''>
+					<input type='text' class='form-control' id='client_name' name='client_name' value='<?php echo $this->data['client_name']?>' placeholder='会社名やお名前'/>
+				</dd>
+
+				<dt class="col-sm-3">取引先番号</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='employeer_number' name='employeer_number' value='<?php echo $this->data['client_number']?>' placeholder='BPは法人番号、フリーランサーはマイナンバー番号(-)' maxlength='14'/>
+				</dd>
+
+				<dt class="col-sm-3">住所</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='employeer_zipcode_1' name='employeer_zipcode_1' value='<?php echo $zipcode[0]?>' size='3' placeholder='123' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,1,"user")'/> - <input type='text' class='form-control' id='employeer_zipcode_2' name='employeer_zipcode_2' size='4' value='<?php echo $zipcode[1]?>' placeholder='4567' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,2,"user")'/>
+					<button class='btn btn-warning' onclick='search_zipcode_jp("user","manual");return false;'>検索</button>
+					<br/>
+					<input type='text' class='form-control' id='employeer_address1' name='employeer_address1' readonly='readonly' value='<?php echo $this->data['address1']?>' placeholder='東京都港区芝' style='width:300px;display:inline-block;margin-top:5px;'/>
+					<br/>
+					<input type='text' class='form-control' id='employeer_address2' name='employeer_address2' value='<?php echo $this->data['address2']?>' placeholder='２−２２−１５ＳＴＫビール１Ｆ' style='width:300px;display:inline-block;margin-top:5px;'/>
+				</dd>
+
+				<dt class="col-sm-3">電話番号</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='employeer_tel_1' name='employeer_tel_1' value='<?php echo $employeer_tel[0]?>' placeholder='012' size='3' maxlength='3' style='width:auto;display:inline-block;'/> - <input type='text' class='form-control' id='employeer_tel_2' name='employeer_tel_2' value='<?php echo $employeer_tel[1]?>' placeholder='3456' size='4' maxlength='4' style='width:auto;display:inline-block;'/> - <input type='text' class='form-control' id='employeer_tel_3' name='employeer_tel_3' value='<?php echo $employeer_tel[2]?>' placeholder='7890' size='4' maxlength='4' style='width:auto;display:inline-block;'/>
+				</dd>
+
+				<dt class="corp_creater_1_case col-sm-3">FAX番号</dt>
+				<dd class="corp_creater_1_comm col-sm-9">
+					<input type='text' class='form-control' id='employeer_fax_1' name='employeer_fax_1' value='<?php echo $employeer_fax[0]?>' placeholder='012' size='3' maxlength='3' style='width:auto;display:inline-block;'/> - <input type='text' class='form-control' id='employeer_fax_2' name='employeer_fax_2' value='<?php echo $employeer_fax[1]?>' placeholder='3456' size='4' maxlength='4' style='width:auto;display:inline-block;'/> - <input type='text' class='form-control' id='employeer_fax_3' name='employeer_fax_3' value='<?php echo $employeer_fax[2]?>' placeholder='7890' size='4' maxlength='4' style='width:auto;display:inline-block;'/>
+				</dd>
+
+				<dt class="corp_creater_1_case col-sm-3">ホームページURL</dt>
+				<dd class="corp_creater_1_comm col-sm-9">
+					<input type='text' class='form-control' id='bp_homepage' name='bp_homepage' value='<?php echo $this->data['homepage']?>' placeholder='https://gngs.co.jp'/>
+				</dd>
+
+				<dt class="free_creater_1_case col-sm-3">メールアドレス</dt>
+				<dd class="free_creater_1_comm col-sm-9">
+					<input type='text' class='form-control' id='email' name='email' value='<?php echo $this->data['email']?>' placeholder='abc@gngs.co.jp'/>
+				</dd>
+
+
+
+				<dt class="corp_creater_1_case col-sm-3">設立日</dt>
+				<dd class="corp_creater_1_comm col-sm-9">
+					<input type='text' class='form-control' id='bp_created_or_birth_day' name='bp_created_or_birth_day' value='<?php echo $this->data['corp_created']?>' placeholder='2019-07-01' style='width:140px;display:inline-block;'/>
+				</dd>
+				<dt class="corp_creater_1_case col-sm-3">代表者名</dt>
+				<dd class="corp_creater_1_comm col-sm-9">
+					<input type='text' class='form-control' id='bp_owner_name' name='bp_owner_name' value='<?php echo $this->data['owner_name']?>' placeholder='山田 太郎' style='width:auto;display:inline-block;'/>
+				</dd>
+				<dt class="corp_creater_3_case col-sm-3">資本金</dt>
+				<dd class="corp_creater_3_comm col-sm-9">
+					<input type='text' class='form-control' id='bp_capital' name='bp_capital' value='<?php echo $this->data['capital']?>' placeholder='0000' style='width:90px;display:inline-block;text-align:right;'/>万円
+				</dd>
+				<dt class="corp_creater_4_case col-sm-3">一般派遣区分</dt>
+				<dd class="corp_creater_4_comm col-sm-9">
+					<label><input type='radio' name='bp_dispatch_category' id='bp_dispatch_category_y' value='y' onclick='set_dispatch_default(this.value);'/> 有り</label>
+					<label><input type='radio' name='bp_dispatch_category' id='bp_dispatch_category_n' value='n' onclick='set_dispatch_default(this.value);'/> なし</label>
+				</dd>
+				<script type='text/javascript'>
+					<?php if($this->data['dispatch_category']=='y' || $this->data['dispatch_category']==''):?>
+						$('#bp_dispatch_category_y').attr('checked',true);
+					<?php else:?>
+						$('#bp_dispatch_category_n').attr('checked',true);
+					<?php endif?>
+				</script>
+				<dt class="corp_creater_5_case col-sm-3">一般派遣許可番号</dt>
+				<dd class="corp_creater_5_comm col-sm-9">
+					<input type='text' class='form-control' id='bp_dispatch_number' name='bp_dispatch_number' value='<?php echo $this->data['dispatch_number']?>' placeholder='許可番号を入力' style='width:auto;display:inline-block;'/>
+				</dd>
+
+
+
+
+
+
+				<dt class="col-sm-3 none_border">備考</dt>
+				<dd class="col-sm-9 none_border">
+					<textarea class='form-control' id='memo' name='memo' rows='5'><?php echo $this->data['memo']?></textarea>
+				</dd>
+
+
+			</dl>
+		</div>
+	</div>
+
+
+
+
+	<div class='card' style='margin-top:10px;'>
+		<div class='card-header'>口座情報</div>
+		<div class='card-body'>
+			<dl class="row">
+				<dt class="col-sm-3">銀行名</dt>
+				<dd class="col-sm-9">
+					<input type='text' readonly='readonly' class='form-control' id='bank_name' name='bank_name' value='<?php echo $this->data['bank_name']?>' placeholder='銀行名を入力してください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:250px;display:inline-block;'/>
+					<input type='text' readonly='readonly' class='form-control' id='bank_code' name='bank_code' value='<?php echo $this->data['bank_code']?>' placeholder='銀行コードを入力してください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:100px;display:inline-block;'/>
+					<button class='btn btn-danger' onclick="$('#bankSelecter').modal('show');return false;">検索</button>
+				</dd>
+				<dt class="col-sm-3">支店名</dt>
+				<dd class="col-sm-9">
+					<input type='text' readonly='readonly' class='form-control' id='bank_jiten_name' name='bank_jiten_name' value='<?php echo $this->data['bank_jiten_name']?>' placeholder='銀行の支店名を入力してください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:250px;display:inline-block;'/>
+					<input type='text' readonly='readonly' class='form-control' id='bank_jiten_code' name='bank_jiten_code' value='<?php echo $this->data['bank_jiten_code']?>' placeholder='銀行支店コードを入力してください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:100px;display:inline-block;'/>
+				</dd>
+				<dt class="col-sm-3">口座タイプ</dt>
+				<dd class="col-sm-9">
+					<select id='bank_type' name='bank_type' class='form-control' style='width:auto;'>
+						<option value='普通'>普通</option>
+						<option value='当座'>当座</option>
+						<option value='貯蓄'>貯蓄</option>
+					</select>
+				<dt class="col-sm-3">口座番号</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='bank_account' name='bank_account' value='<?php echo $this->data['bank_account']?>' placeholder='口座番号を入力してください。' maxlength='30'/>
+				</dd>
+				<?php if($this->data['bank_type']!=''):?>
+					<script type='text/javascript'>
+						document.getElementById("bank_type").value='<?php echo $this->data['bank_type']?>';
+					</script>
+				<?php endif?>
+				<dt class="col-sm-3 none_border">受取人名</dt>
+				<dd class="col-sm-9 none_border">
+					<input type='text' class='form-control' id='bank_account_name' name='bank_account_name' value='<?php echo $this->data['bank_account_name']?>' placeholder='受取人名を入力してください。' maxlength='30'/>
+				</dd>
+			</div>
+		</dl>
+	</div>
+
+
+
+
+	<div class='corp_creater_3_case card' style='margin-top:10px;padding-bottom:0;width:100%;'>
+		<div class='card-header'>担当者情報</div>
+		<table class='table table-bordered table-hover table-sm' style='margin-bottom:0;width:100%;'>
+			<tr class='thead-dark text-center'>
+				<th style='max-width:;'>担当者名</th>
+				<th style='max-width:;width:150px;'>部署</th>
+				<th style='max-width:;width:100px;'>職責</th>
+				<th style='max-width:;'>メールアドレス</th>
+				<th style='max-width:;width:170px;'>連絡先</th>
+			</tr>
+			<?php
+			$cm=$this->data['members'];
+			for($i=0;$i<10;$i++):?>
+				<tr>
+					<input type='hidden' name='member_idx[]' value='<?php echo $cm[$i]['idx']?>'/>
+					<td><input type='text' class='form-control' name='member_name_kanji[]' value='<?php echo $cm[$i]['member_name_kanji']?>'/></td>
+					<td><input type='text' class='form-control' name='member_depart[]' value='<?php echo $cm[$i]['member_depart']?>'/></td>
+					<td><input type='text' class='form-control' name='member_position[]' value='<?php echo $cm[$i]['member_position']?>'/></td>
+					<td><input type='text' class='form-control' name='member_email[]' value='<?php echo $cm[$i]['member_email']?>'/></td>
+					<td><input type='text' class='form-control' name='member_hp[]' value='<?php echo $cm[$i]['member_hp']?>'/></td>
+				</tr>
+			<?php endfor?>
+		</table>
+	</div>
+
+
+
+	<p class='text-center' style='margin-top:20px;'>
+		<input type='submit' class='btn btn-danger' value='<?php if($this->data['idx']==''){ echo "登録"; }else{ echo "修正"; }?>'/>
+		<button onclick='location.href="/order";return false;' class='btn btn-secondary'>戻る</button>
+	</p>
+</form>
+
+
+
+<div class="modal fade" id="bankSelecter" tabindex="-1" role="dialog" aria-labelledby="bankSelecter" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">銀行検索</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+		<div id="bankSelectCase" class="carousel slide" data-ride="carousel">
+			<div class="carousel-inner">
+				<div class="carousel-item active">
+			        銀行名を簡単に入力して下さい。
+			        <p><input type='text' class='form-control' id='findBankNameInput' onkeyup='findBankName(this.value);fixBankCode();' onchange='fixBankCode();'/></p>
+			        銀行を選択後、「支店選択」をクリックして下さい。
+			        <select size='8' class='form-control' id='BankNameBox' onchange='fixBankCode();' ondblclick='gotoNextIfCan();' onkeyup='if(event.keyCode==13){gotoNextIfCan();}return false;'></select>
+
+				</div>
+				<div class="carousel-item">
+			        <p>銀行：<span id='BankNameSelectedPreview' style='font-weight:bold;'></span></p>
+			        支店名を簡単に入力して下さい。
+			        <p><input type='text' class='form-control' id='findBankBranchNameInput' onkeyup='findBankBranchName(this.value);fixBankBranchCode();' onchange='fixBankBranchCode();'/></p>
+			        支店を選択後、「完了」をクリックして下さい。
+			        <select size='8' class='form-control' id='BankBranchNameBox' onchange='fixBankBranchCode();' ondblclick='gotoNextIfCan();' onkeyup='if(event.keyCode==13){gotoNextIfCan();}return false;'></select>
+				</div>
+			</div>
+		</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" onclick='change_next_page();' id='bank_code_selected' class="btn btn-danger disabled" disabled='disabled'>支店選択</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script type='text/javascript'>
+	var bank_data=new Array();
+	var branch_data=new Array();
+	var now_bank_page='0';
+	var selected_bank_code='';
+	var selected_bank_siten_code='';
+
+
+	$.ajax({
+		type: 'GET',
+		url: '/js/zengin-js/source-data/data/banks.json',
+		data: {},
+		dataType:"JSON",
+		error: function(){
+		},
+		success: function(response){
+			bank_data=response;
+			$('#bankSelectCase').carousel(0);
+			$('#bankSelectCase').carousel('dispose');
+			$('.carousel').carousel({
+  				interval: 9999000
+			})
+		},
+	});
+
+	$('#bankSelecter').on('show.bs.modal', function () {
+		$('#findBankNameInput').val('');
+		$('#BankNameBox').html('');
+		$('#findBankBranchNameInput').val('');
+		$('#BankBranchNameBox').html('');
+	});
+	$('#bankSelecter').on('shown.bs.modal', function () {
+		$('#findBankNameInput').focus();
+	});
+
+	function gotoNextIfCan(){
+		if(document.getElementById("BankNameBox").value.length!=0){
+			change_next_page();
+		}
+	}
+
+	function change_next_page(){
+		if(now_bank_page=='0'){
+			selected_bank_code=document.getElementById("BankNameBox").value;
+			document.getElementById("BankNameSelectedPreview").innerHTML=bank_data[selected_bank_code]['name']+' ('+selected_bank_code+')';
+
+			$.ajax({
+				type: 'GET',
+				url: '/js/zengin-js/source-data/data/branches/'+selected_bank_code+'.json',
+				data: {},
+				dataType:"JSON",
+				error: function(){
+				},
+				success: function(response){
+					branch_data=response;
+					findBranch='';
+
+					Object.keys(branch_data).forEach(function (key) {
+						findBranch+="<option value='"+key+"'>"+branch_data[key]['name']+" ("+key+")</option>";
+					});
+					document.getElementById("BankBranchNameBox").innerHTML=findBranch;
+
+					$('#bankSelectCase').carousel(1);
+					$('#findBankBranchNameInput').focus();
+					$('#bank_code_selected').html("完了");
+
+				},
+			});
+
+			now_bank_page='1';
+
+		}else{
+			selected_bank_siten_code=document.getElementById("BankBranchNameBox").value;
+			$('#bankSelecter').modal('hide');
+			$('#bank_name').val(bank_data[selected_bank_code]['name']);
+			$('#bank_jiten_name').val(branch_data[selected_bank_siten_code]['name']);
+			$('#bank_code').val(selected_bank_code);
+			$('#bank_jiten_code').val(selected_bank_siten_code);
+			$('#bank_code_selected').html("支店選択");
+			$('#bankSelectCase').carousel(0);
+
+			now_bank_page='0';
+		}
+	}
+
+
+
+	function findBankBranchName(va){
+		findBranch='';
+		Object.keys(branch_data).forEach(function (key) {
+			if(branch_data[key]['hira'].indexOf(va.toLowerCase())!=-1 || branch_data[key]['kana'].indexOf(va.toLowerCase())!=-1 || branch_data[key]['code'].indexOf(va.toLowerCase())!=-1 || branch_data[key]['name'].indexOf(va.toLowerCase())!=-1 || branch_data[key]['roma'].indexOf(va.toLowerCase())!=-1){
+				findBranch+="<option value='"+key+"'>"+branch_data[key]['name']+" ("+key+")</option>";
+			}
+		});
+		document.getElementById("BankBranchNameBox").innerHTML=findBranch;
+	}
+
+
+	function findBankName(va){
+		findBanker='';
+		Object.keys(bank_data).forEach(function (key) {
+			if(bank_data[key]['hira'].indexOf(va.toLowerCase())!=-1 || bank_data[key]['code'].indexOf(va.toLowerCase())!=-1 || bank_data[key]['kana'].indexOf(va.toLowerCase())!=-1 || bank_data[key]['name'].indexOf(va.toLowerCase())!=-1 || bank_data[key]['roma'].indexOf(va.toLowerCase())!=-1){
+				findBanker="<option value='"+key+"'>"+bank_data[key]['name']+" ("+key+")</option>"+findBanker;
+			}
+		});
+		document.getElementById("BankNameBox").innerHTML=findBanker;
+	}
+
+	function fixBankBranchCode(){
+		if(document.getElementById("BankBranchNameBox").value.length!=0){
+			$('#bank_code_selected').removeClass("disabled");
+			document.getElementById("bank_code_selected").disabled=false;
+		}else{
+			$('#bank_code_selected').addClass("disabled");
+			document.getElementById("bank_code_selected").disabled=true;
+		}
+	}
+
+	function fixBankCode(){
+		if(document.getElementById("BankNameBox").value.length!=0){
+			$('#bank_code_selected').removeClass("disabled");
+			document.getElementById("bank_code_selected").disabled=false;
+		}else{
+			$('#bank_code_selected').addClass("disabled");
+			document.getElementById("bank_code_selected").disabled=true;
+		}
+	}
+
+	function chk_form(f){
+
+		if(f.client_name.value.length<1){
+			alert('社名・名前を入力してください。');
+			f.client_name.focus();
+			return false;
+		}
+
+		if(confirm("登録します。よろしいですか？")){
+			f.submit();
+		}
+	}
+
+
+
+
+	function set_default_employeer_type(){
+		types_a=$('#client_type').val();
+		abt=types_a;
+		switch(abt){
+			case "B":
+				$('#employeer_number').attr('placeholder',"法人番号を（ー）無しで入力");
+				$('#employeer_name_kanji').removeClass('sr-only');
+				$('#employeer_name_kanji_sei').addClass('sr-only');
+				$('#employeer_name_kanji_mei').addClass('sr-only');
+				$('#employeer_name_kana').removeClass('sr-only');
+				$('#employeer_name_kana_sei').addClass('sr-only');
+				$('#employeer_name_kana_mei').addClass('sr-only');
+				$('#employeer_name_eng').removeClass('sr-only');
+				$('#employeer_name_eng_sei').addClass('sr-only');
+				$('#employeer_name_eng_mei').addClass('sr-only');
+
+				for(var i=1;i<=5;i++){
+					$('.corp_creater_'+i+'_case').css('display','inline-block');
+					$('.corp_creater_'+i+'_comm').css('display','inline-block');
+				}
+				for(var i=1;i<=5;i++){
+					$('.free_creater_'+i+'_case').css('display','none');
+					$('.free_creater_'+i+'_comm').css('display','none');
+				}
+			break;
+			case "F":
+				$('#employeer_number').attr('placeholder',"マイナンバー番号を（ー）無しで入力");
+				$('#employeer_name_kanji').addClass('sr-only');
+				$('#employeer_name_kanji_sei').removeClass('sr-only');
+				$('#employeer_name_kanji_mei').removeClass('sr-only');
+				$('#employeer_name_kana').addClass('sr-only');
+				$('#employeer_name_kana_sei').removeClass('sr-only');
+				$('#employeer_name_kana_mei').removeClass('sr-only');
+				$('#employeer_name_eng').addClass('sr-only');
+				$('#employeer_name_eng_sei').removeClass('sr-only');
+				$('#employeer_name_eng_mei').removeClass('sr-only');
+
+				for(var i=1;i<=5;i++){
+					$('.corp_creater_'+i+'_case').css('display','none');
+					$('.corp_creater_'+i+'_comm').css('display','none');
+				}
+				for(var i=1;i<=5;i++){
+					$('.free_creater_'+i+'_case').css('display','inline-block');
+					$('.free_creater_'+i+'_comm').css('display','inline-block');
+				}
+			break;
+			default:
+				$('#employeer_number').attr('placeholder',"法人番号を（ー）無しで入力");
+				$('#employeer_name_kanji').removeClass('sr-only');
+				$('#employeer_name_kanji_sei').addClass('sr-only');
+				$('#employeer_name_kanji_mei').addClass('sr-only');
+				$('#employeer_name_kana').removeClass('sr-only');
+				$('#employeer_name_kana_sei').addClass('sr-only');
+				$('#employeer_name_kana_mei').addClass('sr-only');
+				$('#employeer_name_eng').removeClass('sr-only');
+				$('#employeer_name_eng_sei').addClass('sr-only');
+				$('#employeer_name_eng_mei').addClass('sr-only');
+
+				for(var i=1;i<=5;i++){
+					$('.corp_creater_'+i+'_case').css('display','inline-block');
+					$('.corp_creater_'+i+'_comm').css('display','inline-block');
+				}
+				for(var i=1;i<=5;i++){
+					$('.free_creater_'+i+'_case').css('display','none');
+					$('.free_creater_'+i+'_comm').css('display','none');
+				}
+			break;
+		}
+	}
+	function zennkak_change(value){ 
+		var c = ['０','１','２','３','４','５','６','７','８','９','ー']; 
+		for (i=0;i<10;i++) value = value.replace(c[i],i); 
+		return value; 
+	} 
+	function cng_zipcode_jp(ids,types,user_type){
+		if(types==1){
+			if(ids.value.length==3){
+				run_next_inputs(ids,2);
+			}
+		}
+		if(types==2){
+			if(ids.value.length==4){
+				search_zipcode_jp(user_type);
+			}
+		}
+	}
+
+	function run_next_inputs(ids,levels){
+		var idxs=ids;
+		for(var i=0;i<levels;i++){
+			idxs=idxs.parentNode;
+		}
+		idxs=idxs.getElementsByTagName("input");
+		for(var i=0;i<idxs.length;i++){
+			if(idxs[i].name==ids.name){
+				idxsi=i;
+			}
+		}
+		if($(idxs[idxsi])){
+			$(idxs[idxsi+1]).focus();
+		}
+	}
+
+	function cng_pnumber(ids,types){
+		if(types==1){
+			if(ids.value.length==3){
+				run_next_inputs(ids,2);
+			}
+		}
+		if(types==2){
+			if(ids.value.length==4){
+				run_next_inputs(ids,2);
+			}
+		}
+		if(types==3){
+			if(ids.value.length==4){
+				run_next_inputs(ids,4);
+			}
+		}
+	}
+
+	function search_zipcode_jp(types,inserter){
+		var types_val='';
+		var zipcode=$('#employeer_zipcode_1').val()+''+$('#employeer_zipcode_2').val();
+		$.ajax({
+			type: 'POST',
+			url: '/order/api/search_zipcode_jp',
+			data: {
+				zipcode:zipcode,
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				data=response['return'];
+				if(data['ken']!='' && data['ken']!='undefined' && data['ken']!=undefined){
+					$('#employeer_address1').val(data['ken']+''+data['si']+''+data['machi']);
+					$('#employeer_address2').focus();
+				}else{
+					if(inserter=='manual'){
+						alert("郵便番号を入力してください。");
+						$('#employeer_zipcode_1').focus();
+					}
+				}
+			},
+		});
+	}
+
+	function set_dispatch_default(val){
+		if(val=='y'){
+			$('.corp_creater_5_case').css('display','inline-block');
+			$('.corp_creater_5_comm').css('display','inline-block');
+		}else{
+			$('.corp_creater_5_case').css('display','none');
+			$('.corp_creater_5_comm').css('display','none');
+		}
+	}
+
+</script>
+
+<?php if($this->data['client_type']!='' && $this->data['client_type_2']!=''):?>
+	<script type='text/javascript'>
+		<?php if($this->data['client_type']=='B' && $this->data['client_type_2']=='FREE'):?>
+			$('#client_type').val("F");
+			set_default_employeer_type();
+		<?php else:?>
+			$('#client_type').val("<?php echo $this->data['client_type']?>");
+			set_default_employeer_type();
+		<?php endif?>
+	</script>
+<?php endif?>
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

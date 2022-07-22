@@ -1,0 +1,25 @@
+<html>
+<head>
+	<style type='text/css'>
+	body,p,div,span,li {
+	    font-family: 'メイリオ',Meiryo,'ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','ＭＳ Ｐゴシック',sans-serif;
+	    color:black;
+	}
+	a,a:hover{color:black;}
+	</style>
+</head>
+<body>
+	<h2><?php echo $this->translate("Thank you.")?></h2>
+	<div style='padding:20px;border:1px solid #dddddd;font-size:10pt;'>
+		<?php echo $this->translate("登録したIDとパスワードをお知らせします。")?>
+		<br/><?php echo $this->translate("下記の番号がログインIDです。")?>
+		<br/><br/><b><?php echo $this->tel?></b>
+		<br/><br/><?php echo $this->translate("下の一時的なパスワードを使ってログインし、パスワードをすぐに変更してください。")?>
+		<br/><?php echo $this->translate("仮パスワードを発行し受けてもログインしていない場合は、従来のパスワードがそのまま維持されます。")?>
+		<br/>
+		<p style='font-weight:bold;'><?php echo $this->password?></p>
+	</div>
+
+
+</body>
+</html>

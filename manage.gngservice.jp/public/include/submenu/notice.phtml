@@ -1,0 +1,9 @@
+<div class='row' style='margin-top:20px;'>
+	<div class='col-12 col-lg-2'>
+		<div class="left-menu list-group">
+			<a class="list-group-item<?php if(strstr($_SERVER['REQUEST_URI'],"/notice/list") || strstr($_SERVER['REQUEST_URI'],"/notice/view")){ echo " active"; }?>" href='/notice/list'>お知らせ一覧</a>
+			<a class="list-group-item<?php if(strstr($_SERVER['REQUEST_URI'],"/notice/register")){ echo " active"; }?>" href='/notice/register'>お知らせ登録</a>
+		</div>
+	</div>
+	<div class='col-12 col-lg-10'>
+	

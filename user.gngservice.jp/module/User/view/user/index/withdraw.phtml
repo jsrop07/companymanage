@@ -1,0 +1,68 @@
+<div class='signin'>
+	<form class="form-horizontal" method='post' onsubmit='chk_form(this);return false;'>
+	<input type='hidden' name='act' value='withdraw'/>
+	<h3><?php echo $this->translate("Withdraw")?></h3>
+	<div class='bg-warning' style='padding:10px;'>
+		<?php if($this->userinfo['user_type']=='direct'):?>
+			<?php echo $this->translate("The Withdraw will proceed and enter your password.")?>
+		<?php else:?>
+			<?php echo $this->translate("If you click withdraw button at the bottom of the withdraw is complete.")?>
+		<?php endif?>
+	</div>
+	<?php
+		if($this->error!=''){
+			switch($this->error){
+				case"aleady_exists":$error=$this->translate("E-mail is already subscribed.");break;
+				case"normal_error":$error=$this->translate("There is an error in unknown. Please try again.");break;
+			}
+			echo "<p class='alert alert-danger' style='margin-top:20px;'>".$error."</p>";
+		}
+	?>
+	<?php if($this->userinfo['user_type']=='direct'):?>
+		<div class="form-group" style='margin-top:20px;'>
+			<label class="control-label col-sm-3" for="password"><?php echo $this->translate("Password")?></label>
+			<div class="col-sm-9">
+				<input type="password" class="form-control" maxlength='32' name='password' id="password" aria-describedby="password_status" placeholder='<?php echo $this->translate("Please enter a password")?>' onchange='chks("password",this);'>
+			</div>
+		</div>
+		<div class="form-group has-normal has-feedback">
+			<label class="control-label col-sm-3" for="password_confirm"><?php echo $this->translate("Confirm Password")?></label>
+			<div class="col-sm-9">
+				<input type="password" class="form-control" maxlength='32' id="password_confirm" aria-describedby="password_confirm_status" placeholder='<?php echo $this->translate("Retype password")?>' onchange='chks("password_confirm",this);'>
+			</div>
+		</div>
+	<?php endif?>
+	<p style='margin:20px;' class='text-center'>
+		<button tabindex='6' class='btn btn-danger btn-lg'><?php echo $this->translate("Withdraw")?></button>
+		<a tabindex='5' class='btn btn-default btn-lg' href="/user/myinfo"><?php echo $this->translate("Cancel")?></a>
+	</p>
+	</form>
+
+
+
+
+
+<script type='text/javascript'>
+
+
+function chk_form(f){
+
+	<?php if($this->userinfo['user_type']=='direct'):?>
+		if($('#password').val().length<1){
+			alert('<?php echo $this->translate("Please enter the password to 6 characters to 32 characters or less.")?>');
+			$('#password').focus();
+			return false;
+		}
+		if($('#password').val()!=$('#password_confirm').val()){
+			alert('<?php echo $this->translate("Please enter the correct password again.")?>');
+			$('#password_confirm').focus();
+			return false;
+		}
+	<?php endif?>
+	if(confirm("<?php echo $this->translate('Are you sure you want to proceed with the Withdraw Really?')?>")){
+		f.submit();
+	}
+
+}
+
+</script>

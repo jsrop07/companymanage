@@ -1,0 +1,64 @@
+<script type='text/javascript'>
+  /*
+  function statusChangeCallback(response) {
+    if (response.status === 'connected') {
+      fb_logout();
+    } else if (response.status === 'not_authorized') {
+      fb_logout();
+    }else{
+      next_logout();
+    }
+  }
+  function checkLoginState() {
+    FB.getLoginStatus(function(response) {
+      statusChangeCallback(response);
+    });
+  }
+  window.fbAsyncInit = function() {
+    FB.init({
+      appId      : '858674344221505',
+      cookie     : true,
+      xfbml      : true,
+      version    : 'v2.4'
+    });
+    FB.getLoginStatus(function(response) {
+      statusChangeCallback(response);
+    });
+  };
+  (function(d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id;
+    js.src = "//connect.facebook.net/en_US/sdk.js";
+    fjs.parentNode.insertBefore(js, fjs);
+  }(document, 'script', 'facebook-jssdk'));
+  function fb_logout(){
+    FB.logout(function(response){
+      next_logout();
+    });
+  }
+
+
+  function next_logout(){
+    $(document).ready(function(){
+      $.ajax({
+        type: 'POST',
+        url: 'http://twitter.com/logout',
+        data: {
+          authenticity_token:'',
+        },
+        dataType:"JSON",
+        error: function(){
+          location.href='/';
+        },
+        success: function(response){
+          location.href='/';
+        },
+      });
+    });
+  }
+  */
+</script>
+<!--<iframe src="https://accounts.google.com/Logout" style='width:0;height:0;display:none;'></iframe>-->
+<div style='margin-top:100px;margin-bottom:5px;text-align:center;'><?php echo $this->translate("ログアウトしています。")?>
+<script type='text/javascript'>setTimeout("location.href='/';",0);</script>

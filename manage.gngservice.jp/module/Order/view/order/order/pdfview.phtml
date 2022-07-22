@@ -1,0 +1,176 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1><?php echo $this->data['order_code']?> 注文書</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">受発注管理</li>
+    <li class="breadcrumb-item"><a href='/order'>注文一覧</a></li>
+    <li class="breadcrumb-item active"><?php echo $this->data['order_code']?></li>
+    <li class="breadcrumb-item active">注文書</li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+
+.form-control::-webkit-input-placeholder { color: #bbbbbb; }  /* WebKit, Blink, Edge */
+.form-control:-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 4 to 18 */
+.form-control::-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 19+ */
+.form-control:-ms-input-placeholder { color: #bbbbbb; }  /* Internet Explorer 10-11 */
+.form-control::-ms-input-placeholder { color: #bbbbbb; }  /* Microsoft Edge */
+
+dl{margin-bottom:0;padding-bottom:0;}
+.none_border{padding-bottom:0 !important;margin-bottom:0 !important;border:0 !important;}
+
+.defaultInfo{display:none;}
+</style>
+
+
+<form method='post'>
+<div class='card' style='margin-top:10px;'>
+	<div class='card-header'>
+		<div class='float-left'>パートナー情報</div>
+		<div class='float-right'>
+		</div>
+		<p class='clearfix'></p>
+	</div>
+	<div class='card-body'>
+		<dl class="row">
+			<dt class="col-sm-3">パートナー</dt>
+			<dd class="col-sm-9">
+				<?php echo $this->data['partner_name'];?>
+			</dd>
+			<?php if($this->data['client_type']=='B' && $this->data['client_type_2']!='FREE'):?>
+				<dt class="col-sm-3">承認担当者</dt>
+				<dd class="col-sm-9">
+					<?php echo $this->data['partner_member_name']; ?><span style='font-size:0.9em;'> 様</span> (<?php echo $this->data['partner_member_hp']; ?>)
+				</dd>
+			<?php endif?>
+			<dt class="col-sm-3" style='border-bottom:0;padding-bottom:0;margin-bottom:0;'>受信者メールアドレス</dt>
+			<dd class="col-sm-9" style='border-bottom:0;padding-bottom:0;margin-bottom:0;'>
+				<?php if($this->data['email_signature']=='n'):?>
+					<input type='text' name='receiver_email' readonly='readonly' class='form-control' value='<?php echo $this->data['partner_member_email']; ?>' onclick='alert("担当者のメールアドレスを修正する時は、\nパートナー情報から修正してください。");'/>
+				<?php else:?>
+					<?php echo $this->data['partner_member_email'];?>
+				<?php endif?>
+			</dd>
+		</dl>
+	</div>
+</div>
+<?php if($this->data['email_signature']=='n'):?>
+<div class='card' style='margin-top:10px;'>
+	<div class='card-header'>
+		<div class='float-left'>メール</div>
+		<div class='float-right'>
+		</div>
+		<p class='clearfix'></p>
+	</div>
+	<div class='card-body'>
+		<dl class="row">
+			<dt class="col-sm-3">送信者メールアドレス</dt>
+			<dd class="col-sm-9">
+				<input type='text' class='form-control' name='sender_email' id='sender_email' value='master@gngs.co.jp' placeholder='master@gngs.co.jp'/>
+			</dd>
+			<dt class="col-sm-3">タイトル</dt>
+			<dd class="col-sm-9">
+				<input type='text' class='form-control' name='email_title' id='email_title' value='「重要」株式会社ジエンジサービスからの注文書が届きました。' placeholder='メールタイトルを入力'/>
+			</dd>
+			<dt class="col-sm-3">内容</dt>
+			<dd class="col-sm-9">
+				<textarea name='email_contents' class='form-control' rows='15' id='email_contents' placeholder='メール内容を入力'><?php echo $this->data['partner_member_name']; ?>様
+
+お世話になっております。
+ジエンジサービスの　担当と申します。
+
+注文書を発行いたしました。
+以下のリンクをクリックしてください。
+http://<?php echo $this->config['server_domain']['client_domain']?>/order/orderview/<?php echo $this->data['email_link_security_key']?>
+
+
+よろしくお願い致します。
+</textarea>
+<span style='color:red;font-weight:bold;'>注文書URL：<a href='http://<?php echo $this->config['server_domain']['client_domain']?>/order/orderview/<?php echo $this->data['email_link_security_key']?>' target='_blank'>http://<?php echo $this->config['server_domain']['client_domain']?>/order/orderview/<?php echo $this->data['email_link_security_key']?></span></a>
+			</dd>
+<?php else:?>
+<div class='card' style='margin-top:10px;'>
+	<div class='card-header'>
+		<div class='float-left'>署名情報</div>
+		<div class='float-right'>
+		</div>
+		<p class='clearfix'></p>
+	</div>
+	<div class='card-body'>
+		<dl class="row">
+			<dt class="col-sm-3">署名日時</dt>
+			<dd class="col-sm-9">
+				<?php echo $this->data['email_signature_datetime']?>
+			</dd>
+			<dt class="col-sm-3">署名方法</dt>
+			<dd class="col-sm-9">
+				<?php switch($this->data['email_signature']){
+					case "t": echo "仮想印鑑（".$this->data['email_signature_text']."）"; break;
+					case "f": echo "印鑑イメージアップロード"; break;
+				}
+				?>
+			</dd>
+<?php endif?>
+			<dt class="col-sm-3" style='border-bottom:0;padding-bottom:0;margin-bottom:0;'>PDFファイル</dt>
+			<dd class="col-sm-9" style='border-bottom:0;padding-bottom:0;margin-bottom:0;'>
+				<iframe style='width:100%;height:1130px;' src='/order/orderpdf?idx=<?php echo $this->data['idx']?>'></iframe>
+			</dd>
+		</dl>
+	</div>
+</div>
+
+<?php if($this->data['email_signature']=='n'):?>
+<p style='clear:both;'></p>
+<div class='text-center'>
+	<button class='btn btn-danger' onclick='chk_submits();return false;'>メール送信</button>
+</div>
+</form>
+<?php endif?>
+
+<script type='text/javascript'>
+	function chk_submits(){
+		var forms=document.getElementsByTagName("form");
+		f=forms[1];
+		if(f.receiver_email.value.length==0){
+			alert("パートナー様の担当者情報がおかしいので送信できません。\nパートナー情報から担当者様のメールアドレス情報を修正してください。");
+			f.receiver_email.focus();
+			return false;
+		}
+		if(f.sender_email.value.length==0){
+			alert("メールアドレスを入力してください。");
+			f.sender_email.focus();
+			return false;
+		}
+		if(f.sender_email.value.length==0){
+			alert("メールのタイトルを入力してください。");
+			f.sender_email.focus();
+			return false;
+		}
+		if(f.email_contents.value.length==0){
+			alert("内容を入力してください。");
+			f.email_contents.focus();
+			return false;
+		}
+		if(f.email_contents.value.indexOf("<?php echo $this->config['server_domain']['client_domain']?>/order/orderview/<?php echo $this->data['email_link_security_key']?>")==-1){
+			alert("メール内容に注文書を確認できるリンクが無いです。送信できません。");
+			f.email_contents.focus();
+			return false;
+		}
+		if(confirm("送信します。よろしいですか？")){
+			f.submit();
+		}
+	}
+
+</script>
+
+
+<div style='margin-top:20px;' class='text-center'>
+	<a href='/order/contractview?idx=<?php echo $this->data['contract_idx']?>' class='btn btn-warning'>契約情報へ</a>
+	<button class='btn btn-secondary' onclick='history.go(-1);return false;'>戻る</button>
+</div>
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

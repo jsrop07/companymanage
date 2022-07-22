@@ -1,0 +1,140 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1><?php echo $this->data['project_name']?></h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">受発注管理</li>
+    <li class="breadcrumb-item"><a href='/order/contract'>受発注状況管理</a></li>
+    <?php if($this->data['project_name']!=''):?>
+	    <li class="breadcrumb-item active"><?php echo $this->data['project_name']?></li>
+	<?php endif?>
+		
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+
+.form-control::-webkit-input-placeholder { color: #bbbbbb; }  /* WebKit, Blink, Edge */
+.form-control:-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 4 to 18 */
+.form-control::-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 19+ */
+.form-control:-ms-input-placeholder { color: #bbbbbb; }  /* Internet Explorer 10-11 */
+.form-control::-ms-input-placeholder { color: #bbbbbb; }  /* Microsoft Edge */
+
+dl{margin-bottom:0;padding-bottom:0;}
+.none_border{padding-bottom:0 !important;margin-bottom:0 !important;border:0 !important;}
+
+.defaultInfo{display:none;}
+</style>
+
+
+	<div class='card' style='margin-top:10px;'>
+		<div class='card-header'>
+			<div class='float-left'>基本情報</div>
+			<div class='float-right'>
+				<a href='/order/contractwrite?idx=<?php echo $this->data['idx']?>' class='btn btn-danger btn-sm'>修正</a>
+			</div>
+			<p class='clearfix'></p>
+		</div>
+		<div class='card-body'>
+			<dl class="row">
+				<dt class="col-sm-3">パートナー</dt>
+				<dd class="col-sm-9">
+					<?php echo $this->data['client_name']?>
+				</dd>
+				<dt class="col-sm-3 none_border">プロジェクト</dt>
+				<dd class="col-sm-9 none_border">
+					<?php echo $this->data['project_name']?>
+				</dd>
+			</dl>
+		</div>
+	</div>
+
+	<div class='card' style='margin-top:10px;'>
+		<div class='card-header'>
+			<div class='float-left'>受発注状況</div>
+			<div class='float-right'>
+				
+			</div>
+			<p class='clearfix'></p>
+		</div>
+		<div class='card-body' style=''>
+			<dl class="row" id='status_box'>
+				<dt class="col-sm-3">見積書</dt>
+				<dd class="col-sm-9">
+					<?php if($this->data['status']=='not_started'):?>
+						<div style='float:left;'>まだ登録されていません。</div>
+							<div style='float:right;'><a href='/order/estimatewrite?contract_idx=<?php echo $this->data['idx']?>' class='btn btn-danger btn-sm'>見積書作成</a></div>
+							<p class='clearfix'></p>
+					<?php endif?>
+					<?php if($this->data['status']=='estimate_registered'):?>
+						<?php foreach($this->estimatelist as $e):?>
+							<div style='float:left;'>登録済み</div>
+							<div style='float:right;'><a href='/order/estimateview?idx=<?php echo $e['idx']?>' class='btn btn-warning btn-sm'>詳細</a> <a href='/order/estimatewrite?idx=<?php echo $e['idx']?>' class='btn btn-secondary btn-sm'>修正</a> <a href='/order/estimatepdfview?idx=<?php echo $e['idx']?>' class='btn btn-danger btn-sm'>PDF&メール送信</a></div>
+							<p class='clearfix'></p>
+						<?php endforeach?>
+					<?php endif?>
+					<?php if($this->data['status']=='estimate_mail_sended'):?>
+						<?php foreach($this->estimatelist as $e):?>
+							<div style='float:left;'>登録済み（メール送信完了、 <?php echo $e['email_sended_date']?>）</div>
+							<div style='float:right;'><a href='/order/estimateview?idx=<?php echo $e['idx']?>' class='btn btn-warning btn-sm'>詳細</a> <a href='/order/estimatewrite?idx=<?php echo $e['idx']?>' class='btn btn-secondary btn-sm'>修正</a> <a href='/order/estimatepdfview?idx=<?php echo $e['idx']?>' class='btn btn-danger btn-sm'>PDF&メール送信</a></div>
+							<p class='clearfix'></p>
+						<?php endforeach?>
+					<?php endif?>
+					<?php if($this->data['status']=='estimate_signed' || $this->data['status_num']>=10):?>
+						<?php foreach($this->estimatelist as $e):?>
+							<div style='float:left;'>署名完了 (<?php echo $e['email_signature_datetime']?>)</div>
+							<div style='float:right;'><a href='/order/estimatepdfview?idx=<?php echo $e['idx']?>' class='btn btn-secondary btn-sm'>完了内容確認</a></div>
+							<p class='clearfix'></p>
+						<?php endforeach?>
+					<?php endif?>
+				</dd>
+				<?php if($this->data['status_num']>=10):?>
+					<dt class="col-sm-3">注文書</dt>
+					<dd class="col-sm-9">
+						<?php if($this->data['status']=='estimate_signed'):?>
+							<div style='float:left;'>まだ登録されていません。</div>
+							<div style='float:right;'><a href='/order/orderwrite?contract_idx=<?php echo $this->data['idx']?>' class='btn btn-danger btn-sm'>注文書作成</a></div>
+							<p class='clearfix'></p>
+						<?php endif?>
+						<?php if($this->data['status']=='order_registered'):?>
+							<?php foreach($this->orderlist as $e):?>
+								<div style='float:left;'>登録済み</div>
+							<div style='float:right;'><a href='/order/orderview?idx=<?php echo $e['idx']?>' class='btn btn-warning btn-sm'>詳細</a> <a href='/order/orderwrite?idx=<?php echo $e['idx']?>' class='btn btn-secondary btn-sm'>修正</a> <a href='/order/orderpdfview?idx=<?php echo $e['idx']?>' class='btn btn-danger btn-sm'>PDF&メール送信</a></div>
+							<p class='clearfix'></p>
+							<?php endforeach?>
+						<?php endif?>
+						<?php if($this->data['status']=='order_mail_sended'):?>
+							<?php foreach($this->orderlist as $e):?>
+								<div style='float:left;'>登録済み（メール送信完了、 <?php echo $e['email_sended_date']?>）</div>
+							<div style='float:right;'><a href='/order/orderview?idx=<?php echo $e['idx']?>' class='btn btn-warning btn-sm'>詳細</a> <a href='/order/orderwrite?idx=<?php echo $e['idx']?>' class='btn btn-secondary btn-sm'>修正</a> <a href='/order/orderpdfview?idx=<?php echo $e['idx']?>' class='btn btn-danger btn-sm'>PDF&メール再送信</a></div>
+							<p class='clearfix'></p>
+							<?php endforeach?>
+						<?php endif?>
+						<?php if($this->data['status']=='order_signed'):?>
+							<?php foreach($this->orderlist as $e):?>
+								<div style='float:left;'>署名完了 (<?php echo $e['email_signature_datetime']?>)</div>
+							<div style='float:right;'><a href='/order/orderpdfview?idx=<?php echo $e['idx']?>' class='btn btn-secondary btn-sm'>完了内容確認</a></div>
+							<p class='clearfix'></p>
+							<?php endforeach?>
+						<?php endif?>
+					</dd>
+				<?php endif?>
+			</dl>
+		</div>
+	</div>
+	<script type='text/javascript'>
+		var x=document.getElementById("status_box").getElementsByTagName("dt");
+		x[x.length-1].className='col-sm-3 none_border';
+		var x=document.getElementById("status_box").getElementsByTagName("dd");
+		x[x.length-1].className='col-sm-9 none_border';
+	</script>
+
+	<p style='text-align:center;margin-top:20px;'>
+		<a href='/order/contract' class='btn btn-secondary'>リストへ</a>
+	</p>
+
+</form>
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

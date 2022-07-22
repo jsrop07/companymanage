@@ -1,0 +1,222 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1><?php echo $this->data['estimate_code']?> 見積書</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">受発注管理</li>
+    <li class="breadcrumb-item"><a href='/order'>注文一覧</a></li>
+    <li class="breadcrumb-item active"><?php echo $this->data['estimate_code']?></li>
+    <li class="breadcrumb-item active">見積書</li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+
+.form-control::-webkit-input-placeholder { color: #bbbbbb; }  /* WebKit, Blink, Edge */
+.form-control:-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 4 to 18 */
+.form-control::-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 19+ */
+.form-control:-ms-input-placeholder { color: #bbbbbb; }  /* Internet Explorer 10-11 */
+.form-control::-ms-input-placeholder { color: #bbbbbb; }  /* Microsoft Edge */
+
+dl{margin-bottom:0;padding-bottom:0;}
+.none_border{padding-bottom:0 !important;margin-bottom:0 !important;border:0 !important;}
+
+.defaultInfo{display:none;}
+</style>
+
+<?php
+
+	$employeer_tel=explode("-",$this->data['employeer_tel']);
+	$employeer_fax=explode("-",$this->data['employeer_fax']);
+	$zipcode=explode("-",$this->data['employeer_zipcode']);
+
+
+?>
+
+
+<div class='card' style='margin-top:10px;'>
+	<div class='card-header'>
+		<div class='float-left'>基本情報</div>
+		<div class='float-right'>
+		</div>
+		<p class='clearfix'></p>
+	</div>
+	<div class='card-body'>
+		<dl class="row">
+			<dt class="col-sm-3">発行日</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['estimate_date']!=''){ echo $this->data['estimate_date']; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+			<dt class="col-sm-3">見積番号</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['estimate_code']!=''){ echo $this->data['estimate_code']; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+			<dt class="col-sm-3">有効期限</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['expire_date']!=''){ echo $this->data['expire_date']; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+
+			<dt class="col-sm-3" style='border-bottom:0;padding-bottom:0;margin-bottom:0;'>見積書状態</dt>
+			<dd class="col-sm-9" style='border-bottom:0;padding-bottom:0;margin-bottom:0;'>
+				<?php switch($this->data['estimate_status']){
+						case "registered": echo "<span style='color:green;font-weight:bold;'>作成済み（作成のみ）</span>"; break;
+						case "mail_sended": echo "<span style='color:green;font-weight:bold;'>登録済み（メール送信済み）</SPAN>"; break;
+						case "signed_signature": echo "<span style='color:red;font-weight:bold;'>署名完了</SPAN>"; break;
+					}?>
+			</dd>
+		</dl>
+	</div>
+</div>
+
+
+<div class='card' style='margin-top:10px;'>
+	<div class='card-header'>
+		<div class='float-left'>見積情報</div>
+		<div class='float-right'>
+		</div>
+		<p class='clearfix'></p>
+	</div>
+	<div class='card-body'>
+		<dl class="row">
+			<dt class="col-sm-3">業務</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['order_name']!=''){ echo $this->data['order_name']; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+			<dt class="col-sm-3">作業従事者</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['order_worker']!=''){ echo $this->data['order_worker']; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+			<dt class="col-sm-3">作業期間</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['start_date']!='' || $this->data['start_date']!=''){ echo $this->data['start_date']." ~ ".$this->data['end_date']; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+			<dt class="col-sm-3">作業場所</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['work_space']!=''){ echo $this->data['work_space']; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+			<dt class="col-sm-3">成果物</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['work_result']!=''){ echo $this->data['work_result']; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+			<dt class="col-sm-3">貸与物等</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['work_use_tool']!=''){ echo nl2br($this->data['work_use_tool']); }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+
+			<dt class="col-sm-3">単価</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['default_price']!=''){ echo number_format($this->data['default_price'])."円"; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+
+			<dt class="col-sm-3">超過時間・単価</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['deduction_time']!=''){ echo number_format($this->data['deduction_time'])."時間"; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+				・
+				<?php if($this->data['deduction_price']!=''){ echo number_format($this->data['deduction_price'])."円"; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+
+			<dt class="col-sm-3">控除時間・単価</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['excess_time']!=''){ echo number_format($this->data['excess_time'])."時間"; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+				・
+				<?php if($this->data['excess_price']!=''){ echo number_format($this->data['excess_price'])."円"; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+
+			<dt class="col-sm-3">時間単位</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['minutes_level']!=''){ echo number_format($this->data['minutes_level'])."分"; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+
+			<dt class="col-sm-3">支払方法</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['payment_method']!=''){ echo $this->data['payment_method']; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+			<dt class="col-sm-3">その他条件</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['option_commute_type']!=''){ echo "交通費<span style='color:red;'>".$this->data['option_commute_type']."</span>"; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+					<?php if($this->data['option_commute_comment']!=''){ echo "備考:<span style='color:red;'>".$this->data['option_commute_comment']."</span>"; }else{ echo "備考:<span style='color:gray;'>未登録</span>"; }?>
+				<br/>
+				<?php if($this->data['option_trip_commute_type']!=''){ echo "出張費(交通費)<span style='color:red;'>".$this->data['option_trip_commute_type']."</span>"; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+					<?php if($this->data['option_trip_commute_comment']!=''){ echo "備考:<span style='color:red;'>".$this->data['option_trip_commute_comment']."</span>"; }else{ echo "備考:<span style='color:gray;'>未登録</span>"; }?>
+				<br/>
+				<?php if($this->data['option_trip_hotel_type']!=''){ echo "出張費(宿泊費)<span style='color:red;'>".$this->data['option_trip_hotel_type']."</span>"; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+					<?php if($this->data['option_trip_hotel_comment']!=''){ echo "備考:<span style='color:red;'>".$this->data['option_trip_hotel_comment']."</span>"; }else{ echo "備考:<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+			<dt class="col-sm-3" style='border-bottom:0;padding-bottom:0;margin-bottom:0;'>特記事項</dt>
+			<dd class="col-sm-9" style='border-bottom:0;padding-bottom:0;margin-bottom:0;'>
+				<?php if($this->data['order_remarks']!=''){ echo $this->data['order_remarks']; }else{ echo "<span style='color:gray;'>未登録</span>"; }?>
+			</dd>
+
+		</dl>
+	</div>
+</div>
+
+<?php
+$en=explode("_!_",$this->data['engineer_name']);
+$eds=explode("_!_",$this->data['engineer_date_start']);
+$ede=explode("_!_",$this->data['engineer_date_end']);
+$epr=explode("_!_",$this->data['engineer_price']);
+$epe=explode("_!_",$this->data['engineer_percent']);
+$etp=explode("_!_",$this->data['engineer_total_price']);
+
+?>
+<div class='card' style='margin-top:10px;'>
+	<div class='card-header'>
+		<div class='float-left'>技術者情報</div>
+		<div class='float-right'>
+		</div>
+		<p class='clearfix'></p>
+	</div>
+	<div class='card-body' style='margin-bottom:0;padding-bottom:0;'>
+		<table class='table'>
+			<tr class='text-center'>
+				<th>技術者氏名</th>
+				<th>作業期間</th>
+				<th style='width:150px;'>月単価</th>
+				<th style='width:130px;'>人月</th>
+				<th style='width:150px;'>合計金額</th>
+			</tr>
+			<?php
+			$ttp=0;
+			for($i=0;$i<10;$i++):?>
+				<tr  class='text-center' <?php if($en[$i]==''):
+						?>style='display:none;'<?php
+					endif?>>
+					<td><?php echo $en[$i];?></td>
+					<td><?php echo $eds[$i]." ~ ".$ede[$i];?></td>
+					<td><?php echo number_format($epr[$i])?>円</td>
+					<td><?php echo $epe[$i]?></td>
+					<td><?php echo number_format($etp[$i])?>円</td>
+				</tr>
+			<?php $ttp+=intval($etp[$i]); endfor?>
+			<tr class='text-center'>
+				<td colspan='3'></td>
+				<td>小計</td>
+				<td colspan='2'><?php echo number_format($ttp)?>円</td>
+			</tr>
+			<tr class='text-center'>
+				<td colspan='3'></td>
+				<td>消費税</td>
+				<td colspan='2'><?php echo number_format($ttp/10)?>円</td>
+			</tr>
+			<tr class='text-center'>
+				<td colspan='3'></td>
+				<td>合計(委託料)</td>
+				<td colspan='2'><?php echo number_format($ttp/10+$ttp)?>円</td>
+			</tr>
+		</table>
+
+	</div>
+</div>
+
+<div style='margin-top:20px;' class='text-center'>
+	<?php if($this->data['email_signature']=='n'):?>
+		<a href='/order/estimatepdfview?idx=<?php echo $this->data['idx']?>' class='btn btn-warning'>メール送信</a>
+		<a href='/order/estimatewrite?idx=<?php echo $this->data['idx']?>' class='btn btn-danger'>修正</a>
+	<?php endif?>
+	<a href='/order/contractview?idx=<?php echo $this->data['contract_idx']?>' class='btn btn-secondary'>契約情報へ</a>
+</div>
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

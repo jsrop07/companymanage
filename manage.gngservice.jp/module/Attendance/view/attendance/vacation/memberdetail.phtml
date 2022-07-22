@@ -1,0 +1,154 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/attendance.phtml';?>
+<?php
+$yobi = array("日","月","火","水","木","金","土");
+?>
+
+<div>
+	<h1 style='float:left;'><?php echo $this->data['employee_name_kanji_1']?> <?php echo $this->data['employee_name_kanji_2']?>（<?php echo $this->data['employee_name_kana_1']?> <?php echo $this->data['employee_name_kana_2']?>）</h1>
+	<p class='clearfix'></p>
+</div>
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css"/>
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);'/>
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>'/>
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
+    <li class="breadcrumb-item"><a href='/vacation'>休暇管理</a></li>
+    <li class="breadcrumb-item"><a href='/vacation/member'>休暇一覧（人）</a></li>
+    <li class="breadcrumb-item active"><a href='/vacation/memberdetail?employee_idx=<?php echo $this->data['employee_idx']?>'><?php echo $this->data['employee_name_kanji_1']?> <?php echo $this->data['employee_name_kanji_2']?></a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+</style>
+
+
+<div class='list' style='margin-top:10px;'>
+
+<div class='card'>
+	<div class='card-header'>休暇情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'>有休（前年度）</label>
+			<div class='col-sm-9'><?php echo ($this->data['holidays_prevyear_used']=='')?0:$this->data['holidays_prevyear_used']?>日 / <?php echo number_format($this->data['holidays_prevyear'])?>日</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>有休（今年度）</label>
+			<div class='col-sm-9'><?php echo ($this->data['holidays_used'])?>日 / <?php echo number_format($this->data['holidays'])?>日</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>夏季休暇</label>
+			<div class='col-sm-9'> <?php echo ($this->data['holidays_summer_used'])?>日 / <?php echo number_format($this->data['holidays_summer'])?>日
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='card' style='margin-top:20px;'>
+	<table class='table table-hover table-sm'>
+		<tr class='thead-dark'>
+			<th class='text-center' style='width:120px;'>日付</th>
+			<th class='text-center' style='width:200px;'>区分</th>
+			<th>理由</th>
+			<th class='text-center' style='width:150px;'>有休利用</th>
+		</tr>
+		<?php foreach($this->data['holidays_history'] as $l):?>
+			<tr>
+				<td class='text-center'><?php echo date("Y-m-d",strtotime($l['wdate']))?></td>
+				<td class='text-center'>
+					<?php if(strstr($l['reason_type'],"HOLIDAY")):?>有休付与<?php endif?>
+					<?php if(strstr($l['reason_type'],"99")):?>無休<?php endif?>
+					<?php if(strstr($l['reason_type'],"10")):?>有給休暇（一日）<?php endif?>
+					<?php if(strstr($l['reason_type'],"11")):?>有給休暇（午前）<?php endif?>
+					<?php if(strstr($l['reason_type'],"12")):?>有給休暇（午後）<?php endif?>
+				</td>
+				<td><?php if($l['reason']==''){ echo "<span style='color:gray'>未登録</span>";}else{ echo $l['reason']; }?></td>
+				<td class='text-center'><?php if($l['pm']=='plus'){echo "<span style='color:red;'>+";}else if($l['pm']=='minus'){echo "<span style='color:minus;'>-";}?><?php if($l['pm']!='zero'){ echo $l['amount']; }else{ echo "-"; }?></span></td>
+			</tr>
+		<?php endforeach?>
+	</table>
+</div>
+
+
+
+<p class='text-center' style='margin-top:10px;'>
+	<a href='/vacation/member' class='btn btn-danger'>戻る</a>
+</p>
+<script>
+$(function(){
+	$('#viewdate').datetimepicker({
+		format:'Y-m',
+		value:'<?php echo $this->dates?>',
+		onShow:function( ct ){
+			this.setOptions({
+				maxDate:$('#maxdate').val()?$('#maxdate').val():false
+			}),
+			setTimeout(function() {
+				$('.xdsoft_datetimepicker').css({
+				    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
+				    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
+				});
+				$('.xdsoft_calendar').css({'display':'none'});
+//				console.log(getRealOffsetTop(document.getElementById("datepickerview"))+'px'+' '+getRealOffsetLeft(document.getElementById("datepickerview"))+'px');
+				$('.xdsoft_datetimepicker').css({
+					'visibility' : 'visible'
+				});
+			}, 100);
+		},
+		onChangeMonth: function ( ct ) {
+			if((ct.getMonth()+1)<10){
+				act='0'+(ct.getMonth()+1);
+			}else{
+				act=(ct.getMonth()+1);
+			}
+			val=ct.getFullYear()+'-'+act;
+			change_location(val);
+		},
+		onClose: function () {
+			$('.xdsoft_datetimepicker').css({
+				'visibility' : 'hidden'
+			});
+		},
+		timepicker:false
+	});
+	$('.xdsoft_datetimepicker').css({
+		'visibility' : 'hidden'
+	});
+	$.datetimepicker.setLocale('ja');
+});
+
+ function getRealOffsetTop(el){
+  return el ? el.offsetTop + getRealOffsetTop(el.offsetParent) : 0;
+ }
+ function getRealOffsetLeft(el){
+  return el ? el.offsetLeft + getRealOffsetLeft(el.offsetParent) : 0;
+ }
+ function change_location(val){
+ 	va=val.split(' ');
+ 	va2=va[0].split('-');
+ 	showon();
+ 	location.href='/vacation/month?dates='+va2[0]+'-'+va2[1]+'&sort=<?php echo $this->sort?>'+'&search_key=<?php echo $this->search_key?>';
+ }
+ function change_sort(val){
+ 	showon();
+ 	location.href='/vacation/month?dates=<?php echo $this->dates?>&sort='+val+'&search_key=<?php echo $this->search_key?>';
+ }
+ function search_start(val){
+ 	showon();
+ 	location.href='/vacation/month?dates=<?php echo $this->dates?>&sort=<?php echo $this->sort?>&search_key='+val;
+ }
+ function check_enter(e){
+	if ( e.keyCode == 13 || ( e.keyCode === 13 && (e.shiftKey === true || e.ctrlKey === true || e.altKey === true) )) {
+		search_start($("#search_key").val());
+	}
+ }
+</script>
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

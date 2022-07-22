@@ -1,0 +1,115 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1>
+	<?php if($this->clientdata['idx']!=''):?>
+	    <?php echo $this->clientdata['client_name']?>様のプロジェクト一覧
+	<?php else:?>
+		プロジェクト一覧
+    <?php endif?>
+</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">受発注管理</li>
+    <li class="breadcrumb-item active"><a href='/order/project'>プロジェクト一覧</a></li>
+    <?php if($this->clientdata['idx']!=''):?>
+	    <li class="breadcrumb-item active"><a href='/order/project?client_idx=<?php echo $this->clientdata['idx']?>'><?php echo $this->clientdata['client_name']?>様のプロジェクト一覧</a></li>
+    <?php endif?>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+</style>
+
+<script type='text/javascript'>
+function change_sort(val){
+	location.href='/order/project?type='+val+'&search_key=<?php echo $this->search_key?>';
+}
+</script>
+
+
+<div class='list'>
+	<div style='position:relative;float:right;z-index:5;'>
+		現状
+		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort' onchange='change_sort(this.value);'>
+			<option value=''>全て</option>
+			<option value='ready'>未着手</option>
+			<option value='running'>進行中</option>
+			<option value='end'>終了</option>
+		</select>
+	</div>
+	<?php if($this->type!=''):?>
+		<script type='text/javascript'>
+			document.getElementById("page_sort").value='<?php echo $this->type?>';
+		</script>
+	<?php endif?>
+	<p class='clearfix'></p>
+
+	<table class='table table-bordered table-hover table-sm'>
+		<tr class='thead-dark text-center'>
+			<th class='' style='max-width:;'>プロジェクトコード</th>
+			<th class='text-left' style='max-width:;'>プロジェクト名</th>
+			<th class='' style='max-width:;'>契約者</th>
+			<th style='max-width:;'>区分</th>
+			<th style='max-width:;'>期間</th>
+			<th style='max-width:;'>現状</th>
+			<th style='max-width:;'>登録日</th>
+		</tr>
+		<?php if(sizeof($this->projectlist)>0):
+			foreach($this->projectlist as $l):?>
+				<tr class='text-center'>
+					<td><a href='/order/projectview?idx=<?php echo $l['idx']?>'><?php echo $l['project_code']?></a></td>
+					<td class='text-left'><?php echo $l['client_name']?></td>
+					<td class=''><?php echo $l['project_name']?></td>
+					<td><?php switch($l['project_type']){
+						case "D":echo "派遣契約";break;
+						case "G":echo "準委託";break;
+						case "L":echo "一括契約";break;
+					}?></td>
+					<td><?php echo $l['start_date']?>~<?php echo $l['end_date']?></td>
+					<td><a href='/order/contract?project_idx=<?php echo $l['idx']?>'><?php
+						if($l['start_date']==''){
+							echo "<span style='color:red;font-weight:bold;'>未着手</span>";
+						}
+						if($l['start_date']!='' && (strtotime($l['start_date'])<=time() && ($l['end_date']=='' || strtotime($l['end_date'])>=time()))){
+							echo "<span style='color:green;font-weight:bold;'>進行中</span>";
+						}
+						if($l['end_date']!='' && strtotime($l['end_date'])<time()){
+							echo "<span style='color:gray;font-weight:bold;'>終了</span>";
+						}
+					?></a></td>
+					<td><?php echo date("Y-m-d",strtotime($l['wdate']))?></td>
+				</tr>
+		<?php endforeach;
+		else:?>
+			<tr>
+				<td colspan='7' class='text-center'>データがありません。</td>
+			</tr>
+		<?php endif; ?>
+	</table>
+	<div class='text-right'>
+		<a href='/order/projectwrite' class='btn btn-warning'>登録</a>
+	</div>
+</div>
+
+<div class='text-center'>
+	<?php
+	echo $this->paginationControl(
+		$this->projectlist,
+		'sliding',
+		array('layout/pagination', 'Notice'),
+		array('url' => "/order/project?type=".$this->type."&search_key=".$this->search_key)
+	);
+	?>
+</div>
+
+
+
+
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

@@ -1,0 +1,10 @@
+<div class='row' style='margin-top:20px;'>
+	<div class='col-12 col-lg-2'>
+		<div class="left-menu list-group">
+			<a class="list-group-item<?php if(strstr($_SERVER['REQUEST_URI'],"/system/consent")){ echo " active"; }?>" href='/system/consent'>承認管理</a>
+			<a class="list-group-item<?php if(strstr($_SERVER['REQUEST_URI'],"/application/job") || $_SERVER['REQUEST_URI']=="/application"){ echo " active"; }?>" href='/application/job'>在職証明書発行管理</a>
+			<a class="list-group-item<?php if(strstr($_SERVER['REQUEST_URI'],"/application/tax")){ echo " active"; }?>" href='/application/tax'>源泉徴収票発行管理</a>
+		</div>
+	</div>
+	<div class='col-12 col-lg-10'>
+	

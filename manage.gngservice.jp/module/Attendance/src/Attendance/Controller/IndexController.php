@@ -1,0 +1,1415 @@
+<?php
+namespace Attendance\Controller;
+
+use Zend\Mvc\Controller\Plugin\Layout;
+use Zend\Mvc\Controller\AbstractActionController;
+use Attendance\Model;
+use Zend\Mvc\MvcEvent;
+use Zend\View\Model\ViewModel;
+use Zend\View\Model\JsonModel;
+
+use Zend\Mail;
+use Zend\Mime\Message as MimeMessage;
+use Zend\Mime\Part as MimePart;
+use Zend\Mail\Transport\Smtp as SmtpTransport;
+use Zend\Mail\Transport\SmtpOptions;
+
+use Dompdf\Dompdf;
+
+
+class IndexController extends AbstractActionController
+{
+	public function loginCheck(){
+		if($_SESSION['userInfo']['user_email']==''){
+			$this->redirect()->toUrl("/user/loginstart?rurl=".$_SERVER['REQUEST_URI']);
+		}
+	}
+
+    public function chkOperationTeam(){
+        if($_SERVER['HTTP_HOST']=='manage.gngservice.jp'){
+            $tbl=$this->getServiceLocator()->get('AttendanceTable');
+            $chk=$tbl->getOperationInfo();
+            if($_SESSION['userInfo']['user_email']=='drapiece@gngs.co.jp'){
+                $chk='ok';
+            }
+            if($chk=='ok'){
+            }else{
+                header("Content-Type: text/html; charset=UTF-8");
+                echo "<script type='text/javascript'>alert('権限がありません。\\n技術支援チームに問い合わせしてください。');history.go(-1);</script>";
+                exit;
+            }
+        }
+    }
+
+	public function indexAction(){
+
+		$this->redirect()->toUrl("/attendance/log_daily");
+
+	}
+
+    public function applicationAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $vm->setTemplate("application/index");
+        return $vm;
+    }
+
+    public function setreceiptstatusAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('AttendanceTable');
+        if($tbl->setReceiptStatus($p)){
+
+            //社員に発行お知らせメール送信
+            $params['idx']=$p['idx'];
+            $userdata=$tbl->getReceiptAPI($params);
+            //社員に発行お知らせをプッシュ通知
+            $pushtbl=$this->getServiceLocator()->get('Batch\Model\PushTable');
+            $params['token']=$userdata['token'];
+            if($p['paid_status']=='3'){
+                $params['title']='領収書の処理が完了されました。';
+                $params['body']='アプリから確認してください。';
+                $params['push_type']='receipt';
+                $params['push_idx']=$p['idx'];
+                $params['debug']=false;
+                $params['push_table']=$pushtbl;
+                $params['company_mail']=$userdata['company_mail'];
+                $push_result=\Batch\Controller\IndexController::send_gcm_notify($params);
+                // exit;
+            }
+            header("Content-Type: text/html; charset=UTF-8");
+            echo "<script type='text/javascript'>alert('更新しました。');location.href='/benefits/others';</script>";
+            exit;
+        }
+        return $vm;
+    }
+
+
+
+
+    public function setapplicationstatusAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('AttendanceTable');
+
+
+        if($tbl->setapplicationstatus($p)){
+            if($p['kubun']=='1'){ $wheres="job"; }
+            if($p['kubun']=='2'){ $wheres="tax"; }
+            header("Content-Type: text/html; charset=UTF-8");
+            echo "<script type='text/javascript'>alert('更新しました。');location.href='/application/".$wheres."';</script>";
+            exit;
+        }
+        return $vm;
+    }
+
+    public function jobAction(){
+        //権限確認
+        $this->chkOperationTeam();
+
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('AttendanceTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $params['sort']=$q['sort'];
+        $params['datatype']=$q['datatype'];
+        $params['employee_idx']=$q['employee_idx'];
+        $params['kubun']=1;
+        $params['employee_search']=$q['employee_search'];
+        $vm->list=$tbl->getApplicationList($params);
+        $vm->list->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+        $vm->list->setItemCountPerPage(30);
+
+        $vm->sort=$this->params()->fromQuery("sort");
+        $vm->datatype=$this->params()->fromQuery("datatype");
+        $vm->employee_idx=$this->params()->fromQuery("employee_idx");
+        $vm->employee_search=$this->params()->fromQuery("employee_search");
+        $vm->kubun=1;
+        if($q['employee_idx']!=''){
+            $vm->employee_name=$restbl->getEmployeeInfoSimple($q['employee_idx']);
+        }
+        $vm->setTemplate("application/job.phtml");
+        return $vm;
+    }
+
+    public function jobwriteAction(){
+        //権限確認
+        $this->chkOperationTeam();
+
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('AttendanceTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $params['idx']=$q['idx'];
+        $vm->data=$tbl->getApplication($params);
+        $vm->idx=$params['idx'];
+        $html=file_get_contents($_SERVER['DOCUMENT_ROOT'].'/../module/Attendance/view/application/job_application.html');
+        $vm->htmls=$html;
+        $vm->setTemplate("application/jobwrite.phtml");
+        return $vm;
+    }
+    public function jobhistoryAction(){
+        //権限確認
+        $this->chkOperationTeam();
+
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('AttendanceTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $params['idx']=$q['idx'];
+        $vm->data=$tbl->getApplication($params);
+        $vm->history=$tbl->getapplicationhistory($q['idx']);
+        $vm->idx=$params['idx'];
+        $vm->setTemplate("application/jobhistory.phtml");
+        return $vm;
+    }
+    public function jobinsertAction(){
+        //権限確認
+        $this->chkOperationTeam();
+
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('AttendanceTable');
+        $html=file_get_contents($_SERVER['DOCUMENT_ROOT'].'/../module/Attendance/view/application/job_application.html');
+
+        $html=str_replace("{{member_name}}",$p['employee_name_kanji']."（".$p['employee_name_eng']."）",$html);
+        $html=str_replace("{{member_address}}","〒".$p['postal_code'].'<br/>'.$p['address'],$html);
+        $html=str_replace("{{gender}}",$p['gender'],$html);
+        $html=str_replace("{{birth}}",$p['birthday'],$html);
+        $html=str_replace("{{depart_name}}",$p['depart_name'],$html);
+        $html=str_replace("{{position}}",$p['position'],$html);
+        $html=str_replace("{{company_name}}",$p['company_name'],$html);
+        $html=str_replace("{{company_address}}",$p['corp_address_1'].'<br/>'.$p['corp_address_2'],$html);
+        $html=str_replace("{{tantou}}",$p['position_workinfo'],$html);
+        $html=str_replace("{{hiredate}}",$p['hire_date'],$html);
+        $html=str_replace("{{workdate}}",$p['workdate'],$html);
+        $html=str_replace("{{worktime}}",$p['worktime'],$html);
+        $html=str_replace("{{comment}}",$p['comment'],$html);
+        $html=str_replace("{{execute_date}}",$p['execute_date'],$html);
+        $html=str_replace("{{corp_address_3}}",$p['corp_address_3'],$html);
+        $html=str_replace("{{corp_address_4}}",$p['corp_address_4'],$html);
+        $html=str_replace("{{corp_executer_1}}",$p['corp_executer_1'],$html);
+        $html=str_replace("{{corp_executer_2}}",$p['corp_executer_2'],$html);
+        $html=str_replace("{{worktype_1}}",$p['worktype_1'],$html);
+        $html=str_replace("{{worktype_2}}",$p['worktype_2'],$html);
+
+        $adata=file_get_contents($_SERVER['DOCUMENT_ROOT'].'/../module/Attendance/view/application/innshuu.png');
+        $image_data = 'data:image/png'.';base64,' . base64_encode($adata);
+        $html=str_replace("{{innshuu}}","<img style='width:70px;' src='".$image_data."'/>",$html);
+
+        //　PDF 生成
+        $filename="在職証明書_".$p['employee_name_kanji'].".pdf";
+
+        $dompdf = new Dompdf();
+        $dompdf->set_option('defaultMediaType', 'all');
+        $dompdf->set_option('isFontSubsettingEnabled', true);
+        $dompdf->loadHtml($html, 'UTF-8');
+        $dompdf->render();
+        $dompdf->get_canvas()->get_cpdf();
+        if(!is_dir($_SERVER['DOCUMENT_ROOT'] . "/../data/application")){
+            mkdir($_SERVER['DOCUMENT_ROOT'] . "/../data/application");
+        }
+        $f = fopen($_SERVER['DOCUMENT_ROOT'] . "/../data/application/".$filename ,'w+');
+        fwrite($f, $dompdf->output( array("compress" => 0)));
+        fclose($f);
+
+
+
+        //　変更履歴適用
+        $save['idx']=$q['idx'];
+        $save['filename']=$filename;
+        $save['password']=$p['password'];
+        $save['expirydate']=date("Y-m-d",time()+$p['expire_date']*60*60*24);
+        $save['paid_date']=date("Y-m-d H:i:s");
+        $save['paid_comment']=$p['paid_comment'];
+        $save['paid_executer']=$tbl->getuserid($_SESSION['userInfo']['user_email']);
+        $save['paid_status']='3';
+        $save['udate']=date("Y-m-d H:i:s");
+        if($tbl->saveApplicationChange($save)){
+            $make_complete=true;
+        }else{
+            $make_complete=false;
+        }
+
+
+        //社員に発行お知らせメール送信
+        $params['idx']=$q['idx'];
+        $userdata=$tbl->getApplication($params);
+
+        $mailform=$tbl->getMailForm('zaishoku_osirase');
+
+        switch($_SERVER['HTTP_HOST']){
+            case'managehome.gngservice.jp':$svrurl="http://userhome.gngservice.jp";break;
+            case'managebeta.gngservice.jp':$svrurl="https://userbeta.gngservice.jp";break;
+            case'manage.gngservice.jp':$svrurl="https://user.gngservice.jp";break;
+        }
+        $params=array(
+            'to'=>$userdata['username']['company_mail'],
+            'title'=>$mailform['mail_title'],
+            'content'=>$mailform['mail_content'],
+            'PASSWORD'=>$save['password'],
+            'expirydate'=>$save['expirydate'],
+            'sei'=>$p['employee_name_kanji'],
+            'URL'=>$svrurl.'/application?idx='.$q['idx'],
+        );
+        $mail= new \Custom\MailSender();
+        $ress=$mail->mailsender($params);
+
+        //社員に発行お知らせをプッシュ通知
+        $pushtbl=$this->getServiceLocator()->get('Batch\Model\PushTable');
+        $params['token']=$userdata['token'];
+        $params['title']=$mailform['mail_title'];
+        $params['body']='社内メールを確認してください。';
+        $params['push_type']='ecertificate';
+        $params['push_idx']=$q['idx'];
+        $params['debug']=false;
+        $params['push_table']=$pushtbl;
+        $params['company_mail']=$userdata['username']['company_mail'];
+        $push_result=\Batch\Controller\IndexController::send_gcm_notify($params);
+        // print_r($push_result);exit;
+        //社員にパスワードメール送信
+        $mailform=$tbl->getMailForm('zaishoku_password');
+        $params=array(
+            'to'=>$userdata['username']['company_mail'],
+            'title'=>$mailform['mail_title'],
+            'content'=>$mailform['mail_content'],
+            'PASSWORD'=>$save['password'],
+            'sei'=>$p['employee_name_kanji'],
+        );
+        $mail= new \Custom\MailSender();
+        $ress=$mail->mailsender($params);
+
+
+        if($make_complete){
+            header("Content-Type: text/html; charset=UTF-8");
+            echo "<script type='text/javascript'>alert('発行しました。');location.href='/application/job?idx=".$q['idx']."';</script>";
+            exit;
+        }
+    }
+    public function jobwriteinshuuAction(){
+        if(file_exists($_SERVER['DOCUMENT_ROOT'].'/../module/Attendance/view/application/innshuu.png')){
+            $size = getimagesize($_SERVER['DOCUMENT_ROOT'].'/../module/Attendance/view/application/innshuu.png');
+            header('Content-Type: '.$size['mime']);
+            header('Content-Length: '.filesize($_SERVER['DOCUMENT_ROOT'].'/../module/Attendance/view/application/innshuu.png'));
+            readfile($_SERVER['DOCUMENT_ROOT'].'/../module/Attendance/view/application/innshuu.png');
+            exit;
+        }
+    }
+
+
+
+
+    public function taxAction(){
+        //権限確認
+        $this->chkOperationTeam();
+
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('AttendanceTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $params['sort']=$q['sort'];
+        $params['datatype']=$q['datatype'];
+        $params['employee_idx']=$q['employee_idx'];
+        $params['kubun']=2;
+        $params['employee_search']=$q['employee_search'];
+        $vm->list=$tbl->getApplicationList($params);
+        $vm->list->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+        $vm->list->setItemCountPerPage(30);
+
+        $vm->sort=$this->params()->fromQuery("sort");
+        $vm->datatype=$this->params()->fromQuery("datatype");
+        $vm->employee_idx=$this->params()->fromQuery("employee_idx");
+        $vm->employee_search=$this->params()->fromQuery("employee_search");
+        $vm->kubun=2;
+        if($q['employee_idx']!=''){
+            $vm->employee_name=$restbl->getEmployeeInfoSimple($q['employee_idx']);
+        }
+        $vm->setTemplate("application/tax.phtml");
+        return $vm;
+    }
+
+    public function taxwriteAction(){
+        //権限確認
+        $this->chkOperationTeam();
+
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('AttendanceTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $params['idx']=$q['idx'];
+        $vm->data=$tbl->getApplication($params);
+        $vm->idx=$params['idx'];
+        $vm->setTemplate("application/taxwrite.phtml");
+        return $vm;
+    }
+    public function taxhistoryAction(){
+        //権限確認
+        $this->chkOperationTeam();
+
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('AttendanceTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $params['idx']=$q['idx'];
+        $vm->data=$tbl->getApplication($params);
+        $vm->history=$tbl->getapplicationhistory($q['idx']);
+        $vm->idx=$params['idx'];
+        $vm->setTemplate("application/taxhistory.phtml");
+        return $vm;
+    }
+    public function taxinsertAction(){
+        //権限確認
+        $this->chkOperationTeam();
+
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('AttendanceTable');
+
+        $params['idx']=$q['idx'];
+        $vm->data=$tbl->getApplication($params);
+
+        //　ZIP 生成
+        $filename="源泉徴収票_".str_replace(" ","",$vm->data['username']['employeename']).".zip";
+
+        $zip = new \ZipArchive;
+        $zip->open($_SERVER['DOCUMENT_ROOT']."/../data/application/".$filename, \ZipArchive::CREATE|\ZipArchive::OVERWRITE);
+        for($i=$vm->data['from'];$i<=$vm->data['to'];$i++){
+            unset($exi);
+            foreach($vm->data['ws'] as $ws){
+                if($ws['year']==$i){
+                    $exi=$ws;
+                }
+            }
+            if($exi){
+                $zip->addFile(
+                    $_SERVER['DOCUMENT_ROOT']."/../data/withholdingslip/".$exi['filename'],
+                    "/".$exi['filename']);
+            }
+        }
+        $zip->close();
+
+
+
+        //　変更履歴適用
+        $save['idx']=$q['idx'];
+        $save['filename']=$filename;
+        $save['password']=$p['password'];
+        $save['expirydate']=date("Y-m-d",time()+$p['expire_date']*60*60*24);
+        $save['paid_date']=date("Y-m-d H:i:s");
+        $save['paid_comment']=$p['paid_comment'];
+        $save['paid_executer']=$tbl->getuserid($_SESSION['userInfo']['user_email']);
+        $save['paid_status']='3';
+        $save['udate']=date("Y-m-d H:i:s");
+        if($tbl->saveApplicationChange($save)){
+            $make_complete=true;
+        }else{
+            $make_complete=false;
+        }
+
+
+        //社員に発行お知らせメール送信
+        $params['idx']=$q['idx'];
+        $userdata=$tbl->getApplication($params);
+
+
+        switch($_SERVER['HTTP_HOST']){
+            case'managehome.gngservice.jp':$svrurl="http://userhome.gngservice.jp";break;
+            case'managebeta.gngservice.jp':$svrurl="https://userbeta.gngservice.jp";break;
+            case'manage.gngservice.jp':$svrurl="https://user.gngservice.jp";break;
+        }
+        $mailform=$tbl->getMailForm('billcert_osirase');
+        $params=array(
+            'to'=>$userdata['username']['company_mail'],
+            'title'=>$mailform['mail_title'],
+            'content'=>$mailform['mail_content'],
+            'PASSWORD'=>$save['password'],
+            'expirydate'=>$save['expirydate'],
+            'sei'=>$vm->data['username']['employeename'],
+            'URL'=>$svrurl.'/application?idx='.$q['idx'],
+        );
+        $mail= new \Custom\MailSender();
+        $ress=$mail->mailsender($params);
+
+        //社員に発行お知らせをプッシュ通知
+        $pushtbl=$this->getServiceLocator()->get('Batch\Model\PushTable');
+        $params['token']=$userdata['token'];
+        $params['title']=$mailform['mail_title'];
+        $params['body']='社内メールを確認してください。';
+        $params['push_type']='ecertificate';
+        $params['push_idx']=$q['idx'];
+        $params['debug']=false;
+        $params['push_table']=$pushtbl;
+        $params['company_mail']=$userdata['username']['company_mail'];
+        \Batch\Controller\IndexController::send_gcm_notify($params);
+
+        //社員にパスワードメール送信
+        $mailform=$tbl->getMailForm('billcert_password');
+        $params=array(
+            'to'=>$userdata['username']['company_mail'],
+            'title'=>$mailform['mail_title'],
+            'content'=>$mailform['mail_content'],
+            'PASSWORD'=>$save['password'],
+            'sei'=>$vm->data['username']['employeename'],
+        );
+        $mail= new \Custom\MailSender();
+        $ress=$mail->mailsender($params);
+
+
+        if($make_complete){
+            header("Content-Type: text/html; charset=UTF-8");
+            echo "<script type='text/javascript'>alert('発行しました。');location.href='/application/tax?idx=".$q['idx']."';</script>";
+            exit;
+        }
+    }
+
+/* 출퇴근 기록 카피 */
+/*
+delete from commute_work_record;
+insert into commute_work_record
+    (employee_idx,project_no,reg_date,action,edit_reason,time,lat,lon,location,reason,reg_time,transport) 
+    select 
+        (
+            select employee_idx from gngservice_goms.employee_info_1 where replace(replace(company_mail,'.',''),'_','')=
+                replace(replace(gngservice_admin.commute_work_record.user_id,'.',''),'_','') limit 1
+        ) as employee_idx,
+        (
+            select 
+                gngservice_goms.project_info.project_no 
+            from 
+                gngservice_goms.project_info 
+                inner join gngservice_goms.project_history 
+                    on gngservice_goms.project_info.project_no=gngservice_goms.project_history.project_no
+                       and gngservice_goms.project_history.employee_idx=employee_idx
+            where 
+                gngservice_goms.project_info.project_code=com_id limit 1 
+        ),
+        reg_date,
+        action,
+        edit_reason,
+        time,
+        lat,
+        lon,
+        location,
+        reason,
+        reg_time,
+        transport from gngservice_admin.commute_work_record;
+
+
+update commute_work_record set 
+        commute_work_record.project_no=
+            (
+                select project_no from project_history where project_history.employee_idx=commute_work_record.employee_idx order by start_date desc limit 1) where commute_work_record.project_no is null; 
+
+delete from commute_work_record where employee_idx is null;
+
+
+insert into commute_ticket
+    (employee_idx,category,from_station,to_station,start_date,month_range,reg_date,img_url,price) 
+    select 
+        (select employee_idx from gngservice_goms.employee_info_1 where replace(replace(company_mail,'.',''),'_','')=replace(replace(gngservice_admin.commute_ticket.user_id,'.',''),'_','')),
+        category,from_station,to_station,start_date,month_range,reg_date,img_url,price from gngservice_admin.commute_ticket;
+
+delete from commute_ticket where employee_idx is null;
+
+insert into commute_expense
+    (employee_idx,category,from_location,to_location,use_date,reason,price,reg_date) 
+    select 
+        (select employee_idx from gngservice_goms.employee_info_1 where replace(replace(company_mail,'.',''),'_','')=replace(replace(gngservice_admin.commute_expense.user_id,'.',''),'_','')),
+        category,from_location,to_location,use_date,reason,price,reg_date from gngservice_admin.commute_expense;
+
+insert into commute_holiday
+    (employee_idx,project_no,start_date,end_date,uses_days,holiday_type,reason) 
+    select 
+        (select employee_idx from gngservice_goms.employee_info_1 where replace(replace(company_mail,'.',''),'_','')=replace(replace(gngservice_admin.commute_holiday.user_id,'.',''),'_','')),
+        (select 
+                gngservice_goms.project_info.project_no 
+            from 
+                gngservice_goms.project_info 
+                inner join gngservice_goms.project_history 
+                    on gngservice_goms.project_info.project_no=gngservice_goms.project_history.project_no
+                       and gngservice_goms.project_history.employee_idx=employee_idx
+            where 
+                gngservice_goms.project_info.project_code=com_id limit 1),
+        start_date,end_date,uses_days,holiday_type,reason from gngservice_admin.commute_holiday;
+
+delete from commute_holiday where employee_idx is null;
+
+update commute_holiday set commute_holiday.project_no=(select project_no from project_history where project_history.employee_idx=commute_holiday.employee_idx order by start_date desc limit 1) where commute_holiday.project_no is null; 
+
+delete from commute_holiday where project_no is null;
+*/
+
+
+	public function apiAction(){
+		$vm= new JsonModel();
+
+        if($this->params()->fromQuery("getreceiptimage")!=''){
+            $imgname=$this->params()->fromQuery("getreceiptimage");
+            if(file_exists($_SERVER['DOCUMENT_ROOT'].'/../data/receipt/'.$imgname)){
+                $size = getimagesize($_SERVER['DOCUMENT_ROOT'].'/../data/receipt/'.$imgname);
+                header('Content-Type: '.$size['mime']);
+                header('Content-Length: '.filesize($_SERVER['DOCUMENT_ROOT'].'/../data/receipt/'.$imgname));
+                readfile($_SERVER['DOCUMENT_ROOT'].'/../data/receipt/'.$imgname);
+                exit;
+            }
+        }
+
+		$r=$this->params()->fromRoute();
+		$p=$this->params()->fromPost();
+		$tbl=$this->getServiceLocator()->get('AttendanceTable');
+		$commontbl=$this->getServiceLocator()->get('CommonTable');
+		switch($p['action']){
+
+
+            case "getapplicationhistory":
+                //権限確認
+                $this->chkOperationTeam();
+
+                if($p['idx']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO id';
+                    return $vm;
+                }
+                $res=$tbl->getapplicationhistory($p['idx']);
+                $vm->result='0';
+                $vm->row=$res;
+                break;
+
+            case "saveReceipt":
+                if($p['user_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO user_id';
+                    return $vm;
+                }
+                if($p['del_flg']!='y'){
+                    if($p['kubun']==''){
+                        $vm->result='error';
+                        $vm->resultcode='NO kubun';
+                        return $vm;
+                    }
+                    if($p['amount']==''){
+                        $vm->result='error';
+                        $vm->resultcode='NO amount';
+                        return $vm;
+                    }
+                    if($p['idx']==''){
+                        if($_FILES['receipt_photo']['error']!=0 || $_FILES['receipt_photo']['size']==0){
+                            $vm->result='error';
+                            $vm->resultcode='NO receipt_photo';
+                            return $vm;
+                        }
+                    }
+                    if($p['wdate']==''){
+                        $vm->result='error';
+                        $vm->resultcode='NO wdate';
+                        return $vm;
+                    }
+                }
+                $res=$tbl->setReceipt($p);
+                if($res['execute_status']=='ok'){
+                    $vm->result='0';
+                    $vm->row=$res['list'];
+                }else{
+                    $vm->result='error';
+                    $vm->resultcode=$res['error_code'];
+                    return $vm;
+                }
+                break;
+            case "getReceipt":
+                if($p['user_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO user_id';
+                    return $vm;
+                }
+                if($p['password']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO password';
+                    return $vm;
+                }
+                $res=$tbl->getReceipt($p);
+                if($res['execute_status']=='ok'){
+                    $vm->result='0';
+                    $vm->row=$res['list'];
+                }else{
+                    $vm->result='error';
+                    $vm->resultcode=$res['error_code'];
+                    return $vm;
+                }                
+                break;
+            case "getReceiptHistory":
+                if($p['idx']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO id';
+                    return $vm;
+                }
+                $res=$tbl->getReceiptHistory($p['idx']);
+                $vm->result='0';
+                $vm->row=$res;
+                break;
+            case "setmemberinfo":
+
+
+                break;
+
+
+            case "getversion":
+                if($p['os']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO OS, EX: "ANDROID" or "IOS"';
+                    return $vm;
+                }
+                $res=$tbl->getVersion($p);
+                $vm->result='0';
+                $vm->version=$res['version'];
+                $vm->release_date=date("YmdHis",strtotime($res['release_date']));
+                break;
+
+            case "getnotice":
+                if($p['user_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO USER ID';
+                    return $vm;
+                }
+
+                $res=$commontbl->getNotice($p);
+                $items=[];
+                foreach($res as $r){
+                    $item['idx']=$r['notice_no'];
+                    $item['reg_date']=date("Y-m-d H:i:s",strtotime($r['notice_date']));
+                    $item['pub_date']=date("Y-m-d H:i:s",strtotime($r['publish_date']));
+                    $item['end_date']=date("Y-m-d H:i:s",strtotime($r['validate_date']));
+                    $item['title']=$r['notice_title'];
+                    $item['content']=$r['notice_detail'];
+                    $item['del_flag']=$r['record_status'];
+                    $item['read_flag']=$r['confirm_status'];
+                    $items[]=$item;
+                }
+                $vm->result='0';
+                $vm->items=$items;
+                break;
+            case "setnoticestatus":
+                if($p['user_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO USER ID';
+                    return $vm;
+                }
+                if($p['idx']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO NOTICE IDX';
+                    return $vm;
+                }
+
+                $res=$commontbl->setNoticeStatus($p);
+                if($res){
+                    $vm->result='0';
+                }else{
+                    $vm->result='1';
+                    $vm->resultcode='NO SAVED (NO DATA, NO PERMISSION)';
+                }
+                break;
+
+            case "appLogin":
+                $tbl->tester_logger('appLogin');
+
+                $now_version=$tbl->getVersion($p);
+                $ae=explode(".",$now_version['version']);
+                $last_ver=$ae[sizeof($ae)-1];
+                $ae=explode(".",$p['app_version']);
+                $app_ver=$ae[sizeof($ae)-1];
+                /* APP VERSION LOGIN CHECK */
+                if($last_ver>$app_ver){
+                    $vm->result=3;
+                }else{
+                    $check=$tbl->checkAttendanceAppLogin($p);
+                    if($check['employee']['employee_name']!=''){
+                        $vm->result=0;
+                        $vm->employee=$check['employee'];
+                        $vm->holidays=$check['holidays'];
+                        if(@sizeof($check['work_company'])==0){
+                            $vm->result=2;
+                        }else{
+                            $vm->work_company=$check['work_company'];
+                        }
+                    }else{
+                        $vm->result=1;
+                    }
+                }
+            break;
+            case "changePassword":
+                $check=$tbl->checkAttendanceSimple($p);
+                if($check['employee_idx']!=''){
+                    $tbl->updateAttandancePassword($p);
+                    $vm->result=0;
+                }else{
+                    $vm->result=1;
+                }
+            break;
+
+            case "loadWorkRecord":
+                $rows=$tbl->loadWorkRecord($p);
+                if(!is_array($rows)){
+                    $vm->result=1;
+                }else{
+                    $vm->result=0;
+                    $itms=[];
+                    foreach($rows as $r){
+                        $ar=[];
+                        if($r['idx']!=''){
+                            $ar['idx']=$r['idx'];
+                            $ar['date']=$r['reg_date'];
+                            $ar['action']=$r['action'];
+                            $ar['time']=$r['time'];
+                            $ar['com_id']=$r['com_id'];
+                            $ar['location']=$r['location'];
+                            $ar['lat']=$r['lat'];
+                            $ar['lon']=$r['lon'];
+                            $ar['reason']=$r['reason'];
+                            if($r['action']=='2'){
+                                $ar['work_time']=$r['work_time'];
+                            }
+                            $itms[]=$ar;
+                        }
+                    }
+                    if($p['com_id']!=''){
+                        $vm->editable=($tbl->getConsentEditable($p)==true)?"yes":"no";
+                    }
+                    $vm->items=$itms;
+                }
+            break;
+            case "editWorkRecord":
+                $res=$tbl->editWorkRecord($p);
+                if($res['status']=="OK"){
+                    $vm->result=0;
+                    $vm->idx=$res['idx'];
+                    if($res['work_time']!=''){
+                        $vm->work_time=$res['work_time'];
+                    }
+                }else{
+                    $vm->result=1;
+                    $vm->error_reason=$res['error_code'];
+                }
+            break;
+            case "today":
+                $res=$tbl->getToday($p);
+                if($res==false && !is_array($res)){
+                    $vm->result=1;
+                }else{
+                    $vm->result=0;
+                    if($res['today']!=''){
+                        $vm->today=$res['today'];
+                    }
+                    if($res['yesterday']!=''){
+                        $vm->yesterday=$res['yesterday'];
+                    }
+                }
+            break;
+
+            case "loadTicket":
+                $check=$tbl->getAttandanceTickets($p);
+                if($check['user']['employee_idx']==''){
+                    $vm->result=1;
+                }else{
+                    $cc=[];
+                    $vm->result=0;
+                    foreach($check['ticket'] as $c){
+                        $c['reg_date']=date("YmdHis",strtotime($c['reg_date']));
+                        $cc[]=$c;
+                    }
+                    $vm->items=$cc;
+                }
+            break;
+            case "editTicket":
+                if($_FILES['ticket_img']['tmp_name']){
+                    if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/')){
+                        mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/');
+                    }
+                    if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['reg_date'],0,4))){
+                        mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['reg_date'],0,4));
+                    }
+                    if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['reg_date'],0,4)."/".substr($p['reg_date'],4,2))){
+                        mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['reg_date'],0,4)."/".substr($p['reg_date'],4,2));
+                    }
+
+                    @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['reg_date'],0,4)."/".substr($p['reg_date'],4,2)."/".$p['reg_date']);
+                    move_uploaded_file($_FILES['ticket_img']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['reg_date'],0,4)."/".substr($p['reg_date'],4,2)."/".$p['reg_date']);
+                    $p['img_url']='/attendance/ticketview?pk='.$p['reg_date'];
+                }
+
+                $idx=$tbl->editAttandanceTicket($p);
+                if($idx==false){
+                    $vm->result=1;
+                }else{
+                    $vm->result=0;
+                    $vm->idx=$idx;
+                }
+            break;
+            case "saveTicketFiles":
+                switch($p['type']){
+                    case'insert':
+                        if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/')){
+                            mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/');
+                        }
+                        if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4))){
+                            mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4));
+                        }
+                        if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4)."/".substr($p['primarykey'],4,2))){
+                            mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4)."/".substr($p['primarykey'],4,2));
+                        }
+
+                        if($_FILES['ticketfile']['tmp_name']!=''){
+                            @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4)."/".substr($p['primarykey'],4,2)."/".$p['primarykey']);
+                            move_uploaded_file($_FILES['ticketfile']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4)."/".substr($p['primarykey'],4,2)."/".$p['primarykey']);
+                            $vm->result='/attendance/ticketview?pk='.$p['primarykey'];
+                        }else{
+                            $vm->result='error';
+                            $vm->resultcode='NOT_UPLOADED_FILE';
+                        }
+                        break;
+                    case"delete":
+                            unlink($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4)."/".substr($p['primarykey'],4,2)."/".$p['primarykey']);
+                            $vm->result='success';
+                        break;
+                    default:
+                            $vm->result='error';
+                            $vm->resultcode='NONE_EXISTS_SERVER_FILE';
+                        break;
+                }
+            break;
+
+            case "loadHoliday":
+                $check=$tbl->getAttandanceHolidays($p);
+                if($check['user']['employee_idx']==''){
+                    $vm->result=1;
+                }else{
+                    $cc=[];
+                    $vm->result=0;
+                    foreach($check['holiday'] as $c){
+                        $cc[]=$c;
+                    }
+                    $remain['prevyear_total']=($check['remain_holidays']['holidays_prevyear']=='')?0:$check['remain_holidays']['holidays_prevyear'];
+                    $remain['prevyear_used']=($check['remain_holidays']['holidays_prevyear_used']=='')?0:$check['remain_holidays']['holidays_prevyear_used'];
+                    $remain['thisyear_total']=($check['remain_holidays']['holidays']=='')?0:$check['remain_holidays']['holidays'];
+                    $remain['thisyear_used']=($check['remain_holidays']['holidays_used']=='')?0:$check['remain_holidays']['holidays_used'];
+                    $vm->remain=$remain;
+                    $vm->items=$cc;
+                }
+            break;
+            case "editHoliday":
+                $res=$tbl->editAttandanceHolidays($p);
+                if($res['status']==false){
+                    $vm->result=1;
+                }else{
+                    if($res['status']=='not_modify'){
+                        $vm->result=2;
+                    }else{
+                        $vm->result=0;
+                        $vm->idx=$res['idx'];
+                    }
+                }
+            break;
+            case "calcHoliday":
+                $day=$commontbl->calcAttandanceHolidays($p);
+                if($day==false){
+                    $vm->result=1;
+                }else{
+                    $vm->result=0;
+                    $vm->day=$day;
+                }
+            break;
+
+            case "holidayTypeMaster":
+                $data=$commontbl->getHolidayTypeMaster();
+                if($data==false){
+                    $vm->result=1;
+                }else{
+                    $vm->result=0;
+                    $vm->data=$data;
+                }
+            break;
+
+            case "loadExpense":
+                $check=$tbl->getAttandanceExpense($p);
+                if($check['user']['employee_idx']==''){
+                    $vm->result=1;
+                }else{
+                    $cc=[];
+                    $vm->result=0;
+                    foreach($check['expense'] as $c){
+                        $cc[]=$c;
+                    }
+                    $vm->items=$cc;
+                }
+            break;
+            case "editExpense":
+                if($_FILES['ticket_img']['tmp_name']){
+                    if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/')){
+                        mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/');
+                    }
+                    if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['reg_date'],0,4))){
+                        mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['reg_date'],0,4));
+                    }
+                    if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['reg_date'],0,4)."/".substr($p['reg_date'],4,2))){
+                        mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['reg_date'],0,4)."/".substr($p['reg_date'],4,2));
+                    }
+
+                    @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['reg_date'],0,4)."/".substr($p['reg_date'],4,2)."/".$p['reg_date']);
+                    move_uploaded_file($_FILES['ticket_img']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['reg_date'],0,4)."/".substr($p['reg_date'],4,2)."/".$p['reg_date']);
+                    $p['img_url']='/attendance/ticketview?pk='.$p['reg_date'];
+                }
+                $idx=$tbl->editAttandanceExpense($p);
+                if($idx==false){
+                    $vm->result=1;
+                }else{
+                    $vm->result=0;
+                    $vm->idx=$idx;
+                }
+            break;
+
+            case "saveExpenseFiles":
+                switch($p['type']){
+                    case'insert':
+                        if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/')){
+                            mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/');
+                        }
+                        if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4))){
+                            mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4));
+                        }
+                        if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4)."/".substr($p['primarykey'],4,2))){
+                            mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4)."/".substr($p['primarykey'],4,2));
+                        }
+
+                        if($_FILES['ticketfile']['tmp_name']!=''){
+                            @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4)."/".substr($p['primarykey'],4,2)."/".$p['primarykey']);
+                            move_uploaded_file($_FILES['ticketfile']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4)."/".substr($p['primarykey'],4,2)."/".$p['primarykey']);
+                            $vm->result='/attendance/ticketview?pk='.$p['primarykey'];
+                        }else{
+                            $vm->result='error';
+                            $vm->resultcode='NOT_UPLOADED_FILE';
+                        }
+                        break;
+                    case"delete":
+                            unlink($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($p['primarykey'],0,4)."/".substr($p['primarykey'],4,2)."/".$p['primarykey']);
+                            $vm->result='success';
+                        break;
+                    default:
+                            $vm->result='error';
+                            $vm->resultcode='NONE_EXISTS_SERVER_FILE';
+                        break;
+                }
+            break;
+
+
+
+
+
+			case 'search_employee_no':
+				$return=$tbl->searchEmployeeNo($this->params()->fromPost('employee_no'));
+				$vm->return=$return;
+				break;
+
+
+
+
+
+		}
+		return $vm;
+
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function ticketviewAction(){
+        $g=$this->params()->fromQuery();
+        if($g['pk']!=''){
+            if(is_file($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($g['pk'],0,4)."/".substr($g['pk'],4,2)."/".$g['pk'])){
+
+                header("Content-Type: application/octet-stream");
+                header("Pragma: no-cache");
+                header("Expires: 0");
+                header("Content-Disposition: attachment; filename=".$g['pk']);
+
+
+                readfile($_SERVER['DOCUMENT_ROOT'].'/../data/attendance/'.substr($g['pk'],0,4)."/".substr($g['pk'],4,2)."/".$g['pk']);
+            }else{
+                echo "ERROR";
+            }
+        }
+        exit;
+    }
+
+    public function logmemberAction(){
+        $this->loginCheck();
+        $config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('ResourcesTable');
+        $atttbl=$this->getServiceLocator()->get('AttendanceTable');
+
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $r=$this->params()->fromRoute();
+        $vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y-m");
+        }
+        $atttbl->getHolidayJsonCalendar();
+        $vm->dates=$q['dates'];
+        $vm->employee_idx=$q['employee_idx'];
+        $vm->attendancelist=$atttbl->getAttendanceListMember($q);
+//        echo "<pre>";print_r($vm->attendancelist);echo "</pre>";
+//        exit;
+
+        $this->layout()->setVariables(array('config'=>$config));
+        $vm->setTemplate("attendance/list/log_member");
+        return $vm;
+    }
+
+
+    public function logmemberyearlyAction(){
+        $this->loginCheck();
+        $config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('ResourcesTable');
+        $atttbl=$this->getServiceLocator()->get('AttendanceTable');
+
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $r=$this->params()->fromRoute();
+        $vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y");
+        }
+        $atttbl->getHolidayJsonCalendar();
+        $vm->dates=$q['dates'];
+        $vm->employee_idx=$q['employee_idx'];
+        $vm->attendancelist=$atttbl->getAttendanceListMemberYearly($q);
+
+        $this->layout()->setVariables(array('config'=>$config));
+        $vm->setTemplate("attendance/list/log_member_yearly");
+        return $vm;
+    }
+
+
+
+
+
+
+	public function logdailyAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('ResourcesTable');
+        $atttbl=$this->getServiceLocator()->get('AttendanceTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y-m-d");
+        }
+        $atttbl->getHolidayJsonCalendar();
+        $vm->dates=$q['dates'];
+        if($q['sort']==''){$q['sort']='name_asc';}
+        $vm->sort=$q['sort'];
+        $vm->search_key=str_replace("'",'"',$q['search_key']);
+        $vm->attendancelist=$atttbl->getAttendanceList($q);
+
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("attendance/list/log_daily");
+		return $vm;
+	}
+
+    public function logmonthlyAction(){
+        $this->loginCheck();
+        $config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('ResourcesTable');
+        $atttbl=$this->getServiceLocator()->get('AttendanceTable');
+
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $r=$this->params()->fromRoute();
+        $vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y-m");
+        }
+        $atttbl->getHolidayJsonCalendar();
+        $vm->dates=$q['dates'];
+        if($q['sort']==''){$q['sort']='name_asc';}
+        $vm->sort=$q['sort'];
+        $vm->search_key=str_replace("'",'"',$q['search_key']);
+        $vm->attendancelist=$atttbl->getAttendanceListMonthly($q);
+
+        $this->layout()->setVariables(array('config'=>$config));
+        $vm->setTemplate("attendance/list/log_monthly");
+        return $vm;
+    }
+
+
+    public function logyearlyAction(){
+        $this->loginCheck();
+        $config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('ResourcesTable');
+        $atttbl=$this->getServiceLocator()->get('AttendanceTable');
+
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $r=$this->params()->fromRoute();
+        $vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y");
+        }
+        $atttbl->getHolidayJsonCalendar();
+        $vm->dates=$q['dates'];
+        if($q['sort']==''){$q['sort']='name_asc';}
+        $vm->sort=$q['sort'];
+        $vm->search_key=str_replace("'",'"',$q['search_key']);
+        $vm->attendancelist=$atttbl->getAttendanceListYearly($q);
+
+        $this->layout()->setVariables(array('config'=>$config));
+        $vm->setTemplate("attendance/list/log_yearly");
+        return $vm;
+    }
+
+
+
+	public function employeewriteAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+		$vm->visa_master=$tbl->getVisaMaster();
+		$vm->last_employee_no=substr("000".(intval($tbl->getLastEmployeeNo())+1),-4,4);
+
+		$vm->s=$_SESSION['adminInfo']['UW'];
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/write");
+		return $vm;
+	}
+
+	public function employeewrite2stepAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+		if(!isset($_SESSION['adminInfo']['UW'])){
+			$_SESSION['adminInfo']['UW']='';
+		}
+		foreach($p as $k => $v){
+			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+		}
+
+		$vm->s=$_SESSION['adminInfo']['UW'];
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/write_2step");
+		return $vm;
+	}
+
+	public function employeewrite3stepAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+		foreach($p as $k => $v){
+			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+		}
+
+		$vm->position_master=$tbl->getPositionMaster();
+			$vm->s=$_SESSION['adminInfo']['UW'];
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/write_3step");
+		return $vm;
+	}
+
+	public function employeewrite4stepAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+//		echo "<pre>";print_r($p);echo "</pre>";exit;
+		foreach($p as $k => $v){
+			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+		}
+		if($p['depart_4']==''){
+			$_SESSION['adminInfo']['UW']['depart_4']='';
+		}
+		if($p['depart_3']==''){
+			$_SESSION['adminInfo']['UW']['depart_3']='';
+		}
+		if($p['depart_2']==''){
+			$_SESSION['adminInfo']['UW']['depart_2']='';
+		}
+		if($p['group_owner']==''){
+			$_SESSION['adminInfo']['UW']['group_owner']='';	
+		}
+		if($p['team_manager']==''){
+			$_SESSION['adminInfo']['UW']['team_manager']='';	
+		}
+
+//		echo "<pre>";print_r($_SESSION['adminInfo']['UW']);echo "</pre>";exit;
+
+		$vm->all_group_master=$tbl->getAllGroupMaster();
+		$vm->s=$_SESSION['adminInfo']['UW'];
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/write_4step");
+		return $vm;
+	}
+
+	public function employeewrite5stepAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+//		echo "<pre>";print_r($p);echo "</pre>";exit;
+		foreach($p as $k => $v){
+			if(!is_array($v)){
+				$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+			}
+		}
+		for($i=0;$i<5;$i++){
+			$_SESSION['adminInfo']['UW']['mid_consent_id_'.($i+1)]=$p['mid_consent_id'][$i];
+			$_SESSION['adminInfo']['UW']['mid_consent_group_'.($i+1)]=$p['mid_consent_group'][$i];
+			$_SESSION['adminInfo']['UW']['mid_consent_name_'.($i+1)]=$p['mid_consent_name'][$i];
+		}
+		if($p['mid_consent_self']==''){
+			$_SESSION['adminInfo']['UW']['mid_consent_self']='';
+		}
+		for($i=0;$i<5;$i++){
+			$_SESSION['adminInfo']['UW']['last_consent_id_'.($i+1)]=$p['last_consent_id'][$i];
+			$_SESSION['adminInfo']['UW']['last_consent_group_'.($i+1)]=$p['last_consent_group'][$i];
+			$_SESSION['adminInfo']['UW']['last_consent_name_'.($i+1)]=$p['last_consent_name'][$i];
+		}
+		if($p['last_consent_self']==''){
+			$_SESSION['adminInfo']['UW']['last_consent_self']='';
+		}
+
+//		echo "<pre>";print_r($_SESSION['adminInfo']['UW']);echo "</pre>";exit;
+
+		$vm->all_live_project_master=$tbl->getAllLiveProjectMaster();
+		$vm->s=$_SESSION['adminInfo']['UW'];
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/write_5step");
+		return $vm;
+	}
+
+	public function employeewriteendAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+//		echo "<pre>";print_r($p);echo "</pre>";exit;
+		foreach($p as $k => $v){
+			if(!is_array($v)){
+				$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+			}
+		}
+
+		for($i=0;$i<5;$i++){
+			$_SESSION['adminInfo']['UW']['project_no_'.($i+1)]=$p['project_no_'.($i+1)];
+		}
+
+		$vm->all_live_project_master=$tbl->getAllLiveProjectMaster();
+		$vm->s=$_SESSION['adminInfo']['UW'];
+		$vm->position_master=$tbl->getPositionMaster();
+		$vm->visa_master=$tbl->getVisaMaster();
+		$vm->all_group_master=$tbl->getAllGroupMaster();
+
+		$vm->departInfo=$tbl->getSelectedDepartInfo($vm->s['depart_1'],$vm->s['depart_2'],$vm->s['depart_3'],$vm->s['depart_4']);
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/write_end");
+		return $vm;
+	}
+
+	public function employeewritefinalAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+		$s=$_SESSION['adminInfo']['UW'];
+
+		$res=$tbl->saveEmployeeData($s);
+		if($res){
+			if($s['face_file']!=''){
+				@mkdir($_SERVER['DOCUMENT_ROOT'].'/member_face/');
+				$ep=explode("/upload_preview/",$s['face_file']);
+				copy($_SERVER['DOCUMENT_ROOT']."/upload_preview/".$ep[1],$_SERVER['DOCUMENT_ROOT'].'/member_face/'.$res);
+				unlink($_SERVER['DOCUMENT_ROOT']."/upload_preview/".$ep[1]);
+			}
+//			print_r($s);
+			$_SESSION['adminInfo']['UW']=null;
+			unset($_SESSION['adminInfo']['UW']);
+			$vm->idx=$res;
+			$vm->setTemplate("resources/employee/write_saved");
+		}else{
+			$vm->setTemplate("resources/employee/write_failed");
+		}
+		return $vm;
+	}
+
+    public function sortArrayByKey( $array, $sortKey, $sortType = SORT_ASC ) {
+        $tmpArray = array();
+        foreach ( $array as $key => $row ) {
+            $tmpArray[$key] = $row[$sortKey];
+        }
+        array_multisort( $tmpArray, $sortType, $array );
+        unset( $tmpArray );
+        return $array;
+    }
+
+}

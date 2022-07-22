@@ -1,0 +1,1659 @@
+<?php
+namespace Resources\Model;
+
+use Zend\Db\Adapter\Adapter;
+use Zend\Db\ResultSet\ResultSet;
+use Zend\Db\TableGateway\AbstractTableGateway;
+use Zend\Db\TableGateway\TableGateway;
+use Zend\Db\Sql\Select;
+use Zend\Db\Sql\Insert;
+use Zend\Db\Sql\Sql;
+use Users\Model\Auth as Auth;
+use Zend\Authentication\AuthenticationService;
+use Zend\Db\Sql\Predicate\Expression;
+use Zend\Paginator\Adapter\DbSelect;
+use Zend\Paginator\Paginator;
+use Zend\Session\Container;
+use Zend\Crypt\Password\Bcrypt;
+
+use Common\Model\PushModule;
+
+
+class ResourcesTable {
+
+    public function __construct()
+    {
+        $config=\Custom\Session\UserFunc::getConfig();
+        $dbArr=$config['db'];
+        $this->adapter = new Adapter($dbArr);
+        $this->sql=new Sql($this->adapter);
+        $this->config=$config;
+    }
+
+
+    public function LogInserter($params){
+        $qry=$this->sql->insert("system_log")
+                    ->values(array(
+                        "log_level"=>$params['log_level'],
+                        "log_info"=>$params['log_info'],
+                        "log_user"=>$params['log_user'],
+                        "record_status"=>"0",
+                        "record_update_date"=>date("YmdHis"),
+                      ));
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
+
+
+
+
+    public function resetAppPassword($employee_idx){
+        $qry=$this->sql->update("employee_info_app")->set(array("password"=>"gngs1234"))->where("employee_idx='".$employee_idx."'");
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
+
+    public function getProjectList($p){
+        $qry=$this->sql->select("project_info");
+        if($p['cng_sort']!=''){
+            switch($p['cng_sort']){
+                case "end_asc": $qry->order("end_date asc");
+                case "start_desc": $qry->order("end_date desc");
+                case "start_asc": $qry->order("start_date");
+                default: $qry->order("end_date desc");
+            }
+        }else{
+            $qry->order("end_date desc");
+        }
+        $qry->order("project_name desc");
+
+        if($p['cng_open']=='opened'){
+            $qry->where("end_date>='".date("Ymd")."' || end_date is null || end_date=''");
+        }else if($p['cng_open']=='closed'){
+            $qry->where("end_date<'".date("Ymd")."'");
+        }
+
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rr=[];
+        foreach($res as $r){
+            $qry=$this->sql->select("project_history")->where("project_no='".$r['project_no']."' and end_date>'".date("Ymd")."'");
+            $qry->join("employee_info_1","project_history.employee_idx=employee_info_1.employee_idx",array("employee_name"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)")),"LEFT");
+            $chks=$this->sql->prepareStatementForSqlObject($qry)->execute();
+            $cc=[];
+            foreach($chks as $c){
+                $cc[]=$c;
+            }
+            $r['inside_member']=$cc;
+            $r['inside_member_nums']=sizeof($cc);
+            $rr[]=$r;
+        }
+        return $rr;
+    }
+    public function getProjectInfo($p){
+        $qry=$this->sql->select("project_info")->where("project_no='".$p['project_no']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        return $res;
+    }
+    public function setProjectInfo($p){
+        $data['project_name']=$p['project_name'];
+        $data['start_date']=$p['start_date'];
+        $data['end_date']=$p['end_date'];
+        $data['postal_code']=$p['postal_code'];
+        $data['address_1']=$p['address_1'];
+        $data['address_2']=$p['address_2'];
+        $data['project_work']=$p['project_work'];
+        $data['work_start_time']=$p['work_start_time'];
+        $data['work_end_time']=$p['work_end_time'];
+        $data['work_min_time']=$p['work_min_time'];
+        $data['work_max_time']=$p['work_max_time'];
+        $data['work_pay_unit']=$p['work_pay_unit'];
+        $data['break_start_time']=$p['break_start_time'];
+        $data['break_end_time']=$p['break_end_time'];
+        $data['break_start_time_2']=$p['break_start_time_2'];
+        $data['break_end_time_2']=$p['break_end_time_2'];
+        $data['break_start_time_3']=$p['break_start_time_3'];
+        $data['break_end_time_3']=$p['break_end_time_3'];
+        $data['break_start_time_4']=$p['break_start_time_4'];
+        $data['break_end_time_4']=$p['break_end_time_4'];
+        $data['company_name']=$p['company_name'];
+        $data['client_code']=$p['client_code'];
+        $data['client_person']=$p['client_person'];
+        $data['client_email']=$p['client_email'];
+        $data['client_tel']=$p['client_tel'];
+        $data['work_skill_1']=$p['work_skill_1'];
+        $data['work_skill_2']=$p['work_skill_2'];
+        $data['work_skill_3']=$p['work_skill_3'];
+        $data['work_skill_4']=$p['work_skill_4'];
+        $data['work_skill_5']=$p['work_skill_5'];
+        $data['work_skill_6']=$p['work_skill_6'];
+        $data['work_skill_7']=$p['work_skill_7'];
+        $data['work_skill_8']=$p['work_skill_8'];
+        $data['work_skill_9']=$p['work_skill_9'];
+        $data['work_skill_10']=$p['work_skill_10'];
+        $data['pg_skill_1']=$p['pg_skill_1'];
+        $data['pg_skill_2']=$p['pg_skill_2'];
+        $data['pg_skill_3']=$p['pg_skill_3'];
+        $data['pg_skill_4']=$p['pg_skill_4'];
+        $data['pg_skill_5']=$p['pg_skill_5'];
+        $data['pg_skill_6']=$p['pg_skill_6'];
+        $data['pg_skill_7']=$p['pg_skill_7'];
+        $data['pg_skill_8']=$p['pg_skill_8'];
+        $data['pg_skill_9']=$p['pg_skill_9'];
+        $data['pg_skill_10']=$p['pg_skill_10'];
+        $data['md_skill_1']=$p['md_skill_1'];
+        $data['md_skill_2']=$p['md_skill_2'];
+        $data['md_skill_3']=$p['md_skill_3'];
+        $data['md_skill_4']=$p['md_skill_4'];
+        $data['md_skill_5']=$p['md_skill_5'];
+        $data['md_skill_6']=$p['md_skill_6'];
+        $data['md_skill_7']=$p['md_skill_7'];
+        $data['md_skill_8']=$p['md_skill_8'];
+        $data['md_skill_9']=$p['md_skill_9'];
+        $data['md_skill_10']=$p['md_skill_10'];
+        $data['os_skill_1']=$p['os_skill_1'];
+        $data['os_skill_2']=$p['os_skill_2'];
+        $data['os_skill_3']=$p['os_skill_3'];
+        $data['os_skill_4']=$p['os_skill_4'];
+        $data['os_skill_5']=$p['os_skill_5'];
+        $data['os_skill_6']=$p['os_skill_6'];
+        $data['os_skill_7']=$p['os_skill_7'];
+        $data['os_skill_8']=$p['os_skill_8'];
+        $data['os_skill_9']=$p['os_skill_9'];
+        $data['os_skill_10']=$p['os_skill_10'];
+        $data['db_skill_1']=$p['db_skill_1'];
+        $data['db_skill_2']=$p['db_skill_2'];
+        $data['db_skill_3']=$p['db_skill_3'];
+        $data['db_skill_4']=$p['db_skill_4'];
+        $data['db_skill_5']=$p['db_skill_5'];
+        $data['db_skill_6']=$p['db_skill_6'];
+        $data['db_skill_7']=$p['db_skill_7'];
+        $data['db_skill_8']=$p['db_skill_8'];
+        $data['db_skill_9']=$p['db_skill_9'];
+        $data['db_skill_10']=$p['db_skill_10'];
+        $data['record_update_date']=date("YmdHis");
+
+
+        if($p['project_no']!=''){
+            $qry=$this->sql->update("project_info")->set($data)->where("project_no='".$p['project_no']."'");
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+            return $p['project_no'];
+        }else{
+            $data['record_status']='0';
+            $qry=$this->sql->insert("project_info")->values($data);
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+            $last_idx=$this->adapter->getDriver()->getLastGeneratedValue();
+            return $last_idx;
+        }
+    }
+
+
+
+
+
+
+
+    public function departsChangeName($p){
+        $qry=$this->sql->update("depart_info")->set(array("depart_name"=>$p['name']))->where("concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code)='".$p['idx']."'");
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
+
+    public function departsAddName($p){
+        $qry=$this->sql->select("depart_info")->where("left(concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code),".strlen($s_idx).")='".$s_idx."'")->order("depart_first_code desc")->order("depart_second_code desc")->order("depart_third_code desc")->order("depart_forth_code desc")->limit(1);
+        if($p['idx']==''){
+            $qry->where("concat(depart_second_code,depart_third_code,depart_forth_code)='000000000'");
+            $s_ind=1;
+        }else if(strlen($p['idx'])==3){
+            $qry->where("concat(depart_first_code)='".$p['idx']."' and concat(depart_third_code,depart_forth_code)='000000'");
+            $s_ind=2;
+        }else if(strlen($p['idx'])==6){
+            $qry->where("concat(depart_first_code,depart_second_code)='".$p['idx']."' and concat(depart_forth_code)='000'");
+            $s_ind=3;
+        }else{
+            $qry->where("concat(depart_first_code,depart_second_code,depart_third_code)='".$p['idx']."'");
+            $s_ind=4;
+        }
+        $chk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        switch($s_ind){
+            case "1":
+                $n1=substr("00".(intval($chk['depart_first_code'])+1),-3,3);
+                $n2=$chk['depart_second_code'];
+                $n3=$chk['depart_third_code'];
+                $n4=$chk['depart_forth_code'];
+            break;
+            case "2":
+                $n1=$chk['depart_first_code'];
+                $n2=substr("00".(intval($chk['depart_second_code'])+1),-3,3);
+                $n3=$chk['depart_third_code'];
+                $n4=$chk['depart_forth_code'];
+            break;
+            case "3":
+                $n1=$chk['depart_first_code'];
+                $n2=$chk['depart_second_code'];
+                $n3=substr("00".(intval($chk['depart_third_code'])+1),-3,3);
+                $n4=$chk['depart_forth_code'];
+            break;
+            case "4":
+                $n1=$chk['depart_first_code'];
+                $n2=$chk['depart_second_code'];
+                $n3=$chk['depart_third_code'];
+                $n4=substr("00".(intval($chk['depart_forth_code'])+1),-3,3);
+            break;
+        }
+        $qry=$this->sql->insert("depart_info")->values(array("depart_name"=>$p['name'],"depart_first_code"=>$n1,"depart_second_code"=>$n2,"depart_third_code"=>$n3,"depart_forth_code"=>$n4,"record_status"=>0,"record_update_date"=>date("YmdHis")));
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
+
+    public function departsDeleteName($p){
+        switch($p['num']){
+            case "1":
+                $qry=$this->sql->select("depart_info")->where("depart_first_code='".substr($p['idx'],0,3)."' and depart_second_code!='000'");
+                $chk=$this->sql->prepareStatementForSqlObject($qry)->execute();
+                if($chk->count()>0){
+                    return "insidedepart";
+                }
+            break;
+            case "2":
+                $qry=$this->sql->select("depart_info")->where("concat(depart_first_code,depart_second_code)='".substr($p['idx'],0,6)."' and depart_third_code!='000'");
+                $chk=$this->sql->prepareStatementForSqlObject($qry)->execute();
+                if($chk->count()>0){
+                    return "insidedepart";
+                }
+            break;
+            case "3":
+                $qry=$this->sql->select("depart_info")->where("concat(depart_first_code,depart_second_code,depart_third_code)='".substr($p['idx'],0,9)."' and depart_forth_code!='000'");
+                $chk=$this->sql->prepareStatementForSqlObject($qry)->execute();
+                if($chk->count()>0){
+                    return "insidedepart";
+                }
+            break;
+        }
+        $qry=$this->sql->select("employee_info_1")->where("depart_code='".$p['idx']."'");
+        $chk=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        if($chk->count()>0){
+            return "insidemember";
+        }
+
+
+        $qry=$this->sql->delete("depart_info")->where("concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code)='".$p['idx']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        if($res){
+            return "OK";
+        }else{
+            return "FAILED";
+        }
+    }
+
+
+    public function getAllDepartList(){
+        $qry=$this->sql->select("depart_info")->where("record_status='0'")->order("depart_first_code asc")->order("depart_second_code asc")->order("depart_third_code asc")->order("depart_forth_code asc");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rr=[];
+        foreach($res as $r){
+            $rr[]=$r;
+        }
+        return $rr;
+    }
+
+    public function getAllDepartMemberList(){
+        $qry=$this->sql->select("employee_info_1")->where("work_status!='4' and employee_info_1.record_status='0'")->order("depart_code asc")->order("position_code asc")->order("employee_name_kana_1 asc")->order("employee_name_kana_2 asc");
+        $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("tel"=>new Expression("concat(tel_1,'-',tel_2,'-',tel_3)")),"LEFT");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rr=[];
+        foreach($res as $r){
+            $rr[]=$r;
+        }
+        return $rr;
+    }
+
+
+
+
+
+    public function settingHolidays($employee_idx,$holidays){
+        $uinfo=$this->getEmployeeInfo($employee_idx);
+        if($uinfo['data1']['work_status']!='4'){
+            $qry=$this->sql->select("holiday_history")->where("employee_idx='".$employee_idx."' and reason_type='".date("Y")."YEAR_HOLIDAY'");
+            $rchk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($rchk['wdate']==''){
+                $data['holidays_prevyear']=$uinfo['dataapp']['holidays'];
+                $data['holidays_prevyear_used']=$uinfo['dataapp']['holidays_used'];
+                $data['holidays']=$holidays;
+                $data['holidays_used']=0;
+                $qry=$this->sql->update("employee_info_app")->set($data)->where("employee_idx='".$employee_idx."'");
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+                $qry=$this->sql->insert("holiday_history")->values(array(
+                    "employee_idx"=>$employee_idx,
+                    "reason"=>date("Y")."年度の年次休暇付与",
+                    "reason_type"=>date("Y")."YEAR_HOLIDAY",
+                    "pm"=>"plus",
+                    "amount"=>$holidays,
+                    "wdate"=>date("Y-m-d H:i:s")
+                ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+                // echo "EXECUTED\n";
+            }else{
+                // echo "ALEADT EXECUTED\n";
+            }
+
+        }else{
+            // echo "NOT EXECUTED\n";
+        }
+    }
+
+
+    public function settingHolidaysSummer($employee_idx,$summer){
+        $uinfo=$this->getEmployeeInfo($employee_idx);
+        if($uinfo['data1']['work_status']!='4'){
+            $qry=$this->sql->select("holiday_history")->where("employee_idx='".$employee_idx."' and reason_type='".date("Y")."YEAR_SUMMER_HOLIDAY'");
+            $rchk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($rchk['wdate']==''){
+                $data['holidays_summer']=$summer;
+                $data['holidays_summer_used']=0;
+                $qry=$this->sql->update("employee_info_app")->set($data)->where("employee_idx='".$employee_idx."'");
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+                if($summer!=0){
+                    $qry=$this->sql->insert("holiday_history")->values(array(
+                        "employee_idx"=>$employee_idx,
+                        "reason"=>date("Y")."年度の夏休暇付与",
+                        "reason_type"=>date("Y")."YEAR_SUMMER_HOLIDAY",
+                        "pm"=>"plus",
+                        "amount"=>$summer,
+                        "wdate"=>date("Y-m-d H:i:s")
+                    ));
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+                echo "EXECUTED\n";
+            }else{
+                echo "ALEADT EXECUTED\n";
+            }
+
+        }else{
+            echo "NOT EXECUTED\n";
+        }
+    }
+
+
+    public function settingHolidaysCorpCreated($employee_idx,$corpcreated){
+        $uinfo=$this->getEmployeeInfo($employee_idx);
+        if($uinfo['data1']['work_status']!='4'){
+            $qry=$this->sql->select("holiday_history")->where("employee_idx='".$employee_idx."' and reason_type='".date("Y")."YEAR_CORPCREATED'");
+            $rchk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($rchk['wdate']==''){
+                $data['holidays_corpcreated']=$corpcreated;
+                $data['holidays_corpcreated_used']=0;
+                $qry=$this->sql->update("employee_info_app")->set($data)->where("employee_idx='".$employee_idx."'");
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+                if($summer!=0){
+                    $qry=$this->sql->insert("holiday_history")->values(array(
+                        "employee_idx"=>$employee_idx,
+                        "reason"=>date("Y")."年度の創立記念日付与",
+                        "reason_type"=>date("Y")."YEAR_CORPCREATED",
+                        "pm"=>"plus",
+                        "amount"=>$corpcreated,
+                        "wdate"=>date("Y-m-d H:i:s")
+                    ));
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+                echo "EXECUTED\n";
+            }else{
+                echo "ALEADT EXECUTED\n";
+            }
+
+        }else{
+            echo "NOT EXECUTED\n";
+        }
+    }
+
+
+
+
+    public function getEmployeeList($params){
+        $qry=$this->sql->select("employee_info_1")->columns(array(
+            "lastday"=>new Expression("(select commute_work_record.reg_date from commute_work_record where commute_work_record.employee_idx=employee_info_1.employee_idx order by commute_work_record.reg_date desc limit 1)"),
+            "employee_idx"=>"employee_idx",
+            "work_status"=>"work_status",
+            "employee_name_kanji_1"=>"employee_name_kanji_1",
+            "employee_name_kanji_2"=>"employee_name_kanji_2",
+            "employee_name_kana_1"=>"employee_name_kana_1",
+            "employee_name_kana_2"=>"employee_name_kana_2",
+            "depart_code"=>"depart_code",
+            "position_code"=>"position_code",
+            "hire_date"=>"hire_date",
+            "employee_type"=>"employee_type",
+            "employee_no"=>"employee_no",
+        ));
+        $qry->order("employee_info_1.depart_code asc")->order("employee_info_1.position_code asc")->order("employee_info_1.hire_date asc")->order("employee_name_kanji_1 asc")->order("employee_name_kanji_2 asc")->order("employee_info_1.employee_no asc");
+
+        // $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='') and work_status!=4");
+        $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='')");
+
+        $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender"),"INNER");
+
+        $qry->join("depart_info",new Expression("employee_info_1.depart_code=concat(depart_info.depart_first_code,depart_info.depart_second_code,depart_info.depart_third_code,depart_info.depart_forth_code)"),array("depart_name"=>"depart_name"),"LEFT");
+
+        $qry->join("position_master",new Expression("employee_info_1.position_code=position_master.position_code"),array("position_name"=>"position_name"),"LEFT");
+
+        $qry->join("project_history","employee_info_1.employee_idx=project_history.employee_idx",array("project_start_date"=>"start_date","project_end_date"=>"end_date"),"LEFT");
+        $qry->where("(project_history.end_date>'".date("Ymd")."' or project_history.end_date is null)");
+
+        $qry->join("project_info",new Expression("project_history.project_no=project_info.project_no"),array("project_name"=>"project_name","start_date"=>"start_date","end_date"=>"end_date"),"LEFT");
+
+        $qry->join("employee_info_app",new Expression("employee_info_1.employee_idx=employee_info_app.employee_idx"),array("holidays"=>"holidays","holidays_used"=>"holidays_used","holidays_prevyear"=>"holidays_prevyear","holidays_prevyear_used"=>"holidays_prevyear_used","holidays_summer"=>"holidays_summer","holidays_summer_used"=>"holidays_summer_used"),"LEFT");
+
+        $qry->group("employee_info_1.employee_idx");
+
+        if($params['allload']=='yes'){
+            $ret=$this->sql->prepareStatementForSqlObject($qry)->execute();
+            $rr=[];
+            foreach($ret as $r){
+                $qry=$this->sql->select("commute_work_record")->where("employee_idx='".$r['employee_idx']."'")->order("reg_date desc")->limit(1);
+                $lastrow=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $r['lastday']=$lastrow['reg_date'];
+                $rr[]=$r;
+            }
+            $ret=$rr;
+            return $ret;
+        }else{
+            $paginatorAdapter = new DbSelect($qry,$this->adapter);
+            $return = new Paginator($paginatorAdapter);
+            return $return;
+        }
+
+    }
+
+    public function getEmployeeInfoSimple($idx){
+        $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$idx."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        return $res;
+    }
+
+
+    public function getEmployeeInfo($idx){
+
+        $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$idx."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($res['employee_idx']!=''){
+            $qry=$this->sql->select("employee_info_2")->where("employee_idx='".$res['employee_idx']."'");
+            $cres=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($cres['employee_idx']==''){
+                $qry=$this->sql->insert("employee_info_2")->values(array(
+                    "employee_idx"=>$res['employee_idx'],
+                    "gender"=>'1',
+                    "record_update_date"=>date("Ymd595959")
+                ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }
+
+            $qry=$this->sql->select("employee_info_3")->where("employee_idx='".$res['employee_idx']."'");
+            $cres=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($cres['employee_idx']==''){
+                $qry=$this->sql->insert("employee_info_3")->values(array(
+                    "employee_idx"=>$res['employee_idx'],
+                    "record_update_date"=>date("Ymd595959")
+                ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }
+
+            $qry=$this->sql->select("employee_info_4")->where("employee_idx='".$res['employee_idx']."'");
+            $cres=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($cres['employee_idx']==''){
+                $qry=$this->sql->insert("employee_info_4")->values(array(
+                    "employee_idx"=>$res['employee_idx'],
+                    "record_update_date"=>date("Ymd595959")
+                ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }
+
+            $qry=$this->sql->select("employee_info_5")->where("employee_idx='".$res['employee_idx']."'");
+            $cres=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($cres['employee_idx']==''){
+                $qry=$this->sql->insert("employee_info_5")->values(array(
+                    "employee_idx"=>$res['employee_idx'],
+                    "record_update_date"=>date("Ymd595959")
+                ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }
+
+            $qry=$this->sql->select("employee_info_app")->where("employee_idx='".$res['employee_idx']."'");
+            $cres=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($cres['employee_idx']==''){
+                $qry=$this->sql->insert("employee_info_app")->values(array(
+                    "employee_idx"=>$res['employee_idx'],
+                    "password"=>'gngs1234'
+                ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }
+
+        }
+
+
+
+
+
+        $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$idx."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['data1']=$res;
+        $qry=$this->sql->select("employee_info_2")->where("employee_idx='".$idx."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['data2']=$res;
+        $qry=$this->sql->select("employee_info_3")->where("employee_idx='".$idx."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['data3']=$res;
+        $qry=$this->sql->select("employee_info_4")->where("employee_idx='".$idx."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['data4']=$res;
+
+        for($i=1;$i<=5;$i++){
+            $qry=$this->sql->select("employee_info_1")->columns(array("depart_code"=>"depart_code","consent_name"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)")))->where("employee_idx='".$ret['data1']['mid_consent_id_'.$i]."'");
+            $res2=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $ret['data1']['mid_consent_group_'.$i]=$res2['depart_code'];
+            $ret['data1']['mid_consent_name_'.$i]=$res2['consent_name'];
+        }
+        for($i=1;$i<=5;$i++){
+            $qry=$this->sql->select("employee_info_1")->columns(array("depart_code"=>"depart_code","consent_name"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)")))->where("employee_idx='".$ret['data1']['last_consent_id_'.$i]."'");
+            $res2=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $ret['data1']['last_consent_group_'.$i]=$res2['depart_code'];
+            $ret['data1']['last_consent_name_'.$i]=$res2['consent_name'];
+        }
+
+        $qry=$this->sql->select("visa_master")->where("visa_code='".$ret['data4']['visa_code']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['data4']['visa_name']=$res['visa_name'];
+
+        $qry=$this->sql->select("employee_info_5")->where("employee_idx='".$idx."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['data5']=$res;
+
+        $qry=$this->sql->select("employee_info_app")->where("employee_idx='".$idx."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['dataapp']=$res;
+
+        $qry=$this->sql->select("app_version");
+        $resrow=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $res=[];
+        foreach($resrow as $restemp){
+            $res[]=$restemp;
+        }
+        $ret['now_app_version']=$res;
+
+
+        $ret['depart_1']=substr($ret['data1']['depart_code'],0,3);
+        $qry=$this->sql->select("depart_info")->where("depart_first_code='".$ret['depart_1']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['depart_name']=$res['depart_name'];
+
+        $ret['depart_2']=substr($ret['data1']['depart_code'],3,3);
+        $qry=$this->sql->select("depart_info")->where("depart_first_code='".$ret['depart_1']."' and depart_second_code='".$ret['depart_2']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($res['depart_name']!=''){
+            $ret['depart_name'].=" ".$res['depart_name'];
+        }
+
+        $ret['depart_3']=substr($ret['data1']['depart_code'],6,3);
+        if($ret['depart_3']!='000'){
+            $qry=$this->sql->select("depart_info")->where("depart_first_code='".$ret['depart_1']."' and depart_second_code='".$ret['depart_2']."' and depart_third_code='".$ret['depart_3']."'");
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($res['depart_name']!=''){
+                $ret['depart_name'].=" ".$res['depart_name'];
+            }
+        }
+        $ret['depart_4']=substr($ret['data1']['depart_code'],-3,3);
+        if($ret['depart_4']!='000'){
+            $qry=$this->sql->select("depart_info")->where("depart_first_code='".$ret['depart_1']."' and depart_second_code='".$ret['depart_2']."' and depart_third_code='".$ret['depart_3']."' and depart_forth_code='".$ret['depart_4']."'");
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($res['depart_name']!=''){
+                $ret['depart_name'].=" ".$res['depart_name'];
+            }
+        }
+
+        $qry=$this->sql->select("position_master")->where("position_code='".$ret['data1']['position_code']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['position_name']=$res['position_name'];
+
+        if($ret['data1']['group_owner']=='y'){
+            $ret['position_addname']=" <span class='badge badge-success'>グループ統括</span>";
+        }
+        if($ret['data1']['team_manager']=='y'){
+            $ret['position_addname'].=" <span class='badge badge-primary'>チームマネージャー</span>";
+        }
+
+
+
+        $j=0;
+        $project=[];
+        $qry=$this->sql->select("project_history")->where("employee_idx='".$ret['data1']['employee_idx']."'");
+        $chks_row=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        foreach($chks_row as $chks){
+            if($chks['end_date']>date("Ymd")){
+                $qry=$this->sql->select("project_info")->where("project_no='".$chks['project_no']."'");
+                $proj=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $project[$j]['project_no']=$proj['project_no'];
+                $project[$j]['name']=$proj['project_name'];
+                $project[$j]['start']=$chks['start_date'];
+                $project[$j]['end']=$chks['end_date'];
+                $j++;
+            }
+        }
+//        print_r($project);exit;
+        $ret['project']=$project;
+
+        $j=0;
+        $consent=[];
+        for($i=1;$i<=5;$i++){
+            if($ret['data1']['mid_consent_id_'.$i]!=''){
+                $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$ret['data1']['mid_consent_id_'.$i]."'");
+                $chks=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $consent[$j]['name']=$chks['employee_name_kanji_1']." ".$chks['employee_name_kanji_2'];
+                $consent[$j]['employee_idx']=$chks['employee_idx'];
+                $j++;
+            }
+        }
+        $ret['mid_consent']=$consent;
+
+        $j=0;
+        $consent=[];
+        for($i=1;$i<=5;$i++){
+            if($ret['data1']['last_consent_id_'.$i]!=''){
+                $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$ret['data1']['last_consent_id_'.$i]."'");
+                $chks=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $consent[$j]['name']=$chks['employee_name_kanji_1']." ".$chks['employee_name_kanji_2'];
+                $consent[$j]['employee_idx']=$chks['employee_idx'];
+                $j++;
+            }
+        }
+        $ret['last_consent']=$consent;
+
+
+//        $ret['badge']=\Batch\Model\PushTable::getBadgeNums($ret['data1']['company_mail']);
+
+
+        return $ret;
+    }
+
+
+    public function getVisaMaster(){
+        $qry=$this->sql->select("visa_master")->order("seq asc");
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
+
+    public function getLastEmployeeNo(){
+        $qry=$this->sql->select("employee_info_1")->order("employee_no desc")->limit(1);
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
+
+    public function searchEmployeeNo($employee_no){
+        $qry=$this->sql->select("employee_info_1")->where("employee_no='".$employee_no."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($res['employee_idx']!=''){
+            return "exists";
+        }else{
+            return "not_exists";
+        }
+    }
+    public function searchCompanyMail($company_mail){
+        $qry=$this->sql->select("employee_info_1")->where("company_mail='".$company_mail."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($res['employee_idx']!=''){
+            return "exists";
+        }else{
+            return "not_exists";
+        }
+    }
+
+    public function getGroupList($g1='',$g2='',$g3=''){
+        $qry=$this->sql->select("depart_info");
+        if($g1!=''){
+            $qry->where("depart_first_code='".$g1."' and depart_second_code!='000'");
+        }else{
+            $qry->where("depart_second_code='000'");
+        }
+        if($g2!=''){
+            $qry->where("depart_second_code='".$g2."' and depart_third_code!='000'");
+        }else{
+            $qry->where("depart_third_code='000'");
+        }
+        if($g3!=''){
+            $qry->where("depart_third_code='".$g3."' and depart_forth_code!='000'");
+        }else{
+            $qry->where("depart_forth_code='000'");
+        }
+        $qry->order("depart_first_code asc");
+        $qry->order("depart_second_code asc");
+        $qry->order("depart_third_code asc");
+        $qry->order("depart_forth_code asc");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        return $res;
+    }
+
+    public function getPositionMaster(){
+        $qry=$this->sql->select("position_master")->order("seq asc");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rr=[];
+        foreach($res as $r){
+            $rr[]=$r;
+        }
+        return $rr;
+    }
+
+    public function getEmployeeListFromDepartNo($g1){
+        $qry=$this->sql->select("employee_info_1")->where("depart_code='".$g1."'");
+        $qry->columns(array(
+            "name_kanji"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)"),
+            "employee_idx"=>"employee_idx"));
+        $qry->order("employee_no asc");
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
+
+    public function getAllGroupMaster(){
+        $qry=$this->sql->select("depart_info")->where("depart_second_code='000'")->order("depart_first_code asc");
+        $res1=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        foreach($res1 as $r1){
+            $qry=$this->sql->select("depart_info")->where("depart_first_code='".$r1['depart_first_code']."' and depart_second_code!='000' and depart_third_code='000'")->order("depart_second_code asc");
+            $res2=$this->sql->prepareStatementForSqlObject($qry)->execute();
+            if($res2->count()==0){
+                $r['codes']=$r1['depart_first_code'].$r1['depart_second_code'].$r1['depart_third_code'].$r1['depart_forth_code'];
+                $r['names']=$r1['depart_name'];
+                $rr[]=$r;
+            }
+            foreach($res2 as $r2){
+                $qry=$this->sql->select("depart_info")->where("depart_first_code='".$r1['depart_first_code']."' and depart_second_code='".$r2['depart_second_code']."' and depart_third_code!='000' and depart_forth_code='000'")->order("depart_third_code asc");
+                $res3=$this->sql->prepareStatementForSqlObject($qry)->execute();
+                if($res3->count()==0){
+                    $r['codes']=$r2['depart_first_code'].$r2['depart_second_code'].$r2['depart_third_code'].$r2['depart_forth_code'];
+                    $r['names']=$r1['depart_name']." > ".$r2['depart_name'];
+                    $rr[]=$r;
+                }
+                foreach($res3 as $r3){
+                    $qry=$this->sql->select("depart_info")->where("depart_first_code='".$r1['depart_first_code']."' and depart_second_code='".$r2['depart_second_code']."' and depart_third_code='".$r3['depart_third_code']."' and depart_forth_code!='000'")->order("depart_forth_code asc");
+                    $res4=$this->sql->prepareStatementForSqlObject($qry)->execute();
+                    if($res4->count()==0){
+                        $r['codes']=$r3['depart_first_code'].$r3['depart_second_code'].$r3['depart_third_code'].$r3['depart_forth_code'];
+                        $r['names']=$r1['depart_name']." > ".$r2['depart_name']." > ".$r3['depart_name'];
+                        $rr[]=$r;
+                    }
+                    foreach($res4 as $r4){
+                        $r['codes']=$r4['depart_first_code'].$r4['depart_second_code'].$r4['depart_third_code'].$r4['depart_forth_code'];
+                        $r['names']=$r1['depart_name']." > ".$r2['depart_name']." > ".$r3['depart_name']." > ".$r4['depart_name'];
+                        $rr[]=$r;
+                    }
+                }
+            }
+        }
+        return $rr;
+    }
+
+    public function getSelectedDepartInfo($dp1,$dp2,$dp3,$dp4){
+        $qry=$this->sql->select("depart_info");
+        $qry->where("depart_first_code='".$dp1."' and depart_second_code='000' and depart_third_code='000' and depart_forth_code='000'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $rr['1']=$res['depart_name'];
+
+        if($dp2!=''){
+            $qry=$this->sql->select("depart_info");
+            $qry->where("depart_first_code='".$dp1."' and depart_second_code='".$dp2."' and depart_third_code='000' and depart_forth_code='000'");
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $rr['2']=$res['depart_name'];
+        }
+
+        if($dp3!=''){
+            $qry=$this->sql->select("depart_info");
+            $qry->where("depart_first_code='".$dp1."' and depart_second_code='".$dp2."' and depart_third_code='".$dp3."' and depart_forth_code='000'");
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $rr['3']=$res['depart_name'];
+        }
+
+        if($dp4!=''){
+            $qry=$this->sql->select("depart_info");
+            $qry->where("depart_first_code='".$dp1."' and depart_second_code='".$dp2."' and depart_third_code='".$dp3."' and depart_forth_code='".$dp4."'");
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $rr['4']=$res['depart_name'];
+        }
+        $rer='';$i=0;
+        foreach($rr as $r){
+            if($rer!=''){
+                $rer.=" / ";
+            }
+            $rer.=$r;
+        }
+        return $rer;
+    }
+
+    public function getAllLiveProjectMaster(){
+        $qry=$this->sql->select("project_info")->where("end_date>='".date("Ymd")."' or end_date is null or end_date=''")->order("end_date asc");
+        $res1=$this->sql->prepareStatementForSqlObject($qry)->execute();
+
+        $rr=[];
+        foreach($res1 as $r){
+            $rr[]=$r;
+        }
+
+        return $rr;
+    }
+
+    public function getPorjectInfoPreview($project_no){
+        $qry=$this->sql->select("project_info")->where("project_no='".$project_no."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $res['start_date']=date("Y-m-d",strtotime($res['start_date']));
+        $res['end_date']=date("Y-m-d",strtotime($res['end_date']));
+        $expstart=explode("-",$res['start_date']);
+        $expend=explode("-",$res['end_date']);
+        $res['start_date_y']=intval($expstart[0]);
+        $res['start_date_m']=intval($expstart[1]);
+        $res['start_date_d']=intval($expstart[2]);
+        $res['end_date_y']=intval($expend[0]);
+        $res['end_date_m']=intval($expend[1]);
+        $res['end_date_d']=intval($expend[2]);
+        return $res;
+    }
+
+
+    public function saveEmployeeDataStep1($s){
+
+        // print_r($s);exit;
+        if($s['group_owner']==''){$s['group_owner']='n';}
+        if($s['team_manager']==''){$s['team_manager']='n';}
+        if($s['hire_date']==''){
+            if($s['hire_date_y']!=''){
+                $s['hire_date']=$s['hire_date_y'].substr("0".$s['hire_date_m'],-2,2).substr("0".$s['hire_date_d'],-2,2);
+            }
+        }
+        if($s['hire_start_date']==''){
+            if($s['hire_start_date_y']!=''){
+                $s['hire_start_date']=$s['hire_start_date_y'].substr("0".$s['hire_start_date_m'],-2,2).substr("0".$s['hire_start_date_d'],-2,2);
+            }
+        }
+        if($s['hire_end_date']==''){
+            if($s['hire_end_date_y']!=''){
+                $s['hire_end_date']=$s['hire_end_date_y'].substr("0".$s['hire_end_date_m'],-2,2).substr("0".$s['hire_end_date_d'],-2,2);
+            }
+        }
+        // if($s['position_code']==''){
+            if($s['position']!=''){
+                $s['position_code']=$s['position'];
+            }
+        // }
+        if($s['work_status']==''){
+            $s['work_status']='0';
+        }
+        $data1=array(
+            "employee_no"=>$s['employee_no'],
+            "company_mail"=>$s['company_mail'],
+            "employee_type"=>$s['employee_type'],
+            "employee_name_kanji_1"=>$s['employee_name_kanji_1'],
+            "employee_name_kanji_2"=>$s['employee_name_kanji_2'],
+            "employee_name_kana_1"=>$s['employee_name_kana_1'],
+            "employee_name_kana_2"=>$s['employee_name_kana_2'],
+            "employee_name_eng_1"=>$s['employee_name_eng_1'],
+            "employee_name_eng_2"=>$s['employee_name_eng_2'],
+            "hire_date"=>$s['hire_date'],
+            "mid_consent_id_1"=>$s['mid_consent_id_1'],
+            "mid_consent_id_2"=>$s['mid_consent_id_2'],
+            "mid_consent_id_3"=>$s['mid_consent_id_3'],
+            "mid_consent_id_4"=>$s['mid_consent_id_4'],
+            "mid_consent_id_5"=>$s['mid_consent_id_5'],
+            "last_consent_id_1"=>$s['last_consent_id_1'],
+            "last_consent_id_2"=>$s['last_consent_id_2'],
+            "last_consent_id_3"=>$s['last_consent_id_3'],
+            "last_consent_id_4"=>$s['last_consent_id_4'],
+            "last_consent_id_5"=>$s['last_consent_id_5'],
+            "project_no_1"=>$s['project_no_1'],
+            "project_no_2"=>$s['project_no_2'],
+            "project_no_3"=>$s['project_no_3'],
+            "project_no_4"=>$s['project_no_4'],
+            "project_no_5"=>$s['project_no_5'],
+            "record_status"=>"0",
+            "record_update_date"=>date("YmdHis"),
+        );
+        // echo "c";print_r($s);
+
+        if($s['employee_idx']==''){
+            $qry=$this->sql->insert("employee_info_1")->values($data1);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+            $last_idx=$this->adapter->getDriver()->getLastGeneratedValue();
+        }else{
+            $qry=$this->sql->update("employee_info_1")->set($data1)->where("employee_idx='".$s['employee_idx']."'");
+            try{
+                $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+
+            }catch (\PDOException $e) {
+                echo $e->getMessage()."<br/>".$e->getFile().'@'.strval($e->getLine())."<br/>".strval($e->getCode());
+            }
+        }
+
+        // echo "d";print_r($s);
+
+       if($s['gender_open']==''){$s['gender_open']='0';}
+        if($s['birthday_open']==''){$s['birthday_open']='0';}
+        if($s['tel_open']==''){$s['tel_open']='0';}
+        if($s['address_open']==''){$s['address_open']='0';}
+        if($s['near_station_open']==''){$s['near_station_open']='0';}
+        if($s['married_open']==''){$s['married_open']='0';}
+        // if($s['birthday']==''){
+            if($s['birthday_y']!=''){
+                $s['birthday']=$s['birthday_y'].substr("0".$s['birthday_m'],-2,2).substr("0".$s['birthday_d'],-2,2);
+            }
+        // }
+        // if($s['postal_code']==''){
+            if($s['postal_code_1']!=''){
+                $s['postal_code']=$s['postal_code_1'].$s['postal_code_2'];
+            }
+        // }
+        $data2=array(
+            "gender"=>$s['gender'],
+            "gender_open"=>$s['gender_open'],
+            "birthday"=>$s['birthday'],
+            "birthday_open"=>$s['birthday_open'],
+            "tel_1"=>$s['tel_1'],
+            "tel_2"=>$s['tel_2'],
+            "tel_3"=>$s['tel_3'],
+            "tel_open"=>$s['tel_open'],
+            "postal_code"=>$s['postal_code'],
+            "address_1"=>$s['address_1'],
+            "address_2"=>$s['address_2'],
+            "address_open"=>$s['address_open'],
+            "near_station"=>$s['near_station'],
+            "near_station_open"=>$s['near_station_open'],
+            "married"=>$s['married'],
+            "married_open"=>$s['married_open'],
+            "employee_memo"=>$s['employee_memo'],
+            "record_status"=>"0",
+            "record_update_date"=>date("YmdHis"),
+        );
+        // echo "e";print_r($s);
+        if($s['employee_idx']==''){
+            $data2['employee_idx']=$last_idx;
+            $qry=$this->sql->insert("employee_info_2")->values($data2);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }else{
+            $qry=$this->sql->update("employee_info_2")->set($data2)->where("employee_idx='".$s['employee_idx']."'");
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+
+        // echo "f";
+
+        if($s['emp_insurance_date_y1']!=''){
+        // echo "fx1";
+            $se='';switch($s['emp_insurance_date_y1']){
+                case "R":$se.="令和";break;
+                case "H":$se.="平成";break;
+                case "S":$se.="昭和";break;
+            }
+        // echo "fx2:(".$se.$s['emp_insurance_date_y2']."年)";
+            $se=$this->seireki($se.$s['emp_insurance_date_y2']."年");
+        // echo "fx3";
+            $se.=substr("0".$s['emp_insurance_date_m'],-2,2).substr("0".$s['emp_insurance_date_d'],-2,2);
+        // echo "fx4";
+            $s['emp_insurance_date']=$se;
+        }
+
+        // echo "f1\n";
+        if($s['health_insurance_date_y1']!=''){
+        // echo "f11\n";
+            $se='';switch($s['health_insurance_date_y1']){
+                case "R":$se.="令和";break;
+                case "H":$se.="平成";break;
+                case "S":$se.="昭和";break;
+            }
+        // echo "f12\n";
+            $se=$this->seireki($se.$s['health_insurance_date_y2']."年");
+        // echo "f13\n";
+            $se.=substr("0".$s['health_insurance_date_m'],-2,2).substr("0".$s['health_insurance_date_d'],-2,2);
+        // echo "f14\n";
+            $s['health_insurance_date']=$se;
+        }
+        if($s['my_number_1']!=''){
+            $s['my_number']=$s['my_number_1'].$s['my_number_2'].$s['my_number_3'].$s['my_number_4'];
+        }
+        if($s['emp_insurance_no_1']!=''){
+            $s['emp_insurance_no']=$s['emp_insurance_no_1'].$s['emp_insurance_no_2'].$s['emp_insurance_no_3'];
+        }
+        if($s['health_insurance_no_1']==''){$s['health_insurance_no_1']='19421337';}
+        if($s['health_insurance_no_1']!=''){
+            $s['health_insurance_no']=$s['health_insurance_no_1'].$s['health_insurance_no_2'].$s['health_insurance_no_3'];
+        }
+        if($s['pension_insurance_no_1']!=''){
+            $s['pension_insurance_no']=$s['pension_insurance_no_1'].$s['pension_insurance_no_2'];
+        }
+        // echo "f2\n";
+
+
+        $data3=array(
+            "bank_code"=>$s['bank_code'],
+            "branch_code"=>$s['branch_code'],
+            "bank_type"=>$s['bank_type'],
+            "bank_number"=>$s['bank_number'],
+            "bank_name_kana_1"=>$s['bank_name_kana_1'],
+            "bank_name_kana_2"=>$s['bank_name_kana_2'],
+            "bank_name_kanji_1"=>$s['bank_name_kanji_1'],
+            "bank_name_kanji_2"=>$s['bank_name_kanji_2'],
+            "my_number"=>$s['my_number'],
+            "emp_insurance_date"=>$s['emp_insurance_date'],
+            "emp_insurance_no"=>$s['emp_insurance_no'],
+            "pension_insurance_no"=>$s['pension_insurance_no'],
+            "health_insurance_date"=>$s['health_insurance_date'],
+            "health_insurance_no"=>$s['health_insurance_no'],
+            "record_status"=>"0",
+            "record_update_date"=>date("YmdHis"),
+        );
+        // print_r($s);
+        // exit;
+        // echo "g";print_r($s);
+
+        if($s['employee_idx']==''){
+            $data3['employee_idx']=$last_idx;
+            $qry=$this->sql->insert("employee_info_3")->values($data3);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }else{
+            $qry=$this->sql->update("employee_info_3")->set($data3)->where("employee_idx='".$s['employee_idx']."'");
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+
+        // if($s['resident_expire']==''){
+            if($s['resident_expire_y']!=''){
+                $s['resident_expire']=$s['resident_expire_y'].$s['resident_expire_m'].$s['resident_expire_d'];
+            }
+        // }
+        // if($s['resident_apply']==''){
+            if($s['resident_apply_y']!=''){
+                $s['resident_apply']=$s['resident_apply_y'].$s['resident_apply_m'].$s['resident_apply_d'];
+            }
+        // }
+        // if($s['resident_card_expire']==''){
+            if($s['resident_card_expire_y']!=''){
+                $s['resident_card_expire']=$s['resident_card_expire_y'].$s['resident_card_expire_m'].$s['resident_card_expire_d'];
+            }
+            if($s['resident_card_1']!=''){
+                $s['resident_card']=$s['resident_card_1'].$s['resident_card_2'].$s['resident_card_3'];
+            }
+
+        // }
+        // if($s['resident_card']==''){
+            if($s['passport_expire_y']!=''){
+                $s['passport_expire']=$s['passport_expire_y'].$s['passport_expire_m'].$s['passport_expire_d'];
+            }
+        // }
+        $data4=array(
+            "nationality"=>$s['nationality'],
+            "visa_code"=>$s['visa_code'],
+            "resident_expire"=>$s['resident_expire'],
+            "passport"=>$s['passport'],
+            "passport_expire"=>$s['passport_expire'],
+            "resident_apply"=>$s['resident_apply'],
+            "resident_card"=>$s['resident_card'],
+            "resident_card_expire"=>$s['resident_card_expire'],
+            "visa_status"=>$s['visa_status'],
+            "record_status"=>"0",
+            "record_update_date"=>date("YmdHis"),
+        );
+        if($s['employee_idx']==''){
+            $data4['employee_idx']=$last_idx;
+            $qry=$this->sql->insert("employee_info_4")->values($data4);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }else{
+            $qry=$this->sql->update("employee_info_4")->set($data4)->where("employee_idx='".$s['employee_idx']."'");
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+        if($last_idx!=''){
+            $s['employee_idx']=$last_idx;
+        }
+
+        // echo "h";
+
+        return true;
+    }
+
+
+
+   public function saveEmployeeDataStep4($s){
+        // print_r($s);exit;
+        if($s['group_owner']==''){$s['group_owner']='n';}
+        if($s['team_manager']==''){$s['team_manager']='n';}
+
+        // if($s['depart_code']==''){
+            if($s['depart_1']!=''){
+                $s['depart_code']=substr($s['depart_1'].$s['depart_2'].$s['depart_3'].$s['depart_4']."0000000000",0,12);
+            }
+        // }
+        // if($s['position_code']==''){
+            if($s['position']!=''){
+                $s['position_code']=$s['position'];
+            }
+        // }
+        $data1=array(
+            "depart_code"=>$s['depart_code'],
+            "group_owner"=>$s['group_owner'],
+            "team_manager"=>$s['team_manager'],
+            "position_code"=>$s['position_code'],
+            "record_update_date"=>date("YmdHis"),
+        );
+        // print_r($data1);exit;
+        $qry=$this->sql->update("employee_info_1")->set($data1)->where("employee_idx='".$s['employee_idx']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+
+        return true;
+
+    }
+
+
+
+   public function saveEmployeeDataStep5($s){
+        // print_r($s);exit;
+        $data1=array(
+            "mid_consent_id_1"=>$s['mid_consent_id_1'],
+            "mid_consent_id_2"=>$s['mid_consent_id_2'],
+            "mid_consent_id_3"=>$s['mid_consent_id_3'],
+            "mid_consent_id_4"=>$s['mid_consent_id_4'],
+            "mid_consent_id_5"=>$s['mid_consent_id_5'],
+            "last_consent_id_1"=>$s['last_consent_id_1'],
+            "last_consent_id_2"=>$s['last_consent_id_2'],
+            "last_consent_id_3"=>$s['last_consent_id_3'],
+            "last_consent_id_4"=>$s['last_consent_id_4'],
+            "last_consent_id_5"=>$s['last_consent_id_5'],
+            "record_update_date"=>date("YmdHis"),
+        );
+        $qry=$this->sql->update("employee_info_1")->set($data1)->where("employee_idx='".$s['employee_idx']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        if($s['mid_consent_self']=='y'){
+            $qry=$this->sql->update("employee_info_1")->set(array(
+                "mid_consent_id_1"=>$s['employee_idx'],
+            ))->where("employee_idx='".$s['employee_idx']."'");
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+        if($s['last_consent_self']=='y'){
+            $qry=$this->sql->update("employee_info_1")->set(array(
+                "last_consent_id_1"=>$s['employee_idx'],
+            ))->where("employee_idx='".$s['employee_idx']."'");
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+
+        return true;
+
+    }
+
+
+   public function saveEmployeeDataStep6($s){
+        // print_r($s);exit;
+        for($i=1;$i<=5;$i++){
+            if($s['project_no_'.$i]!=''){
+                $qry=$this->sql->select("project_history")->where("
+                    employee_idx='".$s['employee_idx']."' and 
+                    project_no='".$s['project_no_'.$i]."'
+                ");
+                $chks=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                if($chks['employee_idx']==''){
+                    $qry=$this->sql->insert("project_history")->values(array(
+                        "employee_idx"=>$s['employee_idx'],
+                        "project_no"=>$s['project_no_'.$i],
+                        "start_date"=>$s['start_date_y_'.$i].substr("0".$s['start_date_m_'.$i],-2,2).substr("0".$s['start_date_d_'.$i],-2,2),
+                        "end_date"=>$s['end_date_y_'.$i].substr("0".$s['end_date_m_'.$i],-2,2).substr("0".$s['end_date_d_'.$i],-2,2)
+                    ));
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }else{
+                    $qry=$this->sql->update("project_history")->set(array(
+                        "start_date"=>$s['start_date_y_'.$i].substr("0".$s['start_date_m_'.$i],-2,2).substr("0".$s['start_date_d_'.$i],-2,2),
+                        "end_date"=>$s['end_date_y_'.$i].substr("0".$s['end_date_m_'.$i],-2,2).substr("0".$s['end_date_d_'.$i],-2,2)
+                    ))->where("employee_idx='".$s['employee_idx']."' and project_no='".$s['project_no_'.$i]."'");
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+            }
+        }
+
+        return true;
+
+    }
+
+    public function setEmployeeType($p){
+        $qry=$this->sql->update("employee_info_1")->set(array(
+            "work_status"=>$p['work_status'],
+            "employee_type"=>$p['employee_type'],
+        ))->where("employee_idx='".$p['employee_idx']."'");
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
+
+
+
+
+
+
+
+
+
+
+
+    public function saveEmployeeData($s){
+        if($s['group_owner']==''){$s['group_owner']='n';}
+        if($s['team_manager']==''){$s['team_manager']='n';}
+        if($s['hire_date']==''){
+            if($s['hire_date_y']!=''){
+                $s['hire_date']=$s['hire_date_y'].substr("0".$s['hire_date_m'],-2,2).substr("0".$s['hire_date_d'],-2,2);
+            }
+        }
+        if($s['hire_start_date']==''){
+            if($s['hire_start_date_y']!=''){
+                $s['hire_start_date']=$s['hire_start_date_y'].substr("0".$s['hire_start_date_m'],-2,2).substr("0".$s['hire_start_date_d'],-2,2);
+            }
+        }
+        if($s['hire_end_date']==''){
+            if($s['hire_end_date_y']!=''){
+                $s['hire_end_date']=$s['hire_end_date_y'].substr("0".$s['hire_end_date_m'],-2,2).substr("0".$s['hire_end_date_d'],-2,2);
+            }
+        }
+        if($s['depart_code']==''){
+            if($s['depart_1']!=''){
+                $s['depart_code']=substr($s['depart_1'].$s['depart_2'].$s['depart_3'].$s['depart_4']."0000000000",0,12);
+            }
+        }
+        if($s['position_code']==''){
+            if($s['position']!=''){
+                $s['position_code']=$s['position'];
+            }
+        }
+        if($s['work_status']==''){
+            $s['work_status']='0';
+        }
+        $data1=array(
+            "employee_no"=>$s['employee_no'],
+            "company_mail"=>$s['company_mail'],
+            "employee_type"=>$s['employee_type'],
+            "employee_name_kanji_1"=>$s['employee_name_kanji_1'],
+            "employee_name_kanji_2"=>$s['employee_name_kanji_2'],
+            "employee_name_kana_1"=>$s['employee_name_kana_1'],
+            "employee_name_kana_2"=>$s['employee_name_kana_2'],
+            "employee_name_eng_1"=>$s['employee_name_eng_1'],
+            "employee_name_eng_2"=>$s['employee_name_eng_2'],
+            "hire_date"=>$s['hire_date'],
+            "hire_start_date"=>$s['hire_start_date'],
+            "hire_end_date"=>$s['hire_end_date'],
+            "depart_code"=>$s['depart_code'],
+            "group_owner"=>$s['group_owner'],
+            "team_manager"=>$s['team_manager'],
+            "position_code"=>$s['position_code'],
+            "work_status"=>$s['work_status'],
+            "mid_consent_id_1"=>$s['mid_consent_id_1'],
+            "mid_consent_id_2"=>$s['mid_consent_id_2'],
+            "mid_consent_id_3"=>$s['mid_consent_id_3'],
+            "mid_consent_id_4"=>$s['mid_consent_id_4'],
+            "mid_consent_id_5"=>$s['mid_consent_id_5'],
+            "last_consent_id_1"=>$s['last_consent_id_1'],
+            "last_consent_id_2"=>$s['last_consent_id_2'],
+            "last_consent_id_3"=>$s['last_consent_id_3'],
+            "last_consent_id_4"=>$s['last_consent_id_4'],
+            "last_consent_id_5"=>$s['last_consent_id_5'],
+            "project_no_1"=>$s['project_no_1'],
+            "project_no_2"=>$s['project_no_2'],
+            "project_no_3"=>$s['project_no_3'],
+            "project_no_4"=>$s['project_no_4'],
+            "project_no_5"=>$s['project_no_5'],
+            "record_status"=>"0",
+            "record_update_date"=>date("YmdHis"),
+        );
+        if($s['idx']==''){
+            $qry=$this->sql->insert("employee_info_1")->values($data1);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+            $last_idx=$this->adapter->getDriver()->getLastGeneratedValue();
+            if($s['mid_consent_self']=='y'){
+                $qry=$this->sql->update("employee_info_1")->set(array(
+                    "mid_consent_id_1"=>$last_idx,
+                ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }
+            if($s['last_consent_self']=='y'){
+                $qry=$this->sql->update("employee_info_1")->set(array(
+                    "last_consent_id_1"=>$last_idx,
+                ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }
+
+        }else{
+            $qry=$this->sql->update("employee_info_1")->set($data1)->where("employee_idx='".$s['idx']."'");
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+            if($s['mid_consent_self']=='y'){
+                $qry=$this->sql->update("employee_info_1")->set(array(
+                    "mid_consent_id_1"=>$s['idx'],
+                ))->where("employee_idx='".$s['idx']."'");
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }
+            if($s['last_consent_self']=='y'){
+                $qry=$this->sql->update("employee_info_1")->set(array(
+                    "last_consent_id_1"=>$s['idx'],
+                ))->where("employee_idx='".$s['idx']."'");
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }
+        }
+
+        if($s['gender_open']==''){$s['gender_open']='0';}
+        if($s['birthday_open']==''){$s['birthday_open']='0';}
+        if($s['tel_open']==''){$s['tel_open']='0';}
+        if($s['address_open']==''){$s['address_open']='0';}
+        if($s['near_station_open']==''){$s['near_station_open']='0';}
+        if($s['married_open']==''){$s['married_open']='0';}
+        if($s['birthday']==''){
+            if($s['birthday_y']!=''){
+                $s['birthday']=$s['birthday_y'].substr("0".$s['birthday_m'],-2,2).substr("0".$s['birthday_d'],-2,2);
+            }
+        }
+        if($s['postal_code']==''){
+            if($s['postal_code_1']!=''){
+                $s['postal_code']=$s['postal_code_1'].$s['postal_code_2'];
+            }
+        }
+        $data2=array(
+            "gender"=>$s['gender'],
+            "gender_open"=>$s['gender_open'],
+            "birthday"=>$s['birthday'],
+            "birthday_open"=>$s['birthday_open'],
+            "tel_1"=>$s['tel_1'],
+            "tel_2"=>$s['tel_2'],
+            "tel_3"=>$s['tel_3'],
+            "tel_open"=>$s['tel_open'],
+            "postal_code"=>$s['postal_code'],
+            "address_1"=>$s['address_1'],
+            "address_2"=>$s['address_2'],
+            "address_open"=>$s['address_open'],
+            "near_station"=>$s['near_station'],
+            "near_station_open"=>$s['near_station_open'],
+            "married"=>$s['married'],
+            "married_open"=>$s['married_open'],
+            "employee_memo"=>$s['employee_memo'],
+            "record_status"=>"0",
+            "record_update_date"=>date("YmdHis"),
+        );
+        if($s['idx']==''){
+            $data2['employee_idx']=$last_idx;
+            $qry=$this->sql->insert("employee_info_2")->values($data2);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }else{
+            $qry=$this->sql->update("employee_info_2")->set($data2)->where("employee_idx='".$s['idx']."'");
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+
+        if($s['emp_insurance_date']==''){
+            if($s['emp_insurance_date_y1']!=''){
+                $se='';switch($s['emp_insurance_date_y1']){
+                    case "R":$se.="令和";break;
+                    case "H":$se.="平成";break;
+                    case "S":$se.="昭和";break;
+                }
+                $se=$this->seireki($se.$s['emp_insurance_date_y2']."年");
+                $se.=substr("0".$s['emp_insurance_date_m'],-2,2).substr("0".$s['emp_insurance_date_d'],-2,2);
+                $s['emp_insurance_date']=$se;
+            }
+        }
+
+        if($s['health_insurance_date']==''){
+            if($s['health_insurance_date_y1']!=''){
+                $se='';switch($s['health_insurance_date_y1']){
+                    case "R":$se.="令和";break;
+                    case "H":$se.="平成";break;
+                    case "S":$se.="昭和";break;
+                }
+                $se=$this->seireki($se.$s['health_insurance_date_y2']."年");
+                $se.=substr("0".$s['health_insurance_date_m'],-2,2).substr("0".$s['health_insurance_date_d'],-2,2);
+                $s['health_insurance_date']=$se;
+            }
+        }
+        if($s['my_number']==''){
+            if($s['my_number_1']!=''){
+                $s['my_number']=$s['my_number_1'].$s['my_number_2'].$s['my_number_3'].$s['my_number_4'];
+            }
+        }
+        if($s['emp_insurance_no']==''){
+            if($s['emp_insurance_no_1']!=''){
+                $s['emp_insurance_no']=$s['emp_insurance_no_1'].$s['emp_insurance_no_2'].$s['emp_insurance_no_3'];
+            }
+        }
+        if($s['health_insurance_no']==''){
+            if($s['health_insurance_no_1']==''){$s['health_insurance_no_1']='19421337';}
+            if($s['health_insurance_no_1']!=''){
+                $s['health_insurance_no']=$s['health_insurance_no_1'].$s['health_insurance_no_2'].$s['health_insurance_no_3'];
+            }
+        }
+        if($s['pension_insurance_no']==''){
+            if($s['pension_insurance_no_1']!=''){
+                $s['pension_insurance_no']=$s['pension_insurance_no_1'].$s['pension_insurance_no_2'];
+            }
+        }
+
+        $data3=array(
+            "bank_code"=>$s['bank_code'],
+            "branch_code"=>$s['branch_code'],
+            "bank_type"=>$s['bank_type'],
+            "bank_number"=>$s['bank_number'],
+            "bank_name_kana_1"=>$s['bank_name_kana_1'],
+            "bank_name_kana_2"=>$s['bank_name_kana_2'],
+            "bank_name_kanji_1"=>$s['bank_name_kanji_1'],
+            "bank_name_kanji_2"=>$s['bank_name_kanji_2'],
+            "my_number"=>$s['my_number'],
+            "emp_insurance_date"=>$s['emp_insurance_date'],
+            "emp_insurance_no"=>$s['emp_insurance_no'],
+            "pension_insurance_no"=>$s['pension_insurance_no'],
+            "health_insurance_date"=>$s['health_insurance_date'],
+            "health_insurance_no"=>$s['health_insurance_no'],
+            "record_status"=>"0",
+            "record_update_date"=>date("YmdHis"),
+        );
+        if($s['idx']==''){
+            $data3['employee_idx']=$last_idx;
+            $qry=$this->sql->insert("employee_info_3")->values($data3);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }else{
+            $qry=$this->sql->update("employee_info_3")->set($data3)->where("employee_idx='".$s['idx']."'");
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+
+        if($s['resident_expire']==''){
+            if($s['resident_expire_y']!=''){
+                $s['resident_expire']=$s['resident_expire_y'].$s['resident_expire_m'].$s['resident_expire_d'];
+            }
+        }
+        if($s['resident_apply']==''){
+            if($s['resident_apply_y']!=''){
+                $s['resident_apply']=$s['resident_apply_y'].$s['resident_apply_m'].$s['resident_apply_d'];
+            }
+        }
+        if($s['resident_card_expire']==''){
+            if($s['resident_card_expire_y']!=''){
+                $s['resident_card_expire']=$s['resident_card_expire_y'].$s['resident_card_expire_m'].$s['resident_card_expire_d'];
+            }
+        }
+        if($s['resident_card']==''){
+            if($s['resident_card_1']!=''){
+                $s['resident_card']=$s['resident_card_1'].$s['resident_card_2'].$s['resident_card_3'];
+            }
+        }
+
+        if($s['passport_expire']==''){
+            if($s['passport_expire_y']!=''){
+                $s['passport_expire']=$s['passport_expire_y'].$s['passport_expire_m'].$s['passport_expire_d'];
+            }
+        }
+
+        $data4=array(
+            "nationality"=>$s['nationality'],
+            "visa_code"=>$s['visa_code'],
+            "passport"=>$s['passport'],
+            "passport_expire"=>$s['passport_expire'],
+            "resident_expire"=>$s['resident_expire'],
+            "resident_apply"=>$s['resident_apply'],
+            "resident_card"=>$s['resident_card'],
+            "resident_card_expire"=>$s['resident_card_expire'],
+            "visa_status"=>$s['visa_status'],
+            "record_status"=>"0",
+            "record_update_date"=>date("YmdHis"),
+        );
+        if($s['idx']==''){
+            $data4['employee_idx']=$last_idx;
+            $qry=$this->sql->insert("employee_info_4")->values($data4);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }else{
+            $qry=$this->sql->update("employee_info_4")->set($data4)->where("employee_idx='".$s['idx']."'");
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+        if($last_idx!=''){
+            $s['idx']=$last_idx;
+        }
+
+
+        for($i=1;$i<=5;$i++){
+            if($s['project_no_'.$i]!=''){
+                $qry=$this->sql->select("project_history")->where("
+                    employee_idx='".$s['idx']."' and 
+                    project_no='".$s['project_no_'.$i]."'
+                ");
+                $chks=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                if($chks['employee_idx']==''){
+                    $qry=$this->sql->insert("project_history")->values(array(
+                        "employee_idx"=>$s['idx'],
+                        "project_no"=>$s['project_no_'.$i],
+                        "start_date"=>$s['start_date_y_'.$i].substr("0".$s['start_date_m_'.$i],-2,2).substr("0".$s['start_date_d_'.$i],-2,2),
+                        "end_date"=>$s['end_date_y_'.$i].substr("0".$s['end_date_m_'.$i],-2,2).substr("0".$s['end_date_d_'.$i],-2,2)
+                    ));
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }else{
+                    $qry=$this->sql->update("project_history")->set(array(
+                        "start_date"=>$s['start_date_y_'.$i].substr("0".$s['start_date_m_'.$i],-2,2).substr("0".$s['start_date_d_'.$i],-2,2),
+                        "end_date"=>$s['end_date_y_'.$i].substr("0".$s['end_date_m_'.$i],-2,2).substr("0".$s['end_date_d_'.$i],-2,2)
+                    ))->where("employee_idx='".$s['idx']."' and project_no='".$s['project_no_'.$i]."'");
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+            }
+        }
+
+
+
+
+
+        $qry=$this->sql->select("employee_info_app")->where("employee_idx='".$s['idx']."'");
+        $chks=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($chks['employee_idx']==''){
+            $dataapp['password']='gngs1234';
+            $dataapp['employee_idx']=$last_idx;
+            $qry=$this->sql->insert("employee_info_app")->values($dataapp);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+        if($last_idx!=''){
+            $s['idx']=$last_idx;
+        }
+        $summer=3;
+        if(date("m")>=9 || date("m")<=3){
+            $summer=0;
+        }
+        $exe_array=$this->config['VACATION_REGISTER'];
+        $recalc_execute=$exe_array[intval(date("m"))];
+        $this->settingHolidays($s['idx'],$recalc_execute,$summer);
+
+        return $s['idx'];
+    }
+
+
+
+    function seireki($wareki_year) {
+        $wareki_year=str_replace("０","0",
+            str_replace("１","1",
+            str_replace("２","2",
+            str_replace("３","3",
+            str_replace("４","4",
+            str_replace("５","5",
+            str_replace("６","6",
+            str_replace("７","7",
+            str_replace("８","8",
+            str_replace("９","9",
+            $wareki_year))))))))));
+        $wareki_year = str_replace('元年', '1年', $wareki_year);
+        // echo "X2\n";
+        if(preg_match('!^(明治|大正|昭和|平成|令和)([0-9]+)年$!', $wareki_year, $matches)) {
+        // echo "X3\n";
+            $era_name = $matches[1];
+        // echo "X4\n";
+            $year = intval($matches[2]);
+        // echo "X5\n";
+            if($era_name === '明治') {
+                $year += 1867;
+            } else if($era_name === '大正') {
+                $year += 1911;
+            } else if($era_name === '昭和') {
+                $year += 1925;
+            } else if($era_name === '平成') {
+                $year += 1988;
+            } else if($era_name === '令和') {
+                $year += 2018;
+            }
+        // echo "X6\n";
+            return $year;
+        }
+        return null;
+    }
+
+
+    function wareki($src) {
+        $src1=substr($src,0,4);
+        $src2=substr($src,-4,2);
+        $src3=substr($src,-2,2);
+        $src=$src1."/".$src2."/".$src3;
+        list($year, $month, $day) = explode('/', $src);
+        $date = str_replace('/', '', $src);
+        if ($date >= 20190501) {
+            $gengo = '令和';
+            $wayear = $year - 2018;
+        }elseif ($date >= 19890108) {
+            $gengo = '平成';
+            $wayear = $year - 1988;
+        } elseif ($date >= 19261225) {
+            $gengo = '昭和';
+            $wayear = $year - 1925;
+        } elseif ($date >= 19120730) {
+            $gengo = '大正';
+            $wayear = $year - 1911;
+        } else {
+            $gengo = '明治';
+            $wayear = $year - 1868;
+        }
+        switch ($wayear) {
+            case 1:
+                $wadate = $gengo.'元年'.$month.'月'.$day.'日';
+                break;
+            default:
+                $wadate = $gengo.sprintf("%02d", $wayear).'年'.$month.'月'.$day.'日';
+        }
+        return $wadate;
+    }
+
+
+
+    function wareki_array($src) {
+        $src1=substr($src,0,4);
+        $src2=substr($src,-4,2);
+        $src3=substr($src,-2,2);
+        $src=$src1."/".$src2."/".$src3;
+        list($year, $month, $day) = explode('/', $src);
+        $date = str_replace('/', '', $src);
+        if ($date >= 20190501) {
+            $gengo = 'R';
+            $wayear = $year - 2018;
+        }elseif ($date >= 19890108) {
+            $gengo = 'H';
+            $wayear = $year - 1988;
+        } elseif ($date >= 19261225) {
+            $gengo = 'S';
+            $wayear = $year - 1925;
+        } elseif ($date >= 19120730) {
+            $gengo = 'O';
+            $wayear = $year - 1911;
+        } else {
+            $gengo = 'M';
+            $wayear = $year - 1868;
+        }
+
+        $wa['y1']=$gengo;
+        $wa['y2']=$wayear;
+        $wa['m']=$month;
+        $wa['d']=$day;
+
+        return $wa;
+    }
+
+
+
+
+}

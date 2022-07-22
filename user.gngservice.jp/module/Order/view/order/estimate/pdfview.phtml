@@ -1,0 +1,145 @@
+<h1 style='font-size:12pt;'><?php echo $this->data['estimate_code']?> 見積書</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb" style='font-size:10pt;'>
+    <li class="breadcrumb-item">注文管理</li>
+    <li class="breadcrumb-item active"><?php echo $this->data['estimate_code']?></li>
+    <li class="breadcrumb-item active">見積書</li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+
+.form-control::-webkit-input-placeholder { color: #bbbbbb; }  /* WebKit, Blink, Edge */
+.form-control:-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 4 to 18 */
+.form-control::-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 19+ */
+.form-control:-ms-input-placeholder { color: #bbbbbb; }  /* Internet Explorer 10-11 */
+.form-control::-ms-input-placeholder { color: #bbbbbb; }  /* Microsoft Edge */
+
+dl{margin-bottom:0;padding-bottom:0;}
+.none_border{padding-bottom:0 !important;margin-bottom:0 !important;border:0 !important;}
+
+.defaultInfo{display:none;}
+</style>
+
+
+<div class='card' style='margin-top:10px;'>
+	<div class='card-header'>
+		<div class='float-left'>見積書情報</div>
+		<div class='float-right'>
+		</div>
+		<p class='clearfix'></p>
+	</div>
+	<div class='card-body'>
+		<dl class="row" id='top_box'>
+			<dt class="col-sm-3">発行者</dt>
+			<dd class="col-sm-9">株式会社ジエンジサービス</dd>
+			<dt class="col-sm-3">発行日</dt>
+			<dd class="col-sm-9"><?php echo $this->data['estimate_date']?></dd>
+			<dt class="col-sm-3" style='border-bottom:0;margin-bottom:0;padding-bottom:0;'>見積有効期間</dt>
+			<dd class="col-sm-9" style='border-bottom:0;margin-bottom:0;padding-bottom:0;'><?php echo $this->data['expire_date']?></dd>
+		</dl>
+	</div>
+</div>
+	<script type='text/javascript'>
+		var x=document.getElementById("top_box").getElementsByTagName("dt");
+		x[x.length-1].className='col-sm-3 none_border';
+		var x=document.getElementById("top_box").getElementsByTagName("dd");
+		x[x.length-1].className='col-sm-9 none_border';
+	</script>
+
+
+
+<div class='card' style='margin-top:10px;'>
+	<?php if(strtotime($this->data['expire_date']." 23:59:59")>time()):?>
+		<iframe style='width:100%;height:1130px;' src='//<?php echo $this->config['server_domain']['admin_domain']?>/order/estimatepdf?idx=<?php echo $this->data['idx']?>'></iframe>
+	<?php else:?>
+		<div style='padding:20px;text-align:center;color:red;'>見積書の有効期間が切れていました。</div>
+	<?php endif?>
+</div>
+
+
+<?php if(strtotime($this->data['expire_date']." 23:59:59")>time() && $this->data['email_signature']=='n'):?>
+	<form method='post' id='forms1' enctype='multipart/form-data' onsubmit='chk_forms();return false;'>
+	<input type='hidden' name='estimate_code' value='<?php echo $this->data['estimate_code']?>'/>
+	<input type='hidden' name='idx' value='<?php echo $this->data['idx']?>'/>
+	<div class='card' style='margin-top:10px;'>
+		<div class='card-header'>
+			<div class='float-left'>電子署名</div>
+			<div class='float-right'>
+			</div>
+			<p class='clearfix'></p>
+		</div>
+		<div class='card-body'>
+			<dl class="row">
+				<dt class="col-sm-3">署名方法</dt>
+				<dd class="col-sm-9">
+					<label><input type='radio' name='signature' id='signature_select_image' value='image' checked='checked' onclick='signature_select();'/> 印鑑イメージ</label> &nbsp; &nbsp;
+					<label><input type='radio' name='signature' id='signature_select_text' value='text' onclick='signature_select();'/> 仮想印鑑</label>
+				</dd>
+				<dt id='sig_image_1' class="col-sm-3">印鑑イメージアップロード</dt>
+				<dd id='sig_image_2' class="col-sm-9">
+					<input type='file' class='form-control' name='signature_file' id='signature_file'/>
+				</dd>
+				<dt id='sig_text_1' class="col-sm-3" style='border-bottom:0;margin-bottom:0;padding-bottom:0;'>仮想印鑑使用</dt>
+				<dd id='sig_text_2' class="col-sm-9" style='border-bottom:0;margin-bottom:0;padding-bottom:0;'>
+					<input type='text' class='form-control' name='signature_text' id='signature_text' size='4' placeholder='印鑑で使う文字をひらがなやカタカナ、漢字で入力してください。「１２文字まで」' maxlength='12'/>
+				</dd>
+			</dl>
+		</div>
+		<script type='text/javascript'>
+			function signature_select(){
+				if(document.getElementById('signature_select_image').checked==true){
+					document.getElementById("sig_image_1").style.display='';
+					document.getElementById("sig_image_2").style.display='';
+					document.getElementById("sig_text_1").style.display='none';
+					document.getElementById("sig_text_2").style.display='none';
+				}
+				if(document.getElementById('signature_select_text').checked==true){
+					document.getElementById("sig_text_1").style.display='';
+					document.getElementById("sig_text_2").style.display='';
+					document.getElementById("sig_image_1").style.display='none';
+					document.getElementById("sig_image_2").style.display='none';
+				}
+			}
+			signature_select();
+		</script>
+		<div class='text-center' style='margin-bottom:20px;'>
+			<button class='btn btn-danger'>確認完了（署名する）</button>
+		</div>
+	</div>
+	</form>
+	<script type='text/javascript'>
+		function chk_forms(){
+			var f=document.getElementById("forms1");
+			if(document.getElementById('signature_select_image').checked==true && $('#signature_file').val().length==0){
+				alert("印鑑イメージを選択してください。");
+				f.signature_file.focus();
+				return false;
+			}
+			if(document.getElementById('signature_select_text').checked==true && $('#signature_text').val().length==0){
+				alert("仮想印鑑を作る文字を入力してください。");
+				f.signature_text.focus();
+				return false;
+			}
+			if(document.getElementById('signature_select_text').checked==true && !ja2Bit($('#signature_text').val())){
+				alert("ひらがな、カタカナ、漢字のみ入力できます。");
+				f.signature_text.focus();
+				return false;
+			}
+
+			if(confirm("署名します。よろしいですか？")){
+				f.submit();
+			}
+		}
+		function ja2Bit(str){
+			return ( str.match(/^[\u30a0-\u30ff\u3040-\u309f\u3005-\u3006\u30e0-\u9fcf]+$/) )? true : false
+		}
+	</script>
+<?php elseif($this->data['email_signature']!='n'):?>
+	<div class='card' style='margin-top:10px;'>
+		<div class='card-body'>
+			<dd style='text-align:center;border-bottom:0;margin-bottom:0;padding-bottom:0;'>署名が完了されました。<br/><br/><b>今のページをリーロードや消したら、もう表示されません。</b></dd>
+		</div>
+	</div>
+<?php endif?>

@@ -1,0 +1,9 @@
+<div class='row' style='margin-top:20px;'>
+	<div class='col-12 col-lg-2'>
+		<div class="left-menu list-group">
+			<div class='divider'></div>
+			<a class="list-group-item<?php if(strstr($_SERVER['REQUEST_URI'],"/system/log")){ echo " active"; }?>" href='/system/log'>システムログ</a>
+			<a class="list-group-item<?php if(strstr($_SERVER['REQUEST_URI'],"/system/pushlog")){ echo " active"; }?>" href='/system/pushlog'>プッシュログ</a>
+		</div>
+	</div>
+	<div class='col-12 col-lg-10'>

@@ -1,0 +1,81 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/master.phtml';?>
+<h1>休日情報管理</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/master/skill'>休日情報管理</a></li>
+    <li class="breadcrumb-item active"><?php if($this->data['holiday_date']!=''):?>
+        <a href='/master/holidaysedit?holiday_date=<?php echo $this->data['holiday_date']?>'>「<?php echo $this->data['holiday_name']?>」修正</a>
+    <?php else:?>
+        <a href='/master/holidays'>登録</a>
+    <?php endif?>
+    </li>
+  </ol>
+</nav>
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+</style>
+<script type='text/javascript'>
+function chk_forms(f){
+    if(f.holiday_date.value.length<1){
+        alert("休日コードを入力してください。");
+        f.holiday_date.focus();
+        return false;
+    }
+    if(f.holiday_name.value.length<1){
+        alert("休日名を入力してください。");
+        f.holiday_name.focus();
+        return false;
+    }
+    f.submit();
+}
+function delete_this(code){
+    if(confirm("削除したら回復できません。よろしいですか？")){
+        forms=document.getElementsByTagName("form");
+        forms[1].actions.value='delete';
+        chk_forms(forms[1]);
+    }
+}
+function types_codechange(ids){
+    document.getElementById("holiday_date").value=rets[ids.value];
+}
+</script>
+
+<div class='list'>
+    <form method='post' action='' onsubmit='chk_forms(this);return false;'>
+        <?php if($this->data['holiday_date']!=''):?>
+            <input type='hidden' name='actions' value='edit'/>
+            <input type='hidden' name='origin_holiday_date' value='<?php echo $this->data['holiday_date']?>'/>
+        <?php endif?>
+        <table class='tbl-small-fonts table table-bordered table-hover table-sm'>
+            <tr>
+                <th style='width:150px;'><p class='col-form-label'>月日</p></th>
+                <td><input type='text' id='holiday_date' name='holiday_date' <?php if($this->data['holiday_date']!=''){ echo " readonly='readonly'";}?> class='form-control' value='<?php echo $this->data['holiday_date']?>' placeholder='2020-01-01'/></td>
+            </tr>
+            <tr>
+                <th><p class='col-form-label'>休日タイプ</p></th>
+                <td><select name='holiday_type' id='holiday_type' class='form-control'>
+                        <option value='gov'<?php if($this->data['holiday_type']=='gov' || $this->holiday_type=='gov'){echo " selected='selected'";}?>>国の祝日</option>
+                        <option value='cop'<?php if($this->data['holiday_type']=='cop' || $this->holiday_type=='cop'){echo " selected='selected'";}?>>会社休日</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <th><p class='col-form-label'>休日名</p></th>
+                <td><input type='text' name='holiday_name' class='form-control' value='<?php echo $this->data['holiday_name']?>' placeholder='名前'/></td>
+            </tr>
+        </table>
+        <p class='text-center'>
+            <button class='btn btn-warning'><?php if($this->data['holiday_date']!=''):?>修正<?php else:?>登録<?php endif?></button>
+            <?php if($this->data['holiday_date']!=''):?><button onclick='delete_this("<?php echo $this->data['holiday_date']?>");return false;' class='btn btn-danger'>削除</button><?php endif?>
+            <button class='btn btn-secondary' onclick='location.href="/master/holidays?holiday_type=<?php echo $this->holiday_type?>";return false;'>戻る</button>
+        </p>
+    </form>
+</div>
+<?php if($this->data['holiday_date']==''):?><script type='text/javascript'>types_codechange(document.getElementById("holiday_type"));</script><?php endif?>
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

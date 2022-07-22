@@ -1,0 +1,74 @@
+<div class='row' style='margin-top:20px;'>
+
+    <div class='col-12 col-lg-2'>
+        <h5 style='font-size:14pt'>契約管理</h5>
+        <div class="left-menu list-group">
+            <a class="list-group-item active" href='<?=$this->url('contract', array('action'=>'index'));?>'>契約一覧</a>
+        </div>
+    </div>
+
+    <div class='col-12 col-lg-10'>
+        <h1>契約一覧</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+                <li class="breadcrumb-item active"><a href="<?=$this->url('contract', array('action'=>'index'));?>">契約情報一覧</a></li>
+            </ol>
+        </nav>
+
+        <!-- 契約情報登録フォーム -->
+        <?php
+        $form->setAttribute('action', $this->url('contract', array('action' => 'add')));
+        $form->prepare();
+
+        ?>
+        <?=$this->form()->openTag($form);?>
+            <div class='card' style='margin-top:10px;'>
+                <div class='card-header'>契約情報</div>
+                <div class='card-body'>
+                    <dl class="row">
+
+                        <dt class="col-sm-3">契約番号</dt>
+                        <dd class="col-sm-9">
+                            <?=$this->formRow($form->get('contract_no'));?>
+                        </dd>
+
+                        <dt class="col-sm-3">契約名</dt>
+                        <dd class="col-sm-9">
+                            <?=$this->formRow($form->get('contract_name'));?>
+                        </dd>
+
+                        <dt class="col-sm-3">契約開始日</dt>
+                        <dd class="col-sm-9">
+                            <?=$this->formRow($form->get('contract_start_date'));?>
+                        </dd>
+
+                        <dt class="col-sm-3">契約終了日</dt>
+                        <dd class="col-sm-9">
+                            <?=$this->formRow($form->get('contract_end_date'));?>
+                        </dd>
+
+                        <dt class="col-sm-3">委託元</dt>
+                        <dd class="col-sm-9">
+                            <?=$this->formRow($form->get('contractor_id'));?>
+                        </dd>
+
+                        <dt class="col-sm-3">委託先</dt>
+                        <dd class="col-sm-9">
+                            <?=$this->formRow($form->get('subcontractor_id'));?>
+                        </dd>
+
+                    </dl>
+                </div>
+            </div>
+
+            <p class='text-center' style='margin-top:20px;'>
+                <input type="submit" class="btn btn-danger" value="登録">
+                <a href="<?=$this->url('contract', array('action' => 'index'));?>" class="btn disabled" role="button">戻る</a>
+            </p>
+        <?=$this->form()->closeTag();?>
+
+    </div>
+</div>
+
+

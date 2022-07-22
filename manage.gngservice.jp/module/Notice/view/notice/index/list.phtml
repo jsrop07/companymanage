@@ -1,0 +1,70 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/notice.phtml';?>
+<h1>お知らせ一覧</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">お知らせ</li>
+    <li class="breadcrumb-item active"><a href='/resources/employee'>お知らせ一覧</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+</style>
+
+<div class='list'>
+    <table class='tbl-small-fonts table table-bordered table-hover table-sm'>
+        <tr class='thead-dark'>
+            <th class='text-right' style='max-width:;'>NO</th>
+            <th class='text-center' style='max-width:;'>発信日</th>
+            <th class='text-center' style='max-width:;'>満了日</th>
+            <th class='text-center' style='max-width:;'>区分</th>
+            <th class='text-center' style='max-width:;'>タイトル</th>
+            <th class='text-center' style='max-width:;'>確認/対象</th>
+            <th class='text-center' style='max-width:;'>作成者</th>
+        </tr>
+        <?php $aii=0; 
+        if(sizeof($this->noticelist)>0):
+            foreach($this->noticelist as $l):
+                if($l['work_status']!='4'):
+                    $pcount=$this->totalpagenum-($this->pagecount*($this->pagenum-1)) -$aii;
+                    ?>
+                <tr <?php
+                
+                ?> onclick='location.href="/notice/view?notice_no=<?php echo $l['notice_no']?>";' title='<?php echo $l['notice_title']?>' style='cursor:pointer;'>
+                    <td class='text-right'><?php echo $pcount?>
+                    </td>
+                    <td class='text-center'><?php if($l['publish_date']!=''){ echo date("Y-m-d H:i",strtotime($l['publish_date'])); }else{ echo "<span style='color:gray;'>未設定</span>"; }?></td>
+                    <td class='text-center'><?php if($l['validate_date']!=''){ echo date("Y-m-d H:i",strtotime($l['validate_date'])); }else{ echo "<span style='color:gray;'>未設定</span>"; }?></td>
+                    <td class='text-center'><?php switch($l['notice_type']){
+                        case "0": echo "お知らせ";break;
+                        case "1": echo "アンケート";break;
+                    }?></td>
+                    <td class='text-left'><?php echo $l['notice_title']?></td>
+                    <td class='text-center'><?php echo $l['read_status']?>/<?php echo $l['read_all']?></td>
+                    <td class='text-center'><?php echo $l['admin_name']?></td>
+                </tr>
+        <?php $aii++; endif;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='7' class='text-center'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+</div>
+<div class='text-center'>
+    <?php
+    echo $this->paginationControl(
+        $this->noticelist,
+        'sliding',
+        array('layout/pagination', 'Notice'),
+        array('url' => "")
+    );
+    ?>
+</div>
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

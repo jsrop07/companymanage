@@ -1,0 +1,20 @@
+<div class='signin'>
+	<form class="form-horizontal" method='post' onsubmit='chk_form(this);return false;'>
+	<h3><?php echo $this->translate("Find ID / Password")?></h3>
+	<div class='bg-danger' style='padding:10px;'>
+		<?php echo $this->translate("We sent the login ID and temporary password to with your e-mail in Sign up. <br/> Please try to log in again via the mail.")?>
+	</div>
+
+	<div class='panel panel-default'>
+		<div class='panel-body text-center'>
+			<?php $email=$this->params['email'];
+				$em=explode("@",$email);
+				$emm=$em[1];
+				$em1=strtoupper(substr($emm,0,1));
+				$em2=substr($emm,1,strlen($emm)-1);
+				$email_svc=$em1.$em2; ?>
+			<a class='btn btn-danger btn-lg' href='http://<?php echo strtolower($email_svc)?>' target='_blank'><?php echo $email_svc?> <?php echo $this->translate("Site Shortcuts")?></a>
+			<a href='/' class='btn btn-default btn-lg'><?php echo $this->translate("Home")?></a>
+		</div>
+	</div>
+</div>

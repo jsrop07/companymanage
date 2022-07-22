@@ -1,0 +1,508 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/resources.phtml';?>
+<h1><?php if($this->s['employee_idx']==''):?>
+	社員登録
+	<?php else:?>
+		社員情報修正
+	<?php endif?>（確認）</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">人事・考課管理</li>
+    <li class="breadcrumb-item"><a href='/resources/employee'>社員一覧</a></li>
+    <?php if($this->s['employee_idx']!=''):?>
+    	<li class="breadcrumb-item"><?php echo $this->s['employee_name_kanji_1']?> <?php echo $this->s['employee_name_kanji_2']?></li>
+    <?php endif?>
+    <?php if($this->s['employee_idx']!=''):?>
+	    <li class="breadcrumb-item active"><a href='/resources/employeewrite?idx=<?php echo $this->s['employee_idx']?>'>社員情報修正</a></li>
+    <?php else:?>
+	    <li class="breadcrumb-item active"><a href='/resources/employeewrite'>社員登録</a></li>
+	<?php endif?>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.employee_insert .row{border-bottom:1px dotted #aaaaaa;padding-top:5px;padding-bottom:5px;margin-bottom:0;}
+	.employee_insert .col-sm-2{border-right:1px solid #aaaaaa;padding-top:3px;}
+	.red{color:red;}
+	.error_active{border-color:red;background-color:#ef9a9a;}
+	.error_text{color:red;padding:0;margin:0;}
+
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.red{color:red;}
+	.error_active{border-color:red;background-color:#ef9a9a;}
+	.error_text{color:red;padding:0;margin:0;}
+	.employee_insert{margin-bottom:10px;}
+</style>
+
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/resources/employeewrite_final' name='employee_form' id='employee_form_end' onsubmit='chk_employee_form(this);return false;'>
+
+<div class='card employee_insert'>
+	<div class='card-header'>基本情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'>社員区分</label>
+			<div class='col-sm-9'>
+				<?php switch($this->s['employee_type']){
+					case "1": echo "正社員";break;
+					case "2": echo "契約社員";break;
+					case "3": echo "パート";break;
+				}
+			?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>社員番号</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='employee_no_msgbox'></p>
+				<?php echo $this->s['employee_no']?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>社員名（漢字）</label>
+			<div class='col-sm-9'>
+				<?php echo $this->s['employee_name_kanji_1']?> <?php echo $this->s['employee_name_kanji_2']?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>社員名（カナ）</label>
+			<div class='col-sm-9'>
+				<?php echo $this->s['employee_name_kana_1']?> <?php echo $this->s['employee_name_kana_2']?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>社員名（ローマ字）</label>
+			<div class='col-sm-9'>
+				<?php echo $this->s['employee_name_eng_1']?> <?php echo $this->s['employee_name_eng_2']?>
+			</div>
+		</div>
+		<?php if($this->s['employee_type']=='1'):?>
+			<div id='employee_1'>
+				<div class='form-group row'>
+					<label class='col-sm-3'>入社日</label>
+					<div class='col-sm-9'>
+						<?php echo $this->s['hire_date_y']?>年
+						<?php echo $this->s['hire_date_m']?>月
+						<?php echo $this->s['hire_date_d']?>日
+					</div>
+				</div>
+			</div>
+		<?php endif?>
+		<?php if($this->s['employee_type']!='1'):?>
+			<div id='employee_2'>
+				<div class='form-group row'>
+					<label class='col-sm-3'>雇用期間</label>
+					<div class='col-sm-9'>
+						<?php echo $this->s['hire_start_date_y']?>年
+						<?php echo $this->s['hire_start_date_m']?>月
+						<?php echo $this->s['hire_start_date_d']?>日
+						〜
+						<?php echo $this->s['hire_end_date_y']?>年
+						<?php echo $this->s['hire_end_date_m']?>月
+						<?php echo $this->s['hire_end_date_d']?>日
+					</div>
+				</div>
+			</div>
+		<?php endif?>
+		<div class='form-group row'>
+			<label class='col-sm-3'>所属</label>
+			<div class='col-sm-9'>
+				<?php echo $this->departInfo?>
+				<?php if($this->s['group_owner']=='y'):?>
+					（グループ統括）
+				<?php endif?>
+				<?php if($this->s['team_manager']=='y'):?>
+					（チームマネージャー）
+				<?php endif?>
+			</div>
+		</div>
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'>役職</label>
+			<div class='col-sm-9'>
+				<?php foreach($this->position_master as $ps){
+					if($ps['position_code']==$this->s['position']){
+						echo $ps['position_name'];
+					}
+				}?>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>社員情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'>性別</label>
+			<div class='col-sm-9'>
+				<?php if($this->s['gender']=='1'):?>男<?php endif?>
+				<?php if($this->s['gender']=='2'):?>女<?php endif?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>生年月日</label>
+			<div class='col-sm-9'>
+				<?php echo $this->s['birthday_y']?>年
+				<?php echo $this->s['birthday_m']?>月
+				<?php echo $this->s['birthday_d']?>日
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>マイナンバー</label>
+			<div class='col-sm-9'>
+				<?php if($this->s['my_number_1']!=''):?>
+					<?php echo $this->s['my_number_1']?>-<?php echo $this->s['my_number_2']?>-<?php echo $this->s['my_number_3']?>
+				<?php else:?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php endif?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>連絡先</label>
+			<div class='col-sm-9'>
+				<?php echo $this->s['tel_1']?>-
+				<?php echo $this->s['tel_2']?>-
+				<?php echo $this->s['tel_3']?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>住所</label>
+			<div class='col-sm-9'>〒<?php echo $this->s['postal_code_1']?>-<?php echo $this->s['postal_code_2']?><br/>
+				<?php echo $this->s['address_1']?>
+				<?php echo $this->s['address_2']?><br/>
+				<?php echo $this->s['near_station']?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>メールアドレス</label>
+			<div class='col-sm-9'>
+				<?php echo $this->s['company_mail']?>
+			</div>
+		</div>
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'>配偶者</label>
+			<div class='col-sm-9'>
+				<?php if($this->s['married']=='1'){
+					echo "有";
+				}else{
+					echo "無";
+				}
+				?>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>厚生年金・健康保健・雇用保険</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'>雇用保険取得日</label>
+			<div class='col-sm-9'>
+				<?php if($this->s['emp_insurance_date_y2']==''):?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php else:?>
+					<?php switch($this->s['emp_insurance_date_y1']){
+						case "R": echo "令和"; break;
+						case "H": echo "平成"; break;
+						case "S": echo "昭和"; break;
+					}?><?php echo $this->s['emp_insurance_date_y2']?>年
+					<?php echo $this->s['emp_insurance_date_m']?>月
+					<?php echo $this->s['emp_insurance_date_d']?>日
+				<?php endif?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>雇用被保護者番号</label>
+			<div class='col-sm-9'>
+				<?php if($this->s['emp_insurance_no_1']==''):?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php else:?>
+					<?php echo $this->s['emp_insurance_no_1']?> - 
+					<?php echo $this->s['emp_insurance_no_2']?> - 
+					<?php echo $this->s['emp_insurance_no_3']?>
+				<?php endif?>
+			</div>
+		</div>
+<!-- 		<div class='form-group row'>
+			<label class='col-sm-3'>健康保険交付日</label>
+			<div class='col-sm-9'>
+				<?php if($this->s['health_insurance_date_y2']==''):?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php else:?>
+					<?php switch($this->s['health_insurance_date_y1']){
+						case "R": echo "令和"; break;
+						case "H": echo "平成"; break;
+						case "S": echo "昭和"; break;
+					}?><?php echo $this->s['health_insurance_date_y2']?>年
+					<?php echo $this->s['health_insurance_date_m']?>月
+					<?php echo $this->s['health_insurance_date_d']?>日
+				<?php endif?>
+			</div>
+		</div>
+ -->		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'>健康保険番号</label>
+			<div class='col-sm-9'>
+				<?php if($this->s['health_insurance_no_1']==''):?>
+				<?php else:?>
+					記号 <?php echo $this->s['health_insurance_no_1']?>
+				<?php endif?>
+				<?php if($this->s['health_insurance_no_2']==''):?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php else:?>
+					番号 <?php echo $this->s['health_insurance_no_2']?>
+				<?php endif?>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>給与口座情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'>銀行名</label>
+			<div class='col-sm-9'>
+				<?php if($this->s['bank_code']=='' && $this->s['branch_code']=='' && $this->s['bank_number']==''):?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php else:?>
+					<?php echo $this->s['bank_code']?>
+					<?php echo $this->s['branch_code']?><br/>
+					<?php switch($this->s['bank_type']){
+						case "1": echo "普通";break;
+						case "2": echo "定期";break;
+						case "3": echo "当座";break;
+					}?> <?php echo $this->s['bank_number']?>
+					<br/>
+					<?php echo $this->s['bank_name_kana_1']?> <?php echo $this->s['bank_name_kana_2']?>
+					<br/>
+					<?php echo $this->s['bank_name_kanji_1']?> <?php echo $this->s['bank_name_kanji_2']?>
+				<?php endif?>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>国籍・パスポート＆在留資格情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'>国籍</label>
+			<div class='col-sm-9'>
+				<?php switch($this->s['nationality']){
+					case "01": echo "日本"; break;
+					case "02": echo "韓国"; break;
+					case "03": echo "中国"; break;
+					case "04": echo "大満"; break;
+				}?>
+			</div>
+		</div>
+		<?php if($this->s['nationality']!='01'):?>
+			<div id='nations'>
+				<div class='form-group row'>
+					<label class='col-sm-3'>在留資格</label>
+					<div class='col-sm-9'>
+						<?php foreach($this->visa_master as $v):
+							if($this->s['visa_code']==$v['visa_code']):?>
+								<?php echo $v['visa_name']?>
+							<?php endif?>
+						<?php endforeach?>
+					</div>
+				</div>
+				<div class='form-group row'>
+					<label class='col-sm-3'>在留期間（満了日）</label>
+					<div class='col-sm-9'>
+						<?php if($this->s['resident_expire_y']==''):?>
+							<span style='color:#aaaaaa;'>未登録</span>
+						<?php else:?>
+							<?php echo $this->s['resident_expire_y']?>年
+						<?php endif?>
+					</div>
+				</div>
+<!-- 				<div class='form-group row'>
+					<label class='col-sm-3'>在留許可年月日</label>
+					<div class='col-sm-9'>
+						<?php if($this->s['resident_apply_y']==''):?>
+							<span style='color:#aaaaaa;'>未登録</span>
+						<?php else:?>
+							<?php echo $this->s['resident_apply_y']?>年
+							<?php echo $this->s['resident_apply_m']?>月
+							<?php echo $this->s['resident_apply_d']?>日
+						<?php endif?>
+					</div>
+				</div> -->
+				<div class='form-group row'>
+					<label class='col-sm-3'>在留カード番号</label>
+					<div class='col-sm-9'>
+						<?php if($this->s['resident_card_1']==''):?>
+							<span style='color:#aaaaaa;'>未登録</span>
+						<?php else:?>
+							<?php echo $this->s['resident_card_1']?> -
+							<?php echo $this->s['resident_card_2']?> -
+							<?php echo $this->s['resident_card_3']?>
+						<?php endif?>
+					</div>
+				</div>
+				<div class='form-group row'>
+					<label class='col-sm-3'>在留カード有効期限</label>
+					<div class='col-sm-9'>
+						<?php if($this->s['resident_card_expire_y']==''):?>
+							<span style='color:#aaaaaa;'>未登録</span>
+						<?php else:?>
+							<?php echo $this->s['resident_card_expire_y']?>年
+							<?php echo $this->s['resident_card_expire_m']?>月
+							<?php echo $this->s['resident_card_expire_d']?>日
+						<?php endif?>
+					</div>
+				</div>
+				<div class='form-group row'>
+					<label class='col-sm-3'>パスポート番号</label>
+					<div class='col-sm-9'>
+						<?php if($this->s['passport']==''):?>
+							<span style='color:#aaaaaa;'>未登録</span>
+						<?php else:?>
+							<?php echo $this->s['passport']?>
+						<?php endif?>
+					</div>
+				</div>
+				<div class='form-group row' style='border-bottom:0;'>
+					<label class='col-sm-3'>パスポート有効期間</label>
+					<div class='col-sm-9'>
+						<?php if($this->s['passport_expire_y']==''):?>
+							<span style='color:#aaaaaa;'>未登録</span>
+						<?php else:?>
+							<?php echo $this->s['passport_expire_y']?>年
+							<?php echo $this->s['passport_expire_m']?>月
+							<?php echo $this->s['passport_expire_d']?>日
+						<?php endif?>
+					</div>
+				</div>
+			</div>
+		<?php endif?>
+	</div>
+</div>
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>メモ（管理画面のみ表示される）</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'>メモ</label>
+			<div class='col-sm-9'>
+				<?php if($this->s['employee_memo']==''):?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php else:?>
+					<?php echo $this->s['employee_memo']?>
+				<?php endif?>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>承認情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'>中間承認者</label>
+			<div class='col-sm-9'>
+				<?php if($this->s['mid_consent_self']=='y'):?>
+					対象者を中間承認者として設定
+				<?php else:?>
+					<?php for($i=1;$i<=5;$i++):?>
+						<?php foreach($this->all_group_master as $ag):?>
+							<?php if($ag['codes']==$this->s['mid_consent_group_'.$i]):?>
+								<?php echo $this->s['mid_consent_name_'.$i]?>
+								, <?php echo $ag['names']?><br/>
+							<?php endif?>
+						<?php endforeach?>
+					<?php endfor?>
+				<?php endif?>
+			</div>
+		</div>
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'>最終承認者</label>
+			<div class='col-sm-9'>
+				<?php if($this->s['last_consent_self']=='y'):?>
+					対象者を最終承認者として設定
+				<?php else:?>
+					<?php for($i=1;$i<=5;$i++):?>
+						<?php foreach($this->all_group_master as $ag):?>
+							<?php if($ag['codes']==$this->s['last_consent_group_'.$i]):?>
+								<?php echo $this->s['last_consent_name_'.$i]?>
+								, <?php echo $ag['names']?><br/>
+							<?php endif?>
+						<?php endforeach?>
+					<?php endfor?>
+				<?php endif?>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>プロジェクト情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<?php $existsi=0; for($i=0;$i<5;$i++):?>
+			<?php if($this->s['project_no_'.$i]!=''):?>
+				<?php foreach($this->all_live_project_master as $al):?>
+					<?php if($al['project_no']==$this->s['project_no_'.$i]):?>
+						<div class='form-group row'>
+							<label class='col-sm-3'>プロジェクト<?php if($existsi!=0){echo " (".($existsi+1).")";}?></label>
+							<div class='col-sm-9'>
+								<?php echo $al['project_name']?><br/>
+								<span class='badge'>
+									<?php echo $this->s['start_date_y_'.$i]?>年
+									<?php echo $this->s['start_date_m_'.$i]?>月
+									<?php echo $this->s['start_date_d_'.$i]?>日
+									～
+									<?php echo $this->s['end_date_y_'.$i]?>年
+									<?php echo $this->s['end_date_m_'.$i]?>月
+									<?php echo $this->s['end_date_d_'.$i]?>日
+								</span>
+							</div>
+						</div>
+					<?php $existsi++; endif?>
+				<?php endforeach?>
+			<?php endif?>
+		<?php endfor;
+		if($existsi==0):?>
+			<div class='form-group row'>
+				<label class='col-sm-3'></label>
+				<div class='col-sm-9'>
+					未登録
+				</div>
+			</div>
+		<?php endif?>
+	</div>
+</div>
+
+
+<div class='text-center' style='margin-top:20px;'>
+	<a href='#none' class='btn btn-danger' onclick='location.href="/resources/employeewrite_5step";return false;'>戻る</a>
+	<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form_end"));return false;' value='登録'/>
+</div>
+</form>
+
+
+<script type='text/javascript'>
+
+	function chk_employee_form(f){
+		f.submit();
+	}
+
+</script>
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

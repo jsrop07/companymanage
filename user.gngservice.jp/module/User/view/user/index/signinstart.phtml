@@ -1,0 +1,127 @@
+<div class='signin'>
+	<form class="form-horizontal" method='post' onsubmit='chk_form(this);return false;'>
+	<h3><?php echo $this->translate("受講生登録")?></h3>
+	<div class='bg-warning' style='padding:10px;'>
+		<?php echo $this->translate("メール認証が完了しました。<br/>下の項目を入力して登録を完了してください。")?>
+	</div>
+	<?php
+		if($this->error!=''){
+			switch($this->error){
+				case"aleady_exists":$error=$this->translate("メールが既に登録されました。");break;
+				case"normal_error":$error=$this->translate("不明のエラーが発生しました。もう一度やり直してください。");break;
+			}
+			echo "<p class='alert alert-danger' style='margin-top:20px;'>".$error."</p>";
+		}
+	?>
+	<div class="form-group has-success has-feedback" style='margin-top:20px;'>
+		<label class="control-label col-sm-3" for="email"><?php echo $this->translate("メールアドレス")?></label>
+		<div class="col-sm-9">
+			<div>
+				<input type="email" class="form-control" name='email' id="email" aria-describedby="email_status" value='<?php echo $this->email?>' readonly='readonly'>
+				<div id='email_icon'><span id='email_icon_span' class="glyphicon glyphicon-ok form-control-feedback" aria-hidden="true"></span></div>
+				<span id="email_status" class="sr-only">(normal)</span>
+				<label style='margin-top:10px;font-weight:normal;'>
+					<input type='checkbox' name='email_receive_info' checked='checked' value='y'/> <?php echo $this->translate("お得なお知らせをメールでお受けいたします。")?>
+				</label>
+			</div>
+		</div>
+	</div>
+
+	<div class="form-group has-normal has-feedback">
+		<label class="control-label col-sm-3" for="password"><?php echo $this->translate("パスワード")?></label>
+		<div class="col-sm-9">
+			<input type="password" class="form-control" maxlength='32' name='password' id="password" aria-describedby="password_status" placeholder='<?php echo $this->translate("英数字ミックスは、6〜32文字以内で入力してください")?>' onchange='chks("password",this);'>
+			<div id='password_icon'><span id='password_icon_span' class="glyphicon glyphicon-ok form-control-feedback" aria-hidden="true"></span></div>
+			<span id="password_status" class="sr-only">(normal)</span>
+		</div>
+	</div>
+	<div class="form-group has-normal has-feedback">
+		<label class="control-label col-sm-3" for="password_confirm"><?php echo $this->translate("パスワードの再入力")?></label>
+		<div class="col-sm-9">
+			<input type="password" class="form-control" maxlength='32' id="password_confirm" aria-describedby="password_confirm_status" placeholder='<?php echo $this->translate("パスワードの再入力してください")?>' onchange='chks("password_confirm",this);'>
+			<div id='password_confirm_icon'><span id='password_confirm_icon_span' class="glyphicon glyphicon-ok form-control-feedback" aria-hidden="true"></span></div>
+			<span id="password_confirm_status" class="sr-only">(normal)</span>
+		</div>
+	</div>
+
+	<div class="form-group has-normal has-feedback">
+		<label class="control-label col-sm-3" for="nickname"><?php echo $this->translate("ニックネーム")?></label>
+		<div class="col-sm-9">
+			<input type="text" class="form-control" maxlength='30' name='nickname' id="nickname" aria-describedby="nickname_status" placeholder='<?php echo $this->translate("画面に表示されるニックネームを入力してください。")?>' onchange='chks("nickname",this);'>
+			<div id='nickname_icon'><span id='nickname_icon_span' class="glyphicon glyphicon-ok form-control-feedback" aria-hidden="true"></span></div>
+			<span id="nickname_status" class="sr-only">(normal)</span>
+		</div>
+	</div>
+
+	<div class="form-group has-normal">
+		<label class="control-label col-sm-3" for="mobile_confirm"><?php echo $this->translate("携帯電話")?></label>
+		<div class="col-sm-9">
+			<input class='form-control' type="number" size='3' maxlength='3' style='float:left;width:80px;' name='mobile_number_1' placeholder="0XX"/>
+			<input class='form-control' type="number" size='4' maxlength='4' style='float:left;margin-left:10px;width:80px;' name='mobile_number_2' placeholder="1234"/>
+			<p style='float:left;margin:8px;'> - </p>
+			<input class='form-control' type="number" size='4' maxlength='4' style='float:left;width:80px;' name='mobile_number_3' placeholder="5678"/>
+		</div>
+	</div>
+
+	<p style='margin:20px;' class='text-center'><button tabindex='5' class='btn btn-danger btn-lg'><?php echo $this->translate("登録完了")?></button></p>
+	</form>
+
+
+
+
+
+<script type='text/javascript'>
+
+
+function chks(what,ids){
+	$("#"+what+"_icon").show();
+
+	var tf=true;
+	if(what=='password'){
+		if($('#password').val().length<6 || $('#password').val().length>32){
+			tf=false;
+		}
+	}else if(what=='password_confirm'){
+		if($('#password').val()!=$('#password_confirm').val()){
+			tf=false;
+		}
+	}else{
+		if($('#'+what).val().length<1){
+			tf=false;
+		}
+	}
+
+	if(tf==false){
+		document.getElementById(what+"_status").innerHTML="(error)";
+		$(ids).parent().parent().removeClass('has-normal').removeClass('has-success').addClass('has-error');
+		$('#'+what+'_icon_span').removeClass("glyphicon-ok").addClass("glyphicon-remove");
+	}else{
+		$(ids).parent().parent().removeClass('has-normal').removeClass('has-error').addClass('has-success');
+		document.getElementById(what+"_status").innerHTML="(success)";
+		$('#'+what+'_icon_span').removeClass("glyphicon-remove").addClass("glyphicon-ok");
+	}
+}
+
+
+function chk_form(f){
+	if($('#password_status').html()!="(success)"){
+		alert('<?php echo $this->translate("パスワードを6文字以上32文字以内で入力してください。")?>');
+		$('#password').focus();
+		return false;
+	}
+	if($('#password_confirm_status').html()!="(success)"){
+		alert('<?php echo $this->translate("パスワードをもう一度正確に入力してください。")?>');
+		$('#password_confirm').focus();
+		return false;
+	}
+	if($('#nickname_status').html()!="(success)"){
+		alert('<?php echo $this->translate("ニックネームを入力してください。")?>');
+		$('#nickname').focus();
+		return false;
+	}
+	if(confirm("<?php echo $this->translate('登録しますか？')?>")){
+		f.submit();
+	}
+}
+
+</script>

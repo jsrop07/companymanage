@@ -1,0 +1,379 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1>契約情報<?php if($this->data['main']['idx']==''){ echo "登録"; }else{ echo "修正"; }?></h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">注文管理</li>
+    <li class="breadcrumb-item"><a href='/order/order'>注文一覧</a></li>
+    <?php if($this->data['main']['idx']!=''):?>
+	    <li class="breadcrumb-item active"><a href='/order/masterbpview?idx=<?php echo $this->data['main']['idx']?>'><?php echo $this->data['main']['employeer_name_kanji']?></a></li>
+    <?php endif?>
+    <li class="breadcrumb-item active"><?php if($this->data['main']['idx']==''){ echo "登録"; }else{ echo "修正"; }?></li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+
+.form-control::-webkit-input-placeholder { color: #bbbbbb; }  /* WebKit, Blink, Edge */
+.form-control:-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 4 to 18 */
+.form-control::-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 19+ */
+.form-control:-ms-input-placeholder { color: #bbbbbb; }  /* Internet Explorer 10-11 */
+.form-control::-ms-input-placeholder { color: #bbbbbb; }  /* Microsoft Edge */
+dl{margin-bottom:0;padding-bottom:0;}
+.none_border{padding-bottom:0 !important;margin-bottom:0 !important;border:0 !important;}
+</style>
+
+<?php
+
+	$employeer_tel=explode("-",$this->data['main']['employeer_tel']);
+	$employeer_fax=explode("-",$this->data['main']['employeer_fax']);
+	$project_zipcode=explode("-",$this->data['main']['project_zipcode']);
+
+	$kanjimei=explode(" ",$this->data['main']['project_manager_kanji']);
+	$kanamei=explode(" ",$this->data['main']['project_manager_kana']);
+	$engmei=explode(" ",$this->data['main']['project_manager_eng']);
+
+	$review_contract_date=explode("-",$this->data['review'][0]['contract_date']);
+
+?>
+
+<form method='post' onsubmit='chk_form(this);return false;'>
+	<input type='hidden' name='idx' value='<?php echo $this->data['main']['idx']?>'/>
+
+
+	<div class='card' style='margin-top:10px;'>
+		<div class='card-header'>契約情報</div>
+		<div class='card-body'>
+			<dl class="row">
+
+				<dt class="col-sm-3">契約番号</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='contract_no' name='contract_no' value='<?php echo $this->data['main']['contract_no']?>' placeholder='契約番号' maxlength='30'/>
+				</dd>
+
+				<dt class="col-sm-3">契約名</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='contract_name' name='contract_name' value='<?php echo $this->data['main']['contract_name']?>' placeholder='契約名'/>
+				</dd>
+
+				<dt class="col-sm-3">契約担当者</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='contract_manager' name='contract_manager' value='<?php echo $this->data['main']['contract_manager']?>' placeholder='一太郎'/>
+				</dd>
+
+				<dt class="col-sm-3">注文日</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' style='width:130px;' id='order_date' name='order_date' value='<?php echo $this->data['main']['order_date']?>' placeholder='2020/05/25'/>
+				</dd>
+
+				<dt class="col-sm-3">取引先</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='partner_code' name='partner_code' value='<?php echo $this->data['main']['partner_code']?>' style='display:none;'/>
+					<input type='text' class='form-control' id='partner_name' name='partner_name' value='' placeholder='取引先' onclick="$('#corpSelecter').modal('show')" style='width:300px;display:inline-block;'/>
+					<button class='btn btn-danger' onclick="$('#corpSelecter').modal('show');return false;">検索</button>
+
+				</dd>
+
+				<dt class="col-sm-3">プロジェクトコード</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='project_code' name='project_code' value='<?php echo $this->data['main']['project_code']?>' placeholder='プロジェクトコード'/>
+				</dd>
+
+				<dt class="col-sm-3">プロジェクト名</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='project_name' name='project_name' value='<?php echo $this->data['main']['project_name']?>' placeholder='プロジェクト名'/>
+				</dd>
+
+				<dt class="col-sm-3">プロジェクト開始日</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' style='width:130px;' id='project_kikan_start' name='project_kikan_start' value='<?php echo $this->data['main']['project_kikan_start']?>' placeholder='2020/01/01'/>
+				</dd>
+
+				<dt class="col-sm-3">プロジェクト終了日</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' style='width:130px;' id='project_kikan_end' name='project_kikan_end' value='<?php echo $this->data['main']['project_kikan_end']?>' placeholder='2020/09/30'/>
+				</dd>
+
+				<dt class="col-sm-3">プロジェクト責任者名・漢字</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='project_manager_kanji_sei' name='project_manager_kanji_sei' value='<?php echo $kanjimei[0]?>' placeholder='田中' style='width:auto;display:inline-block;'/> <input type='text' class='form-control' id='project_manager_kanji_mei' name='project_manager_kanji_mei' value='<?php echo $kanjimei[1]?>' placeholder='太郎' style='width:auto;display:inline-block;'/>
+				</dd>
+
+				<dt class="col-sm-3">プロジェクト責任者名・カナ</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='project_manager_kana_sei' name='project_manager_kana_sei' value='<?php echo $kanamei[0]?>' placeholder='タナカ' style='width:auto;display:inline-block;'/> <input type='text' class='form-control' id='project_manager_kana_mei' name='project_manager_kana_mei' value='<?php echo $kanamei[1]?>' placeholder='タロウ' style='width:auto;display:inline-block;'/>
+				</dd>
+
+				<dt class="col-sm-3">プロジェクト責任者名・英語</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='project_manager_eng_sei' name='project_manager_eng_sei' value='<?php echo $engmei[0]?>' placeholder='Tanaka' style='width:auto;display:inline-block;'/> <input type='text' class='form-control' id='project_manager_eng_mei' name='project_manager_eng_mei' value='<?php echo $engmei[1]?>' placeholder='Tarou' style='width:auto;display:inline-block;'/>
+				</dd>
+
+
+				<dt class="col-sm-3">プロジェクト現場位置</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='project_zipcode_1' name='project_zipcode_1' value='<?php echo $project_zipcode[0]?>' size='3' placeholder='123' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,1,"user")'/> - <input type='text' class='form-control' id='project_zipcode_2' name='project_zipcode_2' size='4' value='<?php echo $project_zipcode[1]?>' placeholder='4567' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,2,"user")'/>
+					<button class='btn btn-warning' onclick='search_zipcode_jp("user","manual");return false;'>検索</button>
+					<br/>
+					<input type='text' class='form-control' id='project_address1' name='project_address1' readonly='readonly' value='<?php echo $this->data['main']['project_address1']?>' placeholder='東京都港区芝' style='width:300px;display:inline-block;margin-top:5px;'/>
+					<br/>
+					<input type='text' class='form-control' id='project_address2' name='project_address2' value='<?php echo $this->data['main']['project_address2']?>' placeholder='２−２２−１５ＳＴＫビール１Ｆ' style='width:300px;display:inline-block;margin-top:5px;'/>
+				</dd>
+
+
+				<dt class="col-sm-3 ">作業形態</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='operation_type' name='operation_type' value='<?php echo $this->data['main']['operation_type']?>' placeholder='作業形態'/>
+				</dd>
+				<dt class="col-sm-3">契約形態</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='contract_type' name='contract_type' value='<?php echo $this->data['main']['contract_type']?>' placeholder='契約形態'/>
+				</dd>
+				<dt class="col-sm-3">納期</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='due_date' name='due_date' value='<?php echo $this->data['main']['due_date']?>' placeholder='納期'/>
+				</dd>
+				<dt class="col-sm-3">成果物</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='outputs' name='outputs' value='<?php echo $this->data['main']['outputs']?>' placeholder='成果物'/>
+				</dd>
+				<dt class="col-sm-3">お支払い方法</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='payment_method' name='payment_method' value='<?php echo $this->data['main']['payment_method']?>' placeholder='お支払い方法'/>
+				</dd>
+				<dt class="col-sm-3">委託料</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='trust_charges' name='trust_charges' value='<?php echo $this->data['main']['trust_charges']?>' placeholder='委託料'/>
+				</dd>
+				<dt class="col-sm-3 none_border">備考</dt>
+				<dd class="col-sm-9 none_border">
+					<textarea class='form-control' id='memo' name='memo' rows='5' placeholder='備考'><?php echo $this->data['main']['memo']?></textarea>
+				</dd>
+
+
+
+			</dl>
+		</div>
+	</div>
+
+	<p class='text-center' style='margin-top:20px;'>
+		<input type='submit' class='btn btn-danger' value='<?php if($this->data['main']['idx']==''){ echo "登録"; }else{ echo "修正"; }?>'/>
+		<button onclick='location.href="/order";return false;' class='btn btn-secondary'>戻る</button>
+	</p>
+</form>
+
+
+
+<div class="modal fade" id="corpSelecter" tabindex="-1" role="dialog" aria-labelledby="bankSelecter" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">取引先検索</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+		<div id="bankSelectCase" class="carousel slide" data-ride="carousel">
+			<div class="carousel-inner">
+				<div class="carousel-item active">
+			        ①会社名を簡単に入力して下さい。
+			        <p><input type='text' class='form-control' id='findBankNameInput' onkeyup='findCorpName(this.value);fixCorpCode();' onchange='fixCorpCode();'/></p>
+			        ②下の会社リストから会社を選択してください。
+			        <select size='8' class='form-control' id='CorpNameBox' onchange='fixCorpCode();' ondblclick='change_next_page();' onkeyup='if(event.keyCode==13){gotoNextIfCan();}return false;'></select>
+
+				</div>
+			</div>
+		</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" onclick='change_next_page();' id='corp_code_selected' class="btn btn-danger disabled" disabled='disabled'>選択完了</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script type='text/javascript'>
+
+
+	$('#corpSelecter').on('show.bs.modal', function () {
+		$('#findBankNameInput').val('');
+		$('#BankNameBox').html('');
+		$('#findBankBranchNameInput').val('');
+		$('#BankBranchNameBox').html('');
+		findCorpName('');
+	});
+	$('#corpSelecter').on('shown.bs.modal', function () {
+		$('#findBankNameInput').focus();
+	});
+
+
+
+	function change_next_page(){
+		document.getElementById("partner_code").value=document.getElementById("CorpNameBox").value;
+		document.getElementById("partner_name").value=document.getElementById("CorpNameBox")[document.getElementById("CorpNameBox").selectedIndex].text;
+		$('#corpSelecter').modal('hide');
+	}
+
+
+	function search_zipcode_jp(types,inserter){
+		var types_val='';
+		var zipcode=$('#employeer_zipcode_1').val()+''+$('#employeer_zipcode_2').val();
+		$.ajax({
+			type: 'POST',
+			url: '/order/api/search_zipcode_jp',
+			data: {
+				zipcode:zipcode,
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				data=response['return'];
+				if(data['ken']!='' && data['ken']!='undefined' && data['ken']!=undefined){
+					$('#employeer_address1').val(data['ken']+' '+data['si']+' '+data['machi']);
+					$('#employeer_address2').focus();
+				}else{
+					if(inserter=='manual'){
+						alert("郵便番号を入力してください。");
+						$('#employeer_zipcode_1').focus();
+					}
+				}
+			},
+		});
+	}
+
+
+
+	function chk_form(f){
+
+		if(f.contract_no.value.length<1){
+			alert('契約番号を入力してください。');
+			f.contract_no.focus();
+			return false;
+		}
+		if(f.contract_name.value.length<1){
+			alert('契約名を入力してください。');
+			f.contract_name.focus();
+			return false;
+		}
+		if(f.contract_manager.value.length<1){
+			alert('契約担当者の名前を入力してください。');
+			f.contract_manager.focus();
+			return false;
+		}
+
+
+		if(confirm("登録します。よろしいですか？")){
+			f.submit();
+		}
+	}
+
+
+	function zennkak_change(value){ 
+		var c = ['０','１','２','３','４','５','６','７','８','９','ー']; 
+		for (i=0;i<10;i++) value = value.replace(c[i],i); 
+		return value; 
+	} 
+
+
+	function findCorpName(val){
+		$.ajax({
+			type: 'POST',
+			url: '/order/api/base_corp_selecter',
+			data: {
+				corpname:val,
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				data=response['return'];
+				selectoptions='';
+				for(var i=0;i<data.length;i++){
+					selectoptionsmake="<option value='"+i+"'";
+					if(i==0){
+						selectoptionsmake+=" selected='selected'";
+					}
+					selectoptionsmake+=">"+data[i]['employeer_name_kanji']+"</option>";
+					selectoptions=selectoptions+selectoptionsmake;
+				}
+				document.getElementById("CorpNameBox").innerHTML=selectoptions;
+				fixCorpCode();
+			},
+		});
+	}
+
+
+	function fixCorpCode(){
+		if(document.getElementById("CorpNameBox").value.length!=0){
+			$('#corp_code_selected').removeClass("disabled");
+			document.getElementById("corp_code_selected").disabled=false;
+		}else{
+			$('#corp_code_selected').addClass("disabled");
+			document.getElementById("corp_code_selected").disabled=true;
+		}
+	}
+
+
+
+	function cng_zipcode_jp(ids,types,user_type){
+		if(types==1){
+			if(ids.value.length==3){
+				run_next_inputs(ids,2);
+			}
+		}
+		if(types==2){
+			if(ids.value.length==4){
+				search_zipcode_jp(user_type);
+			}
+		}
+	}
+
+	function run_next_inputs(ids,levels){
+		var idxs=ids;
+		for(var i=0;i<levels;i++){
+			idxs=idxs.parentNode;
+		}
+		idxs=idxs.getElementsByTagName("input");
+		for(var i=0;i<idxs.length;i++){
+			if(idxs[i].name==ids.name){
+				idxsi=i;
+			}
+		}
+		if($(idxs[idxsi])){
+			$(idxs[idxsi+1]).focus();
+		}
+	}
+
+	function cng_pnumber(ids,types){
+		if(types==1){
+			if(ids.value.length==3){
+				run_next_inputs(ids,2);
+			}
+		}
+		if(types==2){
+			if(ids.value.length==4){
+				run_next_inputs(ids,2);
+			}
+		}
+		if(types==3){
+			if(ids.value.length==4){
+				run_next_inputs(ids,4);
+			}
+		}
+	}
+
+
+</script>
+
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

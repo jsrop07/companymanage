@@ -1,0 +1,366 @@
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
+
+
+<h1 style='float:left;'>「<?php echo $this->data['employeename']?>」 様の在職証明書発行（<?php echo $this->data['wdate']?>）</h1>
+<p class='clearfix'></p>
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">各種申請管理</li>
+    <li class="breadcrumb-item"><a href='/application/job'>在職証明書発行管理</a></li>
+    <li class="breadcrumb-item"><?php echo $this->data['employeename']?></li>
+    <li class="breadcrumb-item"><?php echo $this->data['wdate']?></li>
+  </ol>
+</nav>
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+    h2{font-size:14pt;margin-top:10px;}
+</style>
+<style type='text/css'>
+	.employee_insert .row{border-bottom:1px dotted #aaaaaa;padding-top:5px;padding-bottom:5px;margin-bottom:0;}
+	.employee_insert .col-sm-2{border-right:1px solid #aaaaaa;padding-top:3px;}
+	.form-group.row{border-bottom:1px solid #eeeeee;padding-top:0px;padding-bottom:10px;}
+	.red{color:red;}
+	.error_text{color:red;padding:0;margin:0;}
+</style>
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/application/jobinsert?idx=<?php echo $this->idx?>' id='employee_form' onsubmit='chk_employee_form(this);return false;'>
+<div class='card employee_insert'>
+	<div class='card-header'>社員情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 社員名</label>
+			<div class='col-sm-9'>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='employee_name_kanji' value='<?php echo $this->data['username']['employeename']?>' style='display:inline-block;width:247px;'/>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='employee_name_eng' value='<?php echo $this->data['username']['employeename_eng']?>' style='display:inline-block;width:247px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 生年月日・性別</label>
+			<div class='col-sm-9'>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='birthday' value='<?php echo substr($this->data['user_address']['birthday'],0,4)."年 ".substr($this->data['user_address']['birthday'],4,2)."月 ".substr($this->data['user_address']['birthday'],-2,2)."日";?>' style='display:inline-block;width:247px;'/>
+				<select name='gender' onchange='cng_preview()'>
+					<option value='男'>男</option>
+					<option value='女' <?php if($this->data['username']['gender']=='2'){echo " selected='selected'";}?>>女</option>
+				</select>
+
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 住所</label>
+			<div class='col-sm-9'>
+				〒<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='postal_code' value='<?php echo substr($this->data['user_address']['postal_code'],0,3)."-".substr($this->data['user_address']['postal_code'],-4,4);?>' style='display:inline-block;width:97px;'/>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='address' value='<?php echo $this->data['user_address']['address_1']." ".$this->data['user_address']['address_2'];?>' style='display:inline-block;width:499px;margin-top:10px;'/>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<div class='card employee_insert' style='margin-top:20px;'>
+	<div class='card-header'>勤務先情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 名称</label>
+			<div class='col-sm-9'>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='company_name' value='（株）ジエンジサービス' style='display:inline-block;width:247px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 所属・職位</label>
+			<div class='col-sm-9'>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='depart_name' value='<?php echo $this->data['username']['depart_name']?>' style='display:inline-block;width:247px;'/>
+				<select name='position' onchange='cng_preview()'>
+					<?php foreach($this->data['position_default'] as $p):?>
+						<option <?php if($p['position_name']==$this->data['username']['position_name']){ echo "selected='selected'";}?> value='<?php echo $p['position_name']?>'><?php echo $p['position_name']?></option>
+					<?php endforeach?>
+				</select>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 住所</label>
+			<div class='col-sm-9'>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='corp_address_1' value='東京都港区芝2-22-15 STKビル1F' style='display:inline-block;width:407px;'/>
+				<br/><input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='corp_address_2' value='TEL：03-6435-0349　/　FAX：03-6435-0349' style='display:inline-block;width:407px;margin-top:10px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 職務内容</label>
+			<div class='col-sm-9'>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='position_workinfo' value='開発言語によるシステム開発またはシステムの運用・保守などを担当' style='display:inline-block;width:607px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 就業年月日</label>
+			<div class='col-sm-9'>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='hire_date' value='<?php echo date("Y年　m月　d日",strtotime($this->data['username']['hire_date']))?>' style='display:inline-block;width:247px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 雇用形態</label>
+			<div class='col-sm-9'>
+				<select name='worktype_1' onchange='cng_preview()'>
+					<option value='常勤'>常勤</option>
+					<option value='非常勤'>非常勤</option>
+				</select>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='worktype_2' value='社員' style='display:inline-block;width:169px;'/>
+			</div>
+		</div>
+
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 勤務日数</label>
+			<div class='col-sm-9'>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='workdate' value='<?php
+					$indate=strtotime($this->data['username']['hire_date']);
+					$lated_date=time()-$indate;
+					if(intval($lated_date/(60*60*24*365))>0){
+						echo intval($lated_date/(60*60*24*365))."年 ";
+						$nremain=$lated_date-(intval($lated_date/(60*60*24*365))*60*60*24*365);
+						echo intval($nremain/(60*60*24*30))."ヵ月";
+					}else{
+						$nremain=$lated_date-(intval($lated_date/(60*60*24*365))*60*60*24*365);
+						echo intval($nremain/(60*60*24*30))."ヵ月";
+					}
+				
+				?>' style='display:inline-block;width:247px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 勤務時間</label>
+			<div class='col-sm-9'>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='worktime' value='9時30分 ～ 18時30分' style='display:inline-block;width:247px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 備考</label>
+			<div class='col-sm-9'>
+				<textarea type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='comment' value='' style='display:inline-block;width:547px;'>なし</textarea>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<div class='card employee_insert' style='margin-top:20px;'>
+	<div class='card-header'>証明社情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 発行日</label>
+			<div class='col-sm-9'>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='execute_date' value='<?php echo date("Y 年 m 月 d 日")?>' style='display:inline-block;width:247px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 発行住所</label>
+			<div class='col-sm-9'>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='corp_address_3' value='東京都港区芝2-22-15' style='display:inline-block;width:407px;'/>
+				<br/><input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='corp_address_4' value='STKビル1F' style='display:inline-block;width:407px;margin-top:10px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 発行会社</label>
+			<div class='col-sm-9'>
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='corp_executer_1' value='株式会社ジエンジサービス' style='display:inline-block;width:407px;'/>
+				<br/><input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='corp_executer_2' value='代表取締役　宋　齊鎬' style='display:inline-block;width:407px;margin-top:10px;'/>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+
+<div class='card employee_insert' style='margin-top:20px;'>
+	<div class='card-header'>プレビュー</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;text-align:center;'>
+
+		<iframe id='temp_files' src='' style='border:1px solid #aaaaaa;overflow:hidden;margin:0 auto;' frameborder='0' width='800' height='1030'></iframe>
+	</div>
+</div>
+
+
+
+<div class='card employee_insert' style='margin-top:20px;'>
+	<div class='card-header'>発行情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 有効期間</label>
+			<div class='col-sm-9'>
+				発行日から
+				<select name='expire_date'>
+					<?php for($i=1;$i<=31;$i++):?>
+						<option value='<?php echo $i?>'<?php if($i==7){echo " selected='selected'";}?>><?php echo $i?>日</option>
+					<?php endfor?>
+				</select>間有効
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 発行備考</label>
+			<div class='col-sm-9'>
+				<input type='text' class='form-control form-control-sm' name='paid_comment' value='' style='display:inline-block;width:400px;' placeholder='問題がある時、入力してください。'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> パスワード</label>
+			<div class='col-sm-9'>
+				<input type='text' class='form-control form-control-sm' name='password' value='<?php echo rand(111111,999999)?>' style='display:inline-block;width:200px;'/>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<div class='text-center' style='margin-top:20px;'>
+	<button class='btn btn-danger'>発行する</button>
+</div>
+
+</form>
+<script type='text/javascript'>
+function chk_employee_form(f){
+	if(f.employee_name_kanji.value.length<3){
+		alert('社員名（漢字）を正しく入力してください。');
+		f.employee_name_kanji.focus();
+		return false;
+	}
+	if(f.employee_name_eng.value.length<3){
+		alert('社員名（英語）を正しく入力してください。');
+		f.employee_name_eng.focus();
+		return false;
+	}
+	if(f.birthday.value.length<10){
+		alert('生年月日を正しく入力してください。');
+		f.birthday.focus();
+		return false;
+	}
+	if(f.postal_code.value.length<7){
+		alert('郵便番号を正しく入力してください。');
+		f.postal_code.focus();
+		return false;
+	}
+	if(f.address.value.length<7){
+		alert('住所を正しく入力してください。');
+		f.address.focus();
+		return false;
+	}
+	if(f.company_name.value.length<3){
+		alert('名称を正しく入力してください。');
+		f.company_name.focus();
+		return false;
+	}
+	if(f.depart_name.value.length<3){
+		alert('所属を正しく入力してください。');
+		f.depart_name.focus();
+		return false;
+	}
+	if(f.corp_address_1.value.length<3){
+		alert('住所を正しく入力してください。');
+		f.corp_address_1.focus();
+		return false;
+	}
+	if(f.corp_address_2.value.length<3){
+		alert('住所を正しく入力してください。');
+		f.corp_address_2.focus();
+		return false;
+	}
+	if(f.position_workinfo.value.length<3){
+		alert('職務内容を正しく入力してください。');
+		f.position_workinfo.focus();
+		return false;
+	}
+	if(f.hire_date.value.length<7){
+		alert('就業年月日を正しく入力してください。');
+		f.hire_date.focus();
+		return false;
+	}
+	if(f.workdate.value.length<3){
+		alert('勤務日数を正しく入力してください。');
+		f.workdate.focus();
+		return false;
+	}
+	if(f.worktime.value.length<7){
+		alert('勤務時間を正しく入力してください。');
+		f.worktime.focus();
+		return false;
+	}
+	if(f.comment.value.length<2){
+		alert('備考を正しく入力してください。　無い場合「なし」を入力してください。');
+		f.comment.focus();
+		return false;
+	}
+	if(f.execute_date.value.length<2){
+		alert('発行日を正しく入力してください。');
+		f.execute_date.focus();
+		return false;
+	}
+	if(f.corp_address_3.value.length<2){
+		alert('発行住所を正しく入力してください。');
+		f.corp_address_3.focus();
+		return false;
+	}
+	if(f.corp_address_4.value.length<2){
+		alert('発行住所を正しく入力してください。');
+		f.corp_address_4.focus();
+		return false;
+	}
+	if(f.corp_executer_1.value.length<2){
+		alert('発行会社を正しく入力してください。');
+		f.corp_executer_1.focus();
+		return false;
+	}
+	if(f.corp_executer_2.value.length<2){
+		alert('発行会社を正しく入力してください。');
+		f.corp_executer_2.focus();
+		return false;
+	}
+	if(f.password.value.length<6){
+		alert('発行会社を正しく入力してください。（６桁以上）');
+		f.password.focus();
+		return false;
+	}
+	if(confirm("発行します。よろしいですか？")){
+		f.submit();
+	}
+}
+</script>
+
+<script type='text/javascript'>
+	$('#temp_files').contents().find('html').html("<?php echo str_replace("\r","",str_replace("\n","",$this->htmls))?>");
+
+	function cng_preview(){
+		$('#temp_files').contents().find("#member_address").html("〒"+$('[name=postal_code]').val()+'<br/>'+$('[name=address]').val());
+
+		$('#temp_files').contents().find("#member_name").html($('[name=employee_name_kanji]').val()+'（'+$('[name=employee_name_eng]').val()+'）');
+		$('#temp_files').contents().find("#gender").html($('[name=gender]').val());
+		$('#temp_files').contents().find("#birth").html($('[name=birthday]').val());
+
+		$('#temp_files').contents().find("#depart_name").html($('[name=depart_name]').val());
+		$('#temp_files').contents().find("#position").html($('[name=position]').val());
+		$('#temp_files').contents().find("#company_name").html($('[name=company_name]').val());
+		$('#temp_files').contents().find("#company_address").html($('[name=corp_address_1]').val()+'<br/>'+$('[name=corp_address_2]').val());
+		$('#temp_files').contents().find("#tantou").html($('[name=position_workinfo]').val());
+
+		$('#temp_files').contents().find("#hiredate").html($('[name=hire_date]').val());
+		
+		$('#temp_files').contents().find("#worktype_1").html($('[name=worktype_1]').val());
+		$('#temp_files').contents().find("#worktype_2").html($('[name=worktype_2]').val());
+
+		$('#temp_files').contents().find("#workdate").html($('[name=workdate]').val());
+		$('#temp_files').contents().find("#worktime").html($('[name=worktime]').val());
+		$('#temp_files').contents().find("#comment").html($('[name=comment]').val().replace("\n","<br/>").replace("\n","<br/>").replace("\n","<br/>").replace("\n","<br/>").replace("\n","<br/>"));
+		$('#temp_files').contents().find("#execute_date").html($('[name=execute_date]').val());
+
+		$('#temp_files').contents().find("#corp_address_3").html($('[name=corp_address_3]').val());
+		$('#temp_files').contents().find("#corp_address_4").html($('[name=corp_address_4]').val());
+
+		$('#temp_files').contents().find("#corp_executer_1").html($('[name=corp_executer_1]').val());
+		$('#temp_files').contents().find("#corp_executer_2").html($('[name=corp_executer_2]').val());
+		$('#temp_files').contents().find("#inshuu").html("<img src='/application/jobwriteinshuu' style='width:70px;filter: grayscale(1);'/>");
+
+		$('#temp_files').contents().find("#samples").html("<span style='font-size:100px;font-family:meiryo;font-weight:bold;color:#eeeeee;opacity:0.50;'>プレビュープレビュープレビュープレビュープレビュープレビュープレビュープレビュープレ</span>");
+	}
+	cng_preview();
+</script>
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

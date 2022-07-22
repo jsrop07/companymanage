@@ -1,0 +1,97 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1>パートナー一覧</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">受発注管理</li>
+    <li class="breadcrumb-item active"><a href='/order/partner'>パートナー社情報管理</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+</style>
+<script type='text/javascript'>
+function change_sort(val){
+	location.href='/order/partner?type='+val+'&search_key=<?php echo $this->search_key?>';
+}
+</script>
+
+
+<div class='list'>
+	<div style='position:relative;float:right;z-index:5;'>
+		区分
+		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort' onchange='change_sort(this.value);'>
+			<option value=''>全て</option>
+			<option value='C'>顧客</option>
+			<option value='BP'>協力社</option>
+			<option value='FREE'>個人事業主</option>
+		</select>
+	</div>
+	<?php if($this->type!=''):?>
+		<script type='text/javascript'>
+			document.getElementById("page_sort").value='<?php echo $this->type?>';
+		</script>
+	<?php endif?>
+	<p class='clearfix'></p>
+
+	<table class='table table-bordered table-hover table-sm'>
+		<tr class='thead-dark text-center'>
+			<th>No</th>
+			<th style='max-width:;'>区分</th>
+			<th style='max-width:;text-align:;'>パートナー社名</th>
+			<th style='max-width:;'>URL</th>
+			<th style='max-width:;'>基本契約締結日</th>
+			<th style='max-width:;'>登録日</th>
+		</tr>
+		<?php if(sizeof($this->orderlist)>0):
+			$aii=1; foreach($this->orderlist as $l):?>
+				<tr class='text-center'>
+					<td><?php echo $aii?></td>
+					<td><?php switch($l['client_type']){
+						case "C":echo "顧客";break;
+						case "B":
+							switch($l['client_type_2']){
+								case "BP": echo "協力社"; break;
+								case "FREE": echo "個人事業主";break;
+							}
+							break;
+					}?></td>
+					<td class=''><a href='/order/partnerview?idx=<?php echo $l['idx']?>'><?php echo $l['client_name']?></a></td>
+					<td><?php echo ($l['homepage']=='')?"<span style='color:gray;'>無し</span>":$l['homepage'];?></td>
+					<td><?php echo ($l['contract_date']!='')?$l['contract_date']:"<span style='color:gray;'>未登録</span>"?></td>
+					<td><?php echo $l['wdate']?></td>
+				</tr>
+		<?php $aii++; endforeach;
+		else:?>
+			<tr>
+				<td colspan='6' class='text-center'>データがありません。</td>
+			</tr>
+		<?php endif; ?>
+	</table>
+	<div class='text-right'>
+		<a href='/order/partnerwrite' class='btn btn-warning'>登録</a>
+	</div>
+</div>
+
+<div class='text-center'>
+	<?php
+	echo $this->paginationControl(
+		$this->orderlist,
+		'sliding',
+		array('layout/pagination', 'Notice'),
+		array('url' => "/order/partner?type=".$this->type."&search_key=".$this->search_key)
+	);
+	?>
+</div>
+
+
+
+
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

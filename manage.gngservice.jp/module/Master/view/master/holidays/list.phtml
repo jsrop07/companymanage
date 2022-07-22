@@ -1,0 +1,67 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/master.phtml';?>
+<h1>休日情報管理</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/master/holidaytype'>休日情報管理</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+</style>
+
+<script type='text/javascript'>
+    function cng_type(val){
+        location.href='/master/holidays?holiday_year='+val;
+    }
+</script>
+<div style='float:right;'>
+    <select class='form-control' id='show_member' onchange='cng_type(this.value);' style='display:inline-block;'>
+        <option value=''>すべて</option>
+        <?php foreach($this->years as $y):?>
+            <option value='<?php echo $y['years']?>' <?php if($this->holiday_year==$y['years']){echo " selected='selected' ";}?>><?php echo $y['years']?>年</option>
+        <?php endforeach?>
+    </select>
+</div>
+<p class='clearfix'></p>
+<div class='list'>
+    <table class='tbl-small-fonts table table-bordered table-hover table-sm'>
+        <tr class='thead-dark'>
+            <th class='text-right' style='width:50px;'>NO</th>
+            <th class='text-center' style='width:200px;'>休日</th>
+            <th class='text-center' style='max-width:;'>休日名</th>
+            <th class='text-center' style='max-width:;'>休日タイプ</th>
+        </tr>
+        <?php $aii=1; 
+        if(sizeof($this->data)>0):
+            foreach($this->data as $l):?>
+                <tr <?php
+                
+                ?> onclick='location.href="/master/holidaysedit?holiday_date=<?php echo $l['holiday_date']?>&holiday_year=<?php echo $this->holiday_year?>";' title='<?php echo $l['holiday_name']?>' style='cursor:pointer;'>
+                    <td class='text-right'><?php echo $aii; ?></td>
+                    <td class='text-center'><?php echo $l['holiday_date']; ?></td>
+                    <td class='text-center'><?php echo $l['holiday_name']; ?></td>
+                    <td class='text-center'><?php switch($l['holiday_type']){
+                        case "gov": echo "国の祝日";break;
+                        case "cop": echo "<span style='color:blue;'>会社休日</span>";break;
+                    } ?></td>
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='7' class='text-center'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+    <p class='text-right'>
+        <a href='/master/holidaysedit?holiday_year=<?php echo $this->holiday_year?>' class='btn btn-warning'>休暇追加</a>
+    </p> 
+</div>
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

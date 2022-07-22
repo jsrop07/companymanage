@@ -1,0 +1,16 @@
+<div class='signin'>
+	<form class="form-horizontal" method='post' onsubmit='chk_form(this);return false;'>
+	<h3><?php echo $this->translate("登録が完了しました。")?></h3>
+	<div class='bg-success' style='padding:10px;'>
+		<?php echo $this->translate("次のページでログインしてください。")?>
+	</div>
+
+	<div class='panel panel-default'>
+		<div class='panel-body text-center'>
+			<a href='/user/loginstart' class='btn btn-success btn-lg'><?php echo $this->translate("ログイン")?></a>
+		</div>
+	</div>
+	<script type='text/javascript'>
+		setTimeout("location.href='/user/loginstart';",3000);
+	</script>
+</div>

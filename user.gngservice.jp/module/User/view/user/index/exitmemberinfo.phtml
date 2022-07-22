@@ -1,0 +1,99 @@
+<h3 style='padding:0;margin:0;margin-bottom:10px;'>脱退受講生情報</h3>
+<ol class="breadcrumb">
+	<li><a href="<?php echo $this->furl?>"><?php echo $this->translate("Home")?></a></li>
+	<li><a href='<?php echo $this->furl?>/user'><?php echo $this->translate("受講生管理")?></a></li>
+	<li><a href='<?php echo $this->furl?>/user/list'><?php echo $this->translate("脱退受講生一覧")?></a></li>
+	<li class='active'>「<span style='color:black;'><?php echo $this->userinfo['nickname']?></span>」<?php echo $this->translate("受講生情報")?></li>
+</ol>
+<div>
+
+
+<h4>基本情報</h4>
+<table class='table table-bordered'>
+	<tr>
+		<th class='warning' style='width:200px;'>ニックネーム</th>
+		<td><?php echo $this->userinfo['nickname']?></td>
+	</tr>
+	<tr>
+		<th class='warning' style='width:200px;'>ユーザータイプ</th>
+		<td><?php switch($this->userinfo['user_type']){
+				case"direct":echo "ダイレクト";break;
+				case"sns":echo "SNS LOGIN";break;
+			}?></td>
+	</tr>
+	<?php if($this->userinfo['user_type']=='direct'):?>
+		<tr>
+			<th class='warning' style='width:200px;'>メール</th>
+			<td><?php echo $this->userinfo['email']?></td>
+		</tr>
+	<?php endif?>
+	<?php if($this->userinfo['user_type']=='sns'):?>
+		<tr>
+			<th class='warning'>SNS アカウント</th>
+			<td><?php switch($this->userinfo['sns_type']){
+					case"google":echo "<img src='/img/icon/ico_google.png' style='height:20px;' alt='Google'/> Google Login";break;
+					case"twitter":echo "<img src='/img/icon/ico_twitter.png' style='height:20px;' alt='Twitter'/> Twitter Login";break;
+					case"facebook":echo "<img src='/img/icon/ico_facebook.png' style='height:20px;' alt='Google'/> Facebook Login";break;
+				}?> (<?php echo $this->userinfo['sns_id']?>)</td>
+		</tr>
+	<?php endif?>
+	<tr>
+		<th class='warning' style='width:200px;'>登録日</th>
+		<td><?php echo $this->userinfo['wdate']?></td>
+	</tr>
+	<tr>
+		<th class='warning' style='width:200px;'>ウェブの最終ログイン</th>
+		<td><?php echo $this->userinfo['ldate']?></td>
+	</tr>
+	<tr>
+		<th class='warning' style='width:200px;'>アプリの最終ログイン</th>
+		<td><?php echo ($this->userinfo['udate']!='')?$this->userinfo['udate']:"無し"?></td>
+	</tr>
+	<tr>
+		<th class='warning' style='width:200px;'>脱退日</th>
+		<td><span style='color:red;font-weight:bold;'><?php echo $this->userinfo['withdrawdate']?></span></td>
+	</tr>
+ 
+</table>
+
+<h4>決済情報</h4>
+<table class='table table-bordered'>
+	<tr class='warning'>
+		<th>決済日</th>
+		<th>商品の名前</th>
+		<th>サービスの期間</th>
+		<th>価格</th>
+		<th>決済方法</th>
+	</tr>
+	<?php foreach($this->payinfo as $p):?>
+		<tr class='text-center'>
+			<td><p class='' style='padding:0;margin:0;' data-toggle="tooltip" data-title="<?php echo date("Y-m-d H:i:s",$p['pay_date'])?>"><?php echo date("Y-m-d",$p['pay_date'])?></p></td>
+			<td><?php echo $p['item_name']?></td>
+			<td><p style='padding:0;margin:0;' data-toggle="tooltip" data-title="<?php echo date("Y-m-d H:i:s",$p['start_date'])?> ~ <?php echo date("Y-m-d H:i:s",$p['end_date'])?>"><?php echo date("Y-m-d",$p['start_date'])?> ~ <?php echo date("Y-m-d",$p['end_date'])?></p></td>
+			<td><?php echo number_format($p['price'])?>円</td>
+			<td><?php switch($p['bill_type']){
+					case "income":echo "口座振替";break;
+					case "card":echo "カード";break;
+					case "payeasy":echo "PayEasy";break;
+					case "convenience":echo "コンビニ";break;
+					case "trial":echo "体験";break;
+					default:echo $p['bill_type'];break;
+				}?></td>
+		</tr>
+	<?php endforeach;
+		if($this->payinfo->count()==0):?>
+		<tr>
+			<td colspan='5' class='text-center'>データがありません。</td>
+		</tr>
+	<?php endif?>
+</table>
+
+<div class='text-center'>
+	<button class='btn btn-primary' onclick='history.go(-1);'>戻る</button>
+	<a href='/user/exitmember' class='btn btn-default'>リスト</a>
+</div>
+<script type='text/javascript'>
+$(function () {
+  $('[data-toggle="tooltip"]').tooltip()
+});
+</script>

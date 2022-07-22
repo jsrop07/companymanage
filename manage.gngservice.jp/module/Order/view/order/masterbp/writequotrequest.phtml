@@ -1,0 +1,241 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1>内示注文書・見積依頼書<?php if($this->data['quotrequest']['idx']==''){ echo "登録"; }else{ echo "修正"; }?></h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">注文管理</li>
+    <li class="breadcrumb-item"><a href='/order/masterbp'>BP一覧</a></li>
+    <li class="breadcrumb-item"><a href='/order/masterbpview?idx=<?php echo $this->data['main']['idx']?>'><?php echo $this->data['main']['contract_no']?></a></li>
+    <li class="breadcrumb-item active">内示注文書・見積依頼書<?php if($this->data['quotrequest']['idx']==''){ echo "登録"; }else{ echo "修正"; }?></li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+
+.form-control::-webkit-input-placeholder { color: #bbbbbb; }  /* WebKit, Blink, Edge */
+.form-control:-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 4 to 18 */
+.form-control::-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 19+ */
+.form-control:-ms-input-placeholder { color: #bbbbbb; }  /* Internet Explorer 10-11 */
+.form-control::-ms-input-placeholder { color: #bbbbbb; }  /* Microsoft Edge */
+</style>
+
+<?php
+
+	$mobile=explode("-",$this->data['contract']['manager_mobile']);
+	$kanjimei=explode(" ",$this->data['contract']['manager_name_kanji']);
+	$kanamei=explode(" ",$this->data['contract']['manager_name_kana']);
+	$engmei=explode(" ",$this->data['contract']['manager_name_eng']);
+
+
+	$order_idx=$this->data['contract']['order_idx'];
+	if($order_idx==''){
+		$order_idx=$this->q['order_idx'];
+	}
+
+
+?>
+
+<div class='card'>
+	<form method='post' onsubmit='chk_form(this);return false;'>
+		<input type='hidden' name='order_idx' value='<?php echo $order_idx?>'/>
+		<input type='hidden' name='idx' value='<?php echo $this->data['contract']['idx']?>'/>
+		<div class='card-header'>プロジェクト</div>
+		<div class='card-body'>
+			<dl class="row">
+
+				<dt class="col-sm-3">契約番号</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='contract_no' name='contract_no' value='<?php echo $this->data['main']['contract_no']?>' placeholder='A0000' style='width:auto;display:inline-block;'/>
+				</dd>
+
+				<dt class="col-sm-3">発行日</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='order_date' name='order_date' value='<?php echo $this->data['quotrequest']['order_date']?>' placeholder='2000/01/01' style='width:auto;display:inline-block;'/>
+				</dd>
+
+				<dt class="col-sm-3">取引先コード</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='partner_code' name='partner_code' value='<?php echo $this->data['quotrequest']['partner_code']?>' placeholder=''/>
+				</dd>
+
+				<dt class="col-sm-3">部署</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='manager_depart' name='manager_depart' value='<?php echo $this->data['contract']['manager_depart']?>' placeholder='営業部'/>
+				</dd>
+
+				<dt class="col-sm-3">職責</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='manager_position' name='manager_position' value='<?php echo $this->data['contract']['manager_position']?>' placeholder='課長'/>
+				</dd>
+
+
+
+				<dt class="col-sm-3">連絡先（携帯）</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='manager_mobile_1' name='manager_mobile_1' value='<?php echo $mobile[0]?>' placeholder='012' size='3' maxlength='3' style='width:auto;display:inline-block;'/> - <input type='text' class='form-control' id='manager_mobile_2' name='manager_mobile_2' value='<?php echo $mobile[1]?>' placeholder='3456' size='4' maxlength='4' style='width:auto;display:inline-block;'/> - <input type='text' class='form-control' id='manager_mobile_3' name='manager_mobile_3' value='<?php echo $mobile[2]?>' placeholder='7890' size='4' maxlength='4' style='width:auto;display:inline-block;'/>
+				</dd>
+
+				<dt class="col-sm-3">連絡先（メールアドレス）</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='manager_email' name='manager_email' value='<?php echo $this->data['contract']['manager_email']?>' placeholder='email@abc.com'/>
+				</dd>
+
+				<dt class="col-sm-3">備考</dt>
+				<dd class="col-sm-9">
+					<textarea class='form-control' id='memo' name='memo' rows='5'><?php echo $this->data['contract']['memo']?></textarea>
+				</dd>
+
+			</dl>
+			<p class='text-center'>
+				<input type='submit' class='btn btn-danger' value='<?php echo (($this->data['quotrequest']['idx']=='')?"登録":"修正")?>'/>
+				<a href='/order/view?idx=<?php echo (($this->data['main']['idx']=='')?$this->q['order_idx']:$this->data['main']['idx'])?>' class='btn btn-default'/>戻る</a>
+			</p>
+		</div>
+	</form>
+</div>
+
+<script type='text/javascript'>
+	function chk_form(f){
+
+		if(f.manager_name_kanji_sei.value.length<1){
+			alert('担当者名（漢字）の性を入力してください。');
+			f.manager_name_kanji_sei.focus();
+			return false;
+		}
+		if(f.manager_name_kanji_mei.value.length<1){
+			alert('担当者名（漢字）の名を入力してください。');
+			f.manager_name_kanji_mei.focus();
+			return false;
+		}
+		if(f.manager_name_kana_sei.value.length<1){
+			alert('担当者名（カナ）の性を入力してください。');
+			f.manager_name_kana_sei.focus();
+			return false;
+		}
+		if(f.manager_name_kana_mei.value.length<1){
+			alert('担当者名（カナ）の名を入力してください。');
+			f.manager_name_kana_mei.focus();
+			return false;
+		}
+		if(f.manager_name_eng_sei.value.length<1){
+			alert('担当者名（英語）の性を入力してください。');
+			f.manager_name_eng_sei.focus();
+			return false;
+		}
+		if(f.manager_name_eng_mei.value.length<1){
+			alert('担当者名（英語）の名を入力してください。');
+			f.manager_name_eng_mei.focus();
+			return false;
+		}
+
+		if(f.manager_depart.value.length<1){
+			alert('部署を入力してください。');
+			f.manager_depart.focus();
+			return false;
+		}
+		if(f.manager_position.value.length<1){
+			alert('職責を入力してください。');
+			f.manager_position.focus();
+			return false;
+		}
+
+		if(f.manager_mobile_1.value.length<2){
+			alert('携帯番号を入力してください。');
+			f.manager_mobile_1.focus();
+			return false;
+		}
+		if(f.manager_mobile_2.value.length<4){
+			alert('携帯番号を入力してください。');
+			f.manager_mobile_2.focus();
+			return false;
+		}
+		if(f.manager_mobile_3.value.length<4){
+			alert('携帯番号を入力してください。');
+			f.manager_mobile_3.focus();
+			return false;
+		}
+		if(f.manager_email.value.length<4){
+			alert('メールアドレスを入力してください。');
+			f.manager_email.focus();
+			return false;
+		}
+
+
+		if(confirm("<?php echo (($this->data['main']['idx']=='')?"登録":"修正")?>します。よろしいですか？")){
+			f.submit();
+		}
+	}
+
+
+
+
+	function zennkak_change(value){ 
+		var c = ['０','１','２','３','４','５','６','７','８','９','ー']; 
+		for (i=0;i<10;i++) value = value.replace(c[i],i); 
+		return value; 
+	} 
+
+
+	function run_next_inputs(ids,levels){
+		var idxs=ids;
+		for(var i=0;i<levels;i++){
+			idxs=idxs.parentNode;
+		}
+		idxs=idxs.getElementsByTagName("input");
+		for(var i=0;i<idxs.length;i++){
+			if(idxs[i].name==ids.name){
+				idxsi=i;
+			}
+		}
+		if($(idxs[idxsi])){
+			$(idxs[idxsi+1]).focus();
+		}
+	}
+
+	function cng_pnumber(ids,types){
+		if(types==1){
+			if(ids.value.length==3){
+				run_next_inputs(ids,2);
+			}
+		}
+		if(types==2){
+			if(ids.value.length==4){
+				run_next_inputs(ids,2);
+			}
+		}
+		if(types==3){
+			if(ids.value.length==4){
+				run_next_inputs(ids,4);
+			}
+		}
+	}
+
+
+
+
+</script>
+
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+
+
+<div class='alert alert-success' style='margin-top:100px;'>
+<h3>TODO</h3>
+<pre>주문 리스트
+	주문 보기 / 수정 / 삭제
+		기본정보 상세
+		내시 주문서 겸 견적서의뢰서 등록(GNG) / 보기(GNG,BP) / 수정(GNG) / PDF 발송(GNG) / 메일로PDF받기(BP)
+		견적서 등록(BP) / 보기(GNG)
+		주문서 제작(GNG) / 보기(GNG,BP) / PDF 발송(BP) / 전송한PDF보기(GNG)
+		납품내용 보기
+		검수결과 등록(GNG) / 보기(GNG,BP) / 메일로 알림(to BP)
+		청구서 등록(BP) / 보기(GNG)
+		지급통지서 등록(GNG) / PDF발송(GNG) / 메일로 받기(BP)
+	주문 기본정보 등록(GNG)</pre>
+</div>

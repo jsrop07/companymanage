@@ -1,0 +1,67 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1>契約一覧</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">契約管理</li>
+    <li class="breadcrumb-item active"><a href='/order/order'>契約一覧</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+</style>
+
+
+
+<div class='list'>
+	<table class='table table-bordered table-hover table-sm'>
+		<tr class='thead-dark'>
+			<th style='max-width:;'>契約番号</th>
+			<th style='max-width:;'>契約名</th>
+			<th style='max-width:;'>契約担当者</th>
+			<th style='max-width:;'>ステータス</th>
+			<th style='max-width:;'>登録日</th>
+		</tr>
+		<?php if(sizeof($this->orderlist)>0):
+			foreach($this->orderlist as $l):?>
+				<tr>
+					<td><a href='/order/orderview?idx=<?php echo $l['idx']?>'><?php echo $l['contract_no']?></a></td>
+					<td><a href='/order/orderview?idx=<?php echo $l['idx']?>'><?php echo $l['contract_name']?></a>
+					<td><?php echo $l['contract_manager']?></td>
+					<td><?php echo $l['status']?></td>
+					<td><?php echo $l['wdate']?></td>
+				</tr>
+		<?php endforeach;
+		else:?>
+			<tr>
+				<td colspan='5' class='text-center'>データがありません。</td>
+			</tr>
+		<?php endif; ?>
+	</table>
+	<div class='text-right'>
+		<a href='/order/orderwrite' class='btn btn-warning'>登録</a>
+	</div>
+</div>
+
+<div class='text-center'>
+	<?php
+	echo $this->paginationControl(
+		$this->orderlist,
+		'sliding',
+		array('layout/pagination', 'Notice'),
+		array('url' => "/order/order")
+	);
+	?>
+</div>
+
+
+
+
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

@@ -1,0 +1,413 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1>パートナー情報</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">受発注管理</li>
+    <li class="breadcrumb-item"><a href='/order/partner'>パートナー社情報管理</a></li>
+    <li class="breadcrumb-item active"><?php echo $this->data['client_name']?></li>
+		
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+
+.form-control::-webkit-input-placeholder { color: #bbbbbb; }  /* WebKit, Blink, Edge */
+.form-control:-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 4 to 18 */
+.form-control::-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 19+ */
+.form-control:-ms-input-placeholder { color: #bbbbbb; }  /* Internet Explorer 10-11 */
+.form-control::-ms-input-placeholder { color: #bbbbbb; }  /* Microsoft Edge */
+
+dl{margin-bottom:0;padding-bottom:0;}
+.none_border{padding-bottom:0 !important;margin-bottom:0 !important;border:0 !important;}
+
+/*.defaultInfo{display:none;}*/
+</style>
+
+
+<div class='card defaultInfo' style='margin-top:10px;'>
+	<form method='post' onsubmit='chk_form(this);return false;'>
+		<div class='card-header'>
+			<div class='float-left'>基本情報</div>
+			<div class='float-right'>
+				<a href='/order/partnerwrite?idx=<?php echo $q['idx']?>'>修正</a>
+			</div>
+			<p class='clearfix'></p>
+		</div>
+		<div class='card-body'>
+			<dl class="row">
+				<dt class="col-sm-3">社名・名前</dt>
+				<dd class="col-sm-9">
+					<?php echo $this->data['client_name']?>
+				</dd>
+				<dt class="col-sm-3">区分</dt>
+				<dd class="col-sm-9"><?php
+					switch($this->data['client_type']){
+						case "B":
+							switch($this->data['client_type_2']){
+								case "BP":echo "協力社";break;
+								case "FREE":echo "個人事業主";break;
+							}
+						break;
+						case "C":echo "顧客";break;
+					}
+				?>
+				</dd>
+
+				<dt class="col-sm-3">基本契約締結日</dt>
+				<dd class="col-sm-9">
+					<?php echo ($this->data['contract_date']!='')?$this->data['contract_date']:"<span style='color:gray;'>未登録</span>";?>
+				</dd>
+
+				<dt class="col-sm-3" style=''>社名・名前</dt>
+				<dd class="col-sm-9" style=''>
+					<?php echo ($this->data['client_name']!='')?$this->data['client_name']:"<span style='color:gray;'>未登録</span>";?>
+				</dd>
+
+				<dt class="col-sm-3"><?php if($this->data['client_type']=='B' && $this->data['client_type_2']=='FREE'){ echo "マイナンバー番号"; }else{ echo "法人番号"; }?></dt>
+				<dd class="col-sm-9">
+					<?php echo ($this->data['client_number']!='')?$this->data['client_number']:"<span style='color:gray;'>未登録</span>";?>
+				</dd>
+
+				<dt class="col-sm-3">住所</dt>
+				<dd class="col-sm-9">
+					<?php echo ($this->data['zipcode']!='-')?"〒".$this->data['zipcode']."<br/>".$this->data['address1']."<br/>".$this->data['address2']:"<span style='color:gray;'>未登録</span>";?>
+				</dd>
+
+				<dt class="col-sm-3">電話番号</dt>
+				<dd class="col-sm-9">
+					<?php echo ($this->data['tel']!='')?$this->data['tel']:"<span style='color:gray;'>未登録</span>";?>
+				</dd>
+
+				<dt class="corp_creater_1_case col-sm-3">FAX番号</dt>
+				<dd class="corp_creater_1_comm col-sm-9">
+					<?php echo ($this->data['fax']!='')?$this->data['fax']:"<span style='color:gray;'>未登録</span>";?>
+				</dd>
+
+				<dt class="corp_creater_1_case col-sm-3">ホームページURL</dt>
+				<dd class="corp_creater_1_comm col-sm-9">
+					<?php echo ($this->data['homepage']!='')?$this->data['homepage']:"<span style='color:gray;'>未登録</span>";?>
+				</dd>
+
+				<dt class="free_creater_1_case col-sm-3">メールアドレス</dt>
+				<dd class="free_creater_1_comm col-sm-9">
+					<?php echo ($this->data['email']!='')?$this->data['email']:"<span style='color:gray;'>未登録</span>";?>
+				</dd>
+
+
+
+				<dt class="corp_creater_1_case col-sm-3">設立日</dt>
+				<dd class="corp_creater_1_comm col-sm-9">
+					<?php echo ($this->data['corp_created']!='')?$this->data['corp_created']:"<span style='color:gray;'>未登録</span>";?>
+				</dd>
+				<dt class="corp_creater_1_case col-sm-3">代表者名</dt>
+				<dd class="corp_creater_1_comm col-sm-9">
+					<?php echo ($this->data['owner_name']!='')?$this->data['owner_name']:"<span style='color:gray;'>未登録</span>";?>
+				</dd>
+				<dt class="corp_creater_3_case col-sm-3">資本金</dt>
+				<dd class="corp_creater_3_comm col-sm-9">
+					<?php echo ($this->data['capital']!='' && $this->data['capital']!='0')?number_format($this->data['capital'])."万円":"<span style='color:gray;'>未登録</span>";?>
+				</dd>
+				<dt class="corp_creater_4_case col-sm-3">一般派遣</dt>
+				<dd class="corp_creater_4_comm col-sm-9">
+					<?php if($this->data['dispatch_category']=='y'):?>有り（許可番号：<?php echo $this->data['dispatch_number']?>）<?php else:?>なし<?php endif?>
+				</dd>
+
+				<dt class="col-sm-3 none_border">備考</dt>
+				<dd class="col-sm-9 none_border">
+					<?php echo ($this->data['memo']!='')?nl2br($this->data['memo']):"<span style='color:gray;'>未登録</span>";?>
+				</dd>
+
+			</dl>
+		</div>
+	</form>
+</div>
+
+
+<div class='card' style='margin-top:10px;'>
+	<div class='card-header'>口座情報</div>
+	<div class='card-body'>
+		<dl class="row" id='bank_box'>
+			<dt class="col-sm-3">銀行</dt>
+			<dd class="col-sm-9">
+				<?php if($this->data['bank_name']!=''):?>
+						<?php echo $this->data['bank_name']?>(<?php echo $this->data['bank_code']?>)銀行
+						&nbsp; &nbsp;
+						<?php echo $this->data['bank_jiten_name']?>(<?php echo $this->data['bank_jiten_code']?>)支店
+					</dd>
+					<dt class="col-sm-3 none_border">口座</dt>
+					<dd class="col-sm-9 none_border">
+						<?php echo $this->data['bank_type']?> <?php echo $this->data['bank_account']?> &nbsp; &nbsp; 受取人名：<?php echo $this->data['bank_account_name']?>
+					</dd>
+			<?php else:?>
+				<span style='color:gray;'>未登録</span>
+			<?php endif?>
+		</div>
+	</dl>
+</div>
+<script type='text/javascript'>
+	var x=document.getElementById("bank_box").getElementsByTagName("dt");
+	x[x.length-1].className='col-sm-3 none_border';
+	var x=document.getElementById("bank_box").getElementsByTagName("dd");
+	x[x.length-1].className='col-sm-9 none_border';
+</script>
+
+
+<?php if($this->data['client_type']=='B' && $this->data['client_type_2']!='FREE'):?>
+	<div class='card defaultInfo' style='margin-top:10px;'>
+		<div class='card-header'>
+			<div class='float-left'>担当者情報</div>
+			<div class='float-right'>
+				<a href='/order/partnermemberwrite?base_idx=<?php echo $this->data['idx']?>'><span class="oi oi-plus" title="icon name" aria-hidden="true"></span></a>
+			</div>
+			<p class='clearfix'></p>
+		</div>
+		<table class='table'>
+			<tr class='text-center'>
+				<th style='max-width:;'>担当者名</th>
+				<th style='max-width:;width:150px;'>部署</th>
+				<th style='max-width:;width:100px;'>職責</th>
+				<th style='max-width:;'>メールアドレス</th>
+				<th style='max-width:;width:170px;'>連絡先</th>
+			</tr>
+			<?php foreach($this->data['members'] as $con):?>
+				<tr class='text-center'>
+					<td><?php echo $con['member_name_kanji']?></td>
+					<td><?php echo ($con['member_depart']!='')?$con['member_depart']:"<span style='color:gray;'>未登録</span>";?></td>
+					<td><?php echo ($con['member_position']!='')?$con['member_position']:"<span style='color:gray;'>未登録</span>";?></td>
+					<td><?php echo ($con['member_email']!='')?$con['member_email']:"<span style='color:gray;'>未登録</span>";?></td>
+					<td><?php echo ($con['member_hp']!='')?$con['member_hp']:"<span style='color:gray;'>未登録</span>";?></td>
+					<td style='width:80px;text-align:center;'>
+						<a class='btn btn-secondary btn-sm' href='/order/partnermemberwrite?idx=<?php echo $con['idx']?>'>詳細</a>
+					</td>
+				</tr>
+			<?php endforeach;
+			if(sizeof($this->data['members'])==0):?>
+				<tr>
+					<td colspan='6' class='text-center' style='color:red;'>未登録</td>
+				</tr>
+			<?php endif;?>
+		</table>
+	</div>
+<?php endif?>
+
+
+<div class='card defaultInfo' style='margin-top:10px;'>
+	<div class='card-header'>
+		契約書(PDF)
+	</div>
+	<div class='card-body'>
+		<?php $pdf_file_exists=0;
+		for($i=1;$i<=5;$i++):
+			if($this->data['main']['contract_file_'.$i]!=''):
+				$fo=explode("\n",$this->data['main']['contract_file_'.$i]);
+				$ff['basename']=$fo[0];
+				$ff['filename']=$fo[1];
+				$ff['filesize']=$fo[2];
+				$ff['update']=$fo[3];
+				?>
+				<div>
+					<span style='font-size:30px;' class="oi oi-file" title="FILE" aria-hidden="true"></span>
+					<p style='display:inline-block;vertical-align:middle;font-size:12px;'><?php echo $ff['filename']?> <span class='badge badge-secondary'><?php echo ceil($ff['filesize']/1024/1024*100)/100?>M</span></p>
+					<p class='float-right' style='margin-left:5px;color:red;font-size:12px;'><button onclick='delete_pdf_files("<?php echo $i?>");' class='btn btn-link' style='margin:0;padding:0;color:red;font-size:12px;'>
+						<span class="oi oi-x" title="icon name" aria-hidden="true"></span></button>
+					</p>
+					<p class='float-right' style='display:inline-block;vertical-align:middle;font-size:11px;'><?php echo $ff['update']?></p>
+				</div>
+			<?php $pdf_file_exists++;
+			endif; 
+		endfor;
+
+		if($pdf_file_exists==0):?>
+			<p class='text-center'><span style='color:red;'>未登録</span></p>
+		<?php endif; ?>
+
+		<p class='clearfix'></p>
+		<?php if($pdf_file_exists!=5):?>
+			<div class='text-right'><input type='file' id='contract_file_upload' class='form-control' style='width:auto;display:inline-block;'/></div>
+		<?php endif?>
+	</div>
+</div>
+
+
+
+
+
+<script type='text/javascript'>
+	function show_default_info(){
+		if(document.getElementById("keiyaku_informaion").style.display=='block'){
+			$('.defaultInfo').css("display","none");
+			$('.view_table_box').css("display","block");
+			$('.view_table_box_table').css("display","table");
+			location.href='#';
+		}else{
+			$('.defaultInfo').css("display","block");
+			$('.view_table_box').css("display","none");
+			$('.view_table_box_table').css("display","none");
+			location.href='#defaultinfo';
+		}
+	}
+
+	now_menu_view=location.href.split("#");
+	if(now_menu_view[1]=='defaultinfo'){
+		show_default_info();
+	}
+
+
+
+
+	function delete_pdf_files(i){
+		if(confirm("ファイルを削除します。よろしいですか？")){
+			var fd = new FormData();
+			fd.append("act","delete_pdf_files");
+			fd.append("idx_num",i);
+			fd.append("base_idx","<?php echo $this->data['main']['idx']?>");
+			var postData = {
+				type : "POST",
+				dataType : "text",
+				data : fd,
+				processData : false,
+				contentType : false
+			};
+			$.ajax(
+				"", postData
+			).done(function( text ){
+				a=JSON.parse(text);
+				switch(a.result){
+					case "error_perm": alert("削除権限がありません。");break;
+					case "error_anyway": alert("削除が失敗しました。後でもう一度削除して見て下さい。"); break;
+					case "delete_success": location.reload(); break;
+				}
+			});
+
+
+		}
+	}
+	function set_default_employeer_type(){
+		types_a='<?php echo $this->data['client_type']?>';
+		if(types_a=='B'){
+			types_b='<?php echo $this->data['client_type_2']?>';
+		}else{
+			types_b='';
+		}
+		abt=types_a+types_b;
+		switch(abt){
+			case "BBP":
+				$('#employeer_number').attr('placeholder',"法人番号を（ー）無しで入力");
+				$('#employeer_name_kanji').removeClass('sr-only');
+				$('#employeer_name_kanji_sei').addClass('sr-only');
+				$('#employeer_name_kanji_mei').addClass('sr-only');
+				$('#employeer_name_kana').removeClass('sr-only');
+				$('#employeer_name_kana_sei').addClass('sr-only');
+				$('#employeer_name_kana_mei').addClass('sr-only');
+				$('#employeer_name_eng').removeClass('sr-only');
+				$('#employeer_name_eng_sei').addClass('sr-only');
+				$('#employeer_name_eng_mei').addClass('sr-only');
+
+				for(var i=1;i<=5;i++){
+					$('.corp_creater_'+i+'_case').css('display','inline-block');
+					$('.corp_creater_'+i+'_comm').css('display','inline-block');
+				}
+				for(var i=1;i<=5;i++){
+					$('.free_creater_'+i+'_case').css('display','none');
+					$('.free_creater_'+i+'_comm').css('display','none');
+				}
+			break;
+			case "BFREE":
+				$('#employeer_number').attr('placeholder',"マイナンバー番号を（ー）無しで入力");
+				$('#employeer_name_kanji').addClass('sr-only');
+				$('#employeer_name_kanji_sei').removeClass('sr-only');
+				$('#employeer_name_kanji_mei').removeClass('sr-only');
+				$('#employeer_name_kana').addClass('sr-only');
+				$('#employeer_name_kana_sei').removeClass('sr-only');
+				$('#employeer_name_kana_mei').removeClass('sr-only');
+				$('#employeer_name_eng').addClass('sr-only');
+				$('#employeer_name_eng_sei').removeClass('sr-only');
+				$('#employeer_name_eng_mei').removeClass('sr-only');
+
+				for(var i=1;i<=5;i++){
+					$('.corp_creater_'+i+'_case').css('display','none');
+					$('.corp_creater_'+i+'_comm').css('display','none');
+				}
+				for(var i=1;i<=5;i++){
+					$('.free_creater_'+i+'_case').css('display','inline-block');
+					$('.free_creater_'+i+'_comm').css('display','inline-block');
+				}
+			break;
+			default:
+				$('#employeer_number').attr('placeholder',"法人番号を（ー）無しで入力");
+				$('#employeer_name_kanji').removeClass('sr-only');
+				$('#employeer_name_kanji_sei').addClass('sr-only');
+				$('#employeer_name_kanji_mei').addClass('sr-only');
+				$('#employeer_name_kana').removeClass('sr-only');
+				$('#employeer_name_kana_sei').addClass('sr-only');
+				$('#employeer_name_kana_mei').addClass('sr-only');
+				$('#employeer_name_eng').removeClass('sr-only');
+				$('#employeer_name_eng_sei').addClass('sr-only');
+				$('#employeer_name_eng_mei').addClass('sr-only');
+
+				for(var i=1;i<=5;i++){
+					$('.corp_creater_'+i+'_case').css('display','inline-block');
+					$('.corp_creater_'+i+'_comm').css('display','inline-block');
+				}
+				for(var i=1;i<=5;i++){
+					$('.free_creater_'+i+'_case').css('display','none');
+					$('.free_creater_'+i+'_comm').css('display','none');
+				}
+			break;
+		}
+	}
+	set_default_employeer_type();
+
+	function set_dispatch_default(val){
+		if(val=='y'){
+			$('.corp_creater_5_case').css('display','inline-block');
+			$('.corp_creater_5_comm').css('display','inline-block');
+		}else{
+			$('.corp_creater_5_case').css('display','none');
+			$('.corp_creater_5_comm').css('display','none');
+		}
+	}
+	<?php if ($this->data['main']['bp_dispatch_category']!='' && $this->data['main']['employeer_category']=='bp'):?>
+			set_dispatch_default("<?php echo $this->data['main']['bp_dispatch_category']?>");
+	<?php else:?>
+			set_dispatch_default("n");
+	<?php endif?>
+
+
+$(document).on('change','input[id="contract_file_upload"]',function(){
+	var fd = new FormData();
+	if ($("input[id='contract_file_upload']").val()!== '') {
+		fd.append( "file", $("input[id='contract_file_upload']").prop("files")[0] );
+	}
+	fd.append("act","contract_file_upload");
+	fd.append("base_idx","<?php echo $this->data['main']['idx']?>");
+	var postData = {
+		type : "POST",
+		dataType : "text",
+		data : fd,
+		processData : false,
+		contentType : false
+	};
+	$.ajax(
+		"", postData
+	).done(function( text ){
+		a=JSON.parse(text);
+		switch(a.result){
+			case "error_type": alert("PDFファイルのみアップロード可能になります。");break;
+			case "error_upload": alert("アップロードが失敗しました。正常なファイルをアップロードして下さい。"); break;
+			case "upload_ok": location.reload(); break;
+		}
+	});
+});
+
+</script>
+
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

@@ -1,0 +1,51 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/master.phtml';?>
+<h1>VISAマスタ</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/master/holidaytype'>VISAマスタ</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+</style>
+
+<p class='clearfix'></p>
+<div class='list'>
+    <table class='tbl-small-fonts table table-bordered table-hover table-sm'>
+        <tr class='thead-dark'>
+            <th class='text-right' style='width:50px;text-align:right;'>NO</th>
+            <th class='text-center' style='width:200px;'>VISAコード</th>
+            <th class='text-center' style='max-width:;'>VISA名</th>
+            <th class='text-center' style='max-width:;'>並び順</th>
+        </tr>
+        <?php $aii=1; 
+        if(sizeof($this->data)>0):
+            foreach($this->data as $l):?>
+                <tr <?php
+                
+                ?> onclick='location.href="/master/visaedit?visa_code=<?php echo $l['visa_code']?>";' title='<?php echo $l['holiday_name']?>' style='cursor:pointer;'>
+                    <td class='text-right'><?php echo $aii; ?></td>
+                    <td class='text-center'><?php echo $l['visa_code']; ?></td>
+                    <td class='text-center'><?php echo $l['visa_name']; ?></td>
+                    <td class='text-center'><?php echo $l['seq']; ?></td>
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='7' class='text-center'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+    <p class='text-right'>
+        <a href='/master/visaedit' class='btn btn-warning'>VISA追加</a>
+    </p> 
+</div>
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

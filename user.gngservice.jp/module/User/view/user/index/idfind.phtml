@@ -1,0 +1,59 @@
+<div class='signin'>
+	<form class="form-horizontal" method='post' onsubmit='chk_form(this);return false;'>
+		<h3><?php echo $this->translate("Find ID / Password")?></h3>
+		<div class='bg-warning' style='padding:10px;'>
+			<?php echo $this->translate("If you have forgotten your ID or Password, you can simply confirm by e-mail.")?>
+		</div>
+		<h4><?php echo $this->translate("Please enter a E-mail")?></h4>
+		<div id='email_joinin'>
+			<div class="form-group has-normal has-feedback">
+				<label class="control-label col-sm-3" for="email"><?php echo $this->translate("ID")?></label>
+				<div class="col-sm-9">
+					<div>
+						<input type="email" class="form-control" name='email' id="email" aria-describedby="email_status" placeholder='メールを入力してください。'>
+						<div id='email_icon'><span id='email_icon_span' class="glyphicon glyphicon-ok form-control-feedback" aria-hidden="true"></span></div>
+						<span id="email_status" class="sr-only">(normal)</span>
+					</div>
+				</div>
+			</div>
+			<p class='bg-danger text-center' style='padding:20px;'>
+				<?php echo $this->translate("Your ID and Password will be sent to sign up to the email you have entered. Please enter your e-mail address that can be received on a PC or a smartphone or tablet.")?>
+			</p>
+			<p style='margin:20px;' class='text-center'><button tabindex='5' class='btn btn-danger btn-lg'><?php echo $this->translate("メールを送る")?></button></p>
+		</div>
+	</form>
+</div>
+
+
+
+<script type='text/javascript'>
+
+function chk_form(f){
+	if($('#email').val().length<=5){
+		alert('<?php echo $this->translate("Please enter your e-mail correctly again.")?>');
+		$('#email').focus();
+		return false;
+	}
+	f.submit();
+}
+
+function change_user_type(v){
+	if(v=='email'){
+		document.getElementById('email_joinin').style.display='block';
+		document.getElementById('sns_joinin').style.display='none';
+	}else{
+		document.getElementById('email_joinin').style.display='none';
+		document.getElementById('sns_joinin').style.display='block';
+	}
+}
+
+$(document).ready(function(){
+	<?php if($this->get_select=='sns'):?>
+		$('#account_type_sns').attr('checked',true);
+		change_user_type('sns');
+	<?php else:?>
+		change_user_type('email');
+	<?php endif?>
+});
+
+</script>

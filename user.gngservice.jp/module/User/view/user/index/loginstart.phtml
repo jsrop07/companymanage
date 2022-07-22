@@ -1,0 +1,49 @@
+<?php include $_SERVER['DOCUMENT_ROOT'].'/../Custom/loginJavaScript.php';?>
+<div class='row'>
+	<div class='col-xs-12 text-center'><h2>ログインしてください。</h2></div>
+	<p class='clearfix'></p>
+	<hr/>
+	<div class='col-sm-offset-2 col-sm-8 col-lg-offset-3 col-lg-6 col-md-offset-3 col-md-6'>
+		<div class="btn-group btn-group-justified" role="group" aria-label="">
+			<div class="btn-group" role="group">
+				<button type="button" id='cngLoginEmail' onclick='cngLoginBox("email");' class="btn btn-primary">メール ログイン</button>
+			</div>
+		</div>
+		<div class='panel panel-default' style='margin-top:-3px;position:relative;z-index:100;'>
+			<div class='panel-body'>
+				<form method='post' action='/user/login' class='show' id='LoginBoxEmail' onsubmit='chk_loginform(this);return false;'>
+				<input type='hidden' name='rurl' value='<?php echo $this->rurl?>'/>
+					<div class="form-group">
+						<label for="user_email">ID</label>
+						<input type="text" class="form-control" name='user_email' id="user_email" value="<?php echo ($_SESSION['userInfo']['user_email_save']!='')?$_SESSION['userInfo']['user_email_save']:""?>" placeholder="IDを入力してください。">
+					</div>
+					<div class="form-group">
+						<label for="user_password">パスワード</label>
+						<input type="password" class="form-control" name='user_password' id="user_password" placeholder="<?php echo $this->translate("パスワードを入力してください。")?>">
+					</div>
+					<div class="checkbox">
+						<label>
+							<input type="checkbox" name='email_save' id='email_save' <?php echo ($_SESSION['userInfo']['user_email_save']!='')?"checked='checked' ":""?> value='y'> <?php echo $this->translate("ログイン情報を記憶する")?>
+						</label>
+					</div>
+					<div class='text-center'>
+						<button type="submit" class="btn btn-danger"><?php echo $this->translate("ログイン")?></button>
+						<br/>
+						<p style='margin-top:10px;'>
+						</p>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<script type='text/javascript'>
+	$(document).ready(function(){
+		$('#cngLoginSNS').removeClass('btn-primary').addClass('btn-default');
+		$('#cngLoginEmail').removeClass('btn-default').addClass('btn-primary');
+		$('#LoginBoxEmail').removeClass('hide').addClass('show');
+		$('#LoginBoxSNS').removeClass('show').addClass('hide');
+	});
+</script>

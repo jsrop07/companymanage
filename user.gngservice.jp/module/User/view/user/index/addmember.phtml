@@ -1,0 +1,783 @@
+<h3 style='padding:0;margin:0;margin-bottom:10px;'>受講生登録</h3>
+<style type='text/css'>
+.signin .boxadder{position:relative;}
+.signin .boxadder .liner{position:relative;top:15px;border-bottom:1px solid #dddddd;padding:0;margin:0;margin-bottom:15px;}
+.signin .boxadder .buttoner{position:absolute;top:5px;right:0px;}
+.signin .boxadder .buttoner a{border-radius:20px;}
+
+</style>
+<div class='signin'>
+
+
+	<div id='tag_title'>
+		<p class='well hide'>登録する方法を選択してください。</p>
+		<div class='' style='padding-top:60px;'>
+			<button class='btn btn-warning' onclick="$('#insertcsv').addClass('hide');$('#insertopcsv').addClass('hide');$('#insertoneperson').removeClass('hide');$('#tag_title').addClass('hide');return false;">手動登録</button>
+	    	<span style='color:gray;'>
+	    		専用フォームで手動で一人づつ入力して登録
+	    	</span>
+	    	<br/><br/>
+			<button class='btn btn-warning' onclick="$('#insertcsv').removeClass('hide');$('#insertopcsv').addClass('hide');$('#insertoneperson').addClass('hide');$('#tag_title').addClass('hide');return false;">CSV登録</button>
+	    	<span style='color:gray;'>
+	    		KR21専用CSVファイルをアップロードして受講生登録
+	    	</span>
+	    	<br/><br/>
+			<button class='btn btn-danger' onclick="$('#insertcsv').addClass('hide');$('#insertopcsv').removeClass('hide');$('#insertoneperson').addClass('hide');$('#tag_title').addClass('hide');return false;">OP専用CSV登録</button>
+	    	<span style='color:gray;'>
+	    		OPから作ったCSVファイルを直接登録して受講生登録
+	    	</span>
+		</div>
+	</div>
+
+
+
+	<div class='hide' id='insertopcsv'>
+		<div class='well'>
+			オレンジペイメントからダウンロードした決済一覧CSVファイルを直接アップロードしてください。
+			<br/><br/>
+		</div>
+
+		<form class='form-horizontal' method='post' enctype='multipart/form-data' onsubmit='chk_csv(this);return false;'>
+			<div>
+				<div>
+				</div>			
+				<div>
+					<div class="form-group" style='margin-top:20px;'>
+						<label class="control-label col-sm-3" for="email"><?php echo $this->translate("CSV ファイル")?> <span style='color:red;'>*</span></label>
+						<div class="col-sm-9">
+							<div>
+								<input type='file' name='opcsvfile' class='form-control'/>
+							</div>
+						</div>
+					</div>
+				</div>
+				<p class='hide text-center'>アップロードした後、次のページからアップロードした内容の確認が可能です。</p>
+			</div>
+			<p style='margin:20px;' class='text-center'><button class='btn btn-danger btn-lg'><?php echo $this->translate("アップロード")?></button></p>
+		</form>
+	</div>
+
+
+	<div class='hide' id='insertcsv'>
+		<div class='well'>
+			CSVファイルのフォマットが異なる場合、登録ができなくなる恐れがありますので「サンプルCSVファイル」をご参考に作成ください。
+			<br/><br/>
+			<p class='text-center'><b>サンプルCSVファイル</b> <a href='/samples/seito_touroku_sample.csv' class='btn btn-success'>ダウンロード</a></p>
+		</div>
+
+		<form class='form-horizontal' method='post' enctype='multipart/form-data' onsubmit='chk_csv(this);return false;'>
+			<div>
+				<div>
+				</div>			
+				<div>
+					<div class="form-group" style='margin-top:20px;'>
+						<label class="control-label col-sm-3" for="email"><?php echo $this->translate("CSV ファイル")?> <span style='color:red;'>*</span></label>
+						<div class="col-sm-9">
+							<div>
+								<input type='file' name='csvfile' class='form-control'/>
+							</div>
+						</div>
+					</div>
+				</div>
+				<p class='hide text-center'>アップロードした後、次のページからアップロードした内容の確認が可能です。</p>
+			</div>
+			<p style='margin:20px;' class='text-center'><button class='btn btn-danger btn-lg'><?php echo $this->translate("アップロード")?></button></p>
+		</form>
+	</div>
+
+
+
+	<div class='hide' id='insertoneperson'>
+		<form class="form-horizontal" method='post' enctype='multipart/form-data' onsubmit='chk_form(this);return false;'>
+			<input type='hidden' name='act' value='oneregister'/>
+			<input type='hidden' name='key' value='<?php echo $this->key?>'/>
+		<?php
+			if($this->error!=''){
+				switch($this->error){
+					case"aleady_exists":$error=$this->translate("メールが既に登録されました。");break;
+					case"normal_error":$error=$this->translate("不明のエラーが発生しました。もう一度やり直してください。");break;
+				}
+				echo "<p class='alert alert-danger' style='margin-top:20px;'>".$error."</p>";
+			}
+		?>
+				<h4 class='signin_naiyou_h4'>アカウント情報</h4>
+				<div>
+					<div class="form-group" style='margin-top:20px;'>
+						<label class="control-label col-sm-3" for="email"><?php echo $this->translate("メールアドレス")?> <span style='color:red;'>*</span></label>
+						<div class="col-sm-9">
+							<div>
+								<input type="text" class="form-control" name='email' id="email" aria-describedby="email_status" value='' placeholder='メールアドレスを入力してください。' tabindex='1'/>
+							</div>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="control-label col-sm-3" for="email"><?php echo $this->translate("電話番号 (ID)")?> <span style='color:red;'>*</span></label>
+						<div class="col-sm-9">
+							<div>
+								<input type='hidden' name='tel_check' id='tel_check' value='n'/>
+								<input type="text" name='tel' style='width:auto;ime-mode:disabled' maxlength='20' size='20' class="form-control" id="tel" placeholder='電話番号を入力' onkeyup='this.value=zennkak_change(this.value);chk_exists_id(this);' onblur='chk_exists_id(this);' tabindex='2' value=''/>
+
+								<p class='help-block' style='font-size:12px;color:goldenrod;'>
+									ハイフンなし数字10〜11桁で入力してください。（03-1234-5678 → 0312345678）<br/>
+									<span style='color:red;'>電話番号は受講生番号に使用いたします。</span></p>
+							</div>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="control-label col-sm-3" for="email"><?php echo $this->translate("お好きなパスワード")?> <span style='color:red;'>*</span></label>
+						<div class="col-sm-9">
+							<div>
+								<input type="password" name='password' style='width:auto;' maxlength='40' size='30' class="form-control" id="password" placeholder='パスワードを入力' tabindex='3' value=''/>
+								<p class='help-block' style='font-size:12px;color:goldenrod;'>確認のためもう一度パスワードを入力してください。</p>
+							</div>
+							<div>
+								<input type="password" name='password_re' style='width:auto;' maxlength='40' size='30' class="form-control" id="password_re" placeholder='パスワードを再入力' tabindex='4' value=''/>
+								<p class='help-block' style='font-size:12px;color:goldenrod;'>今後、SmartEnglishのページを利用するためのパスワードです。他人に推測されにくいパスワードを入力してください。<br/>
+								パスワードにはアルファベットの大文字・小文字、数字、! " ? $ % ^ & ) などの記号が使用できます。<br/>
+								例：smarT@English1025!</p>
+							</div>
+	　					</div>
+					</div>
+				</div>
+
+
+				<h4 class='signin_naiyou_h4' style='margin-top:50px;'>プラン情報</h4>
+				<div>
+
+					<div class="form-group">
+						<label class="control-label col-sm-3"><?php echo $this->translate("プラン")?> <span style='color:red;'>*</span></label>
+						<div class="col-sm-9">
+							<p class='form-control-static' style='color:red;font-weight:bold;'>
+								<select name='plan' id='plan' class='form-control' tabindex='5'>
+									<option value=''>選択してください</option>
+									<?php foreach($this->planinfo as $p):?>
+										<option value='<?php echo $p['plan_code']?>'><?php echo $p['plan_name']?> (<?php echo $p['plan_code']?>)</option>
+									<?php endforeach?>
+								</select>
+							</p>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="control-label col-sm-3"><?php echo $this->translate("受講形態")?> <span style='color:red;'>*</span></label>
+						<div class="col-sm-9">
+							<p class='form-control-static' style='color:red;font-weight:bold;'>
+								<select name='class' class='form-control' tabindex='6'>
+									<option value='1'>ライブ</option>
+									<option value='2'>ウェブ</option>
+								</select>
+							</p>
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="control-label col-sm-3">講座の公開間隔 <span style='color:red;'>*</span></label>
+						<div class="col-sm-9">
+							<p class='form-control-static' style='font-weight:bold;'>
+								<label><input type='radio' name='lecture_start' checked='checked' value='not_save'/>
+							 		本番を公開日をそのまま</label><br/>
+								<label><input type='radio' name='lecture_start' value='original_start'/> <span style='cursor:pointer;' onmouseover='view_schejuler();'>今から本番の講座の間隔通り適用</span></label><br/>
+								<label><input type='radio' name='lecture_start' value='today_start'/>
+							 		今から全て公開</label><br/>
+							</p>
+						</div>
+					</div>
+				</div>
+
+
+
+
+				<h4 class='signin_naiyou_h4' style='margin-top:50px;'>受講生情報</h4>
+				<div>
+					<div class="form-group">
+						<label class="control-label col-sm-3" for="email"><?php echo $this->translate("氏名（漢字）")?> <span style='color:red;'>*</span></label>
+						<div class="col-sm-9">
+							<div class='form-inline'>
+									<div class="input-group" style='float:left;width:100px;margin-right:20px;'>
+										<div class="input-group-addon">姓</div>
+										<input type="text" name='fname_kanji' id='fname_kanji' style='width:100px;' class="form-control" id="exampleInputAmount" placeholder="山田" tabindex='7' value=''/>
+									</div>
+									<div class="input-group" style='float:left;width:120px;'>
+										<div class="input-group-addon">名</div>
+										<input type="text" name='lname_kanji' id='lname_kanji' style='width:120px;' class="form-control" id="exampleInputAmount" placeholder="太郎" tabindex='8' value=''/>
+									</div>
+									<p class='clearfix'></p>
+							</div>
+							<p class='help-block' style='font-size:12px;color:goldenrod;'><全角>  例：（姓）山田　（名）太郎</p>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="control-label col-sm-3" for="email"><?php echo $this->translate("氏名（カナ）")?> <span style='color:red;'>*</span></label>
+						<div class="col-sm-9">
+							<div class='form-inline'>
+									<div class="input-group" style='float:left;width:100px;margin-right:20px;'>
+										<div class="input-group-addon">セイ</div>
+										<input type="text" name='fname_kana' id='fname_kana' style='width:100px;' class="form-control" id="exampleInputAmount" placeholder="ヤマダ" tabindex='9' onblur='only_kana(this);' value=''/>
+									</div>
+									<div class="input-group" style='float:left;width:120px;'>
+										<div class="input-group-addon">メイ</div>
+										<input type="text" name='lname_kana' id='lname_kana' style='width:120px;' class="form-control" id="exampleInputAmount" placeholder="タロウ" tabindex='10' onblur='only_kana(this);' value=''/>
+									</div>
+									<p class='clearfix'></p>
+							</div>
+							<p class='help-block' style='font-size:12px;color:goldenrod;'><span id='name_kana_error'><全角カナ></span>  例：（姓）ヤマダ　（名）タロウ</p>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="control-label col-sm-3" for="email"><?php echo $this->translate("氏名（英名）")?> <span style='color:red;'></span></label>
+						<div class="col-sm-9">
+							<div class='form-inline'>
+									<div class="input-group" style='float:left;width:100px;margin-right:20px;'>
+										<div class="input-group-addon">Last</div>
+										<input type="text" name='fname_ascii' id='fname_ascii' style='width:100px;' class="form-control" id="exampleInputAmount" placeholder="Yamada" tabindex='11' onkeyup='only_ascii(this);' value=''/>
+									</div>
+									<div class="input-group" style='float:left;width:120px;'>
+										<div class="input-group-addon">First</div>
+										<input type="text" name='lname_ascii' id='lname_ascii' style='width:120px;' class="form-control" id="exampleInputAmount" placeholder="taro" tabindex='12' onkeyup='only_ascii(this);' value=''/>
+									</div>
+									<p class='clearfix'></p>
+							</div>
+							<p class='help-block' style='font-size:12px;color:goldenrod;'><span id='name_ascii_error'><半角英字></span>  姓―名の入力順に注意してください。　例：（姓）yamada （名）taro</p>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="control-label col-sm-3" for="email"><?php echo $this->translate("ニックネーム")?> <span style='color:red;'></span></label>
+						<div class="col-sm-9">
+							<input type="text" name='nickname' style='width:auto;' maxlength='40' size='40' class="form-control" id="nickname" placeholder='タロー' tabindex='13' value=''/>
+							<p class='help-block' style='font-size:12px;color:goldenrod;'> <全角> あなたを親しみをもって呼べるニックネームをお願いします。</p>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="control-label col-sm-3" for="sexm"><?php echo $this->translate("性別")?></label>
+						<div class="col-sm-9">
+							<p class='form-control-static'>
+								<label><input type="radio" name='sex' id="sexm" value="m" checked='checked'> 男性</label>
+								&nbsp; &nbsp; 
+								<label><input type="radio" name='sex' id="sexf" value="f"> 女性</label>
+							</p>
+						</div>
+					</div>
+
+
+					<div class="form-group">
+						<label class="control-label col-sm-3" for="email"><?php echo $this->translate("写真")?></label>
+						<div class="col-sm-9">
+							<input type="file" name='photo' style='width:auto;' maxlength='50' size='50' class="form-control" id="photo" placeholder='写真を選択してください。' tabindex='14'/>
+							<p class='help-block' style='font-size:12px;color:goldenrod;'> あなたの顔写真をアップロードしてください。<br/>
+							画像は1.3MB以内のJPEG形式にしてください。わからない方は後日、写真を事務局に提出してください。</p>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="control-label col-sm-3" for="email"><?php echo $this->translate("生年月日")?> <span style='color:red;'></span></label>
+						<div class="col-sm-9">
+							<select class='form-control pull-left' style='width:130px;margin-right:10px;' name='birthy' id='birthy' onchange='' tabindex='15'>
+								<option value="" >ー年度選択ー</option>
+								<option value="1936" >1936年 （昭11）</option>
+								<option value="1937" >1937年 （昭12）</option>
+								<option value="1938" >1938年 （昭13）</option>
+								<option value="1939" >1939年 （昭14）</option>
+								<option value="1940" >1940年 （昭15）</option>
+								<option value="1941" >1941年 （昭16）</option>
+								<option value="1942" >1942年 （昭17）</option>
+								<option value="1943" >1943年 （昭18）</option>
+								<option value="1944" >1944年 （昭19）</option>
+								<option value="1945" >1945年 （昭20）</option>
+								<option value="1946" >1946年 （昭21）</option>
+								<option value="1947" >1947年 （昭22）</option>
+								<option value="1948" >1948年 （昭23）</option>
+								<option value="1949" >1949年 （昭24）</option>
+								<option value="1950" >1950年 （昭25）</option>
+								<option value="1951" >1951年 （昭26）</option>
+								<option value="1952" >1952年 （昭27）</option>
+								<option value="1953" >1953年 （昭28）</option>
+								<option value="1954" >1954年 （昭29）</option>
+								<option value="1955" >1955年 （昭30）</option>
+								<option value="1956" >1956年 （昭31）</option>
+								<option value="1957" >1957年 （昭32）</option>
+								<option value="1958" >1958年 （昭33）</option>
+								<option value="1959" >1959年 （昭34）</option>
+								<option value="1960" >1960年 （昭35）</option>
+								<option value="1961" >1961年 （昭36）</option>
+								<option value="1962" >1962年 （昭37）</option>
+								<option value="1963" >1963年 （昭38）</option>
+								<option value="1964" >1964年 （昭39）</option>
+								<option value="1965" >1965年 （昭40）</option>
+								<option value="1966" >1966年 （昭41）</option>
+								<option value="1967" >1967年 （昭42）</option>
+								<option value="1968" >1968年 （昭43）</option>
+								<option value="1969" >1969年 （昭44）</option>
+								<option value="1970" >1970年 （昭45）</option>
+								<option value="1971" >1971年 （昭46）</option>
+								<option value="1972" >1972年 （昭47）</option>
+								<option value="1973" >1973年 （昭48）</option>
+								<option value="1974" >1974年 （昭49）</option>
+								<option value="1975" >1975年 （昭50）</option>
+								<option value="1976" >1976年 （昭51）</option>
+								<option value="1977" >1977年 （昭52）</option>
+								<option value="1978" >1978年 （昭53）</option>
+								<option value="1979" >1979年 （昭54）</option>
+								<option value="1980" >1980年 （昭55）</option>
+								<option value="1981" >1981年 （昭56）</option>
+								<option value="1982" >1982年 （昭57）</option>
+								<option value="1983" >1983年 （昭58）</option>
+								<option value="1984" >1984年 （昭59）</option>
+								<option value="1985" >1985年 （昭60）</option>
+								<option value="1986" >1986年 （昭61）</option>
+								<option value="1987" >1987年 （昭62）</option>
+								<option value="1988" >1988年 （昭63）</option>
+								<option value="1989" >1989年 （平1）</option>
+								<option value="1990" >1990年 （平2）</option>
+								<option value="1991" >1991年 （平3）</option>
+								<option value="1992" >1992年 （平4）</option>
+								<option value="1993" >1993年 （平5）</option>
+								<option value="1994" >1994年 （平6）</option>
+								<option value="1995" >1995年 （平7）</option>
+								<option value="1996" >1996年 （平8）</option>
+								<option value="1997" >1997年 （平9）</option>
+								<option value="1998" >1998年 （平10）</option>
+								<option value="1999" >1999年 （平11）</option>
+								<option value="2000" >2000年 （平12）</option>
+								<option value="2001" >2001年 （平13）</option>
+								<option value="2002" >2002年 （平14）</option>
+								<option value="2003" >2003年 （平15）</option>
+								<option value="2004" >2004年 （平16）</option>
+								<option value="2005" >2005年 （平17）</option>
+								<option value="2006" >2006年 （平18）</option>
+								<option value="2007" >2007年 （平19）</option>
+								<option value="2008" >2008年 （平20）</option>
+								<option value="2009" >2009年 （平21）</option>
+								<option value="2010" >2010年 （平22）</option>
+								<option value="2011" >2011年 （平23）</option>
+								<option value="2012" >2012年 （平24）</option>
+								<option value="2013" >2013年 （平25）</option>
+								<option value="2014" >2014年 （平26）</option>
+								<option value="2015" >2015年 （平27）</option>
+								<option value="2016" >2016年 （平28）</option>
+								<option value="2017" >2017年 （平29）</option>
+							</select>
+
+							<select class='form-control pull-left' style='width:auto;margin-right:10px;' name='birthm' id='birthm' onchange='getMonthDays();' tabindex='16'>
+								<option value="" >月選択</option>
+								<option value='1'>1月</option>
+								<option value='2'>2月</option>
+								<option value='3'>3月</option>
+								<option value='4'>4月</option>
+								<option value='5'>5月</option>
+								<option value='6'>6月</option>
+								<option value='7'>7月</option>
+								<option value='8'>8月</option>
+								<option value='9'>9月</option>
+								<option value='10'>10月</option>
+								<option value='11'>11月</option>
+								<option value='12'>12月</option>
+							</select>
+
+
+							<select class='form-control' style='width:auto;' name='birthd' id='birthd' tabindex='17'>
+								<option value="" >日選択</option>
+							</select>
+
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label class="control-label col-sm-3" for="email"><?php echo $this->translate("職業")?> <span style='color:red;'></span></label>
+						<div class="col-sm-9">
+							<input type="text" name='job' style='' maxlength='50' size='50' class="form-control" id="job" placeholder='職業を入力' tabindex='18' value=''/>
+							<p class='help-block' style='font-size:12px;color:goldenrod;'><全角> 例：会社員、自営業など</p>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<span class="col-sm-12 pull-left" style='font-weight:bold;' for="profile_me"><?php echo $this->translate("あなた自身の特徴・アピールポイントなど自由にお書きください。英語とは関係ないことでも構いません。")?></span>
+						<div class="col-sm-12">
+							<textarea type="text" rows='4' name='profile_me' id='profile_me' class="form-control" placeholder="自由に入力してください。" tabindex='19'></textarea>
+						</div>
+					</div>
+					<div class="form-group">
+						<span class="col-sm-12 pull-left" style='font-weight:bold;' for="profile_english"><?php echo $this->translate("指導の参考にいたしますのであなたが思うあなた自身の英語のレベルを簡単にお答えください。")?></span>
+						<div class="col-sm-12">
+							<input type="text" rows='4' name='profile_english' id='profile_english' class="form-control" placeholder="自由に入力してください。" tabindex='20' value='<?php echo $_COOKIE['KS_profile_english']?>'/>
+						</div>
+					</div>
+
+
+				</div>
+
+
+
+				<h4 class='signin_naiyou_h4' style='margin-top:50px;'>これまで情報
+					<p class='pull-right'>
+						<button class='btn btn-warning btn-sm' onclick='$("#koremade_case").removeClass("hide");this.style.display="none";return false;' tabindex='21'>入力</button>
+					</p>
+				</h4>
+				<div class='hide' id='koremade_case'>
+					<h5 class='signin_naiyou_h4' style='margin-top:30px;'>これまでどんな教材を使ってきましたか？（最大５個まで）</h5>
+					<div>
+						<?php
+						$t=22;
+						for($i=1;$i<=5;$i++):?>
+							<div id='PVa<?php echo $i?>' class="form-group <?php if($i!=1):?>hide<?php endif?>">
+								<div class="col-sm-5">
+									<textarea class='form-control' name='kore1q<?php echo $i?>' id='kore1q<?php echo $i?>' placeholder='教材名を入力' tabindex='<?php echo $t; $t++;?>'></textarea>
+								</div>
+								<div class="col-sm-7">
+									<textarea class='form-control' name='kore1a<?php echo $i?>' id='kore1a<?php echo $i?>' placeholder='その教材を使ってどうでしたか？' tabindex='<?php echo $t; $t++;?>'></textarea>
+								</div>
+								<?php if($i!=5):?>
+									<div class='col-sm-12 boxadder'><p class='liner'></p><p class='buttoner'><button class='btn btn-warning btn-xs' onclick='boxopen("a<?php echo ($i+1)?>");return false;' tabindex='<?php echo $t; $t++;?>'>追加</button></p></div>
+								<?php endif?>
+							</div>
+						<?php endfor?>
+					</div>
+
+					<h5 class='signin_naiyou_h4' style='margin-top:50px;'>これまでどのような勉強方法を行ってみましたか？（最大５個まで）</h5>
+					<div>
+						<?php
+						for($i=1;$i<=5;$i++):?>
+							<div id='PVb<?php echo $i?>' class="form-group <?php if($i!=1):?>hide<?php endif?>">
+								<div class="col-sm-5">
+									<textarea class='form-control' name='kore2q<?php echo $i?>' id='kore2q<?php echo $i?>' placeholder='勉強の方法を入力' tabindex='<?php echo $t; $t++;?>'></textarea>
+								</div>
+								<div class="col-sm-7">
+									<textarea class='form-control' name='kore2a<?php echo $i?>' id='kore2a<?php echo $i?>' placeholder='その勉強方法はどうでしたか？' tabindex='<?php echo $t; $t++;?>'></textarea>
+								</div>
+								<?php if($i!=5):?>
+									<div class='col-sm-12 boxadder'><p class='liner'></p><p class='buttoner'><button class='btn btn-warning btn-xs' onclick='boxopen("b<?php echo ($i+1)?>");return false;' tabindex='<?php echo $t; $t++;?>'>追加</button></p></div>
+								<?php endif?>
+							</div>
+						<?php endfor?>
+					</div>
+
+
+
+					<h5 class='signin_naiyou_h4' style='margin-top:50px;'>これまでどのような英会話学校・塾に通いましたか？（最大５個まで）</h5>
+					<div>
+						<?php
+						for($i=1;$i<=5;$i++):?>
+							<div id='PVc<?php echo $i?>' class="form-group <?php if($i!=1):?>hide<?php endif?>">
+								<div class="col-sm-5">
+									<textarea class='form-control' name='kore3q<?php echo $i?>' id='kore3q<?php echo $i?>' placeholder='学校名を入力' tabindex='<?php echo $t; $t++;?>'></textarea>
+								</div>
+								<div class="col-sm-7">
+									<textarea class='form-control' name='kore3a<?php echo $i?>' id='kore3a<?php echo $i?>' placeholder='その学校で習った成果はどうでしたか？' tabindex='<?php echo $t; $t++;?>'></textarea>
+								</div>
+								<?php if($i!=5):?>
+									<div class='col-sm-12 boxadder'><p class='liner'></p><p class='buttoner'><button class='btn btn-warning btn-xs' onclick='boxopen("c<?php echo ($i+1)?>");return false;' tabindex='<?php echo $t; $t++;?>'>追加</button></p></div>
+								<?php endif?>
+							</div>
+						<?php endfor?>
+					</div>
+				</div>
+
+				<h4 class='signin_naiyou_h4' style='margin-top:50px;'>目標情報
+					<p class='pull-right'>
+						<button class='btn btn-warning btn-sm' onclick='$("#mokuhyou_case").removeClass("hide");this.style.display="none";return false;' tabindex='63'>入力</button>
+					</p>
+				</h4>
+				<div class='hide' id='mokuhyou_case'>
+					<h4 class='signin_naiyou_h4' style='margin-top:30px;'>
+						あなたが英語を学ぶ目的についてお答えください（将来）<br/>
+						英語を使って何をしたいですか？（最大５個まで）</h4>
+					<div>
+						<?php
+						$t=64;
+						for($i=1;$i<=5;$i++):?>
+							<div id='PVaa<?php echo $i?>' class="form-group <?php if($i!=1):?>hide<?php endif?>">
+								<div class="col-sm-5">
+									<textarea class='form-control' name='moku1q<?php echo $i?>' id='moku1q<?php echo $i?>' placeholder='あなたが英語を使ってやりたいこと' tabindex='<?php echo $t; $t++;?>'></textarea>
+								</div>
+								<div class="col-sm-7">
+									<textarea class='form-control' name='moku1a<?php echo $i?>' id='moku1a<?php echo $i?>' placeholder='目的を達成するためにSmart Englishに望むこと' tabindex='<?php echo $t; $t++;?>'></textarea>
+								</div>
+								<?php if($i!=5):?>
+									<div class='col-sm-12 boxadder'><p class='liner'></p><p class='buttoner'><button class='btn btn-warning btn-xs' onclick='boxopen("aa<?php echo ($i+1)?>",this);return false;' tabindex='<?php echo $t; $t++;?>'>追加</button></p></div>
+								<?php endif?>
+							</div>
+						<?php endfor?>
+					</div>
+
+
+
+					<h4 class='signin_naiyou_h4' style='margin-top:50px;'>
+						英語を習得する上での悩みについてお答えください（過去と未来のギャップ）<br/>
+						どんな悩みをもっていますか？（最大５個まで）</h4>
+					<div>
+						<?php
+						for($i=1;$i<=5;$i++):?>
+							<div id='PVbb<?php echo $i?>' class="form-group <?php if($i!=1):?>hide<?php endif?>">
+								<div class="col-sm-5">
+									<textarea class='form-control' name='moku2q<?php echo $i?>' id='moku2q<?php echo $i?>' placeholder='英語を習得する上での悩み' tabindex='<?php echo $t; $t++;?>'></textarea>
+								</div>
+								<div class="col-sm-7">
+									<textarea class='form-control' name='moku2a<?php echo $i?>' id='moku2a<?php echo $i?>' placeholder='悩みを解決するためにSmart Englishに望むこと' tabindex='<?php echo $t; $t++;?>'></textarea>
+								</div>
+								<?php if($i!=5):?>
+									<div class='col-sm-12 boxadder'><p class='liner'></p><p class='buttoner'><button class='btn btn-warning btn-xs' onclick='boxopen("bb<?php echo ($i+1)?>",this);return false;' tabindex='<?php echo $t; $t++;?>'>追加</button></p></div>
+								<?php endif?>
+							</div>
+						<?php endfor?>
+					</div>
+				</div>
+
+
+		<p style='margin:20px;' class='text-center'><button class='btn btn-danger btn-lg'><?php echo $this->translate("登録完了")?></button></p>
+		</form>
+	</div>
+
+</div>
+
+
+<script type='text/javascript'>
+	function boxopen(v,ids){
+		$('#PV'+v).removeClass("hide");
+		idname=$('#PV'+v).prev().attr('id')
+		var pvv=document.getElementById(idname).getElementsByTagName("div");
+		for(var i=0;i<pvv.length;i++){
+			if(pvv[i].className.indexOf('boxadder')!=-1){
+				$(pvv[i]).addClass("hide");
+			}
+		}
+	}
+
+
+function chks(what,ids){
+	$("#"+what+"_icon").show();
+
+	var tf=true;
+	if(what=='password'){
+		if($('#password').val().length<6 || $('#password').val().length>32){
+			tf=false;
+		}
+	}else if(what=='password_confirm'){
+		if($('#password').val()!=$('#password_confirm').val()){
+			tf=false;
+		}
+	}else{
+		if($('#'+what).val().length<1){
+			tf=false;
+		}
+	}
+
+	if(tf==false){
+		document.getElementById(what+"_status").innerHTML="(error)";
+		$(ids).parent().parent().removeClass('has-normal').removeClass('has-success').addClass('has-error');
+		$('#'+what+'_icon_span').removeClass("glyphicon-ok").addClass("glyphicon-remove");
+	}else{
+		$(ids).parent().parent().removeClass('has-normal').removeClass('has-error').addClass('has-success');
+		document.getElementById(what+"_status").innerHTML="(success)";
+		$('#'+what+'_icon_span').removeClass("glyphicon-remove").addClass("glyphicon-ok");
+	}
+}
+
+
+function chk_form(f){
+	if($('#email').val().length<=2){
+		alert('メールアドレスを入力してください。');
+		$('#email').focus();
+		return false;
+	}
+
+	if($('#tel').val().length<=10){
+		alert('電話番号を入力してください。');
+		$('#tel').focus();
+		return false;
+	}
+	if($('#tel_check').val()=='n'){
+		alert('すでに入力した電話番号で登録されていました。確認してください。');
+		$('#tel').focus();
+		return false;
+	}
+
+	if($('#password').val().length<4){
+		alert('パスワードを４文字以上入力してください。');
+		$('#password').focus();
+		return false;
+	}
+	if($('#password_re').val().length<4){
+		alert('パスワードを再入力してください。');
+		$('#password_re').focus();
+		return false;
+	}
+	if($('#password').val()!=$('#password_re').val()){
+		alert('パスワードが一致しません。\n再入力してください。');
+		$('#password').val('');$('#password_re').val('');
+		$('#password').focus();
+		return false;
+	}
+
+	if($('#plan').val().length<1){
+		alert('プランを洗濯してください。');
+		$('#plan').focus();
+		return false;
+	}
+
+	if($('#fname_kanji').val().length<1){
+		alert('姓を漢字で入力してください。');
+		$('#fname_kanji').focus();
+		return false;
+	}
+	if($('#lname_kanji').val().length<1){
+		alert('名を漢字で入力してください。');
+		$('#lname_kanji').focus();
+		return false;
+	}
+	if($('#fname_kana').val().length<1){
+		alert('姓をカナで入力してください。');
+		$('#fname_kana').focus();
+		return false;
+	}
+	if($('#lname_kana').val().length<1){
+		alert('名をカナで入力してください。');
+		$('#lname_kana').focus();
+		return false;
+	}
+/*
+	if($('#fname_ascii').val().length<1){
+		alert('姓を英語で入力してください。');
+		$('#fname_ascii').focus();
+		return false;
+	}
+	if($('#lname_ascii').val().length<1){
+		alert('名を英語で入力してください。');
+		$('#lname_ascii').focus();
+		return false;
+	}
+	if($('#nickname').val().length<1){
+		alert('ニックネーム入力してください。');
+		$('#nickname').focus();
+		return false;
+	}
+	if($('#birthy').val()==''){
+		alert('お誕生日の生年を選択してください。');
+		$('#birthy').focus();
+		return false;
+	}
+	if($('#birthm').val()==''){
+		alert('お誕生日の月を選択してください。');
+		$('#birthm').focus();
+		return false;
+	}
+	if($('#birthd').val()==''){
+		alert('お誕生日の日を選択してください。');
+		$('#birthd').focus();
+		return false;
+	}
+	if($('#job').val()==''){
+		alert('職業を入力してください。');
+		$('#job').focus();
+		return false;
+	}
+*/
+	if(confirm("<?php echo $this->translate('登録しますか？')?>")){
+		f.submit();
+	}
+}
+
+/* Signin */
+function chk_exists_id(ids){
+	$.ajax({
+		type:"POST",
+		url:'/user/api/exists_check_user_email',
+		data:{
+			email:ids.value,
+		},
+		success:function(e){
+			if(e['return']=='exists'){
+				 $('#tel_check').val('n');
+			}else{
+				 $('#tel_check').val('y');
+			}
+		}
+	});
+}
+
+function getMonthLastDay(year, month) {
+    var dt = new Date(year, month, 0);
+    return dt.getDate();
+}
+
+function getMonthDays(eley, elem, eled) {
+	var _eley = "#birthy";
+	var _elem = "#birthm";
+	var _eled = "#birthd";
+	
+	switch (arguments.length) {
+	 case 0: 
+		 break;
+	 case 3: 
+		 _eley = eley;
+		 _elem = elem;
+		 _eled = eled;
+		 break;
+	 default:
+		 alert("日付の計算ができません。");
+		 return;
+	}
+	
+	if ($(_eley).val().match(/[0-9]+/) && $(_elem).val().match(/[0-9]+/)) {
+		var day = getMonthLastDay($(_eley).val(), $(_elem).val());
+		for (var i = 0; i < day; i++) {
+			$(_eled).append("<option>");
+			$(_eled + " option:last")
+						.attr("class", "dayval")
+						.attr("value", i + 1)
+						.html((i+1)+' 日');
+		}
+	}
+}
+
+function zennkak_to_int(value){ 
+  var c = ['０','１','２','３','４','５','６','７','８','９','ー']; 
+  for (i=0;i<10;i++) value = value.replace(c[i],i); 
+
+  var charsAllowed="0123456789";
+  var allowed;
+  for(var i=0;i<value.length;i++){       
+      allowed=false;
+      for(var j=0;j<charsAllowed.length;j++){
+          if( value.charAt(i)==charsAllowed.charAt(j) ){ allowed=true; }
+      }
+      if(allowed==false){ value = value.replace(value.charAt(i),""); i--; }
+  }
+  return value; 
+}
+
+function zennkak_change(value){ 
+  var c = ['０','１','２','３','４','５','６','７','８','９','ー']; 
+  for (i=0;i<10;i++) value = value.replace(c[i],i); 
+
+  var charsAllowed="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  var allowed;
+  for(var i=0;i<value.length;i++){       
+      allowed=false;
+      for(var j=0;j<charsAllowed.length;j++){
+          if( value.charAt(i)==charsAllowed.charAt(j) ){ allowed=true; }
+      }
+      if(allowed==false){ value = value.replace(value.charAt(i),""); i--; }
+  }
+  return value; 
+}
+function only_kana(ids){
+	if (ids.value.match(/^[\u30A0-\u30FF]+$/)) {
+		document.getElementById('name_kana_error').style.color='';
+	} else {
+		document.getElementById('name_kana_error').style.color='red';
+		ids.value='';
+	} 
+}
+function only_ascii(ids){
+	if (ids.value.match(/^[\x20-\x7E]+$/)){
+		document.getElementById('name_ascii_error').style.color='';
+	} else {
+		document.getElementById('name_ascii_error').style.color='red';
+		ids.value='';
+	} 
+}
+
+
+</script>

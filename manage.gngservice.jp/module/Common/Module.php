@@ -1,0 +1,106 @@
+<?php
+
+namespace Common;
+
+use Zend\Mvc\ModuleRouteListener;
+use Zend\Mvc\MvcEvent;
+use Zend\Session\Container;
+
+use Common\Model\CommonTable;
+use Common\Model\CommunityTable;
+use Common\Model\DefaultTable;
+use Common\Model\CounterTable;
+use Batch\Model\PushTable;
+
+
+
+class Module
+{
+
+    public function onBootstrap(MvcEvent $e)
+    {
+        $eventManager        = $e->getApplication()->getEventManager();
+        $moduleRouteListener = new ModuleRouteListener();
+        $moduleRouteListener->attach($eventManager);
+
+        $this->initDbSession( $e );
+
+        $final_lang='ja_JP';
+        $container = new Container('adminInfo');
+        $container->offsetSet('lang',$final_lang);
+
+        $_SERVER['js_lang']=substr($final_lang,0,2)."_".substr($final_lang,-2,2);
+        $_SERVER['lang_icon']=strtolower(substr($final_lang,-2,2));
+
+        $e->getApplication()->getServiceManager()->get('translator')->setLocale(($final_lang))->setFallbackLocale('ja_JP');
+    }
+
+    private function initDbSession( MvcEvent $e )
+    {
+        // grab the config array
+        $serviceManager     = $e->getApplication()->getServiceManager();
+        $config             = $serviceManager->get('config');
+
+        $dbAdapter          = $serviceManager->get('Zend\Db\Adapter\Adapter');
+        $sessionOptions = new \Zend\Session\SaveHandler\DbTableGatewayOptions( null );
+
+        $sessionTableGateway = new \Zend\Db\TableGateway\TableGateway('session', $dbAdapter);
+        $saveHandler = new \Zend\Session\SaveHandler\DbTableGateway($sessionTableGateway, $sessionOptions);
+
+        $sessionConfig = new \Zend\Session\Config\SessionConfig();
+        $sessionConfig->setOptions($config['session']);
+        ini_set('session.cookie_domain', '.'.$_SERVER['SITE_URL']);
+
+        $sessionManager = new \Zend\Session\SessionManager( $sessionConfig , NULL, $saveHandler );
+        ini_set('session.cookie_domain', '.'.$_SERVER['SITE_URL']);
+        $sessionManager->start();
+
+        \Zend\Session\Container::setDefaultManager($sessionManager);
+    }    
+
+
+
+    public function getConfig()
+    {
+        return include __DIR__ . '/config/module.config.php';
+    }
+
+    public function getAutoloaderConfig()
+    {
+        return array(
+            'Zend\Loader\StandardAutoloader' => array(
+                'namespaces' => array(
+                    __NAMESPACE__ => __DIR__ . '/src/' . __NAMESPACE__,
+                ),
+            ),
+        );
+    }
+
+    public function getServiceConfig()
+    {
+     return array(
+         'factories' => array(
+            'CommonTable' =>  function($sm){
+                $dbAdapter = $sm->get('Zend\Db\Adapter\Adapter');
+                $table = new CommonTable($dbAdapter);
+                return $table;
+             },
+            'CommunityTable' =>  function($sm){
+                $dbAdapter = $sm->get('Zend\Db\Adapter\Adapter');
+                $table = new CommunityTable($dbAdapter);
+                return $table;
+             },
+            'CounterTable' =>  function($sm){
+                $dbAdapter = $sm->get('Zend\Db\Adapter\Adapter');
+                $table = new CounterTable($dbAdapter);
+                return $table;
+             },
+            'PushTable' =>  function($sm){
+                $dbAdapter = $sm->get('Zend\Db\Adapter\Adapter');
+                $table = new PushTable($dbAdapter);
+                return $table;
+             },
+         ),
+     );
+    }
+}

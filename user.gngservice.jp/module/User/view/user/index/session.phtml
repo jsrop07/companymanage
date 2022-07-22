@@ -1,0 +1,137 @@
+<h3 style='padding:0;margin:0;margin-bottom:10px;'>接続中の受講生一覧</h3>
+<ol class="breadcrumb">
+	<li><a href="<?php echo $this->furl?>"><?php echo $this->translate("Home")?></a></li>
+	<li><a href='<?php echo $this->furl?>/user'><?php echo $this->translate("受講生管理")?></a></li>
+	<li class='active'><?php echo $this->translate("接続中の受講生一覧")?></li>
+</ol>
+<div>
+	<div class='form-inline'>
+		<select id='search_user_type' class='form-control input-sm' onchange='cng_user_type(this.value);'>
+			<option value=''>受講生タイプ</option>
+			<option value='free'>無料受講生</option>
+			<option value='pay'>有料受講生</option>
+			<option value='trial'>体験受講生</option>
+		</select>
+
+		<div class='form-group' style='margin-left:10px;'>
+			<select class='form-control input-sm' id='search_search_type'>
+				<option value='nickname'>ニックネーム</option>
+				<option value='email'>メールアドレス</option>
+			</select>
+		</div>
+		<div class='form-group'>
+			<input type='text' class='form-control input-sm' style='width:100px;' id='search_search_key' onkeydown='if(event.keyCode==13){search_user();};'/>
+		</div>
+		<div class='form-group'>
+			<button class='btn btn-primary btn-sm' onclick='search_user();'>検索</button>
+		</div>
+		<script type='text/javascript'>
+
+			$('#search_user_type').val("<?php echo $this->search['user_type']?>");
+			<?php if($this->search['search_key']!=''):?>
+				$('#search_search_type').val("<?php echo $this->search['search_type']?>");
+			<?php endif?>
+			$('#search_search_key').val("<?php echo $this->search['search_key']?>");
+		</script>
+	</div>
+
+	<table class='table table-bordered table-condensed' style='margin-top:10px;'>
+		<tr class='text-center warning'>
+			<th class='text-center'>IDX</th>
+			<th class='text-center'>ニックネーム</th>
+			<th class='text-center'>受講生タイプ</th>
+			<th class='text-center'>メール</th>
+			<th class='text-center'>ログイン時間</th>
+			<th class='text-center'>接続時間</th>
+			<th class='text-center'>最後の信号</th>
+		</tr>
+		<?php foreach($this->data as $k):?>
+			<tr class='text-center'>
+				<td><a href='/user/info?idx=<?php echo $k['user_idx']?>'><?php echo $k['user_idx']?></a></td>
+				<td><?php echo $k['nickname']?></td>
+				<td><?php if(strstr($k['item_code'],"pay")){
+						echo "<span style='color:red'>有料受講生</span>";
+					}else if(strstr($k['item_code'],"trial")){
+						echo "<span style='color:green;'>体験受講生</span>";
+					}else{
+						echo "<span style='color:gray'>無料受講生</span>";
+					}?></td>
+				<td class='text-left' style='padding-left:10px;'><?php switch($k['user_type']){
+					case"direct":echo $k['email'];break;
+					case"sns":
+						switch($k['sns_type']){
+							case"google":echo "<img src='/img/icon/ico_google.png' style='height:20px;' alt='Google'/> ";break;
+							case"twitter":echo "<img src='/img/icon/ico_twitter.png' style='height:20px;' alt='Twitter'/> ";break;
+							case"facebook":echo "<img src='/img/icon/ico_facebook.png' style='height:20px;' alt='Google'/> ";break;
+						}
+						echo "".$k['sns_id']."";
+						break;
+					}?></td>
+				<td><?php echo $k['ldate']?></td>
+				<td><?php $sec=$k['modified']-strtotime($k['ldate']);
+					if($sec<60){
+						echo $sec."秒";
+					}else if($sec>=60 && $sec<60*60){
+						echo floor($sec/60)."分 ";
+						echo ($sec%60)."秒 ";
+					}else if($sec>60*60 && $sec>60*60*24){
+						echo (60*60*24)." ";
+						echo floor($sec/60/60)."時 ";
+						echo floor($sec%60/60)."分 ";
+						echo ($sec%60)."秒 ";
+					}else{
+						echo floor($sec/60/60/24)."日 ";
+					}
+				?></td>
+				<td><?php
+					$sec=(time()-$k['modified']);
+					if($sec<60){
+						echo $sec."秒";
+					}else if($sec>=60 && $sec<60*60){
+						echo floor($sec/60)."分 ";
+						echo ($sec%60)."秒";
+					}else if($sec>60*60 && $sec>60*60*24){
+						echo (60*60*24)." ";
+						echo floor($sec/60/60)."時 ";
+						echo floor($sec%60/60)."分 ";
+						echo ($sec%60)."秒";
+					}else{
+						echo floor($sec/60/60/24)."日";
+					}
+
+				?>前</td>
+			</tr>
+		<?php endforeach;
+		if($this->data->count()==0):?>
+			<tr>
+				<td colspan='7' class='text-center'>接続してるユーザーがありません。</td>
+			</tr>
+		<?php endif?>
+	</table>
+	<p class='hide'>10分間のウェブサイトやアプリに信号を送信した受講生を対象にします。</p>
+	<div class='text-center'>
+		<?php
+		echo $this->paginationControl(
+			$this->data,
+			'sliding',
+			array('layout/pagination', 'Notice'),
+			array('url' => '')
+		);
+		?>
+	</div>
+</div>
+
+<script type='text/javascript'>
+$(function () {
+  $('[data-toggle="tooltip"]').tooltip()
+});
+
+function cng_user_type(v){
+	location.href='/user/session?user_type='+v;
+}
+function　search_user(){
+	ty=$('#search_search_type').val();
+	ke=$('#search_search_key').val();
+	location.href='/user/session?user_type=<?php echo $this->search['user_type']?>&search_type='+ty+'&search_key='+ke;
+}
+</script>

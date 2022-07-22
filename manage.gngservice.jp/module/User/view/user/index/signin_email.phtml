@@ -1,0 +1,26 @@
+<html>
+<head>
+	<style type='text/css'>
+	body,p,div,span,li {
+	    font-family: 'メイリオ',Meiryo,'ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','ＭＳ Ｐゴシック',sans-serif;
+	    color:black;
+	}
+	a,a:hover{color:black;}
+	</style>
+</head>
+<body>
+	<h2><?php echo $this->translate("ありがとうございます。")?></h2>
+	<div style='padding:20px;border:1px solid #dddddd;font-size:10pt;'>
+		<?php echo $this->translate("Smart English登録を進めるために登録したメールを確認しました。")?>
+		<br/><?php echo $this->translate("この電子メールアドレスがSmart Englishのお持ちのです。")?>
+		<br/><br/><b><?php echo $this->email?></b>
+		<br/><br/><?php echo $this->translate("Smart Englishは、個人情報の保護と不正使用を防止するために電子メールが正常かどうかを確認しています。")?>
+		<br/><?php echo $this->translate("以下のリンクをクリックして、本登録を続行します。")?>
+		<br/><br/>
+		<a style='font-weight:bold;' href='http://<?php echo $_SERVER['SERVER_NAME']?>/user/signinstart?key=<?php echo $this->code?>'>http://<?php echo $_SERVER['SERVER_NAME']?>/user/signinstart?key=<?php echo $this->code?></a>
+		<br/>
+	</div>
+
+
+</body>
+</html>

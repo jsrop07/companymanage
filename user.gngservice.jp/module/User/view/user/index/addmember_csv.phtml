@@ -1,0 +1,322 @@
+<h3 style='padding:0;margin:0;margin-bottom:10px;'>受講生登録</h3>
+<style type='text/css'>
+.signin .boxadder{position:relative;}
+.signin .boxadder .liner{position:relative;top:15px;border-bottom:1px solid #dddddd;padding:0;margin:0;margin-bottom:15px;}
+.signin .boxadder .buttoner{position:absolute;top:5px;right:0px;}
+.signin .boxadder .buttoner a{border-radius:20px;}
+
+</style>
+<div class='signin'>
+
+
+	<div class='' id='insertcsv'>
+		<form class="form-horizontal" id='ffoms' method='post' enctype='multipart/form-data' onsubmit='chk_forms(this);return false;'>
+		<input type='hidden' name='act' value='csv'/>
+		<div class='well'>
+			以下の内容を確認し登録を行ってください。
+		</div>
+
+		<h4 class='signin_naiyou_h4'>確認メール送信</h4>
+		<div class='well'>
+			<label><input type='radio' name='sendmail' value='normal'> 一般アカウント登録の内容を送信する</label> &nbsp; &nbsp; 
+			<label><input type='radio' name='sendmail' value='family'> 家族アカウントの登録内容を送信する</label> &nbsp; &nbsp; 
+			<label><input type='radio' name='sendmail' value='n' checked='checked'> 送信しない</label>
+		</div>
+
+		<h4 class='signin_naiyou_h4'>講座の公開間隔</h4>
+		<div class='well'>
+			<label><input type='radio' name='lecture_start' value='not_save' checked='checked'/>
+			 本番の期間をそのまま</label> &nbsp; &nbsp; 
+			<label><input type='radio' name='lecture_start' value='original_start'/> <span style='cursor:pointer;' onmouseover='view_schejuler();'>今から本番の講座の間隔通り適用</span></label> &nbsp; &nbsp; 
+			<label><input type='radio' name='lecture_start' value='today_start'/>
+			 今から全て公開</label>
+		</div>
+
+		<h4 class='signin_naiyou_h4'>登録可能なリスト</h4>
+		<div class='table-responsive' style='overflow:scroll;overflow-y:auto;min-width:1200px;'>
+			<table class='table table-condensed'>
+				<tr style='font-size:10px;'>
+					<th><input type='checkbox' onclick='all_checkbox(this);return false;'/></th>
+					<th>受講生番号</th>
+					<th>メールアドレス</th>
+					<th>パスワード</th>
+					<th>ニックネーム</th>
+					<th>お誕生日</th>
+					<th>性別</th>
+					<th>漢字名前</th>
+					<th>カナ名前</th>
+					<th>英語名前</th>
+					<th>職業</th>
+					<th>住所地</th>
+					<th>郵便番号</th>
+					<th>住所１</th>
+					<th>住所２</th>
+					<th>プラン</th>
+					<th>クラス</th>
+				</tr>
+				<?php foreach($this->csvlist as $c){
+						$csvs[]=$c;
+					}
+					foreach($this->planinfo as $pp){
+						$pls[]=$pp;
+					}
+					foreach($csvs as $c): $aii=0;?>
+ 					<tr style='font-size:10px;'>
+ 						<td><input type='checkbox' name='register[]' value='<?php echo $c['tel']?>' readonly='readonly' onchange='chk_checkbox(this);return false;'/></td>
+						<td><input type='text' name='tel[]' style='width:80px;<?php if($c['status']=='exists_tel'){echo "border:1px solid red;";}?>' value='<?php echo $c['tel']?>' onchange='chk_exists_tel(this);return false;' onblur='chk_exists_tel(this);return false;'/></td>
+						<td><input type='text' name='email[]' style='width:110px;<?php if($c['status']=='exists_email'){echo "border:1px solid red;";}?>' value='<?php echo $c['email']?>' onchange='chk_exists_email(this);return false;' onblur='chk_exists_email(this);return false;'/></td>
+						<td><input type='text' name='password[]' style='width:50px;' value='<?php echo $c['password']?>'/></td>
+						<td><input type='text' name='nickname[]' style='width:50px;' value='<?php echo $c['nickname']?>'/></td>
+						<td><input type='text' name='birth[]' style='width:65px;' value='<?php echo $c['birth']?>'/></td>
+						<td><select name='sex[]'>
+							<option value='m'<?php if($c['sex']=='male'){echo " selected='selected'";}?>>男性</option>
+							<option value='f'<?php if($c['sex']=='female'){echo " selected='selected'";}?>>女性</option>
+						</select></td>
+						<td><input type='text' name='fname_kanji[]' style='width:30px;' value='<?php echo $c['fname_kanji']?>'/><input type='text' name='lname_kanji[]' style='width:30px;' value='<?php echo $c['lname_kanji']?>'/></td>
+						<td><input type='text' name='fname_kana[]' style='width:30px;' value='<?php echo $c['fname_kana']?>'/> <input type='text' name='lname_kana[]' style='width:30px;' value='<?php echo $c['lname_kana']?>'/></td>
+						<td><input type='text' name='fname_ascii[]' style='width:30px;' value='<?php echo $c['fname_ascii']?>'/> <input type='text' name='lname_ascii[]' style='width:30px;' value='<?php echo $c['lname_ascii']?>'/></td>
+						<td><input type='text' name='job[]' style='width:50px;' value='<?php echo $c['job']?>'/></td>
+						<td><select name='zip_location[]'><option value='japan'>日本</option><option value='kaigai'>海外</option></select></td>
+						<td><input type='text' name='zipcode[]' style='width:50px;' value='<?php echo $c['zipcode']?>'/></td>
+						<td><input type='text' name='address1[]' style='width:50px;' value='<?php echo $c['address1']?>'/></td>
+						<td><input type='text' name='address2[]' style='width:50px;' value='<?php echo $c['address2']?>'/></td>
+
+						<td><select name='request_plan[]' style='width:70px;'>
+							<option value=''>未適用/クリア</option>
+							<?php 
+							foreach($pls as $pl):?>
+								<option value='<?php echo $pl['plan_code']?>'<?php if($pl['plan_code']==$c['request_plan']){echo " selected='selected'";}?>><?php echo $pl['plan_name_short']?></option>
+							<?php endforeach?>
+							</select></td>
+						<td><select name='user_class[]'>
+							<option value='1'<?php if($c['user_class']=='1'){echo " selected='selected'";}?>>ライブ</option>
+							<option value='2'<?php if($c['user_class']=='2'){echo " selected='selected'";}?>>ウェブ</option>
+						</select></td>
+					</tr>
+				<?php $aii++; endforeach;
+					if($aii==0):?>
+						<tr>
+							<td colspan='15' class='text-center'>
+								登録するデータがありません。
+							</td>
+						</tr>
+				<?php endif;?>
+			</table>
+		</div>
+
+
+
+		<p style='margin:20px;' class='text-center'><button id='exe_start' class='btn btn-danger btn-lg'><?php echo $this->translate("登録完了")?></button><button id='exe_loading' class='hide btn btn-default btn-lg'><?php echo $this->translate("登録中。。。")?></button></p>
+		</form>
+	</div>
+
+
+
+<script type='text/javascript'>
+var form_sender=false;
+function chk_forms(f){
+	var xx=document.getElementsByName("register[]");
+	aii=0;
+	for(var i=0;i<xx.length;i++){
+		if(xx[i].checked==true){
+			aii++;
+		}
+	}
+	if(aii==0){
+		alert("登録が可能な受講生のデータがありません。");
+		return false;
+	}
+
+
+	var xx=document.getElementsByName("tel[]");
+	for(var i=0;i<xx.length;i++){
+//		chk_exists_tel(xx[i]);
+//		set_checkbox(xx[i]);
+	}
+	var xx=document.getElementsByName("email[]");
+	for(var i=0;i<xx.length;i++){
+//		chk_exists_email(xx[i]);
+//		set_checkbox(xx[i]);
+	}
+
+	if(form_sender==false){
+		if(confirm("登録しますか？")){
+			$('#exe_loading').removeClass("hide");
+			$('#exe_start').addClass("hide");
+			form_sender=true;
+			setTimeout("$('#ffoms').submit()",100);
+		}
+	}else{
+		f.submit();
+	}
+}
+
+function all_checkbox(ids){
+	var inps=document.getElementsByTagName("input");
+	var j=0;
+	for(var i=0;i<inps.length;i++){
+
+		if(inps[i].type=='checkbox' && inps[i].name=='register[]'){
+
+			inps[i].checked=ids.checked;
+			if(ids.checked==true){
+				var xx=document.getElementsByName("tel[]");
+				chk_exists_tel(xx[j]);
+				//set_checkbox(xx[j]);
+				var xx=document.getElementsByName("email[]");
+				chk_exists_email(xx[j]);
+				//set_checkbox(xx[j]);
+				j++;
+			}
+		}
+	}
+}
+function chk_checkbox(ids){
+	var inps=ids.parentNode.parentNode.getElementsByTagName("input");
+	var exists_email=false;
+	var exists_tel=false;
+	for(var i=0;i<inps.length;i++){
+		if(inps[i].type=='text' && inps[i].name=='email[]'){
+			if(inps[i].style.borderColor=='red'){
+				exists_email=true;
+			}
+		}
+		if(inps[i].type=='text' && inps[i].name=='tel[]'){
+			if(inps[i].style.borderColor=='red'){
+				exists_tel=true;
+			}
+		}
+	}
+
+	if(exists_email!=false || exists_tel!=false){
+		ids.checked=false;
+	}
+}
+function chk_exists_tel(ids){
+	$.ajax({
+		type:"POST",
+		url:'/user/api/exists_check_user_from_tel',
+		data:{
+			email:ids.value,
+			types:'tel',
+		},
+		success:function(e){
+			if(e['return']=='exists'){
+				ids.style.border='1px solid red';
+				set_checkbox(ids);
+			}else{
+				ids.style.border='';
+				var inps=ids.parentNode.parentNode.getElementsByTagName("input");
+				for(var i=0;i<inps.length;i++){
+					if(inps[i].type=='checkbox' && inps[i].name=='register[]'){
+						inps[i].value=ids.value;
+					}
+				}
+				set_checkbox(ids);
+			}
+			var inps=ids.parentNode.parentNode.parentNode.getElementsByTagName("input");
+			exists_num=0;
+			for(var i=0;i<inps.length;i++){
+				if(inps[i].name=='tel[]'){
+					if(inps[i].value==ids.value){
+						exists_num++;
+					}
+				}
+			}
+			if(exists_num>1){
+				for(var i=0;i<inps.length;i++){
+					if(inps[i].name=='tel[]'){
+						if(inps[i].value==ids.value){
+							inps[i].style.border='1px solid red';
+							set_checkbox(inps[i]);
+						}
+					}
+				}
+				set_checkbox(ids);
+			}
+		}
+	});
+}
+
+function chk_exists_email(ids){
+	$.ajax({
+		type:"POST",
+		url:'/user/api/exists_check_user_from_email',
+		data:{
+			email:ids.value,
+			types:'email',
+		},
+		success:function(e){
+			if(e['return']=='exists'){
+				ids.style.border='1px solid red';
+				set_checkbox(ids);
+			}else{
+				ids.style.border='';
+				set_checkbox(ids);
+			}
+			var inps=ids.parentNode.parentNode.parentNode.getElementsByTagName("input");
+			exists_num=0;
+			for(var i=0;i<inps.length;i++){
+				if(inps[i].name=='email[]'){
+					if(inps[i].value==ids.value){ 
+						exists_num++;
+					}
+				}
+			}
+			if(exists_num>1){
+				for(var i=0;i<inps.length;i++){
+					if(inps[i].name=='email[]'){
+						if(inps[i].value==ids.value){
+							inps[i].style.border='1px solid red';
+							set_checkbox(inps[i]);
+						}
+					}
+				}
+				set_checkbox(ids);
+			}
+		}
+	});
+}
+
+
+
+function set_checkbox(ids){
+	var inps=ids.parentNode.parentNode.getElementsByTagName("input");
+	var exists_email=false;
+	var exists_tel=false;
+	for(var i=0;i<inps.length;i++){
+		if(inps[i].type=='text' && inps[i].name=='email[]'){
+			if(inps[i].style.borderColor=='red'){
+				exists_email=true;
+			}
+		}
+		if(inps[i].type=='text' && inps[i].name=='tel[]'){
+			if(inps[i].style.borderColor=='red'){
+				exists_tel=true;
+			}
+		}
+	}
+	for(var i=0;i<inps.length;i++){
+		if(inps[i].type=='checkbox' && inps[i].name=='register[]'){
+			if(exists_tel==false && exists_email==false){
+				inps[i].checked=true;
+			}else{
+				inps[i].checked=false;
+			}
+		}
+	}
+}
+
+
+
+var xx=document.getElementsByName("tel[]");
+for(var i=0;i<xx.length;i++){
+	chk_exists_tel(xx[i]);
+}
+var xx=document.getElementsByName("email[]");
+for(var i=0;i<xx.length;i++){
+	chk_exists_email(xx[i]);
+}
+
+
+</script>

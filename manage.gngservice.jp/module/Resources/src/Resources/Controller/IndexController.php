@@ -1,0 +1,851 @@
+<?php
+namespace Resources\Controller;
+
+use Zend\Mvc\Controller\Plugin\Layout;
+use Zend\Mvc\Controller\AbstractActionController;
+use Resources\Model;
+use Zend\Mvc\MvcEvent;
+use Zend\View\Model\ViewModel;
+use Zend\View\Model\JsonModel;
+
+use Zend\Mail;
+use Zend\Mime\Message as MimeMessage;
+use Zend\Mime\Part as MimePart;
+use Zend\Mail\Transport\Smtp as SmtpTransport;
+use Zend\Mail\Transport\SmtpOptions;
+
+
+use DOMPDFModule\View\Model\PdfModel;
+
+
+class IndexController extends AbstractActionController
+{
+	public function loginCheck(){
+		if($_SESSION['userInfo']['user_email']==''){
+			$this->redirect()->toUrl("/user/loginstart?rurl=".$_SERVER['REQUEST_URI']);
+		}
+	}
+
+
+	public function indexAction(){
+
+		$this->redirect()->toUrl("/resources/employee");
+
+	}
+
+	public function apiAction(){
+		$vm= new JsonModel();
+
+		$r=$this->params()->fromRoute();
+		$p=$this->params()->fromPost();
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+		switch($r['subaction']){
+			case 'depart_change_name':
+				if($tbl->departsChangeName($p)){
+					$return='OK';
+				}else{
+					$return='FAILED';
+				}
+				break;
+			case 'depart_add_name':
+				if($tbl->departsAddName($p)){
+					$return='OK';
+				}else{
+					$return='FAILED';
+				}
+				break;
+			case 'depart_delete_name':
+				$return=$tbl->departsDeleteName($p);
+				break;
+
+			case 'search_employee_no':
+				$return=$tbl->searchEmployeeNo($this->params()->fromPost('employee_no'));
+				break;
+			case 'search_company_mail':
+				$return=$tbl->searchCompanyMail($this->params()->fromPost('company_mail'));
+				break;
+			case 'uploadProfilePhoto':
+				$f1=explode("/",$_FILES['file']['tmp_name']);
+				if(sizeof($f1)<2){
+					$f1=explode("\\",$_FILES['file']['tmp_name']);
+				}
+				if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
+					$ext="jpg";
+				}else if(strstr($_FILES['file']['type'],"png")){
+					$ext="png";
+				}else if(strstr($_FILES['file']['type'],"gif")){
+					$ext="gif";
+				}else{
+					$return='error';
+				}
+				if($return!='error'){
+					$f2=$f1[sizeof($f1)-1].".".$ext;
+					@mkdir($_SERVER['DOCUMENT_ROOT'].'/upload_preview/');
+					move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/upload_preview/'.$f2);
+					$return='OK';
+					$vm->filename=$f2;
+				}
+				break;
+			case 'uploadProfilePhotoDirect':
+				$f1=explode("/",$_FILES['file']['tmp_name']);
+				if(sizeof($f1)<2){
+					$f1=explode("\\",$_FILES['file']['tmp_name']);
+				}
+				if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
+					$ext="jpg";
+				}else if(strstr($_FILES['file']['type'],"png")){
+					$ext="png";
+				}else if(strstr($_FILES['file']['type'],"gif")){
+					$ext="gif";
+				}else{
+					$return='error';
+				}
+				if($return!='error'){
+					$f2=$f1[sizeof($f1)-1].".".$ext;
+					@mkdir($_SERVER['DOCUMENT_ROOT'].'/member_face/');
+					move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/member_face/'.$_POST['employee_idx']);
+					$return='OK';
+					$vm->filename=$f2;
+				}
+				break;
+			case 'get_group_list':
+				$ret=$tbl->getGroupList($this->params()->fromPost('g1'),$this->params()->fromPost('g2'),$this->params()->fromPost('g3'));
+				$rr=[];
+				foreach($ret as $r){
+					$rr[]=$r;
+				}
+				$vm->opt=$rr;
+				$return='OK';
+				$ai=1;
+				if($this->params()->fromPost('g1')!=''){
+					$ai++;
+				}
+				if($this->params()->fromPost('g2')!=''){
+					$ai++;
+				}
+				if($this->params()->fromPost('g3')!=''){
+					$ai++;
+				}
+				$vm->column=$ai;
+				break;
+			case 'get_depart_no_employee_list':
+				$ret=$tbl->getEmployeeListFromDepartNo($this->params()->fromPost('g1'));
+				$rr=[];
+				foreach($ret as $r){
+					$rr[]=$r;
+				}
+				$vm->opt=$rr;
+				$return='OK';
+				break;
+			case 'get_project_info':
+				$ret=$tbl->getPorjectInfoPreview($this->params()->fromPost('project_no'));
+				$vm->project_info=$ret;
+				$return='OK';
+				break;
+			case 'apppasswordreset':
+				$ret=$tbl->resetAppPassword($this->params()->fromPost('employee_idx'));
+				if($ret){
+					$return='OK';
+				}else{
+					$return='ERROR';
+				}
+				break;
+
+
+		}
+		$vm->return=$return;
+		return $vm;
+
+	}
+
+
+    public function kokaAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $vm->setTemplate("resources/koka/index.phtml");
+        return $vm;
+    }
+
+
+	public function projectAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+		$mastertbl=$this->getServiceLocator()->get('MasterTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+		$vm->setTemplate("resources/project/list.phtml");
+		$vm->skilldata=$mastertbl->getSkillList($q);
+		$vm->cng_sort=$q['cng_sort'];
+		$vm->cng_open=$q['cng_open'];
+		$vm->data=$tbl->getProjectList($q);
+		return $vm;		
+	}
+	public function projecteditAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+		$mastertbl=$this->getServiceLocator()->get('MasterTable');
+
+		$p=$this->params()->fromPost();
+
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+		$vm->cng_sort=$q['cng_sort'];
+		$vm->cng_open=$q['cng_open'];
+		$vm->skilldata=$mastertbl->getSkillList($q);
+		$vm->data=$tbl->getProjectInfo($q);
+
+		if($p['project_name']!='' && $p['action']==''){
+			$vm->p=$p;
+			$vm->setTemplate("resources/project/editcheck.phtml");
+		}else if($p['project_name']!='' && $p['action']=='save'){
+			$res=$tbl->setProjectInfo($p);
+            header('Content-Type: text/html; charset=utf-8');
+            echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/projectview?project_no=".$res."';</script>";
+            exit;
+
+		}else{
+			$vm->setTemplate("resources/project/edit.phtml");
+		}
+
+		return $vm;		
+	}
+
+	public function projectviewAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+		$mastertbl=$this->getServiceLocator()->get('MasterTable');
+
+		$p=$this->params()->fromPost();
+
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+		$vm->cng_sort=$q['cng_sort'];
+		$vm->cng_open=$q['cng_open'];
+		$vm->skilldata=$mastertbl->getSkillList($q);
+		$vm->data=$tbl->getProjectInfo($q);
+		$vm->setTemplate("resources/project/view.phtml");
+		return $vm;		
+	}
+
+
+
+
+
+	public function departAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+		$vm->setTemplate("resources/depart/list.phtml");
+		$vm->position=$tbl->getPositionMaster();
+		$vm->data=$tbl->getAllDepartList();
+		$vm->memberData=$tbl->getAllDepartMemberList();
+		return $vm;		
+	}
+	public function departeditAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+		$vm->setTemplate("resources/depart/edit.phtml");
+		$vm->data=$tbl->getAllDepartList();
+		$vm->memberData=$tbl->getAllDepartMemberList();
+		return $vm;		
+	}
+
+
+
+
+
+	public function employeeAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+		$_SESSION['adminInfo']['UW']=null;
+		unset($_SESSION['adminInfo']['UW']);
+
+		$vm->employeelist=$tbl->getEmployeeList($q);
+        $vm->employeelist->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+        $vm->employeelist->setItemCountPerPage(1000);
+        $vm->allgroupmaster=$tbl->getAllGroupMaster();
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/list");
+		$vm->work_status=strip_tags(stripslashes($q['work_status']));
+		return $vm;
+	}
+
+	public function employeeviewAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+		$this->layout()->setVariables(array('config'=>$config));
+		$data=$tbl->getEmployeeInfo($q['idx']);
+		if($data['data3']['emp_insurance_date']!=''){
+			$data['data3']['emp_insurance_date']=$tbl->wareki($data['data3']['emp_insurance_date']);
+		}
+		if($data['data3']['health_insurance_date']!=''){
+			$data['data3']['health_insurance_date']=$tbl->wareki($data['data3']['health_insurance_date']);
+		}
+		$_SESSION['adminInfo']['UW']=null;
+		$vm->data=$data;
+		$vm->setTemplate("resources/employee/view");
+		return $vm;
+	}
+
+
+	public function setemployeetypeAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		if($tbl->setEmployeeType($p)){
+            header("Content-Type: text/html; charset=UTF-8");
+            echo "<script type='text/javascript'>alert('変更しました。');location.href='/resources/employeeview?idx=".$p['employee_idx']."';</script>";
+            exit;
+		}
+	}
+
+
+	public function employeewriteAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+		$vm->visa_master=$tbl->getVisaMaster();
+
+		if($q['idx']!=''){
+			if($_SESSION['adminInfo']['UW']['idx']!=$q['idx']){
+				$data=$tbl->getEmployeeInfo($q['idx']);
+				if(is_array($data['data2'])){
+					$mergedata=array_merge($data['data1'],$data['data2']);
+				}
+				if(is_array($data['data3'])){
+					$mergedata=array_merge($mergedata,$data['data3']);
+				}
+				if(is_array($data['data4'])){
+					$mergedata=array_merge($mergedata,$data['data4']);
+				}
+				if(is_array($data['data5'])){
+					$mergedata=array_merge($mergedata,$data['data5']);
+				}
+				$mergedata['hire_date_y']=substr($mergedata['hire_date'],0,4);
+				$mergedata['hire_date_m']=intval(substr($mergedata['hire_date'],4,2));
+				$mergedata['hire_date_d']=intval(substr($mergedata['hire_date'],-2,2));
+				$mergedata['birthday_y']=substr($mergedata['birthday'],0,4);
+				$mergedata['birthday_m']=intval(substr($mergedata['birthday'],4,2));
+				$mergedata['birthday_d']=intval(substr($mergedata['birthday'],-2,2));
+				$mergedata['my_number_1']=(substr($mergedata['my_number'],0,4));
+				$mergedata['my_number_2']=(substr($mergedata['my_number'],4,4));
+				$mergedata['my_number_3']=(substr($mergedata['my_number'],-4,4));
+
+				$mergedata['postal_code_1']=(substr($mergedata['postal_code'],0,3));
+				$mergedata['postal_code_2']=(substr($mergedata['postal_code'],-4,4));
+
+				$mergedata['pension_insurance_no_1']=(substr($mergedata['pension_insurance_no'],0,4));
+				$mergedata['pension_insurance_no_2']=(substr($mergedata['pension_insurance_no'],-6,6));
+				if($mergedata['emp_insurance_date']!=''){
+					$wa=$tbl->wareki_array($mergedata['emp_insurance_date']);
+					$mergedata['emp_insurance_date_y1']=$wa['y1'];
+					$mergedata['emp_insurance_date_y2']=intval($wa['y2']);
+					$mergedata['emp_insurance_date_m']=intval($wa['m']);
+					$mergedata['emp_insurance_date_d']=intval($wa['d']);
+				}
+				$mergedata['emp_insurance_no_1']=(substr($mergedata['emp_insurance_no'],0,4));
+				$mergedata['emp_insurance_no_2']=(substr($mergedata['emp_insurance_no'],4,6));
+				$mergedata['emp_insurance_no_3']=(substr($mergedata['emp_insurance_no'],-1,1));
+				if($mergedata['health_insurance_date']!=''){
+					$wa2=$tbl->wareki_array($mergedata['health_insurance_date']);
+					$mergedata['health_insurance_date_y1']=$wa2['y1'];
+					$mergedata['health_insurance_date_y2']=intval($wa2['y2']);
+					$mergedata['health_insurance_date_m']=intval($wa2['m']);
+					$mergedata['health_insurance_date_d']=intval($wa2['d']);
+				}
+				$mergedata['health_insurance_no_1']=(substr($mergedata['health_insurance_no'],0,8));
+				$mergedata['health_insurance_no_2']=(substr($mergedata['health_insurance_no'],-2,2));
+
+				if($mergedata['resident_expire']!=''){
+					$mergedata['resident_expire_y']=(substr($mergedata['resident_expire'],0,4));
+					$mergedata['resident_expire_m']=(substr($mergedata['resident_expire'],4,2));
+					$mergedata['resident_expire_d']=(substr($mergedata['resident_expire'],-2,2));
+				}
+
+				if($mergedata['resident_apply']!=''){
+					$mergedata['resident_apply_y']=(substr($mergedata['resident_apply'],0,4));
+					$mergedata['resident_apply_m']=(substr($mergedata['resident_apply'],4,2));
+					$mergedata['resident_apply_d']=(substr($mergedata['resident_apply'],-2,2));
+				}
+
+				$mergedata['resident_card_1']=(substr($mergedata['resident_card'],0,2));
+				$mergedata['resident_card_2']=(substr($mergedata['resident_card'],2,8));
+				$mergedata['resident_card_3']=(substr($mergedata['resident_card'],-2,2));
+
+				if($mergedata['resident_card_expire']!=''){
+					$mergedata['resident_card_expire_y']=(substr($mergedata['resident_card_expire'],0,4));
+					$mergedata['resident_card_expire_m']=(substr($mergedata['resident_card_expire'],4,2));
+					$mergedata['resident_card_expire_d']=(substr($mergedata['resident_card_expire'],-2,2));
+				}
+
+				if($mergedata['passport_expire']!=''){
+					$mergedata['passport_expire_y']=(substr($mergedata['passport_expire'],0,4));
+					$mergedata['passport_expire_m']=(substr($mergedata['passport_expire'],4,2));
+					$mergedata['passport_expire_d']=(substr($mergedata['passport_expire'],-2,2));
+				}
+
+				$mergedata['address_1']=str_replace("\r"," ",str_replace("\n"," ",$mergedata['address_1']));
+				$mergedata['address_2']=str_replace("\r"," ",str_replace("\n"," ",$mergedata['address_2']));
+				$mergedata['employee_memo']=str_replace("\r"," ",str_replace("\n","<br/>",$mergedata['employee_memo']));
+
+				if($mergedata['married']=='' || $mergedata['married']=='0'){ $mergedata['married']='2'; }
+				if($mergedata['bank_type']==''){ $mergedata['bank_type']='1'; }
+				if($mergedata['visa_code']==''){ $mergedata['visa_code']='01'; }
+
+				$vm->last_employee_no=$mergedata['employee_no'];
+				$vm->s=$mergedata;
+//				print_r($vm->s);exit;
+			}else{
+				$vm->last_employee_no=$mergedata['employee_no'];
+				$vm->s=$_SESSION['adminInfo']['UW'];
+			}
+		}else{
+			$vm->last_employee_no=substr("000".(intval($tbl->getLastEmployeeNo())+1),-4,4);
+			$vm->s=$_SESSION['adminInfo']['UW'];
+		}
+//		print_r($vm->s);
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/write");
+		return $vm;
+	}
+
+	public function employeewrite2stepAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+		if(!isset($_SESSION['adminInfo']['UW'])){
+			$_SESSION['adminInfo']['UW']='';
+		}
+		foreach($p as $k => $v){
+			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+		}
+
+		if($_SESSION['adminInfo']['UW']['idx']!=''){
+			$data=$tbl->getEmployeeInfo($_SESSION['adminInfo']['UW']['idx']);
+			$mergedata=array_merge($data['data1'],$data['data2']);
+
+			if(is_array($data['data3'])){
+				$mergedata=array_merge($mergedata,$data['data3']);
+			}
+			if(is_array($data['data4'])){
+				$mergedata=array_merge($mergedata,$data['data4']);
+			}
+			if(is_array($data['data5'])){
+				$mergedata=array_merge($mergedata,$data['data5']);
+			}
+
+			$vm->s=array_merge($mergedata,$_SESSION['adminInfo']['UW']);
+		}else{
+			$vm->s=$_SESSION['adminInfo']['UW'];
+		}
+//		print_r($vm->s);
+		// print_r($p);exit;
+		if($p['actionstep']=='save'){
+			$tbl->saveEmployeeDataStep1($vm->s);
+            header('Content-Type: text/html; charset=utf-8');
+            echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/employeeview?idx=".$p['idx']."';</script>";
+            exit;
+		}
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/write_2step");
+		return $vm;
+	}
+
+	public function employeewrite3stepAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+		foreach($p as $k => $v){
+			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+		}
+
+		$vm->position_master=$tbl->getPositionMaster();
+
+		if($q['idx']!=''){
+			$vmd=$tbl->getEmployeeInfo($q['idx']);
+			$mergedata['depart_1']=substr($vmd['data1']['depart_code'],0,3);
+			$mergedata['depart_2']=substr($vmd['data1']['depart_code'],3,3);
+			$mergedata['depart_3']=substr($vmd['data1']['depart_code'],6,3);
+			$mergedata['depart_4']=substr($vmd['data1']['depart_code'],-3,3);
+			$mergedata['position']=$vmd['data1']['position_code'];
+			// print_r($mergedata);
+			$vm->s=array_merge($mergedata,$vmd);
+			$vm->onlythis=true;
+
+		}else{
+			if($_SESSION['adminInfo']['UW']['idx']!=''){
+				$data=$tbl->getEmployeeInfo($_SESSION['adminInfo']['UW']['idx']);
+				$mergedata=array_merge($data['data1'],$data['data2']);
+				if(is_array($data['data3'])){
+					$mergedata=array_merge($mergedata,$data['data3']);
+				}
+				if(is_array($data['data4'])){
+					$mergedata=array_merge($mergedata,$data['data4']);
+				}
+				if(is_array($data['data5'])){
+					$mergedata=array_merge($mergedata,$data['data5']);
+				}
+				$mergedata['depart_1']=substr($mergedata['depart_code'],0,3);
+				$mergedata['depart_2']=substr($mergedata['depart_code'],3,3);
+				$mergedata['depart_3']=substr($mergedata['depart_code'],6,3);
+				$mergedata['depart_4']=substr($mergedata['depart_code'],-3,3);
+				$mergedata['position']=$mergedata['position_code'];
+				$vm->s=array_merge($mergedata,$_SESSION['adminInfo']['UW']);
+			}else{
+				$vm->s=$_SESSION['adminInfo']['UW'];
+			}
+
+		}
+
+//		print_r($vm->s);
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/write_3step");
+		return $vm;
+	}
+
+	public function employeewrite4stepAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+		// echo "<pre>";print_r($p);echo "</pre>";exit;
+		foreach($p as $k => $v){
+			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+		}
+		if($p['depart_4']==''){
+			$_SESSION['adminInfo']['UW']['depart_4']='';
+			$p['depart_4']='';
+		}
+		if($p['depart_3']==''){
+			$_SESSION['adminInfo']['UW']['depart_3']='';
+			$p['depart_3']='';
+		}
+		if($p['depart_2']==''){
+			$_SESSION['adminInfo']['UW']['depart_2']='';
+			$p['depart_2']='';
+		}
+		if($p['group_owner']==''){
+			$_SESSION['adminInfo']['UW']['group_owner']='';	
+			$p['group_owner']='';
+		}
+		if($p['team_manager']==''){
+			$_SESSION['adminInfo']['UW']['team_manager']='';	
+			$p['team_manager']='';
+		}
+
+//		echo "<pre>";print_r($_SESSION['adminInfo']['UW']);echo "</pre>";exit;
+
+		$vm->all_group_master=$tbl->getAllGroupMaster();
+
+		if($q['idx']!=''){
+			$data=$tbl->getEmployeeInfo($q['idx']);
+			$mergedata=array_merge($data['data1'],$data['data2']);
+			if(is_array($data['data3'])){
+				$mergedata=array_merge($mergedata,$data['data3']);
+			}
+			if(is_array($data['data4'])){
+				$mergedata=array_merge($mergedata,$data['data4']);
+			}
+			if(is_array($data['data5'])){
+				$mergedata=array_merge($mergedata,$data['data5']);
+			}
+			$vm->s=$mergedata;
+			$vm->onlythis=true;
+		}else{
+			if($_SESSION['adminInfo']['UW']['idx']!=''){
+				$data=$tbl->getEmployeeInfo($_SESSION['adminInfo']['UW']['idx']);
+				$mergedata=array_merge($data['data1'],$data['data2']);
+				if(is_array($data['data3'])){
+					$mergedata=array_merge($mergedata,$data['data3']);
+				}
+				if(is_array($data['data4'])){
+					$mergedata=array_merge($mergedata,$data['data4']);
+				}
+				if(is_array($data['data5'])){
+					$mergedata=array_merge($mergedata,$data['data5']);
+				}
+
+				$vm->s=array_merge($mergedata,$_SESSION['adminInfo']['UW']);
+			}else{
+				$vm->s=$_SESSION['adminInfo']['UW'];
+			}
+		}
+
+		if($p['actionstep']=='save'){
+			$tbl->saveEmployeeDataStep4($vm->s);
+            header('Content-Type: text/html; charset=utf-8');
+            echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/employeeview?idx=".$p['employee_idx']."';</script>";
+            exit;
+		}
+
+//		print_r($vm->s);
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/write_4step");
+		return $vm;
+	}
+
+	public function employeewrite5stepAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+//		echo "<pre>";print_r($p);echo "</pre>";exit;
+		foreach($p as $k => $v){
+			if(!is_array($v)){
+				if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+				$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+			}
+		}
+		for($i=0;$i<5;$i++){
+			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+			$_SESSION['adminInfo']['UW']['mid_consent_id_'.($i+1)]=$p['mid_consent_id'][$i];
+			$_SESSION['adminInfo']['UW']['mid_consent_group_'.($i+1)]=$p['mid_consent_group'][$i];
+			$_SESSION['adminInfo']['UW']['mid_consent_name_'.($i+1)]=$p['mid_consent_name'][$i];
+		}
+		if($p['mid_consent_self']==''){
+			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+			$_SESSION['adminInfo']['UW']['mid_consent_self']='';
+		}
+		for($i=0;$i<5;$i++){
+			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+			$_SESSION['adminInfo']['UW']['last_consent_id_'.($i+1)]=$p['last_consent_id'][$i];
+			$_SESSION['adminInfo']['UW']['last_consent_group_'.($i+1)]=$p['last_consent_group'][$i];
+			$_SESSION['adminInfo']['UW']['last_consent_name_'.($i+1)]=$p['last_consent_name'][$i];
+		}
+		if($p['last_consent_self']==''){
+			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+			$_SESSION['adminInfo']['UW']['last_consent_self']='';
+		}
+
+//		echo "<pre>";print_r($_SESSION['adminInfo']['UW']);echo "</pre>";exit;
+
+		$vm->all_live_project_master=$tbl->getAllLiveProjectMaster();
+
+		if($q['idx']!=''){
+			$data=$tbl->getEmployeeInfo($q['idx']);
+			$mergedata=array_merge($data['data1'],$data['data2']);
+			if(is_array($data['data3'])){
+				$mergedata=array_merge($mergedata,$data['data3']);
+			}
+			if(is_array($data['data4'])){
+				$mergedata=array_merge($mergedata,$data['data4']);
+			}
+			if(is_array($data['data5'])){
+				$mergedata=array_merge($mergedata,$data['data5']);
+			}
+			if(is_array($data['project'])){
+				$a['project']=$data['project'];
+				$mergedata=array_merge($mergedata,$a);
+			}
+			$vm->s=$mergedata;
+			$vm->onlythis=true;
+		}else{
+			if($_SESSION['adminInfo']['UW']['idx']!=''){
+				$data=$tbl->getEmployeeInfo($_SESSION['adminInfo']['UW']['idx']);
+				$mergedata=array_merge($data['data1'],$data['data2']);
+				if(is_array($data['data3'])){
+					$mergedata=array_merge($mergedata,$data['data3']);
+				}
+				if(is_array($data['data4'])){
+					$mergedata=array_merge($mergedata,$data['data4']);
+				}
+				if(is_array($data['data5'])){
+					$mergedata=array_merge($mergedata,$data['data5']);
+				}
+				if(is_array($data['project'])){
+					$a['project']=$data['project'];
+					$mergedata=array_merge($mergedata,$a);
+				}
+				$vm->s=array_merge($mergedata,$_SESSION['adminInfo']['UW']);
+			}else{
+				$vm->s=$_SESSION['adminInfo']['UW'];
+			}
+		}
+//		print_r($vm->s);
+		if($p['actionstep']=='save'){
+			$tbl->saveEmployeeDataStep5($vm->s);
+            header('Content-Type: text/html; charset=utf-8');
+            echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/employeeview?idx=".$p['employee_idx']."';</script>";
+            exit;
+		}
+
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/write_5step");
+		return $vm;
+	}
+
+	public function employeewriteendAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+//		echo "<pre>";print_r($p);echo "</pre>";exit;
+		foreach($p as $k => $v){
+			if(!is_array($v)){
+				if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+				$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+			}
+		}
+
+		for($i=0;$i<5;$i++){
+			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+			$_SESSION['adminInfo']['UW']['project_no_'.($i+1)]=$p['project_no_'.($i+1)];
+		}
+
+		$vm->all_live_project_master=$tbl->getAllLiveProjectMaster();
+
+		if($_SESSION['adminInfo']['UW']['idx']!=''){
+			$data=$tbl->getEmployeeInfo($_SESSION['adminInfo']['UW']['idx']);
+			$mergedata=array_merge($data['data1'],$data['data2']);
+			if(is_array($data['data3'])){
+				$mergedata=array_merge($mergedata,$data['data3']);
+			}
+			if(is_array($data['data4'])){
+				$mergedata=array_merge($mergedata,$data['data4']);
+			}
+			if(is_array($data['data5'])){
+				$mergedata=array_merge($mergedata,$data['data5']);
+			}
+			$vm->s=array_merge($mergedata,$_SESSION['adminInfo']['UW']);
+		}else{
+			$vm->s=$_SESSION['adminInfo']['UW'];
+		}
+
+//		print_r($vm->s);
+
+		if($p['actionstep']=='save'){
+			$tbl->saveEmployeeDataStep6($vm->s);
+            header('Content-Type: text/html; charset=utf-8');
+            echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/employeeview?idx=".$p['employee_idx']."';</script>";
+            exit;
+		}
+
+
+		$vm->position_master=$tbl->getPositionMaster();
+		$vm->visa_master=$tbl->getVisaMaster();
+		$vm->all_group_master=$tbl->getAllGroupMaster();
+
+		$vm->departInfo=$tbl->getSelectedDepartInfo($vm->s['depart_1'],$vm->s['depart_2'],$vm->s['depart_3'],$vm->s['depart_4']);
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/write_end");
+		return $vm;
+	}
+
+	public function employeewritefinalAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+		$s=$_SESSION['adminInfo']['UW'];
+		if($s['employee_name_kanji_1']==''){
+			$this->redirect()->toUrl("/resources/employee");
+		}
+		$res=$tbl->saveEmployeeData($s);
+		if($res){
+			if($s['face_file']!=''){
+				@mkdir($_SERVER['DOCUMENT_ROOT'].'/member_face/');
+				$ep=explode("/upload_preview/",$s['face_file']);
+				if($ep[1]!=''){
+					copy($_SERVER['DOCUMENT_ROOT']."/upload_preview/".$ep[1],$_SERVER['DOCUMENT_ROOT'].'/member_face/'.$res);
+					unlink($_SERVER['DOCUMENT_ROOT']."/upload_preview/".$ep[1]);
+				}
+			}
+//			print_r($s);
+			$_SESSION['adminInfo']['UW']=null;
+			unset($_SESSION['adminInfo']['UW']);
+			$vm->idx=$res;
+			$vm->setTemplate("resources/employee/write_saved");
+		}else{
+			$vm->setTemplate("resources/employee/write_failed");
+		}
+		return $vm;
+	}
+
+    public function sortArrayByKey( $array, $sortKey, $sortType = SORT_ASC ) {
+        $tmpArray = array();
+        foreach ( $array as $key => $row ) {
+            $tmpArray[$key] = $row[$sortKey];
+        }
+        array_multisort( $tmpArray, $sortType, $array );
+        unset( $tmpArray );
+        return $array;
+    }
+
+}

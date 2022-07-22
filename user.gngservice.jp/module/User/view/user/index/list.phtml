@@ -1,0 +1,392 @@
+<?php foreach($this->plan_list as $p){
+	$plans[]=$p;
+}?>
+
+<h3 style='padding:0;margin:0;margin-bottom:10px;'>受講生一覧</h3>
+<ol class="breadcrumb">
+	<li><a href="<?php echo $this->furl?>"><?php echo $this->translate("Home")?></a></li>
+	<li><a href='<?php echo $this->furl?>/user'><?php echo $this->translate("受講生管理")?></a></li>
+	<li class='active'><?php echo $this->translate("受講生一覧")?></li>
+</ol>
+<div>
+	<div class='form-inline'>
+
+		<div class='panel panel-primary'>
+			<div class='panel-heading'>基本検索</div>
+			<div class='panel-body'>
+
+				<select id='search_user_type' class='hide form-control input-sm' onchange='cng_user_type(this.value);' style='margin-right:10px;'>
+					<option value=''>受講生タイプ</option>
+					<option value='free'>無料受講生</option>
+					<option value='pay'>有料受講生</option>
+					<option value='trial'>体験受講生</option>
+				</select>
+
+				<div class='form-group'>
+					<select class='form-control input-sm' id='search_search_type'>
+						<option value='tel'>受講生番号</option>
+						<option value='nickname'>ニックネーム</option>
+						<option value='name_kanji'>名前（漢字）</option>
+						<option value='name_kana'>名前（カナ）</option>
+						<option value='email'>メールアドレス</option>
+					</select>
+				</div>
+				<div class='form-group'>
+					<input type='text' class='form-control input-sm' style='width:100px;' id='search_search_key' onkeydown='if(event.keyCode==13){search_user();};'/>
+				</div>
+				<div class='form-group'>
+					<button class='btn btn-primary btn-sm' onclick='search_user();'>検索</button>
+				</div>
+				<script type='text/javascript'>
+
+					$('#search_user_type').val("<?php echo $this->search['user_type']?>");
+					<?php if($this->search['search_key']!=''):?>
+						$('#search_search_type').val("<?php echo $this->search['search_type']?>");
+					<?php endif?>
+					$('#search_search_key').val("<?php echo $this->search['search_key']?>");
+				</script>
+
+			</div>
+		</div>
+
+		<div class='hide panel panel-success'>
+			<div class='panel-heading'>招待者検索</div>
+			<div class='panel-body'>
+				<div class='pull-left'>
+					<div class='form-group'>
+						<select id='invite_type' name='invite_type' class='form-control'>
+							<option value='idx'>招待者のIDX</option>
+							<option value='email'>招待者のE-mail</option>
+							<option value='key'>招待URL</option>
+						</select>
+					</div>
+					<script type='text/javascript'>
+						<?php if($this->invite_type!=''){?>
+							$('#invite_type').val("<?php echo $this->invite_type?>");
+						<?php } ?>
+					</script>
+					<div class='form-group'>
+						<input type='text' name='invite_user' id='invite_user' class='form-control' value='<?php echo $this->invite_user?>' onkeydown='if(event.keyCode==13){search_user();}'/>
+					</div>
+					<div class='form-group'>
+						<button class='btn btn-success btn-sm' onclick='search_user();'>検索</button>
+					</div>
+				</div>
+				<div class='pull-right'>
+					売上げの期間：<select class='form-control' id='uriage_date' onchange='search_user();'>
+						<option value=''>全体</option>
+						<?php 
+						$i=date("Ym");
+						while($i>"201503"){
+
+							echo "<option value='".$i."'>".substr($i,0,4)."年 ".substr($i,-2,2)."月</option>";
+							if(substr($i,-2,2)=="01"){
+								$i=(substr($i,0,4)-1)."12";
+							}else{
+								$i=$i-1;
+							}
+					}?></select>
+				</div>
+				<p class='clearfix'></p>
+			</div>
+		</div>
+	</div>
+
+	<div class='pull-left'>
+		<select class='form-control input-sm' id='SELECT_PLAN' onchange='limitchange();'>
+			<option value=''>全てのプラン</option>
+			<option value='nasi' <?php if($this->plan=='nasi'){echo "selected='selected'";}?>>プランが適用されてない受講生</option>
+			<?php foreach($plans as $p):?>
+				<option value='<?php echo $p['plan_code']?>' <?php if($this->plan==$p['plan_code']){echo "selected='selected'";}?>><?php echo $p['plan_name_short']?></option>
+			<?php endforeach?>
+		</select>
+
+	</div>
+	<div class="pull-right" style='margin-left:10px;' data-toggle="buttons">
+
+		<button class='btn btn-danger hide' style='display:inline;' id='shuuryoubox' onclick='print_checked();return false;'>修了書ダウンロード</button>
+
+		一覧表示数
+		<select id='limits' class='form-control' style='display:inline !important;width:auto;' dir="rtl" onchange='limitchange();'>
+			<option value='10'>10</option>
+			<option value='15'>15</option>
+			<option value='20'>20</option>
+			<option value='30'>30</option>
+			<option value='50'>50</option>
+			<option value='70'>70</option>
+			<option value='100'>100</option>
+			<option value='200'>200</option>
+			<option value='500'>500</option>
+			<option value='1000'>1000</option>
+		</select>
+		<script type='text/javascript'>
+			<?php if($this->limits==''){ $this->limits=15; }?>
+			$('#limits').val(<?php echo $this->limits?>);
+			$('#uriage_date').val(<?php echo $this->uriage_date?>);
+		</script>
+	</div>
+
+
+	<div class="btn-group pull-right hide" data-toggle="buttons">
+	  <label class="btn btn-default disabled">
+		お試し版受講生
+	  </label>
+	  <label class="btn btn-primary<?php if($this->fuvisible=='n' || $this->fuvisible==''):?> active<?php endif?>" onclick='freeuserhyouji("n");'>
+	    <input type="radio" name="freeuservisible" id="freeuservisibleoff" autocomplete="off"
+	    	<?php if($this->fuvisible=='n' || $this->fuvisible==''):?> checked<?php endif?>> 未表示
+	  </label>
+	  <label class="btn btn-primary<?php if($this->fuvisible=='y'):?> active<?php endif?>" onclick='freeuserhyouji("y");'>
+	    <input type="radio" name="freeuservisible" id="freeuservisibleon" autocomplete="off"
+	    <?php if($this->fuvisible=='y'):?> checked<?php endif?>> 表示
+	  </label>
+	  <label class="btn btn-primary<?php if($this->fuvisible=='r'):?> active<?php endif?>" onclick='freeuserhyouji("r");'>
+	    <input type="radio" name="freeuservisible" id="freeuservisibleonly" autocomplete="off"
+	    <?php if($this->fuvisible=='r'):?> checked<?php endif?>> のみ
+	  </label>
+	</div>
+	<p class='clearfix'></p>
+
+	<table class='table table-bordered table-condensed' style='margin-top:10px;'>
+		<tr class='text-center warning'>
+			<th class='text-center'><input type='checkbox' onclick='check_all(this);'/></th>
+			<th class='text-center'>受講生番号</th>
+			<th class='text-center'>名前</th>
+			<th class='text-center'>ニックネーム</th>
+			<!--
+			<th class='text-center'>タイプ</th>
+			<th class='text-center'>招待</th>
+			<th class='text-right'>売上</th>
+			-->
+			<th class='hide text-center'>申請プラン</th>
+			<th class='text-center'>使用プラン</th>
+		</tr>
+		<?php
+		$i=$this->pageInfo->firstItemNumber-1;
+		$tot_price=0;
+		foreach($this->data as $k):
+		?>
+			<tr class='text-center'>
+				<td><input type='checkbox' name='print[]' value='<?php echo $k['idx']?>' onclick='checkbox_selected();'/></td>
+				<td><a href='/user/info?idx=<?php echo $k['idx']?>'><?php echo $k['tel']?></a></td>
+<!--
+				<td><a href='/user/info?idx=<?php echo $k['idx']?>'><?php echo $k['idx']?></a></td>
+-->
+				<td><?php echo $k['fname_kanji']?> <?php echo $k['lname_kanji']?></td>
+				<td><?php echo $k['nickname']?></td>
+				<td class='hide'><?php echo $k['plan_name_short']?></td>
+				<td><input type='hidden' id='ORIGIN_PLAN_<?php echo $k['idx']?>' value='<?php echo $k['user_plan']?>'/>
+					<select class='form-control input-sm' id='SELECT_PLAN_<?php echo $k['idx']?>' onchange='change_user_plan("<?php echo $k['idx']?>",this);' style='width:auto;display:inline;'>
+						<option value=''>未適用/クリア</option>
+						<?php foreach($plans as $p):?>
+							<option value='<?php echo $p['plan_code']?>'><?php echo $p['plan_name_short']?></option>
+						<?php endforeach?>
+					</select>
+					<select class='form-control input-sm' onchange='change_user_class("<?php echo $k['idx']?>",this);' style='width:auto;display:inline;'>
+						<option value='1' <?php if($k['user_class']=='1'){ echo "selected='selected'";}?>>ライブ</option>
+						<option value='2' <?php if($k['user_class']=='2'){ echo "selected='selected'";}?>>ウェブ</option>
+					</select>
+					<script type='text/javascript'>
+						<?php 
+							//if(strtotime($k['plan_startdate'])<=time() && strtotime($k['plan_enddate'])>=time() ):
+						?>
+							$('#SELECT_PLAN_<?php echo $k['idx']?>').val("<?php echo $k['user_plan']?>");
+						<?php 
+							//endif
+						?>
+					</script>
+				</td>
+				<!--
+				<td><?php if($k['payment_success']=='success'){
+						if(strstr($k['item_code'],"pay")){
+							echo "<span style='color:red'>有料</span>";
+						}else if(strstr($k['item_code'],"trial")){
+							echo "<span style='color:green;'>体験</span>";
+						}else{
+							echo "<span style='color:gray'>無料</span>";
+						}
+					}else{
+						echo "<span style='color:gray'>無料</span>";
+					}?></td>
+				<td><?php if($k['inviter_nums']!=0){ echo "<a href='/user/list?invite_type=idx&invite_user=".$k['idx']."&limits=1000'>".$k['inviter_nums']."人</a>";}?></td>
+				<td class='text-right'><p style='padding:0;margin:0;' data-toggle="tooltip" data-title="自分：<?php echo number_format($k['uriage'])?>円 + 招待１：<?php echo number_format($k['uriage_under'])?>円 + 招待２：<?php echo number_format($k['uriage_third'])?>円"><?php echo number_format($k['uriage']+$k['uriage_under']+$k['uriage_third'])?>円</p></td>
+				-->
+			</tr>
+		<?php
+			$tot_price+=($k['uriage']+$k['uriage_under']);
+		$i++;
+		endforeach;
+		if($this->data->count()==0):?>
+		<?php else:?>
+			<tr class='warning hide'>
+				<td colspan='2' class='text-center'>全体の売り上げ
+				<td colspan='5' class='text-right' style='font-weight:bold;'><?php echo number_format($tot_price)?>円</td>
+			</tr>
+		<?php endif?>
+	</table>
+	<div class='pull-right'>
+		<a class='btn btn-danger' href='/user/csvdownload?<?php echo "user_type=".$this->search['user_type']."&search_type=".$this->search['search_type']."&search_key=".$this->search['search_key']."&invite_user=".$this->invite_user."&invite_type=".$this->invite_type."&fuvisible=".$this->fuvisible."&limits=".$this->limits."&uriage_date=".$this->uriage_date."&plan=".$this->plan;?>'>CSVダウンロード</a>
+
+		<a class='btn btn-warning' href='/user/special_register_csv'>特別学習登録</a>
+		<a class='btn btn-warning' href='/user/katsuki_register_csv'>勝木英語アプリ登録</a>
+	</div>
+	<!--※ 「売上」の上でマウスオーバーをすると、招待受講生様の売上も確認することができます。 
+	<br/>基本的に売上はご自身の使用料金と招待受講生様の売上を合計した金額になっております。-->
+	<div class='text-center'>
+		<?php
+		echo $this->paginationControl(
+			$this->data,
+			'sliding',
+			array('layout/pagination', 'Notice'),
+			array('url' => "list?user_type=".$this->search['user_type']."&search_type=".$this->search['search_type']."&search_key=".$this->search['search_key']."&invite_user=".$this->invite_user."&invite_type=".$this->invite_type."&fuvisible=".$this->fuvisible."&limits=".$this->limits."&uriage_date=".$this->uriage_date)
+		);
+		?>
+	</div>
+</div>
+
+<script type='text/javascript'>
+$(function () {
+  $('[data-toggle="tooltip"]').tooltip()
+});
+
+function print_checked(){
+	var inall=document.getElementsByName("print[]");
+	idxs='';
+	var ai=0;
+	for(var i=0;i<inall.length;i++){
+		if(inall[i].checked==true){
+			idxs=idxs+inall[i].value+',';
+			ai++;
+		}
+	}
+	if(ai>100){
+		alert("受講生さんを１００人以下で設定してください。");
+	}else{
+		alert("ファイルがダウンロードされる前にページを移動しないでください。");
+	}
+	location.href="/user/complete?idxs="+idxs;
+}
+
+function checkbox_selected(){
+	var inall=document.getElementsByName("print[]");
+	checkedtrue=false;
+	for(var i=0;i<inall.length;i++){
+		if(inall[i].checked==true){
+			checkedtrue=true;
+		}
+	}
+	if(checkedtrue==true){
+		$('#shuuryoubox').removeClass("hide");
+	}else{
+		$('#shuuryoubox').addClass("hide");
+	}
+}
+function check_all(ids){
+	var inall=document.getElementsByName("print[]");
+	for(var i=0;i<inall.length;i++){
+		inall[i].checked=ids.checked;
+	}
+	checkbox_selected();
+}
+
+function change_user_plan(uidx,ids){
+	if(confirm("プランを変更しますか？\nすぐ適用します。")){
+		$.ajax({
+			type: 'POST',
+			url: '/user/api/changeUserPlan',
+			data: {
+				user_idx:uidx,
+				plan:ids.value,
+			},
+			dataType:"JSON",
+			error: function(){
+				alert("<?php echo $this->translate('処理を失敗しました.')?>");
+			},
+			success: function(response){
+				if(response['return']==null){
+					alert("<?php echo $this->translate('プランを適用しました.')?>");
+					location.reload();
+				}
+			},
+		});
+	}else{
+		ids.value=$('#ORIGIN_PLAN_'+uidx).val();
+	}
+}
+
+function change_user_class(uidx,ids){
+	if(confirm("クラスを変更しますか？\nすぐ適用します。")){
+		$.ajax({
+			type: 'POST',
+			url: '/user/api/changeUserClass',
+			data: {
+				user_idx:uidx,
+				user_class:ids.value,
+			},
+			dataType:"JSON",
+			error: function(){
+				alert("<?php echo $this->translate('処理を失敗しました.')?>");
+			},
+			success: function(response){
+				if(response['return']==null){
+					alert("<?php echo $this->translate('クラスを適用しました.')?>");
+					location.reload();
+				}
+			},
+		});
+	}else{
+		ids.value=$('#ORIGIN_PLAN_'+uidx).val();
+	}
+}
+
+function cng_user_type(v){
+	if(document.getElementById("freeuservisibleon").checked==true){
+		hyo='y';
+	}else if(document.getElementById("freeuservisibleonly").checked==true){
+		hyo='r';
+	}else{
+		hyo='n';
+	}
+	ty=$('#search_search_type').val();
+	ke=$('#search_search_key').val();
+	invite_user=$('#invite_user').val();
+	invite_user=$('#invite_user').val();
+	pl=$('#SELECT_PLAN').val();
+	location.href='/user/list?user_type='+v+'&search_type='+ty+'&search_key='+ke+'&invite_user='+invite_user+'&invite_type='+$('#invite_type').val()+'&fuvisible='+hyo+'&limits='+$('#limits').val()+'&uriage_date='+$('#uriage_date').val()+'&plan='+pl;
+}
+function　search_user(){
+	if(document.getElementById("freeuservisibleon").checked==true){
+		hyo='y';
+	}else if(document.getElementById("freeuservisibleonly").checked==true){
+		hyo='r';
+	}else{
+		hyo='n';
+	}
+	ty=$('#search_search_type').val();
+	ke=$('#search_search_key').val();
+	invite_user=$('#invite_user').val();
+	pl=$('#SELECT_PLAN').val();
+	location.href='/user/list?user_type=<?php echo $this->search['user_type']?>&search_type='+ty+'&search_key='+ke+'&invite_user='+invite_user+'&invite_type='+$('#invite_type').val()+'&fuvisible='+hyo+'&limits='+$('#limits').val()+'&uriage_date='+$('#uriage_date').val()+'&plan='+pl;
+}
+function freeuserhyouji(yn){
+	hyo=yn;
+	ty=$('#search_search_type').val();
+	ke=$('#search_search_key').val();
+	invite_user=$('#invite_user').val();
+	pl=$('#SELECT_PLAN').val();
+	location.href='/user/list?user_type=<?php echo $this->search['user_type']?>&search_type='+ty+'&search_key='+ke+'&invite_user='+invite_user+'&invite_type='+$('#invite_type').val()+'&fuvisible='+hyo+'&limits='+$('#limits').val()+'&uriage_date='+$('#uriage_date').val()+'&plan='+pl;
+}
+function limitchange(){
+	if(document.getElementById("freeuservisibleon").checked==true){
+		hyo='y';
+	}else if(document.getElementById("freeuservisibleonly").checked==true){
+		hyo='r';
+	}else{
+		hyo='n';
+	}
+	ty=$('#search_search_type').val();
+	ke=$('#search_search_key').val();
+	invite_user=$('#invite_user').val();
+	pl=$('#SELECT_PLAN').val();
+	location.href='/user/list?user_type=<?php echo $this->search['user_type']?>&search_type='+ty+'&search_key='+ke+'&invite_user='+invite_user+'&invite_type='+$('#invite_type').val()+'&fuvisible='+hyo+'&limits='+$('#limits').val()+'&uriage_date='+$('#uriage_date').val()+'&plan='+pl;
+}
+</script>

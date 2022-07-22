@@ -1,0 +1,834 @@
+<script type='text/javascript'>
+	var FB_user = new Array();
+		FB_user['id']='';
+		FB_user['name']='';
+		FB_user['picture']='';
+		FB_user['token']='';
+		FB_user['secret_token']='';
+
+	var TW_user = new Array();
+		TW_user['id']='';
+		TW_user['name']='';
+		TW_user['picture']='';
+		TW_user['token']='';
+		TW_user['secret_token']='';
+
+	var IN_user = new Array();
+		IN_user['id']='';
+		IN_user['name']='';
+		IN_user['picture']='';
+		IN_user['token']='';
+		IN_user['secret_token']='';
+
+	var GO_user = new Array();
+		GO_user['id']='';
+		GO_user['name']='';
+		GO_user['picture']='';
+		GO_user['token']='';
+		GO_user['secret_token']='';
+</script>
+<div class='signin'>
+	<form class="form-horizontal" method='post' onsubmit='chk_form(this);return false;'>
+		<h3><?php echo $this->translate("受講生登録")?></h3>
+		<div class='bg-warning' style='padding:10px;'>
+			<?php echo $this->translate("Smart EnglishはSNSアカウントをサポートします。<br/>下のアカウントタイプを選択して、登録を進めてください。")?>
+		</div>
+		<h4><?php echo $this->translate("アカウントタイプ選択")?></h4>
+		<div class='panel panel-default'>
+			<div class='panel-body text-center'>
+				<label class="radio-inline">
+					<input type='radio' name='account_type' id='account_type_email' value='email' checked='checked' onclick='change_user_type(this.value);'/>
+					<?php echo $this->translate("メールで")?>
+				</label>
+				<label class="radio-inline">
+					<input type='radio' name='account_type' id='account_type_sns' value='sns' onclick='change_user_type(this.value);'/>
+					<?php echo $this->translate("SNSアカウントで")?>
+				</label>
+			</div>
+		</div>
+
+		<div id='email_joinin'>
+			<div class="form-group has-normal has-feedback">
+				<label class="control-label col-sm-3" for="email"><?php echo $this->translate("ID")?></label>
+				<div class="col-sm-9">
+					<div>
+						<input type="email" class="form-control" name='email' id="email" aria-describedby="email_status" placeholder='メールを入力してください。' onchange='chk_email(this);'>
+						<div id='email_icon'><span id='email_icon_span' class="glyphicon glyphicon-ok form-control-feedback" aria-hidden="true"></span></div>
+						<span id="email_status" class="sr-only">(normal)</span>
+						<p class="help-block" style='font-size:9pt;'><?php echo sprintf($this->translate(""))?>
+						</p>
+					</div>
+				</div>
+			</div>
+			<div class="form-group has-normal has-feedback">
+				<label class="control-label col-sm-3" for="email_confirm"><?php echo $this->translate("IDの再入力")?></label>
+				<div class='col-sm-9'>
+					<div>
+						<input type="email" class="form-control" id="email_confirm" aria-describedby="email_confirm_status" placeholder='メールを再入力してください。' onchange='chk_email_confirm(this);'>
+						<div id='email_confirm_icon'><span id='email_confirm_icon_span' class="glyphicon glyphicon-ok form-control-feedback" aria-hidden="true"></span></div>
+						<span id="email_confirm_status" class="sr-only">(normal)</span>
+						<p class="help-block" style='font-size:9pt;'><!--<?php echo $this->translate("メールをもう一度入力してください。")?>-->
+						</p>
+					</div>
+				</div>
+			</div>
+			<p class='bg-danger text-center' style='padding:20px;'>
+				<label><input type='checkbox' id='agree_check'/> 当サイトの個人情報保護方針と利用規約に同意します。</label>
+			</p>
+			<p class='bg-danger text-center' style='padding:20px;'>
+				<?php echo $this->translate("本登録用URLをメールでお送りしますので、パソコンまたはスマートフォン、タブレットで受信可能なメールアドレスをご入力ください。")?>
+			</p>
+			<p style='margin:20px;' class='text-center'><button tabindex='5' class='btn btn-danger btn-lg'><?php echo $this->translate("登録開始")?></button></p>
+		</div>
+		<div id='sns_joinin'>
+			<p class='bg-danger text-center' style='padding:20px;'>
+				<?php echo $this->translate("お使いのSNSサービスをクリックすると、認証を使用して簡単に登録することができます。")?>
+			</p>
+			<div class='well text-center' style='background-color:white;'>
+
+				<button class='btn btn-default' style='clear:both;font-family:arial;font-weight:bold;' onclick='twitter_login();return false;'>
+					<img src='/img/icon/icon_twitter.png' style='width:24px;height:24px;'/> Twitterに受講生登録
+				</button>
+
+				<button id='facebookBtn' class='btn btn-default' style='clear:both;font-family:arial;font-weight:bold;' onclick='joinin_facebook();return false;'>
+					<img src='/img/icon/icon_facebook.png' style='width:24px;height:24px;'/> ロード中....
+				</button>
+
+				<button class='btn btn-default' style='clear:both;font-family:arial;font-weight:bold;' id='googleSigninButton' onclick='return false;'>
+					<img src="/img/icon/icon_google.png" alt="google" style='width:24px;height:24px;' /> <span id='googleLoading'>ロード中...</span> <span id='googleLoginID'></span>
+				</button>
+
+			</div>
+
+		</div>
+
+	</form>
+
+
+
+
+
+
+
+	<h4><?php echo $this->translate("サービス利用規約")?></h4>
+	<div class="panel panel-default">
+	  <div class="panel-body" style="overflow: auto; height: 252px;">
+	    <h4>個人情報の取り扱いに関する同意約款</h4>
+
+	    <p>第1条　(個人情報の収集・利用・保有)</p>
+	    <p>(1)Smart Englishアカウント開設者及び購入者(以下総じて｢受講生｣という)は、Smart English株式会社(以下｢当社｣という)に対し
+	    Smart Englishアカウント開設時に当社に登録した情報その他の以下に記載の情報について当社が保護措置を講じたうえで
+	    下の各条項(以下｢本約款｣という)により利用することに同意します。</p>
+	    <p>　1.Smart Englishアカウント開設時に登録した受講生の氏名、性別、生年月日、居住地、電話番号、メールアドレス（登録後に変更した情報も含む）。</p>
+	    <p>　2.Smart Englishの購入日、購入券種、購入金額、支払方法、Smart Englishの残高、利用状況等、受講生が購入したSmart Englishに係る取引情報</p>
+	    <p>　3.本契約の申込者が受講生に相違ないことを確認するため、申込者から原本の提示または写しの交付を受けた運転<br>
+	    　　免許証、健康保険証等の本人確認資料等に記載された、本籍地を含む本人識別情報(以下｢本人確認情報｣という)、<br>
+	    　　もしくは本人特定または所在確認のために当社が窓口に請求し自ら交付を受けた戸籍謄本、住民票等に記載の<br>
+	    　　情報。</p>
+	    <p>　4.電話での問い合わせ等により当社が知り得た情報。</p>
+	    <p>　5.官報、電話帳、住宅地図等により公開されている情報。</p>
+
+	    <p>(2)受講生は、受講生のSmart Englishに係る取引判断及び管理業務、受講生のSmart English取引に係る利用店との精算業務、受講生とのSmart English取引に係る連絡、その他のSmart Englishの取引に係る対応業務のため、(1)1.2.の個人情報を利用することに同意するものとします。<br />
+	    (3)当社が保有する個人情報には、アカウント開設時に受講生から取得した情報及びSmart Englishアカウント登録が解除された後の情報を含むものとし、当社が一定期間利用することに同意します。</p>
+
+	    <p>第2条　(個人情報の利用・提供)</p>
+	    <p>(1)受講生は、当社が下記の目的のために第1条(1)1.2.の個人情報を利用することに同意します。<br>
+	    <br>
+	    　1.当社の事業における新商品情報のお知らせ、関連するサービス。<br>
+	     2.当社の事業における宣伝物の送信等の営業案内。<br>
+	    </p>
+	    <p>(2)受講生は、当社が(1)2.の業務を行うにあたり、利用店に対し、第1条(1)1.及び2.の情報を提供することに同意します。</p>
+	    <p>(3)当社が、前条(2)の業務及び本条(1)の業務一部または全部を、当社と個人情報の提供に関する契約を締結した当社の委託先企業に委託する場合に、当社が個人情報の保護措置を講じたうえで、前条(1)1.2.の個人情報を当該委託先企業に提供し当該委託先企業が受託の目的に限って利用することがあります。</p>
+
+	    <p>第3条　(個人情報の開示・訂正・削除)</p>
+	    <p>(1)申込者及び受講生は、当社に対して、個人情報の保護に関する法律に定めるところにより自己に関する個人情報を開示するよう請求することができます。<br>
+	    　1.当社に開示を求める場合には、第5条記載のセンターに連絡してください。開示請求手続き(受付窓口、受付方法、<br>
+	    　　必要な書類、手数料等)詳細についてお答えします。また、開示請求手続きにつきましては、当社ホームページ<br>
+	    　　(<a href="http://www.lifecard.co.jp" target="_blank">http://www.lifecard.co.jp</a>)でお知らせしております。<br>
+	    (2)万一個人情報の内容が事実でないことが判明した場合には、当社は、速やかに訂正または削除に応じるものとします。</p>
+
+	    <p>第4条 （同意の取消）</p>
+	    <p>本約款第2条(1)(2)による同意を得た範囲内で当社が当該情報を利用、提供している場合であっても、中止の申し出があった場合は、それ以降の第2条(1)(2)による当社からの宣伝情報等の送信及び利用店への提供を中止する措置をとります。中止の申出に関しましては、第5条記載のセンターに連絡してください。</p>
+	  </div>
+	</div>
+	<div class="panel panel-default">
+	  <div class="panel-body" style="overflow: auto; height: 252px;">
+	    <h4 id="rule1">Smart English　利用規約</h4>
+
+	    <p>第1条(目的)</p>
+	    <p>(1)本規約は、Smart English株式会社(以下「Smart English」といいます。)が発行する電子マネー型プリペイドカード「Smart English」の利用条件について定めるものです。<br>
+	    (2)利用者は、本規約が適用されることを了承するとともに、本サービスについての｢ご案内｣、｢ご利用上の注意｣、その他の注記事項又は関連規定を遵守するものとします。</p>
+
+	    <p>第2条(定義)</p>
+	    <p>本規約において使用する用語の定義は、次の各号に定めるところによります。<br>
+	    (1)「受講生」とは、ID・パスワードを取得し、本サービスの利用が認められた者をいいます。<br>
+	    (2)「利用者」とは、受講生および本サービスへの登録手続きを行う者をいいます。<br>
+	    (3)「当社」とは、Smart Englishをいいます。<br>
+	    (4)「本サービス」とは、当社が受講生に対して提供するサービスであり、本規約第4条に規定されたものをいいます。<br>
+	    (5)「個人情報」とは、利用者の氏名、住所等、利用者を識別し得る情報をいいます。<br>
+	    (6)「ご利用残高」とは、Smart Englishで使用できる現在の利用可能金額をいいます。<br>
+	    (7)「チャージ」とは、購入したSmart Englishに電子マネーを追加加算することをいいます。</p>
+
+	    <p>第3条(本サービスへの登録手続き)</p>
+	    <p>(1)インターネットで当社ウェブサイトに接続可能な18歳以上の個人、もしくは第21条に定める法人または個人事業主で、日本に住所を有する方は、当社所定の手続きにより、本サービスを利用することができます。<br>
+	    (2)利用者は当社ウェブサイトより、メールアドレスを登録します。当社は利用者の登録したメールアドレス(以下「登録メールアドレス」といいます。)に、申込専用サイトのアドレスを送信します。利用者は申込専用サイトに必要事項を入力することにより申込みを行います。<br>
+	    (3)当社は、当社の定める基準に従い、認証された利用者についてIDを付与し、利用者が設定したパスワードを登録します。</p>
+
+	    <p>第4条(サービスの提供)</p>
+	    <p>受講生は、本規約の規定に従い、次のサービスの提供を受けることができます。<br>
+	    (1)Smart Englishの購入<br>
+	    [a] 受講生は、次の9種類のSmart Englishを購入することができます。（　）内は、販売価格となります。<br>
+	    500円（700円）、1,000円（1,200円）、2,000円（2,200円）、3,000円（3,200円）、<br>
+	    5,000円（5,200円）、7,000円（7,280円）、10,000円（10,200円）、20,000円（20,200円）<br>
+	    30,000円（30,200円）
+	    </p>
+	    <p>※販売券種と販売価格は、販売先によって異なる場合があります。</p>
+	    <p>但し当社が指定するコンビニエンスストア設置のマルチメディアキオスク端末(以下、コンビニ端末)で購入できる券種は2,000円・3,000円・5,000円・7,000円の4券種に限ります。</p>
+
+	    <p>[b]Smart Englishは、当社が運営する専用ウェブサイトで申込み、クレジットカード、ベリトランス株式会社が提供するコンビニ収納代行サービス、および金融機関振込サービス、その他当社が指定する方法によって支払うものとします。なお、コンビニ端末を利用し、Smart Englishを購入する場合は、購入後に当社が運営する専用ウェブサイトより発行手続きを行うものとします。<br>
+	    [c]Smart Englishをクレジットカードで購入する場合は、Smart Englishが発行するクレジットカード、日本のクレジットカード会社が発行したVisaワールドワイドならびにマスターカードのマークの付いたクレジットカードにより支払うものとします。なお、利用に際しては当社所定の方法により、クレジットカード番号等を事前に登録いただく必要があります。<br>
+	    [d]Smart Englishの購入代金は、当該クレジットカードで購入する場合はカードショッピングの利用代金として請求され、受講生はこれをクレジットカード会社所定の方法で支払うものとします。また、コンビニ収納代行サービス、ならびに金融機関振込サービスを利用して購入する場合は、商品代金として、これら運営会社所定の方法で支払うものとします。コンビニ端末を利用して購入する場合、Smart Englishの購入代金は、コンビニエンスストア所定の方法で支払うものとします。<br>
+	    [e]コンビニ端末を利用して購入する場合、コンビニエンスストアのレジで購入代金を支払い後、Smart English発行コードを印字したチケットまたは通知票を発行いたします。当社ウェブサイトの受講生専用画面よりSmart English発行コードを登録すると利用可能となります。<br>
+	    [f]コンビニ収納代行サービス、ならびに金融機関振込サービスを利用して購入する場合、当社が運営する専用ウェブサイトより購入予約の手続きを行うものとします。コンビニエンスストアのレジで購入代金の支払い後、Smart Englishがご利用いただける状態となります。<br>
+	    [g]受講生は、Smart Englishの未利用を理由としてクレジットカード会社、コンビニエンスストア及び金融機関に対する上記支払を拒むことは出来ないものとします。また、その他、受講生に起因する理由でSmart Englishの返品・交換・換金はできません。また第4条第1項[e]のコンビニ端末を利用して購入し、Smart English発行手続き前においても、返品・交換・換金はできません。<br>
+	    [h]保有可能枚数は、券種を問わず残高のあるSmart English10枚までとします。なお、第4条第1項[f]に定めるコンビニ収納代行サービス、ならびに金融機関振込サービスにおける購入手続き中のSmart Englishも保有枚数としてみなします。<br>
+	    [i]当社はクレジットカード及び金融機関振込サービスでの購入代金の受領について別途領収書等の発行はいたしません。コンビニエンスストアでの購入代金の受領については、コンビニエンスストアより領収書を発行いたします。</p>
+
+	    <p>(2)Smart Englishの利用</p>
+	    <p>[a]受講生は、Visaワールドワイド加盟店との取引を決済するために、Smart Englishを本規約に従って利用することができます。<br>
+	    [b]Visaワールドワイド加盟店での利用において、受講生は、加盟店が受講生に対する利用代金権を契約会社に譲渡し、さらに契約会社がVisaワールドワイドを通じて当社に譲渡することをあらかじめ承諾するものとします。<br>
+	    [c]受講生は、Visaワールドワイド加盟店との取引決済に利用するSmart Englishの金額(以下「利用金額」といいます。)を指定して決済するものとし、当社は、当該利用金額が当該受講生のご利用残高の範囲内であることを確認した場合において、その旨Visaワールドワイド加盟店に通知し、受講生のご利用残高から利用金額分を差し引いて、ご利用残高を更新します。<br>
+	    受講生がVisaワールドワイド加盟店との外貨建てで取引をし、その決済としてSmart Englishを利用した場合、取引額の2.94%の海外取引事務手数料を当社に支払います。なお当社は当該手数料の受領について別途領収書等の発行はいたしません。この場合、当該外貨建て取引額及び海外取引事務手数料を当社所定の方法により円貨に換算した合計額を以って当該受講生の利用金額とします。なお、当社ウェブサイトの受講生専用の利用履歴画面上では、上記取引額と為替手数料の内訳は表示されず、合計額のみ表示されます。<br>
+
+	    [d]ご利用されるVisaワールドワイド加盟店又はご利用される商品等によっては、Smart Englishをご利用いただけない場合があります。この場合であっても、当社は、受講生に対し、Smart Englishの残高の返金を一切行いません。<br>
+
+	    [e]Smart Englishは使い切りであり、ご利用残高がゼロになったSmart Englishは使用できないものとします。また、ご利用残高のチャージはできませんので、受講生は新たにSmart Englishを購入します。<br>
+
+	    [f]新たにSmart Englishを購入する際、以前所有していたSmart English(以下「既存Smart English」)の残高を新しいSmart English(以下「新規Smart English」)に移行することができます。但し、既存Smart English1枚の残高を新規Smart English1枚に移行する場合に限るものとします。また移行後の上限額は10万円とし、それを超える残高移行はできないものとします。<br>
+
+	    [g]受講生は、当社ウェブサイトの受講生専用画面より、既存Smart Englishの残高を合算することができます。一度に5枚まで既存Smart English残高を合算することができ、合算後の上限額は10万円とします。<br>
+	    この場合、カード番号、カードIDおよびセキュリティコードが新たに発番されるものとし、合算後の有効期限は、合算した日より1年を経過した日を含む月の末日とします。有効期限経過後の残存する残高の取扱いについては、本規約第10条に従うものとします。<br>
+
+	    [h]第4条第2項[f]および[g]に伴う事務手数料は原則無料とします。但し、状況によって手数料をいただく場合がございます。<br>
+
+	    [i]受講生は、既存Smart Englishの利用に際し、ご利用残高を超えて利用した場合には超過額を当社に支払います。その際、状況によって当社所定の事務手数料をいただく場合がございます。<br>
+
+	    [j]当社は、受講生が最後に本サービスを利用した月から未利用のまま3ヶ月を経過した場合、未利用残高の管理対価として、翌月25日に休眠カード維持費、月額125円(消費税込)をSmart Englishの残高より引き落とします。当該Smart Englishの残高が125円未満の場合は、その残高分を引き落とし、以後引き落としは行いません。<br>
+
+	    [k]受講生が複数のSmart Englishを保有している時、受講生は保有しているSmart Englishを任意に選択して支払うことができます。<br>
+	    [l]受講生は、購入したSmart Englishのご利用残高および利用履歴を、当社ウェブサイトの受講生専用画面にて閲覧することができます。<br>
+
+	    [m]受講生は、第三者に、受講生が購入したSmart Englishを贈呈することができないものとします。<br>
+	    [n]受講生は、購入したSmart Englishに、当社ウェブサイトの受講生専用画面より個別にセキュリティロックを施し、Visaワールドワイド加盟店からの利用承認(オーソリゼーション)を停止とすることができます。但し、利用承認(オーソリゼーション)が行われない等の一部加盟店での利用については、利用停止処理後に残高が引き落とされる場合があります。<br>
+
+	    [o]当社は、Smart Englishを利用しない場合には常にセキュリティロックを施すことを推奨します。<br>
+	    [p]Smart Englishギフトを購入または譲渡された受講生は、当社ウェブサイトの受講生専用画面より当社所定の登録手続きを行うことで、Smart Englishとして利用することができます。<br>
+	    </p>
+
+	    <p>(3)受講生の登録情報の変更</p>
+
+	    <p>[a]受講生は、本サービスの認証を行う際に使用されるログインパスワードを、当社が定める基準に従ったうえで変更することができます。<br>
+	    [b]受講生は、本サービスの利用にあたってメールアドレス等の個人情報を登録した場合は、その情報を任意に変更することができます。<br>
+	    </p>
+
+	    <p>(4)その他当社が提供する各種サービス</p>
+	    <p>受講生は、当社が提供するその他のサービスを、別途当社が指定する条件に従い、利用することができます。</p>
+
+	    <p>第5条　(ID、パスワード等の管理)</p>
+	    <p>(1)受講生は、受講生に対して発行され又は認証されたID、パスワード、その他その性質上本サービスの利用にあたって当社より秘密性を有する情報として提供されたものと認められるもの全て(以下「ID等」といいます。)に関して、受講生以外の第三者に対して譲渡、売買、担保提供、名義変更、あるいは利用させてはならないものとします。<br>
+
+	    (2)受講生は、善良なる管理者の注意を以って、ID等を他人に知られないよう十分に注意を払う他、ID等の使用及び管理に関して一切の責任を持ち、ID等の利用に関してなされた受講生の全ての行為に関して一切の責任を負うものとします。<br>
+	    (3)受講生は、メールアドレスなど当社に申請した登録内容に変更があった場合、又は自己のID等が第三者に無断使用されていること、又はその恐れがあることが判明した場合、直ちに当社所定の届出を行うものとします。<br>
+	    (4)受講生は、当社が付与したIDを当社ウェブサイトの受講生専用画面より当社の定める方法で変更できるものとします。<br>
+	    </p> 
+	    <p>第6条　(ユーザーサポートの対象範囲)</p>
+
+	    <p>当社は当社の定める基準に従って本サービスにメールアドレスの登録を行った受講生に下記のサポートを行いうるものとします。</p>
+
+	    <p>(1)サービスの変更又はセキュリティに関する重大なお知らせ等がある場合に、当社より登録メールアドレス宛にその旨を通知する場合があります。<br>
+
+	    (2)受講生が紛失等の理由によりID等の再通知を当社に要請した場合に、当社は当社の定める基準に従って本人確認を行い、受講生本人であると認めた場合に限り、登録メールアドレス宛にID等を通知できるものとします。
+	    <br>(3)受講生が理由の如何を問わず、虚偽又は不正な個人情報を登録した場合は、本条に記載されたユーザーサポートを受けられない場合があります。
+	    </p>
+
+	    <p>第7条　(禁止事項)</p>
+	    <p>(1)利用者は、理由の如何を問わず、下記の行為を行ってはならないものとします。</p>
+	    <p>
+	    [a]当社指定の方法以外の方法により本サービスを利用する行為。<br>
+	    [b]当社又は第三者の特許権、商標権、著作権その他の財産的又は人格的な権利を侵害し、又は侵害するおそれのある行為。<br>
+	    [c]法令又は公序良俗に違反する目的又は当社の承諾がないにも関わらず営利目的で利用する行為。<br>
+	    [d]本サービスの利用登録の際、虚偽の情報を送信・登録する行為や同一人物による複数の利用登録をする行為。<br>
+	    [e]本サービスの利用によって取得した情報を当社の承諾がないにも関わらず営業・営利目的に利用する行為、公序良俗に反する行為又は法令に違反する行為。<br>
+	    [f]当社及び当社が提供する本サービスの他の受講生、ならびにその他の者の利益を害する行為。<br>
+	    [g]保有するSmart Englishを第三者に利用、貸与又は質入・譲渡、転売・換金等をする行為。但し、当社が認めた場合は除く。<br>
+	    [h]理由如何を問わず、他のSmart English購入者よりSmart English発行コードを受領する行為、及び受講生本人以外の者にSmart English購入に係る代金を支払わせる行為。<br>
+	    [i]Smart Englishの電子情報に係るシステムを損壊、解析又は複製する行為。<br>
+	    [j]その他当社が不適当と認めた行為。<br>
+	    </p>
+
+	    <p>(2)本サービスの内容、情報など本サービスに含まれる著作権、商標その他の知的財産等は、全て当社その他の権利者に帰属するものであり、利用者はこれらの権利を侵害し、又は侵害するおそれのある行為をしてはなりません。<br>
+	    (3)利用者が前項の規定に違反した場合、当社は当該利用者に提供する本サービスの全てを当該利用者に対して通知することなく一方的に停止することができるものとし、当社は当該利用者に対し、当社に生じた一切の損害、損失及び費用の賠償、補填を要求することができるものとし、また利用者に生じた一切の損害、損失及び費用の賠償、補填は行いません。<br>
+	    </p>
+	     
+	    <p>第8条　(サービスの中止)</p>
+	    <p>
+	    (1)当社は、システムに回復不能の障害が生じた場合、その他相当の理由がある場合には、受講生に対して、その旨を通知、あるいは当社指定のウェブサイトにその旨を告知することにより、本サービスの提供を中止することができるものとします。<br>
+	    (2)受講生は、当社のウェブサイトの保守、点検等のため、又は天災、通信回線の故障その他のやむを得ない事情により、受講生のウェブサイトが一時的に利用できなくなる場合があることを了承するものとし、本サービスが利用できなかったことにより受講生に生じた損害、損失及び費用について当社が填補する義務がないことを了承するものとします。<br>
+	    </p> 
+
+	    <p>第9条　(解約)</p>
+	    <p>
+	    (1)本サービスの解約を希望する受講生は、当社所定の方法によりSmart Englishならびに受講生登録の解約手続きを行うものとします。<br>
+	    (2)受講生は、受講生登録解約後はSmart Englishの購入はできないものとし、購入したSmart Englishのご利用残高および利用履歴を、当社ウェブサイトの受講生専用画面にて閲覧することができないものとします。<br>
+	    (3)受講生は、受講生登録解約手続きした場合、Smart Englishのご利用残高は失効いたします。この場合、解約に伴う未利用残高の払い戻しは行いません。<br>
+	    (4)本条項に従って受講生が受講生登録の解約手続きを行った場合、当社は本サービスの提供を中止し、ID等を本サービスにおいて利用不可能な状態とします。</p>
+
+
+	    <p>第10条　(失効)</p>
+	    <p>Smart Englishの有効期限はSmart English発行後1年を経過したその月末とします。その際、残存する残高の払戻し等は一切行いません。なお、Smart Englishの失効について受講生に生じた不利益および損害について、当社は一切責任を負わないものとします。</p>
+
+	    <p>第11条　(登録抹消)</p>
+
+	    <p>(1)受講生は、次のいずれかの事由が生じた場合、本サービスの利用資格を自動的に喪失するものとします。</p>
+	    <p>
+	    [a]死亡の確認、又は失踪(連絡不能)と判断された場合。<br>
+	    [b]第9条の受講生登録の解約届を提出し、当社が受理した場合。<br>
+	    </p>
+	    <p>(2)当社は、受講生が次のいずれかに該当する場合、受講生の承諾なくして一時利用停止又は利用登録を抹消できるものとします。</p>
+	    <p>[a]利用資格を喪失した場合。<br>
+	    [b]本規約のいずれかに違反した場合。<br>
+	    [c]本サービスの利用に際し必要とされる債務支払い又は義務の履行を行わなかった場合。<br>
+	    [d]ID・パスワードを誤用し5回連続してログインエラーとなった場合。<br>
+	    [e]その他本サービス利用者として当該受講生が不適当であると当社が判断した場合。<br>
+	    </p>
+	    <p>(3)受講生が本サービス利用資格を喪失、利用登録を抹消した場合、当該受講生は、本サービスを利用することができないものとします。<br>
+	    (4)受講生が本サービス利用資格の停止処分を受けた場合、当該受講生は、原則として当社が指定した期間中、本サービスを利用することができないものとし、当社はSmart Englishのご利用残高の利用を停止することができるものとします。<br>
+	    (5)当社は、本サービスの利用資格の喪失、一時利用停止、利用登録の抹消に伴う、Smart Englishのご利用残高の返還は行わないものとします。<br>
+	    (6)受講生が利用登録者資格を喪失し、その停止処分を受けた場合であっても、本規約第7条から第10条、第19条、第20条の規定は引き続き有効であるものとします。</p>
+
+	    <p>第12条　(個人情報の取り扱い)</p>
+	    <p>(1)当社は、利用者が登録した情報、本サービスの利用情報等を個人情報として厳重に管理し、次のいずれかに該当する場合の他は第三者に提供しないものとします。</p>
+	    <p>[a]あらかじめ、利用者に対して、取得方法、提供する目的、提供する個人情報の項目等を通知し、利用者の同意がある場合。<br>
+	    [b]法令等に基づく場合。<br>
+	    [c]人の生命、身体又は財産の保護のために必要がある場合であって、利用者の同意を得ることが困難である場合。<br>
+	    [d]公衆衛生の向上又は児童の健全な育成の推進のために特に必要がある場合であって、利用者の同意を得ることが困難である場合。<br>
+	    [e]国の機関若しくは地方公共団体又はその委託を受けた者が法令の定める事務を遂行することに対して協力する必要がある場合であって、利用者の同意を得ることによって当該事務の遂行に支障を及ぼすおそれがある場合。<br>
+	    </p>
+	    <p>(2)当社は、前項の個人情報を、次に記載する利用目的や顧客に有益と思われる情報提供に利用できるものとする。また、統計資料などに加工して利用できるものとします。</p>
+
+	    <p>[a]利用者の管理及び利用分析・集計のため。<br>
+	    [b]宣伝情報の配信等当社の営業・サービス案内のため。<br>
+	    [c]各種取引の申込み・問合せの確認・照会又は連絡・回答のため。<br>
+	    [d]市場調査、商品開発等のため。<br>
+	    </p>
+	    <p>(3)当社は、利用者の個人情報を預託する場合がありますが、当該個人情報を預託する会社とは機密保持契約を締結し、利用者の個人情報を漏洩しないよう適切な管理を実施します。<br>
+	    (4)利用者は、当社が保有する利用者の個人情報について、開示を請求できます。開示の結果、その情報が誤っている場合には、訂正又は削除を請求することができます。又、上記(1)及び(2)の範囲内で利用者の個人情報を利用、提供している場合であっても、中止の申し出があった場合は、それ以降の当社での利用、提供を中止する措置をとります。その際には下記までご連絡ください。<br>
+	    </p>
+	    <p>＜お問い合わせ先＞<br>
+	    〒225-0014 横浜市青葉区荏田西1-3-20<br>
+	    Smart English　Smart English専用ダイヤル<br>
+	    電話番号　045-279-1515<br>
+	    10:00～17:00 （土曜・日曜・祝日・12/30～1/3日休み）<br>
+	    </p>
+	    <p>(5)お申込み・お問い合わせの内容によって、又は必要な情報をご提供いただけない場合には、回答できかねる場合があります。また必要に応じて再度情報の提供についてご確認させていただきます。<br>
+	    (6)当社は、取得した個人情報については、漏洩、減失又はき損の防止と是正、その他個人情報の安全管理のために必要かつ適切な措置を講じます。
+	    </p>
+
+
+	    <p>第13条　(保障)</p>
+	    <p>
+	    (1)当社は、セキュリティロックしていたにもかかわらず、受講生の責任に起因しない紛失・盗難その他の事由(以下｢紛失・盗難｣といいます。)により、Smart Englishが他人に不正使用された場合において、受講生が被る損害を保障するものとします。<br>
+	    (2)保障期間はSmart English購入日又は受取日のいずれか遅い日から1年間とし、初日の午前0時から末日の午後12時に終わるものとします。<br>
+	    (3)受講生は、Smart Englishが紛失・盗難にあったことを知った時、受講生は直ちにその旨を当社へ届けるとともに、当社所定の届出書を提出するものとします。<br>
+	    (4)当社が保障する損害は、紛失・盗難の通知を当社が受理した日の60日前以降に行われた不正使用による損害とします。<br>
+	    (5)受講生が当社に損害の保障を請求する場合、受講生は、Smart Englishの紛失・盗難による損害の発生を知ったときから30日以内に被害状況等を記載した損害報告書、当社が損害の保障に必要と認める書類を当社に提出するものとします。<br>
+	    (6)当社又は当社の委託を受けた者が被害状況等の調査を行う場合、受講生はこの調査に協力するものとします。<br>(7)当社が必要な調査を終えたときは、遅延なく損害を保障するものとします。</p>
+
+	    <p>第14条　(保障されない損害)</p>
+	    <p>当社は、次のいずれかに該当する場合には保障の責を負わず、その損害の全部を受講生が負担するものとします。</p>
+	    <p>
+	    [a]受講生の故意又は重大な過失によって生じた場合。<br>
+	    [b]受講生の家族、同居人、留守人等、受講生の関係者によって使用された場合。<br>
+	    [c]他人に譲渡、貸与又は担保差入れしたSmart Englishによって生じた場合。<br>
+	    [d]受講生規約に違反している状況において紛失・盗難が生じた場合。<br>
+	    [e]戦争、地震等、著しい社会秩序の混乱の際に紛失・盗難が生じた場合。<br>
+	    [f]紛失・盗難の通知を当社が受理した日の61日以前に損害が生じた場合。<br>
+	    [g]受講生が当社の請求する書類を提出しなかったり、当社が行う被害状況の調査に協力せず、また損害防止軽減のための努力を行わなかった場合。<br>
+	    [h]ID・パスワードの入力を伴う取引で損害が生じた場合。但し、当社に登録されているID・パスワードの管理について、受講生に故意又は過失がないと当社が認めた場合はこの限りではありません。<br>
+	    [i]受講生が不正使用に伴う保障の申請に伴い、受講生が当社の指定する運転免許証等の本人確認用書類を提出しなかった場合。<br>
+	    [j]受講生が不正使用に伴う保障の申請を行った際に当社が行う本人確認において、当社が保有する受講生情報、利用情報等の情報と、受講生の提出した本人確認用書類の情報が合致しなかった場合。<br>
+	    [k]コンビニ端末を利用して購入した際に発行されるSmart English発行コードが印字されたチケットまたは通知票を紛失・盗難された場合。<br>[l]第三者が手続きしたコンビニ収納代行サービスのお支払い受付番号に対するSmart English購入代金の支払いを行ってしまった場合。<br>
+	    [m]コンビニ端末を利用して購入した際に発行されるSmart English発行コードを第三者へ譲渡した場合。<br>
+	    [n]その他、受講生が当社の指示に従わなかった場合。</p>
+
+	    <p>第15条　(賠償義務)</p>
+	    <p>
+	    利用者が本規約に違反したことにより当社に損害が生じた場合には、利用者は当該損害の賠償義務を負うものとします。</p>
+	     
+	    <p>第16条　(加盟店との取引等)</p>
+	    <p>(1)受講生とVisaワールドワイド加盟店等との取引は、全て受講生の自己責任と費用負担において行われるものであり、当社は、Visaワールドワイド加盟店等を代理、推奨等をするものではありません。また、当社は、加盟店の存続を保証するものではなく、当社と加盟店との関係は、受講生に予告なく終了することがあります。<br>
+	    (2)受講生がVisaワールドワイド加盟店等でSmart Englishを利用して商品又はサービスを購入した場合、加盟店の受講生に対する代金請求権は、本規約第4条第(2)項[ｂ]に基づき、当社が譲渡を受けるものとします。当社は、当該譲渡により譲受した受講生に対する代金請求権と、受講生が利用したSmart Englishのご利用残高とを相殺するものとし、当該相殺をもって、受講生の加盟店に対する代金債務は、受講生が利用したSmart Englishのご利用残高を限度に消滅するものとします。<br>
+	    (3)受講生とVisaワールドワイド加盟店等との取引に関するトラブル、紛争等(取扱商品の瑕疵、欠陥を含む全て)は、受講生と加盟店との間で解決するものとし、当社は受講生と加盟店との間の取引、トラブル、紛争等について一切責任を負いません。<br>
+	    (4)前項に関し、受講生と加盟店との契約が無効、取消、解除された場合であっても、当社は、受講生に対し、Smart Englishの再発行および残高の返金、既存Smart Englishへのチャージ等は一切行いません。<br>
+	    </p>
+	    <p>第17条　(通知)</p>
+	    <p>
+	    (1)利用者は、当社に登録メールアドレスを、当社又は提携会社等からの重要情報を含む事務連絡メール又は各種サービス案内やキャンペーン等の通知・情報提供に利用することについて承諾するものとします。ただし、利用者は、当社所定の届出をすることにより、事務連絡メール等の必要な通知を除き、メールによる情報提供を停止できるものとします。<br>
+
+	    (2)当社は、メールアドレスの登録を行った利用者に対する通知を、登録メールアドレス宛にメールを送信することによって行うものとし、発信時に通知の効果が生じるものとします。利用者がそのメールアドレスの登録又は変更の手続きを行わない、又は利用者の利用するメールシステムの不良等の事情によってメールが到達しなかったとしても、通知は、有効であるものとします。<br>
+
+	    (3)当社は、メールアドレスの登録を行っていない利用者に対する通知を、利用者が本サービスに認証した際のウェブ画面上に表示することによって行うものとし、掲載時に通知の効果が生じるものとします。理由の如何に関わらず利用者が本サービスへの認証を行わなかった場合でも、通知は有効であるものとします。<br>
+	    (4)当社に対する通知は、別途指定される場合を除き、当社指定のウェブサイトに記載された当社指定のメールアドレス宛に送信することによって行われるものとし、到達時に通知の効果が生じるものとします。当社は、通知の宛先を変更する場合には、当社指定のウェブサイト上で利用者に通知するものとします。<br>
+
+	    (5)当社が登録メールアドレスに対して通知や情報提供を行ったことにより、利用者、利用者とメールアドレスを共有している者、又は第三者に対して損害が発生した場合でも、当社は一切責任を負わないものとします。<br>
+
+	    (6)利用者は、メールが適切に受信できるよう、プロバイダー又は自己のメール受信機の設定等を行うものとし、当社が当該メールアドレス宛への諸通知・情報を送信したときを以って、利用者に到達したものとします。</p>
+
+	    <p>第18条　(免責)</p>
+	    <p>(1)当社は、本サービスの利用に関し、その内容、情報等の完全性、正確性、有用性その他いかなる保証も行いません。また、本サービスにおいて、当社が採用する暗号技術を含めたシステム上の安全対策等は、当社が妥当と判断する限りのものであり、その完全性、安全性等を保証するものではありません。<br>
+	    (2)当社の責任は、利用者が現実に被った通常の損害の補填に限られるものとし、特別損害、間接損害、逸失利益は補填しないものとします。<br>
+
+	    (3)利用者がID等の使用又は認証により商品・サービスを購入する場合、当該取引は利用者と加盟店との間で行われるものであって、当社はこれに関与するものではありません。当該取引に関する商品の瑕疵、不着、サービス内容の不備等の苦情並びにこれらに起因して生じた損害については、全て利用者と当該加盟店との間で解決するものとし、当社はこれについて何ら責任を負うものではありません。<br>
+	    </p>
+	     
+	    <p>第19条　(規約の告知・変更)</p>
+	    <p>(1)当社は、本規約を、当社ウェブサイト上への掲示により告知することとします。<br>
+	    (2)当社は、利用者への事前通知又は承諾なくして、当社ウェブサイト上に掲示することにより利用者に変更内容を告知し、本規約を随時変更することができるものとします。<br>
+	    (3)利用者は、本規約の変更後、本サービスを利用した時点で、変更内容を承諾したものとみなします。</p>
+
+	    <p>第20条　(本サービスの終了)</p>
+	    <p>
+	    (1)当社は、利用者に対し3ヶ月前に第17条所定の通知をすることにより、本サービスを終了することができるものとします。<br>
+	    (2)当社は、本サービスの終了に際し、利用者又は第三者に発生した一切の損害、不利益について、何ら責任を負わないものとします。
+	    </p>
+
+
+	    <p>第21条　(法人受講生)</p>
+	    (1)「法人受講生」とは、本規約および末尾の【反社会的勢力の排除について】を承認の上、法人受講生専用の申込みウェブサイトより受講生登録手続きを行ってID・パスワードを取得し、本サービスの利用が認められた法人または個人事業主をいいます。<br>
+	    (2)法人受講生の受講生登録手続きにあたっては、当該法人または当該個人事業主が運営するホームページのURL情報を登録する必要があります。<br>
+	    (3)法人受講生は、商用または社用に係る費用の決済に限り、Smart Englishを利用することができるものとします。<br>
+	    (4)法人受講生は、本サービスの認証を行う際に使用されるログインパスワードを当社所定の方法で変更することができるものとします。但し、企業名・屋号、住所、電話番号等の登録情報（以下「企業情報」といいます。）については、変更を行えないものとします。企業情報の変更が発生した場合は、新たに本サービスへの登録手続きを行うものとします。<br>
+	    </p>
+
+	    <p>第22条　(裁判管轄)</p>
+	    <p>本規約に関する一切の訴訟については、東京地方裁判所を、第一審の専属管轄裁判所とします。
+	    </p>
+
+	    <p>第23条　(準拠法)</p>
+	    <p>本規約に関する準拠法は、日本法とします。</p>
+	    <p>【相談窓口】</p>
+	    <p>(1)商品等についてのお問い合わせ、ご相談はカードをご利用された加盟店にご連絡ください。<br>
+	    (2)本規約についてのお問い合わせ、当社に対するご相談、ご意見、苦情および支払停止の抗弁については下記までご連絡ください。</p>
+	    <p>
+	    ＜お問い合わせ先＞<br>
+	    〒225-0014 横浜市青葉区荏田西1-3-20<br>　
+	    Smart English　Smart English専用ダイヤル<br>
+	    電話番号　045-279-1515<br>
+	    受付時間　10:00～17:00 （土曜・日曜・祝日・12/30～1/3日休み）
+	    </p>
+	    <br>
+	    <p>
+	    【反社会的勢力の排除について】</p>
+	    <p>(1)受講生は、受講生が現在、次のいずれにも該当しないこと、かつ将来にわたっても該当しないことを当社に確約するものとします。
+	    1.暴力団(その団体の構成員(その団体の構成団体の構成員を含む)が集団的にまたは常習的に暴力的不法行為等を行うことを助長するおそれがある団体)。<br>
+	    2.暴力団員(暴力団の構成員)。<br>
+	    3.暴力団準構成員(暴力団員以外の暴力団と関係を有する者であって、暴力団の威力を背景に暴力的不法行為等を行うおそれがある者、または暴力団もしくは暴力団員に対し資金、武器等の供給を行うなど暴力団の維持もしくは運営に協力し、もしくは関与する者)。<br>
+	    4.暴力団関係企業(暴力団員が実質的にその経営に関与している企業、準構成員もしくは元暴力団員が経営する企業で暴力団に資金提供を行うなど暴力団の維持もしくは運営に積極的に協力しもしくは関与する企業または業務の遂行等において積極的に暴力団を利用し暴力団の維持もしくは運営に協力している企業)。<br>
+	    5.総会屋等(総会屋、会社ゴロ等企業等を対象に不正な利益を求めて暴力的不法行為等を行うおそれがあり、市民生活の安全に脅威を与える者)。<br>
+	    6.社会運動等標ぼうゴロ(社会運動もしくは政治活動を仮装し、または標ぼうして、不正な利益を求めて暴力的不法行為等を行うおそれがあり、市民社会の安全に脅威を与える者)<br>
+	    7.特殊知能暴力集団等(前各号に掲げる者以外の、暴力団との関係を背景に、その威力を用い、または暴力団との資金的繋がりを有し、構造的な不正の中核となっている集団または個人)。<br>
+	    8.その他前各号に準ずる者。<br>
+	    </p>
+	    <p>(2)受講生は、自らまたは第三者を利用して次のいずれかに該当する行為を行わないことを当社に確約するものとします。</p>
+	    <p>1.暴力的な要求行為。<br>
+	    2.法的な責任を超えた不当な要求行為。<br>
+	    3.当社との取引に関して脅迫的な言動をし、もしくは暴力を用いる行為。<br>
+	    4.風説を流布し偽計を用いもしくは威力を用いて当社の信用を毀損し、または当社の業務を妨害する行為。<br>
+	    5.その他前各号に準ずる行為。<br>
+	    </p>
+	    <p>(3)受講生が(1)に該当し、もしくは(2)に該当する行為をし、または(1)に基づく確約に関して虚偽の申告をしたことが判明した場合には、当社は受講生に通知することなく本サービスの利用登録を抹消できるものとします。<br>
+	    (4)(3)により受講生が本サービスの利用登録を抹消された場合でも、当社は、Smart Englishに係る残高の返金を行わないものとします。</p>
+
+	     2015年4月2日改定<br>
+	  </div>
+</div>
+
+
+</div>
+
+
+<script>
+  // This is called with the results from from FB.getLoginStatus().
+  function statusChangeCallback(response) {
+    // The response object is returned with a status field that lets the
+    // app know the current login status of the person.
+    // Full docs on the response object can be found in the documentation
+    // for FB.getLoginStatus().
+    if (response.status === 'connected') {
+      // Logged into your app and Facebook.
+      location_facebook_api();
+    } else if (response.status === 'not_authorized') {
+      // The person is logged into Facebook, but not your app.
+      document.getElementById('facebookBtn').innerHTML = "<img src='/img/icon/icon_facebook.png' style='width:24px;height:24px;'/> Facebookに受講生登録";
+    } else {
+      // The person is not logged into Facebook, so we're not sure if
+      // they are logged into this app or not.
+      document.getElementById('facebookBtn').innerHTML = "<img src='/img/icon/icon_facebook.png' style='width:24px;height:24px;'/> Facebookに受講生登録";
+    }
+  }
+
+  // This function is called when someone finishes with the Login
+  // Button.  See the onlogin handler attached to it in the sample
+  // code below.
+  function checkLoginState() {
+    FB.getLoginStatus(function(response) {
+      statusChangeCallback(response);
+    });
+  }
+
+
+  function location_facebook_api() {
+    FB.api('/me', function(response) {
+    	FB_user['id']=response['id'];
+    	FB_user['name']=response['name'];
+    	getpicture_facebook();
+    });
+  }
+  function getpicture_facebook(){
+    FB.api('/me/picture', function(response) {
+    	FB_user['picture']=response['data']['url'];
+      	document.getElementById('facebookBtn').innerHTML =
+        "<img src='/img/icon/icon_facebook.png' style='width:24px;height:24px;'/> <img src='"+response['data']['url']+"' style='width:24px;height:24px;'/> " + FB_user['name'];
+    });
+  }
+  function joinin_facebook(){
+  	if(FB_user['id']!=''){
+		$.ajax({
+			type: 'POST',
+			url: '/user/api/exists_check_sns_user',
+			data: {
+				sns:'facebook',
+				id:FB_user['id'],
+				name:FB_user['name'],
+				picture:FB_user['picture'],
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				data=response['return'];
+//				console.log(data);
+				if(data=='not_exists'){
+					if(confirm("<?php echo $this->translate('利用規約に同意しますか？')?>")){
+						joinstart_sns('facebook');
+					}
+				}else{
+					alert('<?php echo $this->translate("既にFacebookで登録しました。")?>');
+				}
+			},
+		});
+  	}
+  }
+
+
+
+	function twitter_login(){
+		var wf=window.open("/js/twitterlogin/?e=oauth_authorize_flow&signin=signin","twitterlogin","width=650,height=500");
+	}
+
+  function twitter_auth_ok(){
+  	if(TW_user['id']!=''){
+		$.ajax({
+			type: 'POST',
+			url: '/user/api/exists_check_sns_user',
+			data: {
+				sns:'twitter',
+				id:TW_user['id'],
+				name:TW_user['name'],
+				picture:TW_user['picture'],
+				token:TW_user['token'],
+				secret_token:TW_user['secret_token'],
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				data=response['return'];
+				if(data=='not_exists'){
+					if(confirm("<?php echo $this->translate('利用規約に同意しますか？')?>")){
+						joinstart_sns('twitter');
+					}
+				}else{
+					alert('<?php echo $this->translate("既にTwitterで登録しました。")?>');
+				}
+			},
+		});
+  	}
+  }
+
+
+
+
+	function instagram_login(){
+		var wf=window.open("/js/instagramlogin/index.php","twitterlogin","width=650,height=500");
+	}
+	function instagram_auth_ok(){
+		if(IN_user['id']!=''){
+			$.ajax({
+				type: 'POST',
+				url: '/user/api/exists_check_sns_user',
+				data: {
+					sns:'instagram',
+					id:IN_user['id'],
+					name:IN_user['name'],
+					picture:IN_user['picture'],
+					token:IN_user['token'],
+				},
+				dataType:"JSON",
+				error: function(){
+				},
+				success: function(response){
+					data=response['return'];
+					if(data=='not_exists'){
+						if(confirm("<?php echo $this->translate('利用規約に同意しますか？')?>")){
+							joinstart_sns('instagram');
+						}
+					}else{
+						alert('<?php echo $this->translate("既にInstagramで登録しました。")?>');
+					}
+				},
+			});
+		}
+	}
+
+
+
+
+
+
+  function joinstart_sns(sns_type){
+  	switch(sns_type){
+  		case"facebook":var userinfo=FB_user;break;
+  		case"twitter":var userinfo=TW_user;break;
+  		case"instagram":var userinfo=IN_user;break;
+  		case"google":var userinfo=GO_user;break;
+  	}
+	$.ajax({
+		type: 'POST',
+		url: '/user/api/joinstart_sns_user',
+		data: {
+			sns:sns_type,
+			id:userinfo['id'],
+			name:userinfo['name'],
+			picture:userinfo['picture'],
+			token:userinfo['token'],
+			secret_token:userinfo['secret_token'],
+		},
+		dataType:"JSON",
+		error: function(){
+		},
+		success: function(response){
+			data=response['return'];
+//			console.log(data);
+			if(data=='ok'){
+				location.href='/user/signinsuccess';
+			}else{
+			}
+		},
+	});
+  }
+
+
+
+	function render() {
+		gapi.signin.render('googleSigninButton', {
+			'callback': 'loginFinishedCallback',
+			'clientid': '191765261650-mq2qsa4ha3s7i10q3p8l2h6qirkab2fc.apps.googleusercontent.com',
+			'cookiepolicy': 'single_host_origin',
+			'requestvisibleactions': 'http://schemas.google.com/AddActivity',
+			'scope': 'https://www.googleapis.com/auth/plus.login'
+		});
+
+
+	}
+	function loginFinishedCallback(authResult) {
+		if (authResult) {
+			if (authResult['error'] == undefined){
+				gapi.auth.setToken(authResult);
+				GO_user['token']=authResult['access_token'];
+				GO_user['secret_token']=authResult['id_token'];
+				gapi.client.load('oauth2', 'v2', function() {
+					var request = gapi.client.oauth2.userinfo.get();
+					request.execute(loadGoogleAccount);
+				});
+			} else {
+				$('#googleLoading').html("Sign In with Google");
+			}
+		} else {
+//			console.log('Empty authResult');
+		}
+	}
+	function loadGoogleAccount(obj){
+		GO_user['id']=obj['id'];
+		GO_user['name']=obj['name'];
+		GO_user['picture']=obj['picture'];
+		$('#googleLoading').html("Sign In with ");
+		document.getElementById("googleLoginID").innerHTML="<img src='"+GO_user['picture']+"' style='width:24px;height:24px;'/> "+GO_user['name'];
+		$("#googleSigninButton").off("click").click(function() { google_auth_ok('google'); return false; });
+	}
+
+	function google_auth_ok(){
+		if(GO_user['id']!=''){
+			$.ajax({
+				type: 'POST',
+				url: '/user/api/exists_check_sns_user',
+				data: {
+					sns:'google',
+					id:GO_user['id'],
+					name:GO_user['name'],
+					picture:GO_user['picture'],
+					token:GO_user['token'],
+				},
+				dataType:"JSON",
+				error: function(){
+				},
+				success: function(response){
+					data=response['return'];
+					if(data=='not_exists'){
+						if(confirm("<?php echo $this->translate('利用規約に同意しますか？')?>")){
+							joinstart_sns('google');
+						}
+					}else{
+						alert('<?php echo $this->translate("既にGoogleで登録しました。")?>');
+					}
+				},
+			});
+		}
+	}
+
+$(document).ready(function(){
+  window.fbAsyncInit = function() {
+    FB.init({
+      appId      : '129943640687295',
+    cookie     : true,  // enable cookies to allow the server to access 
+      xfbml      : true,
+      version    : 'v2.4'
+    });
+
+  FB.getLoginStatus(function(response) {
+    statusChangeCallback(response);
+  });
+
+  };
+
+  (function(d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id;
+    js.src = "//connect.facebook.net/en_US/sdk.js";
+    fjs.parentNode.insertBefore(js, fjs);
+  }(document, 'script', 'facebook-jssdk'));
+
+
+	(function() {
+		var po = document.createElement('script');
+		po.type = 'text/javascript'; po.async = true;
+		po.src = 'https://apis.google.com/js/client:plusone.js?onload=render';
+		var s = document.getElementsByTagName('script')[0];
+		s.parentNode.insertBefore(po, s);
+	})();
+});
+
+</script>
+
+
+
+<script type='text/javascript'>
+function chk_email(ids){
+	$("#email_icon").show();
+	if(!ids.value.match(/.+@.+\..+/)){
+		document.getElementById("email_status").innerHTML="(error)";
+		$(ids).parent().parent().removeClass('has-normal').removeClass('has-success').addClass('has-error');
+		$('#email_icon_span').removeClass("glyphicon-ok").addClass("glyphicon-remove");
+	}else{
+		$.ajax({
+			type: 'POST',
+			url: '/user/api/exists_check_user',
+			data: {
+				email:$('#email').val(),
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				data=response['return'];
+				if(data=='not_exists'){
+					$(ids).parent().parent().removeClass('has-normal').removeClass('has-error').addClass('has-success');
+					document.getElementById("email_status").innerHTML="(success)";
+					$('#email_icon_span').removeClass("glyphicon-remove").addClass("glyphicon-ok");
+				}else{
+					alert("<?php echo $this->translate('使用しているメールです。\\n\\n他のメールアドレスを入力してください。')?>");
+					document.getElementById("email_status").innerHTML="(error)";
+					$(ids).parent().parent().removeClass('has-normal').removeClass('has-success').addClass('has-error');
+					$('#email_icon_span').removeClass("glyphicon-ok").addClass("glyphicon-remove");
+					$('#email').focus();
+				}
+			},
+		});
+
+	}
+}
+function chk_email_confirm(ids){
+	$("#email_confirm_icon").show();
+	if($('#email').val()!=$('#email_confirm').val()){
+		document.getElementById("email_confirm_status").innerHTML="(error)";
+		$(ids).parent().parent().removeClass('has-normal').removeClass('has-success').addClass('has-error');
+		$('#email_confirm_icon_span').removeClass("glyphicon-ok").addClass("glyphicon-remove");
+	}else{
+		$(ids).parent().parent().removeClass('has-normal').removeClass('has-error').addClass('has-success');
+		document.getElementById("email_confirm_status").innerHTML="(success)";
+		$('#email_confirm_icon_span').removeClass("glyphicon-remove").addClass("glyphicon-ok");
+	}
+}
+
+function chk_form(f){
+	if($('#email_status').html()!="(success)"){
+		alert('<?php echo $this->translate("メールを確認してください。")?>');
+		$('#email').focus();
+		return false;
+	}
+	if($('#email_confirm_status').html()!="(success)"){
+		alert('<?php echo $this->translate("メールをもう一度正確に入力してください。")?>');
+		$('#email_confirm').focus();
+		return false;
+	}
+	if(document.getElementById("agree_check").checked==false){
+		alert('個人情報保護方針と利用規約に同意してください');
+		document.getElementById("agree_check").focus();
+		return false;
+	}
+	if(confirm("<?php echo $this->translate('今入力したメールアドレスに、本登録用のリンクを送信しました。\\nメールボックスを開いてリンクをクリックして登録を続行してください。')?>")){
+		f.submit();
+	}
+}
+
+function change_user_type(v){
+	if(v=='email'){
+		document.getElementById('email_joinin').style.display='block';
+		document.getElementById('sns_joinin').style.display='none';
+	}else{
+		document.getElementById('email_joinin').style.display='none';
+		document.getElementById('sns_joinin').style.display='block';
+	}
+}
+
+$(document).ready(function(){
+	<?php if($_GET['act']=='sns'):?>
+		$('#account_type_sns').attr('checked',true);
+		change_user_type('sns');
+	<?php else:?>
+		change_user_type('email');
+	<?php endif?>
+});
+
+</script>

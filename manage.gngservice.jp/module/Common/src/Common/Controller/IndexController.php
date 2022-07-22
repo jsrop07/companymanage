@@ -1,0 +1,37 @@
+<?php
+namespace Common\Controller;
+
+use Zend\Mvc\Controller\AbstractActionController;
+use Zend\View\Model\ViewModel;
+use Zend\View\Model\JsonModel;
+use Zend\Session\Container;
+
+class IndexController extends AbstractActionController
+{
+
+	public function loginCheck(){
+		if($_SESSION['userInfo']['user_email']==''){
+			$this->redirect()->toUrl("/user/loginstart?rurl=".$_SERVER['REQUEST_URI']);
+		}
+	}
+
+	public function indexAction()
+	{
+		$this->loginCheck();
+		$vm=new ViewModel();
+		$this->redirect()->toUrl("/system/log");
+		return $vm;
+	}
+
+
+
+    public function livechkAction(){
+//        header("Access-Control-Allow-Origin: *");
+        $vm=new JsonModel();
+		$Table=$this->getServiceLocator()->get('CommonTable');
+        $vm->return=$Table->getServerStatus();
+        $vm->webreturn=true;
+        return $vm;
+    }
+
+}

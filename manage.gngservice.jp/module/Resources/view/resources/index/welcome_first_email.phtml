@@ -1,0 +1,28 @@
+<html>
+<head>
+	<style type='text/css'>
+	body,p,div,span,li {
+	    font-family: 'メイリオ',Meiryo,'ヒラギノ角ゴ Pro W3','Hiragino Kaku Gothic Pro','ＭＳ Ｐゴシック',sans-serif;
+	    color:black;
+	}
+	a,a:hover{color:black;}
+	</style>
+</head>
+<body>
+	<h2><?php echo $this->translate("アカウントが登録されました！")?></h2>
+	<div style='padding:20px;border:1px solid #dddddd;font-size:10pt;'>
+		<br/>以下のIDとパスワードでログインしてください。
+		<br/>ログイン後、パスワードを変更してください。
+		<br/>自分の目標と今から勉強した方法も登録してください。
+		<br/><br/>受講生番号 : <b><?php echo $this->posts['tel']?></b>
+		<br/>パスワード : <b><?php echo $this->posts['password']?></b>
+		<br/>
+		<br/><?php echo $this->translate("以下のリンクをクリックして、パスワードを変えてください。")?>
+		<br/><br/>
+		<a style='font-weight:bold;' href='https://user.kr21.jp/smart-english/user/myinfo'>https://user.kr21.jp/smart-english/user/myinfo</a>
+		<br/>
+	</div>
+
+
+</body>
+</html>

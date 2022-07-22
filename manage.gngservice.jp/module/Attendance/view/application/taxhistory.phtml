@@ -1,0 +1,85 @@
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
+
+
+<h1 style='float:left;'>「<?php echo $this->data['employeename']?>」 様の源泉徴収票発行履歴</h1>
+<p class='clearfix'></p>
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">各種申請管理</li>
+    <li class="breadcrumb-item"><a href='/application/job'>源泉徴収票発行管理</a></li>
+    <li class="breadcrumb-item"><?php echo $this->data['employeename']?></li>
+    <li class="breadcrumb-item">源泉徴収票発行履歴</li>
+  </ol>
+</nav>
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+    h2{font-size:14pt;margin-top:10px;}
+</style>
+<style type='text/css'>
+	.employee_insert .row{border-bottom:1px dotted #aaaaaa;padding-top:5px;padding-bottom:5px;margin-bottom:0;}
+	.employee_insert .col-sm-2{border-right:1px solid #aaaaaa;padding-top:3px;}
+	.form-group.row{border-bottom:1px solid #eeeeee;padding-top:0px;padding-bottom:10px;}
+	.red{color:red;}
+	.error_text{color:red;padding:0;margin:0;}
+</style>
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/application/jobinsert?idx=<?php echo $this->idx?>' id='employee_form' onsubmit='chk_employee_form(this);return false;'>
+<div class='card employee_insert'>
+	<div class='card-header'>申請情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class=''>■</span> 登録日</label>
+			<div class='col-sm-9'>
+				<?php echo $this->data['wdate']?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class=''>■</span> 備考</label>
+			<div class='col-sm-9'>
+				<?php echo $this->data['comment']?>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='card employee_insert' style='margin-top:20px;'>
+	<div class='card-header'>発行履歴</div>
+	<div class='card-body' style='padding:0;'>
+		<table class='table table-hover tbl-small-fonts table-sm'>
+			<tr>
+				<th>No.</th>
+				<th>発行日</th>
+				<th>発行者</th>
+				<th>備考</th>
+				<th>ダウンロード</th>
+			</tr>
+			<?php foreach($this->history as $h):
+				if($h['paid_status']==3):
+					$nii++;
+				?>
+				<tr>
+					<td><?php echo $nii;?></td>
+					<td><?php echo $h['paid_date']?></td>
+					<td><?php echo $h['executer_name']?></td>
+					<td><?php echo $h['paid_comment']?></td>
+					<td><?php if($h['download_lasttime']==''){ echo "<span style='color:#bbbbbb;'>未ダウンロード</span>"; }else{ echo $h['download_lasttime']?><?php if($h['download_cnt']>1){ echo "(".$h['download_cnt']."回)";}}?></td>
+				</tr>
+			<?php
+				endif;
+			endforeach?>
+		</table>
+	</div>
+</div>
+
+
+<div class='text-center' style='margin-top:20px;'>
+	<button class='btn btn-danger' onclick='history.go(-1);return false;'>戻る</button>
+</div>
+
+</form>
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

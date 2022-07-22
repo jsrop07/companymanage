@@ -1,0 +1,214 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1><?php if($this->data['project_name']==''):?> 受発注登録<?php else:?><?php echo $this->data['project_name']?> 修正<?php endif?></h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">受発注管理</li>
+    <li class="breadcrumb-item"><a href='/order/contract'>受発注一覧</a></li>
+    <?php if($this->data['project_name']!=''):?>
+	    <li class="breadcrumb-item active"><?php echo $this->data['project_name']?></li>
+	<?php endif?>
+    <li class="breadcrumb-item active"><?php if($this->data['project_idx']==''):?>受発注登録<?php else:?>修正<?php endif?></li>
+
+		
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+
+.form-control::-webkit-input-placeholder { color: #bbbbbb; }  /* WebKit, Blink, Edge */
+.form-control:-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 4 to 18 */
+.form-control::-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 19+ */
+.form-control:-ms-input-placeholder { color: #bbbbbb; }  /* Internet Explorer 10-11 */
+.form-control::-ms-input-placeholder { color: #bbbbbb; }  /* Microsoft Edge */
+
+dl{margin-bottom:0;padding-bottom:0;}
+.none_border{padding-bottom:0 !important;margin-bottom:0 !important;border:0 !important;}
+
+.defaultInfo{display:none;}
+</style>
+
+<script type='text/javascript'>
+	function chk_form(f){
+		if(f.project_idx.value.length==0){
+			alert("プロジェクトを選択してください。");
+//			f.client_idx.focus();
+			return false;
+		}
+		if(confirm("登録します。よろしいですか？")){
+			f.submit();
+		}
+	}
+</script>
+
+<form method='post' onsubmit='chk_form(this);return false;'>
+<input type='hidden' name='idx' value='<?php echo $this->data['idx']?>'/>
+<input type='hidden' name='project_action' value='new'/>
+	<div class='card' style='margin-top:10px;'>
+		<div class='card-header'>
+			<div class='float-left'>基本情報</div>
+			<div class='float-right'>
+			</div>
+			<p class='clearfix'></p>
+		</div>
+		<div class='card-body'>
+			<dl class="row">
+				<dt class="col-sm-3 none_border">プロジェクト選択</dt>
+				<dd class="col-sm-9 none_border">
+					<input type='hidden' id='project_idx' name='project_idx' value='<?php echo $this->data['project_idx']?>'/>
+					<input type='text' class='form-control' id='project_name' name='project_name' value='<?php echo $this->data['client_name']?>' placeholder='プロジェクトを選択してください。' onclick="$('#corpSelecter').modal('show')" style='width:300px;display:inline-block;'/>
+					<button class='btn btn-danger' onclick="$('#corpSelecter').modal('show');return false;">検索</button>
+				</dd>
+			</dl>
+		</div>
+	</div>
+
+	<p style='text-align:center;margin-top:20px;'>
+		<?php if($this->data['idx']!=''):?>
+			<button onclick='save_edit();return false;' class='btn btn-danger'>修正完了</button>
+		<?php else:?>
+			<button onclick='save_new();return false;' class='btn btn-danger'>登録完了</button>
+		<?php endif?>
+		<button class='btn btn-secondary' onclick='history.go(-1);return false;'>戻る</button>
+		<a href='/order/contract' class='btn btn-secondary'>リストへ</a>
+	</p>
+
+</form>
+
+<script type='text/javascript'>
+	function save_new(){
+		var fs=document.getElementsByTagName("form");
+		f=fs[1];
+		f.project_action.value='new';
+		chk_form(f);
+	}
+	function save_edit(){
+		var fs=document.getElementsByTagName("form");
+		f=fs[1];
+		f.project_action.value='edit';
+		chk_form(f);
+	}
+
+	function corpmembermodalopen(){
+		if($('#client_idx').val()==''){
+			alert('パートナーを選択した上担当者を選択してください。');
+			$('#client_name').focus();
+			return false;
+		}else{
+			$('#corpMemberSelecter').modal('show');		
+		}
+	}
+
+	function open_lines(ids){
+		now_trs=ids.parentNode.parentNode;
+		all_trs=now_trs.parentNode.getElementsByTagName("tr");
+		for(var i=0;i<all_trs.length;i++){
+			if(all_trs[i]==now_trs){
+				all_trs[i+1].style.display='';
+				ids.style.display='none';
+			}
+		}
+	}
+</script>
+
+<div class="modal fade" id="corpSelecter" tabindex="-1" role="dialog" aria-labelledby="bankSelecter" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">プロジェクト検索</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+		<div id="bankSelectCase" class="carousel slide" data-ride="carousel">
+			<div class="carousel-inner">
+				<div class="carousel-item active">
+			        受発注を登録するプロジェクト名を入力して下さい。
+			        <p><input type='text' class='form-control' id='findBankNameInput' onkeyup='findCorpName(this.value);fixCorpCode();' onchange='fixCorpCode();'/></p>
+			        下から選択してください。
+			        <select size='8' class='form-control' id='CorpNameBox' onchange='fixCorpCode();' ondblclick='change_next_page();' onkeyup='if(event.keyCode==13){gotoNextIfCan();}return false;'></select>
+				</div>
+			</div>
+		</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" onclick='change_next_page();' id='corp_code_selected' class="btn btn-danger disabled" disabled='disabled'>選択完了</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script type='text/javascript'>
+	var corps=new Array();
+	var members=new Array();
+
+	$('#corpSelecter').on('show.bs.modal', function () {
+		$('#findBankNameInput').val('');
+		$('#BankNameBox').html('');
+		$('#findBankBranchNameInput').val('');
+		$('#BankBranchNameBox').html('');
+		findCorpName('');
+	});
+	$('#corpSelecter').on('shown.bs.modal', function () {
+		$('#findBankNameInput').focus();
+	});
+
+	function change_next_page(){
+		sv=document.getElementById("CorpNameBox")[document.getElementById("CorpNameBox").selectedIndex].value;
+
+		document.getElementById("project_idx").value=corps[sv]['idx'];
+		document.getElementById("project_name").value=corps[sv]['project_name'];
+
+		$('#corpSelecter').modal('hide');
+	}
+
+
+	function findCorpName(val){
+		$.ajax({
+			type: 'POST',
+			url: '/order/api/base_project_selecter',
+			data: {
+				corpname:val,
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				data=response['return'];
+				selectoptions='';
+				for(var i=0;i<data.length;i++){
+					corps[i]=data[i];
+					selectoptionsmake="<option value='"+i+"'";
+					if(i==0){
+						selectoptionsmake+=" selected='selected'";
+					}
+					selectoptionsmake+=">"+data[i]['project_name']+"</option>";
+					selectoptions=selectoptions+selectoptionsmake;
+				}
+				document.getElementById("CorpNameBox").innerHTML=selectoptions;
+				fixCorpCode();
+			},
+		});
+	}
+
+
+
+	function fixCorpCode(){
+		if(document.getElementById("CorpNameBox").value.length!=0){
+			$('#corp_code_selected').removeClass("disabled");
+			document.getElementById("corp_code_selected").disabled=false;
+		}else{
+			$('#corp_code_selected').addClass("disabled");
+			document.getElementById("corp_code_selected").disabled=true;
+		}
+	}
+
+</script>
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

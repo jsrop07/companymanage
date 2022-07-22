@@ -1,0 +1,730 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/resources.phtml';?>
+<h1><?php echo $this->data['data1']['employee_name_kanji_1']?> <?php echo $this->data['data1']['employee_name_kanji_2']?>（<?php echo $this->data['data1']['employee_name_kana_1']?> <?php echo $this->data['data1']['employee_name_kana_2']?>）
+</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">人事・考課管理</li>
+    <li class="breadcrumb-item"><a href='/resources/employee'>社員一覧</a></li>
+    <li class="breadcrumb-item active"><a href='/resources/employeeview?idx=<?php echo $this->data['data1']['employee_idx']?>'><?php echo $this->data['data1']['employee_name_kanji_1']?> <?php echo $this->data['data1']['employee_name_kanji_2']?></a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.employee_insert .row{border-bottom:1px dotted #aaaaaa;padding-top:5px;padding-bottom:5px;margin-bottom:0;}
+	.employee_insert .col-sm-2{border-right:1px solid #aaaaaa;padding-top:3px;}
+	.red{color:red;}
+	.error_active{border-color:red;background-color:#ef9a9a;}
+	.error_text{color:red;padding:0;margin:0;}
+</style>
+<script type='text/javascript'>
+
+</script>
+
+<form style='padding-top:0;padding-bottom:0;' method='post' enctype='multipart/form-data' action='/resources/employeewrite_2step' id='employee_form' onsubmit=''>
+	<input type='hidden' name='employee_idx' value='<?php echo $this->data['data1']['employee_idx']?>'/>
+	<input type='hidden' name='employee_type' value=''/>
+	<input type='hidden' name='work_status' value=''/>
+	<div style='float:left;width:18%;position:relative;min-height:200px;'>
+		<?php if(is_file($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$this->data['data1']['employee_idx'])):?>
+			<img src='/member_face/<?php echo $this->data['data1']['employee_idx']?>' style='width:100%;'/>
+		<?php else:?>
+			<img src='/img/user_profile.png' style='width:100%;'/>
+		<?php endif?>
+		<div style='text-align:center'><button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button></div>
+	</div>
+<div class='card employee_insert' style='float:right;width:81%;'>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<?php if($this->data['data1']['employee_type']!='5' && $this->data['data1']['employee_type']!='4'):?>
+			<div class='form-group row'>
+				<label class='col-sm-3'>社員番号</label>
+				<div class='col-sm-9'>
+					<?php if($this->data['data1']['employee_no']!=''):?>
+						<?php echo $this->data['data1']['employee_no']?>
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未発行</span>
+					<?php endif?>
+				</div>
+			</div>
+		<?php endif?>
+		<div class='form-group row'>
+			<label class='col-sm-3'>氏名</label>
+			<div class='col-sm-9'>
+				<?php echo $this->data['data1']['employee_name_kanji_1']?> <?php echo $this->data['data1']['employee_name_kanji_2']?>
+				（
+				<?php echo $this->data['data1']['employee_name_kana_1']?> <?php echo $this->data['data1']['employee_name_kana_2']?>,
+				<?php echo $this->data['data1']['employee_name_eng_1']?> <?php echo $this->data['data1']['employee_name_eng_2']?>
+				）<?php echo $this->data['position_name']?>  <?php echo $this->data['position_addname']?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>社員区分</label>
+			<div class='col-sm-9'>
+				<a href='#none' onclick="$('#drawmodal').modal('show');" class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+				<?php switch($this->data['data1']['employee_type']){
+					case "1": echo "正社員"; break;
+					case "2": echo "契約社員"; break;
+					case "3": echo "アルバイト"; break;
+					case "4": echo "その他"; break;
+					case "5": echo "個人事業主"; break;
+				}
+			?> ( <?php switch($this->data['data1']['work_status']){
+					case "0": echo "在職中"; break;
+					case "1": echo "休職申出中"; break;
+					case "2": echo "休職中"; break;
+					case "3": echo "退職申出中"; break;
+					case "4": echo "退職"; break;
+				}?> )
+			</div>
+		</div>
+
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'>役職</label>
+			<div class='col-sm-9'>
+				<a href='/resources/employeewrite3step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+				<?php echo str_replace("役員 ","",$this->data['depart_name'])?> 
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<p class='clearfix'></p>
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>基本情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<?php if($this->data['data1']['employee_type']=='1'):?>
+				<label class='col-sm-3'>入社日</label>
+				<div class='col-sm-9'>
+					<?php if($this->data['data1']['hire_date']!=''):?>
+						<?php 
+							$sp1=substr($this->data['data1']['hire_date'],0,4);
+							$sp2=substr($this->data['data1']['hire_date'],4,2);
+							$sp3=substr($this->data['data1']['hire_date'],-2,2);
+							echo $sp1."年 ".$sp2."月 ".$sp3."日";
+						?>
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未登録</span>
+					<?php endif?>
+				</div>
+			<?php else:?>
+				<label class='col-sm-3'>雇用期間</label>
+				<div class='col-sm-9'>
+					<?php if($this->data['data1']['hire_start_date']!=''):?>
+						<?php 
+							$sp1=substr($this->data['data1']['hire_start_date'],0,4);
+							$sp2=substr($this->data['data1']['hire_start_date'],4,2);
+							$sp3=substr($this->data['data1']['hire_start_date'],-2,2);
+							echo $sp1."年 ".$sp2."月 ".$sp3."日";
+						?> ~　<?php 
+							$sp1=substr($this->data['data1']['hire_end_date'],0,4);
+							$sp2=substr($this->data['data1']['hire_end_date'],4,2);
+							$sp3=substr($this->data['data1']['hire_end_date'],-2,2);
+							echo $sp1."年 ".$sp2."月 ".$sp3."日";
+						?> 
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未登録</span>
+					<?php endif?>
+				</div>
+			<?php endif?>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>性別</label>
+			<div class='col-sm-9'>
+				<?php switch($this->data['data2']['gender']){
+					case "1": echo "男"; break;
+					case "2": echo "女"; break;
+				}
+				?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>生年月日</label>
+			<div class='col-sm-9'>
+				<?php if($this->data['data2']['birthday']!=''):?>
+					<?php 
+						$sp1=substr($this->data['data2']['birthday'],0,4);
+						$sp2=substr($this->data['data2']['birthday'],4,2);
+						$sp3=substr($this->data['data2']['birthday'],-2,2);
+						echo $sp1."年 ".$sp2."月 ".$sp3."日";
+					?>
+				<?php else:?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php endif?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>マイナンバー</label>
+			<div class='col-sm-9'>
+				<?php if($this->data['data3']['my_number']!=''){
+					echo substr($this->data['data3']['my_number'],0,4)."-";
+					echo substr($this->data['data3']['my_number'],4,4)."-";
+					echo substr($this->data['data3']['my_number'],-4,4);
+				}else{
+					echo "<span style='color:#aaaaaa;'>未登録</span>";
+				}
+				?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>連絡先</label>
+			<div class='col-sm-9'>
+				<?php if($this->data['data2']['tel_1']!=''):?>
+					<?php echo $this->data['data2']['tel_1']?>-<?php echo $this->data['data2']['tel_2']?>-<?php echo $this->data['data2']['tel_3']?>
+				<?php else:?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php endif?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>住所</label>
+			<div class='col-sm-9'>
+				<?php if($this->data['data2']['postal_code']!=''){
+					echo "〒".substr($this->data['data2']['postal_code'],0,3)."-";
+					echo substr($this->data['data2']['postal_code'],-4,4)." ";
+					echo $this->data['data2']['address_1']." ";
+					echo $this->data['data2']['address_2'];
+				}else{
+					echo "<span style='color:#aaaaaa;'>未登録</span>";
+				}?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>メールアドレス</label>
+			<div class='col-sm-9'>
+				<?php echo $this->data['data1']['company_mail']?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>最寄り駅</label>
+			<div class='col-sm-9'>
+				<?php if($this->data['data2']['near_station']!=''):?>
+					<?php echo $this->data['data2']['near_station']?>
+				<?php else:?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php endif?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>配偶者</label>
+			<div class='col-sm-9'>
+				<?php if($this->data['data2']['married']!='' && $this->data['data2']['married']!='0'):?>
+					<?php switch($this->data['data2']['married']){
+						case "1": echo "有"; break;
+						case "2": echo "無"; break;
+						default : echo $this->data['data2']['married']; break;
+					}?>
+				<?php else:?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php endif?>
+			</div>
+		</div>
+
+		<div class='form-group row'>
+			<label class='col-sm-3'>承認者情報</label>
+			<div class='col-sm-9'>
+				<a href='/resources/employeewrite4step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+				<?php foreach($this->data['mid_consent'] as $pj):?>
+					<a href='/resources/employeeview?idx=<?php echo $pj['employee_idx']?>' target='_blank'><?php echo $pj['name']?></a> (中間承認者) &nbsp; 
+				<?php endforeach?>
+				<?php foreach($this->data['last_consent'] as $pj):?>
+					<a href='/resources/employeeview?idx=<?php echo $pj['employee_idx']?>' target='_blank'><?php echo $pj['name']?></a> (最終承認者) &nbsp; 
+				<?php endforeach;
+				if(sizeof($this->data['mid_consent'])==0 && sizeof($this->data['last_consent'])==0):?>
+					<span style='color:gray;'>承認者がありません。</span>
+				<?php endif?>
+			</div>
+		</div>
+
+		<div class='form-group row' style='border:0;'>
+			<label class='col-sm-3'>プロジェクト情報</label>
+			<div class='col-sm-9'>
+				<a href='/resources/employeewrite5step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+				<?php foreach($this->data['project'] as $pj):?>
+					<?php echo $pj['name']?> (<?php echo $pj['start']?> ~ <?php echo $pj['end']?>)<br/>
+				<?php endforeach;
+				if(sizeof($this->data['project'])==0):?>
+					<span style='color:gray;'>プロジェクトがありません。</span>
+				<?php endif?>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>厚生年金・健康保健・雇用保険</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'>健康保</label>
+			<div class='col-sm-9'>
+				<?php
+				if($this->data['data3']['health_insurance_no']!=''){
+					echo "記号 ".substr($this->data['data3']['health_insurance_no'],0,8);
+					echo "　番号 ".substr($this->data['data3']['health_insurance_no'],8,2);
+					/*
+					if($this->data['data3']['health_insurance_date']!=''):
+						?>（<?php echo $this->data['data3']['health_insurance_date']?>交付）<?php
+					else:
+						?>（<span style='color:#aaaaaa;'>交付日未登録</span>）<?php
+					endif;
+					*/
+				}else{
+					echo "<span style='color:#aaaaaa;'>未登録</span>";
+				}
+				?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>基礎年金</label>
+			<div class='col-sm-9'>
+				<?php
+				if($this->data['data3']['pension_insurance_no']!=''){
+					echo substr($this->data['data3']['pension_insurance_no'],0,4);
+					echo "-".substr($this->data['data3']['pension_insurance_no'],-6,6);
+				}else{
+					echo "<span style='color:#aaaaaa;'>未登録</span>";
+				}
+				?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>雇用保険</label>
+			<div class='col-sm-9'>
+				<?php
+				if($this->data['data3']['emp_insurance_no']!=''){
+					echo substr($this->data['data3']['emp_insurance_no'],0,4)."-";
+					echo substr($this->data['data3']['emp_insurance_no'],4,6)."-";
+					echo substr($this->data['data3']['emp_insurance_no'],-1,1);
+					if($this->data['data3']['emp_insurance_date']!=''):
+						?>（<?php echo $this->data['data3']['emp_insurance_date']?>取得）<?php
+					else:
+						?>（<span style='color:#aaaaaa;'>取得日未登録</span>）<?php
+					endif;
+
+				}else{
+					echo "<span style='color:#aaaaaa;'>未登録</span>";
+				}
+				?>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>給与口座情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'>銀行情報</label>
+			<div class='col-sm-9' id='banknames'>
+			</div>
+			<?php if($this->data['data3']['bank_code']!=''):?>
+				<script type='text/javascript'>
+					$.ajax({
+						type: 'GET',
+						url: '/js/zengin-js/source-data/data/banks.json',
+						data: {},
+						dataType:"JSON",
+						error: function(){
+						},
+						success: function(response){
+							bank_data=response;
+							insertdata=bank_data["<?php echo $this->data['data3']['bank_code']?>"]['name']+'銀行('+<?php echo $this->data['data3']['bank_code']?>+')';
+							$.ajax({
+								type: 'GET',
+								url: '/js/zengin-js/source-data/data/branches/<?php echo $this->data['data3']['bank_code']?>.json',
+								data: {},
+								dataType:"JSON",
+								error: function(){
+								},
+								success: function(response){
+									branch_data=response;
+									insertdata+=' '+branch_data["<?php echo $this->data['data3']['branch_code']?>"]['name']+'支店('+<?php echo $this->data['data3']['branch_code']?>+')';
+									$('#banknames').html(insertdata);
+								},
+							});
+						},
+					});
+				</script>
+			<?php else:?>
+				<script type='text/javascript'>
+					$('#banknames').html("<span style='color:#aaaaaa;'>未登録</span>");
+				</script>
+			<?php endif?>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>口座番号</label>
+			<div class='col-sm-9'>
+				<?php if($this->data['data3']['bank_number']!=''):?>
+					<?php switch($this->data['data3']['bank_type']){
+						case "1": echo "普通"; break;
+						case "2": echo "定期"; break;
+						case "3": echo "当座"; break;
+					}
+					?> <?php echo $this->data['data3']['bank_number']?>
+				<?php else:?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php endif?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>預金名義人</label>
+			<div class='col-sm-9'>
+					<?php if($this->data['data3']['bank_name_kana_1']!='' || $this->data['data3']['bank_name_kana_2']):?>
+						<?php echo $this->data['data3']['bank_name_kana_1']?>
+						<?php echo $this->data['data3']['bank_name_kana_2']?>
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未登録</span>
+					<?php endif?>
+					<?php if($this->data['data3']['bank_name_kanji_1']!='' || $this->data['data3']['bank_name_kanji_2']):?>
+						（<?php echo $this->data['data3']['bank_name_kanji_1']?>
+						<?php echo $this->data['data3']['bank_name_kanji_2']?>）
+					<?php else:?>
+						（<span style='color:#aaaaaa;'>漢字未登録</span>）
+					<?php endif?>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>国籍・パスポート＆在留資格情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'<?php if($this->data['data4']['nationality']=='01'):?> style='border:0;'<?php endif?>>
+			<label class='col-sm-3'>国籍</label>
+			<div class='col-sm-9'>
+				<?php switch($this->data['data4']['nationality']){
+					case "01": echo "日本";break;
+					case "02": echo "韓国";break;
+					case "03": echo "中国";break;
+					case "04": echo "大満";break;
+				}?>
+			</div>
+		</div>
+		<?php if($this->data['data4']['nationality']!='01'):?>
+			<div id='nations'>
+				<div class='form-group row'>
+					<label class='col-sm-3'>在留資格</label>
+					<div class='col-sm-9'>
+						<?php if($this->data['data4']['visa_name']!=''):?>
+							<?php echo $this->data['data4']['visa_name']?>
+						<?php else:?>
+							<span style='color:#aaaaaa;'>未登録</span>
+						<?php endif?>
+					</div>
+				</div>
+<!-- 				<div class='form-group row'>
+					<label class='col-sm-3'>在留許可年月日</label>
+					<div class='col-sm-9'>
+						<?php if($this->data['data4']['resident_apply']!=''):?>
+							<?php
+								$sp1=substr($this->data['data4']['resident_apply'],0,4);
+								$sp2=substr($this->data['data4']['resident_apply'],4,2);
+								$sp3=substr($this->data['data4']['resident_apply'],-2,2);
+								echo $sp1."年 ".$sp2."月 ".$sp3."日";
+							?>
+						<?php else:?>
+							<span style='color:#aaaaaa;'>未登録</span>
+						<?php endif?>
+					</div>
+				</div> -->
+				<div class='form-group row'>
+					<label class='col-sm-3'>在留カード</label>
+					<div class='col-sm-9'>
+						<?php if($this->data['data4']['resident_card']!=''):?>
+							<?php echo $this->data['data4']['resident_card']?>
+							<?php if($this->data['data4']['visa_code']!='02'):?>
+								（<?php
+									$sp1=substr($this->data['data4']['resident_expire'],0,4);
+									$sp2=substr($this->data['data4']['resident_expire'],4,2);
+									$sp3=substr($this->data['data4']['resident_expire'],-2,2);
+									echo $sp1."年";
+								?>）
+							<?php else:?>
+								（無期間）
+							<?php endif;?>
+						<?php else:?>
+							<span style='color:#aaaaaa;'>未登録</span>
+						<?php endif?>
+					</div>
+				</div>
+				<div class='form-group row' style='border:0;'>
+					<label class='col-sm-3'>パスポート</label>
+					<div class='col-sm-9'>
+						<?php if($this->data['data4']['passport']!=''):?>
+							<?php echo $this->data['data4']['passport']?>
+							（<?php
+								$sp1=substr($this->data['data4']['passport_expire'],0,4);
+								$sp2=substr($this->data['data4']['passport_expire'],4,2);
+								$sp3=substr($this->data['data4']['passport_expire'],-2,2);
+								echo $sp1."年 ".$sp2."月 ".$sp3."日";
+							?>）
+						<?php else:?>
+							<span style='color:#aaaaaa;'>未登録</span>
+						<?php endif?>
+					</div>
+				</div>
+			</div>
+		<?php endif?>
+	</div>
+</div>
+
+
+<?php if($this->data['data2']['employee_memo']!=''):?>
+	<div class='card employee_insert' style='margin-top:10px;'>
+		<div class='card-header'>メモ</div>
+		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+			<div class='form-group' style='border-bottom:0;'>
+				<?php if($this->data['data2']['employee_memo']!=''):?>
+					<?php echo $this->data['data2']['employee_memo']?>
+				<?php else:?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php endif?>
+			</div>
+		</div>
+	</div>
+<?php endif?>
+
+<!-- 
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>個人情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'>個人メールアドレス</label>
+			<div class='col-sm-9'>
+				<?php if($this->data['data5']['personal_mail']!=''):?>
+					<?php echo $this->data['data5']['personal_mail']?>
+				<?php else:?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php endif?>
+			</div>
+		</div>
+		<?php for($i=1;$i<=3;$i++):?>
+			<div class='form-group row'>
+				<label class='col-sm-3'>SNS <?php echo $i?></label>
+				<div class='col-sm-9'>
+					<?php if($this->data['data5']['sns_type_'.$i]!=''):?>
+						<?php echo $this->data['data5']['sns_address_'.$i]?>　(<?php echo $this->data['data5']['sns_type_'.$i]?>)
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未登録</span>
+					<?php endif?>
+				</div>
+			</div>
+		<?php endfor?>
+		<div class='form-group row'>
+			<label class='col-sm-3'>コメント</label>
+			<div class='col-sm-9'>
+				<?php if($this->data['data5']['comment']!=''):?>
+					<?php echo $this->data['data5']['comment']?>
+				<?php else:?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php endif?>
+			</div>
+		</div>
+	</div>
+</div> -->
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>アプリ情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row' style=''>
+			<label class='col-sm-3'>バージョン情報</label>
+			<div class='col-sm-9'>
+				OS : <?php echo $this->data['dataapp']['os']?><br/>
+				APP : <?php echo $this->data['dataapp']['app_version']?> <?php
+					foreach($this->data['now_app_version'] as $v){
+						if(strstr(strtoupper($this->data['dataapp']['os']),$v['os'])){
+							if($v['version']==$this->data['dataapp']['app_version']){
+								echo "<span class='badge badge-default'>最新バージョン</span>";
+							}else{
+								echo "<span class='badge badge-default'>現在バージョン：".$v['version']."</span>";							
+							}
+						}
+					}
+				?>
+			</div>
+		</div>
+		<div class='form-group row' style=''>
+			<label class='col-sm-3'>パスワード</label>
+			<div class='col-sm-9'>
+				<?php if($this->data['dataapp']['password']=='gngs1234'):?>
+					現在初期パスワードです。
+				<?php else:?>
+					変更済み 
+				<?php endif?>
+			</div>
+		</div>
+		<div class='form-group row' style='display:none;'>
+			<label class='col-sm-3'>現在Badge情報</label>
+			<div class='col-sm-9'>
+				<pre><?php print_r($this->data['badge']);?></pre>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<div style='float:right;margin-top:5px;'>
+<!-- 	<a class='btn btn-warning' href='/attendance/log_member?employee_idx=<?php echo $this->data['data1']['employee_idx']?>&dates=<?php echo date("Y-m")?>'>勤怠情報見る</a> -->
+	<a class='btn btn-warning' href='#none' onclick='password_reset();return false;'>パスワードリセット</a>
+	<a class='btn btn-danger' href='/resources/employeewrite?idx=<?php echo $this->data['data1']['employee_idx']?>'>修正</a>
+</div>
+
+</form>
+
+
+
+<script type='text/javascript'>
+	function cngWorkstatus(){
+		employee_type=$('#employee_type').val();
+		work_status=$('#work_status').val();
+		document.getElementById('employee_form').action='/resources/setemployeetype';
+		document.getElementById('employee_form').employee_type.value=employee_type;
+		document.getElementById('employee_form').work_status.value=work_status;
+		document.getElementById('employee_form').submit();
+	}
+</script>
+<div class="modal fade" id="drawmodal" tabindex="-1" role="dialog" aria-labelledby="drawmodal" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+	<form method='post'>
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">社員区分</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body text-center">
+		<select id='employee_type' class='form-control form-control-sm' style='display:inline-block;width:163px;' onchange=''>
+			<option value='1'>正社員</option>
+			<option value='2'>契約社員</option>
+			<option value='3'>アルバイト</option>
+			<option value='5'>個人事業主</option>
+			<option value='4'>その他</option>
+		</select>
+		<select id='work_status' class='form-control form-control-sm' style='display:inline-block;width:163px;' onchange=''>
+			<option value='0'>在職中</option>
+			<!-- <option value='1'>休職申出中</option> -->
+			<option value='2'>休職中</option>
+			<!-- <option value='3'>退職申出中</option> -->
+			<option value='4'>退職</option>
+		</select>
+		<script type='text/javascript'>
+			$('#employee_type').val("<?php echo $this->data['data1']['employee_type']?>");
+			$('#work_status').val("<?php echo $this->data['data1']['work_status']?>");
+		</script>
+		<button class='btn btn-danger btn-sm' onclick='cngWorkstatus();return false;'>変更</button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+      </div>
+    </div>
+	</form>
+  </div>
+</div>
+
+
+<div class="modal fade" id="photoupload" tabindex="-1" role="dialog" aria-labelledby="photoupload" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+	<form method='post'>
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">写真登録</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      	<input type='file' id='fileupload' name='fileupload' onchange='upload_photo(this);return false;'/>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+      </div>
+    </div>
+	</form>
+  </div>
+</div>
+
+<script type='text/javascript'>
+$('#photoupload').on('show.bs.modal', function () {
+
+});
+function password_reset(){
+	if(confirm("本当にリセットしますか？")){
+		var fd = new FormData();
+		fd.append("employee_idx",'<?php echo $this->data['data1']['employee_idx']?>');
+		var postData = {
+			type : "POST",
+			dataType : "json",
+			data : fd,
+
+			processData : false,
+			contentType : false
+		};
+		$.ajax(
+			"/resources/api/apppasswordreset", postData
+		).done(function(response){
+			if(response.return=='OK'){
+				alert("初期パスワードで変更しました。");
+				location.reload();
+			}else{
+				alert('ERROR');
+			}
+		});
+
+	}
+}
+function photouploadstart(){
+    $('#photoupload').modal('show');
+}
+function upload_photo(ids){
+	var fd = new FormData();
+	if ($("input[name='fileupload']").val()!== '') {
+		fd.append( "file", $("input[name='fileupload']").prop("files")[0] );
+	}
+	fd.append("dir",$("#fileupload").val());
+	fd.append("filename",'preview_file');
+	fd.append("employee_idx",'<?php echo $this->data['data1']['employee_idx']?>');
+	var postData = {
+		type : "POST",
+		dataType : "json",
+		data : fd,
+
+		processData : false,
+		contentType : false
+	};
+	$.ajax(
+		"/resources/api/uploadProfilePhotoDirect", postData
+	).done(function(response){
+		if(response.return=='OK'){
+			location.reload();
+		}else{
+			alert('ERROR');
+		}
+	});
+
+
+}
+
+
+</script>
+
+<div class='text-left' style='margin-top:5px;'>
+	<a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employee";return false;'>戻る</a>
+</div>
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

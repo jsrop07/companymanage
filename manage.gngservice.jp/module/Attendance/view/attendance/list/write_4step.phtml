@@ -1,0 +1,381 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/resources.phtml';?>
+<h1>社員登録（承認設定）</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">人事</li>
+    <li class="breadcrumb-item"><a href='/resources/employee'>社員一覧</a></li>
+    <li class="breadcrumb-item active"><a href='/resources/employeewrite'>社員登録</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.red{color:red;}
+	.error_active{border-color:red;background-color:#ef9a9a;}
+	.error_text{color:red;padding:0;margin:0;}
+</style>
+
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/resources/employeewrite_5step' name='employee_form' id='employee_form_4step' onsubmit='chk_employee_form(this);return false;'>
+<div class='card employee_insert'>
+	<div class='card-header'>中間承認者設定</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<div class='col-sm-12 error_text' id='mid_msgbox'></div>
+			<div class='col-sm-8'>
+				<span class='red'>■</span> 組織名<br/>
+				<select id='mid_consent_group' class='form-control' size='6' onchange='change_mid_consent_group(this.value);'>
+					<?php foreach($this->all_group_master as $a):?>
+						<option value='<?php echo $a['codes']?>'><?php echo $a['names']?></option>
+					<?php endforeach?>
+				</select>
+			</div>
+			<div class='col-sm-4'>
+				<span class='red'>■</span> 社員名<br/>
+				<select id='mid_consent_id' class='form-control' size='6' multiple onchange='selected_mid($("#mid_consent_group").val(),this.value,$(this).children(":selected").text());return false;'>
+				</select>
+			</div>
+			<div class='col-sm-12'>
+				<div style='margin:10px;margin-left:0;margin-bottom:0;'>
+					<label style='font-weight:normal;'>
+						<input type='checkbox' name='mid_consent_self' id='mid_consent_self' value='y' style='margin-right:5px;' onclick='mid_self_select(this);'/>対象者を中間承認者として設定
+					</label>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class='card-footer'>
+		選択された社員
+		<div style='background-color:white;padding:5px;'>
+			<ul style='padding:0;margin:0;margin-left:25px;' id='selected_mid_list'>
+				<li>上記のリストから選択してください。</li>
+			</ul>
+
+		</div>
+	</div>
+</div>
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>最終承認者設定</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<div class='col-sm-12 error_text' id='last_msgbox'></div>
+			<div class='col-sm-8'>
+				<span class='red'>■</span> 組織名<br/>
+				<select id='last_consent_group' class='form-control' size='6' onchange='change_last_consent_group(this.value);'>
+					<?php foreach($this->all_group_master as $a):?>
+						<option value='<?php echo $a['codes']?>'><?php echo $a['names']?></option>
+					<?php endforeach?>
+				</select>
+			</div>
+			<div class='col-sm-4'>
+				<span class='red'>■</span> 社員名<br/>
+				<select id='last_consent_id' class='form-control' size='6' multiple onchange='selected_last($("#last_consent_group").val(),this.value,$(this).children(":selected").text());return false;'>
+				</select>
+			</div>
+			<div class='col-sm-12'>
+				<div style='margin:10px;margin-left:0;margin-bottom:0;'>
+					<label style='font-weight:normal;'>
+						<input type='checkbox' name='last_consent_self' id='last_consent_self' value='y' style='margin-right:5px;' onclick='last_self_select(this);'/>対象者を最終承認者として設定
+					</label>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class='card-footer'>
+		選択された社員
+		<div style='background-color:white;padding:5px;'>
+			<ul style='padding:0;margin:0;margin-left:25px;' id='selected_last_list'>
+				<li>上記のリストから選択してください。</li>
+			</ul>
+
+		</div>
+	</div>
+</div>
+
+
+<div class='text-center' style='margin-top:20px;'>
+	<a href='#none' class='btn btn-danger' onclick='location.href="/resources/employeewrite_3step";return false;'>戻る</a>
+	<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form_4step"));return false;' value='次へ'/>
+</div>
+</form>
+
+
+<script type='text/javascript'>
+	function selected_mid(groupids,ids,idstext=''){
+		var mgroupidxchk=document.getElementById("selected_mid_list").getElementsByTagName("li");
+		var checkresult=false;
+		var exists_selected=false;
+		if(groupids=='' || ids==''){
+			return false;
+		}
+		for(var i=0;i<mgroupidxchk.length;i++){
+			opc=mgroupidxchk[i].id.split("_");
+			chk_id=opc[opc.length-1];
+			if(chk_id==groupids+ids){
+				checkresult=true;
+			}
+			if(opc[0]=='selected'){
+				exists_selected=true;
+			}
+		}
+		if(checkresult==true){
+			alert("すでに選択されています。");
+			return false;
+		}
+
+		var mcg=document.getElementById("mid_consent_group").getElementsByTagName("option");
+		for(var mi=0;mi<mcg.length;mi++){
+			if(mcg[mi].value==groupids){
+				grouptext=mcg[mi].text;
+			}
+		}
+		if(idstext!=''){
+			viewidxtext=idstext;
+		}else{
+			viewidxtext=$('#mid_consent_id option:selected').text();
+		}
+
+		data="<li id='selected_mid_"+groupids+ids+"'>"+
+		"<input type='hidden' name='mid_consent_group[]' value='"+groupids+"'/>"+
+		"<input type='hidden' name='mid_consent_id[]' value='"+ids+"'/>"+
+		"<input type='hidden' name='mid_consent_name[]' value='"+idstext+"'/>"+
+		grouptext+" :: "+viewidxtext+"</li>";
+		if(exists_selected==false){
+			document.getElementById("selected_mid_list").innerHTML=data;
+		}else{
+			document.getElementById("selected_mid_list").innerHTML+=data;
+		}
+	}
+
+	function selected_last(groupids,ids,idstext=''){
+		var mgroupidxchk=document.getElementById("selected_last_list").getElementsByTagName("li");
+		var checkresult=false;
+		var exists_selected=false;
+		for(var i=0;i<mgroupidxchk.length;i++){
+			opc=mgroupidxchk[i].id.split("_");
+			chk_id=opc[opc.length-1];
+			if(chk_id==groupids+ids){
+				checkresult=true;
+			}
+			if(opc[0]=='selected'){
+				exists_selected=true;
+			}
+		}
+		if(checkresult==true){
+			alert("すでに選択されています。");
+			return false;
+		}
+
+		var mcg=document.getElementById("last_consent_group").getElementsByTagName("option");
+		for(var mi=0;mi<mcg.length;mi++){
+			if(mcg[mi].value==groupids){
+				grouptext=mcg[mi].text;
+			}
+		}
+		if(idstext!=''){
+			viewidxtext=idstext;
+		}else{
+			viewidxtext=$('#last_consent_id option:selected').text();
+		}
+
+		data="<li id='selected_last_"+groupids+ids+"'>"+
+		"<input type='hidden' name='last_consent_group[]' value='"+groupids+"'/>"+
+		"<input type='hidden' name='last_consent_id[]' value='"+ids+"'/>"+
+		"<input type='hidden' name='last_consent_name[]' value='"+idstext+"'/>"+
+		grouptext+" :: "+viewidxtext+"</li>";
+		if(exists_selected==false){
+			document.getElementById("selected_last_list").innerHTML=data;
+		}else{
+			document.getElementById("selected_last_list").innerHTML+=data;
+		}
+	}
+
+	function mid_self_select(ids){
+		if(ids.checked==true){
+			document.getElementById("selected_mid_list").innerHTML='<li>対象者を中間承認者として設定しました。</li>';
+			$("#mid_consent_group").attr('readonly',true);
+			$("#mid_consent_group").attr('disabled',true);
+			$("#mid_consent_id").attr('readonly',true);
+			$("#mid_consent_id").attr('disabled',true);
+			$("#mid_consent_group").prop('selectedIndex', -1)
+			$("#mid_consent_id").prop('selectedIndex', -1)
+		}else{
+			$("#mid_consent_group").attr('readonly',false);
+			$("#mid_consent_group").attr('disabled',false);
+			$("#mid_consent_id").attr('readonly',false);
+			$("#mid_consent_id").attr('disabled',false);
+			document.getElementById("selected_mid_list").innerHTML='<li>上記のリストから選択してください。</li>';
+		}
+	}
+
+	function last_self_select(ids){
+		if(ids.checked==true){
+			document.getElementById("selected_last_list").innerHTML='<li>対象者を最終承認者として設定しました。</li>';
+			$("#last_consent_group").attr('readonly',true);
+			$("#last_consent_group").attr('disabled',true);
+			$("#last_consent_id").attr('readonly',true);
+			$("#last_consent_id").attr('disabled',true);
+			$("#last_consent_group").prop('selectedIndex', -1)
+			$("#last_consent_id").prop('selectedIndex', -1)
+		}else{
+			$("#last_consent_group").attr('readonly',false);
+			$("#last_consent_group").attr('disabled',false);
+			$("#last_consent_id").attr('readonly',false);
+			$("#last_consent_id").attr('disabled',false);
+			document.getElementById("selected_last_list").innerHTML='<li>上記のリストから選択してください。</li>';
+		}
+	}
+
+
+
+	function chk_employee_form(f){
+		$(f.mid_consent_group).removeClass('error_active');
+		$(f.mid_consent_id).removeClass('error_active');
+		$('#mid_msgbox').html('');
+		$(f.last_consent_group).removeClass('error_active');
+		$(f.last_consent_id).removeClass('error_active');
+		$('#last_msgbox').html('');
+
+
+		var mgroupidxchk=document.getElementById("selected_mid_list").getElementsByTagName("li");
+		var checkresult=false;
+		var exists_selected=false;
+
+		for(var i=0;i<mgroupidxchk.length;i++){
+			opc=mgroupidxchk[i].id.split("_");
+			if(opc[0]=='selected'){
+				exists_selected=true;
+			}
+		}
+		if(document.getElementById("mid_consent_self").checked==true){
+			exists_selected=true;
+		}
+
+		if(exists_selected==false){
+			$('#mid_msgbox').html('中間承認者選択してください。');
+			$(f.mid_consent_group).addClass('error_active');
+			$(f.mid_consent_id).addClass('error_active');
+			f.mid_consent_group.focus();
+			return false;
+		}
+
+		var mgroupidxchk=document.getElementById("selected_last_list").getElementsByTagName("li");
+		var checkresult=false;
+		var exists_selected=false;
+		for(var i=0;i<mgroupidxchk.length;i++){
+			opc=mgroupidxchk[i].id.split("_");
+			if(opc[0]=='selected'){
+				exists_selected=true;
+			}
+		}
+		if(document.getElementById("last_consent_self").checked==true){
+			exists_selected=true;
+		}
+
+		if(exists_selected==false){
+			$('#last_msgbox').html('最終承認者選択してください。');
+			$(f.last_consent_group).addClass('error_active');
+			$(f.last_consent_id).addClass('error_active');
+			f.last_consent_group.focus();
+			return false;
+		}
+
+
+
+		f.submit();
+
+	}
+
+	function change_mid_consent_group(d1){
+		$.ajax({
+			type: 'POST',
+			url: '/resources/api/get_depart_no_employee_list',
+			data: {
+				g1:d1,
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				$('#mid_consent_id > option').remove();
+				for(var i=0;i<response.opt.length;i++){
+					$('#mid_consent_id').append($('<option>').html(response.opt[i].name_kanji).val(response.opt[i].employee_idx));
+
+				}
+			},
+		});
+
+	}
+
+	function change_last_consent_group(d1){
+		$.ajax({
+			type: 'POST',
+			url: '/resources/api/get_depart_no_employee_list',
+			data: {
+				g1:d1,
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				$('#last_consent_id > option').remove();
+				for(var i=0;i<response.opt.length;i++){
+					$('#last_consent_id').append($('<option>').html(response.opt[i].name_kanji).val(response.opt[i].employee_idx));
+
+				}
+			},
+		});
+
+	}
+
+</script>
+
+
+<script type='text/javascript'><?php
+if(sizeof($this->s)>0){
+	?>f=document.getElementById("employee_form_4step");<?php
+	foreach($this->s as $k => $v){
+		$notry=false;
+
+		if($k=='mid_consent_self'){
+			$notry=true;
+			if($v=='y'){
+				?>f.mid_consent_self.checked=true;
+				mid_self_select(f.mid_consent_self);<?php
+			}
+		}
+		if($k=='last_consent_self'){
+			$notry=true;
+			if($v=='y'){
+				?>f.last_consent_self.checked=true;
+				last_self_select(f.last_consent_self);<?php
+			}
+		}
+		$kc=explode("_",$k);
+		if($kc[0]=='mid' && $kc[1]=='consent' && $kc[2]=='id'){
+			if($v!=''){
+				?>selected_mid('<?php echo $this->s['mid_consent_group_'.$kc[3]]?>','<?php echo $v?>','<?php echo $this->s['mid_consent_name_'.$kc[3]]?>');<?php 
+			}
+		}
+		if($kc[0]=='last' && $kc[1]=='consent' && $kc[2]=='id'){
+			if($v!=''){
+				?>selected_last('<?php echo $this->s['last_consent_group_'.$kc[3]]?>','<?php echo $v?>','<?php echo $this->s['last_consent_name_'.$kc[3]]?>');<?php 
+			}
+		}
+
+		if($notry==false){
+			?>try{ f.<?php echo $k?>.value='<?php echo str_replace("<br />","\\n",$v)?>'; }catch(e){}<?php
+		}
+	}
+}
+?></script>
+
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

@@ -1,0 +1,247 @@
+<?php 
+$zipcode=explode("-",$this->userinfo['zipcode']);
+$hp=explode("-",$this->userinfo['hp']);
+?>
+<h3 style='padding:0;margin:0;margin-bottom:10px;'>受講生修正</h3>
+<ol class="breadcrumb">
+	<li><a href="<?php echo $this->furl?>"><?php echo $this->translate("Home")?></a></li>
+	<li><a href='<?php echo $this->furl?>/user'><?php echo $this->translate("受講生管理")?></a></li>
+	<li><a href='<?php echo $this->furl?>/user/list'><?php echo $this->translate("受講生一覧")?></a></li>
+	<li class='active'>「<span style='color:black;'><?php echo $this->userinfo['nickname']?></span>」<?php echo $this->translate("受講生修正")?></li>
+</ol>
+<div>
+
+<form method='post' enctype='multipart/form-data' id='update_user_form' onsubmit='chk_form(this);return false;'>
+<input type='hidden' name='idx' value='<?php echo $this->userinfo['idx']?>'/>
+
+<h4>基本情報</h4>
+<table class='table table-bordered'>
+	<tr>
+		<th class='warning' style='width:200px;'>受講生番号</th>
+		<td><?php echo $this->userinfo['tel']?></td>
+	</tr>
+	<tr>
+		<th class='warning' style='width:200px;'>ニックネーム</th>
+		<td><input type='text' class='form-control' style='width:auto;' name='nickname' value='<?php echo $this->userinfo['nickname']?>'/></td>
+	</tr>
+
+</table>
+
+
+
+<h4>受講生情報</h4>
+<table class='table table-bordered'>
+	<tr>
+		<th class='warning' style='width:200px;'>氏名（漢字）</th>
+		<td><input type='text' class='form-control' style='width:120px;display:inline-block;' name='fname_kanji' value='<?php echo $this->userinfo['fname_kanji']?>'/>
+			<input type='text' class='form-control' style='width:120px;display:inline-block;' name='lname_kanji' value='<?php echo $this->userinfo['lname_kanji']?>'></td>
+	</tr>
+	<tr>
+		<th class='warning'>氏名（カナ）</th>
+		<td><input type='text' class='form-control' style='width:120px;display:inline-block;' name='fname_kana' value='<?php echo $this->userinfo['fname_kana']?>'/>
+			<input type='text' class='form-control' style='width:120px;display:inline-block;' name='lname_kana' value='<?php echo $this->userinfo['lname_kana']?>'/>
+		</td>
+	</tr>
+	<tr>
+		<th class='warning'>氏名（英語）</th>
+		<td><input type='text' class='form-control' style='width:120px;display:inline-block;' name='fname_ascii' value='<?php echo $this->userinfo['fname_ascii']?>'/>
+			<input type='text' class='form-control' style='width:120px;display:inline-block;' name='lname_ascii' value='<?php echo $this->userinfo['lname_ascii']?>'/></td>
+	</tr>
+	<?php if($this->userinfo['user_type']=='direct'):?>
+		<tr>
+			<th class='warning' style='width:200px;'>メール</th>
+			<td><input type='text' class='form-control' style='width:auto;display:inline-block;' name='email' value='<?php echo $this->userinfo['email']?>'></td>
+		</tr>
+	<?php endif?>
+	<?php if($this->userinfo['user_type']=='test'):?>
+		<tr>
+			<th class='warning'>お試し版ID</th>
+			<td style='font-weight:bold;'>
+				<input type='text' class='form-control' style='width:auto;display:inline-block;' name='email' value='<?php echo $this->userinfo['email']?>'/></td>
+		</tr>
+	<?php endif?>
+
+	<tr>
+		<th class='warning'><?php echo $this->translate("写真")?></th>
+		<td colspan='2'>
+			<img src='http://<?php echo $this->config['server_domain']['client_domain']?>/user_photo/<?php echo $this->userinfo['tel']?>' style='max-width:120px;max-height:100px;' onerror='this.src="/img/none_image_160x160_en_US.jpg";'/>
+			<input type="file" name='photo' style='width:auto;ime-mode:disabled' maxlength='50' size='50' class="form-control" id="photo" placeholder='写真を選択してください。' tabindex='11'/>
+			<p class='help-block' style='font-size:12px;color:goldenrod;'> 画像は1.3MB以内のJPEG形式にしてください。</p>
+		</td>
+	</tr>
+
+
+	<tr>
+		<th class='warning'>生年月日</th>
+		<td colspan='2'><?php $birth=explode("-",$this->userinfo['birth']);?>
+			<input type='text' class='form-control' style='width:80px;display:inline-block;' name='birth_year' value='<?php echo $birth[0]?>'/>年
+			<input type='text' class='form-control' style='width:60px;display:inline-block;' name='birth_month' value='<?php echo $birth[1]?>'/>月
+			<input type='text' class='form-control' style='width:60px;display:inline-block;' name='birth_day' value='<?php echo $birth[2]?>'/>日
+		</td>
+	</tr>
+
+	<tr>
+		<th class='warning'>住所</th>
+		<td colspan='2'>
+			<?php $zipcodes=explode("-",$this->userinfo['zipcode']);?>
+			<p>
+				<span id='injapan'>
+					<input type='text' class='form-control' maxlength='3' name='zipcode1' id='zipcode1' style='display:inline;width:60px;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,1,"user")' value='<?php echo $zipcodes[0]?>'/> - 
+					<input type='text' class='form-control' maxlength='4' name='zipcode2' id='zipcode2' style='display:inline;width:70px;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,2,"user")' value='<?php echo $zipcodes[1]?>'/>
+					<a href='#none' class='btn btn-warning' onclick='search_zipcode_jp("user","manual");return false;'>検索</a>
+				</span>
+				<span id='outjapan' style='display:none;'>
+					<input type='text' class='form-control' maxlength='10' name='zipcode_kaigai' id='zipcode_kaigai' style='display:inline;width:130px;' value='<?php echo $this->data['zipcode1']?>' placeholder='海外の郵便番号'/>
+				</span>
+				 &nbsp; &nbsp;<label><input type='checkbox' id='kaigai' onclick='changeAddress(this);'/></label> <a style='cursor:pointer;' data-toggle="modal" data-target="#kaigaihassou">海外発送</a>
+			</p>
+			<p>
+				<input type='text' class='form-control' maxlength='50' name='address1' id='address1' style='display:inline;width:300px;' readonly='readonly' placeholder='（例）港区赤坂' value='<?php echo $this->userinfo['address1']?>'/>
+			</p>
+			<p style='margin-bottom:0;padding-bottom:0;'>
+				<input type='text' class='form-control' maxlength='50' name='address2' id='address2' style='display:inline;width:300px;' placeholder='（例） 1-2-3 ◯◯ビル◯階' value='<?php echo $this->userinfo['address2']?>'/>
+			</p>
+			<p class='help-block' style='font-size:12px;color:goldenrod;'>郵便番号を入力後、「検索」ボタンをクリックしてください。</p>
+
+		</td>
+	</tr>
+
+	<tr>
+		<th class='warning'>電話番号</th>
+		<td colspan='2'>
+			<input class='form-control' type="text" inputmode="numeric" pattern="[0-9]*" size='3' maxlength='3' style='float:left;width:80px;' id='mobile_number_1' name='mobile_number_1' placeholder="048" onkeyup='this.value=zennkak_change(this.value);cng_pnumber(this,1);return false;' value='<?php echo $hp[0]?>'/>
+			<input class='form-control' type="text" inputmode="numeric" pattern="[0-9]*" size='4' maxlength='4' style='float:left;margin-left:10px;width:80px;' id='mobile_number_2' name='mobile_number_2' placeholder="1234" onkeyup='this.value=zennkak_change(this.value);cng_pnumber(this,2);return false;' value='<?php echo $hp[1]?>'/>
+			<p style='float:left;margin:8px;'> - </p>
+			<input class='form-control' type="text" inputmode="numeric" pattern="[0-9]*" size='4' maxlength='4' style='float:left;width:80px;' id='mobile_number_3' name='mobile_number_3' placeholder="5678" onkeyup='this.value=zennkak_change(this.value);cng_pnumber(this,3);return false;' value='<?php echo $hp[2]?>'/>
+		</td>
+	</tr>
+
+
+
+	<tr>
+		<th class='warning'>性別</th>
+		<td colspan='2'>
+			<p class='form-control-static'>
+				<label><input type="radio" name='sex' id="sexm" value="m"> 男性</label>
+				&nbsp; &nbsp; 
+				<label><input type="radio" name='sex' id="sexf" value="f"> 女性</label>
+			</p>
+		</td>
+	</tr>
+
+
+	<tr>
+		<th class='warning'>職業</th>
+		<td colspan='2'>
+			<input type='text' class='form-control' name='job' value='<?php echo $this->userinfo['job']?>'/>
+		</td>
+	</tr>
+</table>
+
+
+<p class='text-center'>
+	<button class='btn btn-danger'>修正完了</button>
+	<button class='btn btn-default' onclick='history.go(-1);return false;'>キャンセル</button>
+</p>
+
+
+</form>
+
+
+<script type='text/javascript'>
+<?php if($this->userinfo['sex']!=''):?>
+	document.getElementById("sex<?php echo $this->userinfo['sex']?>").checked=true;
+<?php endif?>
+</script>
+
+<script type='text/javascript'>
+function search_zipcode_jp(types,inserter){
+	if(types=='company'){
+		var types_val='company_';
+	}else{
+		var types_val='';
+	}
+	var zipcode=$('#'+types_val+'zipcode1').val()+''+$('#'+types_val+'zipcode2').val();
+	$.ajax({
+		type: 'POST',
+		url: '/user/api/search_zipcode_jp',
+		data: {
+			zipcode:zipcode,
+		},
+		dataType:"JSON",
+		error: function(){
+		},
+		success: function(response){
+			data=response['return'];
+			if(data['ken']!='' && data['ken']!='undefined' && data['ken']!=undefined){
+				$('#'+types_val+'address1').val(data['ken']+' '+data['si']+' '+data['machi']);
+				$('#'+types_val+'address2').focus();
+			}else{
+				if(inserter=='manual'){
+					alert("<?php echo $this->translate("No address found.")?>");
+					$('#'+types_val+'zipcode2').focus();
+				}
+			}
+		},
+	});
+
+}
+
+function cng_zipcode_jp(ids,types,user_type){
+	if(types==1){
+		if(ids.value.length==3){
+			run_next_inputs(ids,2);
+		}
+	}
+	if(types==2){
+		if(ids.value.length==4){
+			search_zipcode_jp(user_type);
+		}
+	}
+}
+function run_next_inputs(ids,levels){
+	var idxs=ids;
+	for(var i=0;i<levels;i++){
+		idxs=idxs.parentNode;
+	}
+	idxs=idxs.getElementsByTagName("input");
+	for(var i=0;i<idxs.length;i++){
+		if(idxs[i].name==ids.name){
+			idxsi=i;
+		}
+	}
+	if($(idxs[idxsi])){
+		$(idxs[idxsi+1]).focus();
+	}
+}
+
+function cng_pnumber(ids,types){
+	if(types==1){
+		if(ids.value.length==3){
+			run_next_inputs(ids,2);
+		}
+	}
+	if(types==2){
+		if(ids.value.length==4){
+			run_next_inputs(ids,2);
+		}
+	}
+	if(types==3){
+		if(ids.value.length==4){
+			run_next_inputs(ids,4);
+		}
+	}
+}
+
+
+function chk_form(f){
+	if(confirm("修正しますか？")){
+		f.submit();
+	}
+}
+
+
+$(function () {
+  $('[data-toggle="tooltip"]').tooltip();
+});
+</script>

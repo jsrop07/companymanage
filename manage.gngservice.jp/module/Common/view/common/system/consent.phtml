@@ -1,0 +1,106 @@
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
+<h1>承認管理</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item"><a href='/application'>各種申請管理</a></li>
+    <li class="breadcrumb-item active"><a href='/system/consent'>承認管理</a></li>
+  </ol>
+</nav>
+
+
+<div class='top_search_box form-group'>
+	<div class='search-left'>
+		<p>範囲
+			<select class='form-control form-control-sm' id='type' style='width:auto;display:inline-block;' onchange='cng_properties();return false;'>
+				<option value=''>全て</option>
+				<?php foreach($this->range as $k => $l):?>
+					<option <?php echo ($this->q['type']==$k)?" selected='selected'":""?> value='<?php echo $k?>'><?php echo $l?></option>
+				<?php endforeach?>
+			</select>
+		</p>
+
+		<p>並び替え
+			<select class='form-control form-control-sm' id='sort' style='width:auto;display:inline-block;' onchange='cng_properties();return false;'>
+				<option <?php echo ($this->q['sort']=='newest')?" selected='selected'":""?> value='newest'>日時が最新順</option>
+				<option <?php echo ($this->q['sort']=='oldest')?" selected='selected'":""?> value='oldest'>日時が古い順</option>
+			</select>
+		</p>
+		<p class='clearfix'></p>
+	</div>
+	<div class='search-right'>
+		<input type='text' class='form-control form-control-sm' id='keyword' value='<?php echo $this->q['keyword']?>' placeholder='申請者、承認者' style='width:auto;display:inline-block;'/>
+		<input type='image' style='height:25px;vertical-align:middle;' src='/img/icon_search.png' alt='Search' onclick='cng_properties();return false;'/>
+		<p class='clearfix'></p>
+	</div>
+	<p class='clearfix'></p>
+</div>
+
+
+
+<div class='list'>
+	<table class='table table-bordered table-hover table-sm'>
+		<tr class='thead-dark'>
+			<th class='text-center' style='width:190px;'>申請日時</th>
+			<th class='text-center' style='max-width:120px;'>申請内容</th>
+			<th class='text-center' style='max-width:170px;'>申請者</th>
+			<th class='text-center' style='max-width:170px;'>中間承認者</th>
+			<th class='text-center' style='max-width:170px;'>最後承認者</th>
+			<th class='text-center' style='max-width:170px;'>承認状態</th>
+		</tr>
+		<?php if(sizeof($this->loglist)>0):
+			foreach($this->loglist as $l):?>
+				<tr style='cursor:pointer' onclick='location.href="/system/consent/detail?consent_idx=<?php echo $l['consent_idx']?>";'>
+					<td class='text-center'><?php echo date("Y/m/d H:i",strtotime($l['consent_date']))?></td>
+					<td class='text-center'><?php switch($l['consent_type']){
+						case "01": echo "勤怠報告(".substr($l['inside_column1'],0,4)."年".intval(substr($l['inside_column1'],-2,2))."月)"; break;
+						case "02": echo "休暇申請"; break;
+						case "03": echo "休職・退職"; break;
+						case "04": echo "図書購入"; break;
+						case "05": echo "社員情報修正"; break;
+					}?></td>
+					<td class='text-center'><?php echo $l['consent_name'];?></td>
+					<td class='text-center'><?php echo $l['middle_consent_name'];?></td>
+					<td class='text-center'><?php if($l['final_consent_name']!=''){ echo $l['final_consent_name']; }else{ echo "<span style='color:gray'>未定</span>"; }?></td>
+					<td class='text-center'><?php echo $this->range[$l['consent_status']]?></td>
+				</tr>
+		<?php endforeach;
+		endif; ?>
+	</table>
+</div>
+
+<div class='text-center'>
+	<?php
+	echo $this->paginationControl(
+		$this->loglist,
+		'sliding',
+		array('layout/pagination', 'Notice'),
+		array('url' => "")
+	);
+	?>
+</div>
+
+
+
+<script type='text/javascript'>
+	function cng_properties(){
+		m_type='?type='+$('#type').val()+'&sort='+$('#sort').val()+'&keyword='+$('#keyword').val();
+		location.href='/system/consent'+m_type;
+	}
+
+    $(function(){
+        $("#keyword").keydown(function(e) {
+            if ((e.which && e.which === 13) || (e.keyCode && e.keyCode === 13)) {
+            	cng_properties();
+                return false;
+            } else {
+                return true;
+            }
+        });
+    });
+
+</script>
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

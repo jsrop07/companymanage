@@ -1,0 +1,130 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1>担当者<?php if($this->data['idx']==''){ echo "登録"; }else{ echo "修正"; }?></h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">受発注管理</li>
+    <li class="breadcrumb-item"><a href='/order/partner'>パートナー社情報管理</a></li>
+    <?php if($this->data['idx']!=''):?>
+	    <li class="breadcrumb-item"><a href='/order/partnermemberwrite?idx=<?php echo $this->data['idx']?>'><?php echo $this->data['idx']?></a></li>
+	<?php endif?>
+    <li class="breadcrumb-item active">担当者<?php if($this->data['idx']==''){ echo "登録"; }else{ echo "修正"; }?></li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+
+.form-control::-webkit-input-placeholder { color: #bbbbbb; }  /* WebKit, Blink, Edge */
+.form-control:-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 4 to 18 */
+.form-control::-moz-placeholder { color: #bbbbbb; }  /* Mozilla Firefox 19+ */
+.form-control:-ms-input-placeholder { color: #bbbbbb; }  /* Internet Explorer 10-11 */
+.form-control::-ms-input-placeholder { color: #bbbbbb; }  /* Microsoft Edge */
+</style>
+
+<?php
+
+	$tel=explode("-",$this->data['member_tel']);
+	$mobile=explode("-",$this->data['member_hp']);
+	$kanjimei=explode(" ",$this->data['member_name_kanji']);
+	$kanamei=explode(" ",$this->data['member_name_kana']);
+	$engmei=explode(" ",$this->data['member_name_eng']);
+
+
+	$base_idx=$this->data['client_idx'];
+	if($base_idx==''){
+		$base_idx=$this->q['base_idx'];
+	}
+
+
+?>
+
+<div class='card'>
+	<form method='post' onsubmit='chk_form(this);return false;'>
+		<input type='hidden' name='base_idx' value='<?php echo $base_idx?>'/>
+		<input type='hidden' name='idx' value='<?php echo $this->data['idx']?>'/>
+		<div class='card-header'>担当者情報登録・修正</div>
+		<div class='card-body'>
+			<dl class="row">
+
+				<dt class="col-sm-3">担当者名（漢字）</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='member_name_kanji_sei' name='member_name_kanji_sei' value='<?php echo $kanjimei[0]?>' placeholder='田中' style='width:auto;display:inline-block;'/> <input type='text' class='form-control' id='member_name_kanji_mei' name='member_name_kanji_mei' value='<?php echo $kanjimei[1]?>' placeholder='太郎' style='width:auto;display:inline-block;'/>
+				</dd>
+
+				<dt class="col-sm-3">担当者名（カナ）</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='member_name_kana_sei' name='member_name_kana_sei' value='<?php echo $kanamei[0]?>' placeholder='タナカ' style='width:auto;display:inline-block;'/> <input type='text' class='form-control' id='member_name_kana_mei' name='member_name_kana_mei' value='<?php echo $kanamei[1]?>' placeholder='タロウ' style='width:auto;display:inline-block;'/>
+				</dd>
+				<dt class="col-sm-3">部署</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='member_depart' name='member_depart' value='<?php echo $this->data['member_depart']?>' placeholder=''/>
+				</dd>
+				<dt class="col-sm-3">職責	</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='member_position' name='member_position' value='<?php echo $this->data['member_position']?>' placeholder=''/>
+				</dd>
+				<dt class="col-sm-3">連絡先（電話）</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='member_tel_1' name='member_tel_1' value='<?php echo $tel[0]?>' placeholder='012' size='3' maxlength='3' style='width:auto;display:inline-block;'/> - <input type='text' class='form-control' id='member_tel_2' name='member_tel_2' value='<?php echo $tel[1]?>' placeholder='3456' size='4' maxlength='4' style='width:auto;display:inline-block;'/> - <input type='text' class='form-control' id='member_tel_3' name='member_tel_3' value='<?php echo $tel[2]?>' placeholder='7890' size='4' maxlength='4' style='width:auto;display:inline-block;'/>
+				</dd>
+				<dt class="col-sm-3">連絡先（携帯）</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='member_hp_1' name='member_hp_1' value='<?php echo $mobile[0]?>' placeholder='012' size='3' maxlength='3' style='width:auto;display:inline-block;'/> - <input type='text' class='form-control' id='member_hp_2' name='member_hp_2' value='<?php echo $mobile[1]?>' placeholder='3456' size='4' maxlength='4' style='width:auto;display:inline-block;'/> - <input type='text' class='form-control' id='member_hp_3' name='member_hp_3' value='<?php echo $mobile[2]?>' placeholder='7890' size='4' maxlength='4' style='width:auto;display:inline-block;'/>
+				</dd>
+
+				<dt class="col-sm-3">連絡先（メールアドレス）</dt>
+				<dd class="col-sm-9">
+					<input type='text' class='form-control' id='member_email' name='member_email' value='<?php echo $this->data['member_email']?>' placeholder='email@abc.com'/>
+				</dd>
+
+			</dl>
+			<p class='text-center'>
+				<input type='submit' class='btn btn-danger' value='<?php if($this->data['idx']==''){ echo "登録"; }else{ echo "修正"; }?>'/>
+				<a href='/order/partnerview?idx=<?php echo (($this->data['idx']=='')?$this->q['base_idx']:$this->data['idx'])?>' class='btn btn-default'/>戻る</a>
+			</p>
+		</div>
+	</form>
+</div>
+
+<script type='text/javascript'>
+	function chk_form(f){
+
+		if(f.member_name_kanji_sei.value.length<1){
+			alert('担当者名（漢字）の性を入力してください。');
+			f.member_name_kanji_sei.focus();
+			return false;
+		}
+		if(f.member_name_kanji_mei.value.length<1){
+			alert('担当者名（漢字）の名を入力してください。');
+			f.member_name_kanji_mei.focus();
+			return false;
+		}
+		if(f.member_name_kana_sei.value.length<1){
+			alert('担当者名（カナ）の性を入力してください。');
+			f.member_name_kana_sei.focus();
+			return false;
+		}
+		if(f.member_name_kana_mei.value.length<1){
+			alert('担当者名（カナ）の名を入力してください。');
+			f.member_name_kana_mei.focus();
+			return false;
+		}
+
+
+
+		if(confirm("<?php echo (($this->data['main']['idx']=='')?"登録":"修正")?>します。よろしいですか？")){
+			f.submit();
+		}
+	}
+
+
+</script>
+
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

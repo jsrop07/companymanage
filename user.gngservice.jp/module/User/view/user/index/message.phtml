@@ -1,0 +1,144 @@
+<div>
+	<h3><?php
+		if($this->mbox=='receiver'){
+			echo $this->translate("Received Message");
+		}else if($this->mbox=='sender'){
+			echo $this->translate("Sended Messages");
+		}else{
+			echo $this->translate("Saved Messages");
+		}?></h3>
+	<div class='pull-right' style='padding-bottom:5px;'>
+		<a href='/user/message' class='btn btn-<?php if($this->mbox=='receiver'){echo "primary";}else{ echo "default"; }?>'><?php echo $this->translate("Received Message")?></a>
+		<a href='/user/message?box=sender' class='btn btn-<?php if($this->mbox=='sender'){echo "primary";}else{ echo "default"; }?>'><?php echo $this->translate("Sended Messages")?></a>
+		<a href='/user/message?box=saved' class='btn btn-<?php if($this->mbox=='saved'){echo "primary";}else{ echo "default"; }?>'><?php echo $this->translate("Saved Messages")?></a>
+	</div>
+	<div class='pull-left' style='padding-top:15px;'>
+		<?php
+			if($this->mbox!='saved'){
+				echo $this->translate("Do not keep the message it will be deleted automatically after 30 days.");
+			}else{
+				echo $this->translate("Saved messages unless you delete it, it will not be deleted.");
+			}
+		?>
+	</div>
+	<table class='table messagebox' style='border-bottom:1px solid #dddddd;'>
+		<tr class='warning'>
+			<th class='hidden-md hidden-sm hidden-xs text-center' style='width:60px;'><input type='checkbox' onclick='check_all(this);'/></th>
+			<th class='<?php if($this->mbox=='sender'){echo"hide ";}?>text-center' style='width:120px;'><?php echo $this->translate("Sender")?></th>
+			<th class='<?php if($this->mbox=='receiver'){echo"hide ";}?>text-center' style='width:120px;'><?php echo $this->translate("Receiver")?></th>
+			<th class='hidden-xs text-center' style='width:120px;'><?php echo $this->translate("Send Date")?></th>
+			<th class='text-center'><?php echo $this->translate("Comment")?></th>
+			<th class='hidden-sm hidden-xs text-center' style='width:100px;'><?php echo $this->translate("Read")?></th>
+		</tr>
+
+		<?php foreach($this->list as $k):?>
+			<tr class='text-center'>
+				<td class='hidden-md hidden-sm hidden-xs'><input type='checkbox' name='message_idx[]' value='<?php echo $k['idx']?>'/></td>
+				<td class='<?php if($this->mbox=='sender'){echo"hide ";}?>nicknames'>
+					<?php echo \Custom\Session\UserFunc::FanclubNickNameLoader('',$k['sender_idx'],$k['fanclub_idx']);?>
+				</td>
+				<td class='<?php if($this->mbox=='receiver'){echo"hide ";}?>nicknames'>
+					<?php echo \Custom\Session\UserFunc::FanclubNickNameLoader('',$k['receiver_idx'],$k['fanclub_idx']);?>
+				</td>
+				<td class='hidden-xs'><?php if(strtotime($k['senddate'])>strtotime(date("Y-m-d"))){
+						echo date("H:i:s",strtotime($k['senddate']));
+					}else{
+						echo date("Y-m-d",strtotime($k['senddate']));
+					}?></td>
+				<td class='text-left' style='cursor:pointer;' onclick='message_open("<?php echo $k['idx']?>");'>
+					<?php if($k['message_type']=='invite_direct_chat'):?>
+						<p style='float:left;margin-right:5px;margin:0;padding:0;margin-right:5px;'><label class='label label-warning'><?php echo $this->translate("1:1 Chat")?></label></p>
+					<?php endif?>
+					<p class='comment' style='margin-top:3px;'>
+						<?php echo $k['comment']?>
+					</p>
+				</td>
+				<td class='hidden-sm hidden-xs'><?php echo ($k['read_yn']=='y')?$this->translate("Readed"):$this->translate("Didn't read")?></td>
+			</tr>
+		<?php endforeach;
+			if($this->list->count()==0):?>
+				<tr>
+					<td colspan='6' class='text-center' style='height:100px;'><?php echo $this->translate("None Messages.")?></td>
+				</tr>
+		<?php endif?>
+	</table>
+	<p class='text-right'>
+		<button onclick='message_delete();return false;' class='btn btn-danger'><?php echo $this->translate("Delete")?></button>
+	</p>
+	<div class='text-center' style='margin-top:30px;'>
+		<?php
+		echo $this->paginationControl(
+			$this->list,
+			'sliding',
+			array('layout/pagination.phtml', 'Index'),
+			array('url' => 'message?box='.$this->mbox)
+		);
+		?>
+	</div>
+
+<script type='text/javascript'>
+var messagebox_type='<?php echo $this->mbox?>';
+function check_all(ids){
+	var inputs=document.getElementsByName("message_idx[]");
+	for(var i=0;i<inputs.length;i++){
+		inputs[i].checked=ids.checked;
+	}
+}
+function message_delete(){
+	var inputs=document.getElementsByName("message_idx[]");
+	var values='';
+	for(var i=0;i<inputs.length;i++){
+		if(inputs[i].checked==true){
+			values+=inputs[i].value+'|';
+		}
+	}
+	if(values==''){
+		alert("<?php echo $this->translate("Please select the message you want to delete.")?>");
+		return false;
+	}
+	if(values!=''){
+		$.ajax({
+			type: 'POST',
+			url: '/api?api=deleteMessage',
+			data: {
+				whoami:'<?php echo $this->mbox?>',
+				msg_idxs:values,
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				if(response['return']==true){
+					alert("<?php echo $this->translate('It was deleted.')?>");
+					location.reload();
+				}
+			},
+		});
+	}
+}
+function message_open(idx){
+	loaderUrl='/api?api=messageReader';
+	$.ajax({
+		type: 'POST',
+		url: loaderUrl,
+		data: {
+			idx:idx
+		},
+		dataType:"JSON",
+		error: function(){
+			alert("<?php echo $this->translate('An error occurred')?>")
+		},
+		success: function(response){
+			$('#connect_alert').alert('close');
+			da=response['return'];
+			messageLoader(da);
+		},
+	});
+}
+<?php
+if($this->messageNumber!=''):?>
+	$(document).ready(function(){
+		message_open('<?php echo $this->messageNumber?>');
+	});
+<?php endif?>
+</script>

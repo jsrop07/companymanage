@@ -1,0 +1,92 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1>
+	<?php if($this->projectdata['idx']!=''):?>
+	    「<?php echo $this->projectdata['client_name']?>」<span style='font-size:0.8em;'>様の</span>「<?php echo $this->projectdata['project_name']?>」<span style='font-size:0.8em;'>受発注一覧</span>
+	<?php else:?>
+		受発注一覧
+    <?php endif?>
+
+</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">受発注管理</li>
+    <li class="breadcrumb-item active"><a href='/order/order'>受発注一覧</a></li>
+    <?php if($this->projectdata['idx']!=''):?>
+	    <li class="breadcrumb-item active"><a href='/order/contract?project_idx=<?php echo $this->projectdata['idx']?>'><?php echo $this->projectdata['client_name']?>様の<?php echo $this->projectdata['project_name']?>契約一覧</a></li>
+    <?php endif?>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+</style>
+
+
+
+<div class='list'>
+	<table class='table table-bordered table-hover table-sm'>
+		<tr class='thead-dark text-center'>
+			<th style='max-width:;'>パートナー</th>
+			<th style='max-width:;'>プロジェクト</th>
+			<th style='max-width:;'>状態</th>
+			<th style='max-width:;'>登録日</th>
+		</tr>
+		<?php if(sizeof($this->orderlist)>0):
+			foreach($this->orderlist as $l):?>
+				<tr class='text-center'>
+					<td><a href='/order/contractview?idx=<?php echo $l['idx']?>'><?php echo $l['client_name']?></a></td>
+					<td><?php echo $l['project_name']?></td>
+					<td><?php $status='';
+					if($l['order_status']==''){
+						switch($l['estimate_status']){
+							case "registered": $status="<span style='color:red;font-weight:bold;'>見積書作成済み</span>"; break;
+							case "mail_sended": $status="<span style='color:green;font-weight:bold;'>見積書送信済み</span>"; break;
+							case "signed_signature": $status="<span style='color:green;font-weight:bold;'>見積書署名完了</SPAN>"; break;
+							default: $status="<span style='color:red;font-weight:bold;'>未着手</SPAN>"; break;
+						}
+					}
+					if($l['order_status']!=''){
+						switch($l['order_status']){
+							case "registered": $status="<span style='color:red;font-weight:bold;'>注文書作成済み</span>"; break;
+							case "mail_sended": $status="<span style='color:green;font-weight:bold;'>注文書送信済み</span>"; break;
+							case "signed_signature": $status="<span style='color:green;font-weight:bold;'>注文書署名完了</SPAN>"; break;
+						}
+					}
+					echo $status;
+					?></td>
+					<td><?php echo $l['wdate']?></td>
+				</tr>
+		<?php endforeach;
+		else:?>
+			<tr>
+				<td colspan='5' class='text-center'>データがありません。</td>
+			</tr>
+		<?php endif; ?>
+	</table>
+	<div class='text-right'>
+		<a href='/order/contractwrite' class='btn btn-warning'>新規登録</a>
+	</div>
+</div>
+
+<div class='text-center'>
+	<?php
+	echo $this->paginationControl(
+		$this->orderlist,
+		'sliding',
+		array('layout/pagination', 'Notice'),
+		array('url' => "")
+	);
+	?>
+</div>
+
+
+
+
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

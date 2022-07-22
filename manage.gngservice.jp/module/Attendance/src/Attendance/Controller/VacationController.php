@@ -1,0 +1,170 @@
+<?php
+namespace Attendance\Controller;
+
+use Zend\Mvc\Controller\Plugin\Layout;
+use Zend\Mvc\Controller\AbstractActionController;
+use Attendance\Model;
+use Zend\Mvc\MvcEvent;
+use Zend\View\Model\ViewModel;
+use Zend\View\Model\JsonModel;
+
+use Zend\Mail;
+use Zend\Mime\Message as MimeMessage;
+use Zend\Mime\Part as MimePart;
+use Zend\Mail\Transport\Smtp as SmtpTransport;
+use Zend\Mail\Transport\SmtpOptions;
+
+class VacationController extends AbstractActionController
+{
+	public function loginCheck(){
+		if($_SESSION['userInfo']['user_email']==''){
+			$this->redirect()->toUrl("/user/loginstart?rurl=".$_SERVER['REQUEST_URI']);
+		}
+	}
+
+
+	public function indexAction(){
+		$this->redirect()->toUrl("/vacation/month");
+
+	}
+
+	public function apiAction(){
+		$vm= new JsonModel();
+
+		$r=$this->params()->fromRoute();
+		$p=$this->params()->fromPost();
+		$tbl=$this->getServiceLocator()->get('VacationTable');
+		$commontbl=$this->getServiceLocator()->get('CommonTable');
+		switch($p['action']){
+
+            case "getversion":
+                if($p['os']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO OS, EX: "ANDROID" or "IOS"';
+                    return $vm;
+                }
+                $res=$tbl->getVersion($p);
+                $vm->result='0';
+                $vm->version=$res['version'];
+                $vm->release_date=date("YmdHis",strtotime($res['release_date']));
+                break;
+
+
+		}
+		return $vm;
+
+	}
+
+
+
+	public function monthAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('VacationTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y-m");
+        }
+        $vm->dates=$q['dates'];
+        if($q['sort']==''){$q['sort']='date_desc';}
+        $vm->sort=$q['sort'];
+        $vm->search_key=str_replace("'",'"',$q['search_key']);
+        $vm->vacationlist=$tbl->getVacationList($q);
+
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("attendance/vacation/month");
+		return $vm;
+	}
+
+
+    public function yearAction(){
+        $this->loginCheck();
+        $config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('VacationTable');
+
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $r=$this->params()->fromRoute();
+        $vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y");
+        }
+        $vm->dates=$q['dates'];
+        if($q['sort']==''){$q['sort']='date_desc';}
+        $vm->sort=$q['sort'];
+        $vm->search_key=str_replace("'",'"',$q['search_key']);
+        $vm->vacationlist=$tbl->getVacationListYear($q);
+
+        $this->layout()->setVariables(array('config'=>$config));
+        $vm->setTemplate("attendance/vacation/year");
+        return $vm;
+    }
+
+
+
+    public function memberAction(){
+        $this->loginCheck();
+        $config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('VacationTable');
+
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $r=$this->params()->fromRoute();
+        $vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y");
+        }
+        $vm->dates=$q['dates'];
+        if($q['sort']==''){$q['sort']='amount_asc';}
+        $vm->sort=$q['sort'];
+        $vm->search_key=str_replace("'",'"',$q['search_key']);
+        $vm->vacationlist=$tbl->getVacationMemberList($q);
+
+        $this->layout()->setVariables(array('config'=>$config));
+        $vm->setTemplate("attendance/vacation/member");
+        return $vm;
+    }
+
+
+
+    public function memberdetailAction(){
+        $this->loginCheck();
+        $config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('VacationTable');
+
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $r=$this->params()->fromRoute();
+        $vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y");
+        }
+        $vm->dates=$q['dates'];
+        if($q['sort']==''){$q['sort']='date_desc';}
+        $vm->sort=$q['sort'];
+        $vm->search_key=str_replace("'",'"',$q['search_key']);
+        $vm->data=$tbl->getVacationMemberInfo($q);
+
+        $this->layout()->setVariables(array('config'=>$config));
+        $vm->setTemplate("attendance/vacation/memberdetail");
+        return $vm;
+    }
+
+
+
+
+    public function sortArrayByKey( $array, $sortKey, $sortType = SORT_ASC ) {
+        $tmpArray = array();
+        foreach ( $array as $key => $row ) {
+            $tmpArray[$key] = $row[$sortKey];
+        }
+        array_multisort( $tmpArray, $sortType, $array );
+        unset( $tmpArray );
+        return $array;
+    }
+
+}

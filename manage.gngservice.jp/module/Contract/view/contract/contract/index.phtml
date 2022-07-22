@@ -1,0 +1,64 @@
+<div class='row' style='margin-top:20px;'>
+
+    <div class='col-12 col-lg-2'>
+        <h5 style='font-size:14pt'>契約管理</h5>
+        <div class="left-menu list-group">
+            <a class="list-group-item active" href='<?=$this->url('contract', array('action'=>'index'));?>'>契約一覧</a>
+        </div>
+    </div>
+
+    <div class='col-12 col-lg-10'>
+        <h1>契約一覧</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+                <li class="breadcrumb-item active"><a href="<?=$this->url('contract', array('action'=>'index'));?>">契約情報一覧</a></li>
+            </ol>
+        </nav>
+
+        <div class="list">
+        <?php
+        if (count($contract) == 0):
+        ?>
+            <p class="text-justify">契約情報がありません。</p>
+        <?php
+        else:
+        ?>
+            <table class='table table-bordered table-hover table-sm'>
+                <thead class='thead-dark'>
+                    <tr>
+                        <th>契約番号</th>
+                        <th>契約名</th>
+                        <th>契約開始日</th>
+                        <th>契約終了日</th>
+                        <th>委託元</th>
+                        <th>委託先</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php
+                foreach ($contracts as $contract):
+                ?>
+                    <tr>
+                        <td><?=$this->escapeHtml($contract->contract_no);?></td>
+                        <td><?=$this->escapeHtml($contract->contract_name);?></td>
+                        <td><?=$this->escapeHtml($contract->contract_start_date);?></td>
+                        <td><?=$this->escapeHtml($contract->contract_end_date);?></td>
+                        <td><?=$this->escapeHtml($contract->contractor_id);?></td>
+                        <td><?=$this->escapeHtml($contract->subcontractor_id);?></td>
+                    </tr>
+                <?php
+                endforeach;
+                ?>
+                </tbody>
+            </table>
+        <?php
+        endif;
+        ?>
+        <div class="text-right">
+                <a href="<?=$this->url('contract', array('action'=>'add'));?>" class="btn btn-warning">登録</a>
+            </div>
+        </div>
+    </div>
+
+</div>

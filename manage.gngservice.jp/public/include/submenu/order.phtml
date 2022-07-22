@@ -1,0 +1,12 @@
+<div class='row' style='margin-top:20px;'>
+	<div class='col-12 col-lg-2'>
+		<h5 style='font-size:14pt'>受発注管理</h5>
+		<div class="left-menu list-group">
+			<a class="list-group-item<?php if(strstr($_SERVER['REQUEST_URI'],"/order/partner")){ echo " active"; }?>" href='/order/partner'>パートナー社情報管理</a>
+			<a class="list-group-item<?php if(strstr($_SERVER['REQUEST_URI'],"/order/project")){ echo " active"; }?>" href='/order/project'>プロジェクト情報管理</a>
+			<a class="list-group-item<?php if(strstr($_SERVER['REQUEST_URI'],"/order/contract") || strstr($_SERVER['REQUEST_URI'],"/order/estimate") || strstr($_SERVER['REQUEST_URI'],"/order/order")){ echo " active"; }?>" href='/order/contract'>受発注状況管理</a>
+		</div>
+	</div>
+	<div class='col-12 col-lg-10'>
+
+

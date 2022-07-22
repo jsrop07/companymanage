@@ -1,0 +1,173 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/benefits.phtml';?>
+<?php $yobi = array("日","月","火","水","木","金","土"); ?>
+<h1><?php echo $this->memberinfo['data1']['employee_name_kanji_1']?> <?php echo $this->memberinfo['data1']['employee_name_kanji_2']?> (<?php echo $this->memberinfo['data1']['employee_name_kana_1']?> <?php echo $this->memberinfo['data1']['employee_name_kana_2']?>)</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">交通費・その他経費管理</li>
+    <li class="breadcrumb-item"><a href='/benefits/commute'>交通費</a></li>
+    <li class='breadcrumb-item active'><?php echo $this->memberinfo['data1']['employee_name_kanji_1']?> <?php echo $this->memberinfo['data1']['employee_name_kanji_2']?></li>
+  </ol>
+</nav>
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+</style>
+
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css"/>
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);'/>
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>'/>
+
+
+<div class='' style=''>
+    <div style='text-align:center;position:relative;z-index:4;font-size:14pt;height:35px;'>
+        <a href='/benefits/commuteview?dates=<?php echo date("Y-m",strtotime("1 months ago",strtotime($this->dates." 01:01:01")))?>&employee_idx=<?php echo $this->employee_idx?>&sort=<?php echo $this->sort?>' onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー"/></a>
+        &nbsp; &nbsp;
+        <?php echo $this->dates;?>（<?php echo $this->start_date;?>~<?php echo $this->end_date;?>） <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt="" width="28" height="28" title="カレンダー" id='datepickerview'/></a>
+        &nbsp; &nbsp;
+        <a <?php
+            ?>href='/benefits/commuteview?dates=<?php echo date("Y-m",strtotime("+1 months",strtotime($this->dates."-01 01:01:01")))?>&employee_idx=<?php echo $this->employee_idx?>&sort=<?php echo $this->sort?>'<?php
+        ?> onclick='showon();'><img src="/icons/chevron-right.svg" alt="" width="28" height="28" title="カレンダー"/></a>
+    </div>
+</div>
+
+
+
+<div class='list'>
+    <table class='tbl-small-fonts table table-bordered table-hover table-sm'>
+        <tr class='thead-dark'>
+            <th class='text-right' style='max-width:;'>日付</th>
+            <th class='text-center' style='max-width:;'>区間</th>
+            <th class='text-center' style='max-width:;'>種類</th>
+            <th class='text-center' style='max-width:;'>目的</th>
+            <th class='text-center' style='max-width:;'>領収証</th>
+            <th class='text-center' style='max-width:;'>金額</th>
+        </tr>
+        <?php $aii=1; 
+        if(sizeof($this->data)>0):
+            foreach($this->data as $l):?>
+                <tr <?php
+                
+                ?> title='<?php echo $l['notice_title']?>'>
+                    <td class='text-right'><?php if($l['bill_type']=='0'){ echo "-"; }else{ echo intval(substr($l['start_date'],4,2))."月".intval(substr($l['start_date'],-2,2))."日(".$yobi[date("w",strtotime($l['start_date']."010101"))].")"; }?></td>
+                    <td class='text-center'><?php echo $l['from_station'];?> - <?php echo $l['to_station'];?></td>
+                    <td class='text-center'><?php echo $l['category'];?></td>
+                    <td class='text-center'><?php switch($l['bill_type']){case "0":echo "定期券";break; default:echo "".$l['reason']."";}?></td>
+                    <td class='text-center'><?php if($l['img_url']!=''){ echo "<a href='#none' onclick='img_view(\"".$l['img_url']."\");return false;'>有</a>";}else{ echo "無"; }?></td>
+                    <td class='text-center'><?php if($l['price']!=''){ echo number_format($l['price'])."円";}else{ echo "-"; }?></td>
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='6' class='text-center'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+</div>
+
+
+<p class='text-center'>
+    <a href='/benefits/commute?dates=<?php echo $this->dates?>&sort=<?php echo $this->sort?>' class='btn btn-danger'>戻る</a>
+</p>
+
+
+
+<div class="modal fade" id="imgviewer" tabindex="-1" role="dialog" aria-labelledby="imgviewer" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">領収証</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id='img_viewer'>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type='text/javascript'>
+$('#imgviewer').on('show.bs.modal', function () {
+
+});
+function img_view(img){
+    document.getElementById("img_viewer").innerHTML="<img src='"+img+"' style='width:100%;max-height:100%;'/>";
+    $('#imgviewer').modal('show');
+}
+</script>
+
+
+
+
+
+
+<script>
+$(function(){
+    $('#viewdate').datetimepicker({
+        format:'Y-m',
+        value:'<?php echo $this->dates?>',
+        onShow:function( ct ){
+            this.setOptions({
+                maxDate:$('#maxdate').val()?$('#maxdate').val():false
+            }),
+            setTimeout(function() {
+                $('.xdsoft_datetimepicker').css({
+                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
+                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
+                });
+                $('.xdsoft_calendar').css({'display':'none'});
+//              console.log(getRealOffsetTop(document.getElementById("datepickerview"))+'px'+' '+getRealOffsetLeft(document.getElementById("datepickerview"))+'px');
+                $('.xdsoft_datetimepicker').css({
+                    'visibility' : 'visible'
+                });
+            }, 100);
+        },
+        onChangeMonth: function ( ct ) {
+            if((ct.getMonth()+1)<10){
+                act='0'+(ct.getMonth()+1);
+            }else{
+                act=(ct.getMonth()+1);
+            }
+            val=ct.getFullYear()+'-'+act;
+            change_location(val);
+        },
+        onClose: function () {
+            $('.xdsoft_datetimepicker').css({
+                'visibility' : 'hidden'
+            });
+        },
+        timepicker:false
+    });
+    $('.xdsoft_datetimepicker').css({
+        'visibility' : 'hidden'
+    });
+    $.datetimepicker.setLocale('ja');
+});
+
+ function getRealOffsetTop(el){
+  return el ? el.offsetTop + getRealOffsetTop(el.offsetParent) : 0;
+ }
+ function getRealOffsetLeft(el){
+  return el ? el.offsetLeft + getRealOffsetLeft(el.offsetParent) : 0;
+ }
+ function change_location(val){
+    va=val.split(' ');
+    va2=va[0].split('-');
+    showon();
+    location.href='/attendance/log_member?employee_idx=<?php echo $this->employee_idx?>&dates='+va2[0]+'-'+va2[1];
+ }
+</script>
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

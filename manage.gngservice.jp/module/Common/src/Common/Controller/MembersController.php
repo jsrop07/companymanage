@@ -1,0 +1,89 @@
+<?php
+namespace Common\Controller;
+
+use Zend\Mvc\Controller\AbstractActionController;
+use Zend\View\Model\ViewModel;
+use Zend\View\Model\JsonModel;
+use Zend\Session\Container;
+
+class MembersController extends AbstractActionController
+{
+
+	public function loginCheck(){
+		if($_SESSION['userInfo']['user_email']==''){
+			$this->redirect()->toUrl("/user/loginstart?rurl=".$_SERVER['REQUEST_URI']);
+		}
+	}
+
+
+	public function apiAction(){
+		$tbl=$this->getServiceLocator()->get('CommonTable');
+		$deftbl=$this->getServiceLocator()->get('DefaultTable');
+		$pushtbl=$this->getServiceLocator()->get('PushTable');
+		$config=$this->getServiceLocator()->get('config');
+        $g=$this->params()->fromQuery();
+        $p=$this->params()->fromPost();
+
+        $holiday_type=$tbl->getHolidayType();
+
+        $vm = new JsonModel();
+
+        switch($p['action']){
+
+            case "getmemberinfo":
+                $tbl->tester_logger('getmemberinfo');
+                if($p['user_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT USERID';
+                    return $vm;
+                }
+                if($p['password']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT PASSWORD';
+                    return $vm;
+                }
+
+                $res=$tbl->getMemberInfo($p);
+//                print_r($res);exit;
+                if($res){
+	                $vm->result='0';
+	                $vm->data=$res;
+    	        }else{
+    	        	$vm->result='1';
+    	        	$vm->resultcode='ERROR';
+    	        }
+                break;
+
+
+            case "setmemberinfo":
+                $tbl->tester_logger('setmemberinfo');
+                if($p['user_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT USERID';
+                    return $vm;
+                }
+                if($p['password']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT PASSWORD';
+                    return $vm;
+                }
+                $res=$tbl->setMemberInfo($p);
+               // print_r($res);exit;
+                if($res['status']=='OK'){
+                    $vm->result='0';
+                    $vm->data=$res;
+                }else{
+                    $vm->result='1';
+                    $vm->resultcode=$res['errorcode'];
+                }
+                break;
+
+        }
+        return $vm;
+    }
+
+
+
+
+
+}

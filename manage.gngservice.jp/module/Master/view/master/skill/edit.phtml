@@ -1,0 +1,98 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/master.phtml';?>
+<h1>スキル情報管理</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/master/skill'>スキル情報管理</a></li>
+    <li class="breadcrumb-item active"><?php if($this->data['skill_code']!=''):?>
+        <a href='/master/skilledit?skill_code=<?php echo $this->data['skill_code']?>'>「<?php echo $this->data['skill_name']?>」修正</a>
+    <?php else:?>
+        <a href='/master/skilledit'>登録</a>
+    <?php endif?>
+    </li>
+  </ol>
+</nav>
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+</style>
+<script type='text/javascript'>
+function chk_forms(f){
+    if(f.skill_code.value.length<1){
+        alert("スキルコードを入力してください。");
+        f.skill_code.focus();
+        return false;
+    }
+    if(f.skill_name.value.length<1){
+        alert("スキル名を入力してください。");
+        f.skill_name.focus();
+        return false;
+    }
+    f.submit();
+}
+function delete_this(code){
+    if(confirm("削除したら回復できません。よろしいですか？")){
+        forms=document.getElementsByTagName("form");
+        forms[1].actions.value='delete';
+        chk_forms(forms[1]);
+    }
+}
+var rets=new Array();
+<?php foreach($this->newkilltype as $k => $rr){?>
+    rets[<?php echo $k?>]='<?php echo $rr?>';
+<?php }?>
+function types_codechange(ids){
+    document.getElementById("skill_code").value=rets[ids.value];
+}
+</script>
+
+<div class='list'>
+    <form method='post' action='' onsubmit='chk_forms(this);return false;'>
+        <?php if($this->data['skill_code']!=''):?>
+            <input type='hidden' name='actions' value='edit'/>
+            <input type='hidden' name='origin_skill_type' value='<?php echo $this->data['skill_type']?>'/>
+        <?php endif?>
+        <table class='tbl-small-fonts table table-bordered table-hover table-sm'>
+            <tr>
+                <th style='width:150px;'><p class='col-form-label'>スキルコード</p></th>
+                <td><input type='text' id='skill_code' name='skill_code' <?php if($this->data['skill_code']!=''){ echo " readonly='readonly'";}?> class='form-control' value='<?php echo $this->data['skill_code']?>'/></td>
+            </tr>
+            <tr>
+                <th><p class='col-form-label'>スキルタイプ</p></th>
+                <td><select name='skill_type' id='skill_type' class='form-control' <?php if($this->data['skill_code']==''):?>onchange='types_codechange(this);'<?php endif?>>
+                        <option value='1'<?php if($this->data['skill_type']=='1' || $this->skill_type=='1'){echo " selected='selected'";}?>>業務スキル</option>
+                        <option value='2'<?php if($this->data['skill_type']=='2' || $this->skill_type=='2'){echo " selected='selected'";}?>>プログラムスキル</option>
+                        <option value='3'<?php if($this->data['skill_type']=='3' || $this->skill_type=='3'){echo " selected='selected'";}?>>ﾐﾄﾞﾙｳｪｱ･ﾂｰﾙスキル</option>
+                        <option value='4'<?php if($this->data['skill_type']=='4' || $this->skill_type=='4'){echo " selected='selected'";}?>>ＯＳスキル</option>
+                        <option value='5'<?php if($this->data['skill_type']=='5' || $this->skill_type=='5'){echo " selected='selected'";}?>>ＤＢスキル</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <th><p class='col-form-label'>スキル名</p></th>
+                <td><input type='text' name='skill_name' class='form-control' value='<?php echo $this->data['skill_name']?>'/></td>
+            </tr>
+            <?php if(sizeof($this->data['member_list'])>0):?>
+                <tr>
+                    <th><p class='col-form-label'>使用中プロジェクト</p></th>
+                    <td>
+                        <?php foreach($this->data['member_list'] as $m):?>
+                            <a style='font-size:13pt;' href='/resources/projectview?project_no=<?php echo $m['project_no']?>' target='_blank'><span class='badge badge-secondary'><?php echo $m['project_name']?></span></a><br/>
+                        <?php endforeach?>
+                    </td>
+                </tr>
+            <?php endif?>
+        </table>
+        <p class='text-center'>
+            <button class='btn btn-warning'><?php if($this->data['skill_code']!=''):?>修正<?php else:?>登録<?php endif?></button>
+            <?php if($this->data['skill_code']!=''):?><button onclick='delete_this("<?php echo $this->data['skill_code']?>");return false;' class='btn btn-danger'>削除</button><?php endif?>
+            <button class='btn btn-secondary' onclick='location.href="/master/skill?skill_type=<?php echo $this->skill_type?>";return false;'>戻る</button>
+        </p>
+    </form>
+</div>
+<?php if($this->data['skill_code']==''):?><script type='text/javascript'>types_codechange(document.getElementById("skill_type"));</script><?php endif?>
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

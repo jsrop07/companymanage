@@ -1,0 +1,1697 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/resources.phtml';?>
+<h1><?php if($this->s['employee_idx']==''):?>
+	社員登録（社員情報設定）
+	<?php else:?>
+		社員情報修正
+	<?php endif?></h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">人事・考課管理</li>
+    <li class="breadcrumb-item"><a href='/resources/employee'>社員一覧</a></li>
+    <?php if($this->s['employee_idx']!=''):?>
+    	<li class="breadcrumb-item"><?php echo $this->s['employee_name_kanji_1']?> <?php echo $this->s['employee_name_kanji_2']?></li>
+    <?php endif?>
+    <?php if($this->s['employee_idx']!=''):?>
+	    <li class="breadcrumb-item active"><a href='/resources/employeewrite?idx=<?php echo $this->s['employee_idx']?>'>社員情報修正</a></li>
+    <?php else:?>
+	    <li class="breadcrumb-item active"><a href='/resources/employeewrite'>社員登録</a></li>
+	<?php endif?>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.employee_insert .row{border-bottom:1px dotted #aaaaaa;padding-top:5px;padding-bottom:5px;margin-bottom:0;}
+	.employee_insert .col-sm-2{border-right:1px solid #aaaaaa;padding-top:3px;}
+	.red{color:red;}
+	.error_active{border-color:red;background-color:#ef9a9a;}
+	.error_text{color:red;padding:0;margin:0;}
+</style>
+
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/resources/employeewrite_2step' id='employee_form' onsubmit='chk_employee_form(this);return false;'>
+	<input type='hidden' name='employee_idx' value='<?php echo $this->s['employee_idx']?>'/>
+	<input type='hidden' name='idx' value='<?php echo $this->s['employee_idx']?>'/>
+	<input type='hidden' id='actionstep' name='actionstep' value=''/>
+<div class='card employee_insert'>
+	<div class='card-header'>基本情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 社員区分</label>
+			<div class='col-sm-9'>
+				<?php if($this->s['employee_idx']==''):?>
+					<select name='employee_type' id='employee_type' class='form-control form-control-sm' style='width:163px;' onchange='cng_employee_type(this.value);'>
+						<option value='1'>正社員</option>
+						<option value='5'>フリーランサー</option>
+						<option value='2'>契約社員</option>
+						<option value='3'>パート</option>
+					</select>
+				<?php else:?>
+					<input type='hidden' name='employee_type' id='employee_type'/>
+					<?php switch($this->s['employee_type']){
+						case "1": echo "正社員";break;
+						case "2": echo "契約社員";break;
+						case "3": echo "パート";break;
+						case "4": echo "BP";break;
+					}
+					?>
+				<?php endif?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 社員番号</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='employee_no_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' <?php if($this->s['employee_idx']!='' && $this->s['employee_no']!=''):?>readonly='readonly'<?php endif?> name='employee_no' maxlength='8' value='<?php echo $this->s['employee_idx']?>' placeholder='0-000000' style='display:inline-block;width:100px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 社員名（漢字）</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='employee_name_kanji_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' name='employee_name_kanji_1' value='' placeholder='金' style='display:inline-block;width:247px;'/>
+				<input type='text' class='form-control form-control-sm' name='employee_name_kanji_2' value='' placeholder='太郎' style='display:inline-block;width:248px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 社員名（カナ）</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='employee_name_kana_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' name='employee_name_kana_1' value='' placeholder='キン' style='display:inline-block;width:247px;'/>
+				<input type='text' class='form-control form-control-sm' name='employee_name_kana_2' value='' placeholder='タロウ' style='display:inline-block;width:248px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 社員名（ローマ字）</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='employee_name_eng_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' name='employee_name_eng_1' value='' placeholder='Kin' style='display:inline-block;width:247px;'/>
+				<input type='text' class='form-control form-control-sm' name='employee_name_eng_2' value='' placeholder='Tarou' style='display:inline-block;width:248px;'/>
+			</div>
+		</div>
+		<div id='employee_1'>
+			<div class='form-group row' style='border-bottom:0;'>
+				<label class='col-sm-3'><span class='red'>■</span> 入社日</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='hire_date_msgbox'></p>
+					<select name='hire_date_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+						<option value=''> ---- </option>
+						<?php for($i=0;$i<100;$i++):?>
+							<option style='text-align:right;' value='<?php echo (2000+$i)?>'><?php echo (2000+$i)?></option>
+						<?php if((2000+$i)>=date("Y")){ $i=100; }
+						endfor?>
+					</select>年
+					<select name='hire_date_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=12;$i++):?>
+							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>月
+					<select name='hire_date_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=31;$i++):?>
+							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>日
+				</div>
+			</div>
+		</div>
+		<div id='employee_2'>
+			<div class='form-group row' style='border-bottom:0;'>
+				<label class='col-sm-3'><span class='red'>■</span> 雇用期間</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='hire_start_date_msgbox'></p>
+					<select name='hire_start_date_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+						<option value=''> ---- </option>
+						<?php for($i=0;$i<100;$i++):?>
+							<option style='text-align:right;' value='<?php echo (2000+$i)?>'><?php echo (2000+$i)?></option>
+						<?php if((2000+$i)>=date("Y")){ $i=100; }
+						endfor?>
+					</select>年
+					<select name='hire_start_date_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=12;$i++):?>
+							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>月
+					<select name='hire_start_date_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=31;$i++):?>
+							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>日
+					〜
+					<select name='hire_end_date_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+						<option value=''> ---- </option>
+						<?php for($i=0;$i<100;$i++):?>
+							<option style='text-align:right;' value='<?php echo (date("Y")+$i)?>'><?php echo (date("Y")+$i)?></option>
+						<?php
+						endfor?>
+					</select>年
+					<select name='hire_end_date_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=12;$i++):?>
+							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>月
+					<select name='hire_end_date_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=31;$i++):?>
+							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>日
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>社員情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 性別</label>
+			<div class='col-sm-9'>
+				<select name='gender' class='form-control form-control-sm' style='width:163px;'>
+					<option value='1'>男</option>
+					<option value='2'>女</option>
+				</select>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 生年月日</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='birthday_msgbox'></p>
+				<select name='birthday_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+					<option value=''> ---- </option>
+					<?php for($i=0;$i<100;$i++):?>
+						<option style='text-align:right;' value='<?php echo (1940+$i)?>'><?php echo (1940+$i)?></option>
+					<?php if((1940+$i)>=date("Y",time()-60*60*24*365*20)){ $i=100; }
+					endfor?>
+				</select>年
+				<select name='birthday_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+					<option value=''> -- </option>
+					<?php for($i=1;$i<=12;$i++):?>
+						<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+					<?php endfor?>
+				</select>月
+				<select name='birthday_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+					<option value=''> -- </option>
+					<?php for($i=1;$i<=31;$i++):?>
+						<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+					<?php endfor?>
+				</select>日
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class=''>■</span> マイナンバー</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='my_number_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' name='my_number_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:60px;'/> -
+				<input type='text' class='form-control form-control-sm' name='my_number_2' value='' maxlength='4' placeholder='5678' style='display:inline-block;width:60px;'/> -
+				<input type='text' class='form-control form-control-sm' name='my_number_3' value='' maxlength='4' placeholder='9012' style='display:inline-block;width:60px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 連絡先</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='tel_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' name='tel_1' value='' placeholder='090' maxlength='4' style='display:inline-block;width:50px;'/> -
+				<input type='text' class='form-control form-control-sm' name='tel_2' value='' placeholder='1234' maxlength='4' style='display:inline-block;width:60px;'/> -
+				<input type='text' class='form-control form-control-sm' name='tel_3' value='' placeholder='5678' maxlength='4' style='display:inline-block;width:60px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 郵便番号</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='postal_code_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' id='postal_code_1' name='postal_code_1' maxlength='3' value='' size='3' placeholder='123' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,1,"user")'/>
+				 - 
+				 <input type='text' class='form-control form-control-sm' id='postal_code_2' name='postal_code_2' maxlength='4' size='4' value='' placeholder='4567' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,2,"user")'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 住所 1</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='address_1_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' id='address_1' name='address_1' value='' placeholder='東京都港区芝' style='display:inline-block;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 住所 2</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='address_2_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' id='address_2' name='address_2' value='' placeholder='２−２２−１５ＳＴＫビール１Ｆ' style='display:inline-block;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> メールアドレス</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='company_mail_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' <?php if($this->s['employee_idx']!=''):?>readonly='readonly'<?php endif?> name='company_mail' value='' placeholder='test@gngs.co.jp' style='display:inline-block;width:500px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class=''>■</span> 最寄り駅</label>
+			<div class='col-sm-9'>
+				<input type='text' class='form-control form-control-sm' name='near_station' value='' placeholder='' style='display:inline-block;width:300px;'/>
+			</div>
+		</div>
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'><span class='red'>■</span> 配偶者</label>
+			<div class='col-sm-9'>
+				<select name='married' class='form-control form-control-sm' style='width:63px;'>
+					<option value='1'>有</option>
+					<option value='2'>無</option>
+				</select>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>厚生年金・健康保健・雇用保険</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+<!-- 		<div class='form-group row'>
+			<label class='col-sm-3'><span class=''>■</span> 健康保険交付日</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='health_insurance_date_msgbox'></p>
+				<select name='health_insurance_date_y1' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+					<option value='R'>令和</option>
+					<option value='H'>平成</option>
+					<option value='S'>昭和</option>
+				</select>
+				<select name='health_insurance_date_y2' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+					<option value=''> ---- </option>
+					<?php for($i=1;$i<=64;$i++):?>
+						<option value='<?php echo $i?>'><?php echo $i?>年</option>
+					<?php endfor?>
+				</select>
+				<select name='health_insurance_date_m' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+					<option value=''> -- </option>
+					<?php for($i=1;$i<=12;$i++):?>
+						<option value='<?php echo $i?>'><?php echo $i?>月</option>
+					<?php endfor?>
+				</select>
+				<select name='health_insurance_date_d' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+					<option value=''> -- </option>
+					<?php for($i=1;$i<=31;$i++):?>
+						<option value='<?php echo $i?>'><?php echo $i?>日</option>
+					<?php endfor?>
+				</select>
+			</div>
+		</div> -->
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'><span class='red'>■</span> 健康保険番号</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='health_insurance_no_msgbox'></p>
+				記号
+				<input type='text' class='form-control form-control-sm' name='health_insurance_no_1' value='19421337' maxlength='8' placeholder='19421337' style='display:inline-block;width:95px;'/>
+				番号
+				<input type='text' class='form-control form-control-sm' name='health_insurance_no_2' value='' maxlength='2' placeholder='90' style='display:inline-block;width:35px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 基礎年金番号</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='pension_insurance_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' name='pension_insurance_no_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:70px;'/> -
+				<input type='text' class='form-control form-control-sm' name='pension_insurance_no_2' value='' maxlength='6' placeholder='567890' style='display:inline-block;width:100px;'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'></span> 雇用保険取得日</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='emp_insurance_date_msgbox'></p>
+				<select name='emp_insurance_date_y1' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+					<option value='R'>令和</option>
+					<option value='H'>平成</option>
+					<option value='S'>昭和</option>
+				</select>
+				<select name='emp_insurance_date_y2' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+					<option value=''> ---- </option>
+					<?php for($i=1;$i<=64;$i++):?>
+						<option value='<?php echo $i?>'><?php echo $i?>年</option>
+					<?php endfor?>
+				</select>
+				<select name='emp_insurance_date_m' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+					<option value=''> -- </option>
+					<?php for($i=1;$i<=12;$i++):?>
+						<option value='<?php echo $i?>'><?php echo $i?>月</option>
+					<?php endfor?>
+				</select>
+				<select name='emp_insurance_date_d' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+					<option value=''> -- </option>
+					<?php for($i=1;$i<=31;$i++):?>
+						<option value='<?php echo $i?>'><?php echo $i?>日</option>
+					<?php endfor?>
+				</select>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 雇用被保護者番号</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='emp_insurance_no_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' name='emp_insurance_no_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:60px;'/> -
+				<input type='text' class='form-control form-control-sm' name='emp_insurance_no_2' value='' maxlength='6' placeholder='567890' style='display:inline-block;width:80px;'/> -
+				<input type='text' class='form-control form-control-sm' name='emp_insurance_no_3' value='' maxlength='1' placeholder='1' style='display:inline-block;width:35px;'/>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>給与口座情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 銀行名</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='bank_code_msgbox'></p>
+				<input type='text' readonly='readonly' class='form-control form-control-sm' id='bank_name' name='bank_name' value='' placeholder='検索ボタンをクリックしてください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:250px;display:inline-block;'/>
+					<input type='text' readonly='readonly' class='form-control form-control-sm' id='bank_code' name='bank_code' value='' placeholder='銀行コード' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:100px;display:inline-block;'/>
+					<a href='#none' class='btn btn-danger btn-sm' onclick="$('#bankSelecter').modal('show');return false;">検索</a>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 支店名</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='branch_code_msgbox'></p>
+				<input type='text' readonly='readonly' class='form-control form-control-sm' id='branch_name' name='branch_name' value='' placeholder='検索ボタンをクリックしてください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:250px;display:inline-block;'/>
+					<input type='text' readonly='readonly' class='form-control form-control-sm' id='branch_code' name='branch_code' value='' placeholder='支店コード' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:100px;display:inline-block;'/>
+			</div>
+		</div>
+		<?php if($this->s['bank_code']!=''):?>
+			<script type='text/javascript'>
+				$.ajax({
+					type: 'GET',
+					url: '/js/zengin-js/source-data/data/banks.json',
+					data: {},
+					dataType:"JSON",
+					error: function(){
+					},
+					success: function(response){
+						bank_data=response;
+						$('#bank_name').val(bank_data["<?php echo $this->s['bank_code']?>"]['name']);
+						<?php if($this->s['branch_code']!=''):?>
+							$.ajax({
+								type: 'GET',
+								url: '/js/zengin-js/source-data/data/branches/<?php echo $this->s['bank_code']?>.json',
+								data: {},
+								dataType:"JSON",
+								error: function(){
+								},
+								success: function(response){
+									branch_data=response;
+									$('#branch_name').val(branch_data["<?php echo $this->s['branch_code']?>"]['name']);
+								},
+							});
+						<?php endif?>
+					},
+				});
+			</script>
+		<?php endif?>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 口座番号</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='bank_number_msgbox'></p>
+				<select id='bank_type' name='bank_type' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+					<option value='1'>普通</option>
+					<option value='2'>定期</option>
+					<option value='3'>当座</option>
+				</select>
+				<input type='text' class='form-control form-control-sm' id='bank_number' style='width:250px;display:inline-block;' name='bank_number' value='' placeholder='口座番号を入力してください。' maxlength='30'/>
+			</div>
+		</div>
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'><span class='red'>■</span> 預金名義人（フリガナ）</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='bank_name_kana_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' name='bank_name_kana_1' value='' placeholder='キン' style='display:inline-block;width:247px;'/>
+				<input type='text' class='form-control form-control-sm' name='bank_name_kana_2' value='' placeholder='タロウ' style='display:inline-block;width:248px;'/>
+			</div>
+		</div>
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'><span class=''>■</span> 預金名義人（漢字）</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='bank_name_kanji_msgbox'></p>
+				<input type='text' class='form-control form-control-sm' name='bank_name_kanji_1' value='' placeholder='金' style='display:inline-block;width:247px;'/>
+				<input type='text' class='form-control form-control-sm' name='bank_name_kanji_2' value='' placeholder='太郎' style='display:inline-block;width:248px;'/>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>国籍・パスポート＆在留資格情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class='red'>■</span> 国籍</label>
+			<div class='col-sm-9'>
+				<select name='nationality' id='nationality' class='form-control form-control-sm' style='width:auto;display:inline-block;' onchange='cng_nationality(this.value);'>
+					<option value='01'>日本</option>
+					<option value='02'>韓国</option>
+					<option value='03'>中国</option>
+					<option value='04'>大満</option>
+				</select>
+			</div>
+		</div>
+		<div id='nations'>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class=''>■</span> パスポート番号</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='passport_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' name='passport' value='' maxlength='10' placeholder='AB12345678' style='display:inline-block;width:120px;'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class=''>■</span> パスポート期間（満了日）</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='passport_expire_msgbox'></p>
+					<select name='passport_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+						<option value=''> ---- </option>
+						<?php for($i=0;$i<100;$i++):?>
+							<option style='text-align:right;' value='<?php echo (date("Y")-10+$i)?>'><?php echo (date("Y")-10+$i)?></option>
+						<?php 
+						endfor?>
+					</select>年
+					<select name='passport_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=12;$i++):?>
+							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>月
+					<select name='passport_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=31;$i++):?>
+							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>日
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class=''>■</span> 在留資格</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='visa_code_msgbox'></p>
+					<select name='visa_code' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+						<?php foreach($this->visa_master as $v):?>
+							<option value='<?php echo $v['visa_code']?>'><?php echo $v['visa_name']?></option>
+						<?php endforeach?>
+					</select>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class=''>■</span> 在留期間</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='resident_expire_msgbox'></p>
+					<select name='resident_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+						<option value=''> ---- </option>
+						<?php for($i=1;$i<20;$i++):?>
+							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+						<?php 
+						endfor?>
+					</select>年
+<!-- 					<select name='resident_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=12;$i++):?>
+							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>月
+					<select name='resident_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=31;$i++):?>
+							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>日
+ -->				</div>
+			</div>
+<!-- 			<div class='form-group row'>
+				<label class='col-sm-3'><span class=''>■</span> 在留許可年月日</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='resident_apply_msgbox'></p>
+					<select name='resident_apply_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+						<option value=''> ---- </option>
+						<?php for($i=0;$i<100;$i++):?>
+							<option style='text-align:right;' value='<?php echo (date("Y")-10+$i)?>'><?php echo (date("Y")-10+$i)?></option>
+						<?php 
+						endfor?>
+					</select>年
+					<select name='resident_apply_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=12;$i++):?>
+							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>月
+					<select name='resident_apply_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=31;$i++):?>
+							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>日
+				</div>
+			</div> -->
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class=''>■</span> 在留カード番号</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='resident_card_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' name='resident_card_1' value='' maxlength='2' placeholder='12' style='display:inline-block;width:40px;'/> -
+					<input type='text' class='form-control form-control-sm' name='resident_card_2' value='' maxlength='8' placeholder='34567890' style='display:inline-block;width:100px;'/> -
+					<input type='text' class='form-control form-control-sm' name='resident_card_3' value='' maxlength='2' placeholder='12' style='display:inline-block;width:40px;'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class=''>■</span> 在留カード期間（満了日）</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='resident_card_expire_msgbox'></p>
+					<select name='resident_card_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+						<option value=''> ---- </option>
+						<?php for($i=0;$i<100;$i++):?>
+							<option style='text-align:right;' value='<?php echo (date("Y")-10+$i)?>'><?php echo (date("Y")-10+$i)?></option>
+						<?php 
+						endfor?>
+					</select>年
+					<select name='resident_card_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=12;$i++):?>
+							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>月
+					<select name='resident_card_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=31;$i++):?>
+							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+						<?php endfor?>
+					</select>日
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>メモ（管理画面のみ表示される）</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'><span class=''>■</span> メモ</label>
+			<div class='col-sm-9'>
+				<p class='error_text' id='employee_memo_msgbox'></p>
+				<textarea class='form-control form-control-sm' rows='4' name='employee_memo'></textarea>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='text-center' style='margin-top:20px;'>
+	<a href='#none' class='btn btn-danger' onclick='location.href="/resources/employee";return false;'>戻る</a>
+	<input type='submit' class='btn btn-warning' onclick='chk_employee_form(document.getElementById("employee_form"),"direct");return false;' value='保存'/>
+
+	<?php if($this->s['employee_idx']!=''):?>
+	<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form"));return false;' value='続けて他の情報も修正'/>
+	<?php else:?>
+	<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form"));return false;' value='次へ'/>
+	<?php endif?>		
+</div>
+</form>
+
+
+<script type='text/javascript'>
+	f=document.getElementById("employee_form");
+	<?php if(is_array($this->s)):
+		foreach($this->s as $k => $v):?>
+		try{ f.<?php echo $k?>.value='<?php echo str_replace("<br />","\\n",$v)?>'; }catch(e){}
+	<?php endforeach;
+	endif;?>
+</script>
+<script type='text/javascript'>
+	f=document.getElementById("employee_form");
+
+	function cng_employee_type(ids){
+		if(ids!='1'){
+			document.getElementById("employee_1").style.display='none';
+			document.getElementById("employee_2").style.display='block';
+		}else{
+			document.getElementById("employee_1").style.display='block';
+			document.getElementById("employee_2").style.display='none';
+		}
+	}
+	cng_employee_type(document.getElementById("employee_type").value);
+
+	function cng_nationality(ids){
+		if(ids!='01'){
+			var visib='block';
+		}else{
+			var visib='none';
+		}
+		document.getElementById("nations").style.display=visib;
+	}
+	cng_nationality(document.getElementById("nationality").value);
+
+
+</script>
+
+
+<script type='text/javascript'>
+function chk_employee_form(f,action=''){
+	if(action=='direct'){
+		$('#actionstep').val("save");
+		console.log('saved');
+	}else{
+		$('#actionstep').val("");
+	}
+	$(f.employee_no).removeClass('error_active');
+	$('#employee_no_msgbox').html('');
+	$(f.company_mail).removeClass('error_active');
+	$('#company_mail_msgbox').html('');
+	$('#employee_name_kanji_msgbox').html('');
+	$(f.employee_name_kanji_1).removeClass('error_active');
+	$(f.employee_name_kanji_2).removeClass('error_active');
+	$('#employee_name_kana_msgbox').html('');
+	$(f.employee_name_kana_1).removeClass('error_active');
+	$(f.employee_name_kana_2).removeClass('error_active');
+	$('#employee_name_eng_msgbox').html('');
+	$(f.employee_name_eng_1).removeClass('error_active');
+	$(f.employee_name_eng_2).removeClass('error_active');
+
+	$('#hire_date_msgbox').html('');
+	$(f.hire_date_y).removeClass('error_active');
+	$(f.hire_date_m).removeClass('error_active');
+	$(f.hire_date_d).removeClass('error_active');
+	$('#hire_start_date_msgbox').html('');
+	$(f.hire_start_date_y).removeClass('error_active');
+	$(f.hire_start_date_m).removeClass('error_active');
+	$(f.hire_start_date_d).removeClass('error_active');
+	$(f.hire_end_date_y).removeClass('error_active');
+	$(f.hire_end_date_m).removeClass('error_active');
+	$(f.hire_end_date_d).removeClass('error_active');
+	$('#birthday_msgbox').html('');
+	$(f.birthday_y).removeClass('error_active');
+	$(f.birthday_m).removeClass('error_active');
+	$(f.birthday_d).removeClass('error_active');
+
+	$('#tel_msgbox').html('');
+	$(f.tel_1).removeClass('error_active');
+	$(f.tel_2).removeClass('error_active');
+	$(f.tel_3).removeClass('error_active');
+	$('#postal_code_msgbox').html('');
+	$(f.postal_code_1).removeClass('error_active');
+	$(f.postal_code_2).removeClass('error_active');
+	$('#address_1_msgbox').html('');
+	$(f.address_1).removeClass('error_active');
+	$('#address_2_msgbox').html('');
+	$(f.address_2).removeClass('error_active');
+
+	$('#bank_number_msgbox').html('');
+	$(f.bank_number).removeClass('error_active');
+	$('#bank_code_msgbox').html('');
+	$(f.bank_code).removeClass('error_active');
+	$('#branch_code_msgbox').html('');
+	$(f.branch_code).removeClass('error_active');
+	$('#bank_name_kana_msgbox').html('');
+	$(f.bank_name_kana_1).removeClass('error_active');
+	$(f.bank_name_kana_2).removeClass('error_active');
+	// $('#bank_name_kanji_msgbox').html('');
+	// $(f.bank_name_kanji_1).removeClass('error_active');
+	// $(f.bank_name_kanji_2).removeClass('error_active');
+
+	$('#my_number_msgbox').html('');
+	$(f.my_number_1).removeClass('error_active');
+	$(f.my_number_2).removeClass('error_active');
+	$(f.my_number_3).removeClass('error_active');
+	// $('#emp_insurance_date_msgbox').html('');
+	// $(f.emp_insurance_date_y1).removeClass('error_active');
+	// $(f.emp_insurance_date_y2).removeClass('error_active');
+	// $(f.emp_insurance_date_m).removeClass('error_active');
+	// $(f.emp_insurance_date_d).removeClass('error_active');
+	$('#emp_insurance_no_msgbox').html('');
+	$(f.emp_insurance_no_1).removeClass('error_active');
+	$(f.emp_insurance_no_2).removeClass('error_active');
+	$(f.emp_insurance_no_3).removeClass('error_active');
+	// $('#health_insurance_date_msgbox').html('');
+	// $(f.health_insurance_date_y1).removeClass('error_active');
+	// $(f.health_insurance_date_y2).removeClass('error_active');
+	// $(f.health_insurance_date_m).removeClass('error_active');
+	// $(f.health_insurance_date_d).removeClass('error_active');
+	$('#health_insurance_no_msgbox').html('');
+	// $(f.health_insurance_no_1).removeClass('error_active');
+	$(f.health_insurance_no_2).removeClass('error_active');
+
+	$('#passport_msgbox').html('');
+	$(f.passport).removeClass('error_active');
+	$('#passport_expire_msgbox').html('');
+	$(f.passport_expire_y).removeClass('error_active');
+	$(f.passport_expire_m).removeClass('error_active');
+	$(f.passport_expire_d).removeClass('error_active');
+
+	$('#resident_expire_msgbox').html('');
+	$(f.resident_expire_y).removeClass('error_active');
+	// $(f.resident_expire_m).removeClass('error_active');
+	// $(f.resident_expire_d).removeClass('error_active');
+	// $('#resident_apply_msgbox').html('');
+	// $(f.resident_apply_y).removeClass('error_active');
+	// $(f.resident_apply_m).removeClass('error_active');
+	// $(f.resident_apply_d).removeClass('error_active');
+	$('#resident_card_msgbox').html('');
+	$(f.resident_card_1).removeClass('error_active');
+	$(f.resident_card_2).removeClass('error_active');
+	$(f.resident_card_3).removeClass('error_active');
+	$('#resident_card_expire_msgbox').html('');
+	$(f.resident_card_expire_y).removeClass('error_active');
+	$(f.resident_card_expire_m).removeClass('error_active');
+	$(f.resident_card_expire_d).removeClass('error_active');
+
+
+
+
+
+
+	if(f.employee_no.value.length!=8){
+		$('#employee_no_msgbox').html('社員番号を8桁で入力してください。');
+		$(f.employee_no).addClass('error_active');
+		f.employee_no.focus();
+		return false;
+	}
+	<?php if($this->s['employee_idx']==''):?>
+		$.ajax({
+			type: 'POST',
+			url: '/resources/api/search_employee_no',
+			data: {
+				employee_no:f.employee_no.value,
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				data=response['return'];
+				if(data=='exists'){
+					$('#employee_no_msgbox').html('既に存在する社員番号です。');
+					$(f.employee_no).addClass('error_active');
+					f.employee_no.focus();
+					return false;
+				}else{
+					chk_employee_form_1(f);
+				}
+			},
+		});
+	<?php else:?>
+		chk_employee_form_1(f);
+	<?php endif?>
+}
+function chk_employee_form_1(f){
+	if(f.company_mail.value.length<5){
+		$('#company_mail_msgbox').html('メールアドレスを入力してください。');
+		$(f.company_mail).addClass('error_active');
+		f.company_mail.focus();
+		return false;
+	}
+	if(!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(f.company_mail.value)){
+		$('#company_mail_msgbox').html('メールアドレスをアルファベットで入力してください。');
+		$(f.company_mail).addClass('error_active');
+		f.company_mail.focus();
+		return false;
+	}
+	<?php if($this->s['employee_idx']==''):?>
+		$.ajax({
+			type: 'POST',
+			url: '/resources/api/search_company_mail',
+			data: {
+				company_mail:f.company_mail.value,
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				data=response['return'];
+				if(data=='exists'){
+					$('#company_mail_msgbox').html('既に存在するメールアドレスです。');
+					$(f.company_mail).addClass('error_active');
+					f.company_mail.focus();
+					return false;
+				}else{
+					chk_employee_form_2(f);
+				}
+			},
+		});
+	<?php else:?>
+		chk_employee_form_2(f);
+	<?php endif?>
+}
+function chk_employee_form_2(f){
+	if(f.employee_name_kanji_1.value.length<1){
+		$('#employee_name_kanji_msgbox').html('社員名（漢字）を入力してください。');
+		$(f.employee_name_kanji_1).addClass('error_active');
+		f.employee_name_kanji_1.focus();
+		return false;
+	}
+	if(!ja2Bitkanakanji(f.employee_name_kanji_1.value)){
+		$('#employee_name_kanji_msgbox').html('社員名（漢字）を全角カナと漢字で入力してください。');
+		$(f.employee_name_kanji_1).addClass('error_active');
+		f.employee_name_kanji_1.focus();
+		return false;
+	}
+	if(f.employee_name_kanji_2.value.length<1){
+		$('#employee_name_kanji_msgbox').html('社員名（漢字）を入力してください。');
+		$(f.employee_name_kanji_2).addClass('error_active');
+		f.employee_name_kanji_2.focus();
+		return false;
+	}
+	if(!ja2Bitkanakanji(f.employee_name_kanji_2.value)){
+		$('#employee_name_kanji_msgbox').html('社員名（漢字）を全角カナと漢字で入力してください。');
+		$(f.employee_name_kanji_2).addClass('error_active');
+		f.employee_name_kanji_2.focus();
+		return false;
+	}
+	if(f.employee_name_kana_1.value.length<1){
+		$('#employee_name_kana_msgbox').html('社員名（全角カナ）を入力してください。');
+		$(f.employee_name_kana_1).addClass('error_active');
+		f.employee_name_kana_1.focus();
+		return false;
+	}
+	if(!ja2Bitkana(f.employee_name_kana_1.value)){
+		$('#employee_name_kana_msgbox').html('社員名（全角カナ）を全角カナで入力してください。');
+		$(f.employee_name_kana_1).addClass('error_active');
+		f.employee_name_kana_1.focus();
+		return false;
+	}
+	if(f.employee_name_kana_2.value.length<1){
+		$('#employee_name_kana_msgbox').html('社員名（全角カナ）を入力してください。');
+		$(f.employee_name_kana_2).addClass('error_active');
+		f.employee_name_kana_2.focus();
+		return false;
+	}
+	if(!ja2Bitkana(f.employee_name_kana_2.value)){
+		$('#employee_name_kana_msgbox').html('社員名（全角カナ）を全角カナで入力してください。');
+		$(f.employee_name_kana_2).addClass('error_active');
+		f.employee_name_kana_2.focus();
+		return false;
+	}
+	if(f.employee_name_eng_1.value.length<1){
+		$('#employee_name_eng_msgbox').html('社員名（ローマ字）を入力してください。');
+		$(f.employee_name_eng_1).addClass('error_active');
+		f.employee_name_eng_1.focus();
+		return false;
+	}
+	if(!ja2Biteng(f.employee_name_eng_1.value)){
+		$('#employee_name_eng_msgbox').html('社員名（ローマ字）をローマ字で入力してください。');
+		$(f.employee_name_eng_1).addClass('error_active');
+		f.employee_name_eng_1.focus();
+		return false;
+	}
+	if(f.employee_name_eng_2.value.length<1){
+		$('#employee_name_eng_msgbox').html('社員名（ローマ字）を入力してください。');
+		$(f.employee_name_eng_2).addClass('error_active');
+		f.employee_name_eng_2.focus();
+		return false;
+	}
+	if(!ja2Biteng(f.employee_name_eng_2.value)){
+		$('#employee_name_eng_msgbox').html('社員名（ローマ字）をローマ字で入力してください。');
+		$(f.employee_name_eng_2).addClass('error_active');
+		f.employee_name_eng_2.focus();
+		return false;
+	}
+
+	if(f.employee_type.value=='1'){
+		var date = new Date(f.hire_date_y.value,f.hire_date_m.value-1,f.hire_date_d.value);
+		var month = date.getMonth() + 1;
+		if(f.hire_date_m.value!=month){
+			$('#hire_date_msgbox').html('不正な値です。');
+			$(f.hire_date_y).addClass('error_active');
+			$(f.hire_date_m).addClass('error_active');
+			$(f.hire_date_d).addClass('error_active');
+			f.hire_date_d.focus();
+			return false;
+		}
+	}else{
+		var date = new Date(f.hire_start_date_y.value,f.hire_start_date_m.value-1,f.hire_start_date_d.value);
+		var month = date.getMonth() + 1;
+		if(f.hire_start_date_m.value!=month){
+			$('#hire_start_date_msgbox').html('不正な値です。');
+			$(f.hire_start_date_y).addClass('error_active');
+			$(f.hire_start_date_m).addClass('error_active');
+			$(f.hire_start_date_d).addClass('error_active');
+			f.hire_start_date_d.focus();
+			return false;
+		}
+		var date = new Date(f.hire_end_date_y.value,f.hire_end_date_m.value-1,f.hire_end_date_d.value);
+		var month = date.getMonth() + 1;
+		if(f.hire_end_date_m.value!=month){
+			$('#hire_end_date_msgbox').html('不正な値です。');
+			$(f.hire_end_date_y).addClass('error_active');
+			$(f.hire_end_date_m).addClass('error_active');
+			$(f.hire_end_date_d).addClass('error_active');
+			f.hire_end_date_d.focus();
+			return false;
+		}
+	}
+	var date = new Date(f.birthday_y.value,f.birthday_m.value-1,f.birthday_d.value);
+	var month = date.getMonth() + 1;
+	if(f.birthday_m.value!=month){
+		$('#birthday_msgbox').html('不正な値です。');
+		$(f.birthday_y).addClass('error_active');
+		$(f.birthday_m).addClass('error_active');
+		$(f.birthday_d).addClass('error_active');
+		f.birthday_d.focus();
+		return false;
+	}
+	if(f.tel_1.value.length<3){
+		$('#tel_msgbox').html('連絡先を入力してください。');
+		$(f.tel_1).addClass('error_active');
+		f.tel_1.focus();
+		return false;
+	}
+	if(!ja2Bitnum(f.tel_1.value)){
+		$('#tel_msgbox').html('連絡先を半角数字で入力してください。');
+		$(f.tel_1).addClass('error_active');
+		f.tel_1.focus();
+		return false;
+	}
+	if(f.tel_2.value.length<4){
+		$('#tel_msgbox').html('連絡先を入力してください。');
+		$(f.tel_2).addClass('error_active');
+		f.tel_2.focus();
+		return false;
+	}
+	if(!ja2Bitnum(f.tel_2.value)){
+		$('#tel_msgbox').html('連絡先を半角数字で入力してください。');
+		$(f.tel_2).addClass('error_active');
+		f.tel_2.focus();
+		return false;
+	}
+	if(f.tel_3.value.length<4){
+		$('#tel_msgbox').html('連絡先を入力してください。');
+		$(f.tel_3).addClass('error_active');
+		f.tel_3.focus();
+		return false;
+	}
+	if(!ja2Bitnum(f.tel_3.value)){
+		$('#tel_msgbox').html('連絡先を半角数字で入力してください。');
+		$(f.tel_3).addClass('error_active');
+		f.tel_3.focus();
+		return false;
+	}
+
+	if(f.postal_code_1.value.length<3){
+		$('#postal_code_msgbox').html('郵便番号を入力してください。');
+		$(f.postal_code_1).addClass('error_active');
+		f.postal_code_1.focus();
+		return false;
+	}
+	if(!ja2Bitnum(f.postal_code_1.value)){
+		$('#postal_code_msgbox').html('郵便番号を半角数字で入力してください。');
+		$(f.postal_code_1).addClass('error_active');
+		f.postal_code_1.focus();
+		return false;
+	}
+	if(f.postal_code_2.value.length<4){
+		$('#postal_code_msgbox').html('郵便番号を入力してください。');
+		$(f.postal_code_2).addClass('error_active');
+		f.postal_code_2.focus();
+		return false;
+	}
+	if(!ja2Bitnum(f.postal_code_2.value)){
+		$('#postal_code_msgbox').html('郵便番号を半角数字で入力してください。');
+		$(f.postal_code_2).addClass('error_active');
+		f.postal_code_2.focus();
+		return false;
+	}
+	if(f.address_1.value.length<4){
+		$('#address_1_msgbox').html('住所を入力してください。');
+		$(f.address_1).addClass('error_active');
+		f.address_1.focus();
+		return false;
+	}
+
+	if(f.bank_number.value.length>0){
+		if(f.bank_code.value.length<1){
+			$('#bank_code_msgbox').html('銀行を選択してください。');
+			$(f.bank_code).addClass('error_active');
+			f.bank_code.focus();
+			return false;
+		}
+		if(f.branch_code.value.length<1){
+			$('#branch_code_msgbox').html('支店を選択してください。');
+			$(f.branch_code).addClass('error_active');
+			f.branch_code.focus();
+			return false;
+		}
+		if(!ja2Bitnum(f.bank_number.value)){
+			$('#bank_number_msgbox').html('口座番号を半角数字で入力してください。');
+			$(f.bank_number).addClass('error_active');
+			f.bank_number.focus();
+			return false;
+		}
+		if(f.bank_name_kana_1.value.length<1){
+			$('#bank_name_kana_msgbox').html('預金名義人（カナ）を入力してください。');
+			$(f.bank_name_kana_1).addClass('error_active');
+			f.bank_name_kana_1.focus();
+			return false;
+		}
+		if(!ja2Bitkana(f.bank_name_kana_1.value)){
+			$('#bank_name_kana_msgbox').html('預金名義人（カナ）を全角カナで入力してください。');
+			$(f.bank_name_kana_1).addClass('error_active');
+			f.bank_name_kana_1.focus();
+			return false;
+		}
+		if(f.bank_name_kana_2.value.length<1){
+			$('#bank_name_kana_msgbox').html('預金名義人（カナ）を入力してください。');
+			$(f.bank_name_kana_2).addClass('error_active');
+			f.bank_name_kana_2.focus();
+			return false;
+		}
+		if(!ja2Bitkana(f.bank_name_kana_2.value)){
+			$('#bank_name_kana_msgbox').html('預金名義人（カナ）を全角カナで入力してください。');
+			$(f.bank_name_kana_2).addClass('error_active');
+			f.bank_name_kana_2.focus();
+			return false;
+		}
+		// if(f.bank_name_kanji_1.value.length<1){
+		// 	$('#bank_name_kanji_msgbox').html('預金名義人（漢字）を入力してください。');
+		// 	$(f.bank_name_kanji_1).addClass('error_active');
+		// 	f.bank_name_kanji_1.focus();
+		// 	return false;
+		// }
+		// if(!ja2Bitkanakanji(f.bank_name_kanji_1.value)){
+		// 	$('#bank_name_kanaji_msgbox').html('預金名義人（漢字）を漢字で入力してください。');
+		// 	$(f.bank_name_kanji_1).addClass('error_active');
+		// 	f.bank_name_kanji_1.focus();
+		// 	return false;
+		// }
+		// if(f.bank_name_kanji_2.value.length<1){
+		// 	$('#bank_name_kanji_msgbox').html('預金名義人（漢字）を入力してください。');
+		// 	$(f.bank_name_kanji_2).addClass('error_active');
+		// 	f.bank_name_kanji_2.focus();
+		// 	return false;
+		// }
+		// if(!ja2Bitkanakanji(f.bank_name_kanji_2.value)){
+		// 	$('#bank_name_kanji_msgbox').html('預金名義人（漢字）を漢字で入力してください。');
+		// 	$(f.bank_name_kanji_2).addClass('error_active');
+		// 	f.bank_name_kanji_2.focus();
+		// 	return false;
+		// }
+
+	}
+
+	if(f.my_number_1.value.length>0 || f.my_number_2.value.length>0 || f.my_number_3.value.length>0){
+		if(f.my_number_1.value.length<1){
+			$('#my_number_msgbox').html('個人番号を入力してください。');
+			$(f.my_number_1).addClass('error_active');
+			f.my_number_1.focus();
+			return false;
+		}
+		if(!ja2Bitnum(f.my_number_1.value)){
+			$('#my_number_msgbox').html('個人番号を半角数字で入力してください。');
+			$(f.my_number_1).addClass('error_active');
+			f.my_number_1.focus();
+			return false;
+		}
+		if(f.my_number_2.value.length<1){
+			$('#my_number_msgbox').html('個人番号を入力してください。');
+			$(f.my_number_2).addClass('error_active');
+			f.my_number_2.focus();
+			return false;
+		}
+		if(!ja2Bitnum(f.my_number_2.value)){
+			$('#my_number_msgbox').html('個人番号を半角数字で入力してください。');
+			$(f.my_number_2).addClass('error_active');
+			f.my_number_2.focus();
+			return false;
+		}
+		if(f.my_number_3.value.length<1){
+			$('#my_number_msgbox').html('個人番号を入力してください。');
+			$(f.my_number_3).addClass('error_active');
+			f.my_number_3.focus();
+			return false;
+		}
+		if(!ja2Bitnum(f.my_number_3.value)){
+			$('#my_number_msgbox').html('個人番号を半角数字で入力してください。');
+			$(f.my_number_3).addClass('error_active');
+			f.my_number_3.focus();
+			return false;
+		}
+	}
+
+	// if(f.emp_insurance_date_y2.value!='' || f.emp_insurance_date_m.value!='' || f.emp_insurance_date_d.value!='' || f.emp_insurance_no_1.value!='' || f.emp_insurance_no_2.value!='' || f.emp_insurance_no_3.value!=''){
+	if(f.emp_insurance_no_1.value!='' || f.emp_insurance_no_2.value!='' || f.emp_insurance_no_3.value!=''){
+	    var era = $(f.emp_insurance_date_y1).val();
+	    var y = $(f.emp_insurance_date_y2).val();
+	    var m = parseInt($(f.emp_insurance_date_m).val())-1;
+	    var d = $(f.emp_insurance_date_d).val();
+	    var dt = new Date();
+	    if (y != '') dt.setEraYear(era, y, m, d);
+//	    console.log('FDATE: '+dt.toLocaleDateString());
+//	    var r = dt.getEraDate();
+//	    console.log('ERADATE: '+r);
+
+		// var month = dt.getMonth() + 1;
+		// if(f.emp_insurance_date_m.value!=month){
+		// 	$('#emp_insurance_date_msgbox').html('不正な値です。');
+		// 	$(f.emp_insurance_date_y1).addClass('error_active');
+		// 	$(f.emp_insurance_date_y2).addClass('error_active');
+		// 	$(f.emp_insurance_date_m).addClass('error_active');
+		// 	$(f.emp_insurance_date_d).addClass('error_active');
+		// 	f.hire_end_date_d.focus();
+		// 	return false;
+		// }
+
+		if(f.emp_insurance_no_1.value.length<1){
+			$('#emp_insurance_no_msgbox').html('雇用被保護者番号を入力してください。');
+			$(f.emp_insurance_no_1).addClass('error_active');
+			f.emp_insurance_no_1.focus();
+			return false;
+		}
+		if(!ja2Bitnum(f.emp_insurance_no_1.value)){
+			$('#emp_insurance_no_msgbox').html('雇用被保護者番号を半角数字で入力してください。');
+			$(f.emp_insurance_no_1).addClass('error_active');
+			f.emp_insurance_no_1.focus();
+			return false;
+		}
+		if(f.emp_insurance_no_2.value.length<1){
+			$('#emp_insurance_no_msgbox').html('雇用被保護者番号を入力してください。');
+			$(f.emp_insurance_no_2).addClass('error_active');
+			f.emp_insurance_no_2.focus();
+			return false;
+		}
+		if(!ja2Bitnum(f.emp_insurance_no_2.value)){
+			$('#emp_insurance_no_msgbox').html('雇用被保護者番号を半角数字で入力してください。');
+			$(f.emp_insurance_no_2).addClass('error_active');
+			f.emp_insurance_no_2.focus();
+			return false;
+		}
+		if(f.emp_insurance_no_3.value.length<1){
+			$('#emp_insurance_no_msgbox').html('雇用被保護者番号を入力してください。');
+			$(f.emp_insurance_no_3).addClass('error_active');
+			f.emp_insurance_no_3.focus();
+			return false;
+		}
+		if(!ja2Bitnum(f.emp_insurance_no_3.value)){
+			$('#emp_insurance_no_msgbox').html('雇用被保護者番号を半角数字で入力してください。');
+			$(f.emp_insurance_no_3).addClass('error_active');
+			f.emp_insurance_no_3.focus();
+			return false;
+		}
+	}
+
+	// if(f.health_insurance_date_y2.value!='' || 
+	// 	f.health_insurance_date_m.value!='' || 
+	// 	f.health_insurance_date_d.value!='' || 
+	// 	f.health_insurance_no_1.value!='' || 
+	// 	f.health_insurance_no_2.value!=''){
+	if(f.health_insurance_no_2.value!=''){
+	 //    var era = $(f.health_insurance_date_y1).val();
+	 //    var y = $(f.health_insurance_date_y2).val();
+	 //    var m = parseInt($(f.health_insurance_date_m).val())-1;
+	 //    var d = $(f.health_insurance_date_d).val();
+	 //    var dt = new Date();
+	 //    if (y != '') dt.setEraYear(era, y, m, d);
+
+		// var month = dt.getMonth() + 1;
+		// if(f.health_insurance_date_m.value!=month){
+		// 	$('#health_insurance_date_msgbox').html('不正な値です。');
+		// 	$(f.health_insurance_date_y1).addClass('error_active');
+		// 	$(f.health_insurance_date_y2).addClass('error_active');
+		// 	$(f.health_insurance_date_m).addClass('error_active');
+		// 	$(f.health_insurance_date_d).addClass('error_active');
+		// 	f.hire_end_date_d.focus();
+		// 	return false;
+		// }
+
+		// if(f.health_insurance_no_1.value.length<1){
+		// 	$('#health_insurance_no_msgbox').html('健康保険番号を入力してください。');
+		// 	$(f.health_insurance_no_1).addClass('error_active');
+		// 	f.health_insurance_no_1.focus();
+		// 	return false;
+		// }
+		// if(!ja2Bitnum(f.health_insurance_no_1.value)){
+		// 	$('#health_insurance_no_msgbox').html('健康保険番号を半角数字で入力してください。');
+		// 	$(f.health_insurance_no_1).addClass('error_active');
+		// 	f.health_insurance_no_1.focus();
+		// 	return false;
+		// }
+		if(f.health_insurance_no_2.value.length<1){
+			$('#health_insurance_no_msgbox').html('健康保険番号を入力してください。');
+			$(f.health_insurance_no_2).addClass('error_active');
+			f.health_insurance_no_2.focus();
+			return false;
+		}
+		if(!ja2Bitnum(f.health_insurance_no_2.value)){
+			$('#health_insurance_no_msgbox').html('健康保険番号を半角数字で入力してください。');
+			$(f.health_insurance_no_2).addClass('error_active');
+			f.health_insurance_no_2.focus();
+			return false;
+		}
+	}
+
+	if(f.nationality.value!='01'){
+
+		// if(f.resident_expire_y.value!='' || f.resident_expire_m.value!='' || f.resident_expire_d.value!=''){
+		if(f.resident_expire_y.value!=''){
+			// var date = new Date(f.resident_expire_y.value,f.resident_expire_m.value-1,f.resident_expire_d.value);
+			// var month = date.getMonth() + 1;
+			// if(f.resident_expire_m.value!=month){
+			// 	$('#resident_expire_msgbox').html('不正な値です。');
+			// 	$(f.resident_expire_y).addClass('error_active');
+			// 	$(f.resident_expire_m).addClass('error_active');
+			// 	$(f.resident_expire_d).addClass('error_active');
+			// 	f.resident_expire_d.focus();
+			// 	return false;
+			// }
+		}
+		// if(f.resident_apply_y.value!='' || f.resident_apply_m.value!='' || f.resident_apply_d.value!=''){
+		// 	var date = new Date(f.resident_apply_y.value,f.resident_apply_m.value-1,f.resident_apply_d.value);
+		// 	var month = date.getMonth() + 1;
+		// 	if(f.resident_apply_m.value!=month){
+		// 		$('#resident_apply_msgbox').html('不正な値です。');
+		// 		$(f.resident_apply_y).addClass('error_active');
+		// 		$(f.resident_apply_m).addClass('error_active');
+		// 		$(f.resident_apply_d).addClass('error_active');
+		// 		f.resident_apply_d.focus();
+		// 		return false;
+		// 	}
+		// }
+
+		// if(f.passport.value!='' || f.passport_expire_y.value!='' || f.passport_expire_m.value!='' || f.passport_expire_d.value!=''
+		// 	 || f.resident_card_1.value!='' || f.resident_card_2.value!='' || f.resident_card_3.value!='' || f.resident_card_expire_y.value!='' || f.resident_card_expire_m.value!='' || f.resident_card_expire_d.value!=''){
+		if(f.resident_card_1.value!='' || f.resident_card_2.value!='' || f.resident_card_3.value!='' || f.resident_card_expire_y.value!='' || f.resident_card_expire_m.value!='' || f.resident_card_expire_d.value!=''){
+
+			// if(f.passport.value.length<10){
+			// 	$('#passport_msgbox').html('パスポート番号を入力してください。');
+			// 	$(f.passport).addClass('error_active');
+			// 	f.passport.focus();
+			// 	return false;
+			// }else{
+			// 	$(f.passport).removeClass('error_active');
+			// }
+			// var date = new Date(f.passport_expire_y.value,f.passport_expire_m.value-1,f.passport_expire_d.value);
+			// var month = date.getMonth() + 1;
+			// if(f.passport_expire_m.value!=month){
+			// 	$('#passport_expire_msgbox').html('不正な値です。');
+			// 	$(f.passport_expire_y).addClass('error_active');
+			// 	$(f.passport_expire_m).addClass('error_active');
+			// 	$(f.passport_expire_d).addClass('error_active');
+			// 	f.passport_expire_d.focus();
+			// 	return false;
+			// }
+
+
+			if(f.resident_card_1.value.length<1){
+				$('#resident_card_msgbox').html('在留カード番号を入力してください。');
+				$(f.resident_card_1).addClass('error_active');
+				f.resident_card_1.focus();
+				return false;
+			}
+			if(!ja2Bitengnum(f.resident_card_1.value)){
+				$('#resident_card_msgbox').html('半角英文字で入力してください。');
+				$(f.resident_card_1).addClass('error_active');
+				f.resident_card_1.focus();
+				return false;
+			}
+			if(f.resident_card_2.value.length<1){
+				$('#resident_card_msgbox').html('在留カード番号を入力してください。');
+				$(f.resident_card_2).addClass('error_active');
+				f.resident_card_2.focus();
+				return false;
+			}
+			if(!ja2Bitnum(f.resident_card_2.value)){
+				$('#resident_card_msgbox').html('半角数字で入力してください。');
+				$(f.resident_card_2).addClass('error_active');
+				f.resident_card_2.focus();
+				return false;
+			}
+			if(f.resident_card_3.value.length<1){
+				$('#resident_card_msgbox').html('在留カード番号を入力してください。');
+				$(f.resident_card_3).addClass('error_active');
+				f.resident_card_3.focus();
+				return false;
+			}
+			if(!ja2Bitengnum(f.resident_card_3.value)){
+				$('#resident_card_msgbox').html('半角英文字で入力してください。');
+				$(f.resident_card_3).addClass('error_active');
+				f.resident_card_3.focus();
+				return false;
+			}
+			var date = new Date(f.resident_card_expire_y.value,f.resident_card_expire_m.value-1,f.resident_card_expire_d.value);
+			var month = date.getMonth() + 1;
+			if(f.resident_card_expire_m.value!=month){
+				$('#resident_card_expire_msgbox').html('不正な値です。');
+				$(f.resident_card_expire_y).addClass('error_active');
+				$(f.resident_card_expire_m).addClass('error_active');
+				$(f.resident_card_expire_d).addClass('error_active');
+				f.resident_card_expire_d.focus();
+				return false;
+			}
+		}
+
+
+	}
+
+
+	if(f.employee_memo.value.length>1000){
+		$('#employee_memo_msgbox').html('1000文字以下で入力してください。');
+		$(f.employee_memo).addClass('error_active');
+		f.employee_memo.focus();
+		return false;
+	}
+
+
+	f.submit();
+
+
+
+	return false;
+}
+
+
+Date.prototype.setEraYear = function() {
+  if (arguments.length < 2) return;
+  var y = (function(r, y) {
+    if (r && r != '西暦') {
+      if (y == '元') y = 1;
+      y -= 0;
+      if (r == '明治' || r == '明' || r == 'M') y += 1867;
+      else if (r == '大正' || r == '大' || r == 'T') y += 1911;
+      else if (r == '昭和' || r == '昭' || r == 'S') y += 1925;
+      else if (r == '平成' || r == '平' || r == 'H') y += 1988;
+      else if (r == '令和' || r == '令' || r == 'R') y += 2018;
+      else y = -1;
+    }
+    return y;
+  })(
+    Array.prototype.shift.call(arguments),
+    Array.prototype.shift.call(arguments)
+  );
+  if (y != -1) {
+    Array.prototype.unshift.call(arguments, y);
+    Date.prototype.setFullYear.apply(this, arguments);
+  }
+};
+
+Date.prototype.getEraDate = function() {
+  var locales = 'ja-JP-u-ca-japanese';
+  var opt = {
+    era:'long',
+    year:'numeric',
+    month:'numeric',
+    day:'numeric',
+    weekday:'narrow'
+  };
+  var s = this.toLocaleDateString(locales, opt);
+  return s.replace(/[\u200E\s]+/g, '');
+};
+
+
+
+
+
+</script>
+
+
+
+
+
+
+<div class="modal fade" id="bankSelecter" tabindex="-1" role="dialog" aria-labelledby="bankSelecter" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">銀行検索</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+		<div id="bankSelectCase" class="carousel slide" data-ride="carousel">
+			<div class="carousel-inner">
+				<div class="carousel-item active">
+			        銀行名を簡単に入力して下さい。
+			        <p><input type='text' class='form-control' id='findBankNameInput' onkeyup='findBankName(this.value);fixBankCode();' tabindex='-1' onchange='fixBankCode();'/></p>
+			        銀行を選択後、「支店選択」をクリックして下さい。
+			        <select size='8' class='form-control' id='BankNameBox' tabindex='-1' onchange='fixBankCode();' ondblclick='gotoNextIfCan();' onkeyup='if(event.keyCode==13){gotoNextIfCan();}return false;'></select>
+				</div>
+				<div class="carousel-item">
+			        <p>銀行：<span id='BankNameSelectedPreview' style='font-weight:bold;'></span></p>
+			        支店名を簡単に入力して下さい。
+			        <p><input type='text' class='form-control' id='findBankBranchNameInput' onkeyup='findBankBranchName(this.value);fixBankBranchCode();' onchange='fixBankBranchCode();'/></p>
+			        支店を選択後、「完了」をクリックして下さい。
+			        <select size='8' class='form-control' id='BankBranchNameBox' onchange='fixBankBranchCode();' ondblclick='gotoNextIfCan();' onkeyup='if(event.keyCode==13){gotoNextIfCan();}return false;'></select>
+				</div>
+			</div>
+		</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" onclick='change_next_page();' id='bank_code_selected' class="btn btn-danger disabled" disabled='disabled'>支店選択</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script type='text/javascript'>
+function zennkak_change(value){ 
+	var c = ['０','１','２','３','４','５','６','７','８','９','ー']; 
+	for (i=0;i<10;i++) value = value.replace(c[i],i); 
+	return value; 
+} 
+
+function cng_zipcode_jp(ids,types,user_type){
+	if(types==1){
+		if(ids.value.length==3){
+			run_next_inputs(ids,2);
+		}
+	}
+	if(types==2){
+		if(ids.value.length==4){
+			search_zipcode_jp(user_type);
+		}
+	}
+}
+function search_zipcode_jp(types,inserter){
+	var types_val='';
+	var zipcode=$('#postal_code_1').val()+''+$('#postal_code_2').val();
+	$.ajax({
+		type: 'POST',
+		url: '/order/api/search_zipcode_jp',
+		data: {
+			zipcode:zipcode,
+		},
+		dataType:"JSON",
+		error: function(){
+		},
+		success: function(response){
+			data=response['return'];
+			if(data['ken']!='' && data['ken']!='undefined' && data['ken']!=undefined){
+				$('#address_1').val(data['ken']+''+data['si']+''+data['machi']);
+				$('#address_2').focus();
+			}else{
+				if(inserter=='manual'){
+					alert("郵便番号を入力してください。");
+					$('#postal_code_1').focus();
+				}
+			}
+		},
+	});
+}
+
+function run_next_inputs(ids,levels){
+	var idxs=ids;
+	for(var i=0;i<levels;i++){
+		idxs=idxs.parentNode;
+	}
+	idxs=idxs.getElementsByTagName("input");
+	for(var i=0;i<idxs.length;i++){
+		if(idxs[i].name==ids.name){
+			idxsi=i;
+		}
+	}
+	if($(idxs[idxsi])){
+		$(idxs[idxsi+1]).focus();
+	}
+}
+
+function cng_pnumber(ids,types){
+	if(types==1){
+		if(ids.value.length==3){
+			run_next_inputs(ids,2);
+		}
+	}
+	if(types==2){
+		if(ids.value.length==4){
+			run_next_inputs(ids,2);
+		}
+	}
+	if(types==3){
+		if(ids.value.length==4){
+			run_next_inputs(ids,4);
+		}
+	}
+}
+
+var bank_data=new Array();
+var branch_data=new Array();
+var now_bank_page='0';
+var selected_bank_code='';
+var selected_bank_siten_code='';
+
+
+$.ajax({
+	type: 'GET',
+	url: '/js/zengin-js/source-data/data/banks.json',
+	data: {},
+	dataType:"JSON",
+	error: function(){
+	},
+	success: function(response){
+		bank_data=response;
+		$('#bankSelectCase').carousel(0);
+		$('#bankSelectCase').carousel('dispose');
+		$('.carousel').carousel({
+				interval: 9999000
+		})
+	},
+});
+
+$('#bankSelecter').on('show.bs.modal', function () {
+	$('#findBankNameInput').val('');
+	$('#BankNameBox').html('');
+	$('#findBankBranchNameInput').val('');
+	$('#BankBranchNameBox').html('');
+});
+$('#bankSelecter').on('shown.bs.modal', function () {
+	$('#findBankNameInput').focus();
+});
+
+function gotoNextIfCan(){
+	if(document.getElementById("BankNameBox").value.length!=0){
+		change_next_page();
+	}
+}
+
+function change_next_page(){
+	if(now_bank_page=='0'){
+		selected_bank_code=document.getElementById("BankNameBox").value;
+		document.getElementById("BankNameSelectedPreview").innerHTML=bank_data[selected_bank_code]['name']+' ('+selected_bank_code+')';
+		$.ajax({
+			type: 'GET',
+			url: '/js/zengin-js/source-data/data/branches/'+selected_bank_code+'.json',
+			data: {},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				branch_data=response;
+				findBranch='';
+				Object.keys(branch_data).forEach(function (key) {
+					findBranch+="<option value='"+key+"'>"+branch_data[key]['name']+" ("+key+")</option>";
+				});
+				document.getElementById("BankBranchNameBox").innerHTML=findBranch;
+				$('#bankSelectCase').carousel(1);
+				$('#findBankBranchNameInput').focus();
+				$('#bank_code_selected').html("完了");
+
+			},
+		});
+		now_bank_page='1';
+
+	}else{
+		selected_bank_siten_code=document.getElementById("BankBranchNameBox").value;
+		$('#bankSelecter').modal('hide');
+		$('#bank_name').val(bank_data[selected_bank_code]['name']);
+		$('#branch_name').val(branch_data[selected_bank_siten_code]['name']);
+		$('#bank_code').val(selected_bank_code);
+		$('#branch_code').val(selected_bank_siten_code);
+		$('#bank_code_selected').html("支店選択");
+		$('#bankSelectCase').carousel(0);
+		now_bank_page='0';
+
+	}
+}
+
+
+function ja2Bitkanakanji(str){
+	/*
+	カタカナ
+	\u30a0-\u30ff
+
+	ひらがな
+	\u3040-\u309f
+
+	々, 〆（記号）
+	\u3005-\u3006
+
+	CJK統合漢字
+	\u30e0-\u9fcf
+	*/
+	return (str.match(/^[\u30a0-\u30ff\u3005-\u3006\u30e0-\u9fcf]+$/) )? true : false
+}
+function ja2Bitkana(str){
+	return (str.match(/^[\u30a0-\u30ff]+$/) )? true : false
+}
+function ja2Biteng(str){
+	return (str.match(/^[a-zA-Z]+$/) )? true : false
+}
+function ja2Bitnum(str){
+	return (str.match(/^[0-9]+$/) )? true : false
+}
+function ja2Bitengnum(str){
+	return (str.match(/^[a-zA-Z0-9]+$/) )? true : false
+}
+
+
+function findBankBranchName(va){
+	findBranch='';
+	Object.keys(branch_data).forEach(function (key) {
+		if(branch_data[key]['hira'].indexOf(va.toLowerCase())!=-1 || branch_data[key]['kana'].indexOf(va.toLowerCase())!=-1 || branch_data[key]['code'].indexOf(va.toLowerCase())!=-1 || branch_data[key]['name'].indexOf(va.toLowerCase())!=-1 || branch_data[key]['roma'].indexOf(va.toLowerCase())!=-1){
+			findBranch+="<option value='"+key+"'>"+branch_data[key]['name']+" ("+key+")</option>";
+		}
+	});
+	document.getElementById("BankBranchNameBox").innerHTML=findBranch;
+}
+
+
+function findBankName(va){
+	findBanker='';
+	Object.keys(bank_data).forEach(function (key) {
+		if(bank_data[key]['hira'].indexOf(va.toLowerCase())!=-1 || bank_data[key]['code'].indexOf(va.toLowerCase())!=-1 || bank_data[key]['kana'].indexOf(va.toLowerCase())!=-1 || bank_data[key]['name'].indexOf(va.toLowerCase())!=-1 || bank_data[key]['roma'].indexOf(va.toLowerCase())!=-1){
+			findBanker="<option value='"+key+"'>"+bank_data[key]['name']+" ("+key+")</option>"+findBanker;
+		}
+	});
+	document.getElementById("BankNameBox").innerHTML=findBanker;
+}
+
+function fixBankBranchCode(){
+	if(document.getElementById("BankBranchNameBox").value.length!=0){
+		$('#bank_code_selected').removeClass("disabled");
+		document.getElementById("bank_code_selected").disabled=false;
+	}else{
+		$('#bank_code_selected').addClass("disabled");
+		document.getElementById("bank_code_selected").disabled=true;
+	}
+}
+
+function fixBankCode(){
+	if(document.getElementById("BankNameBox").value.length!=0){
+		$('#bank_code_selected').removeClass("disabled");
+		document.getElementById("bank_code_selected").disabled=false;
+	}else{
+		$('#bank_code_selected').addClass("disabled");
+		document.getElementById("bank_code_selected").disabled=true;
+	}
+}
+
+
+
+</script>
+
+
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

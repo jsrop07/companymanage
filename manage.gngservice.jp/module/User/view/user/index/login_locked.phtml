@@ -1,0 +1,28 @@
+<style type='text/css'>
+	.defined_button{width:200px;}
+	#errbox{
+		margin-bottom:20px;color:red;
+	}
+	#user_password{
+		margin-top:5px;
+	}
+
+	.form-back{padding-bottom:20px;}
+	h3{font-size:15pt;margin-left:0;padding-left:0;margin-bottom:20px;}
+</style>
+<form method='post' action='/user/loginstart' onsubmit='chk_loginform(this);return false;'>
+<input type='hidden' name='rurl' value='<?php echo $this->rurl?>'/>
+<div class='row align-items-center justify-content-center' style='min-height:500px;'>
+	<div class='col-lg-7 col-12'>
+		<div id='errbox' class=''>
+			ログイン認証の連続失敗が規定回数を超えました。<br/>
+			セキュリティのため、ログインできない状態に変更させていただきました。<br/>
+			システム担当者にお問い合わせください。
+		</div>
+		<div class='text-center col-12 text-center' style='margin-top:50px;'>
+			<a href='/user/loginstart' class='btn defined_button btn-danger'>確認</a>
+		</div>
+
+	</div>
+</div>
+</form>

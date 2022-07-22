@@ -1,0 +1,102 @@
+<h3 style='padding:0;margin:0;margin-bottom:10px;'>脱退受講生一覧</h3>
+<ol class="breadcrumb">
+	<li><a href="<?php echo $this->furl?>"><?php echo $this->translate("Home")?></a></li>
+	<li><a href='<?php echo $this->furl?>/user'><?php echo $this->translate("受講生管理")?></a></li>
+	<li class='active'><?php echo $this->translate("脱退受講生一覧")?></li>
+</ol>
+<div>
+	<div class='form-inline'>
+		<select id='search_user_type' class='form-control input-sm' onchange='cng_user_type(this.value);'>
+			<option value=''>受講生タイプ</option>
+			<option value='free'>無料受講生</option>
+			<option value='pay'>有料受講生</option>
+			<option value='trial'>体験受講生</option>
+		</select>
+
+		<div class='form-group' style='margin-left:10px;'>
+			<select class='form-control input-sm' id='search_search_type'>
+				<option value='nickname'>ニックネーム</option>
+				<option value='email'>メールアドレス</option>
+			</select>
+		</div>
+		<div class='form-group'>
+			<input type='text' class='form-control input-sm' style='width:100px;' id='search_search_key' onkeydown='if(event.keyCode==13){search_user();};'/>
+		</div>
+		<div class='form-group'>
+			<button class='btn btn-primary btn-sm' onclick='search_user();'>検索</button>
+		</div>
+		<script type='text/javascript'>
+
+			$('#search_user_type').val("<?php echo $this->search['user_type']?>");
+			<?php if($this->search['search_key']!=''):?>
+				$('#search_search_type').val("<?php echo $this->search['search_type']?>");
+			<?php endif?>
+			$('#search_search_key').val("<?php echo $this->search['search_key']?>");
+		</script>
+	</div>
+
+	<table class='table table-bordered table-condensed' style='margin-top:10px;'>
+		<tr class='text-center warning'>
+			<th class='text-center'>IDX</th>
+			<th class='text-center'>ニックネーム</th>
+			<th class='text-center'>メール</th>
+			<th class='text-center'>登録日</th>
+			<th class='text-center'>受講生タイプ</th>
+		</tr>
+		<?php foreach($this->data as $k):?>
+			<tr class='text-center'>
+				<td><a href='/user/exitmemberinfo?idx=<?php echo $k['idx']?>'><?php echo $k['idx']?></a></td>
+				<td><?php echo $k['nickname']?></td>
+				<td class='text-left' style='padding-left:10px;'><?php switch($k['user_type']){
+					case"direct":echo $k['email'];break;
+					case"sns":
+						switch($k['sns_type']){
+							case"google":echo "<img src='/img/icon/ico_google.png' style='height:20px;' alt='Google'/> ";break;
+							case"twitter":echo "<img src='/img/icon/ico_twitter.png' style='height:20px;' alt='Twitter'/> ";break;
+							case"facebook":echo "<img src='/img/icon/ico_facebook.png' style='height:20px;' alt='Google'/> ";break;
+						}
+						echo "".$k['sns_id']."";
+						break;
+					}?></td>
+				<td><p style='padding:0;margin:0;' data-toggle="tooltip" data-title='<?php echo (($k['wdate']))?>'><?php echo date("Y-m-d",strtotime($k['wdate']))?></p></td>
+				<td><?php if(strstr($k['item_code'],"pay")){
+						echo "<span style='color:red'>有料受講生</span>";
+					}else if(strstr($k['item_code'],"trial")){
+						echo "<span style='color:green;'>体験受講生</span>";
+					}else{
+						echo "<span style='color:gray'>無料受講生</span>";
+					}?></td>
+			</tr>
+		<?php endforeach;
+		if($this->data->count()==0):?>
+			<tr>
+				<td colspan='5' class='text-center'>受講生データーがありません。</td>
+			</tr>
+		<?php endif?>
+	</table>
+	<div class='text-center'>
+		<?php
+		echo $this->paginationControl(
+			$this->data,
+			'sliding',
+			array('layout/pagination', 'Notice'),
+			array('url' => '')
+		);
+		?>
+	</div>
+</div>
+
+<script type='text/javascript'>
+$(function () {
+  $('[data-toggle="tooltip"]').tooltip()
+});
+
+function cng_user_type(v){
+	location.href='/user/list?user_type='+v;
+}
+function　search_user(){
+	ty=$('#search_search_type').val();
+	ke=$('#search_search_key').val();
+	location.href='/user/list?user_type=<?php echo $this->search['user_type']?>&search_type='+ty+'&search_key='+ke;
+}
+</script>

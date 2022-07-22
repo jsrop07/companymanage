@@ -1,0 +1,50 @@
+<h3 style='padding:0;margin:0;margin-bottom:10px;'>受講生修正</h3>
+<ol class="breadcrumb">
+	<li><a href="<?php echo $this->furl?>"><?php echo $this->translate("Home")?></a></li>
+	<li><a href='<?php echo $this->furl?>/user'><?php echo $this->translate("受講生管理")?></a></li>
+	<li><a href='<?php echo $this->furl?>/user/list'><?php echo $this->translate("受講生一覧")?></a></li>
+	<li class='active'>「<span style='color:black;'><?php echo $this->userinfo['nickname']?></span>」<?php echo $this->translate("受講生修正")?></li>
+</ol>
+<div>
+
+<form method='post' id='update_user_form' onsubmit='chk_form(this);return false;'>
+	<input type='hidden' name='idx' value='<?php echo $this->userinfo['idx']?>'/>
+
+	<h4>基本情報</h4>
+	<table class='table table-bordered'>
+		<tr>
+			<th class='warning' style='width:200px;'>既存の受講生番号</th>
+			<td><?php echo $this->userinfo['tel']?></td>
+		</tr>
+		<tr>
+			<th class='warning' style='vertical-align:middle;width:200px;'>新受講生番号</th>
+			<td><input type='text' class='form-control' style='width:auto;' name='tel' value='<?php echo $this->userinfo['tel']?>'/></td>
+		</tr>
+
+	</table>
+
+
+	<p class='text-center'>
+		<button class='btn btn-danger'>変更</button>
+		<button class='btn btn-default' onclick='history.go(-1);return false;'>キャンセル</button>
+	</p>
+
+</form>
+
+
+<script type='text/javascript'>
+	document.getElementById("sex<?php echo $this->userinfo['sex']?>").checked=true;
+</script>
+
+<script type='text/javascript'>
+
+function chk_form(f){
+	if(confirm("変更しますか？")){
+		f.submit();
+	}
+}
+
+$(function () {
+  $('[data-toggle="tooltip"]').tooltip();
+});
+</script>

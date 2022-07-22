@@ -1,0 +1,76 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/order.phtml';?>
+<h1>パートナー一覧</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">注文管理</li>
+    <li class="breadcrumb-item active"><a href='/order/masterbp'>パートナー一覧</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+</style>
+
+
+<div class='searchbox'>
+	<select class='form-control' style='width:auto;' id='bptype' onchange='loc_execute(this.value);'>
+		<option value='bp'>BP</option>
+		<option value='free'>フリーランサー</option>
+	</select>
+</div>
+<?php if($this->q['bptype']=='free'):?>
+	<script type='text/javascript'>
+		$('#bptype').val("free");
+	</script>
+<?php endif?>
+<div class='list'>
+	<table class='table table-bordered table-hover table-sm'>
+		<tr class='thead-dark'>
+			<th style='max-width:;'>区分</th>
+			<th style='max-width:;'>取引先名称</th>
+			<th style='max-width:;'>登録日</th>
+		</tr>
+		<?php if(sizeof($this->orderlist)>0):
+			foreach($this->orderlist as $l):?>
+				<tr>
+					<td><?php switch($l['employeer_category']){
+						case "free":echo "フリーランサー";break;
+						case "bp":echo "BP";break;
+					}?></td>
+					<td><a href='/order/masterbpview?idx=<?php echo $l['idx']?>'><?php echo $l['employeer_name_kanji']?></a></td>
+					<td><?php echo $l['wdate']?></td>
+				</tr>
+		<?php endforeach;
+		else:?>
+			<tr>
+				<td colspan='4' class='text-center'>データがありません。</td>
+			</tr>
+		<?php endif; ?>
+	</table>
+	<div class='text-right'>
+		<a href='/order/masterwritebase' class='btn btn-warning'>登録</a>
+	</div>
+</div>
+
+
+<script type='text/javascript'>
+	function loc_execute(va){
+		location.href='/order/masterbp?bptype='+va;
+	}
+</script>
+
+
+<div class='text-center'><?php
+	echo $this->paginationControl(
+		$this->orderlist,
+		'sliding',
+		array('layout/pagination', 'Notice'),
+		array('url' => "/order/masterbp?bptype=".$this->q['bptype'])
+	);
+?></div>
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

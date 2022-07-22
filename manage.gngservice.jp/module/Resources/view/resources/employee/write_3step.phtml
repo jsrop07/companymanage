@@ -1,0 +1,398 @@
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/resources.phtml';?>
+<h1><?php if($this->s['employee_idx']==''):?>
+	社員登録
+	<?php else:?>
+		社員情報修正
+	<?php endif?>（組織・権限設定）</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">人事・考課管理</li>
+    <li class="breadcrumb-item"><a href='/resources/employee'>社員一覧</a></li>
+    <?php if($this->s['employee_idx']!=''):?>
+    	<li class="breadcrumb-item"><?php echo $this->s['employee_name_kanji_1']?> <?php echo $this->s['employee_name_kanji_2']?></li>
+    <?php endif?>
+    <?php if($this->s['employee_idx']!=''):?>
+	    <li class="breadcrumb-item active"><a href='/resources/employeewrite?idx=<?php echo $this->s['employee_idx']?>'>社員情報修正</a></li>
+    <?php else:?>
+	    <li class="breadcrumb-item active"><a href='/resources/employeewrite'>社員登録</a></li>
+	<?php endif?>
+  </ol>
+</nav>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.red{color:red;}
+	.error_active{border-color:red;background-color:#ef9a9a;}
+	.error_text{color:red;padding:0;margin:0;}
+</style>
+
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/resources/employeewrite_4step' name='employee_form' id='employee_form_3step' onsubmit='chk_employee_form(this);return false;'>
+<input type='hidden' name='employee_idx' value='<?php echo $this->s['data1']['employee_idx']?>'/>
+<input type='hidden' id='actionstep' name='actionstep' value=''/>
+
+<div class='card employee_insert'>
+	<div class='card-header'>組織設定</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<div class='col-sm-12 error_text' id='depart_msgbox'>
+			</div>
+			<div class='col-sm-3'>
+				<span class='red'>■</span> 組織名（大）<br/>
+				<select id='depart_1' name='depart_1' class='form-control' size='6' onchange='changeGroupList(this.value);'>
+				</select>
+			</div>
+			<div class='col-sm-3'>
+				<span class=''>■</span> 組織名（中）<br/>
+				<select id='depart_2' name='depart_2' class='form-control' size='6' onchange='changeGroupList(document.getElementById("depart_1").value,this.value);'>
+				</select>
+			</div>
+			<div class='col-sm-3'>
+				<span class=''>■</span> 組織名（小）<br/>
+				<select id='depart_3' name='depart_3' class='form-control' size='6' onchange='changeGroupList(document.getElementById("depart_1").value,document.getElementById("depart_2").value,this.value);'>
+				</select>
+			</div>
+			<div class='col-sm-3'>
+				<span class=''>■</span> 組織名（ユニット）<br/>
+				<select id='depart_4' name='depart_4' class='form-control' size='6'>
+				</select>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>権限設定</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<div class='col-sm-2'><span class=''>■</span> 職責</div>
+			<div class='col-sm-10'>
+				<label style='font-family:normal;'>
+					<input type='checkbox' name='group_owner' id='group_owner' value='y'/> グループ統括
+				</label>
+				<label style='font-family:normal;margin-left:10px;'>
+					<input type='checkbox' name='team_manager' id='team_manager' value='y'/> チームマネージャー
+				</label>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-2'><span class='red'>■</span> 役職</label>
+			<div class='col-sm-10'>
+				<div class='error_text' id='position_msgbox'></div>
+				<select name='position' id='position' class='form-control form-control-sm' style='width:163px;'>
+					<option value=''> ---- </option>
+					<?php foreach($this->position_master as $p):?>
+						<option value='<?php echo $p['position_code']?>'><?php echo $p['position_name']?></option>
+					<?php endforeach?>
+				</select>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<div class='text-center' style='margin-top:20px;'>
+	<?php if($this->onlythis==true):?>
+		<a href='#none' class='btn btn-secondary' onclick='history.go(-1);return false;'>戻る</a>
+		<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form_3step"),"direct");return false;' value='保存'/>
+	<?php else:?>
+		<a href='#none' class='btn btn-danger' onclick='location.href="/resources/employeewrite_2step";return false;'>戻る</a>
+		<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form_3step"));return false;' value='次へ'/>
+	<?php endif?>
+</div>
+</form>
+
+<script type='text/javascript'>
+
+	function chk_employee_form(f,action=''){
+		if(action=='direct'){
+			$('#actionstep').val("save");
+			console.log('saved');
+		}else{
+			$('#actionstep').val("");
+		}
+		$(f.depart_1).removeClass('error_active');
+		$(f.depart_2).removeClass('error_active');
+		$(f.depart_3).removeClass('error_active');
+		$(f.depart_4).removeClass('error_active');
+		$('#depart_msgbox').html('');
+		$(f.position).removeClass('error_active');
+		$('#position_msgbox').html('');
+
+
+		if(f.depart_1.options.length!=0 && f.depart_1.options.selectedIndex<0){
+			$('#depart_msgbox').html('組織を最後まで選択してください。');
+			$(f.depart_1).addClass('error_active');
+			f.depart_1.focus();
+			return false;
+		}
+		if(f.depart_2.options.length!=0 && f.depart_2.options.selectedIndex<0){
+			$('#depart_msgbox').html('組織を最後まで選択してください。');
+			$(f.depart_2).addClass('error_active');
+			f.depart_2.focus();
+			return false;
+		}
+		if(f.depart_3.options.length!=0 && f.depart_3.options.selectedIndex<0){
+			$('#depart_msgbox').html('組織を最後まで選択してください。');
+			$(f.depart_3).addClass('error_active');
+			f.depart_3.focus();
+			return false;
+		}
+		if(f.depart_4.options.length!=0 && f.depart_4.options.selectedIndex<0){
+			$('#depart_msgbox').html('組織を最後まで選択してください。');
+			$(f.depart_4).addClass('error_active');
+			f.depart_4.focus();
+			return false;
+		}
+		if(f.position.value==''){
+			$('#position_msgbox').html('役職を選択してください。');
+			$(f.position).addClass('error_active');
+			f.position.focus();
+			return false;
+		}
+
+		f.submit();
+
+
+	}
+
+	function changeGroupList(d1='',d2='',d3=''){
+		$.ajax({
+			type: 'POST',
+			url: '/resources/api/get_group_list',
+			data: {
+				g1:d1,
+				g2:d2,
+				g3:d3,
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				switch(response.column){
+					case 1:num_name='first';break;
+					case 2:num_name='second';break;
+					case 3:num_name='third';break;
+				}
+				for(var i=parseInt(response.column);i<=4;i++){
+					$('#depart_'+(i)+' > option').remove();
+				}
+
+				for(var i=0;i<response.opt.length;i++){
+					$('#depart_'+response.column).append($('<option>').html(response.opt[i].depart_name).val(eval('response.opt[i].depart_'+num_name+'_code')));
+
+				}
+			},
+		});
+
+	}
+</script>
+<script type='text/javascript'>
+	<?php if(is_array($this->s)):
+			foreach($this->s as $k => $v):?>
+				<?php if($k=='depart_1'){ $dp1=$v; }?>
+				<?php if($k=='depart_2'){ $dp2=$v; }?>
+				<?php if($k=='depart_3'){ $dp3=$v; }?>
+				<?php if($k=='depart_4'){ $dp4=$v; }?>
+		<?php endforeach;
+	else:
+		$dp1='';
+	endif;
+	if($dp1==''):?>
+		changeGroupList();
+	<?php endif?>
+
+</script>
+
+
+<script type='text/javascript'>
+	function changeGroupListAuto(d1='',d2='',d3='',d4=''){
+		$.ajax({
+			type: 'POST',
+			url: '/resources/api/get_group_list',
+			data: {
+				a:'new'
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				switch(response.column){
+					case 1:num_name='first';break;
+					case 2:num_name='second';break;
+					case 3:num_name='third';break;
+				}
+				for(var i=0;i<response.opt.length;i++){
+					$('#depart_'+response.column).append(
+						$('<option>')
+							.html(response.opt[i].depart_name)
+							.val(eval('response.opt[i].depart_'+num_name+'_code')),
+					);
+				}
+				if(d1!=''){
+
+					$.ajax({
+						type: 'POST',
+						url: '/resources/api/get_group_list',
+						data: {
+							g1:d1,
+						},
+						dataType:"JSON",
+						error: function(){
+						},
+						success: function(response){
+							switch(response.column){
+								case 1:num_name='first';break;
+								case 2:num_name='second';break;
+								case 3:num_name='third';break;
+							}
+							for(var i=0;i<response.opt.length;i++){
+								$('#depart_'+response.column).append(
+									$('<option>')
+										.html(response.opt[i].depart_name)
+										.val(eval('response.opt[i].depart_'+num_name+'_code')),
+								);
+							}
+							if(d1!=''){
+								$('#depart_1').val(d1);
+							}
+							if(d2!=''){
+								$.ajax({
+									type: 'POST',
+									url: '/resources/api/get_group_list',
+									data: {
+										g1:d1,
+										g2:d2,
+									},
+									dataType:"JSON",
+									error: function(){
+									},
+									success: function(response){
+										switch(response.column){
+											case 1:num_name='first';break;
+											case 2:num_name='second';break;
+											case 3:num_name='third';break;
+										}
+										for(var i=0;i<response.opt.length;i++){
+											$('#depart_'+response.column).append(
+												$('<option>')
+													.html(response.opt[i].depart_name)
+													.val(eval('response.opt[i].depart_'+num_name+'_code')),
+											);
+										}
+										if(d1!=''){
+											$('#depart_1').val(d1);
+											if(d2!=''){
+												$('#depart_2').val(d2);
+											}
+										}
+
+										if(d3!=''){
+											$.ajax({
+												type: 'POST',
+												url: '/resources/api/get_group_list',
+												data: {
+													g1:d1,
+													g2:d2,
+													g3:d3,
+												},
+												dataType:"JSON",
+												error: function(){
+												},
+												success: function(response){
+													switch(response.column){
+														case 1:num_name='first';break;
+														case 2:num_name='second';break;
+														case 3:num_name='third';break;
+														case 4:num_name='forth';break;
+													}
+													for(var i=0;i<response.opt.length;i++){
+														$('#depart_'+response.column).append(
+															$('<option>')
+																.html(response.opt[i].depart_name)
+																.val(eval('response.opt[i].depart_'+num_name+'_code')),
+														);
+													}
+//													console.log(d4);
+													$('#depart_1').val(d1);
+													$('#depart_2').val(d2);
+													$('#depart_3').val(d3);
+													$('#depart_4').val(d4);
+												},
+											});
+										}
+									},
+								});
+							}
+						},
+					});
+				}
+			},
+		});
+
+	}
+</script>
+<?php
+if($this->onlythis==true){
+	$this->s=$this->s['data1']; 
+	$this->s['position']=$this->s['position_code'];
+}
+?>
+<script type='text/javascript'>
+
+
+	f=document.getElementById("employee_form_3step");
+	<?php if(sizeof($this->s)>0):
+		foreach($this->s as $k => $v):
+			if($this->onlythis==true){
+				if($k=='position_code'){ $k='position'; }
+			}
+			$notry=false;
+		?>
+			
+			<?php if($k=='depart_1'){ $dp1=$v; }?>
+			<?php if($k=='depart_2'){ $dp2=$v; }?>
+			<?php if($k=='depart_3'){ $dp3=$v; }?>
+			<?php if($k=='depart_4'){ $dp4=$v; }?>
+			<?php if($k=='group_owner'):
+				$notry=true;
+				if($v=='y'):?>
+					document.getElementById('group_owner').checked=true;
+			<?php endif;
+			endif?>
+			<?php if($k=='team_manager'):
+				$notry=true;
+				if($v=='y'):?>
+					document.getElementById('team_manager').checked=true;
+			<?php endif;
+			endif?>
+			<?php
+			if($notry==false):?>
+				try{ f.<?php echo $k?>.value='<?php echo str_replace("<br />","\\n",$v)?>';
+					document.getElementById("<?php echo $k?>").value='<?php echo str_replace("<br />","\\n",$v)?>';
+				}catch(e){}
+			<?php endif?>
+		<?php endforeach; 
+		if($dp1!='' && $dp2==''){
+			?>changeGroupListAuto('<?php echo $dp1?>');<?php
+		}else if($dp1!='' && $dp2!='' && $dp3==''){
+			?>changeGroupListAuto('<?php echo $dp1?>','<?php echo $dp2?>');<?php
+		}else if($dp1!='' && $dp2!='' && $dp3!='' && $dp4==''){
+			?>changeGroupListAuto('<?php echo $dp1?>','<?php echo $dp2?>','<?php echo $dp3?>');<?php
+		}else{
+			if($dp1!='' && $dp2!='' && $dp3!='' && $dp4!=''){
+				?>changeGroupListAuto('<?php echo $dp1?>','<?php echo $dp2?>','<?php echo $dp3?>','<?php echo $dp4?>');<?php
+			}
+		}
+
+	endif;?>
+</script>
+
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
