@@ -392,7 +392,7 @@ class AttendanceTable {
                 @unlink($_SERVER['DOCUMENT_ROOT'].$url.$filename);
 
                 $username=$this->getEmployeeName($data);
-                $ret['name']=$username['employee_name_kanji_1']." ".$username['employee_name_kanji_1'];
+                $ret['name']=$username['employee_name_kanji_1']." ".$username['employee_name_kanji_2'];
             }else{
                 $ret['execute_status']='failed';
                 $ret['error_code']='ERROR CANT INSERT';

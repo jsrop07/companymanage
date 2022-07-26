@@ -46,6 +46,7 @@ class MailSender extends AbstractActionController
 
 		foreach($params as $key => $pa){
 			$params['content']=str_replace("{{".$key."}}",$pa,$params['content']);
+			$mail_title=str_replace("{{".$key."}}",$pa,$mail_title);
 		}
 
 
