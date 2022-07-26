@@ -624,7 +624,15 @@ delete from commute_holiday where project_no is null;
                     $mailform=$tbl->getMailForm('otherbillpay_request');
 
                     $params=array(
-                        'to'=>'drapiece@gngs.co.jp',
+                        'to'=>'master@gngs.co.jp',
+                        'title'=>$mailform['mail_title'],
+                        'content'=>$mailform['mail_content'],
+                        'sei'=>$res['name'],
+                    );
+                    $mail= new \Custom\MailSender();
+                    $ress=$mail->mailsender($params);
+                    $params=array(
+                        'to'=>'songjeho@gngs.co.jp',
                         'title'=>$mailform['mail_title'],
                         'content'=>$mailform['mail_content'],
                         'sei'=>$res['name'],
