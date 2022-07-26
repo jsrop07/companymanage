@@ -387,6 +387,9 @@ class AttendanceTable {
                 $ret['execute_status']='ok';
                 copy($_SERVER['DOCUMENT_ROOT'].$url.$filename,$_SERVER['DOCUMENT_ROOT'].'/../data/receipt/'.$filename);
                 @unlink($_SERVER['DOCUMENT_ROOT'].$url.$filename);
+
+                $username=$this->getEmployeeName($data);
+                $ret['name']=$username['employee_name_kanji_1']." ".$username['employee_name_kanji_1'];
             }else{
                 $ret['execute_status']='failed';
                 $ret['error_code']='ERROR CANT INSERT';
