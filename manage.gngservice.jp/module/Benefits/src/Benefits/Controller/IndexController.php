@@ -12,7 +12,7 @@ class IndexController extends AbstractActionController
 {
 
     public function indexAction(){
-		$this->redirect()->toUrl("/benefits/commute");
+        $this->redirect()->toUrl("/benefits/commute");
     }
     public function chkOperationTeam(){
         if($_SERVER['HTTP_HOST']=='manage.gngservice.jp'){
@@ -179,6 +179,17 @@ class IndexController extends AbstractActionController
                 }else{
                     $vm->result=0;
                     $vm->idx=$idx;
+
+                    $mailform=$tbl->getMailForm('otherbillpay_request');
+                    $params=array(
+                        'to'=>'drapiece@gngs.co.jp',
+                        'title'=>$mailform['mail_title'],
+                        'content'=>$mailform['mail_content'],
+                    );
+                    $mail= new \Custom\MailSender();
+                    $ress=$mail->mailsender($params);
+
+
                 }
             break;
 
