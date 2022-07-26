@@ -620,6 +620,16 @@ delete from commute_holiday where project_no is null;
                 if($res['execute_status']=='ok'){
                     $vm->result='0';
                     $vm->row=$res['list'];
+
+                    $mailform=$tbl->getMailForm('otherbillpay_request');
+                    $params=array(
+                        'to'=>'drapiece@gngs.co.jp',
+                        'title'=>$mailform['mail_title'],
+                        'content'=>$mailform['mail_content'],
+                    );
+                    $mail= new \Custom\MailSender();
+                    $ress=$mail->mailsender($params);
+
                 }else{
                     $vm->result='error';
                     $vm->resultcode=$res['error_code'];
