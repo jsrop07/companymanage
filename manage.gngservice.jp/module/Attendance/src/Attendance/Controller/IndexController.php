@@ -627,7 +627,7 @@ delete from commute_holiday where project_no is null;
                         'to'=>'drapiece@gngs.co.jp',
                         'title'=>$mailform['mail_title'],
                         'content'=>$mailform['mail_content'],
-                        'sei'=>$$res['name'],
+                        'sei'=>$res['name'],
                     );
                     $mail= new \Custom\MailSender();
                     $ress=$mail->mailsender($params);
