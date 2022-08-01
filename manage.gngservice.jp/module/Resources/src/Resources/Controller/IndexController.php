@@ -691,20 +691,32 @@ class IndexController extends AbstractActionController
 
 		if($q['idx']!=''){
 			$data=$tbl->getEmployeeInfo($q['idx']);
+			print_r($data);
+			echo "1<br/>";
 			$mergedata=array_merge($data['data1'],$data['data2']);
+			print_r($mergedata);
+			echo "2<br/>";
 			if(is_array($data['data3'])){
 				$mergedata=array_merge($mergedata,$data['data3']);
 			}
+			print_r($mergedata);
+			echo "3<br/>";
 			if(is_array($data['data4'])){
 				$mergedata=array_merge($mergedata,$data['data4']);
 			}
+			print_r($mergedata);
+			echo "4<br/>";
 			if(is_array($data['data5'])){
 				$mergedata=array_merge($mergedata,$data['data5']);
 			}
+			print_r($mergedata);
+			echo "5<br/>";
 			if(is_array($data['project'])){
 				$a['project']=$data['project'];
 				$mergedata=array_merge($mergedata,$a);
 			}
+			print_r($mergedata);
+			echo "6<br/>";
 			$vm->s=$mergedata;
 			$vm->onlythis=true;
 		}else{

@@ -634,7 +634,7 @@ class ResourcesTable {
                 $j++;
             }
         }
-        print_r($project);
+        // print_r($project);
         $ret['project']=$project;
 
         $j=0;
