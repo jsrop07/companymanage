@@ -625,7 +625,7 @@ class ResourcesTable {
         $qry=$this->sql->select("project_history")->where("employee_idx='".$ret['data1']['employee_idx']."'");
         $chks_row=$this->sql->prepareStatementForSqlObject($qry)->execute();
         foreach($chks_row as $chks){
-            if($chks['end_date']>date("Ymd")){
+            if($chks['end_date']>=date("Ymd")){
                 $qry=$this->sql->select("project_info")->where("project_no='".$chks['project_no']."'");
                 $proj=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 $project[$j]['project_no']=$proj['project_no'];
