@@ -619,7 +619,7 @@ class ResourcesTable {
         }
 
 
-
+        echo $ret['data1']['employee_idx'];
         $j=0;
         $project=[];
         $qry=$this->sql->select("project_history")->where("employee_idx='".$ret['data1']['employee_idx']."'");
