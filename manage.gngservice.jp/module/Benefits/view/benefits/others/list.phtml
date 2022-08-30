@@ -137,7 +137,7 @@ var employee_idx='<?php echo $this->employee_idx?>';
                     	case "2": echo "保留"; break;
                     	case "3": echo "完了"; break;
                     	case "4": echo "却下"; break;
-                    }?><br/><?php if($l['comment']!=''){ echo "（".$l['comment']."）"; }?></td>
+                    }?><br/><?php if($l['paid_comment']!=''){ echo "（".$l['paid_comment']."）"; }?></td>
                     <td class='text-center'><button class='btn btn-warning btn-sm' onclick='statuschange("<?php echo $l['idx']?>","<?php echo $l['paid_status']?>","<?php echo (($l['paid_date']=='')?date("Y-m-d"):$l['paid_date'])?>","<?php echo str_replace('"',"'",strip_Tags(stripslashes(nl2br($l['paid_comment']))))?>")'>処理</button></td>
                 </tr>
         <?php $aii++; 
