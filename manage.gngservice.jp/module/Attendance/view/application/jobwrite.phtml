@@ -113,7 +113,8 @@
 		<div class='form-group row'>
 			<label class='col-sm-3'><span class='red'>■</span> 勤務日数</label>
 			<div class='col-sm-9'>
-				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='workdate' value='<?php
+				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='workdate' value='１ヶ月　20日（週 5日）' style='display:inline-block;width:247px;'/>
+<!-- <?php
 					$indate=strtotime($this->data['username']['hire_date']);
 					$lated_date=time()-$indate;
 					if(intval($lated_date/(60*60*24*365))>0){
@@ -125,7 +126,7 @@
 						echo intval($nremain/(60*60*24*30))."ヵ月";
 					}
 				
-				?>' style='display:inline-block;width:247px;'/>
+				?> -->
 			</div>
 		</div>
 		<div class='form-group row'>
