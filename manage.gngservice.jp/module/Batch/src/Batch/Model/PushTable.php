@@ -23,7 +23,7 @@ class PushTable {
 
 
     public function getBirthdayList(){
-        $qry=$this->sql->select("employee_info_2")->join("employee_info_1","employee_info_1.employee_idx=employee_info_2.employee_idx",array("*"),"INNER")->where("right(left(employee_info_2.birthday,6),2)='".date("m")."' and employee_info_1.work_status='0'")->order("right(left(employee_info_2.birthday,8),4) asc");
+        $qry=$this->sql->select("employee_info_2")->join("employee_info_1","employee_info_1.employee_idx=employee_info_2.employee_idx",array("*"),"INNER")->where("right(left(employee_info_2.birthday,6),2)='".date("m")."' and employee_info_1.work_status='0'")->order(new Expression("right(birthday,2) asc"));
         $cres=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         foreach($cres as $r){
