@@ -1691,6 +1691,9 @@ class CommonTable {
                         $retd['employee_idx']=$r['consent_id'];
                         $retd['reason']=$r['inside_column4']." （".$use_days."日間）";
                         $retd['reason_type']=$r['inside_column3'];
+                        if($retd['reason_type']=='11' || $retd['reason_type']=='12'){
+                            $use_days-=0.5;
+                        }
                         $holiday_type_master=$this->getHolidayTypeMaster();
                         foreach($holiday_type_master as $htm){
                             if($htm['holiday_type']=='unpaid'){

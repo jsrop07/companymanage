@@ -87,7 +87,7 @@ if(isset($_SESSION['developer'])){
 				action : <select name='action'>
 							<option value='getmemberinfo'>getmemberinfo</option>
 						</select>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp' placeholder='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
 				password :  <input type='password' name='password' value='' placeholder='パスワード'/>
 				<br/><span style='color:red;font-size:12px;'>
 				<input type='submit' value='送信'/>
@@ -106,7 +106,7 @@ if(isset($_SESSION['developer'])){
 				action : <select name='action'>
 							<option value='setmemberinfo'>setmemberinfo</option>
 						</select>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp' placeholder='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
 				password :  <input type='password' name='password' value='' placeholder='パスワード'/>
 				<br/><br/>
 				<b>＜受信した変数の値がある場合更新する＞</b><br/>
@@ -270,7 +270,7 @@ if(isset($_SESSION['developer'])){
 				action : <select name='action'>
 							<option value='getConsentList'>getConsentList</option>
 						</select>
-				consent_id（申請者） :  <input type='text' style='width:130px;' name='consent_id' value='drapiece@gngs.co.jp' placeholder='drapiece@gngs.co.jp'/>
+				consent_id（申請者） :  <input type='text' style='width:130px;' name='consent_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
 				consent_type : <select name='consent_type'>
 							<option value=''>すべては空白で送信</option>
 							<option value='01'>01 勤怠報告</option>
@@ -320,7 +320,7 @@ if(isset($_SESSION['developer'])){
 							<option value='04'>04 図書購入</option>
 							<option value='05'>05 社員情報修正</option>
 						</select>
-				consent_id（申請者） :  <input type='text' style='width:130px;' name='consent_id' value='drapiece@gngs.co.jp' placeholder='drapiece@gngs.co.jp'/>
+				consent_id（申請者） :  <input type='text' style='width:130px;' name='consent_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
 				cancel_yn (申請者からのキャンセル) : <select name='cancel_yn'>
 							<option value=''>未入力動作しない</option>
 							<option value='y'>y がキャンセル</option>
@@ -367,7 +367,7 @@ if(isset($_SESSION['developer'])){
 							<option value='lastcancel'>lastcancel（最終承認後、取り消し）</option>
 						</select>
 				<br/>
-				my_id（今処理してる処理者メールアドレス） : <input type='text' style='width:140px;' name='my_id' value='' placeholder='drapiece@gngs.co.jp'/>
+				my_id（今処理してる処理者メールアドレス） : <input type='text' style='width:140px;' name='my_id' value='' placeholder='test@gngs.co.jp'/>
 				last_consenter_id（中間承認時、最終承認者EMPキーを入力） : <input type='text' style='width:30px;' name='last_consenter_id' value='4' placeholder='数字'/>
 				<br/>
 
@@ -389,7 +389,7 @@ if(isset($_SESSION['developer'])){
 							<option value='setConsentBadge'>setConsentBadge</option>
 						</select>
 				consent_idx（承認データ番号） :  <input type='text' style='width:60px;' name='consent_idx' value='1' placeholder='数字'/>
-				user_id（読んだ人のID、メルアドかEMPLOYEE_IDXかどっちも可能） : <input type='text' style='width:140px;' name='user_id' value='' placeholder='drapiece@gngs.co.jp'/>
+				user_id（読んだ人のID、メルアドかEMPLOYEE_IDXかどっちも可能） : <input type='text' style='width:140px;' name='user_id' value='' placeholder='test@gngs.co.jp'/>
 				<input type='submit' value='送信'/>
 				<br/><p style='font-size:11px;line-height:13px;'>
 				</p>
@@ -405,7 +405,7 @@ if(isset($_SESSION['developer'])){
 							<option value='setConsentSurrogate'>setConsentSurrogate</option>
 						</select>
 				consent_idx（承認データ番号） :  <input type='text' style='width:60px;' name='consent_idx' value='1' placeholder='数字'/>
-				my_id（今処理してる処理者メールアドレス） : <input type='text' style='width:140px;' name='my_id' value='' placeholder='drapiece@gngs.co.jp'/>
+				my_id（今処理してる処理者メールアドレス） : <input type='text' style='width:140px;' name='my_id' value='' placeholder='test@gngs.co.jp'/>
 				change_id（変更する中間承認社の番号を入力） : <input type='text' style='width:30px;' name='change_id' value='4' placeholder='数字'/>
 				<br/>
 				consent_comment (理由) : <textarea name='consent_comment'></textarea>
@@ -446,7 +446,7 @@ if(isset($_SESSION['developer'])){
 				action : <select name='action'>
 							<option value='setecertificate'>setecertificate</option>
 						</select>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp' placeholder='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
 				idx : <input type='text' name='idx' value=''/>
 				wdate : <input type='text' name='wdate' value='2022-05-12'/>
 				<br/>
@@ -460,6 +460,14 @@ if(isset($_SESSION['developer'])){
 							<option value='2020' selected>2020</option>
 							<option value='2021'>2021</option>
 							<option value='2022'>2022</option>
+							<option value='2023'>2023</option>
+							<option value='2024'>2024</option>
+							<option value='2025'>2025</option>
+							<option value='2026'>2026</option>
+							<option value='2027'>2027</option>
+							<option value='2028'>2028</option>
+							<option value='2029'>2029</option>
+							<option value='2030'>2030</option>
 						</select>
 				to :  <select name='to'>
 							<option value='2018'>2018</option>
@@ -468,6 +476,13 @@ if(isset($_SESSION['developer'])){
 							<option value='2021' selected>2021</option>
 							<option value='2022'>2022</option>
 							<option value='2023'>2023</option>
+							<option value='2024'>2024</option>
+							<option value='2025'>2025</option>
+							<option value='2026'>2026</option>
+							<option value='2027'>2027</option>
+							<option value='2028'>2028</option>
+							<option value='2029'>2029</option>
+							<option value='2030'>2030</option>
 						</select>
 
 				comment : <input type='text' name='comment' value='自宅ローン用'/>
@@ -497,7 +512,7 @@ if(isset($_SESSION['developer'])){
 							<option value='getecertificate'>getecertificate</option>
 						</select>
 				<br/>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp' placeholder='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
 				password :  <input type='password' name='password' value='' placeholder='パスワード'/>
 				idx : <input type='text' name='idx' value='1'/>
 				<br/>
@@ -557,7 +572,7 @@ if(isset($_SESSION['developer'])){
 				action : <select name='action'>
 							<option value='appLogin'>appLogin</option>
 						</select>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp' placeholder='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
 				password :  <input type='password' name='password' value='gngs1234' placeholder='パスワード'/>
 				<br/>
 				os :  <input type='text' name='os' value='' placeholder='iOS'/>
@@ -583,7 +598,7 @@ if(isset($_SESSION['developer'])){
 							<option value='changePassword'>changePassword</option>
 						</select>
 				<br/>
-				user_id :  <input type='text' name='user_id' value='' placeholder='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='' placeholder='test@gngs.co.jp'/>
 				<br/>
 				password :  <input type='password' name='password' value='' placeholder='旧パスワード'/>
 				<br/>
@@ -605,7 +620,7 @@ if(isset($_SESSION['developer'])){
 							<option value='today'>today</option>
 						</select>
 				<br/>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				date :  <input type='text' name='date' value='' placeholder='20200117'/>
 				<br/><span style='color:red;font-size:12px;'>変更点： user_idはメールアドレスそのまま（.を_に変更しない。）
 				<input type='submit' value='送信'/>
@@ -634,7 +649,7 @@ if(isset($_SESSION['developer'])){
 				action : <select name='action'>
 							<option value='getnotice'>getnotice</option>
 						</select>
-				user_id : <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id : <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				<br/><span style='color:red;font-size:12px;'>変更点： user_idはメールアドレスそのまま（.を_に変更しない。）
 				<input type='submit' value='送信'/>
 				<br/><p style='font-size:11px;line-height:13px;'>
@@ -650,7 +665,7 @@ if(isset($_SESSION['developer'])){
 				action : <select name='action'>
 							<option value='setnoticestatus'>setnoticestatus</option>
 						</select>
-				user_id : <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id : <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				idx : <input type='text' name='idx' value='1'/>
 				<br/><span style='color:red;font-size:12px;'>変更点： user_idはメールアドレスそのまま（.を_に変更しない。）
 				<input type='submit' value='送信'/>
@@ -679,7 +694,7 @@ if(isset($_SESSION['developer'])){
 							<option value='loadWorkRecord'>loadWorkRecord</option>
 						</select>
 				<br/>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				com_id :  <input type='text' name='com_id' value='0'/><br/>
 				year :  <input type='text' name='year' value='' placeholder='2020'/>
 				month :  <input type='text' name='month' value='' placeholder='01'/>
@@ -699,7 +714,7 @@ if(isset($_SESSION['developer'])){
 				action : <select name='action'>
 							<option value='editWorkRecord'>editWorkRecord</option>
 						</select>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				com_id :  <input type='text' name='com_id' value='0'/>
 				<br/>
 				idx :  <input type='text' name='idx' value=''/>
@@ -751,7 +766,7 @@ if(isset($_SESSION['developer'])){
 							<option value='loadBill'>loadBill</option>
 						</select>
 				<br/>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				<br/>
 				year : <select name='year'>
 							<option value='2017'>2017</option>
@@ -760,6 +775,14 @@ if(isset($_SESSION['developer'])){
 							<option value='2020' selected='selected'>2020</option>
 							<option value='2021'>2021</option>
 							<option value='2022'>2022</option>
+							<option value='2023'>2023</option>
+							<option value='2024'>2024</option>
+							<option value='2025'>2025</option>
+							<option value='2026'>2026</option>
+							<option value='2027'>2027</option>
+							<option value='2028'>2028</option>
+							<option value='2029'>2029</option>
+							<option value='2030'>2030</option>
 						</select>
 				<br/>
 				month : <select name='month'>
@@ -806,7 +829,7 @@ if(isset($_SESSION['developer'])){
 				<br/>
 				idx :  <input type='text' name='idx' value='' placeholder='数字'/>
 				<br/>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				category :  <input type='text' name='category' value='' placeholder='10'/>
 				<br/>
 				from_location :  <input type='text' name='from_location' value='' placeholder='蓮田'/>
@@ -860,7 +883,7 @@ if(isset($_SESSION['developer'])){
 				action : <select name='action'>
 							<option value='saveReceipt'>saveReceipt</option>
 						</select>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp' placeholder='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
 				idx : <input type='text' name='idx' value=''/>
 				wdate : <input type='text' name='wdate' value='2022-05-12'/>
 				<br/>
@@ -898,7 +921,7 @@ if(isset($_SESSION['developer'])){
 							<option value='getReceipt'>getReceipt</option>
 						</select>
 				<br/>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp' placeholder='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
 				password :  <input type='password' name='password' value='' placeholder='パスワード'/>
 				idx : <input type='text' name='idx' value='1'/>
 				<br/>
@@ -958,7 +981,7 @@ if(isset($_SESSION['developer'])){
 							<option value='loadHoliday'>loadHoliday</option>
 						</select>
 				<br/>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				com_id :  <input type='text' name='com_id' value='0'/>
 				<br/>
 				year : <select name='year'>
@@ -968,6 +991,14 @@ if(isset($_SESSION['developer'])){
 							<option value='2020' selected='selected'>2020</option>
 							<option value='2021'>2021</option>
 							<option value='2022'>2022</option>
+							<option value='2023'>2023</option>
+							<option value='2024'>2024</option>
+							<option value='2025'>2025</option>
+							<option value='2026'>2026</option>
+							<option value='2027'>2027</option>
+							<option value='2028'>2028</option>
+							<option value='2029'>2029</option>
+							<option value='2030'>2030</option>
 						</select>
 				<br/><span style='color:red;font-size:12px;'>変更点： user_idはメールアドレスそのまま（.を_に変更しない。）
 				<input type='submit' value='送信'/>
@@ -992,7 +1023,7 @@ if(isset($_SESSION['developer'])){
 				<br/>
 				idx :  <input type='text' name='idx' value='' placeholder='数字'/>
 				<br/>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				com_id :  <input type='text' name='com_id' value='0'/>
 				<br/>
 				start_date :  <input type='text' name='start_date' value='' placeholder='20180710'/>
@@ -1054,7 +1085,7 @@ if(isset($_SESSION['developer'])){
 							<option value='loadTicket'>loadTicket</option>
 						</select>
 				<br/>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				<br/>
 				year : <select name='year'>
 							<option value='2017'>2017</option>
@@ -1063,6 +1094,14 @@ if(isset($_SESSION['developer'])){
 							<option value='2020' selected='selected'>2020</option>
 							<option value='2021'>2021</option>
 							<option value='2022'>2022</option>
+							<option value='2023'>2023</option>
+							<option value='2024'>2024</option>
+							<option value='2025'>2025</option>
+							<option value='2026'>2026</option>
+							<option value='2027'>2027</option>
+							<option value='2028'>2028</option>
+							<option value='2029'>2029</option>
+							<option value='2030'>2030</option>
 						</select>
 				<br/><span style='color:red;font-size:12px;'>変更点： user_idはメールアドレスそのまま（.を_に変更しない。）
 				<input type='submit' value='送信'/>
@@ -1086,7 +1125,7 @@ if(isset($_SESSION['developer'])){
 						</select>
 				<br/>
 				idx :  <input type='text' name='idx' value='' placeholder='数字'/>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				category :  <input type='text' name='category' value='' placeholder='電車'/>
 				<br/>
 				from_station :  <input type='text' name='from_station' value='' placeholder='蓮田'/>
@@ -1148,7 +1187,7 @@ if(isset($_SESSION['developer'])){
 							<option value='loadExpense'>loadExpense</option>
 						</select>
 				<br/>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				<br/>
 				year : <select name='year'>
 							<option value='2017'>2017</option>
@@ -1157,6 +1196,14 @@ if(isset($_SESSION['developer'])){
 							<option value='2020' selected='selected'>2020</option>
 							<option value='2021'>2021</option>
 							<option value='2022'>2022</option>
+							<option value='2023'>2023</option>
+							<option value='2024'>2024</option>
+							<option value='2025'>2025</option>
+							<option value='2026'>2026</option>
+							<option value='2027'>2027</option>
+							<option value='2028'>2028</option>
+							<option value='2029'>2029</option>
+							<option value='2030'>2030</option>
 						</select>
 				<br/>
 				month : <select name='month'>
@@ -1196,7 +1243,7 @@ if(isset($_SESSION['developer'])){
 				<br/>
 				idx :  <input type='text' name='idx' value='' placeholder='数字'/>
 				<br/>
-				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
 				category :  <input type='text' name='category' value='' placeholder='10'/>
 				<br/>
 				from_location :  <input type='text' name='from_location' value='' placeholder='蓮田'/>
@@ -1256,7 +1303,7 @@ if(isset($_SESSION['developer'])){
 			<h2><small>/system/usercopy</small></h2>
 			<iframe name='usercopy' id='usercopy' style='width:100%;height:150px;border:1px solid black;'></iframe>
 			<form method='post' enctype='multipart/form-data' action='/system/usercopy' target='usercopy'>
-				company_mail :  <input type='text' name='company_mail' value='drapiece@gngs.co.jp'/>
+				company_mail :  <input type='text' name='company_mail' value='test@gngs.co.jp'/>
 				new_mail :  <input type='text' name='new_mail' value='test3@gngs.co.jp'/>
 				password :  <input type='text' name='password' value='gngs1234'/>
 				<br/><span style='color:red;font-size:12px;'>

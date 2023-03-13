@@ -497,7 +497,8 @@ class AttendanceTable {
         $pwd=hash('sha256',$p['password'].'%gNgS!!%');
         $qry=$this->sql->select("employee_info_1")->where("company_mail='".$p['user_id']."'");
         $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("holidays"=>"holidays","holidays_prevyear"=>"holidays_prevyear"),"INNER");
-        $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."')");
+        $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."') and work_status!=4");
+
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
         $user['employee']['employee_name']=$res['employee_name_kanji_1'].$res['employee_name_kanji_2'];

@@ -32,7 +32,7 @@
 			}else{
 				//해당 페이지의 id "tree_bp"의 태그의 스타일 속성 디스플레이를 none 으로 지정, 비표시 
 				document.getElementById("tree_bp").style.display='none';
-			//26번째 줄 if문을 닫음. 
+			//26번째 줄 if문을 닫음.
 			}
 			// a태그 내부의 첫번째 img 태그의 src속성에 a태그 내부의 첫번째 src 속성을 변경한다. _down.png -> _right_png 
 			ids.getElementsByTagName("img")[0].src = ids.getElementsByTagName("img")[0].src.replace("_down.png","_right.png");
@@ -56,11 +56,11 @@
 	}
 
 
-	//함수 밖에서 저장용 변수 (열었던 트리항목의 id, closed/opend 저장을 위해 ) openclose_status 배열1 선언
+	//함수 밖에서 저장용 변수 (열었던 트리항목의 id, closed/opend 저장을 위해 ) openclose_status 배열 선언
 	var openclose_status = new Array();
-	//함수 밖에서 저장용 변수 배열2 선언
+	//함수 밖에서 저장용 변수 openclose_status2 배열 선언
 	var openclose_status2 = new Array();
-
+	//함수 openclose() 선언 
 	function openclose(ids,num){
 
 		//console.log("num:",num);
@@ -348,7 +348,7 @@
 		listSize = 10;  //한 페이지에 보여줄 사람 수
 		// cursor = 현재 나의 페이지
 		
-		//cursor 변수 1 감소 
+		//cursor 변수 1 감소
 		cursor = cursor - 1;
 
 		let totalPageSize = Math.ceil(total/listSize); // 한 화면에 보여줄 갯수에서 구한 하단 총 page 갯수
@@ -359,7 +359,7 @@
 		let lastBottomNumber = cursor - cursor % bottomSize + bottomSize; //하단page 마지막 숫자
 
 		if(lastBottomNumber > totalPageSize){lastBottomNumber = totalPageSize} //총 갯수보다 큰 경우 방지
-
+		//cursor 변수 1 증가
 		cursor = cursor + 1;
 
 		console.log(firstBottomNumber);
@@ -448,7 +448,7 @@
 	}
 
 
-</script>
+</script>z
 
 <div class='row' style='position:relative; margin-top:20px;'>
 
