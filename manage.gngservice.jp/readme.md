@@ -8,5 +8,5 @@ php composer.phar install
 # built in server on
 php -S 127.0.0.1:8080 -t public
 
-# open url
+# open urls
 local.manage.gngservice.jp
