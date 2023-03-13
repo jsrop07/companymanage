@@ -457,16 +457,11 @@ class ResourcesTable {
         ));
         $qry->order("employee_info_1.depart_code asc")->order("employee_info_1.position_code asc")->order("employee_info_1.hire_date asc")->order("employee_name_kanji_1 asc")->order("employee_name_kanji_2 asc")->order("employee_info_1.employee_no asc");
 
-<<<<<<< HEAD
-        $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='') and work_status!=4");
-        // $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='')");
-=======
         if($params['work_status']!='4'){
             $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='') and work_status!=4");
         }else{
             $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='')");
         }
->>>>>>> 23591d184488b22d5f535f81b9486fccf4d9ba3c
 
         $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender"),"INNER");
 
