@@ -240,7 +240,7 @@ class IndexController extends AbstractActionController
 
 
 
-	public function departAction(){
+	public function departAction(){	 //
 		$this->loginCheck();
 		$config=$this->getServiceLocator()->get('config');
 		$tbl=$this->getServiceLocator()->get('ResourcesTable');
@@ -250,11 +250,17 @@ class IndexController extends AbstractActionController
 		$r=$this->params()->fromRoute();
 		$vm=new ViewModel();
 		$vm->setTemplate("resources/depart/list.phtml");
+		$vm->fakedata=$tbl->getFakeData();
+		
 		$vm->position=$tbl->getPositionMaster();
 		$vm->data=$tbl->getAllDepartList();
-		$vm->memberData=$tbl->getAllDepartMemberList();
-		return $vm;		
+		// $vm->memberData=$tbl->getAllDepartMemberList();
+		$vm->memberDataWithGngs=$tbl->getAllDepartMemberListWithGngs();
+		$vm->memberDataWithBp=$tbl->getAllDepartMemberListWithBp();
+		return $vm;
 	}
+
+
 	public function departeditAction(){
 		$this->loginCheck();
 		$config=$this->getServiceLocator()->get('config');

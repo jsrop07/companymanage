@@ -1,0 +1,494 @@
+<style type="text/css">
+	.table-secondary th{
+		
+		padding-left: 11px;
+	}
+	.table-tbody-tr td{
+		
+		padding-left: 20px;
+	}
+	.v-line{
+		 border-left: 1px solid #aaaaaa;
+		 height:100%;
+		 left:-10px;
+
+		 position: absolute;
+		 
+		 z-index: 1000;
+	}
+</style>
+
+<script type='text/javascript'>
+
+	var openclose_status = new Array();
+	function openclose(ids){
+
+		abdown='<img class="bi bi-chevron-down" style="width:12px; height:12px;" src="/img/arrow_down.png">';
+		abright='<img class="bi bi-chevron-right" style="width:12px; height:12px;" src="/img/arrow_right.png">';
+
+		par=ids.parentNode.parentNode.parentNode.getElementsByTagName("tr");
+		now_ids=ids.parentNode.parentNode.id;
+		now_ids_replace = now_ids.replace("000","");
+		now_ids_replace = now_ids_replace.replace("000","");
+		now_ids_replace = now_ids_replace.replace("000","");
+
+		if(ids.getElementsByTagName("img")[0].src.indexOf("_down.png")!=-1){
+			execute_action='none';
+			ids.getElementsByTagName("img")[0].src = ids.getElementsByTagName("img")[0].src.replace("_down.png","_right.png");
+		}else{
+			execute_action='block';
+			ids.getElementsByTagName("img")[0].src = ids.getElementsByTagName("img")[0].src.replace("_right.png","_down.png");
+		}
+
+
+		for(var i=0;i<par.length;i++){
+			par_replace=par[i].id.replace("000","");
+			par_replace=par_replace.replace("000","");
+			par_replace=par_replace.replace("000","");
+
+			// console.log(par[i].getElementsByTagName("img")[0].src);
+
+			if(par[i].getElementsByTagName('img').length>0){
+				if(par[i].getElementsByTagName('img')[0].src.indexOf("_right.png")!=-1){
+					exists_id='';
+					for(var osi=0;osi<openclose_status.length;osi++){
+						if(openclose_status[osi]['id']==par_replace){
+							exists_id=osi;
+						}
+					}
+
+					if(exists_id==''){
+						new_idx=openclose_status.length;
+						openclose_status[new_idx] = new Array();
+						openclose_status[new_idx]['id']=par_replace;
+						openclose_status[new_idx]['value']='closed';
+					}else{
+						openclose_status[exists_id]['value']='closed';
+					}
+				}
+
+				if(par[i].getElementsByTagName('img')[0].src.indexOf("_down.png")!=-1){
+					exists_id='';
+					for(var osi=0;osi<openclose_status.length;osi++){
+						if(openclose_status[osi]['id']==par_replace){
+							exists_id=osi;
+						}
+					}
+					if(exists_id==''){
+						new_idx=openclose_status.length;
+						openclose_status[new_idx] = new Array();
+						openclose_status[new_idx]['id']=par_replace;
+						openclose_status[new_idx]['value']='opened';
+					}else{
+						openclose_status[exists_id]['value']='opened';
+					}
+				}
+			}
+
+
+			if(par_replace.indexOf(now_ids_replace)!=-1
+					 && par_replace!=now_ids_replace){
+				par[i].style.display=execute_action;
+			}
+		}
+
+
+		// console.log('matched:'+now_ids_replace+' '+par_replace);
+		for(var osi=0;osi<openclose_status.length;osi++){
+			if(openclose_status[osi]['value']=='closed'){
+				for(var i=0;i<par.length;i++){
+					par_replace=par[i].id.replace("000","");
+					par_replace=par_replace.replace("000","");
+					par_replace=par_replace.replace("000","");
+					if(par[i].id.indexOf(openclose_status[osi]['id'])!=-1 && 
+						openclose_status[osi]['id']!=par_replace){
+						par[i].style.display='none';
+					}
+				}
+			}
+		}
+
+	}
+
+	var ids_s; 
+	var lv_s;
+	var dname_s;
+
+	function openclose_contents(ids,lv,dname,cursor){
+
+		console.log(ids);
+		console.log(ids_s);
+
+		document.getElementById("table_title").style.display="";
+		
+		console.log("cursor 現在ページ：",cursor);
+
+		if(!cursor){
+			ids_s = ids;
+			lv_s = lv;
+			dname_s = dname;
+			cursor = 1;
+		}
+
+		ids_s += "";
+		var y = ids_s.substr(0,3+(lv_s*3));
+		var z = "trv_" + y;
+
+		if(ids=="gngs"||ids_s=="gngs"){z="trv_";}
+		if(ids=="bp"||ids_s=="bp"){z="bp_";}
+
+		var x = document.getElementsByTagName("tr");
+
+
+		//count 수 계산 (該当する人数)
+		//array 準備
+		var arr = new Array();
+		var count = 0;
+
+		for( var j=0;j<x.length;j++){
+			temp = x[j].getAttribute('name')+"";
+			if(temp.indexOf(z)!=-1){
+				count++;
+				arr.push(x[j]);
+			}
+		}
+
+		// 人 수 표기
+		document.getElementById("depart_title_h6").innerHTML = " ▇ "+dname_s+" ( "+count+" 人 )";
+
+		//total 수에 count 수 넣기
+		total = count;
+
+		bottomSize = 10; //하단 페이지 넘버 갯수
+		listSize = 10;  //한 페이지에 보여줄 사람 수
+		// cursor = 현재 나의 페이지
+
+		cursor = cursor - 1;
+
+		let totalPageSize = Math.ceil(total/listSize); // 한 화면에 보여줄 갯수에서 구한 하단 총 page 갯수
+		console.log("totalPageSize:",totalPageSize);
+
+		let firstBottomNumber = cursor - cursor % bottomSize + 1; //하단page 최초 숫자
+
+		let lastBottomNumber = cursor - cursor % bottomSize + bottomSize; //하단page 마지막 숫자
+
+		if(lastBottomNumber > totalPageSize){lastBottomNumber = totalPageSize} //총 갯수보다 큰 경우 방지
+
+		cursor = cursor + 1;
+
+		console.log(firstBottomNumber);
+		console.log(lastBottomNumber);
+
+		//기존 테이블 지우기
+		for( var j=0;j<x.length;j++){
+			// console.log(x[j].getAttribute('name'));
+			temp = x[j].getAttribute('name')+"";
+
+			if(temp.indexOf('trv_')!=-1){
+
+				x[j].style.display="none";
+			}
+			if(temp.indexOf('bp_')!=-1){
+
+				x[j].style.display="none";
+			}
+		}
+
+		//테이블 새로 출력
+		cal_leng = cursor*listSize;
+		if(arr.length < cal_leng){ cal_leng = arr.length }
+
+		for(var j=(cursor-1)*listSize;j<cal_leng;j++){
+			arr[j].style.display="";
+		}
+
+
+		//----pagination innerHTML 그리기----
+		var str = "";
+
+		str += '<nav aria-label="Page navigation example"><ul class="pagination justify-content-center">';
+
+		cursor_prev = cursor - bottomSize;
+		if(cursor_prev<0){ cursor_prev = 1;}
+
+		cursor_next = cursor + bottomSize;
+		if(cursor_next>totalPageSize){ cursor_next = totalPageSize;}
+
+		console.log(cursor);
+		console.log(totalPageSize);
+
+		if(cursor>bottomSize){
+			str += "<li class='page-item'><?php $cursor='"+cursor_prev+"'; ?><a class='page-link' href='#none' onclick=openclose_contents(0,0,0,'<?php echo $cursor ?>')>"+"前へ"+" </a></li>";
+		}
+
+		for(var j=firstBottomNumber;j<lastBottomNumber+1;j++){
+
+			str += "<li class='page-item";
+			if(cursor == j){
+				str += " active";
+			}
+			str += "'><?php $cursor='"+j+"'; ?><a class='page-link' href='#none' onclick=openclose_contents(0,0,0,'<?php echo $cursor ?>')>"+j+"</a></li>";
+		}
+
+		if(lastBottomNumber<totalPageSize){
+			str += "<li class='page-item'><?php $cursor='"+cursor_next+"'; ?><a class='page-link' href='#none' onclick=openclose_contents(0,0,0,'<?php echo $cursor ?>')>"+"次へ"+" </a></li>";
+		}
+
+		str += '</ul></nav>';
+
+		document.getElementById("pagination").innerHTML = str;
+		
+	}
+
+
+</script>
+
+<div class='row' style='position:relative; margin-top:20px;'>
+
+	<div class='col-12 col-lg-3'>
+		<div class="left-menu">
+			<!-- gngs button onclick -->
+			
+			<a href='#none' id='btn_' onclick="openclose(this)">
+			<img class="bi bi-chevron-down" style="width:12px; height:12px;" src="/img/arrow_down.png"></a>
+			<img style="width:20px; height:20px;" src="/img/Gngs_icon.png">
+			<a href="#none" onclick="openclose_contents('gngs',0,'<?php echo 'GNGS'?>')">GNGS
+			</a>
+
+			<table class='' id='tree_gngs'>
+			<?php $aii=1; 
+			if(sizeof($this->data)>0):
+				foreach($this->data as $l):
+					$lv=0;
+					if($l['depart_second_code']=='000'){
+						$lv++;
+					}
+					if($l['depart_third_code']=='000'){
+						$lv++;
+					}
+					if($l['depart_forth_code']=='000'){
+						$lv++;
+					}
+
+					$lv=3-$lv;
+
+					$d_code=$l['depart_first_code'].$l['depart_second_code'].$l['depart_third_code'].$l['depart_forth_code'];
+
+					$dsize=0;
+
+
+					foreach($this->memberDataWithGngs as $m){
+						if($d_code==$m['depart_code']){
+							$dsize++;
+						}
+					}
+					?>
+
+					<!-- name='tdv_<?php echo substr($d_code, 0, 3) ?>' -->
+					<tr id='tdv_<?php echo $d_code ?>' style='display:;' style='cursor:pointer;'>
+						<td class='' <?php if($lv>=0):?>
+						<?php endif?>
+ 						>
+
+						<?php
+						$count=$lv;
+						for($i=0;$i<$lv;$i++){
+							// echo $count;
+							$count --;
+							if( $count >= 0 ){
+								echo "　　";
+							}
+						}
+						?>
+
+						<?php
+							$val_cal = 0;
+							switch (substr($d_code, 0, 3)){
+							    case 001:
+							        $val_cal=1;
+							        break;
+							    case 002:
+							        $val_cal=1;
+							        break;
+							    case 003:
+							        $val_cal=3;
+							        break;
+							}
+						?>
+
+						<?php if($lv<$val_cal):?>
+							　<a href='#none' id='btn_<?php echo $d_code?>' onclick="openclose(this,'<?php echo $lv?>')">
+								<img class="bi bi-chevron-down" style="width:12px; height:12px;" src="/img/arrow_down.png"></a>
+							<img style="width:20px; height:20px;" src="/img/folder2.png">
+						<?php else: echo "　　";?>
+						<?php endif;?>
+
+
+						<a href="#none" onclick="openclose_contents('<?php echo $d_code?>','<?php echo $lv?>','<?php echo $l['depart_name']?>')">
+						<?php
+							echo $l['depart_name']?>
+
+						<?php if($dsize!=0){ echo " (".$dsize.")"; }?></a>
+						</td>
+					</tr>
+				<?php
+				endforeach;
+			endif; ?>
+			</table>
+
+			<!-- B.P -->
+			<a href='#none' id='btn_' onclick="">
+			<img class="bi bi-chevron-down" style="width:12px; height:12px;" src="/img/arrow_down.png">
+			</a>
+			<img style="width:20px; height:20px;" src="/img/folder2.png"><a href="#none" onclick="openclose_contents('bp',0,'<?php echo 'BP'?>')"> BP</a>
+		</div>
+	</div>
+
+	
+
+<div class='col-12 col-lg-9'>
+	<div class="v-line"></div>
+	<h1>所属社員一覧</h1>
+	<nav aria-label="breadcrumb">
+	  <ol class="breadcrumb">
+	    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+	    <li class="breadcrumb-item">所属管理</li>
+	    <li class="breadcrumb-item active"><a href='/resources/depart'>所属社員一覧</a></li>
+	  </ol>
+	</nav>
+
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+	.table tr td{padding-left:10px;}
+</style>
+
+<div class="col-sm-2">
+</div>
+
+<div class='list'>
+	<h6 style="padding: 10px;" id='depart_title_h6'></h6>
+	<table class='tbl-small-fonts table table-bordered table-sm'>
+		
+		<thead class="table-secondary" id='table_title' style="display:none;">
+			<tr>
+				<th style="width: 10%">名前</th>
+				<th style="width: 10%">フリカナ</th>
+				<th style="width: 10%">職位</th>
+				<th style="width: 15%">社員番号</th>
+				<th style="width: 25%">メール</th>
+			</tr>
+		</thead>
+
+		<?php $aii=1;
+		if(sizeof($this->data)>0):
+			foreach($this->data as $l):
+				$lv=0;
+				if($l['depart_second_code']=='0000'){
+					$lv++;
+				}
+				if($l['depart_third_code']=='0000'){
+					$lv++;
+				}
+				if($l['depart_forth_code']=='0000'){
+					$lv++;
+				}
+				$lv=3-$lv;
+
+				$d_code=$l['depart_first_code'].$l['depart_second_code'].$l['depart_third_code'].$l['depart_forth_code'];
+
+				$dsize=0;
+
+
+
+				foreach($this->memberDataWithGngs as $m){
+					if($d_code==$m['depart_code']){
+						$dsize++;
+					}
+				}
+				?>
+				<?php
+				if($dsize!=''):
+					foreach($this->memberDataWithGngs as $m){
+						if($d_code==$m['depart_code']){ ?>
+						<tbody>															<!-- display: -->
+							<tr class="table-tbody-tr" name='trv_<?php echo $d_code?>' style='display:none;'>
+
+								<td >👤<a href="/resources/employeeview?idx=<?php echo $m['employee_idx']?>"><?php echo $m['employee_name_kanji_1']." ".$m['employee_name_kanji_2'];?></a></td>
+								<td ><?php echo $m['employee_name_kana_1']." ".$m['employee_name_kana_2'];?></td>
+								<td >
+								<?php foreach($this->position as $p){
+							 	if($p['position_code']==$m['position_code']){
+								 		echo $p['position_name'];
+								 	}
+								 }
+								 ?></td>
+								<td ><?php if($m['employee_type']==1 && strlen($m['employee_no'])>1){ echo $m['employee_no']; }?></td>
+								<td ><span style='font-size:15px;'><?php echo $m['company_mail']?></td>
+							</tr>
+						</tbody>
+					<?php
+						}
+					} 
+					?>
+				<?php endif;
+				foreach($this->memberDataWithBp as $mb){
+					if($d_code==$mb['depart_code']){
+						$dsize++;
+					}
+				}
+				?>
+				<?php
+				if($dsize!=''):
+					foreach($this->memberDataWithBp as $mb){
+						if($d_code==$mb['depart_code']){ ?>
+						<tbody>															<!-- display: -->
+							<tr class="table-tbody-tr" name='bp_<?php echo $d_code?>' style='display:none;'>
+
+								<td >👤<a href="/resources/employeeview?idx=<?php echo $m['employee_idx']?>"><?php echo $mb['employee_name_kanji_1']." ".$mb['employee_name_kanji_2'];?></a></td>
+								<td ><?php echo $mb['employee_name_kana_1']." ".$mb['employee_name_kana_2'];?></td>
+								<td >
+								<?php foreach($this->position as $p){
+							 	if($p['position_code']==$mb['position_code']){
+								 		echo $p['position_name'];
+								 	}
+								 }
+								 ?></td>
+								<td ><?php if($mb['employee_type']==1 && strlen($mb['employee_no'])>1){ echo $mb['employee_no']; }?></td>
+								<td ><span style='font-size:15px;'><?php echo $mb['company_mail']?></td>
+							</tr>
+						</tbody>
+					<?php
+						}
+					} 
+					?>
+				<?php endif; ?>
+
+			<?php $aii++;
+			endforeach;
+		else:?>
+		<tr>
+			<td colspan='8' class='text-center'>データがありません。</td>
+		</tr>
+		<?php endif; ?>
+	</table>
+
+	<div id='pagination' style="font-size: 12px;">
+		<div class="text-center" style="padding-top: 70px; padding-bottom: 110px; font-size:13pt;">
+			左のメニューから組織を選択してください。
+		</div>
+	</div>
+
+
+	<div class='text-center'>
+		<a href='/resources/departedit' class='btn btn-danger'>組織編集</a>
+	</div>
+</div>
+
+<div class='text-center'>
+	<?php
+	?>
+</div>
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

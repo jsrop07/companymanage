@@ -29,6 +29,12 @@ class ResourcesTable {
         $this->sql=new Sql($this->adapter);
         $this->config=$config;
     }
+ 
+    public function getFakeData(){ //
+        $qry=$this->sql->select("project_info")->where("project_no='".$p['project_no']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        return $res;
+    }
 
 
     public function LogInserter($params){
@@ -303,6 +309,32 @@ class ResourcesTable {
         return $rr;
     }
 
+    //Gngs
+    public function getAllDepartMemberListWithGngs(){
+        $qry=$this->sql->select("employee_info_1")->where("work_status!='4' and employee_info_1.record_status='0' and employee_type!='4'")->order("depart_code asc")->order("position_code asc")->order("employee_name_kana_1 asc")->order("employee_name_kana_2 asc");
+        $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("tel"=>new Expression("concat(tel_1,'-',tel_2,'-',tel_3)")),"LEFT");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rr=[];
+        foreach($res as $r){
+            $rr[]=$r;
+        }
+        return $rr;
+    }
+
+    //BP
+    public function getAllDepartMemberListWithBp(){
+        $qry=$this->sql->select("employee_info_1")->where("work_status!='4' and employee_info_1.record_status='0'
+         and employee_type='4'")->order("depart_code asc")->order("position_code asc")->order("employee_name_kana_1 asc")->order("employee_name_kana_2 asc");
+        $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("tel"=>new Expression("concat(tel_1,'-',tel_2,'-',tel_3)")),"LEFT");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rr=[];
+        foreach($res as $r){
+            $rr[]=$r;
+        }
+        return $rr;
+    }
+
+
 
 
 
@@ -425,8 +457,8 @@ class ResourcesTable {
         ));
         $qry->order("employee_info_1.depart_code asc")->order("employee_info_1.position_code asc")->order("employee_info_1.hire_date asc")->order("employee_name_kanji_1 asc")->order("employee_name_kanji_2 asc")->order("employee_info_1.employee_no asc");
 
-        // $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='') and work_status!=4");
-        $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='')");
+        $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='') and work_status!=4");
+        // $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='')");
 
         $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender"),"INNER");
 
