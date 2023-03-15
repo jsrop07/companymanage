@@ -288,10 +288,6 @@ class CommonTable {
 
 
 
-
-
-
-
     /* 2022-04-05 */
     public function getMemberInfo($p){
 
@@ -647,6 +643,48 @@ class CommonTable {
         return $ret;
 
     }
+
+
+        /* 2023-03-14  getDepartList */
+    public function getDepartList(){
+
+        $qry=$this->sql->select("depart_info");
+  
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+
+        $ret=[];
+        $rr=[];
+        foreach($res as $r){
+            $rr['depart_first_code']=$r['depart_first_code'];
+            $rr['depart_second_code']=$r['depart_second_code'];
+            $rr['depart_third_code']=$r['depart_third_code'];
+            $rr['depart_forth_code']=$r['depart_forth_code'];
+            $rr['depart_name']=$r['depart_name'];
+            $ret[]=$rr;
+        }
+        return $ret;
+    }
+
+        /* 2023-03-15  getDepartMember */
+    public function getDepartMember(){
+
+        $qry=$this->sql->select("depart_info");
+  
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+
+        $ret=[];
+        $rr=[];
+        foreach($res as $r){
+            $rr['depart_first_code']=$r['depart_first_code'];
+            $rr['depart_second_code']=$r['depart_second_code'];
+            $rr['depart_third_code']=$r['depart_third_code'];
+            $rr['depart_forth_code']=$r['depart_forth_code'];
+            $rr['depart_name']=$r['depart_name'];
+            $ret[]=$rr;
+        }
+        return $ret;
+    }
+
 
 
     public function usercopyFunc($params){
@@ -1973,7 +2011,6 @@ class CommonTable {
         }
         return $rr;
     }
-
 
 
 

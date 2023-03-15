@@ -97,6 +97,8 @@ if(isset($_SESSION['developer'])){
 		</div>
 	</div>
 
+
+
 	<div class='flo'>
 		<div class='inner' style='height:auto;max-height:auto;'>
 			<h2><small>/members/api [setmemberinfo]</small></h2>
@@ -236,8 +238,34 @@ if(isset($_SESSION['developer'])){
 		</div>
 	</div>
 
+	<div class='flo'>
+		<div class='inner' style='height:350px;'>
+			<h2><small>/members/api [getdepartlist]</small></h2>
+			<iframe name='getdepartlist' id='getdepartlist' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/members/api' target='getdepartlist' id='getdepartlistf'>
+				action : <select name='action'>
+							<option value='getdepartlist'>getdepartlist</option>
+						</select>
+				<br/><span style='color:red;font-size:12px;'>
+				<input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+
+
 	<p class='clearfix'></p>
 </div>
+
+
+
+
+
+
+
+
+
 
 
 <div class='topbox'>

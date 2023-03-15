@@ -78,6 +78,22 @@ class MembersController extends AbstractActionController
                 }
                 break;
 
+            case "getdepartlist":
+                $tbl->tester_logger('getdepartlist');
+
+                $res=$tbl->getDepartList();
+//                print_r($res);exit;
+                if($res){
+                    $vm->result='0';
+                    $vm->data=$res;
+                }else{
+                    $vm->result='1';
+                    $vm->resultcode='ERROR';
+                }
+                break;
+
+
+
         }
         return $vm;
     }
