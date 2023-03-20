@@ -78,6 +78,52 @@ class MembersController extends AbstractActionController
                 }
                 break;
 
+            case "getresidentinfo":
+                $tbl->tester_logger('getresidentinfo');
+                if($p['user_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT USERID';
+                    return $vm;
+                }
+                if($p['password']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT PASSWORD';
+                    return $vm;
+                }
+
+                $res=$tbl->getResidentInfo($p);
+//                print_r($res);exit;
+                if($res){
+                    $vm->result='0';
+                    $vm->data=$res;
+                }else{
+                    $vm->result='1';
+                    $vm->resultcode='ERROR';
+                }
+                break;
+            case "setresidentinfo":
+                $tbl->tester_logger('setresidentinfo');
+                if($p['user_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT USERID';
+                    return $vm;
+                }
+                if($p['password']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT PASSWORD';
+                    return $vm;
+                }
+                $res=$tbl->setResidentInfo($p);
+               // print_r($res);exit;
+                if($res['status']=='OK'){
+                    $vm->result='0';
+                    $vm->data=$res;
+                }else{
+                    $vm->result='1';
+                    $vm->resultcode=$res['errorcode'];
+                }
+                break;
+
             case "getdepartlist":
                 $tbl->tester_logger('getdepartlist');
 

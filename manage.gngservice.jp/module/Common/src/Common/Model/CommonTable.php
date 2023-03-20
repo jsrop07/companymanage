@@ -1293,6 +1293,25 @@ class CommonTable {
         }
         return $rrr;
     }
+    public function getResidentInfo($p){
+        $employee_idx=$this->getuserid($p['user_id']);
+        unset($data);
+
+        if($employee_idx==''){
+            $ret['execute_status']='failed';
+            $ret['error_code']="ERROR CANT LOGIN : NO MATCH MEMBER IDPW";
+            return $ret;
+        }
+
+        $qry=$this->sql->select("employee_info_4")->where("employee_idx='".$employee_idx."'");
+        $r=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $rr['visa_code']=$r['visa_code'];
+        $rr['resident_expire']=$r['resident_expire'];
+        $rr['resident_card']=$r['resident_card'];
+        $rr['resident_card_expire']=$r['resident_card_expire'];
+        return $rr;
+    }
+
 
 
     public function setConsentSurrogate($p){
