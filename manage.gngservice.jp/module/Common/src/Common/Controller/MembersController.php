@@ -115,12 +115,12 @@ class MembersController extends AbstractActionController
                 }
                 $res=$tbl->setResidentInfo($p);
                // print_r($res);exit;
-                if($res['status']=='OK'){
+                if($res){
                     $vm->result='0';
                     $vm->data=$res;
                 }else{
                     $vm->result='1';
-                    $vm->resultcode=$res['errorcode'];
+                    $vm->resultcode="Another reason";
                 }
                 break;
 
