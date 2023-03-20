@@ -245,7 +245,7 @@ if(isset($_SESSION['developer'])){
 			<iframe name='getresidentinfo' id='getresidentinfo' style='width:100%;height:150px;border:1px solid black;'></iframe>
 			<form method='post' enctype='multipart/form-data' action='/members/api' target='getresidentinfo' id='getresidentinfo'>
 				action : <select name='action'>
-							<option value='getmemberinfo'>getmemberinfo</option>
+							<option value='getresidentinfo'>getresidentinfo</option>
 						</select>
 				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
 				password :  <input type='password' name='password' value='' placeholder='パスワード'/>
