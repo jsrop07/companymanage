@@ -1501,7 +1501,7 @@ if(isset($_SESSION['developer'])){
 
 
 <p class='clearfix'></p>
-<div class='topbox' style='display:none;'>
+<div class='topbox'>
 	<h1>マスター情報<button class='pmbutton' onclick='opencloser(this);'>開ける</button></h1>
 
 	<div class='flo'>
