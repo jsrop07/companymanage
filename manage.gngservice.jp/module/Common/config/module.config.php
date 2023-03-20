@@ -27,6 +27,18 @@
                         ),
                     ),
                 ),
+                'Residentcard' => array(
+                    'type' => 'Zend\Mvc\Router\Http\Segment',
+                    'options' => array(
+                        'route'    => '/residentcard/:subaction',
+                        'constraints' => array(
+                        ),
+                        'defaults' => array(
+                            'controller' => 'Common\Controller\Index',
+                            'action'     => 'residentcard',
+                        ),
+                    ),
+                ),
                 'system' => array(
                     'type' => 'Zend\Mvc\Router\Http\Segment',
                     'options' => array(

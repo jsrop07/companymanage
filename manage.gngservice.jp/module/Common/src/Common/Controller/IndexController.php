@@ -23,7 +23,16 @@ class IndexController extends AbstractActionController
 		return $vm;
 	}
 
-
+	public function residentcardAction(){
+		$r=$this->params()->fromRoute();
+		if(is_file($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$r['subaction'])){
+			readfile($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$r['subaction']);
+			exit;
+		}else{
+			echo "NO EXISTS FILE";
+			exit;
+		}
+	}
 
     public function livechkAction(){
 //        header("Access-Control-Allow-Origin: *");

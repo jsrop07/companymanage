@@ -1329,20 +1329,33 @@ class CommonTable {
         $res1=$this->sql->prepareStatementForSqlObject($qry5)->execute();
 
         if($_FILES['resident_photo_front']['tmp_name']){
+            $fn=rand(0,99999999);
+            $fn=md5($fn);
             if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/')){
                 mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/');
             }
-            @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$employee_idx.'_front');
-            move_uploaded_file($_FILES['resident_photo_front']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$employee_idx.'_front');
+            @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$r['resident_card_front']);
+            move_uploaded_file($_FILES['resident_photo_front']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$fn);
+
+            $qry5=$this->sql->update("employee_info_4")->set(array("resident_card_img_front"=>$fn))->where("employee_idx='".$employee_idx."'");
+            $res1=$this->sql->prepareStatementForSqlObject($qry5)->execute();
+
         }
 
         if($_FILES['resident_photo_back']['tmp_name']){
+            $fn2=rand(0,99999999);
+            $fn2=md5($fn2);
             if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/')){
                 mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/');
             }
-            @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$employee_idx.'_back');
-            move_uploaded_file($_FILES['resident_photo_back']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$employee_idx.'_back');
+            @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$r['resident_card_back']);
+            move_uploaded_file($_FILES['resident_photo_back']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$fn2);
+
+            $qry5=$this->sql->update("employee_info_4")->set(array("resident_card_img_back"=>$fn2))->where("employee_idx='".$employee_idx."'");
+            $res1=$this->sql->prepareStatementForSqlObject($qry5)->execute();
+
         }
+
 
         return $res1;
     }
