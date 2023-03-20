@@ -1344,7 +1344,7 @@ class CommonTable {
             move_uploaded_file($_FILES['resident_phot_back']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_back');
         }
 
-        return $rr;
+        return $res1;
     }
 
 
