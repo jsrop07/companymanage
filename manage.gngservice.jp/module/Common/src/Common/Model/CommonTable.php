@@ -1328,20 +1328,20 @@ class CommonTable {
         $qry5=$this->sql->update("employee_info_4")->set($data)->where("employee_idx='".$employee_idx."'");
         $res1=$this->sql->prepareStatementForSqlObject($qry5)->execute();
 
-        if($_FILES['resident_phot_front']['tmp_name']){
+        if($_FILES['resident_photo_front']['tmp_name']){
             if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/')){
                 mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/');
             }
             @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_front');
-            move_uploaded_file($_FILES['resident_phot_front']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_front');
+            move_uploaded_file($_FILES['resident_photo_front']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_front');
         }
 
-        if($_FILES['resident_phot_back']['tmp_name']){
+        if($_FILES['resident_photo_back']['tmp_name']){
             if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/')){
                 mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/');
             }
             @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_back');
-            move_uploaded_file($_FILES['resident_phot_back']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_back');
+            move_uploaded_file($_FILES['resident_photo_back']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_back');
         }
 
         return $res1;
