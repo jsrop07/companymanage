@@ -151,7 +151,7 @@ class ServiceController extends AbstractActionController
         switch($p['action']){
 
             case "visa":
-                $data=$commontbl->getVisaMaster();
+                $data=$tbl->getVisaMaster();
                 if($data==false){
                     $vm->result=1;
                 }else{
