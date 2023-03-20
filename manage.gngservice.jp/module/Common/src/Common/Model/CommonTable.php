@@ -648,6 +648,11 @@ class CommonTable {
     }
 
 
+    public function setResidentInfo($p){
+
+    }
+
+
         /* 2023-03-14  getDepartList */
     public function getDepartList(){
 
@@ -1270,6 +1275,17 @@ class CommonTable {
 
     public function getHolidayType(){
         $qry=$this->sql->select("holiday_type_master")->order("holiday_code asc");
+        $r=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rrr=[];
+        foreach($r as $rr){
+            $rrr[]=$rr;
+        }
+        return $rrr;
+    }
+
+
+    public function getVisaMaster(){
+        $qry=$this->sql->select("visa_master")->order("seq asc");
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rrr=[];
         foreach($r as $rr){

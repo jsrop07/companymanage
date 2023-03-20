@@ -135,6 +135,36 @@ class ServiceController extends AbstractActionController
 	}
 
 
+
+
+	public function masterAction(){
+		$tbl=$this->getServiceLocator()->get('CommonTable');
+		$deftbl=$this->getServiceLocator()->get('DefaultTable');
+		$pushtbl=$this->getServiceLocator()->get('PushTable');
+		$config=$this->getServiceLocator()->get('config');
+        $g=$this->params()->fromQuery();
+        $p=$this->params()->fromPost();
+
+        $holiday_type=$tbl->getHolidayType();
+
+        $vm = new JsonModel();
+        switch($p['action']){
+
+            case "visa":
+                $data=$commontbl->getVisaMaster();
+                if($data==false){
+                    $vm->result=1;
+                }else{
+                    $vm->result=0;
+                    $vm->data=$data;
+                }
+                break;
+        }
+        return $vm;
+    }
+
+
+
 	public function consentapiAction(){
 		$tbl=$this->getServiceLocator()->get('CommonTable');
 		$deftbl=$this->getServiceLocator()->get('DefaultTable');
