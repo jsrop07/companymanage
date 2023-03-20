@@ -648,11 +648,6 @@ class CommonTable {
     }
 
 
-    public function setResidentInfo($p){
-
-    }
-
-
         /* 2023-03-14  getDepartList */
     public function getDepartList(){
 
