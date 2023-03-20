@@ -241,9 +241,9 @@ if(isset($_SESSION['developer'])){
 
 	<div class='flo'>
 		<div class='inner' style='height:350px;'>
-			<h2><small>/members/api [getmemberinfo]</small></h2>
-			<iframe name='getmemberinfo' id='getmemberinfo' style='width:100%;height:150px;border:1px solid black;'></iframe>
-			<form method='post' enctype='multipart/form-data' action='/members/api' target='getmemberinfo' id='getmemberinfof'>
+			<h2><small>/members/api [getresidentinfo]</small></h2>
+			<iframe name='getresidentinfo' id='getresidentinfo' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/members/api' target='getresidentinfo' id='getresidentinfo'>
 				action : <select name='action'>
 							<option value='getmemberinfo'>getmemberinfo</option>
 						</select>
@@ -272,123 +272,14 @@ if(isset($_SESSION['developer'])){
 				password :  <input type='password' name='password' value='' placeholder='パスワード'/>
 				<br/><br/>
 
-				在留カード番号(resident_card) :  <input type='text' name='resident_card' value='' placeholder='1234567890'/>
-				漢字：名(employee_name_kanji_2) :  <input type='text' name='employee_name_kanji_2' value='' placeholder='太郎'/>
+				在留資格(visa_code) :  <input type='text' name='visa_code' value='' placeholder='01'/>
+				在留期間(resident_expire) :  <input type='text' name='resident_expire' value='' placeholder='3'/> 1年、3年、5年、無期間は99を入力<br/>
+				在留カード番号(resident_card) :  <input type='text' name='resident_card' value='' placeholder='123456789012'/>12桁
+				在留カード番号(resident_card_expire) :  <input type='text' name='resident_card_expire' value='' placeholder='20230320'/>8桁<br/>
+				表面写真(resident_photo_front) : <input type='file' name='resident_photo_front' style='width:200px;' value=''/>
 				<br/>
-				カナ：姓(employee_name_kana_1) :  <input type='text' name='employee_name_kana_1' value='' placeholder='キム'/>
-				カナ：名(employee_name_kana_2) :  <input type='text' name='employee_name_kana_2' value='' placeholder='タロウ'/>
+				裏面写真(resident_photo_back) : <input type='file' name='resident_photo_back' style='width:200px;' value=''/>
 				<br/>
-				英文字：姓(employee_name_eng_1) :  <input type='text' name='employee_name_eng_1' value='' placeholder='Kim'/>
-				英文字：名(employee_name_eng_2) :  <input type='text' name='employee_name_eng_2' value='' placeholder='Tarou'/>
-				<br/>
-				<b>個人情報</b><br/>
-				性別(gender)：<select name='gender'>
-						<option value=''>選択</option>
-						<option value='1'>男性：半角数字1</option>
-						<option value='2'>女性：半角数字2</option>
-					</select>
-				性別公開(gender_open)：<select name='gender_open'>
-						<option value='0'>公開する：半角数字0</option>
-						<option value='1'>公開しない：半角数字1</option>
-					</select>
-				<br/>
-				誕生日(birthday)：<input type='text' name='birthday' value='' placeholder='19800805'/>
-				誕生日公開(birthday_open)：<select name='birthday_open'>
-						<option value='0'>公開する：半角数字0</option>
-						<option value='1'>公開しない：半角数字1</option>
-					</select>
-				<br/>
-				連絡先(tel_1) :  <input type='text' name='tel_1' value='' placeholder='090'/>-(tel_2)<input type='text' name='tel_2' value='' placeholder='5491'/>-(tel_3)<input type='text' name='tel_3' value='' placeholder='6566'/>
-				連絡先公開(tel_open)：<select name='tel_open'>
-						<option value='0'>公開する：半角数字0</option>
-						<option value='1'>公開しない：半角数字1</option>
-					</select>
-				<br/>
-				郵便番号(postal_code) :  <input type='text' name='postal_code' value='' placeholder='3490114'/>
-				住所公開(address_open)：<select name='address_open'>
-						<option value='0'>公開する：半角数字0</option>
-						<option value='1'>公開しない：半角数字1</option>
-					</select>
-				<br/>
-				住所１(address_1) :  <input type='text' name='address_1' value='' placeholder='埼玉県蓮田市馬込' style='width:200px;'/>
-				住所２(address_2) :  <input type='text' name='address_2' value='' placeholder='5-440-4 1F' style='width:200px;'/>
-				<br/>
-				最寄り駅(near_station) :  <input type='text' name='near_station' value='' placeholder='蓮田駅'/>
-				最寄り駅公開(near_station_open)：<select name='near_station_open'>
-						<option value='0'>公開する：半角数字0</option>
-						<option value='1'>公開しない：半角数字1</option>
-					</select>
-				<br/>
-				配偶者(married) :  <select name='married'>
-						<option value=''>選択</option>
-						<option value='1'>有：半角数字1</option>
-						<option value='2'>有：半角数字2</option>
-					</select>
-				配偶者公開(married_open)：<select name='married_open'>
-						<option value='0'>公開する：半角数字0</option>
-						<option value='1'>公開しない：半角数字1</option>
-					</select>
-				<br/>
-				写真(personal_photo) : <input type='file' name='personal_photo' style='width:200px;' value=''/>
-				<br/>
-				<br/>
-				<b>追加情報</b><br/>
-				個人メール(personal_mail) :  <input type='text' name='personal_mail' value='' placeholder='drapiece@gmail.com'/>
-				個人メール公開(personal_mail_open)：<select name='personal_mail_open'>
-						<option value='0'>公開する：半角数字0</option>
-						<option value='1'>公開しない：半角数字1</option>
-					</select>
-				<br/>
-				SNSタイプ１(sns_type_1)：<select name='sns_type_1'>
-						<option value='line'>LINE</option>
-						<option value='kakao'>カカオ</option>
-						<option value='twitter'>TWITTER</option>
-						<option value='facebook'>Facebook</option>
-						<option value='instagram'>Instagram</option>
-						<option value='homepage'>Homepage</option>
-					</select>
-				SNSアカウント１(sns_address_1)：<input type='text' name='sns_address_1' value='' placeholder='drapiecejapan'/>
-				SNS１公開(sns_open_1)：<select name='sns_open_1'>
-						<option value='0'>公開する：半角数字0</option>
-						<option value='1'>公開しない：半角数字1</option>
-					</select>
-				<br/>
-				SNSタイプ２(sns_type_2)：<select name='sns_type_2'>
-						<option value='kakao'>カカオ</option>
-						<option value='line'>LINE</option>
-						<option value='twitter'>TWITTER</option>
-						<option value='facebook'>Facebook</option>
-						<option value='instagram'>Instagram</option>
-						<option value='homepage'>Homepage</option>
-					</select>
-				SNSアカウント２(sns_address_2)：<input type='text' name='sns_address_2' value='' placeholder='drapiece'/>
-				SNS２公開(sns_open_2)：<select name='sns_open_2'>
-						<option value='0'>公開する：半角数字0</option>
-						<option value='1'>公開しない：半角数字1</option>
-					</select>
-				<br/>
-				SNSタイプ３(sns_type_3)：<select name='sns_type_3'>
-						<option value='homepage'>Homepage</option>
-						<option value='twitter'>TWITTER</option>
-						<option value='line'>LINE</option>
-						<option value='kakao'>カカオ</option>
-						<option value='facebook'>Facebook</option>
-						<option value='instagram'>Instagram</option>
-					</select>
-				SNSアカウント３(sns_address_3)：<input type='text' name='sns_address_3' value='' placeholder='drapiece'/>
-				SNS３公開(sns_open_3)：<select name='sns_open_3'>
-						<option value='0'>公開する：半角数字0</option>
-						<option value='1'>公開しない：半角数字1</option>
-					</select>
-				<br/>
-				コメント(comment) :  <input type='text' name='comment' value='' placeholder='みんな頑張りましょう!!!'/>
-				コメント公開(comment_open)：<select name='comment_open'>
-						<option value='0'>公開する：半角数字0</option>
-						<option value='1'>公開しない：半角数字1</option>
-					</select>
-				<br/>
-				<br/>
-
 				<span style='color:red;font-size:12px;'>
 				<input type='submit' value='送信'/>
 				<br/><p style='font-size:11px;line-height:13px;'>
