@@ -93,6 +93,25 @@ class MembersController extends AbstractActionController
                 break;
 
 
+            case "getdepartmember":
+                $tbl->tester_logger('getdepartmember');
+
+                if($p['depart_first_code']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT exist depart_first_code';
+                    return $vm;
+                }
+
+                $res=$tbl->getDepartMember($p);
+//                print_r($res);exit;
+                if($res){
+                    $vm->result='0';
+                    $vm->data=$res;
+                }else{
+                    $vm->result='1';
+                    $vm->resultcode='ERROR';
+                }
+                break;
 
         }
         return $vm;

@@ -254,16 +254,36 @@ if(isset($_SESSION['developer'])){
 		</div>
 	</div>
 
+	<div class='flo'>
+		<div class='inner' style='height:350px;'>
+			<h2><small>/members/api [getdepartmember]</small></h2>
+			<iframe name='getdepartmember' id='getdepartmember' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/members/api' target='getdepartmember' id='getdepartlistf'>
+				action : <select name='action'>
+							<option value='getdepartmember'>getdepartmember</option>
+						</select>
+				depart_first_code :   <input type='text' name='depart_first_code' style="width: 140px;" value='' placeholder='数字３桁、入力必須'/>
+				<br/>
+
+				depart_second_code :  <input type='text' name='depart_second_code' style="width: 140px;" value='' placeholder='数字３桁、空白も可能'/>
+				depart_third_code :  <input type='text' name='depart_third_code' style="width: 140px;" value='' placeholder='数字３桁、空白も可能'/>
+				depart_forth_code :  <input type='text' name='depart_forth_code' style="width: 140px;" value='' placeholder='数字３桁、空白も可能'/>
+
+				<br/><span style='color:red;font-size:12px;'>
+				<input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				<span style='color:red;font-weight:bold;'>
+				.<br/>
+				</span>
+				</p>
+			</form>
+		</div>
+	</div>
+
+
 
 	<p class='clearfix'></p>
 </div>
-
-
-
-
-
-
-
 
 
 

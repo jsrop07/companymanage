@@ -347,7 +347,6 @@ class CommonTable {
                 ));
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
             }
-
         }
 
         $qry=$this->sql->select("employee_info_1")->where("company_mail='".urldecode($p['user_id'])."'");
@@ -358,6 +357,10 @@ class CommonTable {
 
         $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."')");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+
+        //
+
 
         if($res){
             $ret['employee_no']=$res['employee_no'];
@@ -666,23 +669,52 @@ class CommonTable {
     }
 
         /* 2023-03-15  getDepartMember */
-    public function getDepartMember(){
+    public function getDepartMember($p){
 
-        $qry=$this->sql->select("depart_info");
-  
+        $p_depart="";
+
+        if($p['depart_second_code']==''){
+            $p_depart=urldecode($p['depart_first_code']);
+        }else if($p['depart_third_code']==''){
+            $p_depart=urldecode($p['depart_first_code']).urldecode($p['depart_second_code']);
+        }else if($p['depart_forth_code']==''){
+            $p_depart=urldecode($p['depart_first_code']).urldecode($p['depart_second_code']).urldecode($p['depart_third_code']);
+        }else{
+            $p_depart=urldecode($p['depart_first_code']).urldecode($p['depart_second_code']).urldecode($p['depart_third_code']).urldecode($p['depart_forth_code']);
+        }
+
+        $qry=$this->sql->select("employee_info_1")->where("work_status!='4' and employee_info_1.record_status='0' and depart_code like '".$p_depart."%'")->order("depart_code asc")->order("position_code asc")->order("employee_name_kana_1 asc")->order("employee_name_kana_2 asc");
+        $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("tel"=>new Expression("concat(tel_1,'-',tel_2,'-',tel_3)")),"LEFT");
+
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
 
         $ret=[];
         $rr=[];
+
         foreach($res as $r){
-            $rr['depart_first_code']=$r['depart_first_code'];
-            $rr['depart_second_code']=$r['depart_second_code'];
-            $rr['depart_third_code']=$r['depart_third_code'];
-            $rr['depart_forth_code']=$r['depart_forth_code'];
-            $rr['depart_name']=$r['depart_name'];
+            $idx = $r['employee_idx'];
+            $num = 4-strlen($idx);
+            $str = '';
+            for($i=0; $i<$num; $i++){
+                $str= $str.'0';
+            }
+            $idx = $str.$idx;
+
+            $rr['employee_idx']=$idx;
+            $rr['name_kanji']=$r['employee_name_kanji_1'].' '.$r['employee_name_kanji_2'];
+            // $rr['employee_name_kanji_1']=$r['employee_name_kanji_1'];
+            // $rr['employee_name_kanji_2']=$r['employee_name_kanji_2'];
+            $rr['name_kana']=$r['employee_name_kana_1'].' '.$r['employee_name_kana_2'];
+            // $rr['employee_name_kana_1']=$r['employee_name_kana_1'];
+            // $rr['employee_name_kana_2']=$r['employee_name_kana_2'];
+            $rr['tel']=$r['tel'];
+            $rr['photo']="/member_face/".$r['employee_idx'];
+            // $rr['depart_code']=$r['depart_code'];
+
             $ret[]=$rr;
         }
         return $ret;
+
     }
 
 
@@ -932,7 +964,6 @@ class CommonTable {
         if($q['type']!='' && is_numeric($q['type'])){
             $qry->where->equalTo("log_level",$q['type']);
         }
-
 
         // Sort
         if($q['sort']=='' || $q['sort']=='newest'){
