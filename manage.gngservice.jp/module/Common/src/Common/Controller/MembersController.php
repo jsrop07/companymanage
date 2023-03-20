@@ -117,7 +117,7 @@ class MembersController extends AbstractActionController
                // print_r($res);exit;
                 if($res){
                     $vm->result='0';
-                    $vm->data=$res;
+                    $vm->data='SUCCESS';
                 }else{
                     $vm->result='1';
                     $vm->resultcode="Another reason";
