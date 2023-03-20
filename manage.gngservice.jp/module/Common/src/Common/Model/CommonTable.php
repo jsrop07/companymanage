@@ -1302,6 +1302,8 @@ class CommonTable {
         $rr['resident_expire']=$r['resident_expire'];
         $rr['resident_card']=$r['resident_card'];
         $rr['resident_card_expire']=$r['resident_card_expire'];
+        $rr['resident_card_img_front']='/residentcard/'.$r['resident_card_img_front'];
+        $rr['resident_card_img_back']='/residentcard/'.$r['resident_card_img_back'];
         return $rr;
     }
     public function setResidentInfo($p){

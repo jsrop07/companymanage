@@ -26,6 +26,10 @@ class IndexController extends AbstractActionController
 	public function residentcardAction(){
 		$r=$this->params()->fromRoute();
 		if(is_file($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$r['subaction'])){
+                header("Content-Type: application/octet-stream");
+                header("Pragma: no-cache");
+                header("Expires: 0");
+                header("Content-Disposition: attachment; filename=".$r['subaction']);
 			readfile($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$r['subaction']);
 			exit;
 		}else{
