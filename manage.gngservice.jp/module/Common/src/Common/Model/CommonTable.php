@@ -1332,16 +1332,16 @@ class CommonTable {
             if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/')){
                 mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/');
             }
-            @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_front');
-            move_uploaded_file($_FILES['resident_photo_front']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_front');
+            @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$employee_idx.'_front');
+            move_uploaded_file($_FILES['resident_photo_front']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$employee_idx.'_front');
         }
 
         if($_FILES['resident_photo_back']['tmp_name']){
             if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/')){
                 mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/');
             }
-            @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_back');
-            move_uploaded_file($_FILES['resident_photo_back']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_back');
+            @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$employee_idx.'_back');
+            move_uploaded_file($_FILES['resident_photo_back']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$employee_idx.'_back');
         }
 
         return $res1;
