@@ -1296,19 +1296,59 @@ class CommonTable {
     public function getResidentInfo($p){
         $employee_idx=$this->getuserid($p['user_id']);
         unset($data);
-
         if($employee_idx==''){
             $ret['execute_status']='failed';
             $ret['error_code']="ERROR CANT LOGIN : NO MATCH MEMBER IDPW";
             return $ret;
         }
-
         $qry=$this->sql->select("employee_info_4")->where("employee_idx='".$employee_idx."'");
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $rr['visa_code']=$r['visa_code'];
         $rr['resident_expire']=$r['resident_expire'];
         $rr['resident_card']=$r['resident_card'];
         $rr['resident_card_expire']=$r['resident_card_expire'];
+        return $rr;
+    }
+    public function setResidentInfo($p){
+        $employee_idx=$this->getuserid($p['user_id']);
+        unset($data);
+        if($employee_idx==''){
+            $ret['execute_status']='failed';
+            $ret['error_code']="ERROR CANT LOGIN : NO MATCH MEMBER IDPW";
+            return $ret;
+        }
+        $qry=$this->sql->select("employee_info_4")->where("employee_idx='".$employee_idx."'");
+        $r=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if(sizeof($r)==0){
+            $ret['execute_status']='failed';
+            $ret['error_code']="NO RESIDENT DATA";
+            return $ret;
+        }
+
+        $data['visa_code']=$p['visa_code'];
+        $data['resident_card']=$p['resident_card'];
+        $data['resident_expire']=$p['resident_expire'];
+        $data['resident_card_expire']=$p['resident_card_expire'];
+
+        $qry5=$this->sql->update("employee_info_4")->set($data)->where("employee_idx='".$employee_idx."'");
+        $res1=$this->sql->prepareStatementForSqlObject($qry5)->execute();
+
+        if($_FILES['resident_phot_front']['tmp_name']){
+            if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/')){
+                mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/');
+            }
+            @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_front');
+            move_uploaded_file($_FILES['resident_phot_front']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_front');
+        }
+
+        if($_FILES['resident_phot_back']['tmp_name']){
+            if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/')){
+                mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/');
+            }
+            @unlink($_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_back');
+            move_uploaded_file($_FILES['resident_phot_back']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/../data/resident_photo/'.$res['employee_idx'].'_back');
+        }
+
         return $rr;
     }
 
