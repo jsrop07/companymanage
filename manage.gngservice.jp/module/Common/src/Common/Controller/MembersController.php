@@ -46,12 +46,36 @@ class MembersController extends AbstractActionController
                 $res=$tbl->getMemberInfo($p);
 //                print_r($res);exit;
                 if($res){
-	                $vm->result='0';
-	                $vm->data=$res;
-    	        }else{
-    	        	$vm->result='1';
-    	        	$vm->resultcode='ERROR';
-    	        }
+                    $vm->result='0';
+                    $vm->data=$res;
+                }else{
+                    $vm->result='1';
+                    $vm->resultcode='ERROR';
+                }
+                break;
+
+            case "getmemberlist":
+                $tbl->tester_logger('getmemberlist');
+                if($p['user_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT USERID';
+                    return $vm;
+                }
+                if($p['password']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT PASSWORD';
+                    return $vm;
+                }
+
+                $res=$tbl->getMemberList($p);
+//                print_r($res);exit;
+                if($res){
+                    $vm->result='0';
+                    $vm->data=$res;
+                }else{
+                    $vm->result='1';
+                    $vm->resultcode='ERROR';
+                }
                 break;
 
 

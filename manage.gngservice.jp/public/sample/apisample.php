@@ -98,6 +98,24 @@ if(isset($_SESSION['developer'])){
 	</div>
 
 
+	<div class='flo'>
+		<div class='inner' style='height:350px;'>
+			<h2><small>/members/api [getmemberlist]</small></h2>
+			<iframe name='getmemberlist' id='getmemberlist' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/members/api' target='getmemberlist' id='getmemberlistf'>
+				action : <select name='action'>
+							<option value='getmemberlist'>getmemberlist</option>
+						</select>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
+				password :  <input type='password' name='password' value='' placeholder='パスワード'/>
+				<br/><span style='color:red;font-size:12px;'>
+				<input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+
 
 	<div class='flo'>
 		<div class='inner' style='height:auto;max-height:auto;'>

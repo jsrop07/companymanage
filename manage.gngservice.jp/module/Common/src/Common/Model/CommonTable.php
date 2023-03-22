@@ -409,6 +409,61 @@ class CommonTable {
         return $ret;
     }
 
+
+
+
+
+    /* 2023-03-22 */
+    public function getMemberList($p){
+        $employee_idx=$this->getuserid($p['user_id']);
+        unset($data);
+        if($employee_idx==''){
+            $ret['execute_status']='failed';
+            $ret['error_code']="ERROR CANT LOGIN : NO MATCH MEMBER IDPW";
+            return $ret;
+        }
+
+        $qry=$this->sql->select("employee_info_1")->where("work_status!='4' and employee_info_1.record_status='0'")->order("depart_code asc")->order("position_code asc")->order("employee_name_kana_1 asc")->order("employee_name_kana_2 asc");
+
+        $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("tel"=>new Expression("concat(employee_info_2.tel_1,'-',employee_info_2.tel_2,'-',employee_info_2.tel_3)")),"LEFT");
+
+        $qry->join("depart_info",new Expression("concat(depart_info.depart_first_code,depart_info.depart_second_code,depart_info.depart_third_code,depart_info.depart_forth_code)=employee_info_1.depart_code"),array("depart_name"=>"depart_name"),"LEFT");
+
+        $qry->join("position_master","position_master.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
+
+        $qry->join("project_info","project_info.project_no=employee_info_1.project_no_1",array("project_name"=>"project_name"),"LEFT");
+
+
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+
+        foreach($res as $r){
+
+            $rr['employee_idx']=$employee_idx;
+            $rr['name_kanji']=$r['employee_name_kanji_1'].' '.$r['employee_name_kanji_2'];
+            // $rr['employee_name_kanji_1']=$r['employee_name_kanji_1'];
+            // $rr['employee_name_kanji_2']=$r['employee_name_kanji_2'];
+            $rr['name_kana']=$r['employee_name_kana_1'].' '.$r['employee_name_kana_2'];
+            // $rr['employee_name_kana_1']=$r['employee_name_kana_1'];
+            // $rr['employee_name_kana_2']=$r['employee_name_kana_2'];
+            $rr['tel']=$r['tel'];
+            $rr['photo']="/member_face/".$r['employee_idx'];
+            $rr['depart']=$r['depart_name'];
+            $rr['depart_code']=$r['depart_code'];
+            $rr['position']=$r['position_name'];
+            $rr['position_code']=$r['position_code'];
+            $rr['project']=$r['project_name'];
+            $rr['project_code']=$r['project_code'];
+
+            $rr['email']=$r['company_mail'];
+            $row[]=$rr;
+        }
+
+
+        return $row;
+    }
+
+
+
     /* 2022-04-20 */
     public function setMemberInfo($p){
         $pwd=hash('sha256',$p['password'].'%gNgS!!%');
