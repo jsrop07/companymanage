@@ -452,7 +452,7 @@ class CommonTable {
             $rr['position']=$r['position_name'];
             $rr['position_code']=$r['position_code'];
             $rr['project']=$r['project_name'];
-            $rr['project_code']=$r['project_code'];
+            $rr['project_code']=$r['project_no'];
 
             $rr['email']=$r['company_mail'];
             $row[]=$rr;
