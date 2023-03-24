@@ -507,7 +507,7 @@ if(isset($_SESSION['developer'])){
 							<option value='setConsentBadge'>setConsentBadge</option>
 						</select>
 				consent_idx（承認データ番号） :  <input type='text' style='width:60px;' name='consent_idx' value='1' placeholder='数字'/>
-				user_id（読んだ人のID、メルアドかEMPLOYEE_IDXかどっちも可能） : <input type='text' style='width:140px;' name='user_id' value='' placeholder='test@gngs.co.jp'/>
+				my_id（読んだ人のID、メルアドかEMPLOYEE_IDXかどっちも可能） : <input type='text' style='width:140px;' name='my_id' value='' placeholder='test@gngs.co.jp'/>
 				<input type='submit' value='送信'/>
 				<br/><p style='font-size:11px;line-height:13px;'>
 				</p>
