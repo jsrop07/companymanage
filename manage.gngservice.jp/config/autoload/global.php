@@ -50,7 +50,7 @@ return array(
             'fax'=>"03-6435-0359",
         ),
         'push' => array(
-                'android_key'=>"AAAA7NTkO4M:APA91bEc8lioTfgKNLrgKS0HqZ_ZIfkHHP_ox_DeT33DyI8dwU6f6OXd45GTIJYnZlktmLp6AQYQPs4aCOVzROv7zrY72QG0Q66KwCBn7ME-ozO-qqXibF9sqrZkHukj5dN2vYmzVp7k",
+                'android_key'=>"AAAAb_UCDIQ:APA91bE9jeG8uCP7-nMsXo4nLNXFmGz8Pt5YPFUajuG7_19vjQTPHW9FZyoF9gB3x-VsNNuN3uEfVh86oYEeku26EZg6hDJjkH44_eAOJYBbuDtm6oAmxAEr1YxkF1zCke-IKlCL5ayQ",
                 'GCM_URL'=>'https://fcm.googleapis.com/fcm/send',
         ),
         'application_manager'=>'master@gngs.co.jp',
