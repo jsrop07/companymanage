@@ -254,7 +254,7 @@ class IndexController extends AbstractActionController
 		
 		$vm->position=$tbl->getPositionMaster();
 		$vm->data=$tbl->getAllDepartList();
-		// $vm->memberData=$tbl->getAllDepartMemberList();
+		$vm->memberData=$tbl->getAllDepartMemberList();
 		$vm->memberDataWithGngs=$tbl->getAllDepartMemberListWithGngs();
 		$vm->memberDataWithBp=$tbl->getAllDepartMemberListWithBp();
 		return $vm;

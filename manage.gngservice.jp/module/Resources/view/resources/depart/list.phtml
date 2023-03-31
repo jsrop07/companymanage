@@ -1,648 +1,13 @@
-<style type="text/css">
-	.table-secondary th{
-		
-		padding-left: 11px;
-	}
-	.table-tbody-tr td{
-		
-		padding-left: 20px;
-	}
-	.v-line{
-		 border-left: 1px solid #aaaaaa;
-		 height:100%;
-		 left:-10px;
-
-		 position: absolute;
-		 
-		 z-index: 1000;
-	}
-</style>
-
-<script type='text/javascript'>
-	
-	//GNGS, BP 의 축소/확대 함수
-	function openTable(ids,num){
-		//if문 : a태그 내부의 첫번째 img 태그의 src 속성중에 "_down.png" 포함되어 있는지 확인
-		if(ids.getElementsByTagName("img")[0].src.indexOf("_down.png")!=-1){
-			//파라미터 값이 1일 경우
-			if(num=='1'){
-				//해당 페이지의 id "tree_gngs"의 태그의 스타일 속성 디스플레이를 none 으로 지정, 비표시 
-				document.getElementById("tree_gngs").style.display='none';
-			//1의 값 이외의 경우
-			}else{
-				//해당 페이지의 id "tree_bp"의 태그의 스타일 속성 디스플레이를 none 으로 지정, 비표시 
-				document.getElementById("tree_bp").style.display='none';
-			//26번째 줄 if문을 닫음. 
-			}
-			// a태그 내부의 첫번째 img 태그의 src속성에 a태그 내부의 첫번째 src 속성을 변경한다. _down.png -> _right_png 
-			ids.getElementsByTagName("img")[0].src = ids.getElementsByTagName("img")[0].src.replace("_down.png","_right.png");
-		//26번째 줄 이프문이 아닐경우
-		}else{
-			//num 파라미터 값이 1일 경우
-			if(num=='1'){
-				//해당 페이지의 id "tree_gngs"의 태그의 스타일 속성 디스플레이를 block 으로 지정, 표시 
-				document.getElementById("tree_gngs").style.display='block';
-			//1의 값 이외의 경우
-			}else{
-				//해당 페이지의 id "tree_bp"의 태그의 스타일 속성 디스플레이를 block 으로 지정, 표시 
-				document.getElementById("tree_bp").style.display='block';
-			//else문을 닫음
-			}
-			//a태그 내부의 첫번째 img 태그의 src속성에 a태그 내부의 첫번째 src 속성을 변경한다. _right_png ->  _down.png
-			ids.getElementsByTagName("img")[0].src = ids.getElementsByTagName("img")[0].src.replace("_right.png","_down.png");
-		//line:40 else 문을 닫음
-		}
-	//openTable() 함수 종료
-	}
-
-
-	//함수 밖에서 저장용 변수 (열었던 트리항목의 id, closed/opend 저장을 위해 ) openclose_status 배열 선언
-	var openclose_status = new Array();
-	//함수 밖에서 저장용 변수 openclose_status2 배열 선언
-	var openclose_status2 = new Array();
-	//함수 openclose() 선언 
-	function openclose(ids,num){
-
-		//console.log("num:",num);
-		//파라미터 num 의 값이 3일 경우
-		if(num==3){
-			//변수 arr 에 openclose_status 배열을 넣음
-			var arr=openclose_status;
-		//파라미터 num의 값이 4일 경우
-		}else if(num==4){
-			//변수 arr 에 openclose_status2 배열을 넣음
-			var arr=openclose_status2;
-		//if 문 종료
-		}
-
-		//abdown 변수에 string 으로서 img 태그 내용 대입
-		abdown='<img class="bi bi-chevron-down" style="width:12px; height:12px;" src="/img/arrow_down.png">';
-		//abright 변수에 string 으로서 img 태그 내용 대입
-		abright='<img class="bi bi-chevron-right" style="width:12px; height:12px;" src="/img/arrow_right.png">';
-		//par 변수에 <a>태그의 부모 태그의 부모태그의 부모태그의 하위 <tr> 태그를 전부 찾아서 넣는다 
-		par=ids.parentNode.parentNode.parentNode.getElementsByTagName("tr");
-		//par 1 par 2
-		//num 파라미터 값이 1일 경우, 변수 par에 다음의 내용 대입 : 현재 페이지의 tree_gngs의 id 태그부분 하위 tr 태그를 전부 찾아 넣는다
-		if(num==1){par=document.getElementById("tree_gngs").getElementsByTagName("tr");}
-		//num 파라미터 값이 2일 경우, 변수 par에 다음의 내용 대입 : 현재 페이지의 tree_bp의 id 태그부분 하위 tr 태그를 전부 찾아 넣는다
-		if(num==2){par=document.getElementById("tree_bp").getElementsByTagName("tr");}
-		//now_ids 변수에 함수를 누른 a태그의 부모태그의 부모태그의 id 를 대입
-		now_ids=ids.parentNode.parentNode.id;
-		//now_ids_replace 변수에 now_ids 의 "000" 부분을 제거해서 대입
-		now_ids_replace = now_ids.replace("000","");
-		//now_ids_replace 변수에 now_ids 의 "000" 부분을 제거해서 대입
-		now_ids_replace = now_ids_replace.replace("000","");
-		//now_ids_replace 변수에 now_ids 의 "000" 부분을 제거해서 대입
-		now_ids_replace = now_ids_replace.replace("000","");
-
-		//console.log(now_ids);
-		//.log(now_ids_replace);
-
-		//화살표 모양 바꾸기, 실행 액션 지정 ( none 非表示 / block 表示 )
-		//if문 : 함수를 실행한 a태그 내부의 img 태그의 첫번째 src 속성에 "_down.png" string값이 포함되어 있는가?
-		if(ids.getElementsByTagName("img")[0].src.indexOf("_down.png")!=-1){
-			//있다면 이하의 문을 실행
-			//execute_action 변수에 'none' string 값을 대입
-			execute_action='none';
-			// 함수를 실행한 a태그 내부의 img 태그 첫번째 src 속성에 해당 src 속성의 값 "_down.png"를 "_right.png"으로 변경해서 대입
-			ids.getElementsByTagName("img")[0].src = ids.getElementsByTagName("img")[0].src.replace("_down.png","_right.png");
-		//103번째 if문의 else문
-		}else{
-			//execute_action 변수에 'block' string 값을 대입
-			execute_action='block';
-			// 함수를 실행한 a태그 내부의 img 태그 첫번째 src 속성에 해당 src 속성의 값 "_right.png"를 "_down.png"으로 변경해서 대입
-			ids.getElementsByTagName("img")[0].src = ids.getElementsByTagName("img")[0].src.replace("_right.png","_down.png");
-		//else문 종료
-		}
-
-		// console.log(arr);
-		//for문: 시작점 i=0; i값이 par.length 가 작으면 실행; i는 1씩 증가한다.
-		for(var i=0;i<par.length;i++){
-			//par_replace 변수에 par[i]의 id값에 "000" 값을 제거한다.
-			par_replace=par[i].id.replace("000","");
-			//par_replace 변수에 par[i]의 id값에 "000" 값을 제거한다.
-			par_replace=par_replace.replace("000","");
-			//par_replace 변수에 par[i]의 id값에 "000" 값을 제거한다.
-			par_replace=par_replace.replace("000","");
-//			console.log(par[i].getElementsByTagName('img'));
-
-			// console.log(par[i].getElementsByTagName("img")[0].src);
-			//if문: par[i] 하위의 img 태그를 포함하는 경우
-			if(par[i].getElementsByTagName('img').length>0){
-//				console.log('a');
-				//if문: par[i] 하위에 첫번째 img 태그의 src 속성에 "_right.png" string값을 포함하는 경우
-				if(par[i].getElementsByTagName('img')[0].src.indexOf("_right.png")!=-1){
-					//exists_id 변수에 'x' string값을 대입
-					exists_id='x';
-					//for문: osi=0 부터 시작, arr배열의 길이 보다 작을때를 만족할때, osi 는 1씩 증가
-					for(var osi=0;osi<arr.length;osi++){
-						// console.log('PR:'+par_replace+' ARR:');
-						// console.log(arr[osi]);
-						//arr[osi]['id']의 값이 par_replace 변수값과 동일할때
-						if(arr[osi]['id']==par_replace){
-							//exists_id에 osi값을 대입
-							exists_id=osi;
-						}
-					}
-					// console.log(exists_id);
-					//if문: exists_id 의 값이 'x'일 경우
-					if(exists_id=='x'){
-						//new_idx 변수에 arr배열의 길이 값을 대입합니다.
-						new_idx=arr.length;
-						//arr[new_idx]열에  부분에 새로운 배열[] 생성
-						arr[new_idx] = new Array();
-						//arr[new_idx]['id'] 부분에 par_replace 대입
-						arr[new_idx]['id']=par_replace;
-						//arr[new_idx]['value'] 부분에 closed 대입
-						arr[new_idx]['value']='closed';
-					//149line의 if 문의 else문
-					}else{
-						//arr[new_idx]['value'] 부분에 closed 대입
-						arr[exists_id]['value']='closed';
-					//else문 종료
-					}
-				//134줄 if문 종료
-				}
-				//if문: par[i] 하위에 첫번째 img 태그의 src 속성에 "_down.png" string값을 포함하는 경우
-				if(par[i].getElementsByTagName('img')[0].src.indexOf("_down.png")!=-1){
-					//if문: exists_id 의 값이 'x'일 경우
-					exists_id='x';
-					//for문: osi=0 부터 시작, arr배열의 길이 보다 작을때를 만족할때, osi 는 1씩 증가
-					for(var osi=0;osi<arr.length;osi++){
-						// console.log('PR:'+par_replace+' ARR:');
-						// console.log(arr[osi]);
-						//arr[osi]['id']의 값이 par_replace 변수값과 동일할때
-						if(arr[osi]['id']==par_replace){
-							//exists_id에 osi값을 대입
-							exists_id=osi;
-						//175line if문 종료
-						}
-					//171line for문 종료
-					}
-					//if문: exists_id 의 값이 'x'일 경우
-					if(exists_id=='x'){
-
-						console.log(par_replace+' '+exists_id);
-						//new_idx 변수에 arr배열의 길이 값을 대입합니다.
-						new_idx=arr.length;
-						//배열 arr[new_idx]열에 배열[] 대입
-						arr[new_idx] = new Array();
-						//배열 arr[new_idx]['id'] 에 par_replace 대입
-						arr[new_idx]['id']=par_replace;
-						//배열 arr[new_idx]['value'] 에 'opened' 대입
-						arr[new_idx]['value']='opened';
-					//line183의 if문의 else문
-					}else{
-						//배열 arr[exists_id]['value'] 에 'opened' 대입
-						arr[exists_id]['value']='opened';
-					//else문 종료
-					}
-				//line167의 if문의 종료
-				}
-			//line131의 if문 종료
-			}
-			//if문: num 파라미터 값이 3일 경우
-			if(num==3){
-				openclose_status=arr;
-			//else if문: num 파라미터 값이 3일 경우
-			}else if(num==4){
-				openclose_status2=arr;
-			//else if문 종료
-			}
-
-			//execute_action 작동
-			//if문: par_replace string부분에 now_ids_replace의 string 부분이 포함되어 있고 par_replace, now_ids_replace 동일 하지 않을 경우,
-			if(par_replace.indexOf(now_ids_replace)!=-1
-					 && par_replace!=now_ids_replace){
-//				console.log(par[i]+' '+par_replace+' '+now_ids_replace+' '+execute_action);
-
-//				console.log("execute_action 작동");
-//				console.log(par[i].id+' '+execute_action);
-				//par[i] 속성의 display 에 exucute_action 를 대입
-				par[i].style.display=execute_action;
-			//line223 if문 종료
-			}
-
-//			console.log("par[i]:",i,par[i]);
-		//line120: for문 종료
-		}
-
-//console.log(arr.length);
-		// console.log(arr);
-
-
-		// console.log('matched:'+now_ids_replace+' '+par_replace);
-		// for문: osi 값이 0부터 시작, arr.length 값보다 작을때 까지, osi 1씩 증가
-		for(var osi=0;osi<arr.length;osi++){
-			// console.log(arr[osi]);
-			//if문: arr[osi][value] 의 값이 'closed' 값이 일치할 경우
-			if(arr[osi]['value']=='closed'){
-				//for문: i값이 0부터 시작, par.length값 보다 작을때 까지, i값이 1씩 증가
-				for(var i=0;i<par.length;i++){
-					//par_replace 변수에 par[i]의 id 값의 "000"을 제거
-					par_replace=par[i].id.replace("000","");
-					//par_replace 변수에 par[i]의 id 값의 "000"을 제거
-					par_replace=par_replace.replace("000","");
-					//par_replace 변수에 par[i]의 id 값의 "000"을 제거
-					par_replace=par_replace.replace("000","");
-					//if문: par[i]의 id값에 arr[osi]['id']의 값이 포함되어 있고, arr[osi]['id']의 값이 par_replace값과 다를 경우
-					if(par[i].id.indexOf(arr[osi]['id'])!=-1 && 
-						arr[osi]['id']!=par_replace){
-						//par[i] style 속성의 display 값을 'none' 으로 지정 
-						par[i].style.display='none';
-					//line250 if문 종료
-					}
-				// line242 for문 종료
-				}
-			// line240 if문 종료
-			}
-		// line237 for문 종료
-		}
-	//openclose() 함수 종료
-	}
-	//저장 변수 ids_s 선언
-	var ids_s;
-	//저장 변수 lv_s 선언 
-	var lv_s;
-	//저장 변수 dname_s 선언
-	var dname_s;
-	//fun openclose_contents() 선언
-	function openclose_contents(ids,lv,dname,cursor,num){
-
-		console.log("num:",num);
-		console.log("cursor:",cursor);
-
-		console.log("ids:",ids);
-		console.log("ids_s:",ids_s);
-		//현재 웹페이지의 중 id가 table_title인 태그의 style속성의 display 값에 ''을 대입.
-		document.getElementById("table_title").style.display="";
-		
-		console.log("cursor 現在ページ：",cursor);
-		//if문: cursor(현재 페이지 변수) 0 이거나 cursor 변수 값이 존재 하지 않는 경우
-		if(cursor==0||!cursor){
-			//ids_s 변수 값에 ids 변수 값을 대입
-			ids_s = ids;
-			//lv_s 변수 값에 lv 변수 값을 대입
-			lv_s = lv;
-			//dname_s 변수 값에 dname 변수 값을 대입
-			dname_s = dname;
-			//cursor 변수 값에 1 값을 대입
-			cursor = 1;
-		// line284 if문을 종료
-		}
-		//ids_s 값의 스트링 변수화
-		ids_s += "";
-		//변수 y에 스트링 ids_s 값의 0의 자리부터 기본 3 그리고 lv_3의 값에 3을 곱한 값 만큼 자릿수의 스트링 값을 대입 
-		var y = ids_s.substr(0,3+(lv_s*3));
-		//변수 z 선언
-		var z;
-		//if문: num의 값이 1일 경우
-		if(num==1){
-			//z 변수에 "trv_" 이어서 y 변수 값을 스트링으로서 대입
-			z = "trv_" + y;
-		// 302line if문의 else문: num의 값이 2일 경우
-		}else if(num==2){
-			//z 변수에 "trvBp_" 이어서 y 변수 값을 스트링으로서 대입
-			z = "trvBp_" + y;
-		//301line if문 종료
-		}
-		
-		//if문: 변수 ids 값이 "gngs" 이거나 변수 ids_s가 "gngs"일 경우 변수 z에 "trv_" 대입
-		if(ids=="gngs"||ids_s=="gngs"){z="trv_";}
-		//if문: 변수 ids 값이 "bp" 이거나 변수 ids_s가 "bp"일 경우 변수 z에 "trvBp_" 대입
-		if(ids=="bp"||ids_s=="bp"){z="trvBp_";}
-
-		//변수 x 에 해당 웹페이지의 tr태그 검색해서 모든 값을 배열로서 대입
-		var x = document.getElementsByTagName("tr");
-
-
-
-		//count 수 계산 (該当する人数)
-		//array 準備
-		var arr = new Array();
-		//변수 count 값 선언, 0 값 대입
-		var count = 0;
-		//for문: j값이 0부터 시작하여, x.length 보다 작은것을 만족할때, j값은 1씩 증가
-		for( var j=0;j<x.length;j++){
-			//temp 에 배열 값 x[j]의 속성중 name 값을 스트링화 시켜서 대입
-			temp = x[j].getAttribute('name')+"";
-			//if문: temp값에 변수 z값이 포함되어 있을경우
-			if(temp.indexOf(z)!=-1){
-				//counst 1 증가
-				count++;
-				//배열 arr 에 x[j] 값 새로 삽입
-				arr.push(x[j]);
-			// 332line if문 종료
-			}
-		// 328line for문 종료
-		}
-
-		// 人 수 표기
-		// 웹페이지중 "depart_title_h6"과 일치하는 id 속성을 가진 요소를 찾고 해당 id 에 HTML 요소 삽입
-		document.getElementById("depart_title_h6").innerHTML = " ▇ "+dname_s+" ( "+count+" 人 )";
-
-		//total 수에 count 수 넣기
-		total = count;
-
-		bottomSize = 10; //하단 페이지 넘버 갯수
-		listSize = 10;  //한 페이지에 보여줄 사람 수
-		// cursor = 현재 나의 페이지
-		
-		//cursor 변수 1 감소
-		cursor = cursor - 1;
-
-		let totalPageSize = Math.ceil(total/listSize); // 한 화면에 보여줄 갯수에서 구한 하단 총 page 갯수
-		console.log("totalPageSize:",totalPageSize);
-
-		let firstBottomNumber = cursor - cursor % bottomSize + 1; //하단page 최초 숫자
-
-		let lastBottomNumber = cursor - cursor % bottomSize + bottomSize; //하단page 마지막 숫자
-
-		if(lastBottomNumber > totalPageSize){lastBottomNumber = totalPageSize} //총 갯수보다 큰 경우 방지
-		//cursor 변수 1 증가
-		cursor = cursor + 1;
-
-		console.log(firstBottomNumber);
-		console.log(lastBottomNumber);
-
-		//기존 테이블 지우기
-		//for문: j값이 0부터 시작하여, x.length 보다 작은것을 만족할때, j값은 1씩 증가
-		for( var j=0;j<x.length;j++){
-			// console.log(x[j].getAttribute('name'));
-			// 변수 temp 에 배열 값 x[j]속성의 name 값을 스트링 처리 하여 대입
-			temp = x[j].getAttribute('name')+"";
-			//if문 temp 변수에 'trv_' 문자열 값이 포함되어 있는지
-			if(temp.indexOf('trv_')!=-1){
-				//배열 x[j] 값의 style속성의 display 값을 "none"으로 설정
-				x[j].style.display="none";
-			//if문닫음
-			}
-			//if문 temp 변수에 'trvBp_' 문자열 값이 포함되어 있는지
-			if(temp.indexOf('trvBp_')!=-1){
-				//배열 x[j] 값의 style속성의 display 값을 "none"으로 설정
-				x[j].style.display="none";
-			//if문닫음
-			}
-		//372line for문 닫음
-		}
-
-		//테이블 새로 출력
-		//cal_leng 변수에 cursor*listSize 대입
-		cal_leng = cursor*listSize;
-		//if문: arr.length 가 cal_leng 보다 작으면 변수 cal_leng에 arr.length 값을 대입한다.
-		if(arr.length < cal_leng){ cal_leng = arr.length }
-		//for문: j값이 (cursor-1)*listSize부터 시작하여, x.length 보다 작은것을 만족할때, j값은 1씩 증가
-		for(var j=(cursor-1)*listSize;j<cal_leng;j++){
-			//배열arr[j] style속성의 display 값에 "" 대입
-			arr[j].style.display="";
-		//for문 닫음.
-		}
-
-
-		//----pagination innerHTML 그리기----
-		var str = "";
-		//str변수에 html 페이징 그리기 위한 스트링 값 대입
-		str += '<nav aria-label="Page navigation example"><ul class="pagination justify-content-center">';
-		//cursor_prev 변수에 cursor - bottomSize 값을 대입
-		cursor_prev = cursor - bottomSize;
-		//if문: cursor_prev 가 0보다 작을때 cursor_prev 값에 1 대입
-		if(cursor_prev<0){ cursor_prev = 1;}
-		//cursor_next 에 cursor + bottomSize 값을 대입
-		cursor_next = cursor + bottomSize;
-		//if문: cursor_next 가 totalPageSize값보다 클때 cursor_prev 값에 totalPageSize 대입
-		if(cursor_next>totalPageSize){ cursor_next = totalPageSize;}
-
-		console.log(cursor);
-		console.log(totalPageSize);
-		//if문: cursor 값이 bottomSize 보다 클때
-		if(cursor>bottomSize){
-			//str 뱐수 값에 HTML 스트링 값 이어 붙이기
-			str += "<li class='page-item'><?php $cursor='"+cursor_prev+"'; ?><a class='page-link' href='#none' onclick=openclose_contents(0,0,0,'<?php echo $cursor ?>')>"+"前へ"+" </a></li>";
-		//if문 종료
-		}
-		//for문: j가 firstBottomNumber 부터 시작해 lastBottomNmber+1 값보다 작을때 까지 j값은 1씩 증가
-		for(var j=firstBottomNumber;j<lastBottomNumber+1;j++){
-			//str 변수 값에 HTML 스트링 값 이어 붙이기
-			str += "<li class='page-item";
-			//if문: cursor값이 j값과 같을때 
-			if(cursor == j){
-				//str 값에 "active" 값 이어 붙이기
-				str += " active";
-			//if문 종료
-			}
-			//str 변수 값에 HTML 스트링 값 이어 붙이기 
-			str += "'><?php $cursor='"+j+"'; ?><a class='page-link' href='#none' onclick=openclose_contents(0,0,0,'<?php echo $cursor ?>')>"+j+"</a></li>";
-		//for문 종료
-		}
-		//if문: lastBottomNumber 보다 totalPageSize가 작을때
-		if(lastBottomNumber<totalPageSize){
-			//str 변수 값에 HTML 스트링 값 이어 붙이기
-			str += "<li class='page-item'><?php $cursor='"+cursor_next+"'; ?><a class='page-link' href='#none' onclick=openclose_contents(0,0,0,'<?php echo $cursor ?>')>"+"次へ"+" </a></li>";
-		//if문 종료
-		}
-		//str 변수 값에 HTML 스트링 값 이어 붙이기
-		str += '</ul></nav>';
-		//웹페이지의 HTML 태그의 id 값 "pagination" 부분에 innerHTML 을 사용하여 str(HTML) 스트링 값 대입.
-		document.getElementById("pagination").innerHTML = str;
-	//함수 openclose_contents 종료
-	}
-
-
-</script>
-
-<div class='row' style='position:relative; margin-top:20px;'>
-
-	<div class='col-12 col-lg-3'>
-		<div class="left-menu">
-			<!-- gngs button onclick -->
-			
-			<a href='#none' onclick="openTable(this,1)">
-			<img class="bi bi-chevron-down" style="width:12px; height:12px;" src="/img/arrow_down.png"></a>
-			<img style="width:20px; height:20px;" src="/img/Gngs_icon.png">
-			<a href="#none" onclick="openclose_contents('gngs',0,'<?php echo 'GNGS'?>')">G&GS
-			</a>
-
-			<table class='' id='tree_gngs'>
-			<?php $aii=1;
-			if(sizeof($this->data)>0):
-				foreach($this->data as $l):
-					$lv=0;
-					if($l['depart_second_code']=='000'){
-						$lv++;
-					}
-					if($l['depart_third_code']=='000'){
-						$lv++;
-					}
-					if($l['depart_forth_code']=='000'){
-						$lv++;
-					}
-
-					$lv=3-$lv;
-
-					$d_code=$l['depart_first_code'].$l['depart_second_code'].$l['depart_third_code'].$l['depart_forth_code'];
-
-					$dsize=0;
-					$dsizeOfBp=0;
-
-					foreach($this->memberDataWithGngs as $m){
-						if($d_code==$m['depart_code']){
-							$dsize++;
-						}
-					}
-					?>
-
-					<!-- name='tdv_<?php echo substr($d_code, 0, 3) ?>' -->
-					<tr id='tdv_<?php echo $d_code ?>' style='display:;' style='cursor:pointer;'>
-						<td class='' <?php if($lv>=0):?>
-						<?php endif?>
- 						>
-
-						<?php
-						$count=$lv;
-						for($i=0;$i<$lv;$i++){
-							// echo $count;
-							$count --;
-							if( $count >= 0 ){
-								echo "　　";
-							}
-						}
-						?>
-
-						<?php
-							$val_cal = 0;
-							switch (substr($d_code, 0, 3)){
-							    case 001:
-							        $val_cal=1;
-							        break;
-							    case 002:
-							        $val_cal=1;
-							        break;
-							    case 003:
-							        $val_cal=3;
-							        break;
-							}
-						?>
-
-						<?php if($lv<$val_cal):?>
-							　<a href='#none' id='btn_<?php echo $d_code?>' onclick="openclose(this,3)">
-								<img class="bi bi-chevron-down" style="width:12px; height:12px;" src="/img/arrow_down.png"></a>
-							<img style="width:20px; height:20px;" src="/img/folder2.png">
-						<?php else: echo "　　";?>
-						<?php endif;?>
-
-						<a href="#none" onclick="openclose_contents('<?php echo $d_code?>','<?php echo $lv?>','<?php echo $l['depart_name']?>',0,1)">
-						<?php
-							echo $l['depart_name']?>
-
-						<?php if($dsize!=0){ echo " (".$dsize.")"; }?></a>
-						</td>
-					</tr>
-				<?php
-				endforeach;
-			endif; ?>
-			</table>
-			<br/>
-			<!-- B.P -->
-			<a href='#none' onclick="openTable(this,2)">
-			<img class="bi bi-chevron-down" style="width:12px; height:12px;" src="/img/arrow_down.png">
-			</a>
-			<img style="width:20px; height:20px;" src="/img/folder2.png"><a href="#none" onclick="openclose_contents('bp',0,'<?php echo 'BP'?>')"> BP</a>
-
-			<table class='' id='tree_bp'>
-			<?php $aii=1;
-			if(sizeof($this->data)>0):
-				foreach($this->data as $l):
-					$lv=0;
-					if($l['depart_second_code']=='000'){
-						$lv++;
-					}
-					if($l['depart_third_code']=='000'){
-						$lv++;
-					}
-					if($l['depart_forth_code']=='000'){
-						$lv++;
-					}
-
-					$lv=3-$lv;
-
-					$d_code=$l['depart_first_code'].$l['depart_second_code'].$l['depart_third_code'].$l['depart_forth_code'];
-
-					$dsize=0;
-					$dsizeOfBp=0;
-					
-					foreach($this->memberDataWithBp as $mb){
-					if($d_code==$mb['depart_code']){
-						$dsizeOfBp++;
-						}
-					}
-					?>
-
-					<!-- name='tdvBp_<?php echo substr($d_code, 0, 3) ?>' -->
-					<tr id='tdvBp_<?php echo $d_code ?>' style='display:;' style='cursor:pointer;'>
-						<td class='' <?php if($lv>=0):?>
-						<?php endif?>
- 						>
-
-						<?php
-						$count=$lv;
-						for($i=0;$i<$lv;$i++){
-							// echo $count;
-							$count --;
-							if( $count >= 0 ){
-								echo "　　";
-							}
-						}
-						?>
-
-						<?php
-							$val_cal = 0;
-							switch (substr($d_code, 0, 3)){
-							    case 001:
-							        $val_cal=1;
-							        break;
-							    case 002:
-							        $val_cal=1;
-							        break;
-							    case 003:
-							        $val_cal=3;
-							        break;
-							}
-						?>
-
-						<?php if($lv<$val_cal):?>
-							　<a href='#none' id='btn_<?php echo $d_code?>' onclick="openclose(this,4)">
-								<img class="bi bi-chevron-down" style="width:12px; height:12px;" src="/img/arrow_down.png"></a>
-							<img style="width:20px; height:20px;" src="/img/folder2.png">
-						<?php else: echo "　　";?>
-						<?php endif;?>
-
-						<a href="#none" onclick="openclose_contents('<?php echo $d_code?>','<?php echo $lv?>','<?php echo $l['depart_name']?>',0,2)">
-						<?php
-							echo $l['depart_name']?>
-
-						<?php if($dsizeOfBp!=0){ echo " (".$dsizeOfBp.")"; }?></a>
-						</td>
-					</tr>
-				<?php
-				endforeach;
-			endif; ?>
-			</table>
-		</div>
-	</div>
-
-	
-
-<div class='col-12 col-lg-9'>
-	<div class="v-line"></div>
-	<h1>所属社員一覧</h1>
-	<nav aria-label="breadcrumb">
-	  <ol class="breadcrumb">
-	    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
-	    <li class="breadcrumb-item">所属管理</li>
-	    <li class="breadcrumb-item active"><a href='/resources/depart'>所属社員一覧</a></li>
-	  </ol>
-	</nav>
-
+<h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/depart.phtml';?>
+<h1>所属一覧</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">所属管理</li>
+    <li class="breadcrumb-item active"><a href='/resources/depart'>所属一覧</a></li>
+  </ol>
+</nav>
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -650,27 +15,41 @@
 	.table tr td{padding-left:10px;}
 </style>
 
-<div class="col-sm-2">
-</div>
+
+<script type='text/javascript'>
+	function openclose(ids){
+
+		abdown='<svg class="bi bi-chevron-down" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 01.708 0L8 10.293l5.646-5.647a.5.5 0 01.708.708l-6 6a.5.5 0 01-.708 0l-6-6a.5.5 0 010-.708z" clip-rule="evenodd"/></svg>';
+		abup='<svg class="bi bi-chevron-up" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 01.708 0l6 6a.5.5 0 01-.708.708L8 5.707l-5.646 5.647a.5.5 0 01-.708-.708l6-6z" clip-rule="evenodd"/></svg>';
+
+		var c=ids.getElementsByTagName("svg");
+		find_id='trv_'+(ids.id.replace("btn_",""));
+		var aa=document.getElementsByName(find_id);
+
+		for(i=0;i<c.length;i++){
+//			console.log(c[i].className);
+			if(c[i].className.baseVal=="bi bi-chevron-up"){
+				for(var j=0;j<aa.length;j++){
+					aa[j].style.display='';
+				}
+				ids.innerHTML=abdown;
+			}else{
+				for(var j=0;j<aa.length;j++){
+					aa[j].style.display='none';
+				}
+				ids.innerHTML=abup;
+			}
+		}
+
+	}
+</script>
 
 <div class='list'>
-	<h6 style="padding: 10px;" id='depart_title_h6'></h6>
 	<table class='tbl-small-fonts table table-bordered table-sm'>
-		
-		<thead class="table-secondary" id='table_title' style="display:none;">
-			<tr>
-				<th style="width: 10%">名前</th>
-				<th style="width: 10%">フリカナ</th>
-				<th style="width: 10%">職位</th>
-				<th style="width: 15%">社員番号</th>
-				<th style="width: 25%">メール</th>
-			</tr>
-		</thead>
-
-		<?php $aii=1;
+		<?php $aii=1; 
 		if(sizeof($this->data)>0):
 			foreach($this->data as $l):
-				$lv=0;
+				$lv=0; 
 				if($l['depart_second_code']=='0000'){
 					$lv++;
 				}
@@ -685,90 +64,90 @@
 				$d_code=$l['depart_first_code'].$l['depart_second_code'].$l['depart_third_code'].$l['depart_forth_code'];
 
 				$dsize=0;
-
-
-
-				foreach($this->memberDataWithGngs as $m){
+				foreach($this->memberData as $m){
 					if($d_code==$m['depart_code']){
 						$dsize++;
 					}
 				}
-				?>
-				<?php
-				if($dsize!=''):
-					foreach($this->memberDataWithGngs as $m){
-						if($d_code==$m['depart_code']){ ?>
-						<tbody>															<!-- display: -->
-							<tr class="table-tbody-tr" name='trv_<?php echo $d_code?>' style='display:none;'>
 
-								<td>👤<a href="/resources/employeeview?idx=<?php echo $m['employee_idx']?>"><?php echo $m['employee_name_kanji_1']." ".$m['employee_name_kanji_2'];?></a></td>
-								<td><?php echo $m['employee_name_kana_1']." ".$m['employee_name_kana_2'];?></td>
-								<td>
-								<?php foreach($this->position as $p){
-							 	if($p['position_code']==$m['position_code']){
-								 		echo $p['position_name'];
-								 	}
-								 }
-								 ?></td>
-								<td><?php if(($m['employee_type']==1 || $m['employee_type']==5) && strlen($m['employee_no'])>1){ echo $m['employee_no']; }?></td>
-								<td><span style='font-size:15px;'><?php echo $m['company_mail']?></td>
-							</tr>
-						</tbody>
-					<?php
-						}
-					} 
-					?>
-				<?php endif;
-				foreach($this->memberDataWithBp as $mb){
-					if($d_code==$mb['depart_code']){
-						$dsize++;
+				?>
+				<tr <?php
+					if($lv==0){ echo "style='background-color:#aaaaaa;color:white;'"; }
+					if($lv==1){ echo "style='background-color:#bbbbbb;'"; }
+					if($lv==2){ echo "style='background-color:#cccccc;'"; }
+					if($lv==3){ echo "style='background-color:#dddddd;'"; }
+
+				?> style='cursor:pointer;'>
+					<td class=''><?php
+					for($i=0;$i<$lv;$i++){
+						echo "　";
 					}
-				}
-				?>
-				<?php
-				if($dsize!=''):
-					foreach($this->memberDataWithBp as $mb){
-						if($d_code==$mb['depart_code']){ ?>
-						<tbody>															<!-- display: -->
-							<tr class="table-tbody-tr" name='trvBp_<?php echo $d_code?>' style='display:none;'>
+					echo $l['depart_name']?> <?php if($dsize!=0){ echo " (".$dsize.")"; }?></td>
+					<td style='width:40px;text-align:center;'><?php if($dsize!=0):?>
+						<a href='#none' id='btn_<?php echo $d_code?>' onclick='openclose(this);'>
+							<svg class="bi bi-chevron-down" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 01.708 0L8 10.293l5.646-5.647a.5.5 0 01.708.708l-6 6a.5.5 0 01-.708 0l-6-6a.5.5 0 010-.708z" clip-rule="evenodd"/></svg>
+						</a>
+						<?php endif?>
 
-								<td >👤<a href="/resources/employeeview?idx=<?php echo $m['employee_idx']?>"><?php echo $mb['employee_name_kanji_1']." ".$mb['employee_name_kanji_2'];?></a></td>
-								<td ><?php echo $mb['employee_name_kana_1']." ".$mb['employee_name_kana_2'];?></td>
-								<td >
-								<?php foreach($this->position as $p){
-							 	if($p['position_code']==$mb['position_code']){
+					</td>
+				</tr><?php
+				if($dsize!=''):
+					?><tr name='trv_<?php echo $d_code?>' style='display:;'>
+						<td colspan='2'><?php
+							for($i=0;$i<$lv+1;$i++){
+								echo "　";
+							}
+					foreach($this->memberData as $m){
+						if($d_code==$m['depart_code']){
+							?><div style='float:left;border:1px solid #aaaaaa;width:345px;margin:10px;margin-right:0;padding:10px;z-index:4;overflow:hidden;'>
+								<div style='float:left;display:table;width:130px;height:130px;padding:0;margin:0;table-layout:fixed;'>
+									<a href='/resources/employeeview?idx=<?php echo $m['employee_idx']?>' target='_blank'><img src='<?php
+										if(is_file($_SERVER['DOCUMENT_ROOT']."/member_face/".$m['employee_idx'])){
+											?>/member_face/<?php echo $m['employee_idx']?><?php
+										}else{
+											?>/img/user_profile.png<?php
+										}
+										?>' style='display:table-cell;text-align:center;vertical-align:middle;max-width:130px;max-height:130px;'/>
+									</a>
+								</div>
+								<div style='float:left;margin:0;margin-left:10px;'>
+								 <span style='font-weight:bold;font-size:14pt;'><?php echo $m['employee_name_kanji_1']." ".$m['employee_name_kanji_2'];?></span> 
+								 <?php foreach($this->position as $p){
+								 	if($p['position_code']==$m['position_code']){
 								 		echo $p['position_name'];
 								 	}
 								 }
-								 ?></td>
-								<td ><?php if(($m['employee_type']==1 || $m['employee_type']==5)  && strlen($mb['employee_no'])>1){ echo $mb['employee_no']; }?></td>
-								<td ><span style='font-size:15px;'><?php echo $mb['company_mail']?></td>
-							</tr>
-						</tbody>
-					<?php
+								 ?>
+								 <br/><span class='small'><?php echo $m['employee_name_kana_1']." ".$m['employee_name_kana_2'];?></span>
+								 <br/><?php switch($m['employee_type']){
+									case "1": echo "正社員";break;
+									case "2": echo "契約社員";break;
+									case "3": echo "パート";break;
+									case "4": echo "BP";break;
+									case "5": echo "個人事業主";break;
+								 }?> <?php if(($m['employee_type']==1 || $m['employee_type']=='5') && strlen($m['employee_no'])>1){ echo "(".$m['employee_no'].")"; }?>
+								 <br/><span style='font-size:12px;'><?php echo $m['company_mail']?></span>
+								 <br/><?php if(strlen($m['tel'])>3){echo $m['tel'];}?>
+								</div>
+								<p class='clearfix'></p>
+							</div><?php
 						}
-					} 
+					}
+						?>
+						<p style='clear:both;padding:0;margin:0;'></p></td>
+					</tr><?php
+				endif;
 					?>
-				<?php endif; ?>
-
-			<?php $aii++;
-			endforeach;
+		<?php $aii++;
+		 endforeach;
 		else:?>
-		<tr>
-			<td colspan='8' class='text-center'>データがありません。</td>
-		</tr>
+			<tr>
+				<td colspan='8' class='text-center'>データがありません。</td>
+			</tr>
 		<?php endif; ?>
 	</table>
-
-	<div id='pagination' style="font-size: 12px;">
-		<div class="text-center" style="padding-top: 70px; padding-bottom: 110px; font-size:13pt;">
-			左のメニューから組織を選択してください。
-		</div>
-	</div>
-
-
-	<div class='text-center' style="padding-bottom: 20px;">
-		<a href='/resources/departedit' class='btn btn-danger'>組織編集</a>
+	<div class='text-center'>
+		<a href='/resources/departedit' class='btn btn-danger'>所属編集</a>
 	</div>
 </div>
 
@@ -776,5 +155,16 @@
 	<?php
 	?>
 </div>
+
+
+
+
+
+
+
+
+
+
+
 
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
