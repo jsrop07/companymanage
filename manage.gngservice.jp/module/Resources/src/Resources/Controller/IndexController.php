@@ -239,7 +239,6 @@ class IndexController extends AbstractActionController
 
 
 
-
 	public function departAction(){	 //
 		$this->loginCheck();
 		$config=$this->getServiceLocator()->get('config');
