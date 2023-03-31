@@ -63,7 +63,7 @@
 				
 				?> onclick='location.href="/resources/employeeview?idx=<?php echo $l['employee_idx']?>";' title='<?php echo $l['employee_idx']?>' style='cursor:pointer;'>
 					<td class='text-right'><?php echo $aii?></td>
-					<?php if($l['employee_type']!='5' && $l['employee_type']!='4'):?>
+					<?php if($l['employee_type']!='4'):?>
 						<td class='text-center' style='width:90px;'><?php
 							if(strlen($l['employee_no'])<8){
 								echo "<span style='color:red;'>".$l['employee_no']."</span>";
@@ -92,7 +92,7 @@
 					<td class='text-center' style='font-size:10pt;max-width:200px;'><?php
 						for($agi=0;$agi<sizeof($this->allgroupmaster);$agi++){
 							if($this->allgroupmaster[$agi]['codes']==$l['depart_code']){
-								$na=str_replace("SI事業部 > ","",$this->allgroupmaster[$agi]['names']);
+								$na=str_replace("aaa","",$this->allgroupmaster[$agi]['names']);
 								$na=str_replace("ソリューショングループ","ソリュー",$na);
 								$na=str_replace("開発チーム","チーム",$na);
 								$na=str_replace("開発ユニット","ユニ",$na);

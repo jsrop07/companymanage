@@ -701,17 +701,17 @@
 						<tbody>															<!-- display: -->
 							<tr class="table-tbody-tr" name='trv_<?php echo $d_code?>' style='display:none;'>
 
-								<td >👤<a href="/resources/employeeview?idx=<?php echo $m['employee_idx']?>"><?php echo $m['employee_name_kanji_1']." ".$m['employee_name_kanji_2'];?></a></td>
-								<td ><?php echo $m['employee_name_kana_1']." ".$m['employee_name_kana_2'];?></td>
-								<td >
+								<td>👤<a href="/resources/employeeview?idx=<?php echo $m['employee_idx']?>"><?php echo $m['employee_name_kanji_1']." ".$m['employee_name_kanji_2'];?></a></td>
+								<td><?php echo $m['employee_name_kana_1']." ".$m['employee_name_kana_2'];?></td>
+								<td>
 								<?php foreach($this->position as $p){
 							 	if($p['position_code']==$m['position_code']){
 								 		echo $p['position_name'];
 								 	}
 								 }
 								 ?></td>
-								<td ><?php if($m['employee_type']==1 && strlen($m['employee_no'])>1){ echo $m['employee_no']; }?></td>
-								<td ><span style='font-size:15px;'><?php echo $m['company_mail']?></td>
+								<td><?php if(($m['employee_type']==1 || $m['employee_type']==5) && strlen($m['employee_no'])>1){ echo $m['employee_no']; }?></td>
+								<td><span style='font-size:15px;'><?php echo $m['company_mail']?></td>
 							</tr>
 						</tbody>
 					<?php
@@ -741,7 +741,7 @@
 								 	}
 								 }
 								 ?></td>
-								<td ><?php if($mb['employee_type']==1 && strlen($mb['employee_no'])>1){ echo $mb['employee_no']; }?></td>
+								<td ><?php if(($m['employee_type']==1 || $m['employee_type']==5)  && strlen($mb['employee_no'])>1){ echo $mb['employee_no']; }?></td>
 								<td ><span style='font-size:15px;'><?php echo $mb['company_mail']?></td>
 							</tr>
 						</tbody>

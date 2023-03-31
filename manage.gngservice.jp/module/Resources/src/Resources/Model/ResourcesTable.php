@@ -752,6 +752,7 @@ class ResourcesTable {
         }else{
             $qry->where("depart_forth_code='000'");
         }
+        $qry->where("record_status='0'");
         $qry->order("depart_first_code asc");
         $qry->order("depart_second_code asc");
         $qry->order("depart_third_code asc");
@@ -775,6 +776,7 @@ class ResourcesTable {
         $qry->columns(array(
             "name_kanji"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)"),
             "employee_idx"=>"employee_idx"));
+        $qry->where("work_status!='4' and record_status='0'");
         $qry->order("employee_no asc");
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
