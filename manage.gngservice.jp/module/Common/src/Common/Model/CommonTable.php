@@ -54,9 +54,10 @@ class CommonTable {
 
 
 
+    public function getExamList($p){
 
 
-
+    }
 
 
 
@@ -425,7 +426,9 @@ class CommonTable {
 
         $qry=$this->sql->select("employee_info_1")->where("work_status!='4' and employee_info_1.record_status='0'")->order("depart_code asc")->order("position_code asc")->order("employee_name_kana_1 asc")->order("employee_name_kana_2 asc");
 
-        $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("tel"=>new Expression("concat(employee_info_2.tel_1,'-',employee_info_2.tel_2,'-',employee_info_2.tel_3)")),"LEFT");
+        $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("tel"=>new Expression("concat(employee_info_2.tel_1,'-',employee_info_2.tel_2,'-',employee_info_2.tel_3)"),"tel_open"=>"tel_open"),"LEFT");
+
+        $qry->join("employee_info_5","employee_info_1.employee_idx=employee_info_5.employee_idx",array("personal_mail_open"=>"personal_mail_open"),"LEFT");
 
         $qry->join("depart_info",new Expression("concat(depart_info.depart_first_code,depart_info.depart_second_code,depart_info.depart_third_code,depart_info.depart_forth_code)=employee_info_1.depart_code"),array("depart_name"=>"depart_name"),"LEFT");
 
@@ -445,7 +448,10 @@ class CommonTable {
             $rr['name_kana']=$r['employee_name_kana_1'].' '.$r['employee_name_kana_2'];
             // $rr['employee_name_kana_1']=$r['employee_name_kana_1'];
             // $rr['employee_name_kana_2']=$r['employee_name_kana_2'];
-            $rr['tel']=$r['tel'];
+                $rr['tel']=$r['tel'];
+            if($r['tel_open']=='1'){
+                $rr['tel']="非公開";
+            }
             $rr['photo']="/member_face/".$r['employee_idx'];
             $rr['depart']=$r['depart_name'];
             $rr['depart_code']=$r['depart_code'];
@@ -455,6 +461,9 @@ class CommonTable {
             $rr['project_code']=$r['project_no_1'];
 
             $rr['email']=$r['company_mail'];
+            if($r['personal_mail_open']=='1'){
+                $rr['email']="非公開";
+            }
             $row[]=$rr;
         }
 
@@ -739,7 +748,10 @@ class CommonTable {
         }
 
         $qry=$this->sql->select("employee_info_1")->where("work_status!='4' and employee_info_1.record_status='0' and depart_code like '".$p_depart."%'")->order("depart_code asc")->order("position_code asc")->order("employee_name_kana_1 asc")->order("employee_name_kana_2 asc");
-        $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("tel"=>new Expression("concat(employee_info_2.tel_1,'-',employee_info_2.tel_2,'-',employee_info_2.tel_3)")),"LEFT");
+        $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("tel"=>new Expression("concat(employee_info_2.tel_1,'-',employee_info_2.tel_2,'-',employee_info_2.tel_3)"),"tel_open"=>"tel_open"),"LEFT");
+
+        $qry->join("employee_info_5","employee_info_1.employee_idx=employee_info_5.employee_idx",array("personal_mail_open"=>"personal_mail_open"),"LEFT");
+
 
         $qry->join("depart_info",new Expression("concat(depart_info.depart_first_code,depart_info.depart_second_code,depart_info.depart_third_code,depart_info.depart_forth_code)=employee_info_1.depart_code"),array("depart_name"=>"depart_name"),"LEFT");
 
@@ -769,6 +781,13 @@ class CommonTable {
             $rr['project_code']=$r['project_no_1'];
 
             $rr['email']=$r['company_mail'];
+
+            if($r['tel_open']=='1'){
+                $rr['tel']="非公開";
+            }
+            if($r['personal_mail_open']=='1'){
+                $rr['email']="非公開";
+            }
             $row[]=$rr;
         }
 
