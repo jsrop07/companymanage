@@ -589,16 +589,18 @@ class AttendanceTable {
         }else{
             $qry=$this->sql->select("employee_info_1")->where("company_mail='".$p['user_id']."'");
             $res2=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-            $qry=$this->sql->insert("commute_login_log")
-                           ->values(array(
-                                "employee_idx"=>$res2['employee_idx'],
-                                "ip"=>$_SERVER['REMOTE_ADDR'],
-                                "os"=>$p['os'],
-                                "app_version"=>$p['app_version'],
-                                "wdate"=>new Expression("now()"),
-                                "login_result"=>"false"
-                             ));
-            $this->sql->prepareStatementForSqlObject($qry)->execute();
+            if($res2['employee_idx']!=''){
+                $qry=$this->sql->insert("commute_login_log")
+                               ->values(array(
+                                    "employee_idx"=>$res2['employee_idx'],
+                                    "ip"=>$_SERVER['REMOTE_ADDR'],
+                                    "os"=>$p['os'],
+                                    "app_version"=>$p['app_version'],
+                                    "wdate"=>new Expression("now()"),
+                                    "login_result"=>"false"
+                                 ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }
         }
         return $user;
     }
