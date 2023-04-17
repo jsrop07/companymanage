@@ -801,6 +801,64 @@ if(isset($_SESSION['developer'])){
 
 <p class='clearfix'></p>
 <div class='topbox'>
+	<h1>試験 <button class='pmbutton' onclick='opencloser(this);'>開ける</button></h1>
+
+	<div class='flo'>
+		<div class='inner'>
+			<h2><small>/system/examapi [getexamlist]</small></h2>
+			<iframe name='getexamlist' id='getexamlist' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/system/examapi' target='getexamlist' id='getexamlistf'>
+				action : <select name='action'>
+							<option value='getexamlist'>getexamlist</option>
+						</select>
+				<br/>employee_idx : <input type='text' name='employee_idx' value='134'/>
+				<br/><input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+	<div class='flo'>
+		<div class='inner'>
+			<h2><small>/system/examapi [getexamdata]</small></h2>
+			<iframe name='getexamdata' id='getexamdata' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/system/examapi' target='getexamdata' id='getexamdataf'>
+				action : <select name='action'>
+							<option value='getexamdata'>getexamdata</option>
+						</select>
+				<br/>test_id : <input type='text' name='test_id' value='1'/>
+				<br/><input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+	<div class='flo'>
+		<div class='inner'>
+			<h2><small>/system/examapi [setexamresult]</small></h2>
+			<iframe name='setexamresult' id='setexamresult' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/system/examapi' target='setexamresult' id='setexamresult'>
+				action : <select name='action'>
+							<option value='setexamresult'>setexamresult</option>
+						</select>
+				<br/>employee_idx : <input type='text' name='employee_idx' value='134'/>
+				<br/>test_id : <input type='text' name='test_id' value='1'/>
+				<br/>educated_date : <input type='text' name='educated_date' value='20230405'/>
+				<br/>tested_date : <input type='text' name='tested_date' value='20230405'/>
+				<br/><input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+
+
+	<p class='clearfix'></p>
+</div>
+
+
+<p class='clearfix'></p>
+<div class='topbox'>
 	<h1>勤怠 <button class='pmbutton' onclick='opencloser(this);'>開ける</button></h1>
 
 	<div class='flo'>

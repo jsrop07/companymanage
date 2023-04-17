@@ -55,10 +55,69 @@ class CommonTable {
 
 
     public function getExamList($p){
-
-
+        $qry=$this->sql->select("exam")->order("start_date asc");
+        $qry->join("exam_result",new Expression("exam.test_id=exam_result.test_id and exam_result.employee_idx='".$p['employee_idx']."'"),array("educated_date"=>"educated_date","tested_date"=>"tested_date"),"left");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rr=[];
+        foreach($res as $r){
+            $r['date']=date("Ymd",strtotime($r['start_date']));
+            unset($r['wdate']);
+            $r['pdf_downlink']=$r['pdf_downloadlink'];
+            unset($r['start_date']);
+            unset($r['pdf_downloadlink']);
+            if($r['tested_date']==null){
+                $r['tested_date']='';
+            }
+            if($r['educated_date']==null){
+                $r['educated_date']='';
+            }
+            unset($r['exam_data']);
+            $rr[]=$r;
+        }
+        return $rr;
     }
 
+
+    public function getExamData($p){
+        $qry=$this->sql->select("exam")->where("test_id='".$p['test_id']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        return json_decode($res['exam_data']);
+    }
+
+
+    public function setExamResult($p){
+        $qry=$this->sql->select("exam")->where("test_id='".$p['test_id']."'");
+        $exam_res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+        $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$p['employee_idx']."'");
+        $employee_res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+        $qry=$this->sql->select("exam_result")->where("test_id='".$p['test_id']."' and employee_idx='".$p['employee_idx']."'");
+        $exam_result_res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+        if($exam_res['test_id']!='' && $employee_res['employee_idx']!=''){
+            if($exam_result_res['test_id']==''){
+                $qry=$this->sql->insert("exam_result")->values(array(
+                    "test_id"=>$exam_res['test_id'],
+                    "employee_idx"=>$employee_res['employee_idx'],
+                    "educated_date"=>$p['educated_date'],
+                    "tested_date"=>$p['tested_date']
+                ));
+            }else{
+                $qry=$this->sql->update("exam_result")->set(array(
+                    "educated_date"=>$p['educated_date'],
+                    "tested_date"=>$p['tested_date']
+                ))->where(array(
+                    "test_id"=>$exam_res['test_id'],
+                    "employee_idx"=>$employee_res['employee_idx']
+                ));
+            }
+            return $this->sql->prepareStatementForSqlObject($qry)->execute();
+        }else{
+            return false;
+        }
+
+    }
 
 
 

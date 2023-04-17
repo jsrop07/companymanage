@@ -165,6 +165,93 @@ class ServiceController extends AbstractActionController
 
 
 
+	public function examapiAction(){
+		$tbl=$this->getServiceLocator()->get('CommonTable');
+		$deftbl=$this->getServiceLocator()->get('DefaultTable');
+		$pushtbl=$this->getServiceLocator()->get('PushTable');
+		$config=$this->getServiceLocator()->get('config');
+        $g=$this->params()->fromQuery();
+        $p=$this->params()->fromPost();
+
+        $vm = new JsonModel();
+        switch($p['action']){
+
+            case "getexamlist":
+                if($p['employee_idx']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT employee_idx';
+                    return $vm;
+                }
+                $res=$tbl->getExamList($p);
+                if(is_array($res)){
+	                $vm->result='0';
+	                $vm->data=$res;
+    	        }else{
+    	        	$vm->result='1';
+    	        	$vm->resultcode='NOT EXAM INFO';
+    	        }
+                break;
+
+
+            case "getexamdata":
+                if($p['test_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT test_id';
+                    return $vm;
+                }
+                $res=$tbl->getExamData($p);
+                if(($res)){
+	                $vm->result='0';
+    	            $vm->data=$res;
+    	        }else{
+    	        	$vm->result='1';
+    	        	$vm->resultcode='NOT EXAM INFO';
+    	        }
+                break;
+
+
+            case "setexamresult":
+                if($p['employee_idx']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT employee_idx';
+                    return $vm;
+                }
+                if($p['test_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT test_id';
+                    return $vm;
+                }
+                if($p['educated_date']=='' && $p['tested_date']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NOT RESULT_DATE BOTH';
+                    return $vm;
+                }
+
+                $res=$tbl->setExamResult($p);
+                if(($res)){
+	                $vm->result='0';
+    	        }else{
+    	        	$vm->result='1';
+    	        	$vm->resultcode='NOT EXAM INFO';
+    	        }
+                break;
+
+
+        }
+        return $vm;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
 	public function consentapiAction(){
 		$tbl=$this->getServiceLocator()->get('CommonTable');
 		$deftbl=$this->getServiceLocator()->get('DefaultTable');
@@ -1360,6 +1447,43 @@ class ServiceController extends AbstractActionController
 
 		return $vm;
 	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	public function testAction(){
+
+	}
+	public function testwriteAction(){
+
+	}
+	public function testviewAction(){
+
+	}
+
+
+
+
+
+
+
+
+
 
 
 
