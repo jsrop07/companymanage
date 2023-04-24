@@ -801,9 +801,13 @@ delete from commute_holiday where project_no is null;
                             $itms[]=$ar;
                         }
                     }
+                    /* 2023-04-24 現場ごとの報告を削除するため com_id を削除 */
+                    $vm->editable=($tbl->getConsentEditable($p)==true)?"yes":"no";
+                    /*
                     if($p['com_id']!=''){
                         $vm->editable=($tbl->getConsentEditable($p)==true)?"yes":"no";
                     }
+                    */
                     $vm->items=$itms;
                 }
             break;
