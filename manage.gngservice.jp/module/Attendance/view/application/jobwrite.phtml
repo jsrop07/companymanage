@@ -44,7 +44,7 @@
 				<input type='text' onchange='cng_preview()' onkeyup='cng_preview()' class='form-control form-control-sm' name='birthday' value='<?php echo substr($this->data['user_address']['birthday'],0,4)."年 ".substr($this->data['user_address']['birthday'],4,2)."月 ".substr($this->data['user_address']['birthday'],-2,2)."日";?>' style='display:inline-block;width:247px;'/>
 				<select name='gender' onchange='cng_preview()'>
 					<option value='男'>男</option>
-					<option value='女' <?php if($this->data['username']['gender']=='2'){echo " selected='selected'";}?>>女</option>
+					<option value='女' <?php if($this->data['user_address']['gender']=='2'){echo " selected='selected'";}?>>女</option>
 				</select>
 
 			</div>
