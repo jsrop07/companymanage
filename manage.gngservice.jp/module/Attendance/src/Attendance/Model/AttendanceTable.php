@@ -59,13 +59,13 @@ class AttendanceTable {
     }
 
     public function getMailForm($mail_key){
-        $qry=$this->sql->select("mailform_master")->where("mailkey='".$mail_key."'");
+        $qry=$this->sql->select("mailform_master")->where(array("mailkey"=>$mail_key));
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         return $res;
     }
 
     public function getOperationInfo(){
-        $qry=$this->sql->select("employee_info_1")->where("company_mail='".$_SESSION['userInfo']['user_email']."'");
+        $qry=$this->sql->select("employee_info_1")->where(array("company_mail"=>$_SESSION['userInfo']['user_email']));
         $chk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $depart_code=$chk['depart_code'];
         $qry=$this->sql->select("depart_info")->where("concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code)='".$depart_code."'");
@@ -80,7 +80,7 @@ class AttendanceTable {
 
 
     public function saveApplicationChange($params){
-        $qry=$this->sql->select("application_data")->where("idx='".$params['idx']."'");
+        $qry=$this->sql->select("application_data")->where(array("idx"=>$params['idx']));
         $rchk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $rchk['logdate']=date("Y-m-d H:i:s");
         $qry=$this->sql->insert("application_data_log")->values($rchk);
@@ -95,7 +95,7 @@ class AttendanceTable {
             "expirydate"    =>$params['expirydate'],
             "password"      =>$params['password'],
             "filename"      =>$params['filename'],
-        ))->where("idx='".$params['idx']."'");
+        ))->where(array("idx"=>$params['idx']));
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
 
@@ -132,7 +132,7 @@ class AttendanceTable {
             "paid_comment"=>$p['paid_comment'],
             "paid_executer"=>$employee_idx,
             "udate"=>date("Y-m-d H:i:s"),
-        ))->where("idx='".$p['idx']."'");
+        ))->where(array("idx"=>$p['idx']));
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
 
@@ -151,12 +151,12 @@ class AttendanceTable {
             "paid_comment"=>"paid_comment",
         ));
         $qry->join("employee_info_1","employee_info_1.employee_idx=application_data.employee_idx",array("employeename"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)")),"left");
-        $qry->where("idx='".$par['idx']."'");
+        $qry->where(array("idx"=>$par['idx']));
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
         $qry=$this->sql->select("employee_info_1")->columns(array("employeename"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)"),"employeename_eng"=>new Expression("concat(employee_name_eng_1,' ',employee_name_eng_2)"),"employeename_kana"=>new Expression("concat(employee_name_kana_1,' ',employee_name_kana_2)"),"hire_date"=>"hire_date","depart_code"=>"depart_code","company_mail"=>"company_mail"));
         $qry->join("position_master","employee_info_1.position_code=position_master.position_code",array("position_name"=>"position_name"),"INNER");
-        $qry->where("employee_info_1.employee_idx='".$res['employee_idx']."'");
+        $qry->where(array("employee_info_1.employee_idx"=>$res['employee_idx']));
         $res_temp=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $res['username']=$res_temp;
 
@@ -495,7 +495,7 @@ class AttendanceTable {
 
     public function checkAttendanceAppLogin($p){
         $pwd=hash('sha256',$p['password'].'%gNgS!!%');
-        $qry=$this->sql->select("employee_info_1")->where("company_mail='".$p['user_id']."'");
+        $qry=$this->sql->select("employee_info_1")->where(array("company_mail"=>$p['user_id']));
         $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("holidays"=>"holidays","holidays_prevyear"=>"holidays_prevyear"),"INNER");
         $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."') and work_status!=4");
 
