@@ -392,7 +392,7 @@ class DefaultTable {
     }
 
     public function loginUser($posts){
-        $qry=$this->sql->select("account_info")->where("company_mail='".$posts['user_email']."'");
+        $qry=$this->sql->select("account_info")->where(array("company_mail"=>$posts['user_email']));
         $ud=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         if($ud['company_mail']==''){
             return "not_id";
