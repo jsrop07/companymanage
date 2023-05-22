@@ -567,6 +567,10 @@ delete from commute_holiday where project_no is null;
 
 		$r=$this->params()->fromRoute();
 		$p=$this->params()->fromPost();
+        foreach($p as $pk => $pv){
+            $pa[$pk]=str_replace('"',"",str_replace("'","",stripslashes(strip_tags($pv))));
+        }
+
 		$tbl=$this->getServiceLocator()->get('AttendanceTable');
 		$commontbl=$this->getServiceLocator()->get('CommonTable');
 		switch($p['action']){
