@@ -392,6 +392,12 @@ class DefaultTable {
     }
 
     public function loginUser($posts){
+        $pa=[];
+        foreach($posts as $pk => $pv){
+            $pa[$pk]=str_replace('"',"",str_replace("'","",stripslashes(strip_tags($pv))));
+        }
+        $posts=$pa;
+
         $qry=$this->sql->select("account_info")->where(array("company_mail"=>$posts['user_email']));
         $ud=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         if($ud['company_mail']==''){
