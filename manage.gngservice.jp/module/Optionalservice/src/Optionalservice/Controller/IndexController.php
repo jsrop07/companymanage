@@ -90,11 +90,11 @@ class IndexController extends AbstractActionController
 
                 $res=$Table->setNamecard($p);
                 if($res==true || is_array($res)){
-                	$vm->result='1';
+                	$vm->result='0';
                 	$vm->items = $res;
 
                 }else{
-	                $vm->result='0';
+	                $vm->result='1';
 	        }
                 break;
 
