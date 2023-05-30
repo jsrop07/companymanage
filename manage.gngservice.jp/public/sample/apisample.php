@@ -1494,6 +1494,96 @@ if(isset($_SESSION['developer'])){
 
 
 
+
+
+
+<p class='clearfix'></p>
+<div class='topbox'>
+	<h1>名刺情報API（特別） <button class='pmbutton' onclick='opencloser(this);'>開ける</button></h1>
+
+	<div class='flo'>
+		<div class='inner' style='height:350px;'>
+			<h2><small>/optionalservice/api [getNameCardList]</small></h2>
+			<iframe name='getNameCardList' id='getNameCardList' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/optionalservice/api' target='getNameCardList'>
+				action : <select name='action'>
+							<option value='getNameCardList'>getNameCardList</option>
+						</select>
+				<br/>
+				auth_code :  <input type='text' name='auth_code' value='' placeholder='AFEWAF8AEW98FJA3O2F3AFFEWFADSF'/>
+				<br/>
+				sortOption : <select name='sortOption'>
+							<option value='regdate'>regdate</option>
+							<option value='company'>company</option>
+							<option value='name'>name</option>
+						</select>
+				<br/>
+				orderOption : <select name='orderOption'>
+							<option value='ASC'>ASC</option>
+							<option value='DESC'>DESC</option>
+						</select>
+				<br/>
+				<input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+
+	<div class='flo'>
+		<div class='inner' style='height:350px;'>
+			<h2><small>/optionalservice/api [setNameCard]</small></h2>
+			<iframe name='setNameCard' id='setNameCard' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/optionalservice/api' target='setNameCard'>
+				action : <select name='action'>
+							<option value='setNameCard'>setNameCard</option>
+						</select>
+				delete : <select name='delete'>
+							<option value='0'>0 = 登録・修正</option>
+							<option value='1'>1 = 削除</option>
+						</select>
+				<br/>
+				regDate :  <input type='text' name='regDate' value='' placeholder='yyyyMMddHHmmss'/>
+				auth_code :  <input type='text' name='auth_code' value='test@gngs.co.jp'/>
+				<br/>
+				relationship :  <input type='text' name='relationship' value='' placeholder='0'/>
+				company :  <input type='text' name='company' value='' placeholder='蓮田'/>
+				department :  <input type='text' name='department' value='' placeholder='渋谷'/>
+				<br/>
+				title :  <input type='text' name='title' value='' placeholder='20180711'/>
+				name :  <input type='text' name='name' value='' placeholder='20180711093929'/>
+				tel :  <input type='text' name='tel' value='' placeholder='理由'/>
+				<br/>
+				phone :  <input type='text' name='phone' value='' placeholder='23000'/>
+				mail :  <input type='text' name='mail' value='' placeholder='23000'/>
+				uRegdate :  <input type='text' name='uRegdate' value='' placeholder='23000'/>
+				<br/>
+				photo :  <input type='file' name='photo' value='' placeholder=''/>
+				<br/><input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+
+	<p class='clearfix'></p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p class='clearfix'></p>
 <div class='topbox' style='display:none;'>
 	<h1>절대사용금지</h1>

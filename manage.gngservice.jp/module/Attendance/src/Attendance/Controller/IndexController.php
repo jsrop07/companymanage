@@ -569,7 +569,7 @@ delete from commute_holiday where project_no is null;
 		$p=$this->params()->fromPost();
         $pa=[];
         foreach($p as $pk => $pv){
-            $pa[$pk]=str_replace('"',"",str_replace("'","",stripslashes(strip_tags($pv))));
+            $pa[$pk]=str_replace('#',"",str_replace('--',"",str_replace('"',"",str_replace("'","",stripslashes(strip_tags($pv))))));
         }
         $p=$pa;
 

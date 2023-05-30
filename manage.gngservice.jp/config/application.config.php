@@ -10,6 +10,7 @@ return array(
         'Notice',
         'Master',
         'Benefits',
+        'Optionalservice',
     ),
     'module_listener_options' => array(
         'module_paths' => array(

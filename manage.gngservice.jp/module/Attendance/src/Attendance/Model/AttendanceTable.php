@@ -508,6 +508,8 @@ class AttendanceTable {
         $user['employee']['join_date']=date("Ymd",strtotime($res['hire_date']."125959"));
         $user['employee']['employee_type']=$res['employee_type'];
 
+        $user['employee']['auth_code']=$res['auth_code'];
+
 
         for($i=1;$i<=5;$i++){
             if($res['mid_consent_id_'.$i]!=''){
@@ -548,6 +550,12 @@ class AttendanceTable {
                 $qry=$this->sql->update("employee_info_app")->set($update_data)->where("employee_idx='".$res['employee_idx']."'");
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
             }
+            $new_auth_code = $this->random_str(30);
+            $qry=$this->sql->update("employee_info_app")->set(array("namecard_auth_code"=>$new_auth_code))->where(array("employee_idx"=>$res['employee_idx']));
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+            $user['employee']['namecard_auth_code']=$new_auth_code;
+
+
 
             $qry=$this->sql->insert("commute_login_log")
                            ->values(array(
@@ -3128,4 +3136,15 @@ BS     BE
     }
 
 
+
+    public function random_str ($len_of_gen_str){
+        $chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789";
+        $var_size = strlen($chars);
+        $rands = ''; 
+        for( $x = 0; $x < $len_of_gen_str; $x++ ) {
+            $random_str= $chars[ rand( 0, $var_size - 1 ) ];  
+            $rands.=$random_str;  
+        }
+        return $rands;
+    }
 }
