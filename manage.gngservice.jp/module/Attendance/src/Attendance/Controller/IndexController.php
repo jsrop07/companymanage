@@ -629,8 +629,6 @@ delete from commute_holiday where project_no is null;
                     $vm->row=$res['list'];
 
                     $mailform=$tbl->getMailForm('otherbillpay_request');
-                    echo $config['receipt_receive_mail_1']." ";
-                    echo $config['receipt_receive_mail_2']." ";
                     $params=array(
                         'to'=>$config['receipt_receive_mail_1'],
                         'title'=>$mailform['mail_title'],
@@ -639,7 +637,6 @@ delete from commute_holiday where project_no is null;
                     );
                     $mail= new \Custom\MailSender();
                     $ress=$mail->mailsender($params);
-                    print_r($ress);
                     $params=array(
                         'to'=>$config['receipt_receive_mail_2'],
                         'title'=>$mailform['mail_title'],
@@ -648,7 +645,6 @@ delete from commute_holiday where project_no is null;
                     );
                     $mail= new \Custom\MailSender();
                     $ress=$mail->mailsender($params);
-                    print_r($ress);
 
                 }else{
                     $vm->result='error';
