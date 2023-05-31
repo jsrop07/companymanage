@@ -50,8 +50,6 @@
             'exception_template'       => 'error/index',
             'construction'             => 'error/construction',
             'template_map' => array(
-                'layout/layout2'           => __DIR__ . '/../view/layout/layout.phtml',
-                'layout/pagination'           => __DIR__ . '/../view/layout/pagination.phtml',
             ),
             'template_path_stack' => array(
                 __DIR__ . '/../view',

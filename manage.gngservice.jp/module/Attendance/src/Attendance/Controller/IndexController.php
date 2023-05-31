@@ -572,6 +572,7 @@ delete from commute_holiday where project_no is null;
             $pa[$pk]=str_replace('#',"",str_replace('--',"",str_replace('"',"",str_replace("'","",stripslashes(strip_tags($pv))))));
         }
         $p=$pa;
+        $config=$this->getServiceLocator()->get('config');
 
 		$tbl=$this->getServiceLocator()->get('AttendanceTable');
 		$commontbl=$this->getServiceLocator()->get('CommonTable');
@@ -630,7 +631,7 @@ delete from commute_holiday where project_no is null;
                     $mailform=$tbl->getMailForm('otherbillpay_request');
 
                     $params=array(
-                        'to'=>'master@gngs.co.jp',
+                        'to'=>$config['receipt_receive_mail_1'],
                         'title'=>$mailform['mail_title'],
                         'content'=>$mailform['mail_content'],
                         'sei'=>$res['name'],
@@ -638,7 +639,7 @@ delete from commute_holiday where project_no is null;
                     $mail= new \Custom\MailSender();
                     $ress=$mail->mailsender($params);
                     $params=array(
-                        'to'=>'songjeho@gngs.co.jp',
+                        'to'=>$config['receipt_receive_mail_2'],
                         'title'=>$mailform['mail_title'],
                         'content'=>$mailform['mail_content'],
                         'sei'=>$res['name'],

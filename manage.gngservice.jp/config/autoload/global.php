@@ -38,7 +38,8 @@ return array(
                 'client_folder' => $_SERVER['DOCUMENT_ROOT'].'/../../user.gngservice.jp/',
                 'admin_domain' => 'manage.gngservice.jp',
         ),
-
+        'receipt_receive_mail_1' => 'master@gngs.co.jp',
+        'receipt_receive_mail_2' => 'songjeho@gngs.co.jp',
         'support_email'=>"master@gngs.co.jp",
         'support_email_name'=>"G&GService",
         'corp' => array(
