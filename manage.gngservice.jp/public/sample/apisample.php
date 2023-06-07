@@ -1512,17 +1512,14 @@ if(isset($_SESSION['developer'])){
 				<br/>
 				auth_code :  <input type='text' name='auth_code' value='' placeholder='AFEWAF8AEW98FJA3O2F3AFFEWFADSF'/>
 				<br/>
-				sortOption : <select name='sortOption'>
-							<option value='regdate'>regdate</option>
-							<option value='company'>company</option>
-							<option value='name'>name</option>
+				data_select : <select name='data_select'>
+							<option value='all'>all</option>
+							<option value='newest'>newest</option>
 						</select>
 				<br/>
-				orderOption : <select name='orderOption'>
-							<option value='ASC'>ASC</option>
-							<option value='DESC'>DESC</option>
-						</select>
+				update_regdate : <input type='text' name='update_regdate' value='' placeholder='20230607170300'/>
 				<br/>
+
 				<input type='submit' value='送信'/>
 				<br/><p style='font-size:11px;line-height:13px;'>
 				</p>

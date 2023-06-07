@@ -34,8 +34,11 @@ class OptionalserviceTable {
         $chk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         if($chk['employee_idx']!=''){
             $qry=$this->sql->select("namecard_service_db")
-                ->where(array("employee_idx"=>$chk['employee_idx']))
-                ->order($p['sortOption']." ".$p['orderOption']);
+                ->where(array("employee_idx"=>$chk['employee_idx']));
+            if($p['data_select']=='newest'){
+                $qry->where("uRegdate>".$p['update_regdate']);
+            }
+            $qry->order("regDate asc");
             if($rows=$this->sql->prepareStatementForSqlObject($qry)->execute()){
                 $rr=[];
                 foreach($rows as $rv){
@@ -90,8 +93,8 @@ class OptionalserviceTable {
                         }
                         @unlink($_SERVER['DOCUMENT_ROOT'].'/namecard_db/'.$chk['employee_idx']."_".$data['regDate']);
                         move_uploaded_file($_FILES['photo']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/namecard_db/'.$chk['employee_idx']."_".$data['regDate']);
+                        $data['photo']='/namecard_db/'.$chk['employee_idx']."_".$data['regDate'];
                     }
-                    $data['photo']='/namecard_db/'.$chk['employee_idx']."_".$data['regDate'];
 
                     $qry=$this->sql->insert("namecard_service_db")->values($data);
                     if($this->sql->prepareStatementForSqlObject($qry)->execute()){

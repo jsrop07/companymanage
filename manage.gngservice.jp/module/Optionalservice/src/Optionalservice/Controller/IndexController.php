@@ -25,15 +25,17 @@ class IndexController extends AbstractActionController
                     $vm->resultcode='NO AUTH CODE';
                     return $vm;
                 }
-                if($p['sortOption']==''){
+                if($p['data_select']==''){
                     $vm->result='error';
-                    $vm->resultcode='NO SORT OPTION';
+                    $vm->resultcode='NO data_select OPTION';
                     return $vm;
                 }
-                if($p['orderOption']==''){
-                    $vm->result='error';
-                    $vm->resultcode='NO ORDER OPTION';
-                    return $vm;
+                if($p['data_select']=='newest'){
+                    if($p['update_regdate']==''){
+                        $vm->result='error';
+                        $vm->resultcode='NO update_regdate OPTION';
+                        return $vm;
+                    }
                 }
 
                 $res=$Table->getNamecardList($p);
