@@ -33,8 +33,10 @@ class OptionalserviceTable {
         $qry=$this->sql->select("employee_info_app")->where(array("namecard_auth_code"=>$p['auth_code']));
         $chk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         if($chk['employee_idx']!=''){
-            $qry=$this->sql->select("namecard_service_db")
-                ->where(array("employee_idx"=>$chk['employee_idx']));
+            $qry=$this->sql->select("namecard_service_db");
+                // 2023/06/14 송현경 요청/ 사장님 오케이 : 우선 누구의 명함이던간에 모두 내려주는걸로 변경
+                // ->where(array("employee_idx"=>$chk['employee_idx']));
+                // 2023/06/14 여기까지, 위의 소스를 비활성화 한다.
             if($p['data_select']=='newest'){
                 $qry->where("uRegdate>".$p['update_regdate']);
             }
@@ -54,68 +56,72 @@ class OptionalserviceTable {
     }
 
     public function setNamecard($p){
-        $qry=$this->sql->select("employee_info_app")->where(array("namecard_auth_code"=>$p['auth_code']));
-        $chk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        if($chk['employee_idx']!=''){
-            if($p['delete']=='0'){
-                $data = array(
-                    "relationship"=>$p['relationship'],
-                    "company"=>$p['company'],
-                    "department"=>$p['department'],
-                    "title"=>$p['title'],
-                    "name"=>$p['name'],
-                    "tel"=>$p['tel'],
-                    "phone"=>$p['phone'],
-                    "mail"=>$p['mail'],
-                    "uRegdate"=>$p['uRegdate'],
-                );
+        if($p['auth_code']!=''){
+            $qry=$this->sql->select("employee_info_app")->where(array("namecard_auth_code"=>$p['auth_code']));
+            $chk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($chk['employee_idx']!=''){
+                if($p['delete']=='0'){
+                    $data = array(
+                        "relationship"=>$p['relationship'],
+                        "company"=>$p['company'],
+                        "department"=>$p['department'],
+                        "title"=>$p['title'],
+                        "name"=>$p['name'],
+                        "tel"=>$p['tel'],
+                        "phone"=>$p['phone'],
+                        "mail"=>$p['mail'],
+                        "uRegdate"=>$p['uRegdate'],
+                    );
 
-                $qry=$this->sql->select("namecard_service_db")
-                    ->where(array("employee_idx"=>$chk['employee_idx'],"regDate"=>$p['regDate']));
-                $crows=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-                if($crows['employee_idx']!=''){
-                    $qry=$this->sql->update("namecard_service_db")->set($data)->where(array("employee_idx"=>$chk['employee_idx'],"regDate"=>$p['regDate']));
-                    if($this->sql->prepareStatementForSqlObject($qry)->execute()){
-                        $qry=$this->sql->select("namecard_service_db")
-                            ->where(array("employee_idx"=>$chk['employee_idx'],"regDate"=>$p['regDate']));
-                        $row=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-                        return $row;
-                    }else{
-                        return "ERROR_INSERT_DATA_FAULT";
-                    }
-                }else{
-                    $data['employee_idx']=$chk['employee_idx'];
-                    $data['regDate']=$p['regDate'];
-
-                    if($_FILES['photo']['tmp_name']){
-                        if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/namecard_db')){
-                            mkdir($_SERVER['DOCUMENT_ROOT'].'/namecard_db');
+                    $qry=$this->sql->select("namecard_service_db")
+                        ->where(array("employee_idx"=>$chk['employee_idx'],"regDate"=>$p['regDate']));
+                    $crows=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                    if($crows['employee_idx']!=''){
+                        $qry=$this->sql->update("namecard_service_db")->set($data)->where(array("employee_idx"=>$chk['employee_idx'],"regDate"=>$p['regDate']));
+                        if($this->sql->prepareStatementForSqlObject($qry)->execute()){
+                            $qry=$this->sql->select("namecard_service_db")
+                                ->where(array("employee_idx"=>$chk['employee_idx'],"regDate"=>$p['regDate']));
+                            $row=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                            return $row;
+                        }else{
+                            return "ERROR_INSERT_DATA_FAULT";
                         }
-                        @unlink($_SERVER['DOCUMENT_ROOT'].'/namecard_db/'.$chk['employee_idx']."_".$data['regDate']);
-                        move_uploaded_file($_FILES['photo']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/namecard_db/'.$chk['employee_idx']."_".$data['regDate']);
-                        $data['photo']='/namecard_db/'.$chk['employee_idx']."_".$data['regDate'];
-                    }
-
-                    $qry=$this->sql->insert("namecard_service_db")->values($data);
-                    if($this->sql->prepareStatementForSqlObject($qry)->execute()){
-                        $qry=$this->sql->select("namecard_service_db")
-                            ->where(array("employee_idx"=>$chk['employee_idx'],"regDate"=>$p['regDate']));
-                        $row=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-                        return $row;
                     }else{
-                        return "ERROR_INSERT_DATA_FAULT";
-                    }
-                }
+                        $data['employee_idx']=$chk['employee_idx'];
+                        $data['regDate']=$p['regDate'];
 
-            }else if($p['delete']=='1'){
-                $qry=$this->sql->delete("namecard_service_db")->where(array("employee_idx"=>$chk['employee_idx'],"regDate"=>$p['regDate']));
-                if($this->sql->prepareStatementForSqlObject($qry)->execute()){
-                    return true;
+                        if($_FILES['photo']['tmp_name']){
+                            if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/namecard_db')){
+                                mkdir($_SERVER['DOCUMENT_ROOT'].'/namecard_db');
+                            }
+                            @unlink($_SERVER['DOCUMENT_ROOT'].'/namecard_db/'.$chk['employee_idx']."_".$data['regDate']);
+                            move_uploaded_file($_FILES['photo']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/namecard_db/'.$chk['employee_idx']."_".$data['regDate']);
+                            $data['photo']='/namecard_db/'.$chk['employee_idx']."_".$data['regDate'];
+                        }
+
+                        $qry=$this->sql->insert("namecard_service_db")->values($data);
+                        if($this->sql->prepareStatementForSqlObject($qry)->execute()){
+                            $qry=$this->sql->select("namecard_service_db")
+                                ->where(array("employee_idx"=>$chk['employee_idx'],"regDate"=>$p['regDate']));
+                            $row=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                            return $row;
+                        }else{
+                            return "ERROR_INSERT_DATA_FAULT";
+                        }
+                    }
+
+                }else if($p['delete']=='1'){
+                    $qry=$this->sql->delete("namecard_service_db")->where(array("employee_idx"=>$chk['employee_idx'],"regDate"=>$p['regDate']));
+                    if($this->sql->prepareStatementForSqlObject($qry)->execute()){
+                        return true;
+                    }else{
+                        return "ERROR_DELETION_FAULT";
+                    }
                 }else{
-                    return "ERROR_DELETION_FAULT";
+                    return "ERROR_NOT_ACTION_TYPE";
                 }
             }else{
-                return "ERROR_NOT_ACTION_TYPE";
+                return "ERROR_MATCHED_USER";            
             }
         }else{
             return "ERROR_MATCHED_USER";            
