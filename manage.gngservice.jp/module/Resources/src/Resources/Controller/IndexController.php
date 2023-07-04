@@ -217,6 +217,28 @@ class IndexController extends AbstractActionController
 		return $vm;		
 	}
 
+	public function projectdeleteAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+		$mastertbl=$this->getServiceLocator()->get('MasterTable');
+
+		$q=$this->params()->fromQuery();
+		$vm=new ViewModel();
+		$vm->data=$tbl->getProjectInfo($q);
+		if($q['project_no']!=''){
+			$res=$tbl->removeProjectInfo($q);
+			if($res){
+	            header('Content-Type: text/html; charset=utf-8');
+	            echo "<script type='text/javascript'>alert('削除しました。');location.href='/resources/project';</script>";
+	            exit;
+	        }
+		}
+
+		return $vm;		
+	}
+
+
 	public function projectviewAction(){
 		$this->loginCheck();
 		$config=$this->getServiceLocator()->get('config');

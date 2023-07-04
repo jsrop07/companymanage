@@ -282,17 +282,50 @@ $pe=$this->data;
 			</div>
 		</div>
 
-
         <p class='clearfix' style='height:15px;'></p>
 	</div>
 </div>
 
 
+<div class='card employee_insert' style='margin-top:10px;'>
+	<div class='card-header'>社員情報</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<label class='col-sm-3'><span class=''>■</span> 登録者一覧</label>
+			<div class='col-sm-9'>
+				<?php foreach($this->data['inside_member'] as $id):?>
+					<a href='/resources/employeeview?idx=<?php echo $id['employee_idx']?>' target='_blank' style='color:black !important;'><?php echo $id['employee_name']?></a> 　 
+				<?php endforeach?>
+				<?php if(count($this->data['inside_member'])==0):?>
+					登録社員がいません。
+				<?php endif?>
+			</div>
+		</div>
+        <p class='clearfix' style='height:15px;'></p>
+	</div>
+</div>
+
+
+
 <p class='text-center' style='margin-top:20px;'>
 	<button onclick='location.href="/resources/project?cng_sort=<?php echo $this->cng_sort?>&cng_open=<?php echo $this->cng_open?>";return false;' class='btn btn-secondary'>リストへ</button>
 	<a href='/resources/projectedit?project_no=<?php echo $this->data['project_no']?>' class='btn btn-warning'>修正</a>
-	<a href='/resources/projectedit?project_no=<?php echo $this->data['project_no']?>' class='btn btn-danger'>削除</a>
+	<?php
+		if($this->data['inside_member_nums']==0):
+	?>
+
+		<a href='#none' onclick='del_project("<?php echo $this->data['project_no']?>");return false;' class='btn btn-danger'>削除</a>
+	<?php else:?>
+		<a href='#none' onclick='alert("入っている社員がいます。\n社員を他のプロジェクトに移動してから削除してください。");return false;' class='btn btn-danger'>削除</a>
+	<?php endif;?>
 </p>
 </form>
 
+<script type='text/javascript'>
+	function del_project(idx){
+		if(confirm("プロジェクトを削除しますか？")){
+			location.href='/resources/projectdelete?project_no='+idx;
+		}
+	}
+</script>
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

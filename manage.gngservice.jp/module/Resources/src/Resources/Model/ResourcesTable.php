@@ -77,6 +77,7 @@ class ResourcesTable {
             $qry->where("end_date<'".date("Ymd")."'");
         }
 
+        $qry->where(array("record_status"=>"0"));
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         foreach($res as $r){
@@ -96,6 +97,17 @@ class ResourcesTable {
     public function getProjectInfo($p){
         $qry=$this->sql->select("project_info")->where("project_no='".$p['project_no']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+        $qry=$this->sql->select("project_history")->where("project_no='".$res['project_no']."' and end_date>'".date("Ymd")."'");
+        $qry->join("employee_info_1","project_history.employee_idx=employee_info_1.employee_idx",array("employee_name"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)")),"LEFT");
+        $chks=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $cc=[];
+        foreach($chks as $c){
+            $cc[]=$c;
+        }
+        $res['inside_member']=$cc;
+        $res['inside_member_nums']=sizeof($cc);
+
         return $res;
     }
     public function setProjectInfo($p){
@@ -189,7 +201,10 @@ class ResourcesTable {
             return $last_idx;
         }
     }
-
+    public function removeProjectInfo($p){
+        $qry=$this->sql->update("project_info")->set(array("record_status"=>1))->where("project_no='".$p['project_no']."'");
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
 
 
 
@@ -470,7 +485,7 @@ class ResourcesTable {
         $qry->join("position_master",new Expression("employee_info_1.position_code=position_master.position_code"),array("position_name"=>"position_name"),"LEFT");
 
         $qry->join("project_history","employee_info_1.employee_idx=project_history.employee_idx",array("project_start_date"=>"start_date","project_end_date"=>"end_date"),"LEFT");
-        $qry->where("(project_history.end_date>'".date("Ymd")."' or project_history.end_date is null)");
+        // $qry->where("(project_history.end_date>'".date("Ymd")."' or project_history.end_date is null)");
 
         $qry->join("project_info",new Expression("project_history.project_no=project_info.project_no"),array("project_name"=>"project_name","start_date"=>"start_date","end_date"=>"end_date"),"LEFT");
 
@@ -1188,13 +1203,31 @@ class ResourcesTable {
             "last_consent_id_5"=>$s['last_consent_id_5'],
             "record_update_date"=>date("YmdHis"),
         );
+        if($s['mid_consent_id_1']=$s['employee_idx']){
+            $data1['mid_consent_id_1']=$s['mid_consent_id_2'];
+            $data1['mid_consent_id_2']=$s['mid_consent_id_3'];
+            $data1['mid_consent_id_3']=$s['mid_consent_id_4'];
+            $data1['mid_consent_id_4']=$s['mid_consent_id_5'];
+        }
+        if($s['mid_consent_id_2']=$s['employee_idx']){
+            $data1['mid_consent_id_2']=$s['mid_consent_id_3'];
+            $data1['mid_consent_id_3']=$s['mid_consent_id_4'];
+            $data1['mid_consent_id_4']=$s['mid_consent_id_5'];
+        }
+        if($s['mid_consent_id_3']=$s['employee_idx']){
+            $data1['mid_consent_id_3']=$s['mid_consent_id_4'];
+            $data1['mid_consent_id_4']=$s['mid_consent_id_5'];
+        }
+        if($s['mid_consent_id_4']=$s['employee_idx']){
+            $data1['mid_consent_id_4']=$s['mid_consent_id_5'];
+        }
         $qry=$this->sql->update("employee_info_1")->set($data1)->where("employee_idx='".$s['employee_idx']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         if($s['mid_consent_self']=='y'){
-            $qry=$this->sql->update("employee_info_1")->set(array(
-                "mid_consent_id_1"=>$s['employee_idx'],
-            ))->where("employee_idx='".$s['employee_idx']."'");
-            $this->sql->prepareStatementForSqlObject($qry)->execute();
+            // $qry=$this->sql->update("employee_info_1")->set(array(
+            //     "mid_consent_id_1"=>$s['employee_idx'],
+            // ))->where("employee_idx='".$s['employee_idx']."'");
+            // $this->sql->prepareStatementForSqlObject($qry)->execute();
         }
         if($s['last_consent_self']=='y'){
             $qry=$this->sql->update("employee_info_1")->set(array(
@@ -1240,6 +1273,17 @@ class ResourcesTable {
     }
 
     public function setEmployeeType($p){
+        $qry=$this->sql->select("project_history")->where(array("employee_idx"=>$p['employee_idx']));
+        $chk=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        if($p['work_status']=='4'){
+            foreach($chk as $c){
+                if(date("Ymd")<$c['end_date']){
+                    $qry=$this->sql->update("project_history")->set(array("end_date"=>date("Ymd")))->where(array("employee_idx"=>$c['employee_idx'],"project_no"=>$c['project_no']));
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+            }
+        }
+
         $qry=$this->sql->update("employee_info_1")->set(array(
             "work_status"=>$p['work_status'],
             "employee_type"=>$p['employee_type'],

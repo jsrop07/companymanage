@@ -68,11 +68,11 @@
 					<td class=''><?php echo $aii;?></td>
 					<td class='text-left'><a href='/resources/projectview?project_no=<?php echo $l['project_no']?>&cng_sort=<?php echo $this->cng_sort?>&cng_open=<?php echo $cng_open?>' style='color:black;'><?php echo $l['project_name']?></a></td>
 					<td class='text-left' style='font-size:10pt;'><?php echo $l['company_name']?></td>
-					<td class='text-center'><a tabindex="0" class="btn btn-sm btn-secondary" role="button" data-toggle="popover" data-html='true' title="参加者" data-content="<?php foreach($l['inside_member'] as $in){ echo "<a href='/resources/employeeview?idx=".$in['employee_idx']."' target='_blank' style='color:black !important;'>".$in['employee_name']."</a><br/>"; } if(sizeof($l['inside_member'])==0){ echo "無し";}?>"><?php echo $l['inside_member_nums']?>人</a></td>
+					<td class='text-center'><a tabindex="0" class="btn btn-sm btn-secondary" role="button" data-toggle="popover" data-html='true' title="参加者" data-trigger="focus" data-content="<?php foreach($l['inside_member'] as $in){ echo "<a href='/resources/employeeview?idx=".$in['employee_idx']."' target='_blank' style='color:black !important;'>".$in['employee_name']."</a><br/>"; } if(sizeof($l['inside_member'])==0){ echo "無し";}?>"><?php echo $l['inside_member_nums']?>人</a></td>
 					<td class='text-center'><?php if($l['start_date']!=''){ echo date("Y/m/d",strtotime($l['start_date']."010101")); }else{ echo "<span style='color:black;'>未定</span>"; }?> ~ <?php if($l['end_date']!=''){ echo date("Y/m/d",strtotime($l['end_date']."010101")); }else{ echo "<span style='color:black;'>未定</span>"; }?></td>
 					<td class='text-center'><?php
 						$skt=1;
-						foreach($skill_array as $sa){ 
+						foreach($skill_array as $sa){
 							for($si=1;$si<=10;$si++){
 								foreach($this->skilldata as $sd){
 									if($l[$sa.'_skill_'.$si]==$sd['skill_code'] && $skt==$sd['skill_type']){
