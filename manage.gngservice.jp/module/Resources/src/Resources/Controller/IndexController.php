@@ -814,10 +814,18 @@ class IndexController extends AbstractActionController
 //		print_r($vm->s);
 
 		if($p['actionstep']=='save'){
-			$tbl->saveEmployeeDataStep6($vm->s);
-            header('Content-Type: text/html; charset=utf-8');
-            echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/employeeview?idx=".$p['employee_idx']."';</script>";
-            exit;
+			$ret=$tbl->saveEmployeeDataStep6($vm->s);
+			if($ret['status_info']=='max_enddate'){
+	            header('Content-Type: text/html; charset=utf-8');
+	            echo "<script type='text/javascript'>alert('保存しました。\n指定した終了日が案件の終了日以降なので、\n指定終了日を案件終了日に変更しました。');location.href='/resources/employeeview?idx=".$p['employee_idx']."';</script>";
+	            exit;
+
+			}else{
+	            header('Content-Type: text/html; charset=utf-8');
+	            echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/employeeview?idx=".$p['employee_idx']."';</script>";
+	            exit;
+
+			}
 		}
 
 

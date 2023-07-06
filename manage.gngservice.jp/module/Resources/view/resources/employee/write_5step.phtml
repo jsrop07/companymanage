@@ -29,22 +29,17 @@
 	.employee_insert{margin-bottom:10px;}
 </style>
 
-
 <form style='padding-top:0;padding-bottom:0;' method='post' action='/resources/employeewrite_end' name='employee_form' id='employee_form_5step' onsubmit='chk_employee_form(this);return false;'>
-<input type='hidden' name='employee_idx' value='<?php echo $this->s['data1']['employee_idx']?>'/>
+<input type='hidden' name='employee_idx' value='<?php echo $this->s['employee_idx']?>'/>
 <input type='hidden' id='actionstep' name='actionstep' value=''/>
 
-<?php for($pi=0;$pi<5;$pi++):?>
-	<div class='card employee_insert' id='employee_insert_<?php echo ($pi+1)?>' <?php if(($pi+1)>=3):?>style='display:none;'<?php endif?>>
+<?php for($pi=0;$pi<5;$pi++):
+$pj=$this->s['project'][$pi];
+?>
+	<div class='card employee_insert' id='employee_insert_<?php echo ($pi+1)?>'>
 		<div class='card-header'>
 			<p style='float:left;padding:0;margin:0;'>プロジェクト設定 <?php if(($pi+1)>=2):?>(<?php echo ($pi+1)?>)<?php endif?></p>
 			<p style='float:right;padding:0;margin:0;'>
-				<?php if(($pi+1)<5):?>
-					<button id='employee_insert_plus_<?php echo ($pi+1)?>' class='btn btn-warning btn-sm' onclick='open_box(<?php echo ($pi+1)?>);return false;'>＋</button> 	
-				<?php endif?>
-				<?php if(($pi+1)>=2):?>
-					<button class='btn btn-warning btn-sm' onclick='close_box(<?php echo ($pi+1)?>);return false;'>ー</button>
-				<?php endif?>
 			</p>
 			<p style='clear:both;padding:0;margin:0;'></p>
 		</div>
@@ -53,8 +48,12 @@
 				<div class='col-sm-12 error_text' id='mid_msgbox'></div>
 				<div class='col-sm-6'>
 					<div style='border:1px solid #dddddd;border-radius:5px;height:165px;padding:10px;overflow:scroll;overflow-x:hidden;'>
+						<input type='hidden' name='original_project_no_<?php echo ($pi+1)?>' value='<?php echo $pj['project_no']?>'/>
+						<input type='hidden' name='max_end_date_<?php echo ($pi+1)?>' value=''/>
 						<?php foreach($this->all_live_project_master as $a):?>
-							<label><input onchange='select_project(this.value,<?php echo ($pi+1)?>);' type='checkbox' name='project_no_<?php echo ($pi+1)?>' value='<?php echo $a['project_no']?>'/> <?php echo $a['project_name']?></label><br/>
+							<label><input onchange='select_project(this.value,<?php echo ($pi+1)?>,this);' type='checkbox' name='project_no_<?php echo ($pi+1)?>' <?php if($pj['project_no']==$a['project_no']){ echo " checked='checked'"; }?> value='<?php echo $a['project_no']?>'/> <?php echo $a['project_name']?></label><br/>
+							<?php if($pj['project_no']!=''):?>
+							<?php endif?>
 						<?php endforeach?>
 					</div>
 				</div>
@@ -68,40 +67,52 @@
 						<select name='start_date_y_<?php echo ($pi+1)?>' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
 							<option value=''> ---- </option>
 							<?php for($i=0;$i<100;$i++):?>
-								<option style='text-align:right;' value='<?php echo (2000+$i)?>'><?php echo (2000+$i)?></option>
+								<option style='text-align:right;' <?php
+									if(substr($pj['start'],0,4)==(2000+$i)){ echo " selected='selected'"; }
+								?> value='<?php echo (2000+$i)?>'><?php echo (2000+$i)?></option>
 							<?php if((2000+$i)>=date("Y")){ $i=100; }
 							endfor?>
 						</select>年
 						<select name='start_date_m_<?php echo ($pi+1)?>' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
 							<option value=''> -- </option>
 							<?php for($i=1;$i<=12;$i++):?>
-								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+								<option style='text-align:right;' <?php
+									if(intval(substr($pj['start'],4,2))==($i)){ echo " selected='selected'"; }
+								?> value='<?php echo ($i)?>'><?php echo ($i)?></option>
 							<?php endfor?>
 						</select>月
 						<select name='start_date_d_<?php echo ($pi+1)?>' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
 							<option value=''> -- </option>
 							<?php for($i=1;$i<=31;$i++):?>
-								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+								<option style='text-align:right;' <?php
+									if(intval(substr($pj['start'],-2,2))==($i)){ echo " selected='selected'"; }
+								?> value='<?php echo ($i)?>'><?php echo ($i)?></option>
 							<?php endfor?>
 						</select>日
 						〜
 						<select name='end_date_y_<?php echo ($pi+1)?>' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
 							<option value=''> ---- </option>
 							<?php for($i=0;$i<100;$i++):?>
-								<option style='text-align:right;' value='<?php echo (date("Y")+$i)?>'><?php echo (date("Y")+$i)?></option>
+								<option style='text-align:right;' <?php
+									if(substr($pj['end'],0,4)==(date("Y")+$i)){ echo " selected='selected'"; }
+								?> value='<?php echo (date("Y")+$i)?>'><?php echo (date("Y")+$i)?></option>
 							<?php
 							endfor?>
 						</select>年
 						<select name='end_date_m_<?php echo ($pi+1)?>' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
 							<option value=''> -- </option>
 							<?php for($i=1;$i<=12;$i++):?>
-								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+								<option style='text-align:right;' <?php
+									if(intval(substr($pj['end'],4,2))==($i)){ echo " selected='selected'"; }
+								?> value='<?php echo ($i)?>'><?php echo ($i)?></option>
 							<?php endfor?>
 						</select>月
 						<select name='end_date_d_<?php echo ($pi+1)?>' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
 							<option value=''> -- </option>
 							<?php for($i=1;$i<=31;$i++):?>
-								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+								<option style='text-align:right;' <?php
+									if(intval(substr($pj['end'],-2,2))==($i)){ echo " selected='selected'"; }
+								?> value='<?php echo ($i)?>'><?php echo ($i)?></option>
 							<?php endfor?>
 						</select>日
 					</div>
@@ -129,22 +140,11 @@
 <script type='text/javascript'>
 
 	function open_box(pix){
-		document.getElementById("employee_insert_"+(parseInt(pix)+1)).style.display='block';
-		document.getElementById("employee_insert_plus_"+(parseInt(pix))).style.display='none';
 	}
 	function close_box(pix){
-		document.getElementById("employee_insert_"+(parseInt(pix))).style.display='none';
-		document.getElementById("employee_insert_plus_"+(parseInt(pix)-1)).style.display='inline-block';
-
-		for(var ep=0;ep<eval('f.project_no_'+(pix-1)).length;ep++){
-			eval('f.project_no_'+(pix-1))[ep].checked=false;
-		}
-		document.getElementById('project_info_box_'+(pix-1)).innerHTML='';
-		reset_checkboxs((pix-1));
-
 	}
 
-	function select_project(ids,pi){
+	function select_project(ids,pi,cids=null){
 		$.ajax({
 			type: 'POST',
 			url: '/resources/api/get_project_info',
@@ -156,29 +156,42 @@
 			},
 			success: function(response){
 				texts=response.project_info.project_name+"<br/>";
-				texts+="〒"+response.project_info.postal_code+" ";
-				texts+=""+response.project_info.address_1+" ";
-				texts+=""+response.project_info.address_1+"<br/>";
-				texts+="作業内容 : "+response.project_info.project_work+"<br/>";
-				texts+="勤務時間 : "+response.project_info.work_start_time+" ~ ";
-				texts+=""+response.project_info.work_end_time+"<br/>";
-				texts+="電話番号 : "+response.project_info.tel_1+"-";
-				texts+=""+response.project_info.tel_2+"-";
-				texts+=""+response.project_info.tel_3+"";
+				if(response.project_info.postal_code!=null && response.project_info.postal_code!=''){
+					texts+="〒"+response.project_info.postal_code+" ";
+				}
+				if(response.project_info.address_1!=null && response.project_info.address_1!=''){
+					texts+=""+response.project_info.address_1+" ";
+				}
+				if(response.project_info.address_2!=null && response.project_info.address_2!=''){
+					texts+=""+response.project_info.address_2+"<br/>";
+				}
+				if(response.project_info.project_work!='' && response.project_info.project_work!=null){
+					texts+="作業内容 : "+response.project_info.project_work+"<br/>";
+				}
+				if(response.project_info.work_start_time!=null && response.project_info.work_start_time!=''){
+					texts+="勤務時間 : "+response.project_info.work_start_time+" ~ ";
+					texts+=""+response.project_info.work_end_time+"<br/>";
+				}
+				if(response.project_info.tel_1!=null && response.project_info.tel_1!=''){
+					texts+="電話番号 : "+response.project_info.tel_1+"-";
+					texts+=""+response.project_info.tel_2+"-";
+					texts+=""+response.project_info.tel_3+"";
+				}
 				$('#project_info_box_'+pi).html(texts);
 
 				f=document.getElementById("employee_form_5step");
-				eval('f.start_date_y_'+pi).value=response.project_info.start_date_y;
-				eval('f.start_date_m_'+pi).value=response.project_info.start_date_m;
-				eval('f.start_date_d_'+pi).value=response.project_info.start_date_d;
-
+				// eval('f.start_date_y_'+pi).value=response.project_info.start_date_y;
+				// eval('f.start_date_m_'+pi).value=response.project_info.start_date_m;
+				// eval('f.start_date_d_'+pi).value=response.project_info.start_date_d;
+				console.log(response.project_info);
 				eval('f.end_date_y_'+pi).value=response.project_info.end_date_y;
 				eval('f.end_date_m_'+pi).value=response.project_info.end_date_m;
 				eval('f.end_date_d_'+pi).value=response.project_info.end_date_d;
 
-
+				eval('f.max_end_date_'+pi).value=response.project_info.end_date_y+response.project_info.end_date_m+response.project_info.end_date_d+'';
 			},
 		});
+
 
 		reset_checkboxs(pi);
 
@@ -246,7 +259,6 @@
 			}
 		}
 
-
 		for(crow=0;crow<checked_rows.length;crow++){
 			for(var epa=1;epa<=5;epa++){
 				if(eval('f.project_no_'+epa)[checked_rows[crow]].checked==false){
@@ -266,6 +278,7 @@
 		}else{
 			$('#actionstep').val("");
 		}
+
 		f=document.getElementById("employee_form_5step");
 		f.submit();
 	}
@@ -274,59 +287,12 @@
 <script type='text/javascript'>
 
 	f=document.getElementById("employee_form_5step");
-	<?php if(sizeof($this->s)>0):
-		foreach($this->s as $k => $v):
-			$notry=false;
-			if(strstr($k,"project_no_")){
-				$reps=str_replace("project_no_","",$k);
-				if($v!=''):
-					?>
-					for(var i=0;i<f.project_no_<?php echo $reps?>.length;i++){
-						if(f.project_no_<?php echo $reps?>[i].value=="<?php echo $v?>"){
-							f.project_no_<?php echo $reps?>[i].checked=true;
-						}
-					}
-					select_project("<?php echo $v?>","<?php echo $reps?>");
-					<?php foreach($this->s['project'] as $pr){
-						if($pr['project_no']==$v){
-							$now_project=$pr;
-						}
-					}?>
-					setTimeout(function(){
-						f.start_date_y_<?php echo $reps?>.value='<?php echo substr($now_project['start'],0,4)?>';
-						f.start_date_m_<?php echo $reps?>.value='<?php echo intval(substr($now_project['start'],4,2))?>';
-						f.start_date_d_<?php echo $reps?>.value='<?php echo intval(substr($now_project['start'],-2,2))?>';
-						f.end_date_y_<?php echo $reps?>.value='<?php echo substr($now_project['end'],0,4)?>';
-						f.end_date_m_<?php echo $reps?>.value='<?php echo intval(substr($now_project['end'],4,2))?>';
-						f.end_date_d_<?php echo $reps?>.value='<?php echo intval(substr($now_project['end'],-2,2))?>';
-					},100);
-					setTimeout(function(){
-						f.start_date_y_<?php echo $reps?>.value='<?php echo substr($now_project['start'],0,4)?>';
-						f.start_date_m_<?php echo $reps?>.value='<?php echo intval(substr($now_project['start'],4,2))?>';
-						f.start_date_d_<?php echo $reps?>.value='<?php echo intval(substr($now_project['start'],-2,2))?>';
-						f.end_date_y_<?php echo $reps?>.value='<?php echo substr($now_project['end'],0,4)?>';
-						f.end_date_m_<?php echo $reps?>.value='<?php echo intval(substr($now_project['end'],4,2))?>';
-						f.end_date_d_<?php echo $reps?>.value='<?php echo intval(substr($now_project['end'],-2,2))?>';
-					},500);
-					setTimeout(function(){
-						f.start_date_y_<?php echo $reps?>.value='<?php echo substr($now_project['start'],0,4)?>';
-						f.start_date_m_<?php echo $reps?>.value='<?php echo intval(substr($now_project['start'],4,2))?>';
-						f.start_date_d_<?php echo $reps?>.value='<?php echo intval(substr($now_project['start'],-2,2))?>';
-						f.end_date_y_<?php echo $reps?>.value='<?php echo substr($now_project['end'],0,4)?>';
-						f.end_date_m_<?php echo $reps?>.value='<?php echo intval(substr($now_project['end'],4,2))?>';
-						f.end_date_d_<?php echo $reps?>.value='<?php echo intval(substr($now_project['end'],-2,2))?>';
-					},1000);
-					<?php if(($reps+1)<=5):?>
-						open_box("<?php echo ($reps+1)?>");<?php
-					endif;
-				endif;
-				$notry=true;
-			}
-			if($notry==false):?>
-				try{ f.<?php echo $k?>.value='<?php echo str_replace("<br />","\\n",$v)?>'; }catch(e){}
-			<?php endif?>
-		<?php endforeach; 
-
+	<?php if(sizeof($this->s['project'])>0):
+		$reps=1;
+		foreach($this->s['project'] as $k => $v):
+			?>select_project("<?php echo $v['project_no']?>","<?php echo $reps?>");
+		<?php			$reps++;
+		endforeach; 
 	endif;?>
 </script>
 

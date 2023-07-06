@@ -84,7 +84,11 @@ $pe['postal_code']=$pe['postal_code_1'].$pe['postal_code_2'];
 unset($pe['postal_code_1']);
 unset($pe['postal_code_2']);
 $pe['start_date']=$pe['start_date_y'].substr("0".$pe['start_date_m'],-2,2).substr("0".$pe['start_date_d'],-2,2);
-$pe['end_date']=$pe['end_date_y'].substr("0".$pe['end_date_m'],-2,2).substr("0".$pe['end_date_d'],-2,2);
+if($pe['end_date_y']==''){
+	$pe['end_date']='21000101';	
+}else{
+	$pe['end_date']=$pe['end_date_y'].substr("0".$pe['end_date_m'],-2,2).substr("0".$pe['end_date_d'],-2,2);	
+}
 unset($pe['start_date_y']);
 unset($pe['start_date_m']);
 unset($pe['start_date_d']);
@@ -140,8 +144,10 @@ unset($pe['client_email_m']);
 unset($pe['client_email_d']);
 
 $sb=[];
-for($i=0;$i<sizeof($pe['skill_type']);$i++){
-	$sb[$pe['skill_type'][$i]][]=$pe['skill_value'][$i];
+if($pe['skill_type']){
+	for($i=0;$i<sizeof($pe['skill_type']);$i++){
+		$sb[$pe['skill_type'][$i]][]=$pe['skill_value'][$i];
+	}
 }
 
 for($i=1;$i<=5;$i++){
@@ -211,7 +217,14 @@ unset($pe['skill_value']);
 		<div class='form-group row'>
 			<label class='col-sm-3'><span class='red'>■</span> プロジェクト期間</label>
 			<div class='col-sm-9'>
-				<?php if($pe['start_date']!=''){ echo date("Y年m月d日",strtotime($pe['start_date']."010000")); }?> ~ <?php if($pe['end_date']!=''){ echo substr($pe['end_date'],0,4)."年".substr($pe['end_date'],4,2)."月".substr($pe['end_date'],-2,2)."日"; }?>
+				<?php if($pe['start_date']!=''){ echo date("Y年m月d日",strtotime($pe['start_date']."010000")); }?> ~ <?php if($pe['end_date']!=''){ 
+						$ftime=date("Ymd",time()+60*60*24*365*10);
+						if($pe['end_date']<$ftime){
+							substr($pe['end_date'],0,4)."年".substr($pe['end_date'],4,2)."月".substr($pe['end_date'],-2,2)."日"; 
+						}else{
+							echo "<span style='color:black;'>未定</span>";
+						}
+					}?>
 			</div>
 		</div>
 

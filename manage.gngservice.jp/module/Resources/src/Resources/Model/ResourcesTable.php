@@ -72,9 +72,9 @@ class ResourcesTable {
         $qry->order("project_name desc");
 
         if($p['cng_open']=='opened'){
-            $qry->where("end_date>='".date("Ymd")."' || end_date is null || end_date=''");
+            $qry->where("(end_date>='".date("Ymd")."' || end_date is null || end_date='') and record_status=0");
         }else if($p['cng_open']=='closed'){
-            $qry->where("end_date<'".date("Ymd")."'");
+            $qry->where("end_date<'".date("Ymd")."' and record_status=0");
         }
 
         $qry->where(array("record_status"=>"0"));
@@ -192,6 +192,19 @@ class ResourcesTable {
         if($p['project_no']!=''){
             $qry=$this->sql->update("project_info")->set($data)->where("project_no='".$p['project_no']."'");
             $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+            if($data['end_date']!=''){
+                $qry=$this->sql->select("project_history")->where("project_no='".$p['project_no']."' and end_date>'".$data['end_date']."'");
+                $chk=$this->sql->prepareStatementForSqlObject($qry)->execute();
+                foreach($chk as $c){
+                    $qry=$this->sql->update("project_history")->set(array(
+                        "end_date"=>$p['end_date']
+                    ))->where($c);
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+            }
+
+
             return $p['project_no'];
         }else{
             $data['record_status']='0';
@@ -1203,22 +1216,22 @@ class ResourcesTable {
             "last_consent_id_5"=>$s['last_consent_id_5'],
             "record_update_date"=>date("YmdHis"),
         );
-        if($s['mid_consent_id_1']=$s['employee_idx']){
+        if($s['mid_consent_id_1']==$s['employee_idx']){
             $data1['mid_consent_id_1']=$s['mid_consent_id_2'];
             $data1['mid_consent_id_2']=$s['mid_consent_id_3'];
             $data1['mid_consent_id_3']=$s['mid_consent_id_4'];
             $data1['mid_consent_id_4']=$s['mid_consent_id_5'];
         }
-        if($s['mid_consent_id_2']=$s['employee_idx']){
+        if($s['mid_consent_id_2']==$s['employee_idx']){
             $data1['mid_consent_id_2']=$s['mid_consent_id_3'];
             $data1['mid_consent_id_3']=$s['mid_consent_id_4'];
             $data1['mid_consent_id_4']=$s['mid_consent_id_5'];
         }
-        if($s['mid_consent_id_3']=$s['employee_idx']){
+        if($s['mid_consent_id_3']==$s['employee_idx']){
             $data1['mid_consent_id_3']=$s['mid_consent_id_4'];
             $data1['mid_consent_id_4']=$s['mid_consent_id_5'];
         }
-        if($s['mid_consent_id_4']=$s['employee_idx']){
+        if($s['mid_consent_id_4']==$s['employee_idx']){
             $data1['mid_consent_id_4']=$s['mid_consent_id_5'];
         }
         $qry=$this->sql->update("employee_info_1")->set($data1)->where("employee_idx='".$s['employee_idx']."'");
@@ -1243,14 +1256,36 @@ class ResourcesTable {
 
    public function saveEmployeeDataStep6($s){
         // print_r($s);exit;
+        $ret=true;
         for($i=1;$i<=5;$i++){
             if($s['project_no_'.$i]!=''){
-                $qry=$this->sql->select("project_history")->where("
-                    employee_idx='".$s['employee_idx']."' and 
-                    project_no='".$s['project_no_'.$i]."'
-                ");
+                $qry=$this->sql->select("project_history")
+                    ->where("employee_idx='".$s['employee_idx']."' and project_no='".$s['project_no_'.$i]."' and end_date>='".date("Ymd")."'");
                 $chks=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $qry=$this->sql->select("project_info")
+                    ->where("project_no='".$s['project_no_'.$i]."'");
+                $projectinfo=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 if($chks['employee_idx']==''){
+
+                    if($s['end_date_m_'.$i]=='' || $s['end_date_y_'.$i]==''){
+                        if(substr($projectinfo['end_date'],0,4)==''){
+                            $s['end_date_y_'.$i]='2100';
+                            $s['end_date_m_'.$i]='1';
+                            $s['end_date_d_'.$i]='1';
+                        }else{
+                            $s['end_date_y_'.$i]=substr($projectinfo['end_date'],0,4);
+                            $s['end_date_m_'.$i]=substr($projectinfo['end_date'],4,2);
+                            $s['end_date_d_'.$i]=substr($projectinfo['end_date'],-2,2);
+                        }
+                    }
+
+                    if($s['end_date_y_'.$i].substr("0".$s['end_date_m_'.$i],-2,2).substr("0".$s['end_date_d_'.$i],-2,2)>$projectinfo['end_date']){
+                        $s['end_date_y_'.$i]=substr($projectinfo['end_date'],0,4);
+                        $s['end_date_m_'.$i]=substr($projectinfo['end_date'],4,2);
+                        $s['end_date_d_'.$i]=substr($projectinfo['end_date'],-2,2);
+                        $ret['status_info']='max_enddate';
+                    }
+
                     $qry=$this->sql->insert("project_history")->values(array(
                         "employee_idx"=>$s['employee_idx'],
                         "project_no"=>$s['project_no_'.$i],
@@ -1259,16 +1294,33 @@ class ResourcesTable {
                     ));
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }else{
+
+
+                    if(intval($s['end_date_y_'.$i].substr("0".$s['end_date_m_'.$i],-2,2).substr("0".$s['end_date_d_'.$i],-2,2))>intval($projectinfo['end_date'])){
+                        $s['end_date_y_'.$i]=substr($projectinfo['end_date'],0,4);
+                        $s['end_date_m_'.$i]=substr($projectinfo['end_date'],4,2);
+                        $s['end_date_d_'.$i]=substr($projectinfo['end_date'],-2,2);
+                        $ret['status_info']='max_enddate';
+                    }
+
                     $qry=$this->sql->update("project_history")->set(array(
                         "start_date"=>$s['start_date_y_'.$i].substr("0".$s['start_date_m_'.$i],-2,2).substr("0".$s['start_date_d_'.$i],-2,2),
                         "end_date"=>$s['end_date_y_'.$i].substr("0".$s['end_date_m_'.$i],-2,2).substr("0".$s['end_date_d_'.$i],-2,2)
-                    ))->where("employee_idx='".$s['employee_idx']."' and project_no='".$s['project_no_'.$i]."'");
+                    ))->where("employee_idx='".$s['employee_idx']."' and project_no='".$s['project_no_'.$i]."' and end_date>='".date("Ymd")."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }
+            }else{
+                if($s['original_project_no_'.$i]!=''){
+                    $qry=$this->sql->update("project_history")->set(array(
+                        "end_date"=>date("Ymd",time()-60*60*24)
+                    ))->where("employee_idx='".$s['employee_idx']."' and project_no='".$s['original_project_no_'.$i]."' and end_date>='".date("Ymd")."'");
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+
             }
         }
 
-        return true;
+        return $ret;
 
     }
 
@@ -1278,8 +1330,28 @@ class ResourcesTable {
         if($p['work_status']=='4'){
             foreach($chk as $c){
                 if(date("Ymd")<$c['end_date']){
-                    $qry=$this->sql->update("project_history")->set(array("end_date"=>date("Ymd")))->where(array("employee_idx"=>$c['employee_idx'],"project_no"=>$c['project_no']));
-                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                    $qd=array(
+                            "employee_idx"=>$c['employee_idx'],
+                            "start_date"=>$c['start_date'],
+                            "project_no"=>$c['project_no'],
+                            "end_date"=>date("Ymd"),
+                        );
+                    $qry=$this->sql->select("project_history")
+                        ->where($qd);
+                    $chk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                    if($chk['employee_idx']!=''){
+                        $qry=$this->sql->delete("project_history")
+                        ->where(array(
+                            "employee_idx"=>$c['employee_idx'],
+                            "start_date"=>$c['start_date'],
+                            "end_date"=>$c['end_date'],
+                            "project_no"=>$c['project_no'],
+                        ));
+                        $this->sql->prepareStatementForSqlObject($qry)->execute();
+                    }else{
+                        $qry=$this->sql->update("project_history")->set(array("end_date"=>date("Ymd")))->where(array("employee_idx"=>$c['employee_idx'],"start_date"=>$c['start_date'],"end_date"=>$c['end_date'],"project_no"=>$c['project_no']));
+                        $this->sql->prepareStatementForSqlObject($qry)->execute();
+                    }
                 }
             }
         }

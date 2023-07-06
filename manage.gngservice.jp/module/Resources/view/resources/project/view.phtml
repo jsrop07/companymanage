@@ -115,7 +115,14 @@ $pe=$this->data;
 		<div class='form-group row'>
 			<label class='col-sm-3'><span class='red'>■</span> プロジェクト期間</label>
 			<div class='col-sm-9'>
-				<?php if($pe['start_date']!=''){ echo date("Y年m月d日",strtotime($pe['start_date']."010000")); }?> ~ <?php if($pe['end_date']!=''){ echo date("Y年m月d日",strtotime($pe['end_date']."010000")); }?>
+				<?php if($pe['start_date']!=''){ echo date("Y年m月d日",strtotime($pe['start_date']."010000")); }?> ~ <?php if($pe['end_date']!=''){
+						$ftime=date("Ymd",time()+60*60*24*365*10);
+						if($pe['end_date']<$ftime){
+							echo date("Y年m月d日",strtotime($pe['end_date']."010101")); 
+						}else{
+							echo "<span style='color:black;'>未定</span>";
+						}
+				}?>
 			</div>
 		</div>
 

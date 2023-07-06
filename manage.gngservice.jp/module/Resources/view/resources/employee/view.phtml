@@ -245,7 +245,11 @@
 			<div class='col-sm-9'>
 				<a href='/resources/employeewrite5step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
 				<?php foreach($this->data['project'] as $pj):?>
-					<?php echo $pj['name']?> (<?php echo $pj['start']?> ~ <?php echo $pj['end']?>)<br/>
+					<?php echo $pj['name']?> (<?php echo $pj['start']?> ~ <?php 
+						$ftime=date("Ymd",time()+60*60*24*365*10);
+						if($pj['end']<$ftime){
+							echo $pj['end'];
+						}?>)<br/>
 				<?php endforeach;
 				if(sizeof($this->data['project'])==0):?>
 					<span style='color:gray;'>プロジェクトがありません。</span>

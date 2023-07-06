@@ -44,21 +44,6 @@ function chk_forms(f){
         f.start_date_d.focus();
         return false;
     }
-    if(f.end_date_y.value==''){
-        alert("プロジェクト期間を入力してください。");
-        f.end_date_y.focus();
-        return false;
-    }
-    if(f.end_date_m.value==''){
-        alert("プロジェクト期間を入力してください。");
-        f.end_date_m.focus();
-        return false;
-    }
-    if(f.end_date_d.value==''){
-        alert("プロジェクト期間を入力してください。");
-        f.end_date_d.focus();
-        return false;
-    }
 
     var d=document.getElementById("skill_selected");
     spans=d.getElementsByTagName("a");
@@ -264,9 +249,16 @@ foreach($this->skilldata as $s){
 				$start_date[0]=substr($this->data['start_date'],0,4);
 				$start_date[1]=substr($this->data['start_date'],4,2);
 				$start_date[2]=substr($this->data['start_date'],-2,2);
-				$end_date[0]=substr($this->data['end_date'],0,4);
-				$end_date[1]=substr($this->data['end_date'],4,2);
-				$end_date[2]=substr($this->data['end_date'],-2,2);
+				$ftime=date("Ymd",time()+60*60*24*365*10);
+				if($this->data['end_date']<$ftime){
+					$end_date[0]=substr($this->data['end_date'],0,4);
+					$end_date[1]=substr($this->data['end_date'],4,2);
+					$end_date[2]=substr($this->data['end_date'],-2,2);
+				}else{
+					$end_date[0]='';
+					$end_date[1]='';
+					$end_date[2]='';
+				}
 				?>
 
 				<p class='error_text' id='start_date_msgbox'></p>
