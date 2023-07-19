@@ -21,7 +21,7 @@ class ServiceController extends AbstractActionController
 	public function testnamecardAction(){
 
 		header('Content-Type: image/png');
-		header('Content-Disposition:attachment;filename = "nc0001.png"');
+		header('Content-Disposition:inline;filename = "nc0001.png"');
 		header('Content-Length: '.filesize($_SERVER['DOCUMENT_ROOT'].'/img/namecard/nc0001.png'));
 		echo file_get_contents($_SERVER['DOCUMENT_ROOT'].'/img/namecard/nc0001.png');
 		exit;
