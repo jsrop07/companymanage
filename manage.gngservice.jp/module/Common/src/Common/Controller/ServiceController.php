@@ -15,6 +15,441 @@ class ServiceController extends AbstractActionController
 		}
 	}
 
+
+
+
+	public function testnamecardAction(){
+
+		header('Content-Type: image/png');
+		header('Content-Disposition:attachment;filename = "nc0001.png"');
+		header('Content-Length: '.filesize($_SERVER['DOCUMENT_ROOT'].'/img/namecard/nc0001.png'));
+		echo file_get_contents($_SERVER['DOCUMENT_ROOT'].'/img/namecard/nc0001.png');
+		exit;
+	}
+
+
+
+	public function testsuicaAction(){
+
+
+		$q = $this->params()->fromQuery();
+		$p = $this->params()->fromPost();
+
+		switch($q['step']){
+
+			// 로그인 정보 취득
+			case "1": default:
+
+			// 모바일 스이카 로그인 페이지 접속하여 관련 파라메타 크롤링
+			$url = "https://www.mobilesuica.com/";
+			$origin_url = $url;
+
+		    $agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36'; 
+		    if(!$curlsession){
+			    $curlsession = curl_init (); 
+			}
+			curl_setopt ($curlsession, CURLOPT_URL,             $url); 
+			curl_setopt ($curlsession, CURLOPT_HTTPHEADER, array(
+				'Cookie: ',
+				'Sec-Ch-Ua: "Not.A/Brand";v="8", "Chromium";v="114", "Google Chrome";v="114"',
+				'Sec-Ch-Ua-Mobile: ?0',
+				'Sec-Ch-Ua-Platform: "Windows"',
+				'Sec-Fetch-Dest: document',
+				'Sec-Fetch-Mode: navigate',
+				'Sec-Fetch-Site: cross-site',
+				'Sec-Fetch-User: ?1',
+			));
+			curl_setopt ($curlsession, CURLOPT_HEADER,          1); 
+			curl_setopt ($curlsession, CURLOPT_RETURNTRANSFER,  1); 
+			curl_setopt ($curlsession, CURLOPT_USERAGENT,       $agent); 
+			curl_setopt ($curlsession, CURLOPT_REFERER,         $referer); 
+			curl_setopt ($curlsession, CURLOPT_TIMEOUT,         3); 
+			curl_setopt ($curlsession, CURLOPT_SSL_VERIFYHOST, 0);
+			curl_setopt ($curlsession, CURLOPT_SSL_VERIFYPEER, 0);
+
+			$buffer = curl_exec ($curlsession); 
+			$cinfo = curl_getinfo($curlsession); 
+			$cinfo['contents']=mb_convert_encoding($buffer,"UTF-8","SJIS");
+			if(!$curlsession){
+				curl_close($curlsession); 
+			}
+			// print_r($buffer);
+			// print_r($cinfo['contents']);
+			$temp1 = explode("1\r\nSet-Cookie: ",$cinfo['contents']);
+			$temp2 = explode(";",$temp1[1]);
+			$cookie1 = $temp2[0];
+			$temp1 = explode("T\r\nSet-Cookie: ",$cinfo['contents']);
+			$temp2 = explode(";",$temp1[1]);
+			$cookie2 = $temp2[0];
+
+
+			$temp1 = explode('action="ka/lg/LoginForm.aspx?pguid=',$cinfo['contents']);
+			$temp2 = explode('"',$temp1[1]);
+			$form_pguid = $temp2[0];
+
+			$temp1 = explode('id="__VIEWSTATE" value="',$cinfo['contents']);
+			$temp2 = explode('"',$temp1[1]);
+			$VIEWSTATE = $temp2[0];
+
+			$temp1 = explode('id="__VIEWSTATEGENERATOR" value="',$cinfo['contents']);
+			$temp2 = explode('"',$temp1[1]);
+			$VIEWSTATEGENERATOR = $temp2[0];
+
+			$temp1 = explode('id="__VIEWSTATEENCRYPTED" value="',$cinfo['contents']);
+			$temp2 = explode('"',$temp1[1]);
+			$VIEWSTATEENCRYPTED = $temp2[0];
+
+			$temp1 = explode('name="baseVariable" value="',$cinfo['contents']);
+			$temp2 = explode('"',$temp1[1]);
+			$baseVariable = $temp2[0];
+
+			$temp1 = explode('WebCaptchaImage.axd?guid=',$cinfo['contents']);
+			$temp2 = explode('"',$temp1[1]);
+			$WebCaptchaImage = $temp2[0];
+
+
+			// 이미지 크롤링 
+			$url = $url."WebCaptchaImage.axd?guid=".$WebCaptchaImage;
+		    $agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36'; 
+		    $referer = "https://www.mobilesuica.com/";;
+		    if(!$curlsession){
+			    $curlsession = curl_init (); 
+			}
+			curl_setopt ($curlsession, CURLOPT_URL,             $url); 
+			curl_setopt ($curlsession, CURLOPT_HTTPHEADER, array(
+				'Cookie: _ga_ndi=GA1.2.1752347952.1689218185; _ga_ndi_gid=GA1.2.297819915.1689218185; _ga=GA1.1.1752347952.1689218185; _ga_HKYG4LDF89=GS1.1.1689218185.1.0.1689218185.60.0.0; _ga_ZDNCJLPMZL=GS1.1.1689218185.1.0.1689218192.0.0.0; '.$cookie1.'; '.$cookie2,
+				'Sec-Ch-Ua: "Not.A/Brand";v="8", "Chromium";v="114", "Google Chrome";v="114"',
+				'Sec-Ch-Ua-Mobile: ?0',
+				'Sec-Ch-Ua-Platform: "Windows"',
+				'Sec-Fetch-Dest: document',
+				'Sec-Fetch-Mode: navigate',
+				'Sec-Fetch-Site: cross-site',
+				'Sec-Fetch-User: ?1',
+			));
+			curl_setopt ($curlsession, CURLOPT_HEADER,          0); 
+			curl_setopt ($curlsession, CURLOPT_RETURNTRANSFER,  1); 
+			curl_setopt ($curlsession, CURLOPT_USERAGENT,       $agent); 
+			curl_setopt ($curlsession, CURLOPT_REFERER,         $referer); 
+			curl_setopt ($curlsession, CURLOPT_TIMEOUT,         3); 
+			curl_setopt ($curlsession, CURLOPT_SSL_VERIFYHOST, 0);
+			curl_setopt ($curlsession, CURLOPT_SSL_VERIFYPEER, 0);
+
+			$buffer = curl_exec ($curlsession); 
+			$cinfo = curl_getinfo($curlsession); 
+			$img['contents']=base64_encode($buffer);
+			if(!$curlsession){
+				curl_close($curlsession); 
+			}
+
+			// 로그인 화면 표기
+			?><form method="post" action="?step=2">
+				<input type='hidden' name='form-action' value='<?php echo $origin_url?>ka/lg/LoginForm.aspx?pguid=<?php echo $form_pguid?>'/>
+				<input type="hidden" name="cookie1" value="<?php echo $cookie1?>" />
+				<input type="hidden" name="cookie2" value="<?php echo $cookie2?>" />
+				<input type="hidden" name="__EVENTTARGET" value="" />
+				<input type="hidden" name="__EVENTARGUMENT" value="" />
+				<input type="hidden" name="__VIEWSTATE" value="<?php echo $VIEWSTATE?>" />
+				<input type="hidden" name="__VIEWSTATEGENERATOR" value="<?php echo $VIEWSTATEGENERATOR?>" />
+				<input type="hidden" name="__VIEWSTATEENCRYPTED" value="<?php echo $VIEWSTATEENCRYPTED?>" />
+				<input type="hidden" name="baseVariable" value="<?php echo $baseVariable?>">
+				<h2>Suica 履歴取得</h2>
+				<table>
+					<tr>
+						<th>モバイルSuica ID</th>
+						<td><input type="text" name="MailAddress" maxlength="256" placeholder="メールアドレス(半角)"></td>
+					</tr>
+					<tr>
+						<th>パスワード</th>
+						<td><input type="password" name="Password" maxlength="20" placeholder="パスワード(半角)"></td>
+					</tr>
+					<tr>
+						<th>ワンタイムパスワード</th>
+						<td><img src="data:image/gif;base64, <?php echo $img['contents']?>" title="" alt="" height="60" width="175" class="igc_TrendyCaptchaImage"/>
+							<br/>
+							<input name="WebCaptcha1__editor" maxlength="20" type="text" />
+						</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type='submit' value='Login'/>
+						</td>
+					</tr>
+
+				</table>
+			</form><?php
+
+
+			break;
+
+		case "2":
+
+			// print_r($p);exit;
+
+			// 전달받은 이메일, 비밀번호, 원타임 비밀번호로 로그인 
+			$url = "https://www.mobilesuica.com/";
+			$origin_url = $url;
+			$referer = "https://www.mobilesuica.com/index.aspx";
+
+		    $agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36'; 
+		    if(!$curlsession){
+			    $curlsession = curl_init (); 
+			}
+			// print_r($p);exit;
+			$c1 = $p['cookie1'];
+			$c2 = $p['cookie2'];
+			unset($p['cookie1']);
+			unset($p['cookie2']);
+			$formact=$p['form-action'];
+			unset($p['form-action']);
+			unset($p['baseVarLogoutBtn']);
+			$p['WebCaptcha1_clientState']=('[[[[null]],[],[]],[{},[]],null]');
+			$p['WebCaptcha1__editor_clientState']=('|0|01||[[[[]],[],[]],[{},[]],"05'.$p['WebCaptcha1__editor'].'"]');
+			foreach($p as $k => $v){
+				$pf.=$k."=".urlencode($v)."&";
+			}
+			$pf.="LOGIN=%83%8D%83O%83C%83%93&";
+
+			$pf=substr($pf,0,strlen($pf)-1);
+			// print_r($pf);exit;
+			// echo "<br/>";
+			$clength = strlen($pf);
+			// echo "LENGTH:".$clength."<br/>";
+
+			$header = array(
+				'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+				'Accept-Encoding: gzip, deflate, br',
+				'Access-Control-Request-Headers: strict-origin-when-cross-origin',
+				'Accept-Language: ja,ko;q=0.9,ko-KR;q=0.8,en-US;q=0.7,en;q=0.6',
+				'Cache-Control: no-cache',
+				'Connection: keep-alive',
+				'Content-Length: '.$clength,
+				'Content-Type: application/x-www-form-urlencoded',
+				'Cookie: _ga_ndi=GA1.2.1752347952.1689218185; _ga_ndi_gid=GA1.2.297819915.1689218185; _ga=GA1.1.1752347952.1689218185; _ga_HKYG4LDF89=GS1.1.1689218185.1.0.1689218185.60.0.0; _ga_ZDNCJLPMZL=GS1.1.1689218185.1.0.1689218192.0.0.0;'.$c1.';'.$c2,
+				'Host: www.mobilesuica.com',
+				'Origin: https://www.mobilesuica.com',
+				'Pragma: no-cache',
+				'Referer: '.$referer,
+				'Sec-Ch-Ua: "Not.A/Brand";v="8", "Chromium";v="114", "Google Chrome";v="114"',
+				'Sec-Ch-Ua-Mobile: ?0',
+				'Sec-Ch-Ua-Platform: "Windows"',
+				'Sec-Fetch-Dest: document',
+				'Sec-Fetch-Mode: navigate',
+				'Sec-Fetch-Site: same-origin',
+				'Sec-Fetch-User: ?1',
+				'Upgrade-Insecure-Requests: 1',
+				'User-Agent: '.$agent,
+			);
+			// print_r($header);exit;
+			curl_setopt ($curlsession, CURLOPT_URL,             $formact); 
+			curl_setopt ($curlsession, CURLOPT_HTTPHEADER, $header);
+
+			curl_setopt ($curlsession, CURLOPT_POST,            1); 
+			curl_setopt ($curlsession, CURLOPT_POSTFIELDS,    $pf);
+
+			curl_setopt ($curlsession, CURLOPT_HEADER,          1); 
+			curl_setopt ($curlsession, CURLOPT_RETURNTRANSFER,  1); 
+			// curl_setopt ($curlsession, CURLOPT_USERAGENT,       $agent); 
+			// curl_setopt ($curlsession, CURLOPT_REFERER,         $referer); 
+			curl_setopt ($curlsession, CURLOPT_TIMEOUT,         3); 
+			curl_setopt ($curlsession, CURLOPT_SSL_VERIFYHOST,  0);
+			curl_setopt ($curlsession, CURLOPT_SSL_VERIFYPEER,  0);
+
+			$buffer = curl_exec ($curlsession); 
+			$cinfo = curl_getinfo($curlsession); 
+			$cinfo['contents']=mb_convert_encoding($buffer,"UTF-8","SJIS");
+			if(!$curlsession){
+//				curl_close($curlsession); 
+			}
+
+			// print_r($cinfo);
+			// exit;
+
+
+			$temp1 = explode("Set-Cookie: sc_auth",$cinfo['contents']);
+			$temp2 = explode(";",$temp1[1]);
+			$cookieauth = 'sc_auth'.$temp2[0];
+
+			$temp1 = explode("T\r\nSet-Cookie: ",$cinfo['contents']);
+			$temp2 = explode(";",$temp1[1]);
+			$cookie2 = $temp2[0];
+
+			// echo "P1 COOKIE1 : ".$c1."\n<br/>";
+			// echo "P2 COOKIE1 : ".$cookie2."\n<br/>";
+			// echo "P3 COOKIE1 : ".$cookieauth."\n<br/>";
+
+			$temp1 = explode("javascript:StartApplication('",$cinfo['contents']);
+			$temp2 = explode("'",$temp1[1]);
+			$formact = $temp2[0];
+			// echo $formact;exit;
+			// echo $formact;
+
+
+			// 로그인 후 이력 페이지로 이동하기 위한 브릿지 페이지 로드
+			$referer = "https://www.mobilesuica.com/index.aspx";
+			// exit;
+			$header = array(
+				'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+				'Accept-Encoding: gzip, deflate, br',
+				'Access-Control-Request-Headers: strict-origin-when-cross-origin',
+				'Accept-Language: ja,ko;q=0.9,ko-KR;q=0.8,en-US;q=0.7,en;q=0.6',
+				'Cache-Control: no-cache',
+				'Connection: keep-alive',
+				'Content-Length: 0',
+				'Content-Type: application/x-www-form-urlencoded',
+				'Cookie: _ga_ndi=GA1.2.1752347952.1689218185; _ga_ndi_gid=GA1.2.297819915.1689218185; _ga=GA1.1.1752347952.1689218185; _ga_HKYG4LDF89=GS1.1.1689218185.1.0.1689218185.60.0.0; _ga_ZDNCJLPMZL=GS1.1.1689218185.1.0.1689218192.0.0.0; '.$c1.'; '.$cookieauth.'; '.$cookie2,
+				'Host: www.mobilesuica.com',
+				'Origin: https://www.mobilesuica.com',
+				'Pragma: no-cache',
+				'Referer: '.$referer,
+				'Sec-Ch-Ua: "Not.A/Brand";v="8", "Chromium";v="114", "Google Chrome";v="114"',
+				'Sec-Ch-Ua-Mobile: ?0',
+				'Sec-Ch-Ua-Platform: "Windows"',
+				'Sec-Fetch-Dest: document',
+				'Sec-Fetch-Mode: navigate',
+				'Sec-Fetch-Site: same-origin',
+				'Sec-Fetch-User: ?1',
+				'Upgrade-Insecure-Requests: 1',
+				'User-Agent: '.$agent,
+			);
+			// print_r($header);exit;
+			curl_setopt ($curlsession, CURLOPT_URL,             $formact); 
+			curl_setopt ($curlsession, CURLOPT_HTTPHEADER, $header);
+
+			curl_setopt ($curlsession, CURLOPT_POST,            1); 
+			// curl_setopt ($curlsession, CURLOPT_POSTFIELDS,    $pf);
+
+			curl_setopt ($curlsession, CURLOPT_HEADER,          1); 
+			curl_setopt ($curlsession, CURLOPT_RETURNTRANSFER,  1); 
+			// curl_setopt ($curlsession, CURLOPT_USERAGENT,       $agent); 
+			// curl_setopt ($curlsession, CURLOPT_REFERER,         $referer); 
+			curl_setopt ($curlsession, CURLOPT_TIMEOUT,         3); 
+			curl_setopt ($curlsession, CURLOPT_SSL_VERIFYHOST,  0);
+			curl_setopt ($curlsession, CURLOPT_SSL_VERIFYPEER,  0);
+
+			$buffer = curl_exec ($curlsession); 
+			$cinfo = curl_getinfo($curlsession); 
+			$cinfo['contents']=mb_convert_encoding($buffer,"UTF-8","SJIS");
+			if($curlsession){
+				curl_close($curlsession); 
+			}
+
+
+
+			// print_r($cinfo);
+			// exit;
+
+			// 브릿지 페이지에서 다시 쿠키 생성후 본 로그인 페이지로 이동
+			$referer = $formact;
+
+			$temp1 = explode("Set-Cookie: sc_auth",$cinfo['contents']);
+			$temp2 = explode(";",$temp1[1]);
+			$cookieauth = 'sc_auth'.$temp2[0];
+
+			$temp1 = explode("T\r\nSet-Cookie: ",$cinfo['contents']);
+			$temp2 = explode(";",$temp1[1]);
+			$cookie2 = $temp2[0];
+
+			// echo "P1 COOKIE1 : ".$c1."\n<br/>";
+			// echo "P2 COOKIE1 : ".$cookie2."\n<br/>";
+			// echo "P3 COOKIE1 : ".$cookieauth."\n<br/>";
+
+			$temp1 = explode("javascript:StartApplication('",$cinfo['contents']);
+			$temp2 = explode("'",$temp1[1]);
+			$formact = $temp2[0];
+			// echo "URL : ".$formact."\n<br/>";
+			// echo "REF : ".$referer."\n<br/>";
+
+			// exit;
+			$header = array(
+				'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+				'Accept-Encoding: gzip, deflate, br',
+				'Accept-Language: ja,ko;q=0.9,ko-KR;q=0.8,en-US;q=0.7,en;q=0.6',
+				'Cache-Control: no-cache',
+				'Connection: keep-alive',
+				'Content-Length: 0',
+				'Content-Type: application/x-www-form-urlencoded',
+				'Cookie: _ga_ndi=GA1.2.1752347952.1689218185; _ga_ndi_gid=GA1.2.297819915.1689218185; _ga=GA1.1.1752347952.1689218185; _ga_HKYG4LDF89=GS1.1.1689218185.1.0.1689218185.60.0.0; _ga_ZDNCJLPMZL=GS1.1.1689218185.1.0.1689218192.0.0.0; '.$c1.'; '.$cookieauth.'; '.$cookie2,
+				'Host: www.mobilesuica.com',
+				'Origin: https://www.mobilesuica.com',
+				'Pragma: no-cache',
+				'Referer: '.$referer,
+				'Sec-Fetch-Dest: document',
+				'Sec-Fetch-Mode: navigate',
+				'Sec-Fetch-Site: same-origin',
+				'Upgrade-Insecure-Requests: 1',
+				'User-Agent: '.$agent,
+				'sec-ch-ua: "Not.A/Brand";v="8", "Chromium";v="114", "Google Chrome";v="114"',
+				'sec-ch-ua-mobile: ?0',
+				'sec-ch-ua-platform: "Windows"',
+			);
+			// echo "<pre>";
+			// print_r($header);
+			// echo "<br/><Br/>";
+		    $curlsession = curl_init (); 
+			curl_setopt ($curlsession, CURLOPT_URL,             $formact); 
+			curl_setopt ($curlsession, CURLOPT_HTTPHEADER, $header);
+
+			curl_setopt ($curlsession, CURLOPT_POST,            1); 
+			curl_setopt ($curlsession, CURLOPT_POSTFIELDS,      null);
+
+			curl_setopt ($curlsession, CURLOPT_HEADER,          1); 
+			curl_setopt ($curlsession, CURLOPT_RETURNTRANSFER,  1); 
+			// curl_setopt ($curlsession, CURLOPT_USERAGENT,       $agent); 
+			// curl_setopt ($curlsession, CURLOPT_REFERER,         $referer); 
+			curl_setopt ($curlsession, CURLOPT_TIMEOUT,         3); 
+			curl_setopt ($curlsession, CURLOPT_SSL_VERIFYHOST,  0);
+			curl_setopt ($curlsession, CURLOPT_SSL_VERIFYPEER,  0);
+
+			$buffer = curl_exec ($curlsession); 
+			$cinfo = curl_getinfo($curlsession); 
+			$cinfo['contents']=mb_convert_encoding($buffer,"UTF-8","SJIS");
+			if(!$curlsession){
+//				curl_close($curlsession); 
+			}
+
+			// print_r($cinfo['contents']);exit;
+
+			$data1 = explode("<!--↓↓SF履歴の明細行↓↓-->",$cinfo['contents']);
+			$data2 = explode("<!--↑↑SF履歴の明細行↑↑-->",$data1[1]);
+			$onraw = $data2[0];
+			$data1 = explode("<tr>",$onraw);
+			unset($data1[0]);
+			echo "スイカ使用履歴（1ヶ月分）<table border='1' style='width:100%;'>
+				<tr>
+					<td width='60px'></td>
+					<td align='center' width='100px'>月日</td>
+					<td align='center' width='100px'>種別</td>
+					<td align='center' width='130px'>利用場所</td>
+					<td align='center' width='100px'>種別</td>
+					<td align='center' width='130px'>利用場所</td>
+					<td align='center' width='130px'>残高</td>
+					<td align='center' width='130px'>入金・利用額</td>
+				</tr>";
+			foreach($data1 as $d){
+				echo "<tr>";
+				echo $d;
+
+			}
+			echo "</table>";
+
+
+
+
+
+
+
+			break;
+		}
+
+
+
+
+
+
+		exit;
+	}
+
+
 	/* system / log */
 	public function logAction(){
 		$this->loginCheck();
