@@ -77,7 +77,7 @@ class MailSender extends AbstractActionController
 //		$transport = new \Zend\Mail\Transport\Sendmail();
 		$transport = new SmtpTransport();
 		$options   = new SmtpOptions(array(
-			'name'              => 'jpmag.net',
+			'name'              => 'gngs.co.jp',
 			'host'              => 'smtp.mail.us-east-1.awsapps.com',
 			'port' => 465,
 			'connection_class' => 'login',

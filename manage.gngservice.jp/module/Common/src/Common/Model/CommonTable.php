@@ -500,14 +500,10 @@ class CommonTable {
 
         foreach($res as $r){
 
-            $rr['employee_idx']=$employee_idx;
+            $rr['employee_idx']=$r['employee_idx'];
             $rr['name_kanji']=$r['employee_name_kanji_1'].' '.$r['employee_name_kanji_2'];
-            // $rr['employee_name_kanji_1']=$r['employee_name_kanji_1'];
-            // $rr['employee_name_kanji_2']=$r['employee_name_kanji_2'];
             $rr['name_kana']=$r['employee_name_kana_1'].' '.$r['employee_name_kana_2'];
-            // $rr['employee_name_kana_1']=$r['employee_name_kana_1'];
-            // $rr['employee_name_kana_2']=$r['employee_name_kana_2'];
-                $rr['tel']=$r['tel'];
+            $rr['tel']=$r['tel'];
             if($r['tel_open']=='1'){
                 $rr['tel']="非公開";
             }
