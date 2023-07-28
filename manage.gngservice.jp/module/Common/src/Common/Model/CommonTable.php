@@ -819,7 +819,7 @@ class CommonTable {
 
         foreach($res as $r){
 
-            $rr['employee_idx']=$employee_idx;
+            $rr['employee_idx']=$r['employee_idx'];
             $rr['name_kanji']=$r['employee_name_kanji_1'].' '.$r['employee_name_kanji_2'];
             // $rr['employee_name_kanji_1']=$r['employee_name_kanji_1'];
             // $rr['employee_name_kanji_2']=$r['employee_name_kanji_2'];
