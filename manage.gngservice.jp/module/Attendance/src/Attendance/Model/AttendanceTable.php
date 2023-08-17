@@ -1418,7 +1418,7 @@ class AttendanceTable {
             $ee['we']=strtotime($dates.$ee['work_end_time']."00");
         }
 
-        if($ee['ws']<$ee['break_start_time']){
+        if($ee['work_start_time']<$ee['break_start_time']){
             if($ee['break_start_time']!='' && $ee['break_end_time']!=''){
                 $bs=strtotime($dates.$ee['break_start_time']."00");
                 $be=strtotime($dates.$ee['break_end_time']."00");
@@ -1542,7 +1542,7 @@ BS     BE
 
 
         $ee['eintai']=(((($ee['we']-$ee['ws'])-$ee['kijun_break_time'])-$ee['work_break_time_2'])-$ee['work_break_time_3'])-$ee['work_break_time_4'];
-       // print_r($ee);
+       print_r($ee);
         return $ee;
     }
 
