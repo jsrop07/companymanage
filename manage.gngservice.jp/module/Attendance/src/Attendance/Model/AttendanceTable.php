@@ -1418,18 +1418,20 @@ class AttendanceTable {
             $ee['we']=strtotime($dates.$ee['work_end_time']."00");
         }
 
-        if($ee['break_start_time']!='' && $ee['break_end_time']!=''){
-            $bs=strtotime($dates.$ee['break_start_time']."00");
-            $be=strtotime($dates.$ee['break_end_time']."00");
-//            $ee['start_time']=83500;
-            if(intval($ee['start_time'])<=intval($ee['break_end_time']."00")){
-                if(intval($ee['start_time'])>=intval($ee['break_start_time']."00")){
-                    $ee['break_time']=$be-strtotime($dates.substr("0".$ee['start_time'],-6,6));
-                }else{
-                    $ee['break_time']=$be-$bs;
+        if($ee['ws']<$ee['break_start_time']){
+            if($ee['break_start_time']!='' && $ee['break_end_time']!=''){
+                $bs=strtotime($dates.$ee['break_start_time']."00");
+                $be=strtotime($dates.$ee['break_end_time']."00");
+    //            $ee['start_time']=83500;
+                if(intval($ee['start_time'])<=intval($ee['break_end_time']."00")){
+                    if(intval($ee['start_time'])>=intval($ee['break_start_time']."00")){
+                        $ee['break_time']=$be-strtotime($dates.substr("0".$ee['start_time'],-6,6));
+                    }else{
+                        $ee['break_time']=$be-$bs;
+                    }
                 }
+                $ee['kijun_break_time']=$be-$bs;
             }
-            $ee['kijun_break_time']=$be-$bs;
         }
 
 
@@ -1455,6 +1457,33 @@ class AttendanceTable {
                 $ee['work_break_time_2']=$be-$bs;
             }
         }
+
+        if($ee['kijun_break_time']==''){
+            if($ee['start_time']==''){
+                if($ee['work_start_time']<$ee['break_start_time_2']){
+                    if($ee['break_start_time_2']!='' && $ee['break_end_time_2']!=''){
+                        $bs=strtotime($dates.$ee['break_start_time_2']."00");
+                        $be=strtotime($dates.$ee['break_end_time_2']."00");
+
+                        if(intval($ee['work_start_time'])<=intval($ee['break_end_time_2']."00")){
+                            if(intval($ee['work_start_time'])>=intval($ee['break_start_time_2']."00")){
+                                $ee['break_time']=$be-strtotime($dates.substr("0".$ee['work_start_time'],-6,6));
+                            }else{
+                                $ee['break_time']=$be-$bs;
+                            }
+                        }
+                        $ee['kijun_break_time']=$be-$bs;
+                    }
+                }
+
+            }else{
+                $ee['kijun_break_time'] = $ee['break_time_2'];
+                $ee['break_time'] = $ee['break_time_2'];                
+            }
+            $ee['work_break_time_2'] = 0;
+            $ee['break_time_2'] = 0;
+        }
+
 
 
 /*
@@ -1513,7 +1542,7 @@ BS     BE
 
 
         $ee['eintai']=(((($ee['we']-$ee['ws'])-$ee['kijun_break_time'])-$ee['work_break_time_2'])-$ee['work_break_time_3'])-$ee['work_break_time_4'];
-//        print_r($ee);exit;
+       // print_r($ee);
         return $ee;
     }
 
