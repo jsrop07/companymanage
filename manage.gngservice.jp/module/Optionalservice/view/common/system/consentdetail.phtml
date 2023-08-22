@@ -92,7 +92,24 @@
 				<dt class="col-sm-3">更新内容</dt>
 				<dd class="col-sm-9">
 					<?php
-						$af=explode(":A:A:",$this->data['inside_column3']); 
+						$af=explode(":A:A:",$this->data['inside_column3']);
+						if($this->data['inside_column5']!=''){
+							$of=explode(":A:A:",$this->data['inside_column4']);
+						}else{
+							$ofo=
+                $consenter['userinfo']['employee_name_kanji_1'].":A:A:".
+                $consenter['userinfo']['employee_name_kanji_2'].":A:A:".
+                $consenter['userinfo']['employee_name_kana_1'].":A:A:".
+                $consenter['userinfo']['employee_name_kana_2'].":A:A:".
+                $consenter['userinfo']['employee_name_eng_1'].":A:A:".
+                $consenter['userinfo']['employee_name_eng_2'].":A:A:".
+                $consenter['userinfo']['gender'].":A:A:".$consenter['userinfo']['birthday'].":A:A:".
+                $consenter['userinfo']['tel_1']."-".$consenter['userinfo']['tel_2']."-".$consenter['userinfo']['tel_3'].":A:A:".
+                $consenter['userinfo']['postal_code'].":A:A:".
+                $consenter['userinfo']['address_1'].":A:A:".$consenter['userinfo']['address_2'].":A:A:".
+                $consenter['userinfo']['near_station'].":A:A:".$consenter['userinfo']['married'].":A:A:";
+							$of=explode(":A:A:",$ofo);
+						}
 						$uf=$consenter['userinfo'];
 					?>
 					<table class='table table-hover table-bordered'>
@@ -103,50 +120,50 @@
 						</tr>
 						<tr>
 							<th>名前（漢字）</th>
-							<td><?php echo $uf['employee_name_kanji_1']?> <?php echo $uf['employee_name_kanji_2']?></td>
-							<td><?php if($uf['employee_name_kanji_1']!=$af[0] || $uf['employee_name_kanji_2']!=$af[1]){echo "<span style='color:red;'>";}?> <?php echo $af[0];?> <?php echo $af[1];?></span></td>
+							<td><?php echo $of[0]?> <?php echo $of[1]?></td>
+							<td><?php if($of[0]!=$af[0] || $of[1]!=$af[1]){echo "<span style='color:red;'>";}?> <?php echo $af[0];?> <?php echo $af[1];?></span></td>
 						</tr>
 						<tr>
 							<th>名前（カナ）</th>
-							<td><?php echo $uf['employee_name_kana_1']?> <?php echo $uf['employee_name_kana_2']?></td>
-							<td><?php if($uf['employee_name_kana_1']!=$af[2] || $uf['employee_name_kana_2']!=$af[3]){echo "<span style='color:red;'>";}?> <?php echo $af[2];?> <?php echo $af[3];?></span></td>
+							<td><?php echo $of[2]?> <?php echo $of[3]?></td>
+							<td><?php if($of[2]!=$af[2] || $of[3]!=$af[3]){echo "<span style='color:red;'>";}?> <?php echo $af[2];?> <?php echo $af[3];?></span></td>
 						</tr>
 						<tr>
-							<th>名前（漢字）</th>
-							<td><?php echo $uf['employee_name_eng_1']?> <?php echo $uf['employee_name_eng_2']?></td>
-							<td><?php if($uf['employee_name_eng_1']!=$af[4] || $uf['employee_name_eng_2']!=$af[5]){echo "<span style='color:red;'>";}?> <?php echo $af[4];?> <?php echo $af[5];?></span></td>
+							<th>名前（英語）</th>
+							<td><?php echo $of[4]?> <?php echo $of[5]?></td>
+							<td><?php if($of[4]!=$af[4] || $of[5]!=$af[5]){echo "<span style='color:red;'>";}?> <?php echo $af[4];?> <?php echo $af[5];?></span></td>
 						</tr>
 						<tr>
 							<th>性別</th>
-							<td><?php switch($uf['gender']){ case "1": echo "男性"; break; case "2": echo "女性"; break; }?></td>
-							<td><?php if($uf['gender']!=$af[6]){echo "<span style='color:red;'>";}?> <?php switch($af[6]){ case "1": echo "男性"; break; case "2": echo "女性"; break; }?></span></td>
+							<td><?php switch($of[6]){ case "1": echo "男性"; break; case "2": echo "女性"; break; }?></td>
+							<td><?php if($of[6]!=$af[6]){echo "<span style='color:red;'>";}?> <?php switch($af[6]){ case "1": echo "男性"; break; case "2": echo "女性"; break; }?></span></td>
 						</tr>
 						<tr>
 							<th>生年月日</th>
-							<td><?php echo $uf['birthday'];?></td>
-							<td><?php if($uf['birthday']!=$af[7]){echo "<span style='color:red;'>";}?> <?php echo $af[7];?></span></td>
+							<td><?php echo $of[7];?></td>
+							<td><?php if($of[7]!=$af[7]){echo "<span style='color:red;'>";}?> <?php echo $af[7];?></span></td>
 						</tr>
 						<tr>
 							<th>連絡先</th>
-							<td><?php $tel= $uf['tel_1']."-".$uf['tel_2']."-".$uf['tel_3']; echo $tel;?></td>
-							<td><?php if($tel!=$af[8]){echo "<span style='color:red;'>";}?> <?php echo $af[8];?></span></td>
+							<td><?php echo $of[8];?></td>
+							<td><?php if($of[8]!=$af[8]){echo "<span style='color:red;'>";}?> <?php echo $af[8];?></span></td>
 						</tr>
 						<tr>
 							<th>住所</th>
-							<td>〒<?php echo $uf['postal_code'];?><br/><?php echo $uf['address_1'];?> <?php echo $uf['address_2'];?></td>
-							<td>〒<?php if($uf['postal_code']!=$af[9]){echo "<span style='color:red;'>";}?> <?php echo $af[9];?></span>
-								<br/><?php if($uf['address_1']!=$af[10]){echo "<span style='color:red;'>";}?> <?php echo $af[10];?></span> 
-								<?php if($uf['address_2']!=$af[11]){echo "<span style='color:red;'>";}?> <?php echo $af[11];?></span></td>
+							<td>〒<?php echo $of[9];?><br/><?php echo $of[10];?> <?php echo $of[11];?></td>
+							<td>〒<?php if($of[9]!=$af[9]){echo "<span style='color:red;'>";}?> <?php echo $af[9];?></span>
+								<br/><?php if($of[10]!=$af[10]){echo "<span style='color:red;'>";}?> <?php echo $af[10];?></span> 
+								<?php if($of[11]!=$af[11]){echo "<span style='color:red;'>";}?> <?php echo $af[11];?></span></td>
 						</tr>
 						<tr>
 							<th>最寄り駅</th>
-							<td><?php echo $uf['near_station'];?></td>
-							<td><?php if($uf['near_station']!=$af[12]){echo "<span style='color:red;'>";}?> <?php echo $af[12];?></span></td>
+							<td><?php echo $of[12];?></td>
+							<td><?php if($of[12]!=$af[12]){echo "<span style='color:red;'>";}?> <?php echo $af[12];?></span></td>
 						</tr>
 						<tr>
 							<th>配偶者</th>
-							<td><?php switch($uf['married']){ case "1": echo "有り"; break; case "0": echo "無し"; break; }?></td>
-							<td><?php if($uf['married']!=$af[13]){echo "<span style='color:red;'>";}?> <?php switch($af[13]){ case "1": echo "有り"; break; case "0": echo "無し"; break; }?></span></td>
+							<td><?php switch($of[13]){ case "1": echo "有り"; break; case "0": echo "無し"; break; }?></td>
+							<td><?php if($of[13]!=$af[13]){echo "<span style='color:red;'>";}?> <?php switch($af[13]){ case "1": echo "有り"; break; case "0": echo "無し"; break; }?></span></td>
 						</tr>
 						<tr>
 							<th>コメント</th>
@@ -155,7 +172,8 @@
 						</tr>
 						<tr>
 							<th>写真</th>
-							<td><img style='max-height:200px;' src='/member_face/<?php echo $uf['employee_idx']?>'/></td>
+							<td><img style='max-height:200px;' src='/member_face/<?php echo $uf['employee_idx']."_old"?>'/>&nbsp;</td>
+
 							<td><?php if($this->data['inside_column5']!=''):?><img style='max-height:200px;' src='data:image/jpg;base64,<?php echo ($this->data['inside_column5'])?>'/><?php else:?>変更無し<?php endif?></td>
 						</tr>
 					</table>
