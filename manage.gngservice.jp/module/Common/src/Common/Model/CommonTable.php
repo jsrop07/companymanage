@@ -2416,6 +2416,29 @@ class CommonTable {
                 "inside_column4"=>$p['inside_column4'],
                 "inside_column5"=>$p['inside_column5'],
             );
+
+            if($p['consent_type']=='05'){
+                $qry=$this->sql->select("employee_info_2");
+                $qry->where("employee_idx='".$ures['employee_idx']."'");
+                $ures2=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+                $p['inside_column5']=
+                    $ures['employee_name_kanji_1'].":A:A:".
+                    $ures['employee_name_kanji_2'].":A:A:".
+                    $ures['employee_name_kana_1'].":A:A:".
+                    $ures['employee_name_kana_2'].":A:A:".
+                    $ures['employee_name_eng_1'].":A:A:".
+                    $ures['employee_name_eng_2'].":A:A:".
+                    $ures2['gender'].":A:A:".$ures2['birthday'].":A:A:".
+                    $ures2['tel_1']."-".$ures2['tel_2']."-".$ures2['tel_3'].":A:A:".
+                    $ures2['postal_code'].":A:A:".
+                    $ures2['address_1'].":A:A:".$ures2['address_2'].":A:A:".
+                    $ures2['near_station'].":A:A:".$ures2['married'].":A:A:";
+
+                if(@is_file($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ures['employee_idx'])){
+                    @copy($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ures['employee_idx'],$_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ures['employee_idx']."_old");
+                }
+            }
             if($p['last_consent_id']!=''){
                 $data['last_consent_id']=$p['last_consent_id'];
             }
