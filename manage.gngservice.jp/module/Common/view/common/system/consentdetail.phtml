@@ -92,7 +92,24 @@
 				<dt class="col-sm-3">更新内容</dt>
 				<dd class="col-sm-9">
 					<?php
-						$af=explode(":A:A:",$this->data['inside_column3']); 
+						$af=explode(":A:A:",$this->data['inside_column3']);
+						if($this->data['inside_column5']!=''){
+							$of=explode(":A:A:",$this->data['inside_column3']);
+						}else{
+							$ofo=
+                $consenter['userinfo']['employee_name_kanji_1'].":A:A:".
+                $consenter['userinfo']['employee_name_kanji_2'].":A:A:".
+                $consenter['userinfo']['employee_name_kana_1'].":A:A:".
+                $consenter['userinfo']['employee_name_kana_2'].":A:A:".
+                $consenter['userinfo']['employee_name_eng_1'].":A:A:".
+                $consenter['userinfo']['employee_name_eng_2'].":A:A:".
+                $consenter['userinfo']['gender'].":A:A:".$consenter['userinfo']['birthday'].":A:A:".
+                $consenter['userinfo']['tel_1']."-".$consenter['userinfo']['tel_2']."-".$consenter['userinfo']['tel_3'].":A:A:".
+                $consenter['userinfo']['postal_code'].":A:A:".
+                $consenter['userinfo']['address_1'].":A:A:".$consenter['userinfo']['address_2'].":A:A:".
+                $consenter['userinfo']['near_station'].":A:A:".$consenter['userinfo']['married'].":A:A:";
+							$of=explode(":A:A:",$this->data['inside_column3']);
+						}
 						$uf=$consenter['userinfo'];
 					?>
 					<table class='table table-hover table-bordered'>
@@ -103,18 +120,18 @@
 						</tr>
 						<tr>
 							<th>名前（漢字）</th>
-							<td><?php echo $uf['employee_name_kanji_1']?> <?php echo $uf['employee_name_kanji_2']?></td>
-							<td><?php if($uf['employee_name_kanji_1']!=$af[0] || $uf['employee_name_kanji_2']!=$af[1]){echo "<span style='color:red;'>";}?> <?php echo $af[0];?> <?php echo $af[1];?></span></td>
+							<td><?php echo $of[0]?> <?php echo $of[1]?></td>
+							<td><?php if($of[0]!=$af[0] || $of[1]!=$af[1]){echo "<span style='color:red;'>";}?> <?php echo $af[0];?> <?php echo $af[1];?></span></td>
 						</tr>
 						<tr>
 							<th>名前（カナ）</th>
-							<td><?php echo $uf['employee_name_kana_1']?> <?php echo $uf['employee_name_kana_2']?></td>
-							<td><?php if($uf['employee_name_kana_1']!=$af[2] || $uf['employee_name_kana_2']!=$af[3]){echo "<span style='color:red;'>";}?> <?php echo $af[2];?> <?php echo $af[3];?></span></td>
+							<td><?php echo $of[2]?> <?php echo $of[3]?></td>
+							<td><?php if($of[2]!=$af[2] || $of[3]!=$af[3]){echo "<span style='color:red;'>";}?> <?php echo $af[2];?> <?php echo $af[3];?></span></td>
 						</tr>
 						<tr>
-							<th>名前（漢字）</th>
-							<td><?php echo $uf['employee_name_eng_1']?> <?php echo $uf['employee_name_eng_2']?></td>
-							<td><?php if($uf['employee_name_eng_1']!=$af[4] || $uf['employee_name_eng_2']!=$af[5]){echo "<span style='color:red;'>";}?> <?php echo $af[4];?> <?php echo $af[5];?></span></td>
+							<th>名前（英語）</th>
+							<td><?php echo $of[4]?> <?php echo $of[5]?></td>
+							<td><?php if($of[4]!=$af[4] || $of[5]!=$af[5]){echo "<span style='color:red;'>";}?> <?php echo $af[4];?> <?php echo $af[5];?></span></td>
 						</tr>
 						<tr>
 							<th>性別</th>
