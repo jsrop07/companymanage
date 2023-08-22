@@ -2422,7 +2422,7 @@ class CommonTable {
                 $qry->where("employee_idx='".$ures['employee_idx']."'");
                 $ures2=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
-                $p['inside_column5']=
+                $data['inside_column5']=
                     $ures['employee_name_kanji_1'].":A:A:".
                     $ures['employee_name_kanji_2'].":A:A:".
                     $ures['employee_name_kana_1'].":A:A:".
