@@ -518,9 +518,9 @@ class IndexController extends AbstractActionController
 //		print_r($vm->s);
 		// print_r($p);exit;
 		if($p['actionstep']=='save'){
-			$tbl->saveEmployeeDataStep1($vm->s);
+			$last_idx = $tbl->saveEmployeeDataStep1($vm->s);
             header('Content-Type: text/html; charset=utf-8');
-            echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/employeeview?idx=".$p['idx']."';</script>";
+            echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/employeeview?idx=".$last_idx."';</script>";
             exit;
 		}
 		$this->layout()->setVariables(array('config'=>$config));

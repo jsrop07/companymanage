@@ -1162,9 +1162,27 @@ class ResourcesTable {
             $s['employee_idx']=$last_idx;
         }
 
+
+        $qry=$this->sql->select("employee_info_app")->where("employee_idx='".$last_idx."'");
+        $chks=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($chks['employee_idx']==''){
+            $dataapp['password']='gngs1234';
+            $dataapp['employee_idx']=$last_idx;
+            $qry=$this->sql->insert("employee_info_app")->values($dataapp);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+        $summer=3;
+        if(date("m")>=9 || date("m")<=3){
+            $summer=0;
+        }
+        $exe_array=$this->config['VACATION_REGISTER'];
+        $recalc_execute=$exe_array[intval(date("m"))];
+        $this->settingHolidays($last_idx,$recalc_execute,$summer);
+
+
         // echo "h";
 
-        return true;
+        return $s['employee_idx'];
     }
 
 
