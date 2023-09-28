@@ -779,16 +779,39 @@ class CommonTable {
         foreach($res as $r){
             if($r['record_status']==0){
                 $check_depart = $r['depart_first_code'].$r['depart_second_code'].$r['depart_third_code'].$r['depart_forth_code'];
-                // $qry=$this->sql->select("employee_info_1")
-                //     ->columns(array(
-                //         "cnt"=>new Expression("count(*)")
-                //     ))
-                //     ->where(array(
-                //         "depart_code"=>$check_depart,
-                //         "work_status"=>"0",
-                //     ));
-                // $chk_nums = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-                if(!strstr($r['depart_name'],"テスト")){
+                $exists = true;
+                for($depart_i=0;$depart_i<4;$depart_i++){
+                    switch($depart){
+                        case "0":
+                            $chcode = $r['depart_first_code'];
+                            $ifcode = $r['depart_first_code'];
+                        break;
+                        case "1":
+                            $chcode = $r['depart_first_code'].$r['depart_second_code'];
+                            $ifcode = $r['depart_second_code'];
+                        break;
+                        case "2":
+                            $chcode = $r['depart_first_code'].$r['depart_second_code'].$r['depart_third_code'];
+                            $ifcode = $r['depart_third_code'];
+                        break;
+                        case "3":
+                            $chcode = $r['depart_first_code'].$r['depart_second_code'].$r['depart_third_code'].$r['depart_forth_code'];
+                            $ifcode = $r['depart_forth_code'];
+                        break;
+                    }
+                    if($ifcode != 000){
+                        $qry=$this->sql->select("employee_info_1")
+                            ->columns(array(
+                                "cnt"=>new Expression("count(*)")
+                            ))
+                            ->where("depart_code like '".$chcode."%' and work_status='0'");
+                        $chk_nums = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                        if($chk_nums['cnt']==0){
+                            $exists = false;
+                        }
+                    }
+                }
+                if($exists == true && !strstr($r['depart_name'],"テスト")){
                     $rr['depart_first_code']=$r['depart_first_code'];
                     $rr['depart_second_code']=$r['depart_second_code'];
                     $rr['depart_third_code']=$r['depart_third_code'];
@@ -801,7 +824,7 @@ class CommonTable {
         return $ret;
     }
 
-        /* 2023-03-15  getDepartMember */
+    /* 2023-03-15  getDepartMember */
     public function getDepartMember($p){
 
         $p_depart="";
