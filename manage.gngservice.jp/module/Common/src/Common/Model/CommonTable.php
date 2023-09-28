@@ -799,7 +799,7 @@ class CommonTable {
                             $ifcode = $r['depart_forth_code'];
                         break;
                     }
-                    if($ifcode != 000){
+                    if($ifcode != "000"){
                         $qry=$this->sql->select("employee_info_1")
                             ->columns(array(
                                 "cnt"=>new Expression("count(*)")
