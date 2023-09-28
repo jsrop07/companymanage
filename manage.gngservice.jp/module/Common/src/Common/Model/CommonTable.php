@@ -779,16 +779,16 @@ class CommonTable {
         foreach($res as $r){
             if($r['record_status']==0){
                 $check_depart = $r['depart_first_code'].$r['depart_second_code'].$r['depart_third_code'].$r['depart_forth_code'];
-                $qry=$this->sql->select("employee_info_1")
-                    ->columns(array(
-                        "cnt"=>new Expression("count(*)")
-                    ))
-                    ->where(array(
-                        "depart_code"=>$check_depart,
-                        "work_status"=>"0",
-                    ));
-                $chk_nums = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-                if($chk_nums['cnt']>0 && !strstr($r['depart_name'],"テスト")){
+                // $qry=$this->sql->select("employee_info_1")
+                //     ->columns(array(
+                //         "cnt"=>new Expression("count(*)")
+                //     ))
+                //     ->where(array(
+                //         "depart_code"=>$check_depart,
+                //         "work_status"=>"0",
+                //     ));
+                // $chk_nums = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                if(!strstr($r['depart_name'],"テスト")){
                     $rr['depart_first_code']=$r['depart_first_code'];
                     $rr['depart_second_code']=$r['depart_second_code'];
                     $rr['depart_third_code']=$r['depart_third_code'];
