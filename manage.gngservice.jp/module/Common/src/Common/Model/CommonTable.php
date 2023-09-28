@@ -781,7 +781,7 @@ class CommonTable {
                 $check_depart = $r['depart_first_code'].$r['depart_second_code'].$r['depart_third_code'].$r['depart_forth_code'];
                 $exists = true;
                 for($depart_i=0;$depart_i<4;$depart_i++){
-                    switch($depart){
+                    switch($depart_i){
                         case "0":
                             $chcode = $r['depart_first_code'];
                             $ifcode = $r['depart_first_code'];
