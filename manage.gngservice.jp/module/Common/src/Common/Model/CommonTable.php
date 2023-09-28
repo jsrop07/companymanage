@@ -777,12 +777,26 @@ class CommonTable {
         $ret=[];
         $rr=[];
         foreach($res as $r){
-            $rr['depart_first_code']=$r['depart_first_code'];
-            $rr['depart_second_code']=$r['depart_second_code'];
-            $rr['depart_third_code']=$r['depart_third_code'];
-            $rr['depart_forth_code']=$r['depart_forth_code'];
-            $rr['depart_name']=$r['depart_name'];
-            $ret[]=$rr;
+            if($r['record_status']==0){
+                $check_depart = $r['depart_first_code'].$r['depart_second_code'].$r['depart_third_code'].$r['depart_forth_code'];
+                $qry=$this->sql->select("employee_info_1")
+                    ->columns(array(
+                        "cnt"=>new Expression("count(*)")
+                    ))
+                    ->where(array(
+                        "depart_code"=>$check_depart,
+                        "work_status"=>"0",
+                    ));
+                $chk_nums = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                if($chk_nums['cnt']>0 && !strstr($r['depart_name'],"テスト")){
+                    $rr['depart_first_code']=$r['depart_first_code'];
+                    $rr['depart_second_code']=$r['depart_second_code'];
+                    $rr['depart_third_code']=$r['depart_third_code'];
+                    $rr['depart_forth_code']=$r['depart_forth_code'];
+                    $rr['depart_name']=$r['depart_name'];
+                    $ret[]=$rr;
+                }
+            }
         }
         return $ret;
     }
@@ -807,13 +821,11 @@ class CommonTable {
 
         $qry->join("employee_info_5","employee_info_1.employee_idx=employee_info_5.employee_idx",array("personal_mail_open"=>"personal_mail_open"),"LEFT");
 
-
         $qry->join("depart_info",new Expression("concat(depart_info.depart_first_code,depart_info.depart_second_code,depart_info.depart_third_code,depart_info.depart_forth_code)=employee_info_1.depart_code"),array("depart_name"=>"depart_name"),"LEFT");
 
         $qry->join("position_master","position_master.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
 
         $qry->join("project_info","project_info.project_no=employee_info_1.project_no_1",array("project_name"=>"project_name"),"LEFT");
-
 
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
 
