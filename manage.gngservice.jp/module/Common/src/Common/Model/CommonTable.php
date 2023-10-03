@@ -189,13 +189,24 @@ class CommonTable {
                 }
                 $config=$this->config;
                 $params=array(
-                    'to'=>$config['application_manager'],
+                    'to'=>$config['application_manager_1'],
                     'title'=>$mailform['mail_title'],
                     'content'=>$mailform['mail_content'],
                     'sei'=>$sei,
                 );
                 $mail= new \Custom\MailSender();
                 $ress=$mail->mailsender($params);
+
+                if($config['application_manager_2']!=''){
+                    $params=array(
+                        'to'=>$config['application_manager_2'],
+                        'title'=>$mailform['mail_title'],
+                        'content'=>$mailform['mail_content'],
+                        'sei'=>$sei,
+                    );
+                    $mail= new \Custom\MailSender();
+                    $ress=$mail->mailsender($params);
+                }
             }
         }else{
             $qry=$this->sql->insert("application_data")->values($data);
@@ -211,13 +222,24 @@ class CommonTable {
                 }
                 $config=$this->config;
                 $params=array(
-                    'to'=>$config['application_manager'],
+                    'to'=>$config['application_manager_1'],
                     'title'=>$mailform['mail_title'],
                     'content'=>$mailform['mail_content'],
                     'sei'=>$sei,
                 );
                 $mail= new \Custom\MailSender();
                 $ress=$mail->mailsender($params);
+
+                if($config['application_manager_2']!=''){
+                    $params=array(
+                        'to'=>$config['application_manager_2'],
+                        'title'=>$mailform['mail_title'],
+                        'content'=>$mailform['mail_content'],
+                        'sei'=>$sei,
+                    );
+                    $mail= new \Custom\MailSender();
+                    $ress=$mail->mailsender($params);
+                }
 
 
             }else{

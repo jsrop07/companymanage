@@ -54,7 +54,8 @@ return array(
                 'android_key'=>"AAAAb_UCDIQ:APA91bE9jeG8uCP7-nMsXo4nLNXFmGz8Pt5YPFUajuG7_19vjQTPHW9FZyoF9gB3x-VsNNuN3uEfVh86oYEeku26EZg6hDJjkH44_eAOJYBbuDtm6oAmxAEr1YxkF1zCke-IKlCL5ayQ",
                 'GCM_URL'=>'https://fcm.googleapis.com/fcm/send',
         ),
-        'application_manager'=>'master@gngs.co.jp',
+        'application_manager_1'=>'master@gngs.co.jp',
+        'application_manager_2'=>'ichijima@gngs.co.jp',
         'gngses'=>
                 array(
                     'name'              => 'mail.gngs.co.jp',
