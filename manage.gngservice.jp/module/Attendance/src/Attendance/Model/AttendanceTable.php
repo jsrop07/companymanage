@@ -70,7 +70,7 @@ class AttendanceTable {
         $depart_code=$chk['depart_code'];
         $qry=$this->sql->select("depart_info")->where("concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code)='".$depart_code."'");
         $chks=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        if($chks['depart_name']=='総務・人事' || $chks['depart_name']=='代表取締役'){
+        if($chks['depart_name']=='総務・人事G' || $chks['depart_name']=='代表取締役'){
             return 'ok';
         }else{
             return 'no';
