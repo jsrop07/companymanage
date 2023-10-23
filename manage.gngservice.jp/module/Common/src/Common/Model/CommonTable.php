@@ -515,7 +515,6 @@ class CommonTable {
 
         $qry->join("position_master","position_master.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
 
-        $qry->join("project_info","project_info.project_no=employee_info_1.project_no_1",array("project_name"=>"project_name"),"LEFT");
 
 
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
@@ -527,8 +526,17 @@ class CommonTable {
                 ->where("project_history.start_date<='".date("Ymd")."' and project_history.end_date>='".date("Ymd")."'")
                 ->order("end_date desc")->limit(1)
                 ->join("project_info","project_history.project_no=project_info.project_no",array("project_name"=>"project_name"),"INNER");
+            $proj_res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+            $pproj = [];
+            foreach($proj_res as $pres){
+                unset($pres['employee_idx']);
+                $pproj[] = $pres;
+            }
+            $rr['project']=$pproj[0]['project_name'];
+            $rr['project_code']=$pproj[0]['project_no'];
+            $rr['project_array']=$pproj;
 
-            $proj_res = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
 
             $rr['employee_idx']=$r['employee_idx'];
             $rr['name_kanji']=$r['employee_name_kanji_1'].' '.$r['employee_name_kanji_2'];
@@ -542,8 +550,6 @@ class CommonTable {
             $rr['depart_code']=$r['depart_code'];
             $rr['position']=$r['position_name'];
             $rr['position_code']=$r['position_code'];
-            $rr['project']=$proj_res['project_name'];
-            $rr['project_code']=$proj_res['project_no_1'];
 
             $rr['email']=$r['company_mail'];
             if($r['personal_mail_open']=='1'){
