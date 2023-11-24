@@ -499,6 +499,10 @@ class AttendanceTable {
         $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("holidays"=>"holidays","holidays_prevyear"=>"holidays_prevyear"),"INNER");
         $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."') and work_status!=4");
 
+
+        $qry->join("position_master","position_master.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
+
+
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
         $user['employee']['employee_name']=$res['employee_name_kanji_1'].$res['employee_name_kanji_2'];
@@ -507,8 +511,6 @@ class AttendanceTable {
         $user['employee']['holiday_days_prevyear']=(!$res['holidays_prevyear'])?"0":$res['holidays_prevyear'];
         $user['employee']['join_date']=date("Ymd",strtotime($res['hire_date']."125959"));
         $user['employee']['employee_type']=$res['employee_type'];
-
-        $user['employee']['auth_code']=$res['auth_code'];
 
 
         for($i=1;$i<=5;$i++){
@@ -524,6 +526,53 @@ class AttendanceTable {
             }
         }
         $user['employee']['consenter']=$consenter;
+
+
+
+
+        $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3)));
+        $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $user['employee']['depart1_name'] = $cret['depart_name'];
+
+        if(substr($res['depart_code'],3,3)!='000'){
+            $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3)));
+            $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $user['employee']['depart2_name'] = $cret['depart_name'];
+        }else{
+            $user['employee']['depart2_name'] = '';
+        }
+
+        if(substr($res['depart_code'],6,3)!='000'){
+            $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3),"depart_third_code"=>substr($res['depart_code'],6,3)));
+            $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $user['employee']['depart3_name'] = $cret['depart_name'];
+        }else{
+            $user['employee']['depart3_name'] = '';
+        }
+
+        if(substr($res['depart_code'],9,3)!='000'){
+            $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3),"depart_third_code"=>substr($res['depart_code'],6,3),"depart_forth_code"=>substr($res['depart_code'],6,3)));
+            $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $user['employee']['depart4_name'] = $cret['depart_name'];
+        }else{
+            $user['employee']['depart4_name'] = '';
+        }
+
+        $user['employee']['position']=$res['position_name'];
+        $user['employee']['photo']="https://".$_SERVER['HTTP_HOST']."/member_face/".$res['employee_idx'];
+        if(!is_file($_SERVER['DOCUMENT_ROOT']."/member_face/".$res['employee_idx'])){
+            $ret['photo'] = "http://managehome.gngservice.jp/img/user_profile.png";    
+        }
+
+        
+        $user['employee_company'] = array(
+            "company_title"=>$this->config['corp']['name'],
+            "company_address1"=>$this->config['corp']['address1'],
+            "company_address2"=>$this->config['corp']['address2'],
+            "company_postal_code"=>$this->config['corp']['zipcode'],
+            "company_tel"=>$this->config['corp']['tel'],
+            "company_fax"=>$this->config['corp']['fax']
+        );
 
 
 
@@ -554,6 +603,8 @@ class AttendanceTable {
             $qry=$this->sql->update("employee_info_app")->set(array("namecard_auth_code"=>$new_auth_code))->where(array("employee_idx"=>$res['employee_idx']));
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             $user['employee']['namecard_auth_code']=$new_auth_code;
+            $user['employee']['auth_key']=$user['employee']['namecard_auth_code'];
+            unset($user['employee']['namecard_auth_code']);
 
 
 

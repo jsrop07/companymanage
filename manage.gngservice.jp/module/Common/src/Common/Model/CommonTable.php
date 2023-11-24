@@ -524,7 +524,7 @@ class CommonTable {
                 $ret['photo'] = "http://managehome.gngservice.jp/img/user_profile.png";    
             }
 
-            
+            $ret['auth_key']=$res['namecard_auth_code'];
 
             $ret['employee_company'] = array(
                 "company_title"=>$this->config['corp']['name'],

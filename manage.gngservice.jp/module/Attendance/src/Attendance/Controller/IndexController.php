@@ -761,6 +761,7 @@ delete from commute_holiday where project_no is null;
                     if($check['employee']['employee_name']!=''){
                         $vm->result=0;
                         $vm->employee=$check['employee'];
+                        $vm->employee_company=$check['employee_company'];
                         $vm->holidays=$check['holidays'];
                         if(@sizeof($check['work_company'])==0){
                             $vm->result=2;
