@@ -494,17 +494,29 @@ class CommonTable {
             $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             $ret['depart1_name'] = $cret['depart_name'];
 
-            $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3)));
-            $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-            $ret['depart2_name'] = $cret['depart_name'];
+            if(substr($res['depart_code'],3,3)!='000'){
+                $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3)));
+                $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $ret['depart2_name'] = $cret['depart_name'];
+            }else{
+                $ret['depart2_name'] = '';
+            }
 
-            $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3),"depart_third_code"=>substr($res['depart_code'],6,3)));
-            $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-            $ret['depart3_name'] = $cret['depart_name'];
+            if(substr($res['depart_code'],6,3)!='000'){
+                $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3),"depart_third_code"=>substr($res['depart_code'],6,3)));
+                $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $ret['depart3_name'] = $cret['depart_name'];
+            }else{
+                $ret['depart3_name'] = '';
+            }
 
-            $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3),"depart_third_code"=>substr($res['depart_code'],6,3),"depart_forth_code"=>substr($res['depart_code'],6,3)));
-            $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-            $ret['depart4_name'] = $cret['depart_name'];
+            if(substr($res['depart_code'],9,3)!='000'){
+                $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3),"depart_third_code"=>substr($res['depart_code'],6,3),"depart_forth_code"=>substr($res['depart_code'],6,3)));
+                $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $ret['depart4_name'] = $cret['depart_name'];
+            }else{
+                $ret['depart4_name'] = '';
+            }
 
             $ret['position']=$res['position_name'];
             $ret['photo']="https://".$_SERVER['HTTP_HOST']."/member_face/".$res['employee_idx'];
