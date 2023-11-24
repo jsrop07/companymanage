@@ -438,6 +438,11 @@ class CommonTable {
         $qry->join("employee_info_5","employee_info_1.employee_idx=employee_info_5.employee_idx",array("*"),"INNER");
 
         $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."')");
+
+
+
+        $qry->join("position_master","position_master.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
+
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
 
@@ -484,6 +489,39 @@ class CommonTable {
             $ret['sns_open_3']=$res['sns_open_3'];
             $ret['comment']=$res['comment'];
             $ret['comment_open']=$res['comment_open'];
+
+            $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3)));
+            $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $ret['depart1_name'] = $cret['depart_name'];
+
+            $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3)));
+            $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $ret['depart2_name'] = $cret['depart_name'];
+
+            $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3),"depart_third_code"=>substr($res['depart_code'],6,3)));
+            $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $ret['depart3_name'] = $cret['depart_name'];
+
+            $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3),"depart_third_code"=>substr($res['depart_code'],6,3),"depart_forth_code"=>substr($res['depart_code'],6,3)));
+            $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $ret['depart4_name'] = $cret['depart_name'];
+
+            $ret['position']=$res['position_name'];
+            $ret['photo']="https://".$_SERVER['HTTP_HOST']."/member_face/".$res['employee_idx'];
+            if(!is_file($_SERVER['DOCUMENT_ROOT']."/member_face/".$res['employee_idx'])){
+                $ret['photo'] = "http://managehome.gngservice.jp/img/user_profile.png";    
+            }
+
+            
+
+            $ret['employee_company'] = array(
+                "company_title"=>$this->config['corp']['name'],
+                "company_address1"=>$this->config['corp']['address1'],
+                "company_address2"=>$this->config['corp']['address2'],
+                "company_postal_code"=>$this->config['corp']['zipcode'],
+                "company_tel"=>$this->config['corp']['tel'],
+                "company_fax"=>$this->config['corp']['fax']
+            );
         }else{
             $ret=false;
         }
