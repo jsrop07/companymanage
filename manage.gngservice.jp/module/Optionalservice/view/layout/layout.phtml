@@ -1,99 +1,219 @@
-<?php echo $this->doctype();
-$mm=$_SERVER['REQUEST_URI'];
-$exp=explode("/",$mm);
-$expp=explode("?",$exp[1]);
-$topMenu=$expp[0];
-
-if($this->title==''){$this->title='GOMS';}
-
+<?php
+  echo $this->doctype();
+  $mm = $_SERVER["REQUEST_URI"];
+  $exp = explode("/", $mm);
+  $expp = explode("?", $exp[1]);
+  $topMenu = $expp[0];
+  
+  if($this->title == "") {
+    $this->title = "GOMS";
+  }
 ?>
 
 <html lang="jp">
+
+
+
 <head>
-    <meta charset="utf-8">
-        <?php
-        echo $this->headTitle($this->title)->setSeparator(' - ')->setAutoEscape(false);
+  <meta charset="utf-8">
+  <?php
+    echo $this->headTitle($this->title)->setSeparator(" - ")->setAutoEscape(false);
+    
+    echo $this->headMeta()
+      ->appendName("title", $this->title)
+      ->appendName("description", $this->description)
+      ->appendName('keywords', $this->keywords)
+      ->appendName('robots', 'ALL')
+      ->appendName('Location', $location)
+      ->appendName('Distribution', 'GNGService')
+      ->appendName('author', 'drapiece@gngs.co.jp')
+      ->appendName('viewport', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no')
+      ->appendHttpEquiv('X-UA-Compatible', 'IE=edge');
+  ?>
 
-        echo $this->headMeta()
-            ->appendName('title', $this->title)
-            ->appendName('description', $this->description)
-            ->appendName('keywords', $this->keywords)
-            ->appendName('robots', 'ALL')
-            ->appendName('Location', $location)
-            ->appendName('Distribution', 'GNGService')
-            ->appendName('author', 'drapiece@gngs.co.jp')
-            ->appendName('viewport', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no')
-            ->appendHttpEquiv('X-UA-Compatible', 'IE=edge');
-        ?>
+  <!-- Le styles -->
+  <?php echo $this->headLink(array('rel' => 'shortcut icon', 'type' => 'image/vnd.microsoft.icon', 'href' => '/img/favicon.ico')) ?>
+  <link href="/css/bootstrap.min.css" media="screen" rel="stylesheet" type="text/css">
+  <link href="/css/bootstrap-grid.css" media="screen" rel="stylesheet" type="text/css">
+  <link href="/css/open-iconic-bootstrap.min.css" rel="stylesheet">
+  <link href="/css/default.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="/js/jquery-3.4.1.min.js"></script>
+  <script type="text/javascript" src="/js/addclear.js"></script>
+  <script type="text/javascript" src="/js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="/js/bootstrap.bundle.min.js"></script>
+  <style type='text/css'>
+    .top-menu{padding:0;border-bottom:1px solid #aaaaaa;}
+    .top-menu .nav-item{min-width:100px;border-right:1px solid #aaaaaa;text-align:center;}
+    .top-menu .active,.top-menu .active a{background-color:#aaaaaa;color:white !important;}
+  </style>
+  <meta http-equiv="page-enter" content="blendtrans(duration=0.3)"/>
+  <meta http-equiv="page-exit" content="blendtrans(duration=0.3)"/>
 
-        <!-- Le styles -->
-        <?php echo $this->headLink(array('rel' => 'shortcut icon', 'type' => 'image/vnd.microsoft.icon', 'href' => '/img/favicon.ico'))
-            ?>
-    <link href="/css/bootstrap.min.css" media="screen" rel="stylesheet" type="text/css">
-    <link href="/css/bootstrap-grid.css" media="screen" rel="stylesheet" type="text/css">
-    <link href="/css/open-iconic-bootstrap.min.css" rel="stylesheet">
-    <link href="/css/default.css" rel="stylesheet" type="text/css">
-    <script type="text/javascript" src="/js/jquery-3.4.1.min.js"></script>
-    <script type="text/javascript" src="/js/addclear.js"></script>
-    <script type="text/javascript" src="/js/bootstrap.min.js"></script>
-    <script type="text/javascript" src="/js/bootstrap.bundle.min.js"></script>
-    <style type='text/css'>
-      .top-menu{padding:0;border-bottom:1px solid #aaaaaa;}
-      .top-menu .nav-item{min-width:100px;border-right:1px solid #aaaaaa;text-align:center;}
-      .top-menu .active,.top-menu .active a{background-color:#aaaaaa;color:white !important;}
-    </style>
-    <meta http-equiv="page-enter" content="blendtrans(duration=0.3)"/>
-    <meta http-equiv="page-exit" content="blendtrans(duration=0.3)"/>
+  <!-- style追加
+    作成：朴夏成
+    作成日：2024/01/31
+  -->
+  <style type="text/css">
+    .btn_side, .btn_logo, .desc_ver {
+      margin: 0;
+      border: 0;
+      padding: 0;
+    }
+
+    body {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      grid-template-rows: 60px 1fr 207px;
+    }
+    .sidebar {
+      min-height: 100vh;
+      padding: 0 16px;
+      grid-row: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(111deg, #50D7C7 0%, #40ADF0 100%);
+    }
+    .btn_side {
+      height: 52px;
+      margin-bottom: 4px;
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      background: none;
+      text-align: left;
+      font-weight: 700;
+      color: white;
+    }
+    .btn_side:hover {
+      background: #44B0DA;
+    }
+    .btn_side.active {
+      background: #44B0DA;
+      pointer-events: none;
+    }
+
+    .btn_logo {
+      margin: 24px 0;
+      background: none;
+      text-align: center;
+    }
+    .desc_ver {
+      height: 19px;
+      margin: 2px;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    header {
+      z-index: 5;
+      position: sticky;
+      top: 0;
+      height: 100%;
+      border-bottom: 1px solid #CED4DA;
+      background-color: white;
+    }
+    .navbar {
+      height: 100%;
+    }
+    nav > .container-fluid {
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: right !important;
+    }
+    .menu_header {
+      height: 20px;
+      color: #6C757D !important;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    main {
+      background: #F2FAF9;
+    }
+
+    footer {
+      display: flex;
+      padding-top: 140px;
+      padding-bottom: 32px;
+      justify-content: center;
+      align-items: end;
+      background: #F2FAF9;
+    }
+    .desc_footer {
+      text-align: center;
+      font-size: 12px;
+      color: #CED4DA;
+      margin-bottom: 6px;
+    }
+  </style>
+  <!-- ここまで -->
 </head>
 
 
+<!-- body 構造変更
+  作成：林
+  修正：朴夏成
+  修正日：2024/01/31
+-->
+<!-- 修正前：
+1. header, 2. sidebar, 3. main, 4. footer -->
+
+<!-- 修正後：
+1. sidebar, 2. header, 3. main, 4. footer -->
+<!-- ここまで -->
 
 <body class="hidden-sn mdb-skin">
-
-<script type="text/javascript">
-function showon() {
-    if(document.all.loadingdiv.style.visibility=="hidden") {
-         document.all.loadingdiv.style.visibility="visible";
-
-         return false;
-    }
-    if(document.all.loadingdiv.style.visibility=="visible") {
-        document.all.loadingdiv.style.visibility="hidden";
-
+  <script type="text/javascript">
+    function showon() {
+      if(document.all.loadingdiv.style.visibility=="hidden") {
+        document.all.loadingdiv.style.visibility="visible";
         return false;
+      }
+      if(document.all.loadingdiv.style.visibility=="visible") {
+        document.all.loadingdiv.style.visibility="hidden";
+        return false;
+      }
     }
-}
-</script>
-<div id="loadingdiv" style="position:absolute; left:40%; top:40%; visibility:hidden;z-index:9999;">
-<table border=0 bgcolor=black cellspacing=0 cellpadding=0 style='width:300px;height:90px;border:1px #999999 solid;filter:alpha(opacity=10);'>
-<tr><td align=center><font color=white><b>データロード中。。。<br/>少々お待ちください。</b><br></td></tr></table>
-</div>
-  <!--Double navigation-->
+  </script>
+  
+  <div id="loadingdiv" style="position:absolute; left:40%; top:40%; visibility:hidden;z-index:9999;">
+    <table border=0 bgcolor=black cellspacing=0 cellpadding=0 style='width:300px;height:90px;border:1px #999999 solid;filter:alpha(opacity=10);'>
+      <tr><td align=center><font color=white><b>データロード中。。。<br/>少々お待ちください。</b><br></td></tr>
+    </table>
+  </div>
+
+
+  <!-- navbar, header変更
+    作成：林
+    修正：朴夏成
+    修正日：2024/01/31
+  -->
+  <!-- 修正前：
   <header>
-    <!-- Sidebar navigation -->
     <nav class="navbar fixed-top navbar-expand-sm navbar-dark bg-dark">
       <div class="container-fluid">
         <a class="navbar-brand" href="/"><img src='/img/Gnglogo.gif' alt='GNGSERVICE' style='max-height:35px;'/></a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExample07" aria-controls="navbarsExample07" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-        <?php if($_SESSION['userInfo']['user_email']!=''):?>
-            <div class="collapse navbar-collapse">
-              <ul class="navbar-nav mr-auto">
-              </ul>
-              <form class="form-inline my-2 my-md-0" style='color:#aaaaaa;font-size:10pt;'>
-                前回のログイン　<?php echo date("Y/m/d H:i",strtotime($_SESSION['userInfo']['past_login_date']))?>
-                &nbsp; <a href='/user/logout' class='btn btn-sm btn-warning'>ログアウト</a> &nbsp; &nbsp;
-                <a href='/user/myinfo'><img src='/img/icon_setting.png' style='height:30px;-webkit-filter: invert(100%);cursor:pointer;'/></a>
-              </form>
-            </div>
-        <?php endif?>
 
+        <?php if($_SESSION["userInfo"]["user_email"] != ""): ?>
+          <div class="collapse navbar-collapse">
+            <ul class="navbar-nav mr-auto"></ul>
+            <form class="form-inline my-2 my-md-0" style='color:#aaaaaa;font-size:10pt;'>
+              前回のログイン <?php echo date("Y/m/d H:i", strtotime($_SESSION['userInfo']['past_login_date'])) ?>
+              &nbsp; <a href='/user/logout' class='btn btn-sm btn-warning'>ログアウト</a> &nbsp; &nbsp;
+              <a href='/user/myinfo'><img src='/img/icon_setting.png' style='height:30px;-webkit-filter: invert(100%);cursor:pointer;'/></a>
+            </form>
+          </div>
+        <?php endif?>
       </div>
     </nav>
-    <!-- /.Navbar -->
   </header>
-  <!--/.Double navigation-->
+
   <?php if($_SESSION['userInfo']['user_email']!=''):?>
     <div class="">
       <div class="top-menu navbar navbar-expand-lg navbar-light bg-light" style='margin-top:60px;'>
@@ -126,22 +246,96 @@ function showon() {
       </div>
     </div>
   <?php endif?>
+  -->
+
+  <!-- 修正後： -->
+  <!--/.Double navigation-->
+  <?php if ($_SESSION["userInfo"]["user_email"] != ""): ?>
+    <div class="sidebar">
+      <button class="btn_logo" onclick="location.href='/'">
+        <img src="/img/hd_logo 1.png" height="43px" width="107px">
+        <p class="desc_ver">社内管理システム　<small>Ver 0.9</small></p>
+      </button>
+      <?php
+        $menu_id=["/notice", "/resources/employee", ["/attendance", "/vacation"], "/benefits", ["/system/consent", "/application/job", "/application/tax"], "/resources/depart", "/resources/project", "/master"];
+        $menu_name=["お知らせ管理", "人事・考課管理", "勤怠管理", "交通費・その他経費管理", "各種申請管理", "所属管理", "プロジェクト情報管理", "マスタ管理"];
+      ?>
+      
+      <?php foreach ($menu_id as $k => $v): ?>
+        <button class="btn_side <?php
+          if (!is_array($v)){
+            if (substr($_SERVER["REQUEST_URI"], 0 ,strlen($v)) == $v) {echo "active";}
+          } else {
+            foreach ($v as $v2){
+              if (substr($_SERVER["REQUEST_URI"], 0 ,strlen($v2)) == $v2) {echo "active";}
+            }
+          }
+          ?>" style="float:left !important;" onClick="location.href='<?php 
+            if (!is_array($v)){
+              echo $v;
+            } else {
+              echo $v[0]; 
+            }
+          ?>'"><?php echo $menu_name[$k]?>
+        </button>
+      <?php endforeach; ?>
+    </div>
+  <?php endif?>
+  
+  <!--Double navigation-->
+  <header>
+    <!-- Sidebar navigation -->
+    <nav class="navbar navbar-expand-sm">
+      <div class="container-fluid">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExample07" aria-controls="navbarsExample07" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <?php if ($_SESSION["userInfo"]["user_email"] != ""): ?>
+          <a class="menu_header" style="margin-right: 16px;"><?= $_SESSION["userInfo"]["user_nickname"] ?> 様</a>
+          <a class="menu_header" style="margin-right: 24px;">前回のログイン：<?= date("Y/m/d H:i", strtotime($_SESSION["userInfo"]["past_login_date"])) ?></a>
+          <a class="menu_header" style="margin-right: 24px; font-weight: 500; opacity: 70%;" href="/user/logout"><img src="/img/ic.svg" style="margin-right: 4px;">ログアウト</a>
+          <a class="menu_header" style="margin-right: 16px; height: 100%;" href="/user/myinfo"><img src='/img/icon_setting.png' style="height:30px; cursor:pointer;"/></a>
+        <?php endif?>
+      </div>
+    </nav>
+    <!-- /.Navbar -->
+  </header>
+  <!-- ここまで -->
 
   <!--Main Layout-->
-    <main>
-        <div class="container-fluid">
-            <?php echo $this->content; ?>
-        </div>
-    </main>
-    <footer>
-        <div class="">
-            <div class='text-muted text-center'>
-                <p style='background-color:#aaaaaa;color:white;font-size:11px;padding:7px;margin:0;margin-top:30px;'>
-                    <a href='http://manage.gngservice.jp' style='color:#dddddd;' target='_blank'>G&GService Office Management System</a>
-                    <br/>Copyright G&GService. All Right Reserved.</p>
-            </div>
-        </div>
-    </footer>
+  <main>
+    <div class="container-fluid">
+      <?php echo $this->content; ?>
+    </div>
+  </main>
+
+  <!-- footer変更
+    作成：林
+    修正：朴夏成
+    修正日：2024/01/31
+  -->
+  <!-- 修正前：
+  <footer>
+    <div class="">
+      <div class='text-muted text-center'>
+        <p style='background-color:#aaaaaa;color:white;font-size:11px;padding:7px;margin:0;margin-top:30px;'>
+          <a href='http://manage.gngservice.jp' style='color:#dddddd;' target='_blank'>G&GService Office Management System</a>
+          <br/>Copyright G&GService. All Right Reserved.Test
+        </p>
+      </div>
+    </div>
+  </footer>
+  -->
+  
+  <!-- 修正後： -->
+  <footer>
+    <p class="desc_footer">
+      <a style="color: #CED4DA; text-decoration: underline;" href="http://manage.gngservice.jp" target="_blank">G&GService Office Management System</a><br/>
+      Copyright G&GService. All Right Reserved.Test
+    </p>
+  </footer>
+  <!-- ここまで　-->
 
 </body>
 
