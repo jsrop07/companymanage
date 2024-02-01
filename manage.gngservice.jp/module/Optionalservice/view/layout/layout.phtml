@@ -1,21 +1,16 @@
-<?php
-  echo $this->doctype();
-  $mm = $_SERVER["REQUEST_URI"];
-  $exp = explode("/", $mm);
-  $expp = explode("?", $exp[1]);
-  $topMenu = $expp[0];
-  
-  if($this->title == "") {
-    $this->title = "GOMS";
-  }
+<?php echo $this->doctype();
+$mm=$_SERVER['REQUEST_URI'];
+$exp=explode("/",$mm);
+$expp=explode("?",$exp[1]);
+$topMenu=$expp[0];
+
+if($this->title==''){$this->title='GOMS';}
+
 ?>
 
 <html lang="jp">
-
-
-
 <head>
-<meta charset="utf-8">
+    <meta charset="utf-8">
         <?php
         echo $this->headTitle($this->title)->setSeparator(' - ')->setAutoEscape(false);
 
@@ -43,7 +38,6 @@
     <script type="text/javascript" src="/js/bootstrap.min.js"></script>
     <script type="text/javascript" src="/js/bootstrap.bundle.min.js"></script>
     <style type='text/css'>
-
       .top-menu{padding:0;border-bottom:1px solid #aaaaaa;}
       .top-menu .nav-item{min-width:100px;border-right:1px solid #aaaaaa;text-align:center;}
       .top-menu .active,.top-menu .active a{background-color:#aaaaaa;color:white !important;}
@@ -54,67 +48,52 @@
 
 
 
-<!-- body 構造変更
-  作成：林
-  修正：朴夏成
-  修正日：2024/01/31
--->
-<!-- 修正前：
-1. header, 2. sidebar, 3. main, 4. footer -->
-
-<!-- 修正後：
-1. sidebar, 2. header, 3. main, 4. footer -->
-<!-- ここまで -->
-
 <body class="hidden-sn mdb-skin">
-  <script type="text/javascript">
-    function showon() {
-      if(document.all.loadingdiv.style.visibility=="hidden") {
-        document.all.loadingdiv.style.visibility="visible";
-        return false;
-      }
-      if(document.all.loadingdiv.style.visibility=="visible") {
-        document.all.loadingdiv.style.visibility="hidden";
-        return false;
-      }
+
+<script type="text/javascript">
+function showon() {
+    if(document.all.loadingdiv.style.visibility=="hidden") {
+         document.all.loadingdiv.style.visibility="visible";
+
+         return false;
     }
-  </script>
-  
-  <div id="loadingdiv" style="position:absolute; left:40%; top:40%; visibility:hidden;z-index:9999;">
-    <table border=0 bgcolor=black cellspacing=0 cellpadding=0 style='width:300px;height:90px;border:1px #999999 solid;filter:alpha(opacity=10);'>
-      <tr><td align=center><font color=white><b>データロード中。。。<br/>少々お待ちください。</b><br></td></tr>
-    </table>
-  </div>
+    if(document.all.loadingdiv.style.visibility=="visible") {
+        document.all.loadingdiv.style.visibility="hidden";
 
-
-  <!-- navbar, header変更
-    作成：林
-    修正：朴夏成
-    修正日：2024/01/31
-  -->
-  <!-- 修正前：
+        return false;
+    }
+}
+</script>
+<div id="loadingdiv" style="position:absolute; left:40%; top:40%; visibility:hidden;z-index:9999;">
+<table border=0 bgcolor=black cellspacing=0 cellpadding=0 style='width:300px;height:90px;border:1px #999999 solid;filter:alpha(opacity=10);'>
+<tr><td align=center><font color=white><b>データロード中。。。<br/>少々お待ちください。</b><br></td></tr></table>
+</div>
+  <!--Double navigation-->
   <header>
+    <!-- Sidebar navigation -->
     <nav class="navbar fixed-top navbar-expand-sm navbar-dark bg-dark">
       <div class="container-fluid">
         <a class="navbar-brand" href="/"><img src='/img/Gnglogo.gif' alt='GNGSERVICE' style='max-height:35px;'/></a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExample07" aria-controls="navbarsExample07" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-
-        <?php if($_SESSION["userInfo"]["user_email"] != ""): ?>
-          <div class="collapse navbar-collapse">
-            <ul class="navbar-nav mr-auto"></ul>
-            <form class="form-inline my-2 my-md-0" style='color:#aaaaaa;font-size:10pt;'>
-              前回のログイン <?php echo date("Y/m/d H:i", strtotime($_SESSION['userInfo']['past_login_date'])) ?>
-              &nbsp; <a href='/user/logout' class='btn btn-sm btn-warning'>ログアウト</a> &nbsp; &nbsp;
-              <a href='/user/myinfo'><img src='/img/icon_setting.png' style='height:30px;-webkit-filter: invert(100%);cursor:pointer;'/></a>
-            </form>
-          </div>
+        <?php if($_SESSION['userInfo']['user_email']!=''):?>
+            <div class="collapse navbar-collapse">
+              <ul class="navbar-nav mr-auto">
+              </ul>
+              <form class="form-inline my-2 my-md-0" style='color:#aaaaaa;font-size:10pt;'>
+                前回のログイン　<?php echo date("Y/m/d H:i",strtotime($_SESSION['userInfo']['past_login_date']))?>
+                &nbsp; <a href='/user/logout' class='btn btn-sm btn-warning'>ログアウト</a> &nbsp; &nbsp;
+                <a href='/user/myinfo'><img src='/img/icon_setting.png' style='height:30px;-webkit-filter: invert(100%);cursor:pointer;'/></a>
+              </form>
+            </div>
         <?php endif?>
+
       </div>
     </nav>
+    <!-- /.Navbar -->
   </header>
-
+  <!--/.Double navigation-->
   <?php if($_SESSION['userInfo']['user_email']!=''):?>
     <div class="">
       <div class="top-menu navbar navbar-expand-lg navbar-light bg-light" style='margin-top:60px;'>
@@ -147,96 +126,22 @@
       </div>
     </div>
   <?php endif?>
-  -->
-
-  <!-- 修正後： -->
-  <!--/.Double navigation-->
-  <?php if ($_SESSION["userInfo"]["user_email"] != ""): ?>
-    <div class="sidebar">
-      <button class="btn_logo" onclick="location.href='/'">
-        <img src="/img/hd_logo.png" height="43px" width="107px">
-        <p class="desc_ver">社内管理システム　<small>Ver 0.9</small></p>
-      </button>
-      <?php
-        $menu_id=["/notice", "/resources/employee", ["/attendance", "/vacation"], "/benefits", ["/system/consent", "/application/job", "/application/tax"], "/resources/depart", "/resources/project", "/master"];
-        $menu_name=["お知らせ管理", "人事・考課管理", "勤怠管理", "交通費・その他経費管理", "各種申請管理", "所属管理", "プロジェクト情報管理", "マスタ管理"];
-      ?>
-      
-      <?php foreach ($menu_id as $k => $v): ?>
-        <button class="btn_side <?php
-          if (!is_array($v)){
-            if (substr($_SERVER["REQUEST_URI"], 0 ,strlen($v)) == $v) {echo "active";}
-          } else {
-            foreach ($v as $v2){
-              if (substr($_SERVER["REQUEST_URI"], 0 ,strlen($v2)) == $v2) {echo "active";}
-            }
-          }
-          ?>" style="float:left !important;" onClick="location.href='<?php 
-            if (!is_array($v)){
-              echo $v;
-            } else {
-              echo $v[0]; 
-            }
-          ?>'"><?php echo $menu_name[$k]?>
-        </button>
-      <?php endforeach; ?>
-    </div>
-  <?php endif?>
-  
-  <!--Double navigation-->
-  <header>
-    <!-- Sidebar navigation -->
-    <nav class="navbar navbar-expand-sm">
-      <div class="container-fluid">
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExample07" aria-controls="navbarsExample07" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <?php if ($_SESSION["userInfo"]["user_email"] != ""): ?>
-          <a class="menu_header" style="margin-right: 16px;"><?= $_SESSION["userInfo"]["user_nickname"] ?> 様</a>
-          <a class="menu_header" style="margin-right: 24px;">前回のログイン：<?= date("Y/m/d H:i", strtotime($_SESSION["userInfo"]["past_login_date"])) ?></a>
-          <a class="menu_header" style="margin-right: 24px; font-weight: 500; opacity: 70%;" href="/user/logout"><img src="/img/ic.svg" style="margin-right: 4px;">ログアウト</a>
-          <a class="menu_header" style="margin-right: 16px; height: 100%;" href="/user/myinfo"><img src='/img/icon_setting.png' style="height:30px; cursor:pointer;"/></a>
-        <?php endif?>
-      </div>
-    </nav>
-    <!-- /.Navbar -->
-  </header>
-  <!-- ここまで -->
 
   <!--Main Layout-->
-  <main>
-    <div class="container-fluid">
-      <?php echo $this->content; ?>
-    </div>
-  </main>
-
-  <!-- footer変更
-    作成：林
-    修正：朴夏成
-    修正日：2024/01/31
-  -->
-  <!-- 修正前：
-  <footer>
-    <div class="">
-      <div class='text-muted text-center'>
-        <p style='background-color:#aaaaaa;color:white;font-size:11px;padding:7px;margin:0;margin-top:30px;'>
-          <a href='http://manage.gngservice.jp' style='color:#dddddd;' target='_blank'>G&GService Office Management System</a>
-          <br/>Copyright G&GService. All Right Reserved.Test
-        </p>
-      </div>
-    </div>
-  </footer>
-  -->
-  
-  <!-- 修正後： -->
-  <footer>
-    <p class="desc_footer">
-      <a style="color: #CED4DA; text-decoration: underline;" href="http://manage.gngservice.jp" target="_blank">G&GService Office Management System</a><br/>
-      Copyright G&GService. All Right Reserved.Test
-    </p>
-  </footer>
-  <!-- ここまで　-->
+    <main>
+        <div class="container-fluid">
+            <?php echo $this->content; ?>
+        </div>
+    </main>
+    <footer>
+        <div class="">
+            <div class='text-muted text-center'>
+                <p style='background-color:#aaaaaa;color:white;font-size:11px;padding:7px;margin:0;margin-top:30px;'>
+                    <a href='http://manage.gngservice.jp' style='color:#dddddd;' target='_blank'>G&GService Office Management System</a>
+                    <br/>Copyright G&GService. All Right Reserved.</p>
+            </div>
+        </div>
+    </footer>
 
 </body>
 
