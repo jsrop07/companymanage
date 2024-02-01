@@ -1,13 +1,37 @@
-<h4></h4>
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/notice.phtml';?>
-<h1>お知らせ一覧</h1>
+<style>
+.breadcrumb-item+.breadcrumb-item::before {
+    display: inline-block;
+    padding-right: 0.5rem;
+    color: #6c757d;
+    content: ">";
+    color: var(--gray01, #6C757D);
+    font-family: "Noto Sans JP";
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+
+}
+
+.border {
+    width: 100%;
+    height: 1px;
+    flex-shrink: 0;
+    margin-top: 8px;
+    padding: 0F
+}
+</style>
 <nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
+  <ol class="breadcrumb" style="background-color:transparent;">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
     <li class="breadcrumb-item">お知らせ</li>
     <li class="breadcrumb-item active"><a href='/resources/employee'>お知らせ一覧</a></li>
+    <div class="border"></div>
   </ol>
 </nav>
+<h1>お知らせ一覧</h1>
+
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
