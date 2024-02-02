@@ -358,23 +358,6 @@ class IndexController extends AbstractActionController
 
 
 
-
-    public function getAccessToken(){
-
-        require $_SERVER['DOCUMENT_ROOT']."/../google-api-php-client/vendor/autoload.php";
-
-        $client= new \Google_Client();
-        $client->setAuthConfig($_SERVER['DOCUMENT_ROOT'].'/../config/autoload/firebasekey.json');
-        $client->addScope('https://www.googleapis.com/auth/firebase.messaging');
-        $client->refreshTokenWithAssertion();
-        $token = $client->getAccessToken();
-        $result=$token['access_token'];
-                
-        return $result;
-
-}
-
-
     public function send_gcm_notify($params) {
 
 
@@ -438,8 +421,32 @@ class IndexController extends AbstractActionController
         $url = str_replace("{{FCM_PROJECT_ID}}",$config['push']['FCM_PROJECT_ID'],$config['push']['FCM_URL']);
 
         // echo "URL:".$url."\n";
+
+
+        if(is_file($_SERVER['DOCUMENT_ROOT'].'/../google-api-php-client/vendor/autoload.php')){
+            require $_SERVER['DOCUMENT_ROOT'].'/../google-api-php-client/vendor/autoload.php';
+            $filelocation = $_SERVER['DOCUMENT_ROOT'].'/../config/autoload/';
+        }else{
+            if(is_file($_SERVER['DOCUMENT_ROOT'].'/google-api-php-client/vendor/autoload.php')){
+                require $_SERVER['DOCUMENT_ROOT'].'/google-api-php-client/vendor/autoload.php';
+                $filelocation = $_SERVER['DOCUMENT_ROOT'].'/config/autoload/';
+            }else{
+                if(is_file('google-api-php-client/vendor/autoload.php')){
+                    require 'google-api-php-client/vendor/autoload.php';
+                    $filelocation = 'config/autoload/';
+                }            
+            }
+        }
+        $client= new \Google_Client();
+        $client->setAuthConfig($filelocation.'firebasekey.json');
+        $client->addScope('https://www.googleapis.com/auth/firebase.messaging');
+        $client->refreshTokenWithAssertion();
+        $token = $client->getAccessToken();
+        $google_api_token=$token['access_token'];
+
+
         $headers = array(
-            'Authorization: Bearer '.$this->getAccessToken(),
+            'Authorization: Bearer '.$google_api_token,
             'Content-Type: application/json'
         ); 
 
@@ -463,6 +470,9 @@ class IndexController extends AbstractActionController
 
         /* debug */ if($params['debug']==true){ echo "push-4<br/>"; }
 
+        if(isset($params['badge']['all'])){
+            $fields['notification']['badge'] = $params['badge']['all'];
+        }
         if(isset($params['badge']['notice'])){
             $fields['notification']['badge_notice']=$params['badge']['notice'];
         }
