@@ -469,6 +469,7 @@ class IndexController extends AbstractActionController
         if(isset($params['badge']['consent'])){
             $fields['notification']['badge_consent']=$params['badge']['consent'];
         }
+        $fields['data'] = $fields['message']['data'];
         $push_tbl->savePushData($fields);
 
         /* debug */ if($params['debug']==true){ echo "push-5<br/>"; }
