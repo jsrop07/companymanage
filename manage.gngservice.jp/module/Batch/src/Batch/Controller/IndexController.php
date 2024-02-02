@@ -361,10 +361,10 @@ class IndexController extends AbstractActionController
 
     public function getAccessToken(){
 
-        require "google-api-php-client/vendor/autoload.php";
+        require $_SERVER['DOCUMENT_ROOT']."/../google-api-php-client/vendor/autoload.php";
 
         $client= new \Google_Client();
-        $client->setAuthConfig('config/autoload/firebasekey.json');
+        $client->setAuthConfig($_SERVER['DOCUMENT_ROOT'].'/../config/autoload/firebasekey.json');
         $client->addScope('https://www.googleapis.com/auth/firebase.messaging');
         $client->refreshTokenWithAssertion();
         $token = $client->getAccessToken();
