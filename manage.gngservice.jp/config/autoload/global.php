@@ -55,6 +55,8 @@ return array(
         'push' => array(
                 'android_key'=>"AAAAb_UCDIQ:APA91bE9jeG8uCP7-nMsXo4nLNXFmGz8Pt5YPFUajuG7_19vjQTPHW9FZyoF9gB3x-VsNNuN3uEfVh86oYEeku26EZg6hDJjkH44_eAOJYBbuDtm6oAmxAEr1YxkF1zCke-IKlCL5ayQ",
                 'GCM_URL'=>'https://fcm.googleapis.com/fcm/send',
+                'FCM_URL'=>'https://fcm.googleapis.com/v1/projects/{{FCM_PROJECT_ID}}/messages:send',
+                'FCM_PROJECT_ID' => 'gngs-app-2020',
         ),
         'gngses'=>
                 array(

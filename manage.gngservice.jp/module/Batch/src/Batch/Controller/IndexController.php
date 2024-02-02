@@ -37,6 +37,8 @@ class IndexController extends AbstractActionController
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
         $config=\Custom\Session\UserFunc::getConfig();
 
+        set_time_limit(0);
+
         // PUSH
         // ~~様、お誕生日おめでとうございます！
         // 大変お疲れ様でした。これからも益々の
@@ -87,6 +89,8 @@ class IndexController extends AbstractActionController
         $push_tbl=$this->getServiceLocator()->get('Batch\Model\PushTable');
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
         $config=\Custom\Session\UserFunc::getConfig();
+
+        set_time_limit(0);
 
         // PUSH
         // ~~様、お誕生日おめでとうございます！
@@ -159,6 +163,8 @@ class IndexController extends AbstractActionController
         $push_tbl=$this->getServiceLocator()->get('Batch\Model\PushTable');
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
         $config=\Custom\Session\UserFunc::getConfig();
+
+        set_time_limit(0);
 
         $request = $this->getRequest();
         if (!$request instanceof ConsoleRequest){
@@ -244,6 +250,8 @@ class IndexController extends AbstractActionController
         $comtbl=$this->getServiceLocator()->get('CommonTable');
         $config=\Custom\Session\UserFunc::getConfig();
 
+        set_time_limit(0);
+
         $request = $this->getRequest();
         if (!$request instanceof ConsoleRequest){
             throw new \RuntimeException('You can only use this action from a console!');
@@ -288,6 +296,8 @@ class IndexController extends AbstractActionController
         if (!$request instanceof ConsoleRequest){
             throw new \RuntimeException('You can only use this action from a console!');
         }
+
+        set_time_limit(0);
 
         $list=$noticetbl->getNoticePushList();
         if(sizeof($list)>0){
@@ -349,9 +359,25 @@ class IndexController extends AbstractActionController
 
 
 
+    public function getAccessToken(){
+
+        require "google-api-php-client/vendor/autoload.php";
+
+        $client= new \Google_Client();
+        $client->setAuthConfig('config/autoload/firebasekey.json');
+        $client->addScope('https://www.googleapis.com/auth/firebase.messaging');
+        $client->refreshTokenWithAssertion();
+        $token = $client->getAccessToken();
+        $result=$token['access_token'];
+                
+        return $result;
+
+}
 
 
     public function send_gcm_notify($params) {
+
+
         /* debug */ if($params['debug']==true){ echo "push-1<br/>"; print_r($params); }
         $config=\Custom\Session\UserFunc::getConfig();
         /* debug */ if($params['debug']==true){ echo "push-1-2<br/>"; }
@@ -372,23 +398,26 @@ class IndexController extends AbstractActionController
         $params['body']=str_replace("\n"," ",str_replace("\r","",str_replace("  "," ",$params['body'])));
 
         $fields = array(
-                "registration_ids"=>[$params['token']],
-                "notification"=>[
-                    "alert" => $params['title'],
-                    "title" => $params['title'],
-                    "body" => $params['body'],
-                    "sound" => "default",
-                    "vibrate" => "true",
-                ],
-                "data"=>[
-                    "push_type" => $params['push_type'],
-                    "push_idx" => $params['push_idx'],
-                    "company_mail" => $params['company_mail'],
-                ],
-                "priorty"=>"high",
+            "message"=>[
+                    "token"=>$params['token'],
+                    "notification"=>[
+                        "title" => $params['title'],
+                        "body" => $params['body'],
+                    ],
+
+                    "data"=>[
+                        "push_type" => $params['push_type'],
+                        "push_idx" => $params['push_idx'],
+                        "company_mail" => $params['company_mail'],
+                        "priorty"=>"high",
+                    ],
+            ]
         );
         if(isset($params['badge']['all'])){
-            $fields['notification']['badge']=$params['badge']['all'];
+            $fields['message']['android']['priority']='HIGH';
+            $fields['message']['android']['notification']['notification_count']=$params['badge']['all'];
+            $fields['message']['apns']['payload']['aps']['notification_count']=$params['badge']['all'];
+            $fields['message']['apns']['payload']['aps']['badge']=$params['badge']['all'];
         }
 
         // echo "<pre>";print_r($fields);echo "</pre>";
@@ -400,13 +429,24 @@ class IndexController extends AbstractActionController
             'Content-Type: application/json'
         );
 
-//        echo "\n\nPUSHKEY: ".$push_key."\n";
-//        echo "AUTHKEY: ".$token."\n";
+       // echo "\n\nPUSHKEY: ".$push_key."\n";
+       // echo "AUTHKEY: ".$token."\n";
 
         /* debug */ if($params['debug']==true){ echo "push-3<br/>"; }
 
+
+        $url = str_replace("{{FCM_PROJECT_ID}}",$config['push']['FCM_PROJECT_ID'],$config['push']['FCM_URL']);
+
+        // echo "URL:".$url."\n";
+        $headers = array(
+            'Authorization: Bearer '.$this->getAccessToken(),
+            'Content-Type: application/json'
+        ); 
+
+        // print_r($headers);
+
         $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $config['push']['GCM_URL']);
+        curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -418,6 +458,7 @@ class IndexController extends AbstractActionController
             die('Problem occurred: ' . curl_error($ch));
         }
 
+        // print_r($result);;
         curl_close($ch);
 
         /* debug */ if($params['debug']==true){ echo "push-4<br/>"; }
@@ -434,7 +475,6 @@ class IndexController extends AbstractActionController
 
         return $result;
        // echo $result;
-       // exit;
     }
 
 

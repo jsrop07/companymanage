@@ -68,17 +68,15 @@ class NoticeTable {
     }
 
     public function setNoticePushResult($data,$result){
-        if($result->success=='1'){
-            $fres=(array) $result->results;
-            $rres=$fres[0]->message_id;
+        if($result->name!=''){
+            $rres=$result->name;
             $qry=$this->sql->update("notice_connect_info")->set(array("push_status"=>"y","push_send_failed_reason"=>$rres))->where("notice_no='".$data['notice_no']."' and employee_idx='".$data['employee_idx']."'");
 
         }else{
             if($data['token']==''){
                 $qry=$this->sql->update("notice_connect_info")->set(array("push_status"=>"f","push_send_failed_reason"=>'NoneToken'))->where("notice_no='".$data['notice_no']."' and employee_idx='".$data['employee_idx']."'");
             }else{
-                $fres=(array) $result->results;
-                $rres=$fres[0]->error;
+                $rres="[".$result->error->code."] ".$result->error->message." (".$result->error->status.")";
                 $qry=$this->sql->update("notice_connect_info")->set(array("push_status"=>"f","push_send_failed_reason"=>$rres))->where("notice_no='".$data['notice_no']."' and employee_idx='".$data['employee_idx']."'");
             }
         }
