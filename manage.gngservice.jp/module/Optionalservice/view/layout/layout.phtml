@@ -42,12 +42,90 @@
   <script type="text/javascript" src="/js/bootstrap.min.js"></script>
   <script type="text/javascript" src="/js/bootstrap.bundle.min.js"></script>
   <style type='text/css'>
-    .top-menu{padding:0;border-bottom:1px solid #aaaaaa;}
-    .top-menu .nav-item{min-width:100px;border-right:1px solid #aaaaaa;text-align:center;}
-    .top-menu .active,.top-menu .active a{background-color:#aaaaaa;color:white !important;}
+    .top-menu {
+        padding: 0;
+        border-bottom: 1px solid #aaaaaa;
+    }
+
+    .top-menu .nav-item {
+        min-width: 100px;
+        border-right: 1px solid #aaaaaa;
+        text-align: center;
+    }
+    .top-menu .active,
+    .top-menu .active a{background-color:#aaaaaa;color:white !important;}
   </style>
   <meta http-equiv="page-enter" content="blendtrans(duration=0.3)"/>
   <meta http-equiv="page-exit" content="blendtrans(duration=0.3)"/>
+<!-- style追加
+    作成：丁錫圓
+    作成日：2024/02/01
+    -->
+    <style type="text/css">
+    .breadcrumb-item+.breadcrumb-item::before {
+        display: inline-block;
+        padding-bottom: 5px;
+        content: ">";
+    }
+
+    .breadcrumb {
+        padding-top: 48px;
+        padding-left: 0px;
+        border-bottom: 1px solid #CED4DA;
+        background: transparent;
+    }
+
+    .list {
+        margin-top: 70px;
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 0 0 1px #CED4DA;
+        padding-left: 39px;
+        padding-right: 39px;
+
+    }
+
+    .table td,
+    .table th {
+        padding-top: 27px;
+        padding-bottom: 22px;
+    }
+    /* <!-- style追加
+    作成：丁錫圓
+    作成日：2024/02/06
+    --> */
+    .table.pushlog-style td,
+    .table.pushlog-style th {
+      padding: 0.5rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+    }
+
+    .table.depart-style td,
+    .table.depart-style th {
+      padding: 0.3rem;
+    }
+
+    .table {
+        font-size: 14px;
+        width: 100%;
+        color: #6C757D;
+        padding-top: 50px;
+        padding-bottom: 22px;
+        text-align: center;
+        border-radius: 6px;
+        border-style: hidden;
+        background: #FFF;
+    }
+
+    .top_search_box p {
+        padding-right: 10px;
+        float:
+    }
+    </style>
+
+    <!-- ここまで -->
+
 
   <!-- style追加
     作成：朴夏成
@@ -189,12 +267,12 @@
 <body class="hidden-sn mdb-skin">
   <script type="text/javascript">
     function showon() {
-      if(document.all.loadingdiv.style.visibility=="hidden") {
-        document.all.loadingdiv.style.visibility="visible";
+      if (document.all.loadingdiv.style.visibility == "hidden") {
+        document.all.loadingdiv.style.visibility = "visible";
         return false;
       }
-      if(document.all.loadingdiv.style.visibility=="visible") {
-        document.all.loadingdiv.style.visibility="hidden";
+      if (document.all.loadingdiv.style.visibility == "visible") {
+        document.all.loadingdiv.style.visibility = "hidden";
         return false;
       }
     }
@@ -294,7 +372,7 @@
     <?php
       $server_uri = $_SERVER["REQUEST_URI"];
     
-      $main_uri = ["/notice", ["/resources/employee", "/resources/koka"], ["/attendance", "/vacation"], "/benefits", ["/system/consent", "/application"], "/resources/depart", "/resources/project", "/master"];
+      $main_uri = ["/notice", ["/resources/employee", "/resources/koka"], ["/attendance", "/vacation"], "/benefits", ["/system/consent", "/applications"], "/resources/depart", "/resources/project", "/master"];
       $main_title = ["お知らせ管理", "人事・考課管理", "勤怠管理", "交通費・その他経費管理", "各種申請管理", "所属管理", "プロジェクト情報管理", "マスタ管理"];
       $active_index = count($main_uri); //point last index(system menu)
     ?>

@@ -1,6 +1,3 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/master.phtml';?>
-<h1>休日情報管理</h1>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -8,6 +5,8 @@
     <li class="breadcrumb-item active"><a href='/master/holidaytype'>休日情報管理</a></li>
   </ol>
 </nav>
+<h1>休日情報管理</h1>
+
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -38,9 +37,9 @@
     </select>
 </div>
 <p class='clearfix'></p>
-<div class='list'>
-    <table class='tbl-small-fonts table table-bordered table-hover table-sm'>
-        <tr class='thead-dark'>
+<div class='list' style='margin-top:24px;'>
+    <table class='tbl-small-fonts table table-hover table-sm'>
+        <tr class='thead'>
             <th class='text-right' style='width:50px;'>NO</th>
             <th class='text-center' style='width:200px;'>休暇コード</th>
             <th class='text-center' style='max-width:;'>休暇名</th>
@@ -78,10 +77,10 @@
             </tr>
         <?php endif; ?>
     </table>
-    <p class='text-right'>
+</div>
+<p class='text-center'>
         <a href='/master/holidaytypeedit?holiday_type=<?php echo $this->holiday_type?>' class='btn btn-warning'>休暇追加</a>
     </p> 
-</div>
 
 
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

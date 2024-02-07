@@ -1,9 +1,4 @@
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
-
-
-<h1 style='float:left;'>「<?php echo $this->data['employeename']?>」 様の源泉徴収票発行履歴</h1>
-<p class='clearfix'></p>
-
+<!-- <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?> -->
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -13,6 +8,9 @@
     <li class="breadcrumb-item">源泉徴収票発行履歴</li>
   </ol>
 </nav>
+<h1 style='float:left; margin-top:20px;'>「<?php echo $this->data['employeename']?>」 様の源泉徴収票発行履歴</h1>
+<p class='clearfix'></p>
+
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
