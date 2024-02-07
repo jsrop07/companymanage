@@ -1,6 +1,3 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/notice.phtml';?>
-<h1>お知らせ登録</h1>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -9,10 +6,12 @@
     <li class="breadcrumb-item active"><a href='/notice/view?notice_no=<?php echo $this->d['notice_no']?>'><?php echo $this->d['notice_title']?></a></li>
   </ol>
 </nav>
+<h1>お知らせ登録</h1>
+
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+    . tr th,. tr td{font-size:11pt;font-family:meiryo;}
     .red{color:red;}
 </style>
 
@@ -71,7 +70,7 @@
         <div class='form-group row'>
             <label class='col-sm-3'><span class='red'>■</span> 受信者</label>
             <div class='col-sm-9'>
-                <table class='table table-striped table-sm'>
+                <table class='table table-striped '>
                     <tr class='table-warning'>
                         <th>名前</th>
                         <th>プッシュ通知</th>
