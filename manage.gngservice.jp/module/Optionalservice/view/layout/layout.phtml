@@ -54,45 +54,36 @@
     作成日：2024/01/31
   -->
   <style type="text/css">
-    .btn_side, .btn_logo, .desc_ver {
+    .btn_logo, .desc_ver, .btn_setting, .btn_aside {
       margin: 0;
       border: 0;
       padding: 0;
     }
 
+
+    
     body {
       display: grid;
       grid-template-columns: 250px 1fr;
-      grid-template-rows: 60px 1fr 207px;
+      grid-template-rows: 70px 48px 1fr 207px;
     }
-    .sidebar {
-      min-height: 100vh;
-      padding: 0 16px;
-      grid-row: 1 / -1;
+    
+
+    
+    header {
+      z-index: 5;
+      grid-column: 1 / -1;
+      position: sticky;
+      top: 0;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       background: linear-gradient(111deg, #50D7C7 0%, #40ADF0 100%);
     }
-    .btn_side {
-      height: 52px;
-      margin-bottom: 4px;
-      border-radius: 6px;
-      padding: 16px;
+    .site_info {
       display: flex;
       align-items: center;
-      background: none;
-      text-align: left;
-      font-weight: 700;
-      color: white;
+      justify-content: center;
     }
-    .btn_side:hover {
-      background: #44B0DA;
-    }
-    .btn_side.active {
-      background: #44B0DA;
-      pointer-events: none;
-    }
-
     .btn_logo {
       margin: 24px 0;
       background: none;
@@ -100,70 +91,100 @@
     }
     .desc_ver {
       height: 19px;
-      margin: 2px;
+      margin-left: 24px;
       color: white;
       font-size: 14px;
       font-weight: 500;
     }
 
-    header {
-      z-index: 5;
-      position: sticky;
-      top: 0;
-      height: 100%;
-      border-bottom: 1px solid #CED4DA;
-      background-color: white;
-    }
-    .navbar {
-      height: 100%;
-    }
-    nav > .container-fluid {
-      padding: 0;
+    .header_menu {
       display: flex;
       align-items: center;
-      justify-content: right !important;
+      justify-content: center;
     }
     .menu_header {
       height: 20px;
-      color: #6C757D !important;
+      color: white !important;
       text-decoration: none;
       font-size: 14px;
     }
+    .btn_setting {
+      background: none;
+    }
+
+
+
+    body > nav {
+      grid-column: 1 / -1;
+      border-bottom: 1px solid #CED4DA;
+      padding: 0 8px;
+      display: flex;
+      flex-direction: row;
+    }
+    .btn_nav {
+      border: 0px;
+      padding: 16px 8px;
+      background: none;
+      color: #6C757D;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: normal;
+    }
+    .btn_nav:hover {
+      text-decoration: underline;
+    }
+    .btn_nav.active {
+      border-bottom: 3px solid #44B0DA;
+    }
+
+
+
+    aside {
+      min-height: calc(100vh - 118px);
+      border-right: 1px solid #CED4DA;
+      padding: 24px;
+      grid-row: 3 / -1;
+      display: flex;
+      flex-direction: column;
+    }
+    .btn_aside {
+      margin-bottom: 16px;
+      background: none;
+      color: #6C757D;
+      text-align: start;
+    }
+    .btn_aside:hover {
+      text-decoration: underline;
+    }
+    .btn_aside.active {
+      color: #44B0DA
+    }
+
+
 
     main {
       background: #F2FAF9;
     }
 
+
+
     footer {
-      display: flex;
       padding-top: 140px;
       padding-bottom: 32px;
+      display: flex;
       justify-content: center;
       align-items: end;
       background: #F2FAF9;
     }
     .desc_footer {
-      text-align: center;
-      font-size: 12px;
-      color: #CED4DA;
       margin-bottom: 6px;
+      text-align: center;
+      color: #CED4DA;
+      font-size: 12px;
     }
   </style>
   <!-- ここまで -->
 </head>
-
-
-<!-- body 構造変更
-  作成：林
-  修正：朴夏成
-  修正日：2024/01/31
--->
-<!-- 修正前：
-1. header, 2. sidebar, 3. main, 4. footer -->
-
-<!-- 修正後：
-1. sidebar, 2. header, 3. main, 4. footer -->
-<!-- ここまで -->
 
 <body class="hidden-sn mdb-skin">
   <script type="text/javascript">
@@ -242,65 +263,95 @@
                 ?>"><?php echo $menu_name[$i]?> </a>
             </li>
           <?php $i++; endforeach;?>
-        </ul>
+        </ul>x`
       </div>
     </div>
   <?php endif?>
   -->
 
   <!-- 修正後： -->
-  <!--/.Double navigation-->
   <?php if ($_SESSION["userInfo"]["user_email"] != ""): ?>
-    <div class="sidebar">
-      <button class="btn_logo" onclick="location.href='/'">
+
+  <header>
+    <div class="site_info">
+      <button class="btn_logo" style="margin-left: 39px"onclick="location.href='/'">
         <img src="/img/hd_logo 1.png" height="43px" width="107px">
-        <p class="desc_ver">社内管理システム　<small>Ver 0.9</small></p>
       </button>
+      <h class="desc_ver">社内管理システム <small>Ver 0.9</small></h>
+    </div>
+    
+    <div class="header_menu">
+      <?php if ($_SESSION["userInfo"]["user_email"] != ""): ?>
+        <a class="menu_header" style="margin-right: 16px;"><?= $_SESSION["userInfo"]["user_nickname"] ?> 様</a>
+        <a class="menu_header" style="margin-right: 24px;">前回のログイン：<?= date("Y/m/d H:i", strtotime($_SESSION["userInfo"]["past_login_date"])) ?></a>
+        <a class="menu_header" style="margin-right: 24px; font-weight: 500;" href="/user/logout"><img src="/img/ic.svg" style="margin-right: 4px; ">ログアウト</a>
+        <button class="btn_setting" style="margin-right: 32px;" href="/user/myinfo"><img src='/img/icon_setting.png' style="height:30px; cursor:pointer; -webkit-filter: invert(100%);"/></button>
+      <?php endif?>
+    </div>
+  </header>
+
+  <nav>
+    <?php
+      $server_uri = $_SERVER["REQUEST_URI"];
+    
+      $main_uri = ["/notice", ["/resources/employee", "/resources/koka"], ["/attendance", "/vacation"], "/benefits", ["/system/consent", "/application"], "/resources/depart", "/resources/project", "/master"];
+      $main_title = ["お知らせ管理", "人事・考課管理", "勤怠管理", "交通費・その他経費管理", "各種申請管理", "所属管理", "プロジェクト情報管理", "マスタ管理"];
+      $active_index = count($main_uri); //point last index(system menu)
+    ?>
+    
+    <?php foreach ($main_uri as $i => $value): $menu_active = false; ?>
       <?php
-        $menu_id=["/notice", "/resources/employee", ["/attendance", "/vacation"], "/benefits", ["/system/consent", "/application/job", "/application/tax"], "/resources/depart", "/resources/project", "/master"];
-        $menu_name=["お知らせ管理", "人事・考課管理", "勤怠管理", "交通費・その他経費管理", "各種申請管理", "所属管理", "プロジェクト情報管理", "マスタ管理"];
-      ?>
-      
-      <?php foreach ($menu_id as $k => $v): ?>
-        <button class="btn_side <?php
-          if (!is_array($v)){
-            if (substr($_SERVER["REQUEST_URI"], 0 ,strlen($v)) == $v) {echo "active";}
-          } else {
-            foreach ($v as $v2){
-              if (substr($_SERVER["REQUEST_URI"], 0 ,strlen($v2)) == $v2) {echo "active";}
+        if (is_array($value)) {
+          foreach ($value as $v) {
+            if (substr($server_uri, 0, strlen($v)) == $v) {
+              $menu_active = true;
+              $active_index = $i;
             }
           }
-          ?>" style="float:left !important;" onClick="location.href='<?php 
-            if (!is_array($v)){
-              echo $v;
-            } else {
-              echo $v[0]; 
-            }
-          ?>'"><?php echo $menu_name[$k]?>
+        }
+        elseif (substr($server_uri, 0 ,strlen($value)) == $value) {
+          $menu_active = true;
+          $active_index = $i;
+        }
+      ?>
+
+      <button class="btn_nav <?php echo $menu_active ? "active" : "" ?>" onclick="location.href='<?php echo is_array($value) ? $value[0] : $value; ?>'"><?= $main_title[$i] ?></button>
+    <?php endforeach; ?>
+  </nav>
+
+  <?php
+    $sub_uri = [[["/notice/list", "/notice/view"], ["/notice/register"]],
+                [["/resources/employee"], ["/resources/koka"]],
+                [["/attendance/log_daily", "/attendance/log_montly", "/attendance/log_yearly", "/attendance/log_member"], ["/vacation"]],
+                [["/benefits/commute"], ["/benefits/others"]],
+                [["/system/consent"], ["/application/job"], ["/application/tax"]],
+                [["/resources/depart"]],
+                [["/resources/project"]],
+                [["/master/position"], ["/master/skill"], ["/master/holidays"], ["/master/holidaytype"]],
+                [["/system/log"], ["/system/pushlog"]]];
+
+    $sub_title = [["お知らせ一覧", "お知らせ登録"],
+                  ["社員一覧", "考課管理"],
+                  ["出退勤管理", "休暇管理"],
+                  ["交通費", "その他経費管理"],
+                  ["承認管理", "在職証明書発行管理", "源泉徴収票発行管理"],
+                  ["所属管理"],
+                  ["プロジェクト情報管理"],
+                  ["職責管理", "スキル情報管理", "休日情報管理", "休暇情報管理"],
+                  ["システムログ", "プッシュログ"]];
+  ?>
+
+  <?php if (count($sub_uri[$active_index]) > 1 ): ?>
+    <aside>
+      <?php foreach ($sub_uri[$active_index] as $i => $uris): ?>
+        <button class="btn_aside <?php foreach ($uris as $uri) { echo strstr($server_uri, $uri) ? "active" : ""; } ?>" onclick="location.href='<?= $uris[0] ?>'">
+          <?= $sub_title[$active_index][$i] ?>
         </button>
       <?php endforeach; ?>
-    </div>
-  <?php endif?>
-  
-  <!--Double navigation-->
-  <header>
-    <!-- Sidebar navigation -->
-    <nav class="navbar navbar-expand-sm">
-      <div class="container-fluid">
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExample07" aria-controls="navbarsExample07" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+    </aside>
+  <?php endif; ?>
 
-        <?php if ($_SESSION["userInfo"]["user_email"] != ""): ?>
-          <a class="menu_header" style="margin-right: 16px;"><?= $_SESSION["userInfo"]["user_nickname"] ?> 様</a>
-          <a class="menu_header" style="margin-right: 24px;">前回のログイン：<?= date("Y/m/d H:i", strtotime($_SESSION["userInfo"]["past_login_date"])) ?></a>
-          <a class="menu_header" style="margin-right: 24px; font-weight: 500; opacity: 70%;" href="/user/logout"><img src="/img/ic.svg" style="margin-right: 4px;">ログアウト</a>
-          <a class="menu_header" style="margin-right: 16px; height: 100%;" href="/user/myinfo"><img src='/img/icon_setting.png' style="height:30px; cursor:pointer;"/></a>
-        <?php endif?>
-      </div>
-    </nav>
-    <!-- /.Navbar -->
-  </header>
+  <?php endif; ?>
   <!-- ここまで -->
 
   <!--Main Layout-->
@@ -335,8 +386,19 @@
       Copyright G&GService. All Right Reserved.Test
     </p>
   </footer>
-  <!-- ここまで　-->
 
+  
+
+  <?php if (count($sub_uri[$active_index]) < 2 ): ?>
+    <script type="text/javascript">
+      const main = document.body.getElementsByTagName("main");
+      main[0].style.gridColumn  = "1 / -1";
+      
+      const footer = document.body.getElementsByTagName("footer");
+      footer[0].style.gridColumn  = "1 / -1";
+    </script>
+  <?php endif; ?>
+  <!-- ここまで　-->
 </body>
 
 </html>
