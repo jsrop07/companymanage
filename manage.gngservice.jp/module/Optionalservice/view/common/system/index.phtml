@@ -1,28 +1,20 @@
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/toppage.phtml';?>
-<style>
+<!-- <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/toppage.phtml';?> -->
 
-
-.border {
-    width: 100%;
-    height: 1px;
-    flex-shrink: 0;
-    margin-top: 8px;
-    padding: 0F
-}
-</style>
 <nav aria-label="breadcrumb">
-    <ol class="breadcrumb" style="background-color:transparent;">
+    <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="/">ホーム</a></li>
-        <li class="breadcrumb-item active">システムログ</li><br>
-        <div class="border"></div>
+        <li class="breadcrumb-item active">システムログ</li>
     </ol>
 </nav>
-<h1>システムログ一覧</h1>
+<!-- style追加
+    作成：丁錫圓
+    作成日：2024/02/05
+    -->
+<h1 style="margin-top:16px; padding-bottom:40px;">システムログ一覧</h1>
 
-
-
-<div class='top_search_box form-group'>
-    <div class='search-left'>
+<div class='top_search_box form-group' style="padding-left:10px;">
+    <div class='search-right'>
+        <!--　ここまで　-->
         <p>範囲
             <select class='form-control form-control-sm' id='type' style='width:auto;display:inline-block;'
                 onchange='cng_properties();return false;'>
@@ -47,26 +39,31 @@
     </div>
     <div class='search-right'>
         <input type='text' class='form-control form-control-sm' id='keyword' value='<?php echo $this->q['keyword']?>'
-            style='width:auto;display:inline-block;' placeholder='ユーザ、内容' />
-        <input type='image' style='height:25px;vertical-align:middle;' src='/img/icon_search.png' alt='Search'
-            onclick='cng_properties();return false;' />
+            style='width:auto; display:inline-block; background-image:url("/img/icon_search.png"); background-size: 15px; background-repeat:no-repeat; background-position:5px center; '
+            onFocus="this.style.backgroundImage='url(none)';" placeholder='' />
+
         <p class='clearfix'></p>
     </div>
     <p class='clearfix'></p>
 </div>
-
-
+<!-- style追加
+    作成：丁錫圓
+    作成日：2024/02/01
+    -->
 <div class='list'>
-    <table class='table table-bordered table-hover table-sm'>
-        <tr class='thead-dark'>
+    <table class='table  table-hover' style="max-width:100%">
+        <tr class='thead'>
+            <th>No</th>
             <th style='width:190px;'>日時</th>
             <th style='max-width:120px;'>レベル</th>
             <th style='max-width:170px;'>ユーザ</th>
             <th>ログ内容</th>
         </tr>
         <?php if(sizeof($this->loglist)>0):
+         $count=1;
 			foreach($this->loglist as $l):?>
         <tr>
+            <td><?php echo $count++; ?></td>
             <td><?php echo date("Y/m/d H:i:s",strtotime($l['record_update_date']))?></td>
             <td><?php echo $this->range[$l['log_level']];?></td>
             <td><?php echo $l['employee_name_kanji_1']." ".$l['employee_name_kanji_2']?></td>
@@ -76,6 +73,7 @@
 		endif; ?>
     </table>
 </div>
+<!-- ここめで -->
 
 <div class='text-center'>
     <?php

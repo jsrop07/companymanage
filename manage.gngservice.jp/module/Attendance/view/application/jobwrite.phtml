@@ -1,8 +1,4 @@
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
-
-
-<h1 style='float:left;'>「<?php echo $this->data['employeename']?>」 様の在職証明書発行（<?php echo $this->data['wdate']?>）</h1>
-<p class='clearfix'></p>
+<!-- <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?> -->
 
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
@@ -13,6 +9,8 @@
     <li class="breadcrumb-item"><?php echo $this->data['wdate']?></li>
   </ol>
 </nav>
+<h1 style='float:left; margin-top:20px;'>「<?php echo $this->data['employeename']?>」 様の在職証明書発行（<?php echo $this->data['wdate']?>）</h1>
+<p class='clearfix'></p>
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
