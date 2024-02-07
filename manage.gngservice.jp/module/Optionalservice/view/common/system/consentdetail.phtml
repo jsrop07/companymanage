@@ -1,5 +1,4 @@
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
-<h1>承認一覧</h1>
+<!-- <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?> -->
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -8,6 +7,8 @@
     <li class="breadcrumb-item active">承認詳細</li>
   </ol>
 </nav>
+<h1>承認一覧</h1>
+
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -17,7 +18,7 @@
 
 <input type='hidden' id='consent_idx' value='<?php echo $this->consent_idx?>'/>
 
-<div class='card'>
+<div class='card' style="margin-top:40px;">
 	<div class='card-header'>承認情報</div>
 	<div class='card-body'>
 		<dl class="row">

@@ -10,7 +10,15 @@ body,h1,h2,h3,h4,h5,div,p,span,td,th,li,ul{
 h1{font-size:15pt !important;}
 
 .top_search_box{}
+/* style追加
+作成：丁錫圓
+作成日：2024/02/05
+修正前
 .top_search_box p{float:left;padding-right:20px;}
+*/
+/* 修正後 */
+.top_search_box p{float:left;}
+/* ここまで */
 .top_search_box .search-left{float:left;}
 .top_search_box .search-right{float:right;}
 

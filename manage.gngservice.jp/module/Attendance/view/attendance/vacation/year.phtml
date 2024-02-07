@@ -1,15 +1,8 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/attendance.phtml';?>
+<!-- <h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/attendance.phtml';?> -->
 <?php
 $yobi = array("日","月","火","水","木","金","土");
 ?>
-
-<div>
-	<h1 style='float:left;'>休暇一覧（月）</h1>
-	<div style='float:right;margin-bottom:5px;'>
-	</div>
-	<p class='clearfix'></p>
-</div>
 
 <link rel="stylesheet" type="text/css" href="/css/datetimepicker.css"/>
 <script src="/js/datetimepicker.js"></script>
@@ -24,6 +17,14 @@ $yobi = array("日","月","火","水","木","金","土");
     <li class="breadcrumb-item active"><a href='/vacation/year'>休暇一覧（年）</a></li>
   </ol>
 </nav>
+
+<div style="margin-bottom:40px;">
+	<h1 style='float:left;'>休暇一覧（月）</h1>
+	<div style='float:right;margin-bottom:5px;'>
+	</div>
+	<p class='clearfix'></p>
+</div>
+
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -72,9 +73,9 @@ $yobi = array("日","月","火","水","木","金","土");
 </div>
 
 
-<div class='list' style='margin-top:10px;'>
+<div class='list' style='margin-top:24px;'>
 	<table class='table table-hover table-sm'>
-		<tr class='thead-dark'>
+		<tr class='thead'>
 			<th class='text-center' style='max-width:;'>NO</th>
 			<th class='text-center' style='max-width:;'>日付</th>
 			<th class='text-center' style='max-width:;'>名前</th>

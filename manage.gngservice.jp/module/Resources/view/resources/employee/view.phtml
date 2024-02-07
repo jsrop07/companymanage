@@ -1,7 +1,4 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/resources.phtml';?>
-<h1><?php echo $this->data['data1']['employee_name_kanji_1']?> <?php echo $this->data['data1']['employee_name_kanji_2']?>（<?php echo $this->data['data1']['employee_name_kana_1']?> <?php echo $this->data['data1']['employee_name_kana_2']?>）
-</h1>
+
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -10,6 +7,8 @@
     <li class="breadcrumb-item active"><a href='/resources/employeeview?idx=<?php echo $this->data['data1']['employee_idx']?>'><?php echo $this->data['data1']['employee_name_kanji_1']?> <?php echo $this->data['data1']['employee_name_kanji_2']?></a></li>
   </ol>
 </nav>
+<h1><?php echo $this->data['data1']['employee_name_kanji_1']?> <?php echo $this->data['data1']['employee_name_kanji_2']?>（<?php echo $this->data['data1']['employee_name_kana_1']?> <?php echo $this->data['data1']['employee_name_kana_2']?>）
+</h1>
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -23,7 +22,7 @@
 
 </script>
 
-<form style='padding-top:0;padding-bottom:0;' method='post' enctype='multipart/form-data' action='/resources/employeewrite_2step' id='employee_form' onsubmit=''>
+<form style='margin-top:40px;padding-top:0;padding-bottom:0;' method='post' enctype='multipart/form-data' action='/resources/employeewrite_2step' id='employee_form' onsubmit=''>
 	<input type='hidden' name='employee_idx' value='<?php echo $this->data['data1']['employee_idx']?>'/>
 	<input type='hidden' name='employee_type' value=''/>
 	<input type='hidden' name='work_status' value=''/>
@@ -33,7 +32,7 @@
 		<?php else:?>
 			<img src='/img/user_profile.png' style='width:100%;'/>
 		<?php endif?>
-		<div style='text-align:center'><button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button></div>
+		<div style='text-align:center; padding-top:16px; padding-bottom:16px;'><button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button></div>
 	</div>
 <div class='card employee_insert' style='float:right;width:81%;'>
 	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>

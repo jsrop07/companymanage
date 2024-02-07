@@ -1,10 +1,22 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/attendance.phtml';?>
+<!-- <h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/attendance.phtml';?> -->
 <?php
 $yobi = array("日","月","火","水","木","金","土");
 ?>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
+    <li class="breadcrumb-item"><a href='/attendance'>出退勤管理</a></li>
+    <li class="breadcrumb-item active"><a href='/attendance/log_daily'>出退勤一覧（日）</a></li>
+  </ol>
+</nav>
+<!-- style追加
+    作成：丁錫圓
+    作成日：2024/02/06
+    --> 
 
-<div>
+<div style="margin-bottom:40px;">
 	<h1 style='float:left;'>出退勤一覧</h1>
 	<div style='float:right;margin-bottom:5px;'>
 		<input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;' placeholder='名前、プロジェクト' onkeydown='check_enter(event);' value='<?php echo $this->search_key?>'/>
@@ -18,14 +30,6 @@ $yobi = array("日","月","火","水","木","金","土");
 <input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);'/>
 <input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>'/>
 
-<nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
-    <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
-    <li class="breadcrumb-item"><a href='/attendance'>出退勤管理</a></li>
-    <li class="breadcrumb-item active"><a href='/attendance/log_daily'>出退勤一覧（日）</a></li>
-  </ol>
-</nav>
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -75,9 +79,9 @@ $yobi = array("日","月","火","水","木","金","土");
 </div>
 
 
-<div class='list' style='margin-top:10px;'>
-	<table class='table table-hover table-sm'>
-		<tr class='thead-dark'>
+<div class='list' style='margin-top:24px;'>
+    <table class='table table-hover' style="max-width:100%">
+        <tr class='thead'>
 			<th class='text-right' style='max-width:;'>NO</th>
 			<th class='text-center' style='max-width:;'>名前</th>
 			<th class='text-center' style='max-width:;'>プロジェクト</th>

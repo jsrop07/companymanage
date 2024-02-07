@@ -1,6 +1,4 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/master.phtml';?>
-<h1>スキル情報管理</h1>
+
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -14,6 +12,8 @@
     </li>
   </ol>
 </nav>
+<h1>スキル情報管理</h1>
+
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -49,13 +49,13 @@ function types_codechange(ids){
 }
 </script>
 
-<div class='list'>
+<div class='list' style="margin-top:40px;">
     <form method='post' action='' onsubmit='chk_forms(this);return false;'>
         <?php if($this->data['skill_code']!=''):?>
             <input type='hidden' name='actions' value='edit'/>
             <input type='hidden' name='origin_skill_type' value='<?php echo $this->data['skill_type']?>'/>
         <?php endif?>
-        <table class='tbl-small-fonts table table-bordered table-hover table-sm'>
+        <table class='tbl-small-fonts table table-hover table-sm'>
             <tr>
                 <th style='width:150px;'><p class='col-form-label'>スキルコード</p></th>
                 <td><input type='text' id='skill_code' name='skill_code' <?php if($this->data['skill_code']!=''){ echo " readonly='readonly'";}?> class='form-control' value='<?php echo $this->data['skill_code']?>'/></td>
@@ -86,13 +86,13 @@ function types_codechange(ids){
                 </tr>
             <?php endif?>
         </table>
-        <p class='text-center'>
+    </form>
+</div>
+<p class='text-center'>
             <button class='btn btn-warning'><?php if($this->data['skill_code']!=''):?>修正<?php else:?>登録<?php endif?></button>
             <?php if($this->data['skill_code']!=''):?><button onclick='delete_this("<?php echo $this->data['skill_code']?>");return false;' class='btn btn-danger'>削除</button><?php endif?>
             <button class='btn btn-secondary' onclick='location.href="/master/skill?skill_type=<?php echo $this->skill_type?>";return false;'>戻る</button>
         </p>
-    </form>
-</div>
 <?php if($this->data['skill_code']==''):?><script type='text/javascript'>types_codechange(document.getElementById("skill_type"));</script><?php endif?>
 
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
