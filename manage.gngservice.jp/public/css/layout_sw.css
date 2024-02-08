@@ -60,3 +60,46 @@
 .container-fluid{
     padding: 0 64px;
 }
+/* <!-- style追加
+作成：丁錫圓
+作成日：2024/02/08
+--> */
+.card{
+    border: none;
+}
+.card-header {
+    padding: 0;
+    padding-bottom: 18px;
+    background-color: white;
+    border-bottom: 1px solid rgba(0,0,0,.125);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-bottom: 16px;
+}
+.card-body{
+    padding:0px;
+    padding-left: 39px;
+}
+.row {
+    padding:0;
+    margin: 0;
+    margin-top:16px;
+}
+label{
+    margin-bottom:1rem;
+}
+input{
+    margin-top:-8px;
+}
+textarea{
+    margin-bottom: 17px;
+}
+.maincontent{
+    padding:40px;
+    background-color: white;
+    border: 1px solid rgba(0,0,0,.125);
+    margin-top:32px;
+    border-radius: 6px;
+}
