@@ -29,8 +29,8 @@
     border-bottom: 1px dotted #aaaaaa;
 }
 
-.tbl-small-fonts tr th,
-.tbl-small-fonts tr td {
+. tr th,
+. tr td {
     font-size: 11pt;
     font-family: meiryo;
 }
@@ -133,18 +133,18 @@ h2 {
     作成日：2024/02/07
     -->
 <div class='list' style='margin-top:24px; '>
-    <table class=' table table-hover'>
+    <table class=' table '>
         <tr class='thead'>
-            <th class='text-center' style='width:1%'>NO</th>
-            <th class='text-center' style='max-width:;'>登録者</th>
-            <th class='text-center' style='max-width:;'>領収書イメージ</th>
-            <th class='text-center' style='max-width:;'>使用日</th>
-            <th class='text-center' style='max-width:;'>区分</th>
-            <th class='text-center' style='max-width:;'>金額</th>
-            <th class='text-center' style='max-width:;'>備考</th>
-            <th class='text-center' style='width:4%'>履歴</th>
-            <th class='text-center' style='max-width:;'>ステータス</th>
-            <th class='text-center' style='max-width:;'></th>
+            <th class='text-center' style='min-width:10px;'>NO</th>
+            <th class='text-center' style='min-width:100px'>登録者</th>
+            <th class='text-center' style='min-width:150px;'>領収書イメージ</th>
+            <th class='text-center' style='min-width:120px'>使用日</th>
+            <th class='text-center' style='min-width:100px;'>区分</th>
+            <th class='text-center' style='min-width'>金額</th>
+            <th class='text-center' style='min-width'>備考</th>
+            <th class='text-center' style='min-width:100px'>履歴</th>
+            <th class='text-center' style='min-width'>ステータス</th>
+            <th class='text-center' style='min-width:80px;'></th>
         </tr>
         <?php $aii=1; 
         if(sizeof($this->list)>0):
@@ -420,7 +420,7 @@ function viewHistory(idx) {
                     </div>
 
                 </div>
-                <table id='history_table' class='table table-hover table-bordered table-sm"'>
+                <table id='history_table' class='table  table-bordered "'>
                 </table>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">閉じる</button>

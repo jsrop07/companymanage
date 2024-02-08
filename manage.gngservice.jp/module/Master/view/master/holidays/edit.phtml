@@ -16,7 +16,7 @@
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+    . tr th,. tr td{font-size:11pt;font-family:meiryo;}
 </style>
 <script type='text/javascript'>
 function chk_forms(f){
@@ -50,7 +50,7 @@ function types_codechange(ids){
             <input type='hidden' name='actions' value='edit'/>
             <input type='hidden' name='origin_holiday_date' value='<?php echo $this->data['holiday_date']?>'/>
         <?php endif?>
-        <table class='tbl-small-fonts table table-hover table-sm'>
+        <table class=' table  '>
             <tr>
                 <th style='width:150px;'><p class='col-form-label'>月日</p></th>
                 <td><input type='text' id='holiday_date' name='holiday_date' <?php if($this->data['holiday_date']!=''){ echo " readonly='readonly'";}?> class='form-control' value='<?php echo $this->data['holiday_date']?>' placeholder='2020-01-01'/></td>

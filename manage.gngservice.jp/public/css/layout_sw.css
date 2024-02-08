@@ -1,0 +1,62 @@
+
+.breadcrumb-item+.breadcrumb-item::before {
+    display: inline-block;
+    padding-bottom: 5px;
+    content: ">";
+}
+
+.breadcrumb {
+    padding-top: 48px;
+    padding-left: 0px;
+    border-bottom: 1px solid #CED4DA;
+    background: transparent;
+}
+
+.list {
+    margin-top: 70px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 0 0 1px #CED4DA;
+    padding: 0 18px;
+
+}
+
+.table td,
+.table th {
+    height:15px;
+    vertical-align: middle;
+}
+/* <!-- style追加
+作成：丁錫圓
+作成日：2024/02/06
+--> */
+.table.pushlog-style td,
+.table.pushlog-style th {
+  height: 20px;
+  padding: 0;
+}
+
+.table.depart-style td,
+.table.depart-style th {
+  padding: 0.3rem;
+}
+
+.table {
+    font-size: 14px;
+    width: 100%;
+    color: #6C757D;
+    padding-top: 50px;
+    padding-bottom: 22px;
+    text-align: center;
+    border-radius: 6px;
+    border-style: hidden;
+    background: #FFF;
+}
+
+.top_search_box p {
+    padding-right: 10px;
+}
+
+.container-fluid{
+    padding: 0 64px;
+}
