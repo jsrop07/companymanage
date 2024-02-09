@@ -1,15 +1,6 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/attendance.phtml';?>
 <?php
 $yobi = array("日","月","火","水","木","金","土");
 ?>
-<div>
-	<h1 style='float:left;'><?php echo $this->attendancelist['worker_name']?></h1>
-	<div style='float:right;margin-bottom:5px;'>
-	</div>
-	<p class='clearfix'></p>
-</div>
-
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -19,6 +10,13 @@ $yobi = array("日","月","火","水","木","金","土");
     <li class="breadcrumb-item active"><a href='/attendance/log_member?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo $this->dates?>'><?php echo $this->attendancelist['worker_name']?></a></li>
   </ol>
 </nav>
+<div>
+	<h1 style='float:left;'><?php echo $this->attendancelist['worker_name']?></h1>
+	<div style='float:right;margin-bottom:5px;'>
+	</div>
+	<p class='clearfix'></p>
+</div>
+
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -56,9 +54,9 @@ $yobi = array("日","月","火","水","木","金","土");
 </div>
 
 
-<div class='list' style='margin-top:10px;'>
+<div class='list' style='margin-top:40px;'>
 	<table class='table  '>
-		<tr class='thead-dark'>
+		<tr class='thead'>
 			<th class='text-center' style='max-width:50px;'>日付</th>
 			<th class='text-center' style='max-width:;'>勤務時間</th>
 			<th class='text-center' colspan='2' style='max-width:;'>実時間</th>
@@ -87,7 +85,7 @@ $yobi = array("日","月","火","水","木","金","土");
 			</tr>
 		<?php endif; ?>
 		<tr>
-			<td colspan='9' style='background-color:#444444;color:white;'>
+			<td colspan='9'>
 				     勤務時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['working_fulltime'])['kanji']?>
 				   　実時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['working_realtime'])['kanji']?>
 				   　遅刻：<?php echo $this->attendancelist['working_late']?>回
