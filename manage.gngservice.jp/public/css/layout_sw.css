@@ -90,9 +90,7 @@
 label{
     margin-bottom:1rem;
 }
-input{
-    margin-top:-8px;
-}
+
 textarea{
     margin-bottom: 17px;
 }
@@ -102,4 +100,16 @@ textarea{
     border: 1px solid rgba(0,0,0,.125);
     margin-top:32px;
     border-radius: 6px;
+}
+/* <!-- style追加
+作成：丁錫圓
+作成日：2024/02/09
+--> */
+.memberImage{
+    height:305px;
+    overflow:hidden;
+    margin:0 auto;
+}
+.card-footer{
+    border-radius:6px !important;
 }
