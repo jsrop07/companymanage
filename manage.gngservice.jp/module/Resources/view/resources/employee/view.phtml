@@ -25,7 +25,10 @@
 <script type='text/javascript'>
 
 </script>
-
+<!-- style追加
+	作成：丁錫圓
+	作成日：2024/02/09
+	--> 
 <form style='margin-top:40px;padding-top:0;padding-bottom:0;' method='post' enctype='multipart/form-data' action='/resources/employeewrite_2step' id='employee_form' onsubmit=''>
 	<input type='hidden' name='employee_idx' value='<?php echo $this->data['data1']['employee_idx']?>'/>
 	<input type='hidden' name='employee_type' value=''/>
@@ -38,12 +41,19 @@
 		<?php endif?>
 		<div style='text-align:center; padding-top:16px; padding-bottom:16px;'><button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button></div>
 	</div>
-<div class="maincontent" style='float:right;width:81%; padding:0; margin:0'>
+<div class="maincontent" style='float:right;width:81%; padding:40px; margin:0'>
 	<div class='card employee_insert' style='float:right;width:81%;'>
 </div>
-	<div class='card-body' style='padding:40px;'>
+<!-- style追加
+	作成：丁錫圓
+	作成日：2024/02/09
+	--> 
+	<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">社員情報</div>
+		<!-- ここまで -->
+	<div class='card-body'>
 		<?php if($this->data['data1']['employee_type']!='4'):?>
-			<div class='form-group row'>
+			<div class='form-group row' style='margin-top:40px;'>
+	
 				<label class='col-sm-3'>社員番号</label>
 				<div class='col-sm-9'>
 					<?php if($this->data['data1']['employee_no']!=''):?>
@@ -491,10 +501,11 @@
 
 
 <?php if($this->data['data2']['employee_memo']!=''):?>
+<div class='maincontent'>
 	<div class='card employee_insert' style='margin-top:10px;'>
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">メモ</div>
 		<div class='card-body'>
-			<div class='form-group' style='border-bottom:0;'>
+			<div class='form-group' style='border-bottom:0'>
 				<?php if($this->data['data2']['employee_memo']!=''):?>
 					<?php echo $this->data['data2']['employee_memo']?>
 				<?php else:?>
@@ -503,6 +514,7 @@
 			</div>
 		</div>
 	</div>
+</div>
 <?php endif?>
 
 <!-- 

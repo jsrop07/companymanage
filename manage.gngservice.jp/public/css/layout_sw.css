@@ -88,7 +88,7 @@
     margin-top:16px;
 }
 label{
-    margin-bottom:1rem;
+    margin-bottom:0;
 }
 
 textarea{
@@ -106,7 +106,7 @@ textarea{
 作成日：2024/02/09
 --> */
 .memberImage{
-    height:305px;
+    height:330px;
     overflow:hidden;
     margin:0 auto;
 }
