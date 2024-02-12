@@ -209,17 +209,21 @@ dl.emegra {
   row-gap: 16px;
   padding-left: 40px;
 }
-dl.emegra > dt {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 23px;
-}
+dl.emegra > dt,
 dl.emegra > dd {
+  display: flex;
+  gap: 8px;
   font-size: 16px;
   font-weight: 400;
-  line-height: 23px;
+}
+dl.emegra > dt {
+  font-weight: 700;
+}
+dl.emegra > dd.expand {
+  flex-direction: column;
 }
 dl.emegra > dd > textarea {
+  height: 150px;
   line-height: 25px;
 }
 
