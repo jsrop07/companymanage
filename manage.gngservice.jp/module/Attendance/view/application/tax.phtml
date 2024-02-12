@@ -1,12 +1,4 @@
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
-
-
-<h1 style='float:left;'>源泉徴収票発行管理</h1>
-<div style='float:right;margin-bottom:5px;'>
-	<input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;' placeholder='氏名' onkeydown='check_enter(event);' value='<?php echo $this->employee_search?>'/>
-	<a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25" title=""/></a>
-</div>
-<p class='clearfix'></p>
+<!-- <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?> -->
 
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
@@ -15,10 +7,16 @@
     <li class="breadcrumb-item"><a href='/application/tax'>源泉徴収票発行管理</a></li>
   </ol>
 </nav>
+<h1 style='float:left;'>源泉徴収票発行管理</h1>
+<div style='float:right;margin-bottom:5px;'>
+	<input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;' placeholder='氏名' onkeydown='check_enter(event);' value='<?php echo $this->employee_search?>'/>
+	<a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25" title=""/></a>
+</div>
+<p class='clearfix'></p>
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+    . tr th,. tr td{font-size:11pt;font-family:meiryo;}
     h2{font-size:14pt;margin-top:10px;}
 </style>
 
@@ -96,9 +94,9 @@ var employee_idx='<?php echo $this->employee_idx?>';
 
 
 
-<div class='list'>
-    <table class='tbl-small-fonts table table-bordered table-hover table-sm'>
-        <tr class='thead-dark'>
+<div class='list' style='margin-top:24px;'>
+    <table class=' table  '>
+        <tr class='thead'>
             <th class='text-right' style='max-width:;'>NO</th>
             <th class='text-center' style='max-width:;'>登録者</th>
             <th class='text-center' style='max-width:;'>登録日</th>
@@ -144,8 +142,14 @@ var employee_idx='<?php echo $this->employee_idx?>';
 				<a href='#none' id='parh_employee_idx_none' onclick='change_sort(this,"");' class='btn btn-secondary'>全員に戻る</a>
 			<?php endif?>
 		</div>
+	</div>
+</div>
 
-		<div class='text-center'>
+<!-- style追加
+    作成：丁錫圓
+    作成日：2024/02/07
+    -->
+<div class='text-center'>
 			<?php
 			echo $this->paginationControl(
 				$this->list,
@@ -155,10 +159,7 @@ var employee_idx='<?php echo $this->employee_idx?>';
 			);
 			?>
 		</div>
-	</div>
-
-
-</div>
+<!-- ここまで -->
 
 <script type='text/javascript'>
 	function statuschange(idx,status,date,comment){
@@ -333,7 +334,7 @@ var employee_idx='<?php echo $this->employee_idx?>';
       	</div>
 
       </div>
-      <table id='history_table' class='table table-hover table-bordered table-sm"'>
+      <table id='history_table' class='table  table-bordered "'>
       </table>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">閉じる</button>

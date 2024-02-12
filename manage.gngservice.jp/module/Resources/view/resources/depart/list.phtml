@@ -1,6 +1,5 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/depart.phtml';?>
-<h1>所属一覧</h1>
+<!-- <h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/depart.phtml';?> -->
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -8,10 +7,12 @@
     <li class="breadcrumb-item active"><a href='/resources/depart'>所属一覧</a></li>
   </ol>
 </nav>
+<h1>所属一覧</h1>
+
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-	.tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+	. tr th,. tr td{font-size:11pt;font-family:meiryo;}
 	.table tr td{padding-left:10px;}
 </style>
 
@@ -44,8 +45,8 @@
 	}
 </script>
 
-<div class='list'>
-	<table class='tbl-small-fonts table table-bordered table-sm'>
+<div class='' style='margin-top:40px;'>
+	<table class=' table  depart-style'>
 		<?php $aii=1; 
 		if(sizeof($this->data)>0):
 			foreach($this->data as $l):
@@ -146,25 +147,13 @@
 			</tr>
 		<?php endif; ?>
 	</table>
+</div>
 	<div class='text-center'>
 		<a href='/resources/departedit' class='btn btn-danger'>所属編集</a>
 	</div>
-</div>
 
 <div class='text-center'>
 	<?php
 	?>
 </div>
 
-
-
-
-
-
-
-
-
-
-
-
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

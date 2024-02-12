@@ -1,6 +1,6 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/benefits.phtml';?>
-<h1>交通費</h1>
+<!-- <h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/benefits.phtml';?> -->
+
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -8,10 +8,11 @@
     <li class="breadcrumb-item active"><a href='/benefits/commute'>交通費</a></li>
   </ol>
 </nav>
+<h1 style='margin-bottom:40px;'>交通費</h1>
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+    . tr th,. tr td{font-size:11pt;font-family:meiryo;}
 </style>
 
 
@@ -50,10 +51,10 @@
 
 
 
-<div class='list'>
-    <table class='tbl-small-fonts table table-bordered table-hover table-sm'>
-        <tr class='thead-dark'>
-            <th class='text-right' style='max-width:;'>NO</th>
+<div class='list' style='margin-top:24px;'>
+    <table class='table  '>
+        <tr class='thead'>
+            <th class='text-center' style='max-width:;'>NO</th>
             <th class='text-center' style='max-width:;'>名前</th>
             <th class='text-center' style='max-width:;'>定期区間</th>
             <th class='text-center' style='max-width:;'>定期代</th>
@@ -67,7 +68,7 @@
                 <tr <?php
                 
                 ?> title='<?php echo $l['notice_title']?>'>
-                    <td class='text-right'><?php echo $aii?></td>
+                    <td class='text-center'><?php echo $aii?></td>
                     <td class='text-center'><a href='/benefits/commuteview?dates=<?php echo $this->dates?>&employee_idx=<?php echo $l['employee_idx']?>&sort=<?php echo $this->sort?>' style='color:black;'><?php echo $l['employee_name'];?></a></td>
                     <td class='text-center'><?php if($l['from_station']!=''):?><?php echo $l['category'];?> (<?php echo $l['from_station'];?> - <?php echo $l['to_station'];?>)<?php endif?></td>
                     <td class='text-center'><?php if($l['ticket_price']!=''){ echo number_format($l['ticket_price'])."円";}else{ echo "-"; }?></td>

@@ -215,6 +215,8 @@ class IndexController extends AbstractActionController
 		}
 
 		$vModel->config=$config;
+		$this->layout("layout/loginlayout");
+
 		return $vModel;
 	}
 

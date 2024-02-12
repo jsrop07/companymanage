@@ -1,5 +1,4 @@
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
-<h1>承認管理</h1>
+<!-- <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?> -->
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -7,10 +6,11 @@
     <li class="breadcrumb-item active"><a href='/system/consent'>承認管理</a></li>
   </ol>
 </nav>
+<h1>承認管理</h1>
 
 
 <div class='top_search_box form-group'>
-	<div class='search-left'>
+	<div class='search-right'>
 		<p>範囲
 			<select class='form-control form-control-sm' id='type' style='width:auto;display:inline-block;' onchange='cng_properties();return false;'>
 				<option value=''>全て</option>
@@ -29,18 +29,24 @@
 		<p class='clearfix'></p>
 	</div>
 	<div class='search-right'>
-		<input type='text' class='form-control form-control-sm' id='keyword' value='<?php echo $this->q['keyword']?>' placeholder='申請者、承認者' style='width:auto;display:inline-block;'/>
-		<input type='image' style='height:25px;vertical-align:middle;' src='/img/icon_search.png' alt='Search' onclick='cng_properties();return false;'/>
-		<p class='clearfix'></p>
+		
+<!-- style追加
+    作成：丁錫圓
+    作成日：2024/02/07
+    -->
+		<input type='text' class='form-control form-control-sm' id='keyword' value='<?php echo $this->q['keyword']?>' placeholder='' style='width:auto;display:inline-block; width: auto; display: inline-block; background-image: url(/img/icon_search.png); background-size: 15px; background-repeat: no-repeat; background-position: 5px center;'onfocus="this.style.backgroundImage='url(none)';"/>
+		<!-- <input type='image' style='height:25px;vertical-align:middle;' src='/img/icon_search.png' alt='Search' onclick='cng_properties();return false;'/> -->
+		<!-- <p class='clearfix'></p> -->
 	</div>
+	<!-- ここまで -->
 	<p class='clearfix'></p>
 </div>
 
 
 
 <div class='list'>
-	<table class='table table-bordered table-hover table-sm'>
-		<tr class='thead-dark'>
+	<table class='table  '>
+		<tr class='thead'>
 			<th class='text-center' style='width:190px;'>申請日時</th>
 			<th class='text-center' style='max-width:120px;'>申請内容</th>
 			<th class='text-center' style='max-width:170px;'>申請者</th>
