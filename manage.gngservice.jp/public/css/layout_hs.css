@@ -126,3 +126,120 @@ footer {
   color: #CED4DA;
   font-size: 12px;
 }
+
+
+
+/* pagination css */
+.page-item {
+  margin: 0 4px;
+}
+.page-item:hover {
+  border-color: transparent;
+}
+.page-item > .page-link {
+  border: 1px solid #CED4DA;
+  border-radius: 4px;
+  color: #6C757D;
+  font-size: 14px;
+  font-weight: 700;
+}
+.page-item:hover > .page-link,
+.page-item.active > .page-link {
+  color: white;
+  border-color: transparent;
+  background: linear-gradient(111deg, #50D7C7 0%, #40ADF0 100%);
+}
+.page-item.disabled > .page-link {
+  color: white;
+  border-color: transparent;
+  background: #CED4DA;
+}
+
+
+
+/* card css */
+.card.emegra,
+.card.emegra > .card-header,
+.card.emegra > .card-header > .deco,
+.card.emegra > .card-body {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.card.emegra {
+  margin-top: 40px;
+  border: 1px solid #CED4DA;
+  border-radius: 6px;
+  padding: 40px;
+}
+.card.emegra > .card-header {
+  border-bottom: 1px solid #CED4DA;
+  padding-bottom: 8px;
+  display: flex;
+  background: white;
+  line-height: 32px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.card.emegra > .card-header > .deco {
+  height: 32px;
+  width: 4px;
+  margin-right: 16px;
+  border-radius: 100px;
+  background: linear-gradient(111deg, #50D7C7 0%, #40ADF0 100%);
+}
+
+.card.emegra > .card-body {
+  margin-top: 32px;
+}
+
+
+
+dl.emegra,
+dl.emegra > dt,
+dl.emegra > dd {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+dl.emegra {
+  display: grid;
+  row-gap: 16px;
+  padding-left: 40px;
+}
+dl.emegra > dt {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 23px;
+}
+dl.emegra > dd {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 23px;
+}
+dl.emegra > dd > textarea {
+  line-height: 25px;
+}
+
+
+
+table.emegra {
+  width: 100%;
+}
+
+table.emegra > thead > tr,
+table.emegra > tbody > tr {
+  border-bottom: 1px solid #CED4DA;
+  padding: 16px 0;
+  padding-left: 30px;
+  display: grid;
+  column-gap: 20px;
+  text-align: center;
+}
+table.emegra > thead > tr {
+  padding-top: 0;
+  padding-bottom: 8px;
+  color: #6C757D;
+}
