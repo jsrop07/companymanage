@@ -13,6 +13,13 @@
 </nav>
 <h1>職責管理</h1>
 
+<!-- CSS変更及び構造変更
+	作成：林, 丁
+	修正：朴夏成
+	修正日：2024/02/12
+-->
+
+<!-- 修正前：
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -69,11 +76,11 @@ function delete_this(code){
         </table>
        
     </form>
-</div>
-<!-- style追加
+</div>  
+!-- style追加
     作成：丁錫圓
     作成日：2024/02/07
-    -->
+    --
 <p class='text-center'>
             <button class='btn btn-warning'><?php if($this->data['position_code']!=''):?>修正<?php else:?>登録<?php endif?></button>
             <?php if($this->data['position_code']!=''):?><button onclick='delete_this("<?php echo $this->data['position_code']?>");return false;' class='btn btn-danger'>削除</button><?php endif?>
@@ -81,3 +88,84 @@ function delete_this(code){
         </p>
 
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+-->
+
+<!-- 修正後： -->
+<style type="text/css">
+	dl.emegra {
+		padding: 16px;
+		grid-template-columns: 120px 1fr;
+		line-height: 38px;
+	}
+</style>
+
+
+
+<form method="post" action="" onsubmit="chk_forms(this);return false;">
+	<div class="list" style="margin: 40px 0;">
+		<?php if ($this->data["position_code"] != ""): ?>
+			<input type="hidden" name="actions" value="edit"/>
+		<?php endif; ?>
+
+		<dl class="emegra">
+			<dt>職位コード</dt>
+			<dd><input type="text" name="position_code" <?php if ($this->data["position_code"] != "") { echo "readonly='readonly'"; }?> class="form-control" value="<?php echo $this->data["position_code"] ?>"/></dd>
+
+			<dt>職位名</dt>
+			<dd><input type="text" name="position_name" class="form-control" value="<?php echo $this->data["position_name"] ?>"/></dd>
+			
+			<dt>所属社員</dt>
+			<dd>
+				<?php foreach ($this->data["member_list"] as $m): ?>
+					<a style="font-size: 13pt;" href="/resources/employeeview?idx=<?php echo $m["employee_idx"] ?>" target="_blank">
+						<span class="badge badge-secondary"><?php echo $m["employee_name_kanji_1"] ?> <?php echo $m["employee_name_kanji_2"] ?></span>
+					</a>
+				<?php endforeach; ?>
+			</dd>
+		</dl>
+	</div>
+
+	<!-- style追加  
+		作成：丁錫圓
+		作成日：2024/02/07
+	-->
+
+	<p class="text-center">
+		<button class="btn btn-warning"><?php if ($this->data["position_code"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
+		
+		<?php if($this->data["position_code"] != ""): ?>
+			<button onclick="delete_this('<?php echo $this->data['position_code'] ?>'); return false;" class="btn btn-danger">削除</button>
+		<?php endif; ?>
+			
+		<button class="btn btn-secondary" onclick="location.href='/master/position';return false;">戻る</button>
+  </p>
+</form>
+
+
+
+<script type="text/javascript">
+  function chk_forms(f) {
+    if (f.position_code.value.length < 1){
+      alert("職位コードを入力してください。");
+      f.position_code.focus();
+      return false;
+    }
+    
+    if (f.position_name.value.length < 1) {
+      alert("職位名を入力してください。");
+      f.position_name.focus();
+      return false;
+    }
+    
+    f.submit();
+  }
+  
+  function delete_this(code) {
+    if (confirm("削除したら回復できません。よろしいですか？")) {
+      forms = document.getElementsByTagName("form");
+      forms[1].actions.value="delete";
+      chk_forms(forms[1]);
+    }
+  }
+</script>
+<!-- ここまで -->

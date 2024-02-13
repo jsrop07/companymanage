@@ -184,7 +184,20 @@ class AttendanceTable {
             $exists_ws=[];
             foreach($motodir as $m){
                 if(mb_substr($m,0,2,'UTF-8')=='源泉'){
-                    if(@strstr($m,str_replace(" ","",$res['username']['employeename']))){
+                    /* メニュー削除
+                        作成：林
+                        削除：朴夏成
+                        削除日：2024/02/13
+                    */
+
+                    /* 修正前：
+                    if(strstr($m,str_replace(" ","",$res['username']['employeename']))){
+                    */
+
+                    /* 修正後： */
+                    if(@strstr($m, str_replace(" ", "", $res["username"]["employeename"]))) {
+                    /* ここまで */
+                    
                         $me['filename']=$m;
                         $me['year']=mb_substr($m,2,4);
                         $me['exists']=false;
