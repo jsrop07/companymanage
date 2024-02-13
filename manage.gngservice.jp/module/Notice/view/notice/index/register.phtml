@@ -129,6 +129,20 @@
 <input type='hidden' name='notice_no' id='notice_no' value='<?php echo $this->d['notice_no']?>'/>
 <input type='hidden' name='selected_user' value=''/>
 <input type='hidden' id='old_publish_date' value='<?php echo $this->d['publish_date']?>'/>
+<!-- style追加
+    作成：丁錫圓
+    作成日：2024/02/08
+    修正前：
+        <div class='card employee_insert'>
+        <div class='card-header'>基本情報</div>
+        <div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+            <div class='form-group row'>
+                <label class='col-sm-3'><span class='red'>■</span> タイトル</label>
+                <div class='col-sm-9'>
+                    <input type='text' class='form-control' name='notice_title' value='<?php echo $this->d['notice_title']?>'/>
+
+--> 
+<!-- 修正後 -->
 <div class="maincontent">
     <div class='card employee_insert'>
         <div class='card-header'><img src="/img/back_admin.svg" height="32" width="4" style="border-radius: 100px; margin-right: 16px;">基本情報</div>
@@ -139,6 +153,7 @@
                     <input type='text' class='form-control' name='notice_title' value='<?php echo $this->d['notice_title']?>'/>
                 </div>
             </div>
+<!-- ここまで -->
             <div class='form-group row'>
                 <label class='col-sm-3'><span class='red'>■</span> 公開方式</label>
                 <div class='col-sm-9'>
