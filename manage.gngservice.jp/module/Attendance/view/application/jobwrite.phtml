@@ -11,6 +11,7 @@
 </nav>
 <h1 style='float:left; margin-top:20px;'>「<?php echo $this->data['employeename']?>」 様の在職証明書発行（<?php echo $this->data['wdate']?>）</h1>
 <p class='clearfix'></p>
+
 <!-- css変更
 	作成：林
 	修正：朴夏成
@@ -221,20 +222,15 @@
 
 <!-- 修正後： -->
 <style type="text/css">
-	.red{ color: red; }
-	.error_text{
+	.red { color: red; }
+	.error_text {
 		color: red;
 		padding: 0;
 		margin: 0;
 	}
 
-	dl.emegra {
-		grid-template-columns: 170px 1fr;
-	}
-	dl.emegra > dt,
-	dl.emegra > dd {
-		line-height: 31px;
-	}
+	dl.emegra { grid-template-columns: 170px 1fr }
+	dl.emegra > dt, dl.emegra > dd { line-height: 31px; }
 </style>
 
 <form style="padding-top:0;padding-bottom:0;" method="post" action="/application/jobinsert?idx=<?php echo $this->idx?>" id="employee_form" onsubmit="chk_employee_form(this); return false;">

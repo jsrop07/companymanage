@@ -184,7 +184,7 @@ class AttendanceTable {
             $exists_ws=[];
             foreach($motodir as $m){
                 if(mb_substr($m,0,2,'UTF-8')=='源泉'){
-                    if(strstr($m,str_replace(" ","",$res['username']['employeename']))){
+                    if(@strstr($m,str_replace(" ","",$res['username']['employeename']))){
                         $me['filename']=$m;
                         $me['year']=mb_substr($m,2,4);
                         $me['exists']=false;

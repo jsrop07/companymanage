@@ -1,5 +1,12 @@
+<!-- メニュー削除
+	作成：林
+	削除：朴夏成
+	削除日：2024/02/13
+<?php /* ?>
+
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
 
+<?php */ ?> ここまで -->
 
 <h1 style='float:left;'>「<?php echo $this->data['employeename']?>」 様の源泉徴収票発行（<?php echo $this->data['wdate']?>）</h1>
 <p class='clearfix'></p>
@@ -13,6 +20,14 @@
     <li class="breadcrumb-item"><?php echo $this->data['wdate']?></li>
   </ol>
 </nav>
+
+<!-- CSS変更
+	作成：林
+	修正：朴夏成
+	修正日：2024/02/13
+-->
+
+<!-- 修正前： <?php /* ?>
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -111,6 +126,93 @@
 </div>
 
 </form>
+<?php */ ?> -->
+
+<!-- 修正後 -->
+<style type="text/css">
+	p {
+		margin: 0;
+		border: 0;
+		padding: 0;
+	}
+	dl.emegra { grid-template-columns: 210px 1fr; }
+</style>
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/application/taxinsert?idx=<?php echo $this->idx?>' id='employee_form' onsubmit='chk_employee_form(this);return false;'>
+	<div class="card emegra">
+		<div class="card-header"><div class="deco"></div>社員情報</div>
+
+		<div class="card-body">
+			<dl class="emegra">
+				<dt><span class="red">■</span>社員名</dt>
+				<dd><?php echo $this->data["username"]["employeename"] ?></dd>
+			</dl>
+		</div>
+	</div>
+
+	<div class="card emegra">
+		<div class="card-header"><div class="deco"></div>申請情報</div>
+
+		<div class="card-body">
+			<dl class="emegra">
+				<dt><span class="red">■</span>申請情報</dt>
+				<dd><?php echo $this->data["from"] ?>年～<?php echo $this->data["to"] ?>年</dd>
+				
+				<dt><span class="red">■</span>ファイル確認情報</dt>
+				<dd>
+					<!-- <pre><?php print_r($this->data["ws"]) ?></pre> -->
+					<?php
+						for ($i = $this->data["from"]; $i <= $this->data["to"]; $i++) {
+							echo "<p>" . $i . "年度：";
+							unset($exi);
+							
+							foreach ($this->data["ws"] as $ws) {
+								if ($ws["year"] == $i) { $exi = $ws; }
+							}
+							
+							if ($exi): ?>
+								<?php echo $exi["filename"] ?> <span class="badge badge-success">ファイルあり</span>
+							<?php else: ?>
+								<span class="badge badge-danger">ファイルなし</span>
+							<?php endif;
+						}
+					?>
+				</dd>
+			</dl>
+		</div>
+	</div>
+
+	<div class="card emegra">
+		<div class="card-header"><div class="deco"></div>発行情報</div>
+
+		<div class="card-body">
+			<dl class="emegra" style="line-height: 28px;">
+				<dt style="line-height: 28px;"><span class="red">■</span>有効期間</dt>
+				<dd>
+					発行日から
+					<select name="expire_date">
+						<?php for ($i = 1; $i <= 31; $i++): ?>
+							<option value="<?php echo $i ?>" <?php if ($i == 7) { echo "selected='selected'"; }?>><?php echo $i ?>日</option>
+						<?php endfor; ?>
+					</select>
+					間有効
+				</dd>	
+				
+				<dt style="line-height: 31px;"><span class="red">■</span>発行備考</dt>
+				<dd><input type="text" class="form-control form-control-sm" name="paid_comment" value="" style="width: 400px;" placeholder="問題がある時、入力してください。"/></dd>
+				
+				<dt style="line-height: 31px;"><span class="red">■</span>パスワード</dt>
+				<dd><input type="text" class="form-control form-control-sm" name="password" value="<?php echo rand(111111, 999999)?>" style="width: 200px;"/></dd>
+			</dl>	
+		</div>
+	</div>
+	
+	<div class="text-center" style="margin-top: 20px;">
+		<button class="btn btn-danger">発行する</button>
+	</div>
+</form>
+<!-- ここまで -->
+
 <script type='text/javascript'>
 function chk_employee_form(f){
 	if(f.password.value.length<6){
@@ -124,7 +226,15 @@ function chk_employee_form(f){
 }
 </script>
 
+<!-- メニュー削除
+	作成：林
+	削除：朴夏成
+	削除日：2024/02/13
+	<?php /* ?>
+
 <script type='text/javascript'>
 </script>
 
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+
+<?php */ ?> ここまで -->

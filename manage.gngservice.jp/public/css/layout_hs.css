@@ -158,6 +158,14 @@ footer {
 
 
 /* card css */
+.red{ color: red; }
+.error_text {
+  color :red;
+  padding: 0;
+  margin: 0;
+}
+
+
 .card.emegra,
 .card.emegra > .card-header,
 .card.emegra > .card-header > .deco,
