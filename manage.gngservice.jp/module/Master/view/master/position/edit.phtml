@@ -19,7 +19,7 @@
 	修正日：2024/02/12
 -->
 
-<!-- 修正前：
+<!-- 修正前： <?php /* ?>
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -88,7 +88,7 @@ function delete_this(code){
         </p>
 
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
--->
+<?php */ ?> -->
 
 <!-- 修正後： -->
 <style type="text/css">
@@ -137,7 +137,7 @@ function delete_this(code){
 			<button onclick="delete_this('<?php echo $this->data['position_code'] ?>'); return false;" class="btn btn-danger">削除</button>
 		<?php endif; ?>
 			
-		<button class="btn btn-secondary" onclick="location.href='/master/position';return false;">戻る</button>
+		<button class="btn btn-secondary" onclick="location.href='/master/position'; return false;">戻る</button>
   </p>
 </form>
 

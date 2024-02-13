@@ -234,6 +234,12 @@ dl.emegra > dd > textarea {
   height: 150px;
   line-height: 25px;
 }
+dl.emegra > dd.badges {
+  flex-direction: column;
+  gap: 0;
+  text-align: center;
+  line-height: normal;
+}
 
 
 
