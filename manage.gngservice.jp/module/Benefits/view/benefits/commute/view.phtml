@@ -1,7 +1,3 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/benefits.phtml';?>
-<?php $yobi = array("日","月","火","水","木","金","土"); ?>
-<h1><?php echo $this->memberinfo['data1']['employee_name_kanji_1']?> <?php echo $this->memberinfo['data1']['employee_name_kanji_2']?> (<?php echo $this->memberinfo['data1']['employee_name_kana_1']?> <?php echo $this->memberinfo['data1']['employee_name_kana_2']?>)</h1>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -10,6 +6,8 @@
     <li class='breadcrumb-item active'><?php echo $this->memberinfo['data1']['employee_name_kanji_1']?> <?php echo $this->memberinfo['data1']['employee_name_kanji_2']?></li>
   </ol>
 </nav>
+<?php $yobi = array("日","月","火","水","木","金","土"); ?>
+<h1><?php echo $this->memberinfo['data1']['employee_name_kanji_1']?> <?php echo $this->memberinfo['data1']['employee_name_kanji_2']?> (<?php echo $this->memberinfo['data1']['employee_name_kana_1']?> <?php echo $this->memberinfo['data1']['employee_name_kana_2']?>)</h1>
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -38,9 +36,9 @@
 
 
 <div class='list'>
-    <table class=' table table-bordered  '>
-        <tr class='thead-dark'>
-            <th class='text-right' style='max-width:;'>日付</th>
+    <table class='table'>
+        <tr class='thead'>
+            <th class='text-center' style='width:10%;'>日付</th>
             <th class='text-center' style='max-width:;'>区間</th>
             <th class='text-center' style='max-width:;'>種類</th>
             <th class='text-center' style='max-width:;'>目的</th>
@@ -53,7 +51,7 @@
                 <tr <?php
                 
                 ?> title='<?php echo $l['notice_title']?>'>
-                    <td class='text-right'><?php if($l['bill_type']=='0'){ echo "-"; }else{ echo intval(substr($l['start_date'],4,2))."月".intval(substr($l['start_date'],-2,2))."日(".$yobi[date("w",strtotime($l['start_date']."010101"))].")"; }?></td>
+                    <td class='text-center' ><?php if($l['bill_type']=='0'){ echo "-"; }else{ echo intval(substr($l['start_date'],4,2))."月".intval(substr($l['start_date'],-2,2))."日(".$yobi[date("w",strtotime($l['start_date']."010101"))].")"; }?></td>
                     <td class='text-center'><?php echo $l['from_station'];?> - <?php echo $l['to_station'];?></td>
                     <td class='text-center'><?php echo $l['category'];?></td>
                     <td class='text-center'><?php switch($l['bill_type']){case "0":echo "定期券";break; default:echo "".$l['reason']."";}?></td>
@@ -72,7 +70,7 @@
 
 
 <p class='text-center'>
-    <a href='/benefits/commute?dates=<?php echo $this->dates?>&sort=<?php echo $this->sort?>' class='btn btn-danger'>戻る</a>
+    <a href='/benefits/commute?dates=<?php echo $this->dates?>&sort=<?php echo $this->sort?>' class='btn btn-secondary'>戻る</a>
 </p>
 
 

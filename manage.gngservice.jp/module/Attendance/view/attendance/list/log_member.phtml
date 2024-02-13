@@ -1,10 +1,6 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/attendance.phtml';?>
 <?php
 $yobi = array("日","月","火","水","木","金","土");
 ?>
-
-
 <div>
 	<h1 style='float:left;'><?php echo $this->attendancelist['worker_name']?></h1>
 	<div style='float:right;margin-bottom:5px;'>
@@ -58,10 +54,10 @@ $yobi = array("日","月","火","水","木","金","土");
 </div>
 
 
-<div class='list' style='margin-top:10px;'>
-	<table class='table  '>
-		<tr class='thead-dark'>
-			<th class='text-center' style='max-width:;'>日付</th>
+<div class='list' style='margin-top:40px;'>
+	<table class='table '>
+		<tr class='thead'>
+			<th class='text-center' style='width:10%;'>日付</th>
 			<th class='text-center' style='max-width:;'>プロジェクト</th>
 			<th class='text-center' colspan='2' style='max-width:;'>出勤</th>
 			<th class='text-center' colspan='2' style='max-width:;'>退勤</th>
@@ -225,7 +221,7 @@ $yobi = array("日","月","火","水","木","金","土");
 			</tr>
 		<?php endif; ?>
 		<tr>
-			<td colspan='9' style='background-color:#444444;color:white;'>
+			<td colspan='9' >
 				     勤務時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['calc_full'])['kanji']?>
 				   　実時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['calc_real'])['kanji']?>
 				   　遅刻：<?php echo $this->attendancelist['calc_late']?>回

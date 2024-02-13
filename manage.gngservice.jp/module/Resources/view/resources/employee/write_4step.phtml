@@ -1,10 +1,3 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/resources.phtml';?>
-<h1><?php if($this->s['employee_idx']==''):?>
-	社員登録
-	<?php else:?>
-		社員情報修正
-	<?php endif?>（承認設定）</h1>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -20,6 +13,12 @@
 	<?php endif?>
   </ol>
 </nav>
+
+<h1><?php if($this->s['employee_idx']==''):?>
+	社員登録
+	<?php else:?>
+		社員情報修正
+	<?php endif?>（承認設定）</h1>
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -33,93 +32,96 @@
 <input type='hidden' name='employee_idx' value='<?php echo $this->s['data1']['employee_idx']?>'/>
 <input type='hidden' id='actionstep' name='actionstep' value=''/>
 
-<div class='card employee_insert'>
-	<div class='card-header'>中間承認者設定</div>
-	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-		<div class='form-group row'>
-			<div class='col-sm-12 error_text' id='mid_msgbox'></div>
-			<div class='col-sm-8'>
-				<span class='red'>■</span> 組織名<br/>
-				<select id='mid_consent_group' class='form-control' size='6' onchange='change_mid_consent_group(this.value);'>
-					<?php foreach($this->all_group_master as $a):?>
-						<option value='<?php echo $a['codes']?>'><?php echo $a['names']?></option>
-					<?php endforeach?>
-				</select>
-			</div>
-			<div class='col-sm-4'>
-				<span class='red'>■</span> 社員名<br/>
-				<select id='mid_consent_id' class='form-control' size='6' multiple onchange='selected_mid($("#mid_consent_group").val(),this.value,$(this).children(":selected").text());return false;'>
-				</select>
-			</div>
-			<div class='col-sm-12'>
-				<div style='margin:10px;margin-left:0;margin-bottom:0;'>
-					<label style='font-weight:normal;'>
-						<input type='checkbox' name='mid_consent_self' id='mid_consent_self' value='y' style='margin-right:5px;' onclick='mid_self_select(this);'/>対象者を中間承認者として設定
-					</label>
+<div class='maincontent'>
+	<div class='card employee_insert'>
+		<div class='card-header'>中間承認者設定</div>
+		<div class='card-body'>
+			<div class='form-group row'>
+				<div class='col-sm-12 error_text' id='mid_msgbox'></div>
+				<div class='col-sm-8'>
+					<span class='red'>■</span> 組織名<br/>
+					<select id='mid_consent_group' class='form-control' size='6' onchange='change_mid_consent_group(this.value);'>
+						<?php foreach($this->all_group_master as $a):?>
+							<option value='<?php echo $a['codes']?>'><?php echo $a['names']?></option>
+						<?php endforeach?>
+					</select>
+				</div>
+				<div class='col-sm-4'>
+					<span class='red'>■</span> 社員名<br/>
+					<select id='mid_consent_id' class='form-control' size='6' multiple onchange='selected_mid($("#mid_consent_group").val(),this.value,$(this).children(":selected").text());return false;'>
+					</select>
+				</div>
+				<div class='col-sm-12'>
+					<div style='margin:10px;margin-left:0;margin-bottom:0;'>
+						<label style='font-weight:normal;'>
+							<input type='checkbox' name='mid_consent_self' id='mid_consent_self' value='y' style='margin-right:5px;' onclick='mid_self_select(this);'/>対象者を中間承認者として設定
+						</label>
+					</div>
 				</div>
 			</div>
 		</div>
-	</div>
-	<div class='card-footer'>
-		選択された社員
-		<div style='background-color:white;padding:5px;'>
-			<ul style='padding:0;margin:0;margin-left:25px;' id='selected_mid_list'>
-				<li>上記のリストから選択してください。</li>
-			</ul>
+		<div class='card-footer'>
+			選択された社員
+			<div style='background-color:white;padding:5px;'>
+				<ul style='padding:0;margin:0;margin-left:25px;' id='selected_mid_list'>
+					<li>上記のリストから選択してください。</li>
+				</ul>
 
+			</div>
 		</div>
 	</div>
 </div>
-
-<div class='card employee_insert' style='margin-top:10px;'>
-	<div class='card-header'>最終承認者設定</div>
-	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-		<div class='form-group row'>
-			<div class='col-sm-12 error_text' id='last_msgbox'></div>
-			<div class='col-sm-8'>
-				<span class='red'>■</span> 組織名<br/>
-				<select id='last_consent_group' class='form-control' size='6' onchange='change_last_consent_group(this.value);'>
-					<?php foreach($this->all_group_master as $a):?>
-						<option value='<?php echo $a['codes']?>'><?php echo $a['names']?></option>
-					<?php endforeach?>
-				</select>
-			</div>
-			<div class='col-sm-4'>
-				<span class='red'>■</span> 社員名<br/>
-				<select id='last_consent_id' class='form-control' size='6' multiple onchange='selected_last($("#last_consent_group").val(),this.value,$(this).children(":selected").text());return false;'>
-				</select>
-			</div>
-			<div class='col-sm-12'>
-				<div style='margin:10px;margin-left:0;margin-bottom:0;'>
-					<label style='font-weight:normal;'>
-						<input type='checkbox' name='last_consent_self' id='last_consent_self' value='y' style='margin-right:5px;' onclick='last_self_select(this);'/>対象者を最終承認者として設定
-					</label>
+<div class='maincontent'>
+	<div class='card employee_insert' style='margin-top:10px;'>
+		<div class='card-header'>最終承認者設定</div>
+		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+			<div class='form-group row'>
+				<div class='col-sm-12 error_text' id='last_msgbox'></div>
+				<div class='col-sm-8'>
+					<span class='red'>■</span> 組織名<br/>
+					<select id='last_consent_group' class='form-control' size='6' onchange='change_last_consent_group(this.value);'>
+						<?php foreach($this->all_group_master as $a):?>
+							<option value='<?php echo $a['codes']?>'><?php echo $a['names']?></option>
+						<?php endforeach?>
+					</select>
+				</div>
+				<div class='col-sm-4'>
+					<span class='red'>■</span> 社員名<br/>
+					<select id='last_consent_id' class='form-control' size='6' multiple onchange='selected_last($("#last_consent_group").val(),this.value,$(this).children(":selected").text());return false;'>
+					</select>
+				</div>
+				<div class='col-sm-12'>
+					<div style='margin:10px;margin-left:0;margin-bottom:0;'>
+						<label style='font-weight:normal;'>
+							<input type='checkbox' name='last_consent_self' id='last_consent_self' value='y' style='margin-right:5px;' onclick='last_self_select(this);'/>対象者を最終承認者として設定
+						</label>
+					</div>
 				</div>
 			</div>
 		</div>
-	</div>
-	<div class='card-footer'>
-		選択された社員
-		<div style='background-color:white;padding:5px;'>
-			<ul style='padding:0;margin:0;margin-left:25px;' id='selected_last_list'>
-				<li>上記のリストから選択してください。</li>
-			</ul>
+		<div class='card-footer'>
+			選択された社員
+			<div style='background-color:white;padding:5px;'>
+				<ul style='padding:0;margin:0;margin-left:25px;' id='selected_last_list'>
+					<li>上記のリストから選択してください。</li>
+				</ul>
 
+			</div>
 		</div>
 	</div>
 </div>
-
 
 <div class='text-center' style='margin-top:20px;'>
 	<?php if($this->onlythis==true):?>
 		<a href='#none' class='btn btn-secondary' onclick='history.go(-1);return false;'>戻る</a>
 		<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form_4step"),"direct");return false;' value='保存'/>
 	<?php else:?>
-		<a href='#none' class='btn btn-danger' onclick='location.href="/resources/employeewrite_3step";return false;'>戻る</a>
+		<a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employeewrite_3step";return false;'>戻る</a>
 		<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form_4step"));return false;' value='次へ'/>
 	<?php endif?>
-
 </div>
+
+
 </form>
 
 
