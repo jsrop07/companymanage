@@ -12,6 +12,14 @@
   </ol>
 </nav>
 <h1> 休日情報管理</h1>
+
+<!-- CSS及び構造変更
+	作成：林
+	修正：朴夏成
+	修正日：2024/02/13
+-->
+
+<!-- 修正前： <?php /* ?>
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -121,3 +129,127 @@ function delete_this(code){
 </div>
 
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+<?php */ ?> -->
+
+<!-- 修正後 -->
+<style type="text/css">
+	dl.emegra {
+		padding: 16px;
+		grid-template-columns: 140px 1fr;
+		line-height: 38px;
+	}
+</style>
+
+
+
+<form method="post" action="" onsubmit="chk_forms(this); return false;">
+	<div class="list" style="margin: 24px 0;">
+		<?php if ($this->data["holiday_code"] != ""): ?>
+			<input type="hidden" name="actions" value="edit"/>
+			<input type="hidden" name="origin_holiday_type" value="<?php echo $this->data["holiday_type"] ?>"/>
+		<?php endif; ?>
+
+		<dl class="emegra">
+			<dt>休暇コード</dt>
+			<dd><input type="text" id="holiday_code" name="holiday_code" <?php if ($this->data["holiday_code"] != "") { echo "readonly='readonly'"; }?> class="form-control" value="<?php echo $this->data["holiday_code"] ?>"/></dd>
+
+			<dt>休暇タイプ</dt>
+			<dd>
+				<select name="holiday_type" id="holiday_type" class="form-control">
+					<option value="paid" <?php if ($this->data["holiday_type"] == "paid" || $this->holiday_type == "paid") {echo "selected='selected'"; }?>>有休</option>
+					<option value="unpaid" <?php if ($this->data["holiday_type"] == "unpaid" || $this->holiday_type == "unpaid") { echo "selected='selected'"; }?>>無休</option>
+				</select>
+			</dd>
+
+			<dt>休暇名</dt>
+			<dd><input type="text" name="holiday_name" class="form-control" value="<?php echo $this->data["holiday_name"] ?>"/></dd>
+			
+			<dt>社員タイプ</dt>
+			<dd>
+				<select name="show_member" id="show_member" class="form-control">
+					<option value="all" <?php if ($this->data["show_member"] == "all" || $this->show_member == "all") { echo "selected='selected'"; }?>>両方</option>
+					<option value="real" <?php if ($this->data["show_member"] == "real" || $this->show_member == "real") { echo "selected='selected'"; }?>>正社員のみ</option>
+					<option value="free" <?php if ($this->data["show_member"] == "free" || $this->show_member == "free") { echo "selected='selected'"; }?>>フリーランスのみ</option>
+				</select>
+			</dd>
+
+			<dt>最大日数</dt>
+			<dd><input type="text" name="max_date" class="form-control"  style="width: 50px;" value="<?php echo $this->data["max_date"] ?>"/>日（空白はリミット無し）</dd>
+
+			<dt>コメント必須</dt>
+			<dd>
+				<select name="comment_flg" id="comment_flg" class="form-control">
+					<option value="y" <?php if ($this->data["comment_flg"] == "y") { echo "selected='selected'"; }?>>必須</option>
+					<option value="n" <?php if ($this->data["comment_flg"] == "n") { echo "selected='selected'"; }?>>不要</option>
+				</select>
+			</dd>
+
+			<dt>指定期間</dt>
+			<dd>
+				<select name="date_set" id="date_set" class="form-control">
+					<option value="after7days" <?php if ($this->data["date_set"] == "after7days") {echo "selected='selected'"; }?>>申請日基準１週間後から指定可能</option>
+					<option value="allpastdays"<?php if ($this->data["date_set"] == "allpastdays") {echo "selected='selected'"; }?>>過去日も指定可能（すべて）</option>
+				</select>
+			</dd>
+
+			<dt>有効期間</dt>
+			<dd>
+				<input type="text" name="use_start" class="form-control"  style="width: 100px;" value="<?php echo $this->data["use_start"] ?>" placeholder="1/25"/> から
+				<input type="text" name="use_end" class="form-control"  style="width: 100px;" value="<?php echo $this->data["use_end"] ?>" placeholder="12/31"/>まで（空白は有効期間無し）
+			</dd>
+
+			<dt>説明文</dt>
+			<dd><textarea name="description" class="form-control"><?php echo $this->data["description"] ?></textarea></dd>
+
+			<dt>利用履歴</dt>
+			<dd style="display: block; line-height: normal;">
+					<?php foreach ($this->data["member_list"] as $m): ?>
+						<a style="font-size: 13pt;" href="/vacation/memberdetail?employee_idx=<?php echo $m["employee_idx"] ?>" target="_blank">
+							<span class="badge badge-secondary"><?php echo substr($m["wdate"], 0, 10) ?> <?php echo $m["name"]; ?></span>
+						</a> 
+					<?php endforeach; ?>
+			</dd>
+		</dl>
+	</div>
+	
+	<p class="text-center">
+		<button class="btn btn-warning"><?php if ($this->data["holiday_code"] != ""): ?>修正
+			<?php else: ?>登録
+			<?php endif; ?>
+		</button>
+		
+		<?php if ($this->data["holiday_code"] != ""): ?>
+			<button onclick="delete_this('<?php echo $this->data['holiday_code'] ?>'); return false;" class="btn btn-danger">削除</button>
+		<?php endif; ?>
+
+		<button class="btn btn-secondary" onclick="location.href='/master/holidaytype?holiday_type=<?php echo $this->holiday_type ?>'; return false;">戻る</button>
+	</p>
+</form>
+
+
+
+<script type="text/javascript">
+	function chk_forms(f) {
+		if (f.holiday_code.value.length < 1) {
+			alert("休暇コードを入力してください。");
+			f.holiday_code.focus();
+			return false;
+		}
+		
+		if (f.holiday_name.value.length < 1) {
+			alert("休暇名を入力してください。");
+			f.holiday_name.focus();
+			return false;
+		}
+		f.submit();
+	}
+
+	function delete_this(code) {
+		if (confirm("削除したら回復できません。よろしいですか？")) {
+			forms = document.getElementsByTagName("form");
+			forms[1].actions.value = "delete";
+			chk_forms(forms[1]);
+		}
+	}
+</script>
+<!-- ここまで -->
