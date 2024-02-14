@@ -1,10 +1,3 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/resources.phtml';?>
-<h1><?php if($this->s['employee_idx']==''):?>
-	社員登録（社員情報設定）
-	<?php else:?>
-		社員情報修正
-	<?php endif?></h1>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -20,10 +13,15 @@
 	<?php endif?>
   </ol>
 </nav>
+<h1><?php if($this->s['employee_idx']==''):?>
+	社員登録（社員情報設定）
+	<?php else:?>
+		社員情報修正
+	<?php endif?></h1>
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-	.employee_insert .row{border-bottom:1px dotted #aaaaaa;padding-top:5px;padding-bottom:5px;margin-bottom:0;}
+	.employee_insert .row{padding-top:5px;padding-bottom:5px;margin-bottom:0;}
 	.employee_insert .col-sm-2{border-right:1px solid #aaaaaa;padding-top:3px;}
 	.red{color:red;}
 	.error_active{border-color:red;background-color:#ef9a9a;}
@@ -35,580 +33,586 @@
 	<input type='hidden' name='employee_idx' value='<?php echo $this->s['employee_idx']?>'/>
 	<input type='hidden' name='idx' value='<?php echo $this->s['employee_idx']?>'/>
 	<input type='hidden' id='actionstep' name='actionstep' value=''/>
-<div class='card employee_insert'>
-	<div class='card-header'>基本情報</div>
-	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 社員区分</label>
-			<div class='col-sm-9'>
-				<?php if($this->s['employee_idx']==''):?>
-					<select name='employee_type' id='employee_type' class='form-control form-control-sm' style='width:163px;' onchange='cng_employee_type(this.value);'>
-						<option value='1'>正社員</option>
-						<option value='5'>フリーランサー</option>
-						<option value='2'>契約社員</option>
-						<option value='3'>パート</option>
-					</select>
-				<?php else:?>
-					<input type='hidden' name='employee_type' id='employee_type'/>
-					<?php switch($this->s['employee_type']){
-						case "1": echo "正社員";break;
-						case "2": echo "契約社員";break;
-						case "3": echo "パート";break;
-						case "4": echo "BP";break;
-					}
-					?>
-				<?php endif?>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 社員番号</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='employee_no_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' <?php if($this->s['employee_idx']!='' && $this->s['employee_no']!=''):?>readonly='readonly'<?php endif?> name='employee_no' maxlength='8' value='<?php echo $this->s['employee_idx']?>' placeholder='0-000000' style='display:inline-block;width:100px;'/>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 社員名（漢字）</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='employee_name_kanji_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' name='employee_name_kanji_1' value='' placeholder='金' style='display:inline-block;width:247px;'/>
-				<input type='text' class='form-control form-control-sm' name='employee_name_kanji_2' value='' placeholder='太郎' style='display:inline-block;width:248px;'/>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 社員名（カナ）</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='employee_name_kana_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' name='employee_name_kana_1' value='' placeholder='キン' style='display:inline-block;width:247px;'/>
-				<input type='text' class='form-control form-control-sm' name='employee_name_kana_2' value='' placeholder='タロウ' style='display:inline-block;width:248px;'/>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 社員名（ローマ字）</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='employee_name_eng_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' name='employee_name_eng_1' value='' placeholder='Kin' style='display:inline-block;width:247px;'/>
-				<input type='text' class='form-control form-control-sm' name='employee_name_eng_2' value='' placeholder='Tarou' style='display:inline-block;width:248px;'/>
-			</div>
-		</div>
-		<div id='employee_1'>
-			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3'><span class='red'>■</span> 入社日</label>
-				<div class='col-sm-9'>
-					<p class='error_text' id='hire_date_msgbox'></p>
-					<select name='hire_date_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
-						<option value=''> ---- </option>
-						<?php for($i=0;$i<100;$i++):?>
-							<option style='text-align:right;' value='<?php echo (2000+$i)?>'><?php echo (2000+$i)?></option>
-						<?php if((2000+$i)>=date("Y")){ $i=100; }
-						endfor?>
-					</select>年
-					<select name='hire_date_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-						<option value=''> -- </option>
-						<?php for($i=1;$i<=12;$i++):?>
-							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
-						<?php endfor?>
-					</select>月
-					<select name='hire_date_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-						<option value=''> -- </option>
-						<?php for($i=1;$i<=31;$i++):?>
-							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
-						<?php endfor?>
-					</select>日
-				</div>
-			</div>
-		</div>
-		<div id='employee_2'>
-			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3'><span class='red'>■</span> 雇用期間</label>
-				<div class='col-sm-9'>
-					<p class='error_text' id='hire_start_date_msgbox'></p>
-					<select name='hire_start_date_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
-						<option value=''> ---- </option>
-						<?php for($i=0;$i<100;$i++):?>
-							<option style='text-align:right;' value='<?php echo (2000+$i)?>'><?php echo (2000+$i)?></option>
-						<?php if((2000+$i)>=date("Y")){ $i=100; }
-						endfor?>
-					</select>年
-					<select name='hire_start_date_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-						<option value=''> -- </option>
-						<?php for($i=1;$i<=12;$i++):?>
-							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
-						<?php endfor?>
-					</select>月
-					<select name='hire_start_date_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-						<option value=''> -- </option>
-						<?php for($i=1;$i<=31;$i++):?>
-							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
-						<?php endfor?>
-					</select>日
-					〜
-					<select name='hire_end_date_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
-						<option value=''> ---- </option>
-						<?php for($i=0;$i<100;$i++):?>
-							<option style='text-align:right;' value='<?php echo (date("Y")+$i)?>'><?php echo (date("Y")+$i)?></option>
-						<?php
-						endfor?>
-					</select>年
-					<select name='hire_end_date_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-						<option value=''> -- </option>
-						<?php for($i=1;$i<=12;$i++):?>
-							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
-						<?php endfor?>
-					</select>月
-					<select name='hire_end_date_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-						<option value=''> -- </option>
-						<?php for($i=1;$i<=31;$i++):?>
-							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
-						<?php endfor?>
-					</select>日
-
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
-
-<div class='card employee_insert' style='margin-top:10px;'>
-	<div class='card-header'>社員情報</div>
-	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 性別</label>
-			<div class='col-sm-9'>
-				<select name='gender' class='form-control form-control-sm' style='width:163px;'>
-					<option value='1'>男</option>
-					<option value='2'>女</option>
-				</select>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 生年月日</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='birthday_msgbox'></p>
-				<select name='birthday_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
-					<option value=''> ---- </option>
-					<?php for($i=0;$i<100;$i++):?>
-						<option style='text-align:right;' value='<?php echo (1940+$i)?>'><?php echo (1940+$i)?></option>
-					<?php if((1940+$i)>=date("Y",time()-60*60*24*365*20)){ $i=100; }
-					endfor?>
-				</select>年
-				<select name='birthday_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-					<option value=''> -- </option>
-					<?php for($i=1;$i<=12;$i++):?>
-						<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
-					<?php endfor?>
-				</select>月
-				<select name='birthday_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-					<option value=''> -- </option>
-					<?php for($i=1;$i<=31;$i++):?>
-						<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
-					<?php endfor?>
-				</select>日
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class=''>■</span> マイナンバー</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='my_number_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' name='my_number_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:60px;'/> -
-				<input type='text' class='form-control form-control-sm' name='my_number_2' value='' maxlength='4' placeholder='5678' style='display:inline-block;width:60px;'/> -
-				<input type='text' class='form-control form-control-sm' name='my_number_3' value='' maxlength='4' placeholder='9012' style='display:inline-block;width:60px;'/>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 連絡先</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='tel_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' name='tel_1' value='' placeholder='090' maxlength='4' style='display:inline-block;width:50px;'/> -
-				<input type='text' class='form-control form-control-sm' name='tel_2' value='' placeholder='1234' maxlength='4' style='display:inline-block;width:60px;'/> -
-				<input type='text' class='form-control form-control-sm' name='tel_3' value='' placeholder='5678' maxlength='4' style='display:inline-block;width:60px;'/>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 郵便番号</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='postal_code_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' id='postal_code_1' name='postal_code_1' maxlength='3' value='' size='3' placeholder='123' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,1,"user")'/>
-				 - 
-				 <input type='text' class='form-control form-control-sm' id='postal_code_2' name='postal_code_2' maxlength='4' size='4' value='' placeholder='4567' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,2,"user")'/>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 住所 1</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='address_1_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' id='address_1' name='address_1' value='' placeholder='東京都港区芝' style='display:inline-block;'/>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 住所 2</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='address_2_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' id='address_2' name='address_2' value='' placeholder='２−２２−１５ＳＴＫビール１Ｆ' style='display:inline-block;'/>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> メールアドレス</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='company_mail_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' <?php if($this->s['employee_idx']!=''):?>readonly='readonly'<?php endif?> name='company_mail' value='' placeholder='test@gngs.co.jp' style='display:inline-block;width:500px;'/>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class=''>■</span> 最寄り駅</label>
-			<div class='col-sm-9'>
-				<input type='text' class='form-control form-control-sm' name='near_station' value='' placeholder='' style='display:inline-block;width:300px;'/>
-			</div>
-		</div>
-		<div class='form-group row' style='border-bottom:0;'>
-			<label class='col-sm-3'><span class='red'>■</span> 配偶者</label>
-			<div class='col-sm-9'>
-				<select name='married' class='form-control form-control-sm' style='width:63px;'>
-					<option value='1'>有</option>
-					<option value='2'>無</option>
-				</select>
-			</div>
-		</div>
-	</div>
-</div>
-
-
-
-<div class='card employee_insert' style='margin-top:10px;'>
-	<div class='card-header'>厚生年金・健康保健・雇用保険</div>
-	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-<!-- 		<div class='form-group row'>
-			<label class='col-sm-3'><span class=''>■</span> 健康保険交付日</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='health_insurance_date_msgbox'></p>
-				<select name='health_insurance_date_y1' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-					<option value='R'>令和</option>
-					<option value='H'>平成</option>
-					<option value='S'>昭和</option>
-				</select>
-				<select name='health_insurance_date_y2' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-					<option value=''> ---- </option>
-					<?php for($i=1;$i<=64;$i++):?>
-						<option value='<?php echo $i?>'><?php echo $i?>年</option>
-					<?php endfor?>
-				</select>
-				<select name='health_insurance_date_m' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-					<option value=''> -- </option>
-					<?php for($i=1;$i<=12;$i++):?>
-						<option value='<?php echo $i?>'><?php echo $i?>月</option>
-					<?php endfor?>
-				</select>
-				<select name='health_insurance_date_d' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-					<option value=''> -- </option>
-					<?php for($i=1;$i<=31;$i++):?>
-						<option value='<?php echo $i?>'><?php echo $i?>日</option>
-					<?php endfor?>
-				</select>
-			</div>
-		</div> -->
-		<div class='form-group row' style='border-bottom:0;'>
-			<label class='col-sm-3'><span class='red'>■</span> 健康保険番号</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='health_insurance_no_msgbox'></p>
-				記号
-				<input type='text' class='form-control form-control-sm' name='health_insurance_no_1' value='19421337' maxlength='8' placeholder='19421337' style='display:inline-block;width:95px;'/>
-				番号
-				<input type='text' class='form-control form-control-sm' name='health_insurance_no_2' value='' maxlength='5' placeholder='90' style='display:inline-block;width:35px;'/>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 基礎年金番号</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='pension_insurance_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' name='pension_insurance_no_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:70px;'/> -
-				<input type='text' class='form-control form-control-sm' name='pension_insurance_no_2' value='' maxlength='6' placeholder='567890' style='display:inline-block;width:100px;'/>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'></span> 雇用保険取得日</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='emp_insurance_date_msgbox'></p>
-				<select name='emp_insurance_date_y1' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-					<option value='R'>令和</option>
-					<option value='H'>平成</option>
-					<option value='S'>昭和</option>
-				</select>
-				<select name='emp_insurance_date_y2' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-					<option value=''> ---- </option>
-					<?php for($i=1;$i<=64;$i++):?>
-						<option value='<?php echo $i?>'><?php echo $i?>年</option>
-					<?php endfor?>
-				</select>
-				<select name='emp_insurance_date_m' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-					<option value=''> -- </option>
-					<?php for($i=1;$i<=12;$i++):?>
-						<option value='<?php echo $i?>'><?php echo $i?>月</option>
-					<?php endfor?>
-				</select>
-				<select name='emp_insurance_date_d' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-					<option value=''> -- </option>
-					<?php for($i=1;$i<=31;$i++):?>
-						<option value='<?php echo $i?>'><?php echo $i?>日</option>
-					<?php endfor?>
-				</select>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 雇用被保護者番号</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='emp_insurance_no_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' name='emp_insurance_no_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:60px;'/> -
-				<input type='text' class='form-control form-control-sm' name='emp_insurance_no_2' value='' maxlength='6' placeholder='567890' style='display:inline-block;width:80px;'/> -
-				<input type='text' class='form-control form-control-sm' name='emp_insurance_no_3' value='' maxlength='1' placeholder='1' style='display:inline-block;width:35px;'/>
-			</div>
-		</div>
-	</div>
-</div>
-
-<div class='card employee_insert' style='margin-top:10px;'>
-	<div class='card-header'>給与口座情報</div>
-	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 銀行名</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='bank_code_msgbox'></p>
-				<input type='text' readonly='readonly' class='form-control form-control-sm' id='bank_name' name='bank_name' value='' placeholder='検索ボタンをクリックしてください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:250px;display:inline-block;'/>
-					<input type='text' readonly='readonly' class='form-control form-control-sm' id='bank_code' name='bank_code' value='' placeholder='銀行コード' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:100px;display:inline-block;'/>
-					<a href='#none' class='btn btn-danger btn-sm' onclick="$('#bankSelecter').modal('show');return false;">検索</a>
-			</div>
-		</div>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 支店名</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='branch_code_msgbox'></p>
-				<input type='text' readonly='readonly' class='form-control form-control-sm' id='branch_name' name='branch_name' value='' placeholder='検索ボタンをクリックしてください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:250px;display:inline-block;'/>
-					<input type='text' readonly='readonly' class='form-control form-control-sm' id='branch_code' name='branch_code' value='' placeholder='支店コード' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:100px;display:inline-block;'/>
-			</div>
-		</div>
-		<?php if($this->s['bank_code']!=''):?>
-			<script type='text/javascript'>
-				$.ajax({
-					type: 'GET',
-					url: '/js/zengin-js/source-data/data/banks.json',
-					data: {},
-					dataType:"JSON",
-					error: function(){
-					},
-					success: function(response){
-						bank_data=response;
-						$('#bank_name').val(bank_data["<?php echo $this->s['bank_code']?>"]['name']);
-						<?php if($this->s['branch_code']!=''):?>
-							$.ajax({
-								type: 'GET',
-								url: '/js/zengin-js/source-data/data/branches/<?php echo $this->s['bank_code']?>.json',
-								data: {},
-								dataType:"JSON",
-								error: function(){
-								},
-								success: function(response){
-									branch_data=response;
-									$('#branch_name').val(branch_data["<?php echo $this->s['branch_code']?>"]['name']);
-								},
-							});
-						<?php endif?>
-					},
-				});
-			</script>
-		<?php endif?>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 口座番号</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='bank_number_msgbox'></p>
-				<select id='bank_type' name='bank_type' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-					<option value='1'>普通</option>
-					<option value='2'>定期</option>
-					<option value='3'>当座</option>
-				</select>
-				<input type='text' class='form-control form-control-sm' id='bank_number' style='width:250px;display:inline-block;' name='bank_number' value='' placeholder='口座番号を入力してください。' maxlength='30'/>
-			</div>
-		</div>
-		<div class='form-group row' style='border-bottom:0;'>
-			<label class='col-sm-3'><span class='red'>■</span> 預金名義人（フリガナ）</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='bank_name_kana_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' name='bank_name_kana_1' value='' placeholder='キン' style='display:inline-block;width:247px;'/>
-				<input type='text' class='form-control form-control-sm' name='bank_name_kana_2' value='' placeholder='タロウ' style='display:inline-block;width:248px;'/>
-			</div>
-		</div>
-		<div class='form-group row' style='border-bottom:0;'>
-			<label class='col-sm-3'><span class=''>■</span> 預金名義人（漢字）</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='bank_name_kanji_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' name='bank_name_kanji_1' value='' placeholder='金' style='display:inline-block;width:247px;'/>
-				<input type='text' class='form-control form-control-sm' name='bank_name_kanji_2' value='' placeholder='太郎' style='display:inline-block;width:248px;'/>
-			</div>
-		</div>
-	</div>
-</div>
-
-
-<div class='card employee_insert' style='margin-top:10px;'>
-	<div class='card-header'>国籍・パスポート＆在留資格情報</div>
-	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 国籍</label>
-			<div class='col-sm-9'>
-				<select name='nationality' id='nationality' class='form-control form-control-sm' style='width:auto;display:inline-block;' onchange='cng_nationality(this.value);'>
-					<option value='01'>日本</option>
-					<option value='02'>韓国</option>
-					<option value='03'>中国</option>
-					<option value='04'>大満</option>
-				</select>
-			</div>
-		</div>
-		<div id='nations'>
+<div class='maincontent'>
+	<div class='card employee_insert'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">基本情報</div>
+		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class=''>■</span> パスポート番号</label>
+				<label class='col-sm-3'><span class='red'>■</span> 社員区分</label>
 				<div class='col-sm-9'>
-					<p class='error_text' id='passport_msgbox'></p>
-					<input type='text' class='form-control form-control-sm' name='passport' value='' maxlength='10' placeholder='AB12345678' style='display:inline-block;width:120px;'/>
+					<?php if($this->s['employee_idx']==''):?>
+						<select name='employee_type' id='employee_type' class='form-control form-control-sm' style='width:163px;' onchange='cng_employee_type(this.value);'>
+							<option value='1'>正社員</option>
+							<option value='5'>フリーランサー</option>
+							<option value='2'>契約社員</option>
+							<option value='3'>パート</option>
+						</select>
+					<?php else:?>
+						<input type='hidden' name='employee_type' id='employee_type'/>
+						<?php switch($this->s['employee_type']){
+							case "1": echo "正社員";break;
+							case "2": echo "契約社員";break;
+							case "3": echo "パート";break;
+							case "4": echo "BP";break;
+						}
+						?>
+					<?php endif?>
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class=''>■</span> パスポート期間（満了日）</label>
+				<label class='col-sm-3'><span class='red'>■</span> 社員番号</label>
 				<div class='col-sm-9'>
-					<p class='error_text' id='passport_expire_msgbox'></p>
-					<select name='passport_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
-						<option value=''> ---- </option>
-						<?php for($i=0;$i<100;$i++):?>
-							<option style='text-align:right;' value='<?php echo (date("Y")-10+$i)?>'><?php echo (date("Y")-10+$i)?></option>
-						<?php 
-						endfor?>
-					</select>年
-					<select name='passport_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-						<option value=''> -- </option>
-						<?php for($i=1;$i<=12;$i++):?>
-							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
-						<?php endfor?>
-					</select>月
-					<select name='passport_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-						<option value=''> -- </option>
-						<?php for($i=1;$i<=31;$i++):?>
-							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
-						<?php endfor?>
-					</select>日
+					<p class='error_text' id='employee_no_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' <?php if($this->s['employee_idx']!='' && $this->s['employee_no']!=''):?>readonly='readonly'<?php endif?> name='employee_no' maxlength='8' value='<?php echo $this->s['employee_idx']?>' placeholder='0-000000' style='display:inline-block;width:100px;'/>
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class=''>■</span> 在留資格</label>
+				<label class='col-sm-3'><span class='red'>■</span> 社員名（漢字）</label>
 				<div class='col-sm-9'>
-					<p class='error_text' id='visa_code_msgbox'></p>
-					<select name='visa_code' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-						<?php foreach($this->visa_master as $v):?>
-							<option value='<?php echo $v['visa_code']?>'><?php echo $v['visa_name']?></option>
-						<?php endforeach?>
+					<p class='error_text' id='employee_name_kanji_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' name='employee_name_kanji_1' value='' placeholder='金' style='display:inline-block;width:247px;'/>
+					<input type='text' class='form-control form-control-sm' name='employee_name_kanji_2' value='' placeholder='太郎' style='display:inline-block;width:248px;'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> 社員名（カナ）</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='employee_name_kana_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' name='employee_name_kana_1' value='' placeholder='キン' style='display:inline-block;width:247px;'/>
+					<input type='text' class='form-control form-control-sm' name='employee_name_kana_2' value='' placeholder='タロウ' style='display:inline-block;width:248px;'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> 社員名（ローマ字）</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='employee_name_eng_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' name='employee_name_eng_1' value='' placeholder='Kin' style='display:inline-block;width:247px;'/>
+					<input type='text' class='form-control form-control-sm' name='employee_name_eng_2' value='' placeholder='Tarou' style='display:inline-block;width:248px;'/>
+				</div>
+			</div>
+			<div id='employee_1'>
+				<div class='form-group row' style='border-bottom:0;'>
+					<label class='col-sm-3'><span class='red'>■</span> 入社日</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='hire_date_msgbox'></p>
+						<select name='hire_date_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+							<option value=''> ---- </option>
+							<?php for($i=0;$i<100;$i++):?>
+								<option style='text-align:right;' value='<?php echo (2000+$i)?>'><?php echo (2000+$i)?></option>
+							<?php if((2000+$i)>=date("Y")){ $i=100; }
+							endfor?>
+						</select>年
+						<select name='hire_date_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=12;$i++):?>
+								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>月
+						<select name='hire_date_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=31;$i++):?>
+								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>日
+					</div>
+				</div>
+			</div>
+			<div id='employee_2'>
+				<div class='form-group row' style='border-bottom:0;'>
+					<label class='col-sm-3'><span class='red'>■</span> 雇用期間</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='hire_start_date_msgbox'></p>
+						<select name='hire_start_date_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+							<option value=''> ---- </option>
+							<?php for($i=0;$i<100;$i++):?>
+								<option style='text-align:right;' value='<?php echo (2000+$i)?>'><?php echo (2000+$i)?></option>
+							<?php if((2000+$i)>=date("Y")){ $i=100; }
+							endfor?>
+						</select>年
+						<select name='hire_start_date_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=12;$i++):?>
+								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>月
+						<select name='hire_start_date_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=31;$i++):?>
+								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>日
+						〜
+						<select name='hire_end_date_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+							<option value=''> ---- </option>
+							<?php for($i=0;$i<100;$i++):?>
+								<option style='text-align:right;' value='<?php echo (date("Y")+$i)?>'><?php echo (date("Y")+$i)?></option>
+							<?php
+							endfor?>
+						</select>年
+						<select name='hire_end_date_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=12;$i++):?>
+								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>月
+						<select name='hire_end_date_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=31;$i++):?>
+								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>日
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='maincontent'>
+	<div class='card employee_insert' style='margin-top:10px;'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">社員情報</div>
+		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> 性別</label>
+				<div class='col-sm-9'>
+					<select name='gender' class='form-control form-control-sm' style='width:163px;'>
+						<option value='1'>男</option>
+						<option value='2'>女</option>
 					</select>
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class=''>■</span> 在留期間</label>
+				<label class='col-sm-3'><span class='red'>■</span> 生年月日</label>
 				<div class='col-sm-9'>
-					<p class='error_text' id='resident_expire_msgbox'></p>
-					<select name='resident_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
-						<option value=''> ---- </option>
-						<?php for($i=1;$i<20;$i++):?>
-							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
-						<?php 
-						endfor?>
-					</select>年
-<!-- 					<select name='resident_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-						<option value=''> -- </option>
-						<?php for($i=1;$i<=12;$i++):?>
-							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
-						<?php endfor?>
-					</select>月
-					<select name='resident_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-						<option value=''> -- </option>
-						<?php for($i=1;$i<=31;$i++):?>
-							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
-						<?php endfor?>
-					</select>日
- -->				</div>
-			</div>
-<!-- 			<div class='form-group row'>
-				<label class='col-sm-3'><span class=''>■</span> 在留許可年月日</label>
-				<div class='col-sm-9'>
-					<p class='error_text' id='resident_apply_msgbox'></p>
-					<select name='resident_apply_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+					<p class='error_text' id='birthday_msgbox'></p>
+					<select name='birthday_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
 						<option value=''> ---- </option>
 						<?php for($i=0;$i<100;$i++):?>
-							<option style='text-align:right;' value='<?php echo (date("Y")-10+$i)?>'><?php echo (date("Y")-10+$i)?></option>
-						<?php 
+							<option style='text-align:right;' value='<?php echo (1940+$i)?>'><?php echo (1940+$i)?></option>
+						<?php if((1940+$i)>=date("Y",time()-60*60*24*365*20)){ $i=100; }
 						endfor?>
 					</select>年
-					<select name='resident_apply_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+					<select name='birthday_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
 						<option value=''> -- </option>
 						<?php for($i=1;$i<=12;$i++):?>
-							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
 						<?php endfor?>
 					</select>月
-					<select name='resident_apply_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+					<select name='birthday_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
 						<option value=''> -- </option>
 						<?php for($i=1;$i<=31;$i++):?>
-							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
 						<?php endfor?>
 					</select>日
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class=''>■</span> マイナンバー</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='my_number_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' name='my_number_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:60px;'/> -
+					<input type='text' class='form-control form-control-sm' name='my_number_2' value='' maxlength='4' placeholder='5678' style='display:inline-block;width:60px;'/> -
+					<input type='text' class='form-control form-control-sm' name='my_number_3' value='' maxlength='4' placeholder='9012' style='display:inline-block;width:60px;'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> 連絡先</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='tel_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' name='tel_1' value='' placeholder='090' maxlength='4' style='display:inline-block;width:50px;'/> -
+					<input type='text' class='form-control form-control-sm' name='tel_2' value='' placeholder='1234' maxlength='4' style='display:inline-block;width:60px;'/> -
+					<input type='text' class='form-control form-control-sm' name='tel_3' value='' placeholder='5678' maxlength='4' style='display:inline-block;width:60px;'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> 郵便番号</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='postal_code_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' id='postal_code_1' name='postal_code_1' maxlength='3' value='' size='3' placeholder='123' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,1,"user")'/>
+					- 
+					<input type='text' class='form-control form-control-sm' id='postal_code_2' name='postal_code_2' maxlength='4' size='4' value='' placeholder='4567' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,2,"user")'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> 住所 1</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='address_1_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' id='address_1' name='address_1' value='' placeholder='東京都港区芝' style='display:inline-block;'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> 住所 2</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='address_2_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' id='address_2' name='address_2' value='' placeholder='２−２２−１５ＳＴＫビール１Ｆ' style='display:inline-block;'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> メールアドレス</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='company_mail_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' <?php if($this->s['employee_idx']!=''):?>readonly='readonly'<?php endif?> name='company_mail' value='' placeholder='test@gngs.co.jp' style='display:inline-block;width:500px;'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class=''>■</span> 最寄り駅</label>
+				<div class='col-sm-9'>
+					<input type='text' class='form-control form-control-sm' name='near_station' value='' placeholder='' style='display:inline-block;width:300px;'/>
+				</div>
+			</div>
+			<div class='form-group row' style='border-bottom:0;'>
+				<label class='col-sm-3'><span class='red'>■</span> 配偶者</label>
+				<div class='col-sm-9'>
+					<select name='married' class='form-control form-control-sm' style='width:63px;'>
+						<option value='1'>有</option>
+						<option value='2'>無</option>
+					</select>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='maincontent'>
+	<div class='card employee_insert' style='margin-top:10px;'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">厚生年金・健康保健・雇用保険</div>
+		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+	<!-- 		<div class='form-group row'>
+				<label class='col-sm-3'><span class=''>■</span> 健康保険交付日</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='health_insurance_date_msgbox'></p>
+					<select name='health_insurance_date_y1' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+						<option value='R'>令和</option>
+						<option value='H'>平成</option>
+						<option value='S'>昭和</option>
+					</select>
+					<select name='health_insurance_date_y2' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+						<option value=''> ---- </option>
+						<?php for($i=1;$i<=64;$i++):?>
+							<option value='<?php echo $i?>'><?php echo $i?>年</option>
+						<?php endfor?>
+					</select>
+					<select name='health_insurance_date_m' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=12;$i++):?>
+							<option value='<?php echo $i?>'><?php echo $i?>月</option>
+						<?php endfor?>
+					</select>
+					<select name='health_insurance_date_d' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=31;$i++):?>
+							<option value='<?php echo $i?>'><?php echo $i?>日</option>
+						<?php endfor?>
+					</select>
 				</div>
 			</div> -->
-			<div class='form-group row'>
-				<label class='col-sm-3'><span class=''>■</span> 在留カード番号</label>
+			<div class='form-group row' style='border-bottom:0;'>
+				<label class='col-sm-3'><span class='red'>■</span> 健康保険番号</label>
 				<div class='col-sm-9'>
-					<p class='error_text' id='resident_card_msgbox'></p>
-					<input type='text' class='form-control form-control-sm' name='resident_card_1' value='' maxlength='2' placeholder='12' style='display:inline-block;width:40px;'/> -
-					<input type='text' class='form-control form-control-sm' name='resident_card_2' value='' maxlength='8' placeholder='34567890' style='display:inline-block;width:100px;'/> -
-					<input type='text' class='form-control form-control-sm' name='resident_card_3' value='' maxlength='2' placeholder='12' style='display:inline-block;width:40px;'/>
+					<p class='error_text' id='health_insurance_no_msgbox'></p>
+					記号
+					<input type='text' class='form-control form-control-sm' name='health_insurance_no_1' value='19421337' maxlength='8' placeholder='19421337' style='display:inline-block;width:95px;'/>
+					番号
+					<input type='text' class='form-control form-control-sm' name='health_insurance_no_2' value='' maxlength='5' placeholder='90' style='display:inline-block;width:35px;'/>
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class=''>■</span> 在留カード期間（満了日）</label>
+				<label class='col-sm-3'><span class='red'>■</span> 基礎年金番号</label>
 				<div class='col-sm-9'>
-					<p class='error_text' id='resident_card_expire_msgbox'></p>
-					<select name='resident_card_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+					<p class='error_text' id='pension_insurance_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' name='pension_insurance_no_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:70px;'/> -
+					<input type='text' class='form-control form-control-sm' name='pension_insurance_no_2' value='' maxlength='6' placeholder='567890' style='display:inline-block;width:100px;'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class=''></span> 雇用保険取得日</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='emp_insurance_date_msgbox'></p>
+					<select name='emp_insurance_date_y1' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+						<option value='R'>令和</option>
+						<option value='H'>平成</option>
+						<option value='S'>昭和</option>
+					</select>
+					<select name='emp_insurance_date_y2' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
 						<option value=''> ---- </option>
-						<?php for($i=0;$i<100;$i++):?>
-							<option style='text-align:right;' value='<?php echo (date("Y")-10+$i)?>'><?php echo (date("Y")-10+$i)?></option>
-						<?php 
-						endfor?>
-					</select>年
-					<select name='resident_card_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<?php for($i=1;$i<=64;$i++):?>
+							<option value='<?php echo $i?>'><?php echo $i?>年</option>
+						<?php endfor?>
+					</select>
+					<select name='emp_insurance_date_m' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
 						<option value=''> -- </option>
 						<?php for($i=1;$i<=12;$i++):?>
-							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<option value='<?php echo $i?>'><?php echo $i?>月</option>
 						<?php endfor?>
-					</select>月
-					<select name='resident_card_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+					</select>
+					<select name='emp_insurance_date_d' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
 						<option value=''> -- </option>
 						<?php for($i=1;$i<=31;$i++):?>
-							<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<option value='<?php echo $i?>'><?php echo $i?>日</option>
 						<?php endfor?>
-					</select>日
+					</select>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> 雇用被保護者番号</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='emp_insurance_no_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' name='emp_insurance_no_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:60px;'/> -
+					<input type='text' class='form-control form-control-sm' name='emp_insurance_no_2' value='' maxlength='6' placeholder='567890' style='display:inline-block;width:80px;'/> -
+					<input type='text' class='form-control form-control-sm' name='emp_insurance_no_3' value='' maxlength='1' placeholder='1' style='display:inline-block;width:35px;'/>
 				</div>
 			</div>
 		</div>
 	</div>
 </div>
 
-
-<div class='card employee_insert' style='margin-top:10px;'>
-	<div class='card-header'>メモ（管理画面のみ表示される）</div>
-	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-		<div class='form-group row' style='border-bottom:0;'>
-			<label class='col-sm-3'><span class=''>■</span> メモ</label>
-			<div class='col-sm-9'>
-				<p class='error_text' id='employee_memo_msgbox'></p>
-				<textarea class='form-control form-control-sm' rows='4' name='employee_memo'></textarea>
+<div class='maincontent'>
+	<div class='card employee_insert' style='margin-top:10px;'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">給与口座情報</div>
+		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> 銀行名</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='bank_code_msgbox'></p>
+					<input type='text' readonly='readonly' class='form-control form-control-sm' id='bank_name' name='bank_name' value='' placeholder='検索ボタンをクリックしてください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:250px;display:inline-block;'/>
+						<input type='text' readonly='readonly' class='form-control form-control-sm' id='bank_code' name='bank_code' value='' placeholder='銀行コード' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:100px;display:inline-block;'/>
+						<a href='#none' class='btn btn-danger btn-sm' onclick="$('#bankSelecter').modal('show');return false;">検索</a>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> 支店名</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='branch_code_msgbox'></p>
+					<input type='text' readonly='readonly' class='form-control form-control-sm' id='branch_name' name='branch_name' value='' placeholder='検索ボタンをクリックしてください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:250px;display:inline-block;'/>
+						<input type='text' readonly='readonly' class='form-control form-control-sm' id='branch_code' name='branch_code' value='' placeholder='支店コード' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:100px;display:inline-block;'/>
+				</div>
+			</div>
+			<?php if($this->s['bank_code']!=''):?>
+				<script type='text/javascript'>
+					$.ajax({
+						type: 'GET',
+						url: '/js/zengin-js/source-data/data/banks.json',
+						data: {},
+						dataType:"JSON",
+						error: function(){
+						},
+						success: function(response){
+							bank_data=response;
+							$('#bank_name').val(bank_data["<?php echo $this->s['bank_code']?>"]['name']);
+							<?php if($this->s['branch_code']!=''):?>
+								$.ajax({
+									type: 'GET',
+									url: '/js/zengin-js/source-data/data/branches/<?php echo $this->s['bank_code']?>.json',
+									data: {},
+									dataType:"JSON",
+									error: function(){
+									},
+									success: function(response){
+										branch_data=response;
+										$('#branch_name').val(branch_data["<?php echo $this->s['branch_code']?>"]['name']);
+									},
+								});
+							<?php endif?>
+						},
+					});
+				</script>
+			<?php endif?>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> 口座番号</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='bank_number_msgbox'></p>
+					<select id='bank_type' name='bank_type' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+						<option value='1'>普通</option>
+						<option value='2'>定期</option>
+						<option value='3'>当座</option>
+					</select>
+					<input type='text' class='form-control form-control-sm' id='bank_number' style='width:250px;display:inline-block;' name='bank_number' value='' placeholder='口座番号を入力してください。' maxlength='30'/>
+				</div>
+			</div>
+			<div class='form-group row' style='border-bottom:0;'>
+				<label class='col-sm-3'><span class='red'>■</span> 預金名義人（フリガナ）</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='bank_name_kana_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' name='bank_name_kana_1' value='' placeholder='キン' style='display:inline-block;width:247px;'/>
+					<input type='text' class='form-control form-control-sm' name='bank_name_kana_2' value='' placeholder='タロウ' style='display:inline-block;width:248px;'/>
+				</div>
+			</div>
+			<div class='form-group row' style='border-bottom:0;'>
+				<label class='col-sm-3'><span class=''>■</span> 預金名義人（漢字）</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='bank_name_kanji_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' name='bank_name_kanji_1' value='' placeholder='金' style='display:inline-block;width:247px;'/>
+					<input type='text' class='form-control form-control-sm' name='bank_name_kanji_2' value='' placeholder='太郎' style='display:inline-block;width:248px;'/>
+				</div>
 			</div>
 		</div>
 	</div>
 </div>
 
+<div class='maincontent'>
+	<div class='card employee_insert' style='margin-top:10px;'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">国籍・パスポート＆在留資格情報</div>
+		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+			<div class='form-group row'>
+				<label class='col-sm-3'><span class='red'>■</span> 国籍</label>
+				<div class='col-sm-9'>
+					<select name='nationality' id='nationality' class='form-control form-control-sm' style='width:auto;display:inline-block;' onchange='cng_nationality(this.value);'>
+						<option value='01'>日本</option>
+						<option value='02'>韓国</option>
+						<option value='03'>中国</option>
+						<option value='04'>大満</option>
+					</select>
+				</div>
+			</div>
+			<div id='nations'>
+				<div class='form-group row'>
+					<label class='col-sm-3'><span class=''>■</span> パスポート番号</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='passport_msgbox'></p>
+						<input type='text' class='form-control form-control-sm' name='passport' value='' maxlength='10' placeholder='AB12345678' style='display:inline-block;width:120px;'/>
+					</div>
+				</div>
+				<div class='form-group row'>
+					<label class='col-sm-3'><span class=''>■</span> パスポート期間（満了日）</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='passport_expire_msgbox'></p>
+						<select name='passport_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+							<option value=''> ---- </option>
+							<?php for($i=0;$i<100;$i++):?>
+								<option style='text-align:right;' value='<?php echo (date("Y")-10+$i)?>'><?php echo (date("Y")-10+$i)?></option>
+							<?php 
+							endfor?>
+						</select>年
+						<select name='passport_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=12;$i++):?>
+								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>月
+						<select name='passport_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=31;$i++):?>
+								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>日
+					</div>
+				</div>
+				<div class='form-group row'>
+					<label class='col-sm-3'><span class=''>■</span> 在留資格</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='visa_code_msgbox'></p>
+						<select name='visa_code' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+							<?php foreach($this->visa_master as $v):?>
+								<option value='<?php echo $v['visa_code']?>'><?php echo $v['visa_name']?></option>
+							<?php endforeach?>
+						</select>
+					</div>
+				</div>
+				<div class='form-group row'>
+					<label class='col-sm-3'><span class=''>■</span> 在留期間</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='resident_expire_msgbox'></p>
+						<select name='resident_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+							<option value=''> ---- </option>
+							<?php for($i=1;$i<20;$i++):?>
+								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+							<?php 
+							endfor?>
+						</select>年
+	<!-- 					<select name='resident_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=12;$i++):?>
+								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>月
+						<select name='resident_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=31;$i++):?>
+								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>日
+	-->				</div>
+				</div>
+	<!-- 			<div class='form-group row'>
+					<label class='col-sm-3'><span class=''>■</span> 在留許可年月日</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='resident_apply_msgbox'></p>
+						<select name='resident_apply_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+							<option value=''> ---- </option>
+							<?php for($i=0;$i<100;$i++):?>
+								<option style='text-align:right;' value='<?php echo (date("Y")-10+$i)?>'><?php echo (date("Y")-10+$i)?></option>
+							<?php 
+							endfor?>
+						</select>年
+						<select name='resident_apply_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=12;$i++):?>
+								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>月
+						<select name='resident_apply_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=31;$i++):?>
+								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>日
+					</div>
+				</div> -->
+				<div class='form-group row'>
+					<label class='col-sm-3'><span class=''>■</span> 在留カード番号</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='resident_card_msgbox'></p>
+						<input type='text' class='form-control form-control-sm' name='resident_card_1' value='' maxlength='2' placeholder='12' style='display:inline-block;width:40px;'/> -
+						<input type='text' class='form-control form-control-sm' name='resident_card_2' value='' maxlength='8' placeholder='34567890' style='display:inline-block;width:100px;'/> -
+						<input type='text' class='form-control form-control-sm' name='resident_card_3' value='' maxlength='2' placeholder='12' style='display:inline-block;width:40px;'/>
+					</div>
+				</div>
+				<div class='form-group row'>
+					<label class='col-sm-3'><span class=''>■</span> 在留カード期間（満了日）</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='resident_card_expire_msgbox'></p>
+						<select name='resident_card_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+							<option value=''> ---- </option>
+							<?php for($i=0;$i<100;$i++):?>
+								<option style='text-align:right;' value='<?php echo (date("Y")-10+$i)?>'><?php echo (date("Y")-10+$i)?></option>
+							<?php 
+							endfor?>
+						</select>年
+						<select name='resident_card_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=12;$i++):?>
+								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>月
+						<select name='resident_card_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=31;$i++):?>
+								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>日
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class='maincontent'>
+	<div class='card employee_insert' style='margin-top:10px;'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">メモ（管理画面のみ表示される）</div>
+		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+			<div class='form-group row' style='border-bottom:0;'>
+				<label class='col-sm-3'><span class=''>■</span> メモ</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='employee_memo_msgbox'></p>
+					<textarea class='form-control form-control-sm' rows='4' name='employee_memo'></textarea>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
 <div class='text-center' style='margin-top:20px;'>
-	<a href='#none' class='btn btn-danger' onclick='location.href="/resources/employee";return false;'>戻る</a>
+	<a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employee";return false;'>戻る</a>
 	<input type='submit' class='btn btn-warning' onclick='chk_employee_form(document.getElementById("employee_form"),"direct");return false;' value='保存'/>
 
 	<?php if($this->s['employee_idx']!=''):?>
@@ -1683,15 +1687,4 @@ function fixBankCode(){
 		document.getElementById("bank_code_selected").disabled=true;
 	}
 }
-
-
-
 </script>
-
-
-
-
-
-
-
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

@@ -1,10 +1,3 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/resources.phtml';?>
-<h1><?php if($this->s['employee_idx']==''):?>
-	社員登録
-	<?php else:?>
-		社員情報修正
-	<?php endif?>（プロジェクト設定）</h1>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -20,6 +13,13 @@
 	<?php endif?>
   </ol>
 </nav>
+
+<h1><?php if($this->s['employee_idx']==''):?>
+	社員登録
+	<?php else:?>
+		社員情報修正
+	<?php endif?>（プロジェクト設定）</h1>
+
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -36,9 +36,10 @@
 <?php for($pi=0;$pi<5;$pi++):
 $pj=$this->s['project'][$pi];
 ?>
+<div class='maincontent'>
 	<div class='card employee_insert' id='employee_insert_<?php echo ($pi+1)?>'>
 		<div class='card-header'>
-			<p style='float:left;padding:0;margin:0;'>プロジェクト設定 <?php if(($pi+1)>=2):?>(<?php echo ($pi+1)?>)<?php endif?></p>
+			<p style='float:left;padding:0;margin:0;'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">プロジェクト設定 <?php if(($pi+1)>=2):?>(<?php echo ($pi+1)?>)<?php endif?></p>
 			<p style='float:right;padding:0;margin:0;'>
 			</p>
 			<p style='clear:both;padding:0;margin:0;'></p>
@@ -120,6 +121,7 @@ $pj=$this->s['project'][$pi];
 			</div>
 		</div>
 	</div>
+</div>
 <?php endfor?>
 
 
@@ -128,7 +130,7 @@ $pj=$this->s['project'][$pi];
 		<a href='#none' class='btn btn-secondary' onclick='history.go(-1);return false;'>戻る</a>
 		<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form_step"),"direct");return false;' value='保存'/>
 	<?php else:?>
-		<a href='#none' class='btn btn-danger' onclick='location.href="/resources/employeewrite_4step";return false;'>戻る</a>
+		<a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employeewrite_4step";return false;'>戻る</a>
 		<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form_step"));return false;' value='次へ'/>
 	<?php endif?>
 

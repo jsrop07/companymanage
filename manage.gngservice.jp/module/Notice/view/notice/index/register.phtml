@@ -129,97 +129,113 @@
 <input type='hidden' name='notice_no' id='notice_no' value='<?php echo $this->d['notice_no']?>'/>
 <input type='hidden' name='selected_user' value=''/>
 <input type='hidden' id='old_publish_date' value='<?php echo $this->d['publish_date']?>'/>
-<div class='card employee_insert'>
-    <div class='card-header'>基本情報</div>
-    <div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-        <div class='form-group row'>
-            <label class='col-sm-3'><span class='red'>■</span> タイトル</label>
-            <div class='col-sm-9'>
-                <input type='text' class='form-control' name='notice_title' value='<?php echo $this->d['notice_title']?>'/>
-            </div>
-        </div>
-        <div class='form-group row'>
-            <label class='col-sm-3'><span class='red'>■</span> 公開方式</label>
-            <div class='col-sm-9'>
-                <label><input type='radio' name='publish_type' id='publish_type_time' value='time' <?php if($this->d['publish_type']=='' || $this->d['publish_type']=='time'){ echo " checked='checked'";}?> onclick='changePublishType(this.value);'/> 時刻公開</label> &nbsp; &nbsp; &nbsp;  
-                <label><input type='radio' name='publish_type' id='publish_type_now' value='now' <?php if($this->d['publish_type']=='now'){ echo " checked='checked'";}?> onclick='changePublishType(this.value);'/> すぐ公開</label> &nbsp; &nbsp;  &nbsp;
-                <label><input type='radio' name='publish_type' id='publish_type_not' value='not' <?php if($this->d['publish_type']=='not'){ echo " checked='checked'";}?> onclick='changePublishType(this.value);'/> 保留</label>
-            </div>
-        </div>
-        <div class='form-group row' id='publish_date_case'>
-            <label class='col-sm-3'><span class='red'>■</span> 発信日</label>
-            <div class='col-sm-9'>
-                <input type='text' class='form-control' name='publish_date' id='publish_date' value='<?php echo $this->d['publish_date']?>' readonly='readonly'/>
-            </div>
-        </div>
-        <div class='form-group row' id='validate_date_case'>
-            <label class='col-sm-3'><span class='red'>■</span> 満了日</label>
-            <div class='col-sm-9'>
-                <input type='text' class='form-control' name='validate_date' id='validate_date' value='<?php echo $this->d['validate_date']?>' readonly='readonly'/>
-            </div>
-        </div>
-        <div class='form-group row' id='push_send_case'>
-            <label class='col-sm-3'><span class='red'>■</span> プッシュ通知有無</label>
-            <div class='col-sm-9'>
-                <label><input type='radio' name='push_send' id='push_send_y' value='y' <?php if($this->d['push_send']=='' || $this->d['push_send']=='y'){ echo " checked='checked'";}?>/> 通知する</label> &nbsp; &nbsp;  &nbsp;
-                <label><input type='radio' name='push_send' id='push_send_n' value='n' <?php if($this->d['push_send']=='n'){ echo " checked='checked'";}?>/> 通知しない</label>
-            </div>
-        </div>
-        <div class='form-group row'>
-            <label class='col-sm-3'><span class='red'>■</span> 内容</label>
-            <div class='col-sm-9'>
-                <textarea class='form-control' name='notice_detail' rows='10'><?php echo $this->d['notice_detail']?></textarea>
-            </div>
-        </div>
+<!-- style追加
+    作成：丁錫圓
+    作成日：2024/02/08
+    修正前：
+        <div class='card employee_insert'>
+        <div class='card-header'>基本情報</div>
+        <div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+            <div class='form-group row'>
+                <label class='col-sm-3'><span class='red'>■</span> タイトル</label>
+                <div class='col-sm-9'>
+                    <input type='text' class='form-control' name='notice_title' value='<?php echo $this->d['notice_title']?>'/>
 
-        <div class='form-group row'>
-            <label class='col-sm-3'><span class='red'>■</span> 受信者</label>
-            <div class='col-sm-9'>
-                <div class='row'>
-                    <div class='col-sm-5'>
-                        社員リスト
-                        <select id='members' style='width:100%;height:200px;' multiple>
-                            <?php foreach($this->memberList as $m):?>
-                                <?php $exists_employee=false;
-                                foreach($this->d['notice_connect_user'] as $u):?>
-                                    <?php if($u['employee_idx']==$m['employee_idx']){ $exists_employee=true; }
-                                endforeach;
-                                if($exists_employee==false):?>
-                                    <option value='<?php echo $m['employee_idx']?>'><?php echo $m['employee_name_kanji_1']?> <?php echo $m['employee_name_kanji_2']?> (<?php echo $m['employee_name_kana_1']?> <?php echo $m['employee_name_kana_2']?>)</option>
-                                <?php endif;?>
-                            <?php endforeach;?>
-                        </select>
-                    </div>
-                    <div class='col-sm-2 text-center' style='padding-top:100px;'>
-                        <button class='btn btn-warning' onclick='undoSelectMemberList();return false;'>
-                            <svg class="bi bi-caret-left" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                <path fill-rule="evenodd" d="M10 12.796L4.519 8 10 3.204v9.592zm-.659.753l-5.48-4.796a1 1 0 010-1.506l5.48-4.796A1 1 0 0111 3.204v9.592a1 1 0 01-1.659.753z" clip-rule="evenodd"/>
-                            </svg>
-                        </button>
-                        <button class='btn btn-warning' st onclick='selectMemberList();return false;'>
-                            <svg class="bi bi-caret-right" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                <path fill-rule="evenodd" d="M6 12.796L11.481 8 6 3.204v9.592zm.659.753l5.48-4.796a1 1 0 000-1.506L6.66 2.451C6.011 1.885 5 2.345 5 3.204v9.592a1 1 0 001.659.753z" clip-rule="evenodd"/>
-                            </svg>
-                        </button>
-                    </div>
-                    <div class='col-sm-5'>
-                        受信者リスト
-                        <select id='selected_members' name='selected_members' style='width:100%;height:200px;' multiple>
-                            <?php foreach($this->d['notice_connect_user']as $u):?>
-                                <?php foreach($this->memberList as $m):
-                                    if($m['employee_idx']==$u['employee_idx']):?>
-                                        <option value='<?php echo $u['employee_idx']?>'><?php echo $m['employee_name_kanji_1']?> <?php echo $m['employee_name_kanji_2']?> (<?php echo $m['employee_name_kana_1']?> <?php echo $m['employee_name_kana_2']?>)</option>
+--> 
+<!-- 修正後 -->
+<div class="maincontent">
+    <div class='card employee_insert'>
+        <div class='card-header'><img src="/img/back_admin.svg" height="32" width="4" style="border-radius: 100px; margin-right: 16px;">基本情報</div>
+        <div class='card-body'>
+            <div class='form-group row'>
+                <label class='col-sm-3'><span class='red'>■</span> タイトル</label>
+                <div class='col-sm-9'>
+                    <input type='text' class='form-control' name='notice_title' value='<?php echo $this->d['notice_title']?>'/>
+                </div>
+            </div>
+<!-- ここまで -->
+            <div class='form-group row'>
+                <label class='col-sm-3'><span class='red'>■</span> 公開方式</label>
+                <div class='col-sm-9'>
+                    <label><input type='radio' name='publish_type' id='publish_type_time' value='time' <?php if($this->d['publish_type']=='' || $this->d['publish_type']=='time'){ echo " checked='checked'";}?> onclick='changePublishType(this.value);'/> 時刻公開</label> &nbsp; &nbsp; &nbsp;  
+                    <label><input type='radio' name='publish_type' id='publish_type_now' value='now' <?php if($this->d['publish_type']=='now'){ echo " checked='checked'";}?> onclick='changePublishType(this.value);'/> すぐ公開</label> &nbsp; &nbsp;  &nbsp;
+                    <label><input type='radio' name='publish_type' id='publish_type_not' value='not' <?php if($this->d['publish_type']=='not'){ echo " checked='checked'";}?> onclick='changePublishType(this.value);'/> 保留</label>
+                </div>
+            </div>
+            <div class='form-group row' id='publish_date_case'>
+                <label class='col-sm-3'><span class='red'>■</span> 発信日</label>
+                <div class='col-sm-9'>
+                    <input type='text' class='form-control' name='publish_date' id='publish_date' value='<?php echo $this->d['publish_date']?>' readonly='readonly'/>
+                </div>
+            </div>
+            <div class='form-group row' id='validate_date_case'>
+                <label class='col-sm-3'><span class='red'>■</span> 満了日</label>
+                <div class='col-sm-9'>
+                    <input type='text' class='form-control' name='validate_date' id='validate_date' value='<?php echo $this->d['validate_date']?>' readonly='readonly'/>
+                </div>
+            </div>
+            <div class='form-group row' id='push_send_case'>
+                <label class='col-sm-3'><span class='red'>■</span> プッシュ通知有無</label>
+                <div class='col-sm-9'>
+                    <label><input type='radio' name='push_send' id='push_send_y' value='y' <?php if($this->d['push_send']=='' || $this->d['push_send']=='y'){ echo " checked='checked'";}?>/> 通知する</label> &nbsp; &nbsp;  &nbsp;
+                    <label><input type='radio' name='push_send' id='push_send_n' value='n' <?php if($this->d['push_send']=='n'){ echo " checked='checked'";}?>/> 通知しない</label>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-sm-3'><span class='red'>■</span> 内容</label>
+                <div class='col-sm-9'>
+                    <textarea class='form-control' name='notice_detail' rows='10'><?php echo $this->d['notice_detail']?></textarea>
+                </div>
+            </div>
 
-                                    <?php endif?>
+            <div class='form-group row'>
+                <label class='col-sm-3'><span class='red'>■</span> 受信者</label>
+                <div class='col-sm-9'>
+                    <div class='row'>
+                        <div class='col-sm-5'>
+                            社員リスト
+                            <select id='members' style='width:100%;height:200px;' multiple>
+                                <?php foreach($this->memberList as $m):?>
+                                    <?php $exists_employee=false;
+                                    foreach($this->d['notice_connect_user'] as $u):?>
+                                        <?php if($u['employee_idx']==$m['employee_idx']){ $exists_employee=true; }
+                                    endforeach;
+                                    if($exists_employee==false):?>
+                                        <option value='<?php echo $m['employee_idx']?>'><?php echo $m['employee_name_kanji_1']?> <?php echo $m['employee_name_kanji_2']?> (<?php echo $m['employee_name_kana_1']?> <?php echo $m['employee_name_kana_2']?>)</option>
+                                    <?php endif;?>
+                                <?php endforeach;?>
+                            </select>
+                        </div>
+                        <div class='col-sm-2 text-center' style='padding-top:100px;'>
+                            <button class='btn btn-warning' onclick='undoSelectMemberList();return false;'>
+                                <svg class="bi bi-caret-left" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" d="M10 12.796L4.519 8 10 3.204v9.592zm-.659.753l-5.48-4.796a1 1 0 010-1.506l5.48-4.796A1 1 0 0111 3.204v9.592a1 1 0 01-1.659.753z" clip-rule="evenodd"/>
+                                </svg>
+                            </button>
+                            <button class='btn btn-warning' st onclick='selectMemberList();return false;'>
+                                <svg class="bi bi-caret-right" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" d="M6 12.796L11.481 8 6 3.204v9.592zm.659.753l5.48-4.796a1 1 0 000-1.506L6.66 2.451C6.011 1.885 5 2.345 5 3.204v9.592a1 1 0 001.659.753z" clip-rule="evenodd"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class='col-sm-5'>
+                            受信者リスト
+                            <select id='selected_members' name='selected_members' style='width:100%;height:200px;' multiple>
+                                <?php foreach($this->d['notice_connect_user']as $u):?>
+                                    <?php foreach($this->memberList as $m):
+                                        if($m['employee_idx']==$u['employee_idx']):?>
+                                            <option value='<?php echo $u['employee_idx']?>'><?php echo $m['employee_name_kanji_1']?> <?php echo $m['employee_name_kanji_2']?> (<?php echo $m['employee_name_kana_1']?> <?php echo $m['employee_name_kana_2']?>)</option>
+
+                                        <?php endif?>
+                                    <?php endforeach?>
                                 <?php endforeach?>
-                            <?php endforeach?>
-                        </select>
+                            </select>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
 </div>
 <div class='text-center' style='margin-top:30px;margin-bottom:30px;'>
         <button class='btn btn-danger'>登録</button>
