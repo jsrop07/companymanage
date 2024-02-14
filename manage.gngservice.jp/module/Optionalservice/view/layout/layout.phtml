@@ -159,8 +159,8 @@
 
   <header>
     <div class="site_info">
-      <button class="btn_logo" style="margin-left: 39px"onclick="location.href='/'">
-        <img src="/img/hd_logo 1.png" height="43px" width="107px">
+      <button class="btn_logo" style="margin-left: 20px"onclick="location.href='/'">
+        <img src="/img/G&G-Service.png" height="43px" width="auto">
       </button>
       <h class="desc_ver">社内管理システム <small>Ver 0.9</small></h>
     </div>
@@ -169,7 +169,7 @@
       <?php if ($_SESSION["userInfo"]["user_email"] != ""): ?>
         <a class="menu_header" style="margin-right: 16px;"><?= $_SESSION["userInfo"]["user_nickname"] ?> 様</a>
         <a class="menu_header" style="margin-right: 24px;">前回のログイン：<?= date("Y/m/d H:i", strtotime($_SESSION["userInfo"]["past_login_date"])) ?></a>
-        <a class="menu_header" style="margin-right: 24px; font-weight: 500;" href="/user/logout"><img src="/img/ic.svg" style="margin-right: 4px; ">ログアウト</a>
+        <a class="menu_header" style="margin-right: 24px; font-weight: 500;" href="/user/logout"><img src="/img/logoutIcon.png" style="margin-right: 4px; ">ログアウト</a>
         <button class="btn_setting" style="margin-right: 32px;" href="/user/myinfo"><img src='/img/icon_setting.png' style="height:30px; cursor:pointer; -webkit-filter: invert(100%);"/></button>
       <?php endif?>
     </div>
