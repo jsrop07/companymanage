@@ -37,7 +37,7 @@
 		<?php if(is_file($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$this->data['data1']['employee_idx'])):?>
 			<!-- style追加
 	作成：丁錫圓
-	作成日：2024/02/013
+	作成日：2024/02/13
 	修正前：
 	<?php if(is_file($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$this->data['data1']['employee_idx'])):?>
 			<img class='memberImage' src='/member_face/<?php echo $this->data['data1']['employee_idx']?>' style='width:100%;border-radius:6px;'/>
@@ -47,9 +47,9 @@
 		<div style='text-align:center; padding-top:16px; padding-bottom:16px;'><button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button></div>
 	--> 
 <!-- 修正後 -->
-			<img class='memberImage' src='/member_face/<?php echo $this->data['data1']['employee_idx']?>' style='width:100%;border-radius:6px; min-width:200px;'/>
+			<img class='memberImage' src='/member_face/<?php echo $this->data['data1']['employee_idx']?>' style='width:100%;border-radius:6px; min-width:274px;'/>
 		<?php else:?>
-			<img class='memberImage' src='/img/user_profile.png' style='width:100%; border-radius:6px; min-width:200px;'/>
+			<img class='memberImage' src='/img/user_profile.png' style='width:100%; border-radius:6px; min-width:274px;'/>
 		<?php endif?>
 		<div style='text-align:center; padding-top:16px; padding-bottom:16px; min-width:200px;'><button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button></div>
 	</div>
