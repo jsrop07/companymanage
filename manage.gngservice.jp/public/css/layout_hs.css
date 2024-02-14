@@ -85,7 +85,6 @@ body > nav {
 
 
 aside {
-  min-height: calc(100vh - 118px);
   border-right: 1px solid #CED4DA;
   padding: 24px;
   grid-row: 3 / -1;
@@ -108,6 +107,7 @@ aside {
 
 
 main {
+  min-height: calc(100vh - 325px);
   background: #F2FAF9;
 }
 
@@ -159,7 +159,7 @@ footer {
 
 
 /* card css */
-.red{ color: red; }
+.red { color: red; }
 .error_text {
   color :red;
   padding: 0;
@@ -191,7 +191,8 @@ footer {
   font-size: 20px;
   font-weight: 700;
 }
-.card.emegra > .card-header > .deco {
+.card.emegra > .card-header::before {
+  content: "";
   height: 32px;
   width: 4px;
   margin-right: 16px;
@@ -215,18 +216,32 @@ dl.emegra > dd {
 
 dl.emegra {
   display: grid;
+  column-gap: 40px;
   row-gap: 16px;
   padding-left: 40px;
 }
 dl.emegra > dt,
 dl.emegra > dd {
   display: flex;
-  gap: 8px;
   font-size: 16px;
   font-weight: 400;
 }
 dl.emegra > dt {
   font-weight: 700;
+  justify-content: right;
+}
+dl.emegra > dt.essential::after {
+  content: "必須";
+  height: 20px; 
+  width: 40px;
+  margin-left: 8px;
+  border-radius: 6px;
+  background: #CE2F2D;
+  text-align: center;
+  line-height: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
 }
 dl.emegra > dd.expand {
   flex-direction: column;

@@ -92,12 +92,12 @@
     </div>
 
 
-    <!-- navbar, header変更
-    作成：林
-    修正：朴夏成
-    修正日：2024/01/31
-  -->
-    <!-- 修正前：
+	<!-- navbar, header変更
+		作成：林
+		修正：朴夏成
+		修正日：2024/01/31
+	-->
+	<!-- 修正前： <?php /* ?>
   <header>
     <nav class="navbar fixed-top navbar-expand-sm navbar-dark bg-dark">
       <div class="container-fluid">
@@ -152,92 +152,92 @@
       </div>
     </div>
   <?php endif?>
-  -->
+	<?php */ ?> -->
+	
+	<!-- 修正後： -->
+	<?php if ($_SESSION["userInfo"]["user_email"] != ""): ?>
+		<header>
+			<div class="site_info">
+				<button class="btn_logo" style="margin-left: 20px"onclick="location.href='/'">
+					<img src="/img/GngsLogo.png" height="43px" width="auto">
+				</button>
 
-  <!-- 修正後： -->
-  <?php if ($_SESSION["userInfo"]["user_email"] != ""): ?>
-
-  <header>
-    <div class="site_info">
-      <button class="btn_logo" style="margin-left: 20px"onclick="location.href='/'">
-        <img src="/img/G&G-Service.png" height="43px" width="auto">
-      </button>
-      <h class="desc_ver">社内管理システム <small>Ver 0.9</small></h>
-    </div>
-    
-    <div class="header_menu">
-      <?php if ($_SESSION["userInfo"]["user_email"] != ""): ?>
-        <a class="menu_header" style="margin-right: 16px;"><?= $_SESSION["userInfo"]["user_nickname"] ?> 様</a>
-        <a class="menu_header" style="margin-right: 24px;">前回のログイン：<?= date("Y/m/d H:i", strtotime($_SESSION["userInfo"]["past_login_date"])) ?></a>
-        <a class="menu_header" style="margin-right: 24px; font-weight: 500;" href="/user/logout"><img src="/img/logoutIcon.png" style="margin-right: 4px; ">ログアウト</a>
-        <button class="btn_setting" style="margin-right: 32px;" href="/user/myinfo"><img src='/img/icon_setting.png' style="height:30px; cursor:pointer; -webkit-filter: invert(100%);"/></button>
-      <?php endif?>
-    </div>
-  </header>
-
-  <nav>
-    <?php
-      $server_uri = $_SERVER["REQUEST_URI"];
-    
-      $main_uri = ["/notice", ["/resources/employee", "/resources/koka"], ["/attendance", "/vacation"], "/benefits", ["/system/consent", "/application/job", "/application/tax"], "/resources/depart", "/resources/project", "/master"];
-      $main_title = ["お知らせ管理", "人事・考課管理", "勤怠管理", "交通費・その他経費管理", "各種申請管理", "所属管理", "プロジェクト情報管理", "マスタ管理"];
-      $active_index = count($main_uri); //point last index(system menu)
-    ?>
-    
-    <?php foreach ($main_uri as $i => $value): $menu_active = false; ?>
-      <?php
-        if (is_array($value)) {
-          foreach ($value as $v) {
-            if (substr($server_uri, 0, strlen($v)) == $v) {
-              $menu_active = true;
-              $active_index = $i;
-            }
-          }
-        }
-        elseif (substr($server_uri, 0 ,strlen($value)) == $value) {
-          $menu_active = true;
-          $active_index = $i;
-        }
+				<h class="desc_ver">社内管理システム <small>Ver 0.9</small></h>
+			</div>
+		
+			<div class="header_menu">
+				<?php if ($_SESSION["userInfo"]["user_email"] != ""): ?>
+					<a class="menu_header" style="margin-right: 16px;"><?php echo $_SESSION["userInfo"]["user_name"]; ?> 様</a>
+					<a class="menu_header" style="margin-right: 24px;">前回のログイン：<?= date("Y/m/d H:i", strtotime($_SESSION["userInfo"]["past_login_date"])) ?></a>
+					<a class="menu_header" style="margin-right: 24px; font-weight: 500;" href="/user/logout"><img src="/img/logoutIcon.png" style="margin-right: 4px;">ログアウト</a>
+					<button class="btn_setting" style="margin-right: 32px;" href="/user/myinfo"><img src="/img/icon_setting.png" style="height: 30px; cursor: pointer; -webkit-filter: invert(100%);"/></button>
+				<?php endif; ?>
+			</div>
+		</header>
+		
+		<nav>
+			<?php
+				$server_uri = $_SERVER["REQUEST_URI"];
+				
+				$main_uri = ["/notice", ["/resources/employee", "/resources/koka"], ["/attendance", "/vacation"], "/benefits", ["/system/consent", "/application/job", "/application/tax"], "/resources/depart", "/resources/project", "/master"];
+				$main_title = ["お知らせ管理", "人事・考課管理", "勤怠管理", "交通費・その他経費管理", "各種申請管理", "所属管理", "プロジェクト情報管理", "マスタ管理"];
+				$active_index = count($main_uri); //point last index(system menu)
+			?>
+			
+			<?php foreach ($main_uri as $i => $value): 
+				$menu_active = false;
+				
+				if (is_array($value)) {
+					foreach ($value as $v) {
+						if (substr($server_uri, 0, strlen($v)) == $v) {
+							$menu_active = true;
+							$active_index = $i;
+						}
+					}
+				}
+				elseif (substr($server_uri, 0 ,strlen($value)) == $value) {
+					$menu_active = true;
+					$active_index = $i;
+				}
       ?>
+				<button class="btn_nav <?php echo $menu_active ? "active" : "" ?>" onclick="location.href='<?php echo is_array($value) ? $value[0] : $value; ?>'"><?= $main_title[$i] ?></button>
+			<?php endforeach; ?>
+		</nav>
+		
+		<?php
+			$sub_uri = [[["/notice/list", "/notice/view"], ["/notice/register"]],
+				[["/resources/employee"], ["/resources/koka"]],
+				[["/attendance/log_daily", "/attendance/log_monthly", "/attendance/log_yearly", "/attendance/log_member"], ["/vacation"]],
+				[["/benefits/commute"], ["/benefits/others"]],
+				[["/system/consent"], ["/application/job"], ["/application/tax"]],
+				[["/resources/depart"]],
+				[["/resources/project"]],
+				[["/master/position"], ["/master/skill"], ["/master/holidays"], ["/master/holidaytype"]],
+				[["/system/log"], ["/system/pushlog"]]];
 
-      <button class="btn_nav <?php echo $menu_active ? "active" : "" ?>" onclick="location.href='<?php echo is_array($value) ? $value[0] : $value; ?>'"><?= $main_title[$i] ?></button>
-    <?php endforeach; ?>
-  </nav>
-
-  <?php
-    $sub_uri = [[["/notice/list", "/notice/view"], ["/notice/register"]],
-                [["/resources/employee"], ["/resources/koka"]],
-                [["/attendance/log_daily", "/attendance/log_monthly", "/attendance/log_yearly", "/attendance/log_member"], ["/vacation"]],
-                [["/benefits/commute"], ["/benefits/others"]],
-                [["/system/consent"], ["/application/job"], ["/application/tax"]],
-                [["/resources/depart"]],
-                [["/resources/project"]],
-                [["/master/position"], ["/master/skill"], ["/master/holidays"], ["/master/holidaytype"]],
-                [["/system/log"], ["/system/pushlog"]]];
-
-    $sub_title = [["お知らせ一覧", "お知らせ登録"],
-                  ["社員一覧", "考課管理"],
-                  ["出退勤管理", "休暇管理"],
-                  ["交通費", "その他経費管理"],
-                  ["承認管理", "在職証明書発行管理", "源泉徴収票発行管理"],
-                  ["所属管理"],
-                  ["プロジェクト情報管理"],
-                  ["職責管理", "スキル情報管理", "休日情報管理", "休暇情報管理"],
-                  ["システムログ", "プッシュログ"]];
-  ?>
-
-  <?php if (count($sub_uri[$active_index]) > 1 ): ?>
-    <aside>
-      <?php foreach ($sub_uri[$active_index] as $i => $uris): ?>
-        <button class="btn_aside <?php foreach ($uris as $uri) { echo strstr($server_uri, $uri) ? "active" : ""; } ?>" onclick="location.href='<?= $uris[0] ?>'">
-          <?= $sub_title[$active_index][$i] ?>
-        </button>
-      <?php endforeach; ?>
-    </aside>
-  <?php endif; ?>
-
-  <?php endif; ?>
-  <!-- ここまで -->
+			$sub_title = [["お知らせ一覧", "お知らせ登録"],
+				["社員一覧", "考課管理"],
+				["出退勤管理", "休暇管理"],
+				["交通費", "その他経費管理"],
+				["承認管理", "在職証明書発行管理", "源泉徴収票発行管理"],
+				["所属管理"],
+				["プロジェクト情報管理"],
+				["職責管理", "スキル情報管理", "休日情報管理", "休暇情報管理"],
+				["システムログ", "プッシュログ"]];
+		?>
+		
+		<?php if (count($sub_uri[$active_index]) > 1 ): ?>
+			<aside>
+				<?php foreach ($sub_uri[$active_index] as $i => $uris): ?>
+					<button class="btn_aside <?php foreach ($uris as $uri) { echo strstr($server_uri, $uri) ? "active" : ""; }?>" onclick="location.href='<?= $uris[0] ?>'">
+						<?= $sub_title[$active_index][$i] ?>
+					</button>
+				<?php endforeach; ?>
+			</aside>
+		<?php endif; ?>
+	
+	<?php endif; ?>
+	<!-- ここまで -->
 
   <!--Main Layout-->
   <main>
@@ -246,12 +246,13 @@
     </div>
   </main>
 
-  <!-- footer変更
-    作成：林
-    修正：朴夏成
-    修正日：2024/01/31
-  -->
-    <!-- 修正前：
+	<!-- footer変更
+		作成：林
+		修正：朴夏成
+		修正日：2024/01/31
+	-->
+	
+	<!-- 修正前：<?php /* ?>
   <footer>
     <div class="">
       <div class='text-muted text-center'>
@@ -262,28 +263,30 @@
       </div>
     </div>
   </footer>
-  -->
-  
-  <!-- 修正後： -->
-  <footer>
-    <p class="desc_footer">
-      <a style="color: #CED4DA; text-decoration: underline;" href="http://manage.gngservice.jp" target="_blank">G&GService Office Management System</a><br/>
-      Copyright G&GService. All Right Reserved.Test
-    </p>
-  </footer>
+	<?php */ ?> -->
+	
+	<!-- 修正後： -->
+	<footer>
+		<p class="desc_footer">
+			<a style="color: #CED4DA; text-decoration: underline;" href="http://manage.gngservice.jp" target="_blank">G&GService Office Management System</a><br/>
+			Copyright G&GService. All Right Reserved.Test
+		</p>
+	</footer>
 
-  
 
-  <?php if (count($sub_uri[$active_index]) < 2 ): ?>
-    <script type="text/javascript">
-      const main = document.body.getElementsByTagName("main");
-      main[0].style.gridColumn  = "1 / -1";
-      
-      const footer = document.body.getElementsByTagName("footer");
-      footer[0].style.gridColumn  = "1 / -1";
-    </script>
-  <?php endif; ?>
-  <!-- ここまで　-->
+
+	<script type="text/javascript">
+		<?php if (count($sub_uri[$active_index]) < 2 ): ?>	//サイドバーをなくす
+			const main = document.body.getElementsByTagName("main");
+			main[0].style.gridColumn  = "1 / -1";
+
+			const footer = document.body.getElementsByTagName("footer");
+			footer[0].style.gridColumn  = "1 / -1";
+		<?php endif; ?>
+	</script>
+
+  <script type="text/javascript" src="/js/layout_hs.js"></script>
+	<!-- ここまで　-->
 </body>
 
 </html>
