@@ -25,7 +25,7 @@
 	<div class='card-header'>基本情報</div>
 	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 社員区分</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 社員区分</label>
 			<div class='col-sm-9'>
 				<select name='employee_type' id='employee_type' class='form-control form-control-sm' style='width:163px;' onchange='cng_employee_type(this.value);'>
 					<option value='1'>正社員</option>
@@ -35,21 +35,21 @@
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 社員番号</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 社員番号</label>
 			<div class='col-sm-9'>
 				<p class='error_text' id='employee_no_msgbox'></p>
 				GNGS - <input type='text' class='form-control form-control-sm' name='employee_no' maxlength='4' value='<?php echo $this->last_employee_no?>' placeholder='0123' style='display:inline-block;width:100px;'/>
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> メールアドレス</label>
+			<label class='col-sm-3'><span class='red'>必須</span> メールアドレス</label>
 			<div class='col-sm-9'>
 				<p class='error_text' id='company_mail_msgbox'></p>
 				<input type='text' class='form-control form-control-sm' name='company_mail' value='' placeholder='test@gngs.co.jp' style='display:inline-block;width:500px;'/>
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 社員名（漢字）</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 社員名（漢字）</label>
 			<div class='col-sm-9'>
 				<p class='error_text' id='employee_name_kanji_msgbox'></p>
 				<input type='text' class='form-control form-control-sm' name='employee_name_kanji_1' value='' placeholder='金' style='display:inline-block;width:247px;'/>
@@ -57,7 +57,7 @@
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 社員名（カナ）</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 社員名（カナ）</label>
 			<div class='col-sm-9'>
 				<p class='error_text' id='employee_name_kana_msgbox'></p>
 				<input type='text' class='form-control form-control-sm' name='employee_name_kana_1' value='' placeholder='キン' style='display:inline-block;width:247px;'/>
@@ -65,7 +65,7 @@
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 社員名（ローマ字）</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 社員名（ローマ字）</label>
 			<div class='col-sm-9'>
 				<p class='error_text' id='employee_name_eng_msgbox'></p>
 				<input type='text' class='form-control form-control-sm' name='employee_name_eng_1' value='' placeholder='Kin' style='display:inline-block;width:247px;'/>
@@ -74,7 +74,7 @@
 		</div>
 		<div id='employee_1'>
 			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3'><span class='red'>■</span> 入社日</label>
+				<label class='col-sm-3'><span class='red'>必須</span> 入社日</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='hire_date_msgbox'></p>
 					<select name='hire_date_y' class='form-control form-control-sm' style='display:inline-block;width:70px;text-align:right;'>
@@ -101,7 +101,7 @@
 		</div>
 		<div id='employee_2'>
 			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3'><span class='red'>■</span> 雇用期間</label>
+				<label class='col-sm-3'><span class='red'>必須</span> 雇用期間</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='hire_start_date_msgbox'></p>
 					<select name='hire_start_date_y' class='form-control form-control-sm' style='display:inline-block;width:70px;text-align:right;'>
@@ -154,7 +154,7 @@
 	<div class='card-header'>社員情報</div>
 	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 性別</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 性別</label>
 			<div class='col-sm-9'>
 				<select name='gender' class='form-control form-control-sm' style='width:163px;'>
 					<option value='1'>男</option>
@@ -163,7 +163,7 @@
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 生年月日</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 生年月日</label>
 			<div class='col-sm-9'>
 				<p class='error_text' id='birthday_msgbox'></p>
 				<select name='birthday_y' class='form-control form-control-sm' style='display:inline-block;width:70px;text-align:right;'>
@@ -188,7 +188,7 @@
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 連絡先</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 連絡先</label>
 			<div class='col-sm-9'>
 				<p class='error_text' id='tel_msgbox'></p>
 				<input type='text' class='form-control form-control-sm' name='tel_1' value='' placeholder='090' maxlength='4' style='display:inline-block;width:50px;'/> -
@@ -197,7 +197,7 @@
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 郵便番号</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 郵便番号</label>
 			<div class='col-sm-9'>
 				<p class='error_text' id='postal_code_msgbox'></p>
 				<input type='text' class='form-control form-control-sm' id='postal_code_1' name='postal_code_1' maxlength='3' value='' size='3' placeholder='123' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,1,"user")'/>
@@ -206,14 +206,14 @@
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 住所 1</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 住所 1</label>
 			<div class='col-sm-9'>
 				<p class='error_text' id='address_1_msgbox'></p>
 				<input type='text' class='form-control form-control-sm' id='address_1' name='address_1' value='' placeholder='東京都港区芝' style='display:inline-block;'/>
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 住所 2</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 住所 2</label>
 			<div class='col-sm-9'>
 				<p class='error_text' id='address_2_msgbox'></p>
 				<input type='text' class='form-control form-control-sm' id='address_2' name='address_2' value='' placeholder='２−２２−１５ＳＴＫビール１Ｆ' style='display:inline-block;'/>
@@ -378,7 +378,7 @@
 	<div class='card-header'>外国人情報</div>
 	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 国籍</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 国籍</label>
 			<div class='col-sm-9'>
 				<select name='nationality' id='nationality' class='form-control form-control-sm' style='width:auto;display:inline-block;' onchange='cng_nationality(this.value);'>
 					<option value='01'>日本</option>

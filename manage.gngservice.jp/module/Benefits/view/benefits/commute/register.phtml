@@ -121,13 +121,13 @@
     <div class='card-header'>基本情報</div>
     <div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
         <div class='form-group row'>
-            <label class='col-sm-3'><span class='red'>■</span> タイトル</label>
+            <label class='col-sm-3'><span class='red'>必須</span> タイトル</label>
             <div class='col-sm-9'>
                 <input type='text' class='form-control' name='notice_title' value='<?php echo $this->d['notice_title']?>'/>
             </div>
         </div>
         <div class='form-group row'>
-            <label class='col-sm-3'><span class='red'>■</span> 公開方式</label>
+            <label class='col-sm-3'><span class='red'>必須</span> 公開方式</label>
             <div class='col-sm-9'>
                 <label><input type='radio' name='publish_type' id='publish_type_time' value='time' <?php if($this->d['publish_type']=='' || $this->d['publish_type']=='time'){ echo " checked='checked'";}?> onclick='changePublishType(this.value);'/> 時刻公開</label> &nbsp; &nbsp; &nbsp;  
                 <label><input type='radio' name='publish_type' id='publish_type_now' value='now' <?php if($this->d['publish_type']=='now'){ echo " checked='checked'";}?> onclick='changePublishType(this.value);'/> すぐ公開</label> &nbsp; &nbsp;  &nbsp;
@@ -135,33 +135,33 @@
             </div>
         </div>
         <div class='form-group row' id='publish_date_case'>
-            <label class='col-sm-3'><span class='red'>■</span> 発信日</label>
+            <label class='col-sm-3'><span class='red'>必須</span> 発信日</label>
             <div class='col-sm-9'>
                 <input type='text' class='form-control' name='publish_date' id='publish_date' value='<?php echo $this->d['publish_date']?>' readonly='readonly'/>
             </div>
         </div>
         <div class='form-group row' id='validate_date_case'>
-            <label class='col-sm-3'><span class='red'>■</span> 満了日</label>
+            <label class='col-sm-3'><span class='red'>必須</span> 満了日</label>
             <div class='col-sm-9'>
                 <input type='text' class='form-control' name='validate_date' id='validate_date' value='<?php echo $this->d['validate_date']?>' readonly='readonly'/>
             </div>
         </div>
         <div class='form-group row' id='push_send_case'>
-            <label class='col-sm-3'><span class='red'>■</span> プッシュ通知有無</label>
+            <label class='col-sm-3'><span class='red'>必須</span> プッシュ通知有無</label>
             <div class='col-sm-9'>
                 <label><input type='radio' name='push_send' id='push_send_y' value='y' <?php if($this->d['push_send']=='' || $this->d['push_send']=='y'){ echo " checked='checked'";}?>/> 通知する</label> &nbsp; &nbsp;  &nbsp;
                 <label><input type='radio' name='push_send' id='push_send_n' value='n' <?php if($this->d['push_send']=='n'){ echo " checked='checked'";}?>/> 通知しない</label>
             </div>
         </div>
         <div class='form-group row'>
-            <label class='col-sm-3'><span class='red'>■</span> 内容</label>
+            <label class='col-sm-3'><span class='red'>必須</span> 内容</label>
             <div class='col-sm-9'>
                 <textarea class='form-control' name='notice_detail' rows='10'><?php echo $this->d['notice_detail']?></textarea>
             </div>
         </div>
 
         <div class='form-group row'>
-            <label class='col-sm-3'><span class='red'>■</span> 受信者</label>
+            <label class='col-sm-3'><span class='red'>必須</span> 受信者</label>
             <div class='col-sm-9'>
                 <div class='row'>
                     <div class='col-sm-5'>

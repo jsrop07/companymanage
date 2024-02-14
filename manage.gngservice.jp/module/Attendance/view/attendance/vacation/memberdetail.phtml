@@ -1,9 +1,17 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/attendance.phtml';?>
 <?php
 $yobi = array("日","月","火","水","木","金","土");
 ?>
-
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+        <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
+        <li class="breadcrumb-item"><a href='/vacation'>休暇管理</a></li>
+        <li class="breadcrumb-item"><a href='/vacation/member'>休暇一覧（人）</a></li>
+        <li class="breadcrumb-item active"><a
+                href='/vacation/memberdetail?employee_idx=<?php echo $this->data['employee_idx']?>'><?php echo $this->data['employee_name_kanji_1']?>
+                <?php echo $this->data['employee_name_kanji_2']?></a></li>
+    </ol>
+</nav>
 <div>
     <h1 style='float:left;'><?php echo $this->data['employee_name_kanji_1']?>
         <?php echo $this->data['employee_name_kanji_2']?>（<?php echo $this->data['employee_name_kana_1']?>
@@ -16,17 +24,6 @@ $yobi = array("日","月","火","水","木","金","土");
 <input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);' />
 <input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>' />
 
-<nav aria-label="breadcrumb">
-    <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="/">ホーム</a></li>
-        <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
-        <li class="breadcrumb-item"><a href='/vacation'>休暇管理</a></li>
-        <li class="breadcrumb-item"><a href='/vacation/member'>休暇一覧（人）</a></li>
-        <li class="breadcrumb-item active"><a
-                href='/vacation/memberdetail?employee_idx=<?php echo $this->data['employee_idx']?>'><?php echo $this->data['employee_name_kanji_1']?>
-                <?php echo $this->data['employee_name_kanji_2']?></a></li>
-    </ol>
-</nav>
 <style type='text/css'>
 .card .card-body dt {
     padding-bottom: 10px;
@@ -40,12 +37,14 @@ $yobi = array("日","月","火","水","木","金","土");
     border-bottom: 1px dotted #aaaaaa;
 }
 </style>
-
-
-<div class='list' style='margin-top:10px;'>
-
+<!-- style追加
+作成：丁錫圓
+作成日：2024/02/14
+修正前：<div class='maincontent'> なし 
+修正後　-->
+<div class='maincontent'>
     <div class='card'>
-        <div class='card-header'>休暇情報</div>
+        <div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">休暇情報</div>
         <div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
             <div class='form-group row'>
                 <label class='col-sm-3'>有休（前年度）</label>
@@ -95,8 +94,7 @@ $yobi = array("日","月","火","水","木","金","土");
         </table>
     </div>
 </div>
-
-
+<!-- ここまで -->
 <p class='text-center' style='margin-top:10px;'>
     <a href='/vacation/member' class='btn btn-danger'>戻る</a>
 </p>
@@ -181,6 +179,3 @@ function check_enter(e) {
     }
 }
 </script>
-
-
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

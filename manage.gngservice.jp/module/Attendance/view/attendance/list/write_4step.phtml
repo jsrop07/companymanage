@@ -25,7 +25,7 @@
 		<div class='form-group row'>
 			<div class='col-sm-12 error_text' id='mid_msgbox'></div>
 			<div class='col-sm-8'>
-				<span class='red'>■</span> 組織名<br/>
+				<span class='red'>必須</span> 組織名<br/>
 				<select id='mid_consent_group' class='form-control' size='6' onchange='change_mid_consent_group(this.value);'>
 					<?php foreach($this->all_group_master as $a):?>
 						<option value='<?php echo $a['codes']?>'><?php echo $a['names']?></option>
@@ -33,7 +33,7 @@
 				</select>
 			</div>
 			<div class='col-sm-4'>
-				<span class='red'>■</span> 社員名<br/>
+				<span class='red'>必須</span> 社員名<br/>
 				<select id='mid_consent_id' class='form-control' size='6' multiple onchange='selected_mid($("#mid_consent_group").val(),this.value,$(this).children(":selected").text());return false;'>
 				</select>
 			</div>
@@ -63,7 +63,7 @@
 		<div class='form-group row'>
 			<div class='col-sm-12 error_text' id='last_msgbox'></div>
 			<div class='col-sm-8'>
-				<span class='red'>■</span> 組織名<br/>
+				<span class='red'>必須</span> 組織名<br/>
 				<select id='last_consent_group' class='form-control' size='6' onchange='change_last_consent_group(this.value);'>
 					<?php foreach($this->all_group_master as $a):?>
 						<option value='<?php echo $a['codes']?>'><?php echo $a['names']?></option>
@@ -71,7 +71,7 @@
 				</select>
 			</div>
 			<div class='col-sm-4'>
-				<span class='red'>■</span> 社員名<br/>
+				<span class='red'>必須</span> 社員名<br/>
 				<select id='last_consent_id' class='form-control' size='6' multiple onchange='selected_last($("#last_consent_group").val(),this.value,$(this).children(":selected").text());return false;'>
 				</select>
 			</div>
