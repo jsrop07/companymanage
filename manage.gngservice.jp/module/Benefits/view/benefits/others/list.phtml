@@ -141,16 +141,15 @@ h2 {
             <th class='text-center' style='min-width:120px'>使用日</th>
             <th class='text-center' style='min-width:100px;'>区分</th>
             <th class='text-center' style='min-width'>金額</th>
-            <th class='text-center' style='min-width'>備考</th>
+            <th class='text-left' style='min-width'>備考</th>
             <th class='text-center' style='min-width:100px'>履歴</th>
-            <th class='text-center' style='min-width'>ステータス</th>
+            <th class='text-left' style='min-width'>ステータス</th>
             <th class='text-center' style='min-width:80px;'></th>
         </tr>
         <?php $aii=1; 
         if(sizeof($this->list)>0):
             foreach($this->list as $l):?>
         <tr <?php
-                
                 ?> title='<?php echo $l['notice_title']?>'>
             <td class='text-center'><?php echo $aii?></td>
             <td class='text-center'><a href='#none' id='page_employee_idx_<?php echo $l['employee_idx']?>'
@@ -166,7 +165,7 @@ h2 {
                     	case "3": echo "その他"; break;
                     }?></td>
             <td class='text-center'><?php echo number_format($l['amount'])?>円</td>
-            <td class='text-center'><?php echo $l['comment']?></td>
+            <td class='text-left'><?php echo $l['comment']?></td>
             <td class='text-center'>
                 <?php echo "<a href='/benefits/othershistory?idx=".$l['idx']."' onclick='/*viewHistory(\"".$l['idx']."\");*/'>".$l['histories']."件</a>"?>
             </td>

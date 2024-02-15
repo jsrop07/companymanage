@@ -201,4 +201,22 @@ h1 {
    修正後：　<label class='col-sm-3 text-right'> "~" <span class='red'>必須</span></label>
  */
 
-    /* ここまで */
+/* ここまで */
+
+/* <!-- style追加
+作成：丁錫圓
+作成日：2024/02/15
+--> */
+
+/*                 
+   全てレイアウト
+   修正前： <h1> "~" </h1>
+   修正後：　<h1><img src="~"> "~" </h1>
+ */
+
+h1 img{
+    margin-right: 16px ;
+    padding-bottom:8px;
+}
+
+/* ここまで */

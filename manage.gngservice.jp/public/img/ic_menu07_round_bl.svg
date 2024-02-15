@@ -1,0 +1,15 @@
+<svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ic_menu07_round_bl">
+<circle id="Ellipse 6" cx="19.5" cy="19.5" r="19.5" fill="url(#paint0_linear_72_124)"/>
+<g id="ic">
+<circle id="Ellipse 7" cx="19.25" cy="15.75" r="3.24995" stroke="white"/>
+<path id="Subtract" fill-rule="evenodd" clip-rule="evenodd" d="M16.5 20.5C14.0147 20.5 12 22.5147 12 25V25.9999C12 26.3437 12.0386 26.6786 12.1116 27.0003H13.1451C13.0507 26.6833 13 26.3475 13 25.9999V25C13 23.067 14.567 21.5 16.5 21.5H21.9998C23.9328 21.5 25.4998 23.067 25.4998 25V25.9999C25.4998 26.3475 25.4492 26.6833 25.3548 27.0003H26.3882C26.4613 26.6786 26.4998 26.3437 26.4998 25.9999V25C26.4998 22.5147 24.4851 20.5 21.9998 20.5H16.5Z" fill="white"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_72_124" x1="0" y1="0" x2="47.0544" y2="18.3806" gradientUnits="userSpaceOnUse">
+<stop stop-color="#50D7C7"/>
+<stop offset="1" stop-color="#40ADF0"/>
+</linearGradient>
+</defs>
+</svg>

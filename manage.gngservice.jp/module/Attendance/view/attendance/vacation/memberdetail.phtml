@@ -13,9 +13,9 @@ $yobi = array("日","月","火","水","木","金","土");
     </ol>
 </nav>
 <div>
-    <h1 style='float:left;'><?php echo $this->data['employee_name_kanji_1']?>
-        <?php echo $this->data['employee_name_kanji_2']?>（<?php echo $this->data['employee_name_kana_1']?>
-        <?php echo $this->data['employee_name_kana_2']?>）</h1>
+    <h1 style='float:left;'><img src="/img/ic_menu08_round_bl.svg"><?php echo $this->data['employee_name_kanji_1']?>
+        <?php echo $this->data['employee_name_kanji_2']?>(<?php echo $this->data['employee_name_kana_1']?>
+        <?php echo $this->data['employee_name_kana_2']?>)</h1>
     <p class='clearfix'></p>
 </div>
 
@@ -94,9 +94,16 @@ $yobi = array("日","月","火","水","木","金","土");
         </table>
     </div>
 </div>
-<!-- ここまで -->
 <p class='text-center' style='margin-top:10px;'>
-    <a href='/vacation/member' class='btn btn-danger'>戻る</a>
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/15
+修正前：
+<a href='/vacation/member' class='btn btn-danger'>戻る</a>
+修正後： -->
+    <a href='/vacation/member' class='btn btn-secondary'>戻る</a>
+<!-- ここまで -->
+
 </p>
 <script>
 $(function() {

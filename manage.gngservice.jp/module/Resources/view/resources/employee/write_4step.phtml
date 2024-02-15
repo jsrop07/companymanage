@@ -58,6 +58,8 @@
 			</div>
 		</div>
 修正後： -->
+
+
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -73,12 +75,14 @@
 	<?php endif?>
   </ol>
 </nav>
-
-<h1><?php if($this->s['employee_idx']==''):?>
+<!-- 作成日：2024/02/15(layout_sw) -->
+<h1><img src="/img/ic_menu08_round_bl.svg">
+<?php if($this->s['employee_idx']==''):?>
 	社員登録
-	<?php else:?>
-		社員情報修正
-	<?php endif?>（承認設定）</h1>
+<?php else:?>
+	社員情報修正
+<?php endif?>(承認設定)</h1>
+<!-- ここまで -->
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}

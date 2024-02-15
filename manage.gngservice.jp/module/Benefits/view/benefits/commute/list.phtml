@@ -1,6 +1,3 @@
-<!-- <h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/benefits.phtml';?> -->
-
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -8,7 +5,9 @@
     <li class="breadcrumb-item active"><a href='/benefits/commute'>交通費</a></li>
   </ol>
 </nav>
-<h1 style='margin-bottom:40px;'>交通費</h1>
+<!-- 作成日：2024/02/15(layout_sw) -->
+<h1 style='margin-bottom:40px;'><img src="/img/ic_menu08_round_bl.svg">交通費</h1>
+<!-- ここまで -->
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -51,29 +50,32 @@
 
 
 
-<div class='list' style='margin-top:24px;'>
+<div class='list' style='margin-top:10px;'>
     <table class='table  '>
         <tr class='thead'>
+        <!-- 修正
+        作成：丁錫圓
+        作成日：2024/02/15
+        修正前： -->
             <th class='text-center' style='max-width:;'>NO</th>
             <th class='text-center' style='max-width:;'>名前</th>
-            <th class='text-center' style='max-width:;'>定期区間</th>
-            <th class='text-center' style='max-width:;'>定期代</th>
-            <th class='text-center' style='max-width:;'>その他の交通費</th>
-            <th class='text-center' style='max-width:;'>総額</th>
+            <th class='text-left' style='max-width:;'>定期区間</th>
+            <th class='text-left' style='max-width:;'>定期代</th>
+            <th class='text-left' style='max-width:;'>その他の交通費</th>
+            <th class='text-left' style='max-width:;'>総額</th>
         </tr>
         <?php $aii=1; 
         if(sizeof($this->list)>0):
             foreach($this->list as $l):
                 if(!strstr($l['employee_name'],"テスト")):?>
                 <tr <?php
-                
                 ?> title='<?php echo $l['notice_title']?>'>
                     <td class='text-center'><?php echo $aii?></td>
                     <td class='text-center'><a href='/benefits/commuteview?dates=<?php echo $this->dates?>&employee_idx=<?php echo $l['employee_idx']?>&sort=<?php echo $this->sort?>' style='color:black;'><?php echo $l['employee_name'];?></a></td>
-                    <td class='text-center'><?php if($l['from_station']!=''):?><?php echo $l['category'];?> (<?php echo $l['from_station'];?> - <?php echo $l['to_station'];?>)<?php endif?></td>
-                    <td class='text-center'><?php if($l['ticket_price']!=''){ echo number_format($l['ticket_price'])."円";}else{ echo "-"; }?></td>
-                    <td class='text-center'><?php if($l['other_price']!=''){ echo number_format($l['other_price'])."円";}else{ echo "-"; }?></td>
-                    <td class='text-center'><?php echo number_format($l['ticket_price']+$l['other_price']);?>円</td>
+                    <td class='text-left'><?php if($l['from_station']!=''):?><?php echo $l['category'];?> (<?php echo $l['from_station'];?> - <?php echo $l['to_station'];?>)<?php endif?></td>
+                    <td class='text-left'><?php if($l['ticket_price']!=''){ echo number_format($l['ticket_price'])."円";}else{ echo "-"; }?></td>
+                    <td class='text-left'><?php if($l['other_price']!=''){ echo number_format($l['other_price'])."円";}else{ echo "-"; }?></td>
+                    <td class='text-left'><?php echo number_format($l['ticket_price']+$l['other_price']);?>円</td>
                 </tr>
         <?php $aii++; endif;
          endforeach;
@@ -139,6 +141,3 @@ $(function(){
     location.href='/benefits/commute?dates=<?php echo $this->dates?>&sort='+val;
  }
 </script>
-
-
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

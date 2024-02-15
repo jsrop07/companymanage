@@ -1,5 +1,3 @@
-<!-- <h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/attendance.phtml';?> -->
 <?php
 $yobi = array("日","月","火","水","木","金","土");
 ?>
@@ -17,10 +15,12 @@ $yobi = array("日","月","火","水","木","金","土");
     --> 
 
 <div style="margin-bottom:40px;">
-	<h1 style='float:left;'>出退勤一覧</h1>
+<!-- 作成日：2024/02/15(layout_sw) -->
+	<h1 style='float:left;'><img src="/img/ic_menu03_round_bl.svg">出退勤一覧</h1>
+<!-- ここまで -->
 	<div style='float:right;margin-bottom:5px;'>
 		<input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;' placeholder='名前、プロジェクト' onkeydown='check_enter(event);' value='<?php echo $this->search_key?>'/>
-		<a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25" title=""/></a>
+		<a onclick='search_start($("#search_key").val());'><img src="/iconsearch.svg" alt="" width="25" height="25" title=""/></a>
 	</div>
 	<p class='clearfix'></p>
 </div>
@@ -80,15 +80,21 @@ $yobi = array("日","月","火","水","木","金","土");
 
 
 <div class='list' style='margin-top:24px;'>
+        <!-- 修正
+        作成：丁錫圓
+        作成日：2024/02/15 
+        修正前： -->
+        <!-- text-center->text-left -->
+        <!-- 修正後 -->
     <table class='table ' style="max-width:100%">
         <tr class='thead'>
 			<th class='text-center' style='max-width:;'>NO</th>
 			<th class='text-center' style='max-width:;'>名前</th>
-			<th class='text-center' style='max-width:;'>プロジェクト</th>
+			<th class='text-left' style='max-width:;'>プロジェクト</th>
 			<th class='text-center' style='max-width:;'>出勤</th>
 			<th class='text-center' style='max-width:;'>退勤</th>
 			<th class='text-center' style='max-width:;'>勤務時間</th>
-			<th class='text-center' style='max-width:;'>備考</th>
+			<th class='text-left' style='max-width:;'>備考</th>
 		</tr>
 		<?php if(sizeof($this->attendancelist)>0):
 			$i=1;
@@ -133,7 +139,7 @@ $yobi = array("日","月","火","水","木","金","土");
 								<span style='font-size:12px;'>（<?php echo $l['employee_name_kana_1']?> <?php echo $l['employee_name_kana_2']?>）</span>
 							</a>
 						</td>
-						<td class='text-center'><?php echo $l['project_name']?></td>
+						<td class='text-left'><?php echo $l['project_name']?></td>
 
 						<td class='text-center'>
 							<?php if($l['ls']!=''):
@@ -155,7 +161,8 @@ $yobi = array("日","月","火","水","木","金","土");
 							<?php endif?>
 						</td>
 
-						<td><?php echo $l['holiday_reason'];?></td>
+						<td class='text-left'><?php echo $l['holiday_reason'];?></td>
+            <!-- ここまで -->
 
 
 					</tr>
