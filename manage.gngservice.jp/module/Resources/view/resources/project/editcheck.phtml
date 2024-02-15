@@ -1,5 +1,14 @@
+<!-- 不必要なものを削除
+	作成：林
+	削除：朴夏成
+	削除日：2024/02/15
+-->
+
+<!-- 削除前： <?php /* ?>
 <h4></h4>
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/project.phtml';?>
+<?php */ ?> ここまで　-->
+
 <h1><?php if($this->data['project_no']!=''):?>「<?php echo $this->data['project_name']?>」修正<?php else:?>プロジェクト登録<?php endif?></h1>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
@@ -13,6 +22,14 @@
     </li>
   </ol>
 </nav>
+
+<!-- 以前のCSS削除
+	作成：林
+	削除：朴夏成
+	削除日：2024/02/15
+-->
+
+<!-- 削除前： <?php /* ?>
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -22,6 +39,7 @@
 	.error_active{border-color:red;background-color:#ef9a9a;}
 	.error_text{color:red;padding:0;margin:0;}
 </style>
+<?php */ ?> ここまで　-->
 
 <script type='text/javascript'>
 var skills=new Array();
@@ -184,7 +202,13 @@ unset($pe['skill_type']);
 unset($pe['skill_value']);
 ?>
 
+<!-- CSS変更
+	作成：林
+	修正：朴夏成
+	修正日：2024/02/15
+-->
 
+<!-- 修正前： <?php /* ?>
 <form style='padding-top:0;padding-bottom:0;' method='post' action='' id='project_base'>
 	<input type='hidden' name='project_no' value='<?php echo $this->data['project_no']?>'/>
 	<input type='hidden' name='action' value='save'/>
@@ -404,3 +428,168 @@ unset($pe['skill_value']);
 </form>
 
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+<?php */ ?> -->
+
+<!-- 修正後： -->
+<style type="text/css">
+	dl.emegra { grid-template-columns: 200px 1fr; }
+</style>
+
+
+
+<form style="padding-top:0;padding-bottom:0;" method="post" action="" id="project_base">
+	<input type="hidden" name="project_no" value="<?php echo $this->data["project_no"]; ?>"/>
+	<input type="hidden" name="action" value="save"/>
+	<?php foreach($pe as $k => $v): ?>
+		<input type="hidden" name="<?php echo $k; ?>" value="<?php echo $v; ?>">
+	<?php endforeach; ?>
+
+	<div class="card emegra">
+		<div class="card-header">基本情報</div>
+
+		<div class="card-body">
+			<dl class="emegra">
+				<dt class="essential">プロジェクト名</dt>
+				<dd><?php echo $pe["project_name"]; ?></dd>
+
+				<dt>業務内容</dt>
+				<dd><?php echo $pe["project_work"]; ?></dd>
+
+				<dt>住所</dt>
+				<dd>
+					〒<?php echo $pe["postal_code"]; ?> <?php echo $pe["address_1"]; ?><br/>
+					<?php echo $pe["address_2"]; ?>
+				</dd>
+
+				<dt class="essential">プロジェクト期間</dt>
+				<dd>
+					<?php
+						if ($pe["start_date"] != "") { echo date("Y年m月d日", strtotime($pe["start_date"] . "010000")); }
+						echo " ~ ";
+						if ($pe["end_date"] != "") {
+							$ftime = date("Ymd", time() + 60 * 60 * 24 * 365 * 10);
+							if ($pe["end_date"] < $ftime) {
+								substr($pe["end_date"], 0, 4) . "年" . substr($pe["end_date"], 4, 2) . "月" . substr($pe["end_date"], -2, 2) . "日"; 
+							} else {
+								echo "<span style='color: black;'>未定</span>";
+							}
+						}
+					?>
+				</dd>
+			
+				<dt>勤務時間</dt>
+				<dd>
+					<?php if ($pe["work_start_time"] != "") { echo substr($pe["work_start_time"], 0, 2) . ":" . substr($pe["work_start_time"], -2, 2); }?>
+					<?php if ($pe["work_start_time"] != "" || $pe["work_end_time"] != "") { echo " ~ "; }?>
+					<?php if ($pe["work_end_time"] != "") { echo substr($pe["work_end_time"], 0, 2) . ":" . substr($pe["work_end_time"], -2, 2); }?>
+				</dd>
+			
+				<dt>休憩時間１</dt>
+				<dd>
+					<?php if ($pe["break_start_time"] != "") { echo substr($pe["break_start_time"], 0, 2) . ":" . substr($pe["break_start_time"], -2, 2); }?>
+					<?php if ($pe["break_start_time"] != "" || $pe["break_end_time"] != "") { echo " ~ "; }?>
+					<?php if ($pe["break_end_time"] != "") { echo substr($pe["break_end_time"], 0, 2) . ":" . substr($pe["break_end_time"], -2, 2); }?>
+				</dd>
+			
+				<dt>休憩時間２</dt>
+				<dd>
+					<?php if ($pe["break_start_time_2"] != "") { echo substr($pe["break_start_time_2"], 0, 2) . ":" . substr($pe["break_start_time_2"], -2, 2); }?>
+					<?php if ($pe["break_start_time_2"] != "" || $pe["break_end_time_1"] != "") { echo " ~ "; }?>
+					<?php if ($pe["break_end_time_1"] != "") { echo substr($pe["break_end_time_1"], 0, 2) . ":" . substr($pe["break_end_time_1"], -2, 2); }?>
+				</dd>
+			
+				<dt>休憩時間３</dt>
+				<dd>
+					<?php if ($pe["break_start_time_3"] != "") { echo substr($pe["break_start_time_3"], 0, 2) . ":" . substr($pe["break_start_time_3"], -2, 2); }?>
+					<?php if ($pe["break_start_time_3"] != "" || $pe["break_end_time_3"] != "") { echo " ~ "; }?>
+					<?php if ($pe["break_end_time_3"] != "") { echo substr($pe["break_end_time_3"], 0, 2) . ":" . substr($pe["break_end_time_3"], -2, 2); }?>
+				</dd>
+			
+				<dt>休憩時間４</dt>
+				<dd>
+					<?php if ($pe["break_start_time_4"] != "") { echo substr($pe["break_start_time_4"], 0, 2) . ":" . substr($pe["break_start_time_4"], -2, 2); }?>
+					<?php if ($pe["break_start_time_4"] != "" || $pe["break_end_time_4"] != "") { echo " ~ "; }?>
+					<?php if ($pe["break_end_time_4"] != "") { echo substr($pe["break_end_time_4"], 0, 2) . ":" . substr($pe["break_end_time_4"], -2, 2); }?>
+				</dd>
+			
+				<dt>基準時間</dt>
+				<dd><?php if ($pe["work_min_time"] != "") { echo $pe["work_min_time"] . "時間"; }?></dd>
+			
+				<dt>精算時間単位</dt>
+				<dd><?php if ($pe["work_pay_unit"] != "") { echo $pe["work_pay_unit"] . "分"; }?></dd>
+			</dl>
+		</div>
+	</div>
+
+	<div class="card emegra">
+		<div class="card-header">取引先情報</div>
+
+		<div class="card-body">
+			<dl class="emegra">
+				<dt>顧客会社</dt>
+				<dd><?php echo $pe["company_name"]; ?></dd>
+
+				<dt>取引会社</dt>
+				<dd><?php echo $pe["client_code"]; ?></dd>
+
+				<dt>取引先担当者</dt>
+				<dd><?php echo $pe["client_person"]; ?></dd>
+			
+				<dt>取引先担当者メール</dt>
+				<dd><?php echo $pe["client_email"]; ?></dd>
+			
+				<dt>取引先担当者連絡先</dt>
+				<dd><?php echo $pe["client_tel"]; ?></dd>
+			</dl>
+		</div>
+	</div>
+
+	<div class="card emegra">
+		<div class="card-header">スキル情報</div>
+
+		<div class="card-body">
+			<dl class="emegra">
+				<dt>業務・工程</dt>
+				<dd class="badges">
+					<?php for ($i = 1; $i <= 10; $i++): ?>
+						<span class="badge badge-pill badge-primary"><?php foreach ($skilldata as $s) { if ($s["skill_code"] == $pe["work_skill_" . $i] && $s["skill_type"] == "1") { echo $s["skill_name"]; }}?></span>
+					<?php endfor?>
+				</dd>
+			
+				<dt>プログラム言語</dt>
+				<dd class="badges">
+					<?php for ($i = 1; $i <= 10; $i++): ?>
+						<span class="badge badge-pill badge-danger"><?php foreach ($skilldata as $s) { if ($s["skill_code"] == $pe["pg_skill_" . $i] && $s["skill_type"] == "2") { echo $s["skill_name"]; }}?></span>
+					<?php endfor?>
+				</dd>
+			
+				<dt>ミドルウェア・ツール</dt>
+				<dd class="badges">
+					<?php for ($i = 1; $i <= 10; $i++): ?>
+						<span class="badge badge-pill badge-info"><?php foreach ($skilldata as $s) { if ($s["skill_code"] == $pe["md_skill_" . $i] && $s["skill_type"] == "3") { echo $s["skill_name"]; }}?></span>
+					<?php endfor?>
+				</dd>
+			
+				<dt>サーバーＯＳ</dt>
+				<dd class="badges">
+					<?php for ($i = 1; $i <= 10; $i++): ?>
+						<span class="badge badge-pill badge-success"><?php foreach ($skilldata as $s) { if ($s["skill_code"] == $pe["os_skill_" . $i] && $s["skill_type"] == "4") { echo $s["skill_name"]; }}?></span>
+					<?php endfor?>
+				</dd>
+			
+				<dt>DB</dt>
+				<dd class="badges">
+					<?php for ($i = 1; $i <= 10; $i++): ?>
+						<span class="badge badge-pill badge-warning"><?php foreach ($skilldata as $s) { if ($s["skill_code"] == $pe["db_skill_" . $i] && $s["skill_type"] == "5") { echo $s["skill_name"]; }}?></span>
+					<?php endfor?>
+				</dd>
+			</dl>
+		</div>
+	</div>
+
+	<p class="text-center" style="margin-top:20px;">
+		<button onclick="history.go(-1); return false;" class="btn btn-secondary">戻る</button>
+		<button class="btn btn-danger">確認</button>
+	</p>
+</form>
+<!-- ここまで -->

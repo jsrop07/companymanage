@@ -130,40 +130,37 @@
 
 <!-- 修正後 -->
 <style type="text/css">
-	p {
-		margin: 0;
-		border: 0;
-		padding: 0;
-	}
 	dl.emegra { grid-template-columns: 210px 1fr; }
+	dl.emegra > dt.essential.lh-28::after { margin-top: 4px; }
+	dl.emegra > dt.essential.lh-31::after { margin-top: 5.5px; }
 </style>
 
-<form style="padding-top: 0; padding-bottom: 0;" method="post" action="/application/taxinsert?idx=<?php echo $this->idx ?>" id="employee_form" onsubmit="chk_employee_form(this); return false;">
+<form style="padding-top: 0; padding-bottom: 0;" method="post" action="/application/taxinsert?idx=<?php echo $this->idx; ?>" id="employee_form" onsubmit="chk_employee_form(this); return false;">
 	<div class="card emegra">
-		<div class="card-header"><div class="deco"></div>社員情報</div>
+		<div class="card-header">社員情報</div>
 
 		<div class="card-body">
 			<dl class="emegra">
-				<dt><span class="red">■</span>社員名</dt>
-				<dd><?php echo $this->data["username"]["employeename"] ?></dd>
+				<dt class="essential">社員名</dt>
+				<dd><?php echo $this->data["username"]["employeename"]; ?></dd>
 			</dl>
 		</div>
 	</div>
 
 	<div class="card emegra">
-		<div class="card-header"><div class="deco"></div>申請情報</div>
+		<div class="card-header">申請情報</div>
 
 		<div class="card-body">
 			<dl class="emegra">
-				<dt><span class="red">■</span>申請情報</dt>
-				<dd><?php echo $this->data["from"] ?>年～<?php echo $this->data["to"] ?>年</dd>
+				<dt class="essential">申請情報</dt>
+				<dd><?php echo $this->data["from"]; ?>年～<?php echo $this->data["to"]; ?>年</dd>
 				
-				<dt><span class="red">■</span>ファイル確認情報</dt>
+				<dt class="essential">ファイル確認情報</dt>
 				<dd>
 					<!-- <pre><?php print_r($this->data["ws"]) ?></pre> -->
 					<?php
 						for ($i = $this->data["from"]; $i <= $this->data["to"]; $i++) {
-							echo "<p>" . $i . "年度：";
+							echo $i . "年度：";
 							unset($exi);
 							
 							foreach ($this->data["ws"] as $ws) {
@@ -171,9 +168,9 @@
 							}
 							
 							if ($exi): ?>
-								<?php echo $exi["filename"] ?> <span class="badge badge-success">ファイルあり</span>
+								<?php echo $exi["filename"]; ?> <a><span class="badge badge-success">ファイルあり</span></a>
 							<?php else: ?>
-								<span class="badge badge-danger">ファイルなし</span>
+								<a><span class="badge badge-danger">ファイルなし</span></a>
 							<?php endif;
 						}
 					?>
@@ -183,26 +180,26 @@
 	</div>
 
 	<div class="card emegra">
-		<div class="card-header"><div class="deco"></div>発行情報</div>
+		<div class="card-header">発行情報</div>
 
 		<div class="card-body">
-			<dl class="emegra" style="line-height: 28px;">
-				<dt style="line-height: 28px;"><span class="red">■</span>有効期間</dt>
-				<dd>
-					発行日から
+			<dl class="emegra" style="line-height: 31px;">
+				<dt class="essential lh-28" style="line-height: 28px;">有効期間</dt>
+				<dd style="line-height: 28px;">
+					発行日から&nbsp;
 					<select name="expire_date">
 						<?php for ($i = 1; $i <= 31; $i++): ?>
-							<option value="<?php echo $i ?>" <?php if ($i == 7) { echo "selected='selected'"; }?>><?php echo $i ?>日</option>
+							<option value="<?php echo $i; ?>" <?php if ($i == 7) { echo "selected='selected'"; }?>><?php echo $i; ?>日</option>
 						<?php endfor; ?>
 					</select>
 					間有効
 				</dd>	
 				
-				<dt style="line-height: 31px;"><span class="red">■</span>発行備考</dt>
+				<dt class="essential lh-31">発行備考</dt>
 				<dd><input type="text" class="form-control form-control-sm" name="paid_comment" value="" style="width: 400px;" placeholder="問題がある時、入力してください。"/></dd>
 				
-				<dt style="line-height: 31px;"><span class="red">■</span>パスワード</dt>
-				<dd><input type="text" class="form-control form-control-sm" name="password" value="<?php echo rand(111111, 999999)?>" style="width: 200px;"/></dd>
+				<dt class="essential lh-31">パスワード</dt>
+				<dd><input type="text" class="form-control form-control-sm" name="password" value="<?php echo rand(111111, 999999); ?>" style="width: 200px;"/></dd>
 			</dl>	
 		</div>
 	</div>

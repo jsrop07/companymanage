@@ -232,8 +232,9 @@ dl.emegra > dt {
 }
 dl.emegra > dt.essential::after {
   content: "必須";
-  height: 20px; 
+  height: 20px;
   width: 40px;
+  margin-top: 2px;
   margin-left: 8px;
   border-radius: 6px;
   background: #CE2F2D;
@@ -243,17 +244,13 @@ dl.emegra > dt.essential::after {
   font-weight: 700;
   color: white;
 }
-dl.emegra > dd.expand {
-  flex-direction: column;
-}
+dl.emegra > dd.expand { flex-direction: column; }
 dl.emegra > dd > textarea {
   height: 150px;
   line-height: 25px;
 }
 dl.emegra > dd.badges {
-  flex-direction: column;
-  gap: 0;
-  text-align: center;
+  display: block;
   line-height: normal;
 }
 
