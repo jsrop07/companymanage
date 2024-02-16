@@ -220,7 +220,7 @@ unset($pe['skill_value']);
 	<div class='card-header'>基本情報</div>
 	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> プロジェクト名</label>
+			<label class='col-sm-3'><span class='red'>必須</span> プロジェクト名</label>
 			<div class='col-sm-9'>
 				<?php echo $pe['project_name']?>
 			</div>
@@ -239,7 +239,7 @@ unset($pe['skill_value']);
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> プロジェクト期間</label>
+			<label class='col-sm-3'><span class='red'>必須</span> プロジェクト期間</label>
 			<div class='col-sm-9'>
 				<?php if($pe['start_date']!=''){ echo date("Y年m月d日",strtotime($pe['start_date']."010000")); }?> ~ <?php if($pe['end_date']!=''){ 
 						$ftime=date("Ymd",time()+60*60*24*365*10);

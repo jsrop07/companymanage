@@ -1,3 +1,7 @@
+<!-- style追加
+作成：丁錫圓
+作成日：2024/02/14
+修正前：なし 
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -108,3 +112,117 @@
 </div>
 
 </form>
+修正後： -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">交通費・その他経費管理</li>
+    <li class="breadcrumb-item"><a href='/benefits/others'>その他経費管理</a></li>
+    <li class="breadcrumb-item"><?php echo $this->data['employeename']?></li>
+    <li class="breadcrumb-item">その他経費申請履歴</li>
+  </ol>
+</nav>
+<!-- 作成日：2024/02/15(layout_sw) -->
+<h1 style='float:left;'><img src="/img/ic_menu08_round_bl.svg">
+「<?php echo $this->data['employeename']?>」 様のその他経費申請履歴</h1>
+<!-- ここまで -->
+<p class='clearfix'></p>
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    . tr th,. tr td{font-size:11pt;font-family:meiryo;}
+    h2{font-size:14pt;margin-top:10px;}
+	.row{
+		margin-top:0;
+	}
+</style>
+<style type='text/css'>
+
+</style>
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/application/jobinsert?idx=<?php echo $this->idx?>' id='employee_form' onsubmit='chk_employee_form(this);return false;'>
+<div class='maincontent'>
+	<div class='card employee_insert'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32" width="4" style="border-radius: 100px; margin-right: 16px;">申請情報</div>
+		<div class='card-body'>
+			<div class='form-group row'>
+				<label class='col-sm-3'> 登録日</label>
+				<div class='col-sm-9'>
+					<?php echo $this->data['wdate']?>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'> 領収書イメージ</label>
+				<div class='col-sm-9'>
+					<img src='/application/api?getreceiptimage=<?php echo $this->data['photourl']?>' style='max-width:100%;max-height:200px;cursor:pointer;' onerror='this.parentNode.innerHTML="写真がありません。";' onclick='viewImage(this.src);'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'> 区分</label>
+				<div class='col-sm-9'>
+					<?php switch($this->data['kubun']){
+							case "1": echo "食事代"; break;
+							case "2": echo "事務用品費"; break;
+							case "3": echo "その他"; break;
+						}?>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'> 備考</label>
+				<div class='col-sm-9'>
+					<?php echo number_format($this->data['amount'])?>円
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3'> 備考</label>
+				<div class='col-sm-9'>
+					<?php echo $this->data['comment']?>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='maincontent'>
+	<div class='card employee_insert' style='margin-top:20px;'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32" width="4" style="border-radius: 100px; margin-right: 16px;">処理履歴</div>
+		<div class='card-body' style='padding:0;'>
+			<table class='table'>
+				<tr>
+					<th>No.</th>
+					<th>処理日</th>
+					<th>処理者</th>
+					<th>備考</th>
+					<th>結果</th>
+				</tr>
+				<?php foreach($this->history as $h):
+					if($h['paid_status']==3 or $h['paid_status']==4):
+						$nii++;
+					?>
+					<tr>
+						<td><?php echo $nii;?></td>
+						<td><?php echo $h['paid_date']?></td>
+						<td><?php echo $h['executer_name']?></td>
+						<td><?php echo $h['paid_comment']?></td>
+						<td><?php switch($h['paid_status']){
+							case "1": echo "申請"; break;
+							case "2": echo "保留"; break;
+							case "3": echo "完了"; break;
+							case "4": echo "却下"; break;
+						}?></td>
+					</tr>
+				<?php
+					endif;
+				endforeach?>
+			</table>
+		</div>
+	</div>
+</div>
+
+
+<div class='text-center' style='margin-top:20px;'>
+	<button class='btn btn-secondary' onclick='history.go(-1);return false;'>戻る</button>
+</div>
+
+</form>
+

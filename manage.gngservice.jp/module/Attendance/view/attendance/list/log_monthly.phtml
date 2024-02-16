@@ -1,5 +1,3 @@
-<!-- <h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/attendance.phtml';?> -->
 <?php
 $yobi = array("日","月","火","水","木","金","土");
 ?>
@@ -31,7 +29,9 @@ $yobi = array("日","月","火","水","木","金","土");
     -->
 
 <div style="margin-bottom:40px;">
-    <h1 style='float:left;'>出退勤一覧</h1>
+<!-- 作成日：2024/02/15(layout_sw) -->
+    <h1 style='float:left;'><img src="/img/ic_menu03_round_bl.svg">出退勤一覧</h1>
+    <!-- ここまで -->
     <div style='float:right;margin-bottom:5px;'>
         <input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;'
             placeholder='名前、プロジェクト' onkeydown='check_enter(event);' value='<?php echo $this->search_key?>' />
@@ -95,16 +95,21 @@ $yobi = array("日","月","火","水","木","金","土");
 </div>
 
 
-<div class='list' style='margin-top:40px;'>
+<div class='list' style='margin-top:10px;'>
     <table class='table '>
         <tr class='thead'>
-            <th class='text-right' style='max-width:;'>NO</th>
+        <!-- 修正
+        作成：丁錫圓
+        作成日：2024/02/15 
+        修正前： -->
+        <!-- text-center->text-left -->
+        <!-- 修正後 -->
+            <th class='text-center' style='max-width:;'>NO</th>
             <th class='text-center' style='max-width:;'>名前</th>
-            <th class='text-center' style='max-width:;'>プロジェクト</th>
-            <th class='text-center' style='max-width:;'>勤務時間</th>
-            <th class='text-center' style='max-width:;'>実時間</th>
+            <th class='text-left' style='max-width:;'>プロジェクト</th>
+            <th class='text-left' style='max-width:;'>勤務時間</th>
+            <th class='text-left' style='max-width:;'>実時間</th>
             <th class='text-center' style='max-width:;'>現場基準</th>
-
             <th class='text-center' style='max-width:;'>法定休日</th>
             <th class='text-center' style='max-width:;'>所定休日</th>
             <th class='text-center' style='max-width:;'>深夜勤務</th>
@@ -155,12 +160,12 @@ $yobi = array("日","月","火","水","木","金","土");
                     <?php echo $l['employee_name_kanji_2']?><br />
                     <span style='font-size:12px;'>（<?php echo $l['employee_name_kana_1']?>
                         <?php echo $l['employee_name_kana_2']?>）</span></a></td>
-            <td class='text-center'><?php echo $l['project_name']?></td>
+            <td class='text-left'><?php echo $l['project_name']?></td>
 
-            <td class='text-center'>
+            <td class='text-left'>
                 <?php echo $l['gintai_full']['kanji'];?>
             </td>
-            <td class='text-center'>
+            <td class='text-left'>
                 <?php echo $l['gintai_justwork']['kanji'];?>
                 <br /><?php if($l['work_pluspay']<0){ $lwp='▼'; }else if($l['work_pluspay']==0){ $lwp='-'; }else{ $lwp='▲'; }
 							if($lwp=='▼'){
@@ -172,6 +177,7 @@ $yobi = array("日","月","火","水","木","金","土");
 							}
 							echo "(".$lwp.\Custom\Session\UserFunc::calc_hours(abs($l['work_pluspay']))['all'].")</span>";?>
             </td>
+            <!-- ここまで -->
             <td class='text-center'>
                 <?php echo $l['work_min_time']."~".$l['work_max_time'];
 						$lwp='';

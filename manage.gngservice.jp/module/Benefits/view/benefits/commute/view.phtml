@@ -7,11 +7,15 @@
   </ol>
 </nav>
 <?php $yobi = array("日","月","火","水","木","金","土"); ?>
-<h1><?php echo $this->memberinfo['data1']['employee_name_kanji_1']?> <?php echo $this->memberinfo['data1']['employee_name_kanji_2']?> (<?php echo $this->memberinfo['data1']['employee_name_kana_1']?> <?php echo $this->memberinfo['data1']['employee_name_kana_2']?>)</h1>
+<!-- 作成日：2024/02/15(layout_sw) -->
+<h1 style='margin-bottom:40px;'><img src="/img/ic_menu08_round_bl.svg">
+<?php echo $this->memberinfo['data1']['employee_name_kanji_1']?> <?php echo $this->memberinfo['data1']['employee_name_kanji_2']?>(<?php echo $this->memberinfo['data1']['employee_name_kana_1']?> <?php echo $this->memberinfo['data1']['employee_name_kana_2']?>)</h1>
+<!-- ここまで -->
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     . tr th,. tr td{font-size:11pt;font-family:meiryo;}
+    .list{margin-top:10px }
 </style>
 
 
@@ -38,7 +42,14 @@
 <div class='list'>
     <table class='table'>
         <tr class='thead'>
-            <th class='text-center' style='width:10%;'>日付</th>
+        <!-- 修正
+        作成：丁錫圓
+        作成日：2024/02/16
+        修正前：
+            <th class='text-center' style='max-width:;'>日付</th>
+        修正後： -->
+            <th class='text-center' style='width:150px;'>日付</th>
+        <!-- ここまで -->
             <th class='text-center' style='max-width:;'>区間</th>
             <th class='text-center' style='max-width:;'>種類</th>
             <th class='text-center' style='max-width:;'>目的</th>

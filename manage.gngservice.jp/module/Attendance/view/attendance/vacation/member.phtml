@@ -1,5 +1,7 @@
-<!-- <h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/attendance.phtml';?> -->
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
 <?php
 $yobi = array("日","月","火","水","木","金","土");
 ?>
@@ -19,7 +21,9 @@ $yobi = array("日","月","火","水","木","金","土");
 </nav>
 
 <div style="margin-bottom:40px;">
-	<h1 style='float:left;'>休暇一覧（人）</h1>
+ 作成日：2024/02/15(layout_sw) 
+	<h1 style='float:left;'><img src="/img/ic_menu03_round_bl.svg">休暇一覧(人)</h1>
+< ここまで 
 	<div style='float:right;margin-bottom:5px;'>
 	</div>
 	<p class='clearfix'></p>
@@ -62,8 +66,7 @@ $yobi = array("日","月","火","水","木","金","土");
 	<p class='clearfix'></p>
 </div>
 
-
-<div class='list' style='margin-top:24px;'>
+<div class='list' style='margin-top:10px;'>
 	<table class='table  '>
 		<tr class='thead'>
 			<th class='text-center' style='max-width:;'>NO</th>
@@ -184,3 +187,187 @@ $(function(){
 
 
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+修正後： -->
+<?php
+$yobi = array("日","月","火","水","木","金","土");
+?>
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css"/>
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);'/>
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>'/>
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
+    <li class="breadcrumb-item"><a href='/vacation'>休暇管理</a></li>
+    <li class="breadcrumb-item active"><a href='/vacation/month'>休暇一覧（人）</a></li>
+  </ol>
+</nav>
+
+<div style="margin-bottom:40px;">
+<!-- 作成日：2024/02/15(layout_sw) -->
+	<h1 style='float:left;'><img src="/img/ic_menu03_round_bl.svg">休暇一覧(人)</h1>
+<!-- ここまで -->
+	<div style='float:right;margin-bottom:5px;'>
+	</div>
+	<p class='clearfix'></p>
+</div>
+
+
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+</style>
+
+
+<div class='' style='position:relative;height:34px;overflow:hidden;'>
+	<div style='position:relative;float:left;margin-top:2px;z-index:5;'>
+		<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+			<a href='/vacation/month' class="btn btn-secondary" onclick='showon();'>月</a>
+			<a href='/vacation/year' class="btn btn-secondary" onclick='showon();'>年</a>
+			<a href='/vacation/member' class="btn btn-secondary active" onclick='showon();'>人</a>
+		</div>
+	</div>
+	<div style='position:relative;float:right;z-index:5;'>
+		並び替え
+		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort' onchange='change_sort(this.value);'>
+			<option value='amount_asc'>有休取得（昇順） </option>
+			<option value='amount_desc'>有休取得（降順）</option>
+			<option value='noamount_asc'>無休取得（昇順）</option>
+			<option value='noamount_desc'>無休取得（降順）</option>
+			<option value='name_asc'>名前（昇順）</option>
+			<option value='name_desc'>名前（降順）</option>
+		</select>
+	</div>
+
+
+
+	<?php if($this->sort!=''):?>
+		<script type='text/javascript'>
+			document.getElementById("page_sort").value='<?php echo $this->sort?>';
+		</script>
+	<?php endif?>
+	<p class='clearfix'></p>
+</div>
+
+<div class='list' style='margin-top:10px;'>
+	<table class='table  '>
+		<tr class='thead'>
+			<th class='text-center' style='width:;'>NO</th>
+			<th class='text-center' style='width:;'>名前</th>
+			<th class='text-center' style='width:150px;'>有休取得<br/>(前年度)</th>
+			<th class='text-center' style='width:150px;'>有休取得<br/>(今年度)</th>
+			<th class='text-center' style='width:150px;'>無休取得</th>
+			<th class='text-center' style='width:180px;'>有休状況<br/>（前年度）</th>
+			<th class='text-center' style='width:180px;'>有休状況<br/>（今年度）</th>
+		</tr>
+		<?php if(sizeof($this->vacationlist)>0):
+			$i=1;
+			foreach($this->vacationlist as $l):
+
+					?>
+					<tr>
+						<td class='text-center' style='width:50px;'><?php echo $i?></td>
+						<td class='text-center' style='width:120px;'><a href='/vacation/memberdetail?employee_idx=<?php echo $l['employee_idx']?>' style='color:black;'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
+
+						<td class='text-center'><?php if($l['holidays_years_'.date("Y",time()-60*60*24*365)]['amount']==0){ echo "-";} else{
+							echo ($l['holidays_years_'.date("Y",time()-60*60*24*365)]['amount'])?>日<?php }?></td>
+
+						<td class='text-center'><?php if($l['holidays_years_'.date("Y")]['amount']==0){ echo "-";} else{
+							echo ($l['holidays_years_'.date("Y")]['amount'])?>日<?php }?></td>
+
+						<td class='text-center'><?php if($l['holidays_years_'.date("Y")]['noamount']==0){ echo "-";} else{
+							echo ($l['holidays_years_'.date("Y")]['noamount'])?>日<?php }?></td>
+
+						<td class='text-center'><?php if($l['holidays_prevyear']!=0){ echo ($l['holidays_prevyear_used'])?>日 / <?php echo ($l['holidays_prevyear'])?>日<?php }else{ echo "-"; }?></td>
+						<td class='text-center'><?php if($l['holidays']!=0){ echo ($l['holidays_used'])?>日 / <?php echo ($l['holidays'])?>日<?php }else{ echo "-"; }?></td>
+
+
+					</tr>
+			<?php $i++; 
+			endforeach;
+		else:?>
+			<tr>
+				<td colspan='9' class='text-center'>データがありません。</td>
+			</tr>
+		<?php endif; ?>
+	</table>
+</div>
+
+<div class='text-center'>
+	<?php
+	?>
+</div>
+
+<script>
+$(function(){
+	$('#viewdate').datetimepicker({
+		format:'Y-m',
+		value:'<?php echo $this->dates?>',
+		onShow:function( ct ){
+			this.setOptions({
+				maxDate:$('#maxdate').val()?$('#maxdate').val():false
+			}),
+			setTimeout(function() {
+				$('.xdsoft_datetimepicker').css({
+				    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
+				    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
+				});
+				$('.xdsoft_calendar').css({'display':'none'});
+//				console.log(getRealOffsetTop(document.getElementById("datepickerview"))+'px'+' '+getRealOffsetLeft(document.getElementById("datepickerview"))+'px');
+				$('.xdsoft_datetimepicker').css({
+					'visibility' : 'visible'
+				});
+			}, 100);
+		},
+		onChangeMonth: function ( ct ) {
+			if((ct.getMonth()+1)<10){
+				act='0'+(ct.getMonth()+1);
+			}else{
+				act=(ct.getMonth()+1);
+			}
+			val=ct.getFullYear()+'-'+act;
+			change_location(val);
+		},
+		onClose: function () {
+			$('.xdsoft_datetimepicker').css({
+				'visibility' : 'hidden'
+			});
+		},
+		timepicker:false
+	});
+	$('.xdsoft_datetimepicker').css({
+		'visibility' : 'hidden'
+	});
+	$.datetimepicker.setLocale('ja');
+});
+
+ function getRealOffsetTop(el){
+  return el ? el.offsetTop + getRealOffsetTop(el.offsetParent) : 0;
+ }
+ function getRealOffsetLeft(el){
+  return el ? el.offsetLeft + getRealOffsetLeft(el.offsetParent) : 0;
+ }
+ function change_location(val){
+ 	va=val.split(' ');
+ 	va2=va[0].split('-');
+ 	showon();
+ 	location.href='/vacation/member?sort=<?php echo $this->sort?>'+'&search_key=<?php echo $this->search_key?>';
+ }
+ function change_sort(val){
+ 	showon();
+ 	location.href='/vacation/member?sort='+val+'&search_key=<?php echo $this->search_key?>';
+ }
+ function search_start(val){
+ 	showon();
+ 	location.href='/vacation/member?sort=<?php echo $this->sort?>&search_key='+val;
+ }
+ function check_enter(e){
+	if ( e.keyCode == 13 || ( e.keyCode === 13 && (e.shiftKey === true || e.ctrlKey === true || e.altKey === true) )) {
+		search_start($("#search_key").val());
+	}
+ }
+</script>
+<!-- ここまで -->

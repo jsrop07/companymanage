@@ -13,11 +13,13 @@
 	<?php endif?>
   </ol>
 </nav>
-<h1><?php if($this->s['employee_idx']==''):?>
+<!-- 作成日：2024/02/15(layout_sw) -->
+<h1><img src="/img/ic_menu07_round_bl.svg"><?php if($this->s['employee_idx']==''):?>
 	社員登録（社員情報設定）
 	<?php else:?>
 		社員情報修正
 	<?php endif?></h1>
+	<!-- ここまで -->
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -38,7 +40,7 @@
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">基本情報</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 社員区分</label>
+				<label class='col-sm-3 text-right'>社員区分<span class='red'>必須</span> </label>
 				<div class='col-sm-9'>
 					<?php if($this->s['employee_idx']==''):?>
 						<select name='employee_type' id='employee_type' class='form-control form-control-sm' style='width:163px;' onchange='cng_employee_type(this.value);'>
@@ -60,14 +62,14 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 社員番号</label>
+				<label class='col-sm-3 text-right'> 社員番号<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='employee_no_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' <?php if($this->s['employee_idx']!='' && $this->s['employee_no']!=''):?>readonly='readonly'<?php endif?> name='employee_no' maxlength='8' value='<?php echo $this->s['employee_idx']?>' placeholder='0-000000' style='display:inline-block;width:100px;'/>
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 社員名（漢字）</label>
+				<label class='col-sm-3 text-right'>社員名（漢字）<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='employee_name_kanji_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' name='employee_name_kanji_1' value='' placeholder='金' style='display:inline-block;width:247px;'/>
@@ -75,7 +77,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 社員名（カナ）</label>
+				<label class='col-sm-3 text-right'>社員名（カナ）<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='employee_name_kana_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' name='employee_name_kana_1' value='' placeholder='キン' style='display:inline-block;width:247px;'/>
@@ -83,7 +85,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 社員名（ローマ字）</label>
+				<label class='col-sm-3 text-right'>社員名（ローマ字）<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='employee_name_eng_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' name='employee_name_eng_1' value='' placeholder='Kin' style='display:inline-block;width:247px;'/>
@@ -92,7 +94,7 @@
 			</div>
 			<div id='employee_1'>
 				<div class='form-group row' style='border-bottom:0;'>
-					<label class='col-sm-3'><span class='red'>■</span> 入社日</label>
+					<label class='col-sm-3 text-right'> 入社日 <span class='red'>必須</span></label>
 					<div class='col-sm-9'>
 						<p class='error_text' id='hire_date_msgbox'></p>
 						<select name='hire_date_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
@@ -119,7 +121,7 @@
 			</div>
 			<div id='employee_2'>
 				<div class='form-group row' style='border-bottom:0;'>
-					<label class='col-sm-3'><span class='red'>■</span> 雇用期間</label>
+					<label class='col-sm-3 text-right'>雇用期間<span class='red'>必須</span> </label>
 					<div class='col-sm-9'>
 						<p class='error_text' id='hire_start_date_msgbox'></p>
 						<select name='hire_start_date_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
@@ -174,7 +176,7 @@
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">社員情報</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 性別</label>
+				<label class='col-sm-3 text-right'> 性別 <span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<select name='gender' class='form-control form-control-sm' style='width:163px;'>
 						<option value='1'>男</option>
@@ -183,7 +185,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 生年月日</label>
+				<label class='col-sm-3 text-right'> 生年月日 <span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='birthday_msgbox'></p>
 					<select name='birthday_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
@@ -208,7 +210,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class=''>■</span> マイナンバー</label>
+				<label class='col-sm-3 text-right'> マイナンバー</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='my_number_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' name='my_number_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:60px;'/> -
@@ -217,7 +219,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 連絡先</label>
+				<label class='col-sm-3 text-right'> 連絡先<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='tel_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' name='tel_1' value='' placeholder='090' maxlength='4' style='display:inline-block;width:50px;'/> -
@@ -226,7 +228,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 郵便番号</label>
+				<label class='col-sm-3 text-right'>郵便番号<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='postal_code_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' id='postal_code_1' name='postal_code_1' maxlength='3' value='' size='3' placeholder='123' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,1,"user")'/>
@@ -235,34 +237,34 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 住所 1</label>
+				<label class='col-sm-3 text-right'> 住所 1 <span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='address_1_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' id='address_1' name='address_1' value='' placeholder='東京都港区芝' style='display:inline-block;'/>
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 住所 2</label>
+				<label class='col-sm-3 text-right'> 住所 2 <span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='address_2_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' id='address_2' name='address_2' value='' placeholder='２−２２−１５ＳＴＫビール１Ｆ' style='display:inline-block;'/>
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> メールアドレス</label>
+				<label class='col-sm-3 text-right'> メールアドレス<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='company_mail_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' <?php if($this->s['employee_idx']!=''):?>readonly='readonly'<?php endif?> name='company_mail' value='' placeholder='test@gngs.co.jp' style='display:inline-block;width:500px;'/>
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class=''>■</span> 最寄り駅</label>
+				<label class='col-sm-3 text-right'> 最寄り駅</label>
 				<div class='col-sm-9'>
 					<input type='text' class='form-control form-control-sm' name='near_station' value='' placeholder='' style='display:inline-block;width:300px;'/>
 				</div>
 			</div>
 			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3'><span class='red'>■</span> 配偶者</label>
+				<label class='col-sm-3 text-right'> 配偶者<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<select name='married' class='form-control form-control-sm' style='width:63px;'>
 						<option value='1'>有</option>
@@ -279,7 +281,7 @@
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">厚生年金・健康保健・雇用保険</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 	<!-- 		<div class='form-group row'>
-				<label class='col-sm-3'><span class=''>■</span> 健康保険交付日</label>
+				<label class='col-sm-3 text-right'> 健康保険交付日</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='health_insurance_date_msgbox'></p>
 					<select name='health_insurance_date_y1' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
@@ -308,7 +310,7 @@
 				</div>
 			</div> -->
 			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3'><span class='red'>■</span> 健康保険番号</label>
+				<label class='col-sm-3 text-right'>健康保険番号 <span class='red'>必須</span> </label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='health_insurance_no_msgbox'></p>
 					記号
@@ -318,7 +320,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 基礎年金番号</label>
+				<label class='col-sm-3 text-right'> 基礎年金番号<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='pension_insurance_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' name='pension_insurance_no_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:70px;'/> -
@@ -326,7 +328,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class=''></span> 雇用保険取得日</label>
+				<label class='col-sm-3 text-right'>雇用保険取得日</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='emp_insurance_date_msgbox'></p>
 					<select name='emp_insurance_date_y1' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
@@ -355,7 +357,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 雇用被保護者番号</label>
+				<label class='col-sm-3 text-right'> 雇用被保護者番号 <span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='emp_insurance_no_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' name='emp_insurance_no_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:60px;'/> -
@@ -372,7 +374,7 @@
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">給与口座情報</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 銀行名</label>
+				<label class='col-sm-3 text-right'> 銀行名 <span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='bank_code_msgbox'></p>
 					<input type='text' readonly='readonly' class='form-control form-control-sm' id='bank_name' name='bank_name' value='' placeholder='検索ボタンをクリックしてください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:250px;display:inline-block;'/>
@@ -381,7 +383,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 支店名</label>
+				<label class='col-sm-3 text-right'> 支店名 <span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='branch_code_msgbox'></p>
 					<input type='text' readonly='readonly' class='form-control form-control-sm' id='branch_name' name='branch_name' value='' placeholder='検索ボタンをクリックしてください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:250px;display:inline-block;'/>
@@ -419,7 +421,7 @@
 				</script>
 			<?php endif?>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 口座番号</label>
+				<label class='col-sm-3 text-right'>口座番号 <span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='bank_number_msgbox'></p>
 					<select id='bank_type' name='bank_type' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
@@ -431,7 +433,7 @@
 				</div>
 			</div>
 			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3'><span class='red'>■</span> 預金名義人（フリガナ）</label>
+				<label class='col-sm-3 text-right'> 預金名義人（フリガナ）<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='bank_name_kana_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' name='bank_name_kana_1' value='' placeholder='キン' style='display:inline-block;width:247px;'/>
@@ -439,7 +441,7 @@
 				</div>
 			</div>
 			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3'><span class=''>■</span> 預金名義人（漢字）</label>
+				<label class='col-sm-3 text-right'>預金名義人（漢字）</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='bank_name_kanji_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' name='bank_name_kanji_1' value='' placeholder='金' style='display:inline-block;width:247px;'/>
@@ -455,7 +457,7 @@
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">国籍・パスポート＆在留資格情報</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 			<div class='form-group row'>
-				<label class='col-sm-3'><span class='red'>■</span> 国籍</label>
+				<label class='col-sm-3 text-right'> 国籍 <span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<select name='nationality' id='nationality' class='form-control form-control-sm' style='width:auto;display:inline-block;' onchange='cng_nationality(this.value);'>
 						<option value='01'>日本</option>
@@ -467,14 +469,14 @@
 			</div>
 			<div id='nations'>
 				<div class='form-group row'>
-					<label class='col-sm-3'><span class=''>■</span> パスポート番号</label>
+					<label class='col-sm-3 text-right'> パスポート番号</label>
 					<div class='col-sm-9'>
 						<p class='error_text' id='passport_msgbox'></p>
 						<input type='text' class='form-control form-control-sm' name='passport' value='' maxlength='10' placeholder='AB12345678' style='display:inline-block;width:120px;'/>
 					</div>
 				</div>
 				<div class='form-group row'>
-					<label class='col-sm-3'><span class=''>■</span> パスポート期間（満了日）</label>
+					<label class='col-sm-3 text-right'> パスポート期間（満了日）</label>
 					<div class='col-sm-9'>
 						<p class='error_text' id='passport_expire_msgbox'></p>
 						<select name='passport_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
@@ -499,7 +501,7 @@
 					</div>
 				</div>
 				<div class='form-group row'>
-					<label class='col-sm-3'><span class=''>■</span> 在留資格</label>
+					<label class='col-sm-3 text-right'> 在留資格</label>
 					<div class='col-sm-9'>
 						<p class='error_text' id='visa_code_msgbox'></p>
 						<select name='visa_code' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
@@ -510,7 +512,7 @@
 					</div>
 				</div>
 				<div class='form-group row'>
-					<label class='col-sm-3'><span class=''>■</span> 在留期間</label>
+					<label class='col-sm-3 text-right'> 在留期間</label>
 					<div class='col-sm-9'>
 						<p class='error_text' id='resident_expire_msgbox'></p>
 						<select name='resident_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
@@ -535,7 +537,7 @@
 	-->				</div>
 				</div>
 	<!-- 			<div class='form-group row'>
-					<label class='col-sm-3'><span class=''>■</span> 在留許可年月日</label>
+					<label class='col-sm-3 text-right'> 在留許可年月日</label>
 					<div class='col-sm-9'>
 						<p class='error_text' id='resident_apply_msgbox'></p>
 						<select name='resident_apply_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
@@ -560,7 +562,7 @@
 					</div>
 				</div> -->
 				<div class='form-group row'>
-					<label class='col-sm-3'><span class=''>■</span> 在留カード番号</label>
+					<label class='col-sm-3 text-right'> 在留カード番号</label>
 					<div class='col-sm-9'>
 						<p class='error_text' id='resident_card_msgbox'></p>
 						<input type='text' class='form-control form-control-sm' name='resident_card_1' value='' maxlength='2' placeholder='12' style='display:inline-block;width:40px;'/> -
@@ -569,7 +571,7 @@
 					</div>
 				</div>
 				<div class='form-group row'>
-					<label class='col-sm-3'><span class=''>■</span> 在留カード期間（満了日）</label>
+					<label class='col-sm-3 text-right'> 在留カード期間（満了日）</label>
 					<div class='col-sm-9'>
 						<p class='error_text' id='resident_card_expire_msgbox'></p>
 						<select name='resident_card_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
@@ -602,7 +604,7 @@
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">メモ（管理画面のみ表示される）</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3'><span class=''>■</span> メモ</label>
+				<label class='col-sm-3 text-right'> メモ</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='employee_memo_msgbox'></p>
 					<textarea class='form-control form-control-sm' rows='4' name='employee_memo'></textarea>

@@ -1,0 +1,24 @@
+<svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ic_menu02_round_bl">
+<circle id="Ellipse 6" cx="19.5" cy="19.5" r="19.5" fill="url(#paint0_linear_72_73)"/>
+<g id="Group 153">
+<g id="Group 154">
+<path id="Vector 16" d="M18 22H22" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+<g id="Group 155">
+<path id="Vector 20" d="M26.7482 24.5471L23.0984 28.6634C22.9086 28.8775 22.6363 29 22.3502 29H14C13.4477 29 13 28.5523 13 28V12C13 11.4477 13.4477 11 14 11H26C26.5523 11 27 11.4477 27 12V23.8837C27 24.1282 26.9104 24.3642 26.7482 24.5471Z" stroke="white" stroke-linejoin="round"/>
+<path id="Vector 21" d="M23 29V25C23 24.4477 23.4477 24 24 24H27" stroke="white" stroke-linejoin="round"/>
+</g>
+<g id="Group 149">
+<path id="Vector 14" d="M17.5264 16.3672H22.579" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+<path id="Vector 15" d="M20.0527 18.8945L20.0527 13.8419" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_72_73" x1="0" y1="0" x2="47.0544" y2="18.3806" gradientUnits="userSpaceOnUse">
+<stop stop-color="#50D7C7"/>
+<stop offset="1" stop-color="#40ADF0"/>
+</linearGradient>
+</defs>
+</svg>

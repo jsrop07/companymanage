@@ -1,43 +1,8 @@
-<nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
-    <li class="breadcrumb-item">人事・考課管理</li>
-    <li class="breadcrumb-item"><a href='/resources/employee'>社員一覧</a></li>
-    <?php if($this->s['employee_idx']!=''):?>
-    	<li class="breadcrumb-item"><?php echo $this->s['employee_name_kanji_1']?> <?php echo $this->s['employee_name_kanji_2']?></li>
-    <?php endif?>
-    <?php if($this->s['employee_idx']!=''):?>
-	    <li class="breadcrumb-item active"><a href='/resources/employeewrite?idx=<?php echo $this->s['employee_idx']?>'>社員情報修正</a></li>
-    <?php else:?>
-	    <li class="breadcrumb-item active"><a href='/resources/employeewrite'>社員登録</a></li>
-	<?php endif?>
-  </ol>
-</nav>
-<h1><?php if($this->s['employee_idx']==''):?>
-	社員登録
-	<?php else:?>
-		社員情報修正
-	<?php endif?>（組織・権限設定）</h1>
-<style type='text/css'>
-	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-	.red{color:red;}
-	.error_active{border-color:red;background-color:#ef9a9a;}
-	.error_text{color:red;padding:0;margin:0;}
-</style>
+<!-- style追加
+作成：丁錫圓
+作成日：2024/02/14
+修正前：
 
-
-<form style='padding-top:0;padding-bottom:0;' method='post' action='/resources/employeewrite_4step' name='employee_form' id='employee_form_3step' onsubmit='chk_employee_form(this);return false;'>
-<input type='hidden' name='employee_idx' value='<?php echo $this->s['data1']['employee_idx']?>'/>
-<input type='hidden' id='actionstep' name='actionstep' value=''/>
-
-<div class='maincontent'>
-	<div class='card employee_insert'>
-		<div class='card-header'>組織設定</div>
-		<div class='card-body'>
-			<div class='form-group row'>
-				<div class='col-sm-12 error_text' id='depart_msgbox'>
-				</div>
 				<div class='col-sm-3'>
 					<span class='red'>■</span> 組織名（大）<br/>
 					<select id='depart_1' name='depart_1' class='form-control' size='6' onchange='changeGroupList(this.value);'>
@@ -79,6 +44,112 @@
 			</div>
 			<div class='form-group row'>
 				<label class='col-sm-2'><span class='red'>■</span> 役職</label>
+				<div class='col-sm-10'>
+					<div class='error_text' id='position_msgbox'></div>
+					<select name='position' id='position' class='form-control form-control-sm' style='width:163px;'>
+						<option value=''> ---- </option>
+						<?php foreach($this->position_master as $p):?>
+							<option value='<?php echo $p['position_code']?>'><?php echo $p['position_name']?></option>
+						<?php endforeach?>
+					</select>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</script>
+修正後： -->
+
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">人事・考課管理</li>
+    <li class="breadcrumb-item"><a href='/resources/employee'>社員一覧</a></li>
+    <?php if($this->s['employee_idx']!=''):?>
+    	<li class="breadcrumb-item"><?php echo $this->s['employee_name_kanji_1']?> <?php echo $this->s['employee_name_kanji_2']?></li>
+    <?php endif?>
+    <?php if($this->s['employee_idx']!=''):?>
+	    <li class="breadcrumb-item active"><a href='/resources/employeewrite?idx=<?php echo $this->s['employee_idx']?>'>社員情報修正</a></li>
+    <?php else:?>
+	    <li class="breadcrumb-item active"><a href='/resources/employeewrite'>社員登録</a></li>
+	<?php endif?>
+  </ol>
+</nav>
+<h1><img src="/img/ic_menu07_round_bl.svg">
+<?php if($this->s['employee_idx']==''):?>
+	社員登録
+	<?php else:?>
+		社員情報修正
+	<?php endif?>(組織・権限設定)</h1>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.red{color:red;}
+	.error_active{border-color:red;background-color:#ef9a9a;}
+	.error_text{color:red;padding:0;margin:0;}
+	/* style修正
+	作成：丁錫圓
+	作成日：2024/02/15
+	修正前： なし 
+	修正後　*/
+	.col-sm-3{text-align:left !important;}
+	/* ここまで */
+</style>
+
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/resources/employeewrite_4step' name='employee_form' id='employee_form_3step' onsubmit='chk_employee_form(this);return false;'>
+<input type='hidden' name='employee_idx' value='<?php echo $this->s['data1']['employee_idx']?>'/>
+<input type='hidden' id='actionstep' name='actionstep' value=''/>
+
+<div class='maincontent'>
+	<div class='card employee_insert'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32" width="4" style="border-radius: 100px; margin-right: 16px;">組織設定</div>
+		<div class='card-body'>
+			<div class='form-group row'>
+				<div class='col-sm-12 error_text' id='depart_msgbox'>
+				</div>
+				<div class='col-sm-3'>
+					組織名(大)<span class='red'>必須</span><br/><br/>
+					<select id='depart_1' name='depart_1' class='form-control' size='6' onchange='changeGroupList(this.value);'>
+					</select>
+				</div>
+				<div class='col-sm-3'>
+					組織名(中)<br/><br/>
+					<select id='depart_2' name='depart_2' class='form-control' size='6' onchange='changeGroupList(document.getElementById("depart_1").value,this.value);'>
+					</select>
+				</div>
+				<div class='col-sm-3'>
+					組織名(小)<br/><br/>
+					<select id='depart_3' name='depart_3' class='form-control' size='6' onchange='changeGroupList(document.getElementById("depart_1").value,document.getElementById("depart_2").value,this.value);'>
+					</select>
+				</div>
+				<div class='col-sm-3'>
+					組織名(ユニット)<br/></br/>
+					<select id='depart_4' name='depart_4' class='form-control' size='6'>
+					</select>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class='maincontent'>
+	<div class='card employee_insert' style='margin-top:10px;'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32" width="4" style="border-radius: 100px; margin-right: 16px;">権限設定</div>
+		<div class='card-body'>
+			<div class='form-group row'>
+				<div class='col-sm-2 text-right'>職責 <span class='red' style='color:transparent !important; background-color:transparent !important;'>必須</span></div>
+				<div class='col-sm-10'>
+					<label style='font-family:normal;'>
+						<input type='checkbox' name='group_owner' id='group_owner' value='y'/> グループ統括
+					</label>
+					<label style='font-family:normal;margin-left:10px;'>
+						<input type='checkbox' name='team_manager' id='team_manager' value='y'/> チームマネージャー
+					</label>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-2 text-right'> 役職 <span class='red'>必須</span></label>
 				<div class='col-sm-10'>
 					<div class='error_text' id='position_msgbox'></div>
 					<select name='position' id='position' class='form-control form-control-sm' style='width:163px;'>
@@ -389,3 +460,4 @@ if($this->onlythis==true){
 
 	endif;?>
 </script>
+  <!-- ここまで -->

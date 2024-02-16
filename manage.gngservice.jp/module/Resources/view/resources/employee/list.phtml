@@ -1,5 +1,3 @@
-<!-- <h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/resources.phtml';?> -->
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -7,7 +5,9 @@
         <li class="breadcrumb-item active"><a href='/resources/employee'>社員一覧</a></li>
     </ol>
 </nav>
-<h1>社員一覧</h1>
+<!-- 作成日：2024/02/15(layout_sw) -->
+<h1><img src="/img/ic_menu07_round_bl.svg">社員一覧</h1>
+<!-- ここまで -->
 
 <style type='text/css'>
 .card .card-body dt {
@@ -44,12 +44,9 @@
             <?php if($this->work_status=='4'){ echo " checked='checked'";}?> onchange='reloadMember(this);' />
         <label class="custom-control-label" for="customSwitch1" >退職者</label>
     </div>
-</div>
-<!-- style追加
-    作成：丁錫圓
-    作成日：2024/02/06
-    --> 
-
+</div>   
+    <!-- 作成：丁錫圓
+    作成日：2024/02/06-> 02/15
 <div class='list' style="margin-top:24px">
     <table class='table ' style="max-width:100%">
         <tr class='thead'>
@@ -59,6 +56,20 @@
             <th class='text-center' >性別</th>
             <th class='text-center' style='max-width:;min-width:80px;'>社員区分</th>
             <th class='text-center' >所属</th>
+
+            <td>-> text-center->left
+
+</div> -->
+
+<div class='list' style="margin-top:24px">
+    <table class='table ' style="max-width:100%">
+        <tr class='thead'>
+            <th class='text-center' style='width:1%' >No</th>
+            <th class='text-center' style='width:100px;'>社員番号</th>
+            <th class='text-center' >氏名</th>
+            <th class='text-center' >性別</th>
+            <th class='text-left' style='max-width:;min-width:80px;'>社員区分</th>
+            <th class='text-left' >所属</th>
             <th class='text-center' >役職</th>
             <!-- 			<th class='text-center' style='max-width:30%;'>プロジェクト</th>
 			<th class='text-center' style='max-width:;'>プロジェクト契約期間</th> -->
@@ -103,7 +114,7 @@
 						case "1": echo "男性"; break;
 						case "2": echo "女性"; break;
 					}?></td>
-            <td class='text-center'>
+            <td class='text-left'>
                 <?php switch($l['employee_type']){
 						case "1": echo "正社員"; break;
 						case "2": echo "契約社員"; break;
@@ -111,7 +122,7 @@
 						case "4": echo "その他"; break;
 						case "5": echo "個人事業主"; break;
 					}?></td>
-            <td class='text-center' style='font-size:10pt;max-width:200px;'><?php
+            <td class='text-left' style='font-size:10pt;max-width:200px;'><?php
 						for($agi=0;$agi<sizeof($this->allgroupmaster);$agi++){
 							if($this->allgroupmaster[$agi]['codes']==$l['depart_code']){
 								$na=str_replace("aaa","",$this->allgroupmaster[$agi]['names']);
@@ -164,13 +175,3 @@
     <?php
 	?>
 </div>
-
-
-
-
-
-
-
-
-
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
