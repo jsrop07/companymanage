@@ -310,7 +310,7 @@ $yobi = array("日","月","火","水","木","金","土");
 			<th class='text-center' style='max-width:;'>NO</th>
 			<th class='text-center' style='max-width:;'>日付</th>
 			<th class='text-center' style='min-width:100px;'>名前</th>
-			<th class='text-left' style='max-width:;'>区分</th>
+			<th class='text-center' style='max-width:;'>区分</th>
 			<th class='text-center' style='min-width:150px;'>有休</th>
 			<th class='text-left' style='max-width:;'>理由</th>
 		</tr>
@@ -323,7 +323,7 @@ $yobi = array("日","月","火","水","木","金","土");
 						<td class='text-center' style='width:50px;'><?php echo $i?></td>
 						<td class='text-center' style='min-width:100px;'><?php echo date("m-d",strtotime($l['day']." 00:00:00"))?>(<?php echo $yobi[date('w',strtotime($l['day']." 01:01:01"))]?>)</td>
 						<td class='text-center' style='width:100px;'><a href='/vacation/memberdetail?employee_idx=<?php echo $l['employee_idx']?>' style='color:black;'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
-						<td class='text-left' style='width:270px;'>
+						<td class='text-center' style='width:150px;'>
 							<?php switch($l['reason_type']){
 								case "10": echo "有休(全休)";break;
 								case "11": echo "有休(午前)";break;
