@@ -1,3 +1,7 @@
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -12,6 +16,22 @@
   </ol>
 </nav>
 <h1> 休日情報管理</h1>
+修正後： -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/master/skill'> 休日情報管理</a></li>
+    <li class="breadcrumb-item active"><?php if($this->data['holiday_code']!=''):?>
+        <a href='/master/skilledit?holiday_code=<?php echo $this->data['holiday_code']?>'>「<?php echo $this->data['holiday_name']?>」修正</a>
+    <?php else:?>
+        <a href='/master/skilledit'>登録</a>
+    <?php endif?>
+    </li>
+  </ol>
+</nav>
+<h1><img src="/img/ic_menu09_round_bl.svg">休日情報管理</h1>
+<!-- ここまで -->
 
 <!-- CSS及び構造変更
 	作成：林

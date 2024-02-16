@@ -205,11 +205,11 @@ $(function(){
         作成：丁錫圓
         作成日：2024/02/15
         修正前： -->
-            <th class='text-center' style='max-width:;'>NO</th>
-            <th class='text-center' style='width:100px;'>名前</th>
-            <th class='text-left' style='max-width:;'>定期区間</th>
+            <th class='text-center' style='width:50px;'>NO</th>
+            <th class='text-center' style=''>名前</th>
+            <th class='text-left' style=''>定期区間</th>
             <th class='text-left' style='max-width:;'>定期代</th>
-            <th class='text-left' style='width:150px;'>その他の交通費</th>
+            <th class='text-left' >その他の交通費</th>
             <th class='text-left' style='max-width:;'>総額</th>
         </tr>
         <?php $aii=1; 
@@ -219,11 +219,11 @@ $(function(){
                 <tr <?php
                 ?> title='<?php echo $l['notice_title']?>'>
                     <td class='text-center'><?php echo $aii?></td>
-                    <td class='text-center'><a href='/benefits/commuteview?dates=<?php echo $this->dates?>&employee_idx=<?php echo $l['employee_idx']?>&sort=<?php echo $this->sort?>' style='color:black;'><?php echo $l['employee_name'];?></a></td>
-                    <td class='text-left'><?php if($l['from_station']!=''):?><?php echo $l['category'];?> (<?php echo $l['from_station'];?> - <?php echo $l['to_station'];?>)<?php endif?></td>
-                    <td class='text-left'><?php if($l['ticket_price']!=''){ echo number_format($l['ticket_price'])."円";}else{ echo "-"; }?></td>
-                    <td class='text-left'><?php if($l['other_price']!=''){ echo number_format($l['other_price'])."円";}else{ echo "-"; }?></td>
-                    <td class='text-left'><?php echo number_format($l['ticket_price']+$l['other_price']);?>円</td>
+                    <td class='text-center' style='min-width:100px'><a href='/benefits/commuteview?dates=<?php echo $this->dates?>&employee_idx=<?php echo $l['employee_idx']?>&sort=<?php echo $this->sort?>' style='color:black;'><?php echo $l['employee_name'];?></a></td>
+                    <td class='text-left' style='min-width:250px;'><?php if($l['from_station']!=''):?><?php echo $l['category'];?> (<?php echo $l['from_station'];?> - <?php echo $l['to_station'];?>)<?php endif?></td>
+                    <td class='text-left' style='min-width:100px;'><?php if($l['ticket_price']!=''){ echo number_format($l['ticket_price'])."円";}else{ echo "-"; }?></td>
+                    <td class='text-left' style='min-width:150px;'><?php if($l['other_price']!=''){ echo number_format($l['other_price'])."円";}else{ echo "-"; }?></td>
+                    <td class='text-left' style='min-width:100px;'><?php echo number_format($l['ticket_price']+$l['other_price']);?>円</td>
                 </tr>
         <?php $aii++; endif;
          endforeach;

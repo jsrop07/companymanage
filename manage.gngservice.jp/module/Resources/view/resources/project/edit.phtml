@@ -9,6 +9,10 @@
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/project.phtml';?>
 <?php */ ?> ここまで　-->
 
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
 <h1><?php if($this->data['project_no']!=''):?>「<?php echo $this->data['project_name']?>」修正<?php else:?>プロジェクト登録<?php endif?></h1>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
@@ -22,6 +26,23 @@
     </li>
   </ol>
 </nav>
+
+修正後： -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item active"><a href='/resources/project'>プロジェクト情報管理</a></li>
+    <li class="breadcrumb-item active"><?php if($this->data['project_no']!=''):?>
+        <a href='/resources/projectedit?project_no=<?php echo $this->data['project_no']?>&cng_sort=<?php echo $this->cng_sort?>&cng_open=<?php echo $cng_open?>'>「<?php echo $this->data['project_name']?>」修正</a>
+    <?php else:?>
+        <a href='/resources/projectedit'>登録</a>
+    <?php endif?>
+    </li>
+  </ol>
+</nav>
+<h1><img src="/img/ic_menu04_round_bl.svg">
+<?php if($this->data['project_no']!=''):?>「<?php echo $this->data['project_name']?>」修正<?php else:?>プロジェクト登録<?php endif?></h1>
+<!-- ここまで -->
 
 <!-- 以前のCSS削除
 	作成：林

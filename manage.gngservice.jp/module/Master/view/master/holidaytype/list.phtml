@@ -1,3 +1,7 @@
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -84,3 +88,91 @@
 
 
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+
+修正後： -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/master/holidaytype'>休日情報管理</a></li>
+  </ol>
+</nav>
+<h1><img src="/img/ic_menu09_round_bl.svg">休日情報管理</h1>
+
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    . tr th,. tr td{font-size:11pt;font-family:meiryo;}
+</style>
+
+<script type='text/javascript'>
+    function cng_type(val){
+        location.href='/master/holidaytype?holiday_type='+val+'&show_member='+document.getElementById("show_member").value;
+    }
+    function cng_member(val){
+        location.href='/master/holidaytype?holiday_type='+document.getElementById("holiday_type").value+'&show_member='+val;
+    }
+</script>
+<div style='float:right;'>
+    <select class='form-control' id='holiday_type' onchange='cng_type(this.value);' style='display:inline-block;'>
+        <option value=''>すべて</option>
+        <option value='paid'<?php if($this->holiday_type=='paid'){echo " selected='selected'";}?>>有休</option>
+        <option value='unpaid'<?php if($this->holiday_type=='unpaid'){echo " selected='selected'";}?>>無休</option>
+    </select>
+</div>
+<div style='float:right;'>
+    <select class='form-control' id='show_member' onchange='cng_member(this.value);' style='display:inline-block;'>
+        <option value=''>すべて</option>
+        <option value='all'<?php if($this->show_member=='all'){echo " selected='selected'";}?>>両方</option>
+        <option value='real'<?php if($this->show_member=='real'){echo " selected='selected'";}?>>正社員</option>
+        <option value='free'<?php if($this->show_member=='free'){echo " selected='selected'";}?>>フリーランス</option>
+    </select>
+</div>
+<p class='clearfix'></p>
+<div class='list' style='margin-top:10px;'>
+    <table class=' table  '>
+        <tr class='thead'>
+            <th class='text-center' style='width:50px;'>NO</th>
+            <th class='text-center' style='width:200px;'>休暇コード</th>
+            <th class='text-left' style='max-width:;'>休暇名</th>
+            <th class='text-center' style='max-width:;'>社員タイプ</th>
+            <th class='text-center' style='max-width:;'>休暇タイプ</th>
+            <th class='text-center' style='width:200px;'>最大日数</th>
+            <th class='text-center' style='width:200px;'>利用数</th>
+        </tr>
+        <?php $aii=1; 
+        if(sizeof($this->data)>0):
+            foreach($this->data as $l):?>
+                <tr <?php
+                
+                ?> onclick='location.href="/master/holidaytypeedit?holiday_code=<?php echo $l['holiday_code']?>&holiday_type=<?php echo $this->holiday_type?>";' title='<?php echo $l['holiday_name']?>' style='cursor:pointer;'>
+                    <td class='text-center'><?php echo $aii?></td>
+                    <td class='text-center' style='min-width:150px;'><?php echo $l['holiday_code']; ?></td>
+                    <td class='text-left' style='min-width:200px;'><?php echo $l['holiday_name']; ?></td>
+                    <td class='text-center'style='min-width:150px;'><?php switch($l['show_member']){
+                        case "all": echo "すべて";break;
+                        case "real": echo "正社員のみ";break;
+                        case "free": echo "フリーランスのみ";break;
+                    } ?></td>
+                    <td class='text-center' style='min-width:100px;'><?php switch($l['holiday_type']){
+                        case "paid": $sq="<span style='color:red;'>有休</span>"; break;
+                        case "unpaid": $sq="<span style='color:blue;'>無休</span>"; break;
+                    } echo $sq; ?></td>
+                    <td class='text-center' style='min-width:100px;'><?php echo ($l['max_date']=='')?"無し":$l['max_date']."日"; ?></td>
+                    <td class='text-center' style='min-width:100px;'><?php echo number_format($l['member_length']); ?>件</td>
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='7' class='text-center'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+</div>
+<p class='text-center'>
+        <a href='/master/holidaytypeedit?holiday_type=<?php echo $this->holiday_type?>' class='btn btn-warning'>休暇追加</a>
+    </p> 
+<!-- ここまで -->
+
+

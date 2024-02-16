@@ -1,3 +1,7 @@
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
 <h4></h4>
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/depart.phtml';?>
 <h1>組織編集</h1>
@@ -530,10 +534,538 @@
 
 	endif;?>
 </script>
-
-
-
-
-
-
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+修正後： -->
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">組織管理</li>
+    <li class="breadcrumb-item"><a href='/resources/depart'>組織一覧</a></li>
+	<li class="breadcrumb-item active">組織編集</li>
+  </ol>
+</nav>
+<h1><img src="/img/ic_menu07_round_bl.svg">組織編集</h1>
+
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.red{color:red;}
+	.error_active{border-color:red;background-color:#ef9a9a;}
+	.error_text{color:red;padding:0;margin:0;}
+</style>
+
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/resources/employeewrite_4step' name='employee_form' id='employee_form_3step' onsubmit='return false;'>
+<div class='card employee_insert'>
+	<div class='card-header'>組織編集</div>
+	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+			<div class='col-sm-12 error_text' id='depart_msgbox'>
+			</div>
+			<div class='col-sm-3'>
+				<span class='red'>必須</span> 組織名（大）<br/>
+				<select id='depart_1' name='depart_1' class='form-control' size='10' onchange='changeGroupList(this.value);' onclick='changedCheck(event,this);'>
+				</select>
+				<div class='input-group' style='margin-top:10px;padding:0;'>
+					<input type='text' id='departs_1' class='form-control' onkeyup='changedInputs(event,this);' onchange='changedInputs(event,this);' onclick='changedInputs(event,this);'/>
+					<input type='hidden' id='departs_1_original'/>
+					<input type='hidden' id='departs_1_idx'/>
+					<button class='btn btn-warning' onclick='save(1,this);return false;'>追加</button>
+					<button class='btn btn-danger' onclick='delete_item(1,this);return false;' disabled>削除</button>
+				</div>
+			</div>
+			<div class='col-sm-3'>
+				<span class=''>■</span> 組織名（中）<br/>
+				<select id='depart_2' name='depart_2' class='form-control' size='10' onchange='changeGroupList(document.getElementById("depart_1").value,this.value);' onclick='changedCheck(event,this);'>
+				</select>
+				<div class='input-group' style='margin-top:10px;'>
+					<input type='text' id='departs_2' class='form-control' onkeyup='changedInputs(event,this);' onchange='changedInputs(event,this);' onclick='changedInputs(event,this);'/>
+					<input type='hidden' id='departs_2_original'/>
+					<input type='hidden' id='departs_2_idx'/>
+					<button class='btn btn-warning' onclick='save(2,this);return false;' disabled>追加</button>
+					<button class='btn btn-danger' onclick='delete_item(2,this);return false;' disabled>削除</button>
+				</div>
+			</div>
+			<div class='col-sm-3'>
+				<span class=''>■</span> 組織名（小）<br/>
+				<select id='depart_3' name='depart_3' class='form-control' size='10' onchange='changeGroupList(document.getElementById("depart_1").value,document.getElementById("depart_2").value,this.value);' onclick='changedCheck(event,this);'>
+				</select>
+				<div class='input-group' style='margin-top:10px;'>
+					<input type='text' id='departs_3' class='form-control' onkeyup='changedInputs(event,this);' onchange='changedInputs(event,this);' onclick='changedInputs(event,this);'/>
+					<input type='hidden' id='departs_3_original'/>
+					<input type='hidden' id='departs_3_idx'/>
+					<button class='btn btn-warning' onclick='save(3,this);return false;' disabled>追加</button>
+					<button class='btn btn-danger' onclick='delete_item(3,this);return false;' disabled>削除</button>
+				</div>
+			</div>
+			<div class='col-sm-3'>
+				<span class=''>■</span> 組織名（ユニット）<br/>
+				<select id='depart_4' name='depart_4' class='form-control' size='10' onclick='changedCheck(event,this);'>
+				</select>
+				<div class='input-group' style='margin-top:10px;'>
+					<input type='text' id='departs_4' class='form-control' onkeyup='changedInputs(event,this);' onchange='changedInputs(event,this);' onclick='changedInputs(event,this);'/>
+					<input type='hidden' id='departs_4_original'/>
+					<input type='hidden' id='departs_4_idx'/>
+					<button class='btn btn-warning' onclick='save(4,this);return false;' disabled>追加</button>
+					<button class='btn btn-danger' onclick='delete_item(4,this);return false;' disabled>削除</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='text-center' style='margin-top:20px;'>
+	<a href='#none' class='btn btn-secondary' onclick='location.href="/resources/depart";return false;'>戻る</a>
+</div>
+</form>
+
+<script type='text/javascript'>
+	function delete_item(num,ids){
+		var inputs=ids.parentNode.getElementsByTagName("input");
+		ch_orig='';
+		ch_new='';
+		for(var i=0;i<inputs.length;i++){
+			if(inputs[i].id=='departs_'+num+'_original'){
+				ch_orig=inputs[i].value;
+			}
+			if(inputs[i].id=='departs_'+num){
+				ch_new=inputs[i].value;
+			}
+		}
+		if(num=='1'){
+			tg_idx=document.getElementById('depart_1').value+'000000000';
+		}else if(num=='2'){
+			tg_idx=document.getElementById('depart_1').value+document.getElementById('depart_2').value+'000000';
+		}else if(num=='3'){
+			tg_idx=document.getElementById('depart_1').value+document.getElementById('depart_2').value+document.getElementById('depart_3').value+'000';
+		}else if(num=='4'){
+			tg_idx=document.getElementById('depart_1').value+document.getElementById('depart_2').value+document.getElementById('depart_3').value+document.getElementById('depart_4').value;
+		}
+		if(confirm("削除したら回復できません。よろしいですか？")){
+			$.ajax({
+				type: 'POST',
+				url: '/resources/api/depart_delete_name',
+				data: {
+					idx:tg_idx,
+					num:num,
+				},
+				dataType:"JSON",
+				error: function(){
+				},
+				success: function(response){
+					if(response.return=='OK'){
+						alert('削除しました。');
+						location.reload();
+					}else if(response.return=='insidedepart'){
+						alert('サブ組織がありますので削除できません。');
+					}else if(response.return=='insidemember'){
+						alert('所属社員がいますので削除できません。');
+					}else{
+						alert('失敗しました。');
+					}
+				},
+			});
+
+		}
+		console.log(ch_new,ch_orig,tg_idx);
+		return false;
+
+	}
+
+	function save(num,ids){
+		var inputs=ids.parentNode.getElementsByTagName("input");
+		ch_orig='';
+		ch_new='';
+		for(var i=0;i<inputs.length;i++){
+			if(inputs[i].id=='departs_'+num+'_original'){
+				ch_orig=inputs[i].value;
+			}
+			if(inputs[i].id=='departs_'+num){
+				ch_new=inputs[i].value;
+			}
+		}
+		if(ids.innerHTML=='保存'){
+			if(num=='1'){
+				tg_idx=document.getElementById('depart_1').value+'000000000';
+			}else if(num=='2'){
+				tg_idx=document.getElementById('depart_1').value+document.getElementById('depart_2').value+'000000';
+			}else if(num=='3'){
+				tg_idx=document.getElementById('depart_1').value+document.getElementById('depart_2').value+document.getElementById('depart_3').value+'000';
+			}else if(num=='4'){
+				tg_idx=document.getElementById('depart_1').value+document.getElementById('depart_2').value+document.getElementById('depart_3').value+document.getElementById('depart_4').value;
+			}
+			if(confirm("保存したらすぐ適用されます。よろしいですか？")){
+				$.ajax({
+					type: 'POST',
+					url: '/resources/api/depart_change_name',
+					data: {
+						idx:tg_idx,
+						name:ch_new,
+					},
+					dataType:"JSON",
+					error: function(){
+					},
+					success: function(response){
+						if(response.return=='OK'){
+							alert('保存しました。');
+							location.reload();
+						}else{
+							alert('失敗しました。');
+							location.reload();
+						}
+					},
+				});
+			}
+		}else if(ids.innerHTML=='追加'){
+			if(num=='2'){
+				if(document.getElementById('depart_1').value==''){
+					alert('組織名（大）を選択してください。');
+					document.getElementById('depart_1').focus();
+					return false;
+				}
+			}else if(num=='3'){
+				if(document.getElementById('depart_2').value==''){
+					alert(' 組織名（中）を選択してください。');
+					document.getElementById('depart_2').focus();
+					return false;
+				}
+			}else if(num=='4'){
+				if(document.getElementById('depart_3').value==''){
+					alert(' 組織名（小）を選択してください。');
+					document.getElementById('depart_3').focus();
+					return false;
+				}
+			}
+			if(num=='1'){
+				tg_idx='';
+			}else if(num=='2'){
+				tg_idx=document.getElementById('depart_1').value;
+			}else if(num=='3'){
+				tg_idx=document.getElementById('depart_1').value+document.getElementById('depart_2').value;
+			}else if(num=='4'){
+				tg_idx=document.getElementById('depart_1').value+document.getElementById('depart_2').value+document.getElementById('depart_3').value;
+			}
+			if(confirm("追加したらすぐ適用されます。よろしいですか？")){
+				$.ajax({
+					type: 'POST',
+					url: '/resources/api/depart_add_name',
+					data: {
+						idx:tg_idx,
+						name:ch_new,
+					},
+					dataType:"JSON",
+					error: function(){
+					},
+					success: function(response){
+						if(response.return=='OK'){
+							alert('追加しました。');
+							location.reload();
+						}else{
+							alert('失敗しました。');
+							location.reload();
+						}
+					},
+				});
+			}
+		}
+
+	}
+
+	function changedCheck(e,ids){
+		if(e.toElement.id!=''){
+			e.toElement.value=null;
+			btns=ids.parentNode.getElementsByTagName("button");
+			for(var i=0;i<btns.length;i++){
+				if(btns[i].className=="btn btn-warning"){
+					btns[i].innerHTML='追加';
+				}
+				if(btns[i].className=="btn btn-danger"){
+					$(btns[i]).attr('disabled',true);
+				}
+			}
+			inputs=ids.parentNode.getElementsByTagName("input");
+			inputs[0].value='';
+			inputs[1].value='';
+			inputs[2].value='';
+			setTimeout('changeGroupList(document.getElementById("depart_1").value,document.getElementById("depart_2").value,document.getElementById("depart_3").value);',10);
+		}else{
+			btns=ids.parentNode.getElementsByTagName("button");
+			for(var i=0;i<btns.length;i++){
+				if(btns[i].className=="btn btn-warning"){
+					btns[i].innerHTML='保存';
+					$(btns[i]).attr('disabled',true);
+				}
+				if(btns[i].className=="btn btn-danger"){
+					$(btns[i]).attr('disabled',false);
+				}
+			}
+			inputs=ids.parentNode.getElementsByTagName("input");
+			if(ids.id=='depart_1'){
+				tg_idx=document.getElementById('depart_1').value+'000000000';
+			}else if(ids.id=='depart_2'){
+				tg_idx=document.getElementById('depart_1').value+document.getElementById('depart_2').value+'000000';
+			}else if(ids.id=='depart_3'){
+				tg_idx=document.getElementById('depart_1').value+document.getElementById('depart_2').value+document.getElementById('depart_3').value+'000';
+			}else if(ids.id=='depart_4'){
+				tg_idx=document.getElementById('depart_1').value+document.getElementById('depart_2').value+document.getElementById('depart_3').value+document.getElementById('depart_4').value;
+			}
+
+			inputs[0].value=e.target.innerHTML;
+			inputs[1].value=e.target.innerHTML;
+			inputs[2].value=e.target.value;
+		}
+	}
+
+	function changedInputs(e,ids){
+		inputs=ids.parentNode.getElementsByTagName("input");
+		for(var i=0;i<inputs.length;i++){
+			if(inputs[i].id.indexOf("_original")!=-1){
+				if(ids.value!=inputs[i].value && ids.value!=''){
+					btns=ids.parentNode.getElementsByTagName("button");
+					for(var i=0;i<btns.length;i++){
+						if(btns[i].className=="btn btn-warning"){
+							$(btns[i]).attr('disabled',false);
+						}
+					}
+				}else{
+					btns=ids.parentNode.getElementsByTagName("button");
+					for(var i=0;i<btns.length;i++){
+						if(btns[i].className=="btn btn-warning"){
+							$(btns[i]).attr('disabled',true);
+						}
+					}					
+				}
+			}
+		}
+	}
+
+
+	function chk_employee_form(f){
+
+
+		f.submit();
+	}
+
+	function changeGroupList(d1='',d2='',d3=''){
+		$.ajax({
+			type: 'POST',
+			url: '/resources/api/get_group_list',
+			data: {
+				g1:d1,
+				g2:d2,
+				g3:d3,
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				switch(response.column){
+					case 1:num_name='first';break;
+					case 2:num_name='second';break;
+					case 3:num_name='third';break;
+					case 4:num_name='forth';break;
+				}
+				for(var i=parseInt(response.column);i<=4;i++){
+					$('#depart_'+(i)+' > option').remove();
+				}
+
+				for(var i=0;i<response.opt.length;i++){
+					$('#depart_'+response.column).append($('<option>').html(response.opt[i].depart_name).val(eval('response.opt[i].depart_'+num_name+'_code')));
+
+				}
+			},
+		});
+
+	}
+</script>
+<script type='text/javascript'>
+	<?php if(is_array($this->s)):
+			foreach($this->s as $k => $v):?>
+				<?php if($k=='depart_1'){ $dp1=$v; }?>
+				<?php if($k=='depart_2'){ $dp2=$v; }?>
+				<?php if($k=='depart_3'){ $dp3=$v; }?>
+				<?php if($k=='depart_4'){ $dp4=$v; }?>
+		<?php endforeach;
+	else:
+		$dp1='';
+	endif;
+	if($dp1==''):?>
+		changeGroupList();
+	<?php endif?>
+
+</script>
+
+
+<script type='text/javascript'>
+	function changeGroupListAuto(d1='',d2='',d3='',d4=''){
+		$.ajax({
+			type: 'POST',
+			url: '/resources/api/get_group_list',
+			data: {
+				a:'new'
+			},
+			dataType:"JSON",
+			error: function(){
+			},
+			success: function(response){
+				switch(response.column){
+					case 1:num_name='first';break;
+					case 2:num_name='second';break;
+					case 3:num_name='third';break;
+				}
+				for(var i=0;i<response.opt.length;i++){
+					$('#depart_'+response.column).append(
+						$('<option>')
+							.html(response.opt[i].depart_name)
+							.val(eval('response.opt[i].depart_'+num_name+'_code')),
+					);
+				}
+				if(d1!=''){
+
+					$.ajax({
+						type: 'POST',
+						url: '/resources/api/get_group_list',
+						data: {
+							g1:d1,
+						},
+						dataType:"JSON",
+						error: function(){
+						},
+						success: function(response){
+							switch(response.column){
+								case 1:num_name='first';break;
+								case 2:num_name='second';break;
+								case 3:num_name='third';break;
+							}
+							for(var i=0;i<response.opt.length;i++){
+								$('#depart_'+response.column).append(
+									$('<option>')
+										.html(response.opt[i].depart_name)
+										.val(eval('response.opt[i].depart_'+num_name+'_code')),
+								);
+							}
+							if(d1!=''){
+								$('#depart_1').val(d1);
+							}
+							if(d2!=''){
+								$.ajax({
+									type: 'POST',
+									url: '/resources/api/get_group_list',
+									data: {
+										g1:d1,
+										g2:d2,
+									},
+									dataType:"JSON",
+									error: function(){
+									},
+									success: function(response){
+										switch(response.column){
+											case 1:num_name='first';break;
+											case 2:num_name='second';break;
+											case 3:num_name='third';break;
+										}
+										for(var i=0;i<response.opt.length;i++){
+											$('#depart_'+response.column).append(
+												$('<option>')
+													.html(response.opt[i].depart_name)
+													.val(eval('response.opt[i].depart_'+num_name+'_code')),
+											);
+										}
+										if(d1!=''){
+											$('#depart_1').val(d1);
+											if(d2!=''){
+												$('#depart_2').val(d2);
+											}
+										}
+
+										if(d3!=''){
+											$.ajax({
+												type: 'POST',
+												url: '/resources/api/get_group_list',
+												data: {
+													g1:d1,
+													g2:d2,
+													g3:d3,
+												},
+												dataType:"JSON",
+												error: function(){
+												},
+												success: function(response){
+													switch(response.column){
+														case 1:num_name='first';break;
+														case 2:num_name='second';break;
+														case 3:num_name='third';break;
+														case 4:num_name='forth';break;
+													}
+													for(var i=0;i<response.opt.length;i++){
+														$('#depart_'+response.column).append(
+															$('<option>')
+																.html(response.opt[i].depart_name)
+																.val(eval('response.opt[i].depart_'+num_name+'_code')),
+														);
+													}
+													console.log(d4);
+													$('#depart_1').val(d1);
+													$('#depart_2').val(d2);
+													$('#depart_3').val(d3);
+													$('#depart_4').val(d4);
+												},
+											});
+										}
+									},
+								});
+							}
+						},
+					});
+				}
+			},
+		});
+
+	}
+</script>
+<script type='text/javascript'>
+
+
+	f=document.getElementById("employee_form_3step");
+	<?php if(sizeof($this->s)>0):
+		foreach($this->s as $k => $v):
+			$notry=false;
+		?>
+			
+			<?php if($k=='depart_1'){ $dp1=$v; }?>
+			<?php if($k=='depart_2'){ $dp2=$v; }?>
+			<?php if($k=='depart_3'){ $dp3=$v; }?>
+			<?php if($k=='depart_4'){ $dp4=$v; }?>
+			<?php if($k=='group_owner'):
+				$notry=true;
+				if($v=='y'):?>
+					f.group_owner.checked=true;
+			<?php endif;
+			endif?>
+			<?php if($k=='team_manager'):
+				$notry=true;
+				if($v=='y'):?>
+					f.team_manager.checked=true;
+			<?php endif;
+			endif?>
+			<?php
+			if($notry==false):?>
+				try{ f.<?php echo $k?>.value='<?php echo str_replace("<br />","\\n",$v)?>'; }catch(e){}
+			<?php endif?>
+		<?php endforeach; 
+		if($dp1!='' && $dp2==''){
+			?>changeGroupListAuto('<?php echo $dp1?>');<?php
+		}else if($dp1!='' && $dp2!='' && $dp3==''){
+			?>changeGroupListAuto('<?php echo $dp1?>','<?php echo $dp2?>');<?php
+		}else if($dp1!='' && $dp2!='' && $dp3!='' && $dp4==''){
+			?>changeGroupListAuto('<?php echo $dp1?>','<?php echo $dp2?>','<?php echo $dp3?>');<?php
+		}else{
+			if($dp1!='' && $dp2!='' && $dp3!='' && $dp4!=''){
+				?>changeGroupListAuto('<?php echo $dp1?>','<?php echo $dp2?>','<?php echo $dp3?>','<?php echo $dp4?>');<?php
+			}
+		}
+
+	endif;?>
+</script>
+<!-- ここまで -->

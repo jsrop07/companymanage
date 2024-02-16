@@ -1,3 +1,7 @@
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -12,6 +16,24 @@
   </ol>
 </nav>
 <h1>職責管理</h1>
+
+修正後： -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/master/position'>役職管理</a></li>
+    <li class="breadcrumb-item active"><?php if($this->data['position_code']!=''):?>
+        <a href='/master/positionedit?position_code=<?php echo $this->data['position_code']?>'>「<?php echo $this->data['position_name']?>」修正</a>
+    <?php else:?>
+        <a href='/master/positionedit'>登録</a>
+    <?php endif?>
+    </li>
+  </ol>
+</nav>
+<h1><img src="/img/ic_menu09_round_bl.svg">役職管理</h1>
+<!-- ここまで -->
+
 
 <!-- CSS変更及び構造変更
 	作成：林, 丁
