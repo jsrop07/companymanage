@@ -200,7 +200,10 @@
 					$active_index = $i;
 				}
       ?>
-				<button class="btn_nav <?php echo $menu_active ? "active" : "" ?>" onclick="location.href='<?php echo is_array($value) ? $value[0] : $value; ?>'"><?= $main_title[$i] ?></button>
+				<button class="btn_nav <?php echo $menu_active ? "active" : "" ?>" onclick="location.href='<?php echo is_array($value) ? $value[0] : $value; ?>'">
+          <img src="/img/ic_nav<?= $i + 1 ?>.svg" height="auto" width="14px" style="margin-right: 8px; -webkit-filter: invert(100%);">
+          <?= $main_title[$i] ?>
+        </button>
 			<?php endforeach; ?>
 		</nav>
 		
