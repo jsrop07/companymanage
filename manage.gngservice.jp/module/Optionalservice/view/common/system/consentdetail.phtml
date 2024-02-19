@@ -242,10 +242,12 @@
 	table.emegra.update > thead > tr,
 	table.emegra.update > tbody > tr {
 		grid-template-columns: 140px repeat(2, 1fr);
+		text-align: left;
 	}
 	table.emegra.approval > thead > tr,
 	table.emegra.approval > tbody > tr {
 		grid-template-columns: repeat(4, 1fr);
+		text-align: left;
 	}
 </style>
 
@@ -439,7 +441,7 @@
 		<table class="emegra approval">
 			<thead>
 				<tr>
-					<th>日付</th>
+					<th style="text-align: center;">日付</th>
 					<th>内容</th>
 					<th>コメント</th>
 					<th>登録者</th>
@@ -450,7 +452,7 @@
 				<?php foreach($this->data["history"] as $h): ?>
 					<tr>
 						<td style="text-align: center;"><?php echo date("Y/m/d H:i", strtotime($h["record_update_date"])) ?></td>
-						<td style="text-align: center;">
+						<td>
 							<?php switch ($h["consent_action"]) {
 								case "1": echo "申請"; break;
 								case "2": echo "中間承認済み"; break;
@@ -463,7 +465,7 @@
 							?>
 						</td>
 						<td><?php echo $h["consent_comment"] ?></td>
-						<td style="text-align: center;"><?php echo $h["consenter_name"] ?></td>
+						<td><?php echo $h["consenter_name"] ?></td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>

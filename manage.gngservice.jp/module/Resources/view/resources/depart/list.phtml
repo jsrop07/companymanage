@@ -179,6 +179,7 @@
 	}
 	.depart-chart {
 		width: 1800px;
+		margin-bottom: 20px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -199,7 +200,7 @@
 		flex-direction: row;
 	}
 	div.depart.bottom-space {
-		display: none;
+		display: grid;
 		grid-template-columns: 50px 350px;
 	}
 
@@ -245,6 +246,12 @@
 					unset($d["depart_first_code"]);
 					array_push($departList[$firstCode], $d);
 				}
+
+				foreach ($departList as $index => $depart) {
+					if (str_replace(" ", "", $depart[0]["depart_name"]) == "") {
+						unset($departList[$index]);
+					}
+				}
 				
 				$memberList = array();	//sort departcode by first, second ex)memberList[first_code][second_code]
 				foreach ($this->memberData as $member) {
@@ -269,7 +276,7 @@
 				}
 			?>
 
-			<?php foreach ($departList as $top_idx=>$depart): $maxNum = count($depart) ?>
+			<?php foreach ($departList as $top_idx => $depart): $maxNum = count($depart) ?>
 				<button class="depart top"><?php echo $depart[0]["depart_name"]; ?></button>
 					<hr class="line" style="height: 12px;"/>
 					<hr class="line" style="width: <?= 440 * ($maxNum - 2); ?>px;"/>
@@ -297,7 +304,7 @@
 														<?php else: ?>
 															<img src="/img/user_profile.png" style="max-width: 80px; max-height: 100px;"/>
 														<?php endif; ?>
-													</div>
+													</div>	
 
 													<div style="padding: 5px; font-size: 15px">
 														<span style="font-weight: bold;"><?php echo $member["employee_name_kanji_1"] . " " . $member["employee_name_kanji_2"]; ?></span>
@@ -333,8 +340,8 @@
 					var target = document.getElementById(button.dataset.target);
 					if (!target) { return false; }
 
-					if (target.style.display == "grid") { target.style.display = "none"; }
-					else {target.style.display = "grid"; }
+					if (target.style.display == "none") { target.style.display = "grid"; }
+					else {target.style.display = "none"; }
 				}
 			</script>
 		<?php else: ?>
