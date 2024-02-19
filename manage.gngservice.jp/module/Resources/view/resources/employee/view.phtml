@@ -38,9 +38,9 @@
 	<input type='hidden' name='work_status' value=''/>
 <!-- style追加
 	作成：丁錫圓
-	作成日：2024/02/16
-	--> 
-	<div style='float: left; width: 18%; position: relative; min-height: 200px;'>
+	作成日：2024/02/16->19
+	修正前：
+		<div style='float: left; width: 18%; position: relative; min-height: 200px;'>
 		<?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$this->data['data1']['employee_idx'])): ?>
 			<div class="image-container" style="max-width: 100%; max-height: 415px; overflow: hidden; border-radius: 6px;">
 				<img class='memberImage' src='/member_face/<?php echo $this->data['data1']['employee_idx']?>' style='width: 100%; height: 100%; object-fit: cover; display: block;' />
@@ -54,7 +54,19 @@
 			<button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button>
 		</div>
 	</div>
-
+	修正後：
+	--> 
+	<div style='float: left; width: 18%; position: relative; min-height: 200px;'>
+		<?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$this->data['data1']['employee_idx'])): ?>
+				<img class='memberImage' src='/member_face/<?php echo $this->data['data1']['employee_idx']?>' style='max-width: 100%; max-height: 415px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
+		<?php else: ?>
+				<img class='memberImage' src='/img/user_profile.png'style='max-width: 100%; max-height: 415px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
+		<?php endif ?>
+		<div style='text-align: center; padding-top: 16px; padding-bottom: 16px; min-width: 200px;'>
+			<button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button>
+		</div>
+	</div>
+<!-- ここまで -->
 
 <div class="maincontent" style='float:right;width:81%; padding:40px; margin:0'>
 	<div class='card employee_insert' style='float:right;width:81%;'>
