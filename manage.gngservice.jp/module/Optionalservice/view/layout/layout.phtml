@@ -184,26 +184,29 @@
 				$active_index = count($main_uri); //point last index(system menu)
 			?>
 			
-			<?php foreach ($main_uri as $i => $value): 
-				$menu_active = false;
-				
-				if (is_array($value)) {
-					foreach ($value as $v) {
-						if (substr($server_uri, 0, strlen($v)) == $v) {
-							$menu_active = true;
-							$active_index = $i;
+			<?php foreach ($main_uri as $i => $value): ?>
+				<?php
+					$menu_active = false;
+					
+					if (is_array($value)) {
+						foreach ($value as $v) {
+							if (substr($server_uri, 0, strlen($v)) == $v) {
+								$menu_active = true;
+								$active_index = $i;
+							}
 						}
 					}
-				}
-				elseif (substr($server_uri, 0 ,strlen($value)) == $value) {
-					$menu_active = true;
-					$active_index = $i;
-				}
-      ?>
+					
+					elseif (substr($server_uri, 0 ,strlen($value)) == $value) {
+						$menu_active = true;
+						$active_index = $i;
+					}
+				?>
+				
 				<button class="btn_nav <?php echo $menu_active ? "active" : "" ?>" onclick="location.href='<?php echo is_array($value) ? $value[0] : $value; ?>'">
-          <img src="/img/ic_nav<?= $i + 1 ?>.svg" height="auto" width="14px" style="margin-right: 8px; -webkit-filter: invert(100%);">
-          <?= $main_title[$i] ?>
-        </button>
+					<img src="/img/ic_nav<?= $i + 1 ?>.svg" height="auto" width="14px" style="margin-right: 8px; -webkit-filter: invert(100%);">
+					<?= $main_title[$i] ?>
+				</button>
 			<?php endforeach; ?>
 		</nav>
 		
@@ -288,7 +291,7 @@
 		<?php endif; ?>
 	</script>
 
-  <script type="text/javascript" src="/js/layout_hs.js"></script>
+	<script type="text/javascript" src="/js/layout_hs.js"></script>
 	<!-- ここまで　-->
 </body>
 
