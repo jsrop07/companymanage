@@ -1,4 +1,7 @@
-
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -72,3 +75,76 @@
 
 
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+
+修正後： -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/master/skill'>スキル情報管理</a></li>
+  </ol>
+</nav>
+<h1><img src="/img/ic_menu09_round_bl.svg">スキル情報管理</h1>
+
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    . tr th,. tr td{font-size:11pt;font-family:meiryo;}
+</style>
+
+<script type='text/javascript'>
+    function cng_type(val){
+        location.href='/master/skill?skill_type='+val;
+    }
+</script>
+<div style='float:right;'>
+    <select class='form-control' onchange='cng_type(this.value);'>
+        <option value=''>すべて</option>
+        <option value='1'<?php if($this->skill_type=='1'){echo " selected='selected'";}?>>業務スキル</option>
+        <option value='2'<?php if($this->skill_type=='2'){echo " selected='selected'";}?>>プログラムスキル</option>
+        <option value='3'<?php if($this->skill_type=='3'){echo " selected='selected'";}?>>ﾐﾄﾞﾙｳｪｱ･ﾂｰﾙスキル</option>
+        <option value='4'<?php if($this->skill_type=='4'){echo " selected='selected'";}?>>ＯＳスキル</option>
+        <option value='5'<?php if($this->skill_type=='5'){echo " selected='selected'";}?>>ＤＢスキル</option>
+    </select>
+</div>
+<p class='clearfix'></p>
+<div class='list' style="margin-top:10px;">
+    <table class=' table  '>
+        <tr class='thead'>
+            <th class='text-right' style='width:50px;'>NO</th>
+            <th class='text-center' style='width:200px;'>スキルコード</th>
+            <th class='text-left' style='width:300px;'>スキルタイプ</th>
+            <th class='text-left' style='width:200px;'>スキル名</th>
+            <th class='text-center' style='width:200px;'>プロジェクト</th>
+        </tr>
+        <?php $aii=1; 
+        if(sizeof($this->data)>0):
+            foreach($this->data as $l):?>
+                <tr <?php
+                
+                ?> onclick='location.href="/master/skilledit?skill_code=<?php echo $l['skill_code']?>&skill_type=<?php echo $l['skill_type']?>";' title='<?php echo $l['skill_name']?>' style='cursor:pointer;'>
+                    <td class='text-right'><?php echo $aii?></td>
+                    <td class='text-center'><?php echo $l['skill_code']; ?></td>
+                    <td class='text-left'><?php switch($l['skill_type']){
+                        case "1": $sq="業務スキル"; break;
+                        case "2": $sq="プログラムスキル"; break;
+                        case "3": $sq="ﾐﾄﾞﾙｳｪｱ･ﾂｰﾙスキル"; break;
+                        case "4": $sq="ＯＳスキル"; break;
+                        case "5": $sq="ＤＢスキル"; break;
+                    } echo $sq; ?></td>
+                    <td class='text-left'><?php echo $l['skill_name']; ?></td>
+                    <td class='text-center'><?php echo number_format($l['member_length']); ?>件</td>
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='7' class='text-center'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+</div>
+<p class='text-center'>
+        <a href='/master/skilledit?skill_type=<?php echo $this->skill_type?>' class='btn btn-warning'>スキル追加</a>
+    </p> 
+<!-- ここまで -->

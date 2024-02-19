@@ -7,7 +7,10 @@
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
 
 <?php */ ?> ここまで -->
-
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
 <h1 style='float:left;'>「<?php echo $this->data['employeename']?>」 様の源泉徴収票発行（<?php echo $this->data['wdate']?>）</h1>
 <p class='clearfix'></p>
 
@@ -20,6 +23,22 @@
     <li class="breadcrumb-item"><?php echo $this->data['wdate']?></li>
   </ol>
 </nav>
+修正後： -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">各種申請管理</li>
+    <li class="breadcrumb-item"><a href='/application/tax'>源泉徴収票発行管理</a></li>
+    <li class="breadcrumb-item"><?php echo $this->data['employeename']?></li>
+    <li class="breadcrumb-item"><?php echo $this->data['wdate']?></li>
+  </ol>
+</nav>
+
+<h1 style='float:left;'><img src="/img/ic_menu02_round_bl.svg">
+「<?php echo $this->data['employeename']?>」 様の源泉徴収票発行（<?php echo $this->data['wdate']?>）</h1>
+<p class='clearfix'></p>
+
+<!-- ここまで -->
 
 <!-- CSS変更
 	作成：林

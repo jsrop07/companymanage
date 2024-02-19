@@ -1,5 +1,9 @@
-<!-- <h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/depart.phtml';?> -->
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
+ <h4></h4>
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/depart.phtml';?> 
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -167,196 +171,191 @@
 
 <!-- 修正後： -->
 <style type="text/css">
-	.org-chart {
+	.depart-chart, hr.line, div.column, div.row,
+	button.depart {
+		margin: 0;
+		border: 0;
+		padding: 0;
+	}
+	.depart-chart {
+		width: 1800px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		background: white;
 		color: white;
 	}
-	hr.v {
-		height: 100%;
+	hr.line {
+		height: 0;
+		width: 0;
 		border: 0.5px solid #CED4D4;
 	}
-	hr.h{}
-	.org-card {
+	div.column {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	div.row {
+		display: flex;
+		flex-direction: row;
+	}
+	div.depart.bottom-space {
+		display: none;
+		grid-template-columns: 50px 350px;
+	}
+
+
+	button.depart {
 		height: 50px;
 		width: 300px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		color: white;
 	}
-	.org-card.top {
+	button.depart.top {
+		width: 600px;
+		margin-top: 40px;
 		background: #264557;
 	}
-	.orgCard.middle{}
-	.orgCard.bottom{}
+	button.depart.middle {
+		width: 400px;
+		margin: 0 20px;
+		background: #335b74;
+	}
+	button.depart.bottom {
+		height: 120px;
+		width: 300px;
+		display: grid;
+		grid-template-columns: 100px 200px;
+		background: #CEDFDF;
+	}
 </style>
 
 <div style="margin-top: 40px;">
-	<div class="org-chart">
-		<?php
-			$aii = 1;
-			if (sizeof($this->data) > 0):
-				foreach($this->data as $l):
-					$lv = 3;
-					if ($l["depard_second_code"] == "0000") { $lv--; }
-					if ($l["depart_third_code"] == "0000") { $lv--; }
-					if ($l["depart_forth_code"] == "0000") { $lv--; }
-
-					$d_code = $l["depart_first_code"] . $l["depart_second_code"] . $l["depart_third_code"] . $l["depart_forth_code"];
-
-					$dsize = 0;
-					foreach ($this->memberData as $m) {
-						if ($d_code == $m["depard_code"]) { $dsize++; }
+	<div class="depart-chart">
+		<?php if (sizeof($this->data) > 0): ?>
+			<?php
+				$departList = array();
+				foreach ($this->data as $d) {
+					$firstCode = (int)$d["depart_first_code"];
+					if (empty($departList[$firstCode])) {
+						$departList[$firstCode] = array();
 					}
-					?>
-
-					<div class="org-card top">dd</div>
-
-					<?php
-				endforeach;
-			endif; ?>
-	
-		<div class="org-card top">dd</div>
-	</div>
-	<table class=' table  depart-style'>
-		<?php $aii=1; 
-		if(sizeof($this->data)>0):
-			foreach($this->data as $l):
-				$lv=0; 
-				if($l['depart_second_code']=='0000'){
-					$lv++;
+					
+					unset($d["depart_first_code"]);
+					array_push($departList[$firstCode], $d);
 				}
-				if($l['depart_third_code']=='0000'){
-					$lv++;
-				}
-				if($l['depart_forth_code']=='0000'){
-					$lv++;
-				}
-				$lv=3-$lv;
-
-				$d_code=$l['depart_first_code'].$l['depart_second_code'].$l['depart_third_code'].$l['depart_forth_code'];
-
-				$dsize=0;
-				foreach($this->memberData as $m){
-					if($d_code==$m['depart_code']){
-						$dsize++;
+				
+				$memberList = array();	//sort departcode by first, second ex)memberList[first_code][second_code]
+				foreach ($this->memberData as $member) {
+					$firstCode = (int)substr($member["depart_code"], 0, 3);
+					if (empty($memberList[$firstCode])) {
+						$memberList[$firstCode] = array();
 					}
-				}
-
-				?>
-				<tr <?php
-					if($lv==0){ echo "style='background-color:#aaaaaa;color:white;'"; }
-					if($lv==1){ echo "style='background-color:#bbbbbb;'"; }
-					if($lv==2){ echo "style='background-color:#cccccc;'"; }
-					if($lv==3){ echo "style='background-color:#dddddd;'"; }
-
-				?> style='cursor:pointer;'>
-					<td class=''><?php
-					for($i=0;$i<$lv;$i++){
-						echo "　";
+					
+					$secondCode = (int)substr($member["depart_code"], 3, 3);
+					if (empty($memberList[$firstCode][$secondCode])) {
+						$memberList[$firstCode][$secondCode] = array();
 					}
-					echo $l['depart_name']?> <?php if($dsize!=0){ echo " (".$dsize.")"; }?></td>
-					<td style='width:40px;text-align:center;'><?php if($dsize!=0):?>
-						<a href='#none' id='btn_<?php echo $d_code?>' onclick='openclose(this);'>
-							<svg class="bi bi-chevron-down" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 01.708 0L8 10.293l5.646-5.647a.5.5 0 01.708.708l-6 6a.5.5 0 01-.708 0l-6-6a.5.5 0 010-.708z" clip-rule="evenodd"/></svg>
-						</a>
-						<?php endif?>
+					
+					array_push($memberList[$firstCode][$secondCode], $member);
+				}
+				
+				$positionList = array();	//sort position by position_code ex)positionList[$position_code]
+				foreach ($this->position as $p) {
+					$code = $p["position_code"];
+					unset($p["position_code"]);
+					$positionList[$code] = $p;
+				}
+			?>
 
-					</td>
-				</tr><?php
-				if($dsize!=''):
-					?><tr name='trv_<?php echo $d_code?>' style='display:;'>
-						<td colspan='2'><?php
-							for($i=0;$i<$lv+1;$i++){
-								echo "　";
-							}
-					foreach($this->memberData as $m){
-						if($d_code==$m['depart_code']){
-							?><div style='float:left;border:1px solid #aaaaaa;width:345px;margin:10px;margin-right:0;padding:10px;z-index:4;overflow:hidden;'>
-								<div style='float:left;display:table;width:130px;height:130px;padding:0;margin:0;table-layout:fixed;'>
-									<a href='/resources/employeeview?idx=<?php echo $m['employee_idx']?>' target='_blank'><img src='<?php
-										if(is_file($_SERVER['DOCUMENT_ROOT']."/member_face/".$m['employee_idx'])){
-											?>/member_face/<?php echo $m['employee_idx']?>?t=<?php echo date("YmdHis")?><?php
-										}else{
-											?>/img/user_profile.png<?php
-										}
-										?>' style='display:table-cell;text-align:center;vertical-align:middle;max-width:130px;max-height:130px;'/>
-									</a>
+			<?php foreach ($departList as $top_idx=>$depart): $maxNum = count($depart) ?>
+				<button class="depart top"><?php echo $depart[0]["depart_name"]; ?></button>
+					<hr class="line" style="height: 12px;"/>
+					<hr class="line" style="width: <?= 440 * ($maxNum - 2); ?>px;"/>
+
+					<div class="row">
+						<?php for ($i = 1; $i < $maxNum; $i++): ?>
+							<div class="column">
+								<hr class="line" style="height: 12px;"/>
+								<button class="depart middle" data-target="bottom-<?= $top_idx . "-" . $i; ?>" onclick="openBottom(this)"><?php echo $depart[$i]["depart_name"]; ?></button>
+
+								<?php if (!empty($memberList[$top_idx][$i])): ?>
+									<div class="depart bottom-space" id="bottom-<?= $top_idx . "-" . $i; ?>">
+									<div style="width: 100%; display: flex; justify-content: right;">
+										<hr class="line" style="height: <?php echo 79 + (140 * (count($memberList[$top_idx][$i]) - 1)); ?>px"/>
+									</div>
+
+									<div>
+										<?php foreach ($memberList[$top_idx][$i] as $member): ?>
+											<div class="row" style="width: 100%; margin-top: 20px; align-items: center;">
+												<hr class="line" style="width: 30px;"/>
+												<button class="depart bottom" onclick="window.open('/resources/employeeview?idx=<?php echo $member['employee_idx']?>')" target="_blank">
+													<div style="width: 100%; display: flex; justify-content: right;">
+														<?php if (is_file($_SERVER["DOCUMENT_ROOT"] . "/member_face/" . $member["employee_idx"])): ?>
+															<img src="/member_face/<?php echo $member["employee_idx"]; ?>?t=<?= date("YmdHis"); ?>" style="max-width: 80px; max-height: 100px;"/>
+														<?php else: ?>
+															<img src="/img/user_profile.png" style="max-width: 80px; max-height: 100px;"/>
+														<?php endif; ?>
+													</div>
+
+													<div style="padding: 5px; font-size: 15px">
+														<span style="font-weight: bold;"><?php echo $member["employee_name_kanji_1"] . " " . $member["employee_name_kanji_2"]; ?></span>
+														<?php echo $positionList[$member["position_code"]]["position_name"]; ?><br/>
+														<span class="small"><?php echo $member["employee_name_kana_1"] . " " . $member["employee_name_kana_2"]; ?></span><br/>
+														<?php
+															switch ($member["employee_type"]) {
+																case "1": echo "正社員"; break;
+																case "2": echo "契約社員"; break;
+																case "3": echo "パート"; break;
+																case "4": echo "BP"; break;
+																case "5": echo "個人事業主"; break;
+															}
+
+															if (($member["employee_type"] == 1 || $member["employee_type"] == "5") && strlen($member["employee_no"]) > 1) { echo " (" . $member["employee_no"] . ")"; }
+														?><br/>
+														<span style="font-size: 12px;"><?php echo $member["company_mail"]?></span><br/>
+														<?php if(strlen($member["tel"]) > 3) { echo $member["tel"];} ?>
+													</div>
+												</button>
+											</div>
+										<?php endforeach; ?>
+									</div>
 								</div>
-								<div style='float:left;margin:0;margin-left:10px;'>
-								 <span style='font-weight:bold;font-size:14pt;'><?php echo $m['employee_name_kanji_1']." ".$m['employee_name_kanji_2'];?></span> 
-								 <?php foreach($this->position as $p){
-								 	if($p['position_code']==$m['position_code']){
-								 		echo $p['position_name'];
-								 	}
-								 }
-								 ?>
-								 <br/><span class='small'><?php echo $m['employee_name_kana_1']." ".$m['employee_name_kana_2'];?></span>
-								 <br/><?php switch($m['employee_type']){
-									case "1": echo "正社員";break;
-									case "2": echo "契約社員";break;
-									case "3": echo "パート";break;
-									case "4": echo "BP";break;
-									case "5": echo "個人事業主";break;
-								 }?> <?php if(($m['employee_type']==1 || $m['employee_type']=='5') && strlen($m['employee_no'])>1){ echo "(".$m['employee_no'].")"; }?>
-								 <br/><span style='font-size:12px;'><?php echo $m['company_mail']?></span>
-								 <br/><?php if(strlen($m['tel'])>3){echo $m['tel'];}?>
-								</div>
-								<p class='clearfix'></p>
-							</div><?php
-						}
-					}
-						?>
-						<p style='clear:both;padding:0;margin:0;'></p></td>
-					</tr><?php
-				endif;
-					?>
-		<?php $aii++;
-		 endforeach;
-		else:?>
-			<tr>
-				<td colspan='8' class='text-center'>データがありません。</td>
-			</tr>
+							<?php endif; ?>
+						</div>
+					<?php endfor; ?>
+				</div>
+			<?php endforeach; ?>
+
+			<script type="text/javascript">
+				function openBottom(button) {
+					var target = document.getElementById(button.dataset.target);
+					if (!target) { return false; }
+
+					if (target.style.display == "grid") { target.style.display = "none"; }
+					else {target.style.display = "grid"; }
+				}
+			</script>
+		<?php else: ?>
+			<div class="column" style="width: 100%; height: 100%; justify-content: center">データがありません。</div>
 		<?php endif; ?>
-	</table>
-</div>
-	<div class='text-center'>
-		<a href='/resources/departedit' class='btn btn-danger'>所属編集</a>
 	</div>
 
-<div class='text-center'>
-	<?php
-	?>
+	<div class="text-center">
+		<a href="/resources/departedit" class="btn btn-danger">所属編集</a>
+	</div>
 </div>
+
 
 
 <script type="text/javascript">
-	function openclose(ids){
-		abdown='<svg class="bi bi-chevron-down" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 01.708 0L8 10.293l5.646-5.647a.5.5 0 01.708.708l-6 6a.5.5 0 01-.708 0l-6-6a.5.5 0 010-.708z" clip-rule="evenodd"/></svg>';
-		abup='<svg class="bi bi-chevron-up" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 01.708 0l6 6a.5.5 0 01-.708.708L8 5.707l-5.646 5.647a.5.5 0 01-.708-.708l6-6z" clip-rule="evenodd"/></svg>';
-
-		var c=ids.getElementsByTagName("svg");
-		find_id='trv_'+(ids.id.replace("btn_",""));
-		var aa=document.getElementsByName(find_id);
-
-		for(i=0;i<c.length;i++){
-//			console.log(c[i].className);
-			if(c[i].className.baseVal=="bi bi-chevron-up"){
-				for(var j=0;j<aa.length;j++){
-					aa[j].style.display='';
-				}
-				ids.innerHTML=abdown;
-			}else{
-				for(var j=0;j<aa.length;j++){
-					aa[j].style.display='none';
-				}
-				ids.innerHTML=abup;
-			}
-		}
-
-	}
+	document.addEventListener("DOMContentLoaded", () => {
+		const main = document.body.getElementsByTagName("main");
+		main[0].style.width = "1928px"
+		
+		const footer = document.body.getElementsByTagName("footer");
+		footer[0].style.width = "1928px"
+	});
 </script>
-
 <!-- ここまで -->
