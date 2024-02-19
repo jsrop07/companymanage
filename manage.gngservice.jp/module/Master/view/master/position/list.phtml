@@ -75,9 +75,9 @@
 <div class='list' style='margin-top:40px;'>
     <table class=' table  '>
         <tr class='thead'>
-            <th class='text-right' style='width:50px;'>NO</th>
+            <th class='text-center' style='width:50px;'>NO</th>
             <th class='text-center' style='width:200px;'>職位コード</th>
-            <th class='text-center' style='max-width:;'>役職名</th>
+            <th class='text-center' style='width:200px;'>役職名</th>
             <th class='text-center' style='width:200px;'>人数</th>
         </tr>
         <?php $aii=1; 
@@ -86,7 +86,7 @@
                 <tr <?php
                 
                 ?> onclick='location.href="/master/positionedit?position_code=<?php echo $l['position_code']?>";' title='<?php echo $l['position_name']?>' style='cursor:pointer;'>
-                    <td class='text-right'><?php echo $aii?></td>
+                    <td class='text-center'><?php echo $aii?></td>
                     <td class='text-center'><?php echo $l['position_code']; ?></td>
                     <td class='text-center'><?php echo $l['position_name']; ?></td>
                     <td class='text-center'><?php echo number_format($l['member_length']); ?>人</td>

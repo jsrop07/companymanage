@@ -111,7 +111,7 @@
 <div class='list' style="margin-top:10px;">
     <table class=' table  '>
         <tr class='thead'>
-            <th class='text-right' style='width:50px;'>NO</th>
+            <th class='text-center' style='width:50px;'>NO</th>
             <th class='text-center' style='width:200px;'>スキルコード</th>
             <th class='text-left' style='width:300px;'>スキルタイプ</th>
             <th class='text-left' style='width:200px;'>スキル名</th>
@@ -123,7 +123,7 @@
                 <tr <?php
                 
                 ?> onclick='location.href="/master/skilledit?skill_code=<?php echo $l['skill_code']?>&skill_type=<?php echo $l['skill_type']?>";' title='<?php echo $l['skill_name']?>' style='cursor:pointer;'>
-                    <td class='text-right'><?php echo $aii?></td>
+                    <td class='text-center'><?php echo $aii?></td>
                     <td class='text-center'><?php echo $l['skill_code']; ?></td>
                     <td class='text-left'><?php switch($l['skill_type']){
                         case "1": $sq="業務スキル"; break;
