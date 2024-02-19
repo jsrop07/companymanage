@@ -46,7 +46,7 @@
     </div>
 </div>   
     <!-- 作成：丁錫圓
-    作成日：2024/02/06-> 02/15
+    作成日：2024/02/06-> 02/15 ->02/19
 <div class='list' style="margin-top:24px">
     <table class='table ' style="max-width:100%">
         <tr class='thead'>
@@ -68,13 +68,13 @@
             <th class='text-center' style='width:100px;'>社員番号</th>
             <th class='text-center' >氏名</th>
             <th class='text-center' >性別</th>
-            <th class='text-left' style='max-width:;min-width:80px;'>社員区分</th>
-            <th class='text-left' >所属</th>
+            <th class='text-left' style='min-width:80px;'>社員区分</th>
+            <th class='text-left'>所属</th>
             <th class='text-center' >役職</th>
             <!-- 			<th class='text-center' style='max-width:30%;'>プロジェクト</th>
 			<th class='text-center' style='max-width:;'>プロジェクト契約期間</th> -->
             <?php if($this->work_status=='4'):?>
-            <th class='text-center' style='max-width:;'>退社日</th>
+            <th class='text-center'>退社日</th>
             <?php endif?>
         </tr>
         <?php $aii=1; 
@@ -96,7 +96,7 @@
             title='<?php echo $l['employee_idx']?>' style='cursor:pointer;'>
             <td class='text-center'><?php echo $aii?></td>
             <?php if($l['employee_type']!='4'):?>
-            <td class='text-center' style='width:90px;'><?php
+            <td class='text-center'style='min-width:120px;'><?php
 							if(strlen($l['employee_no'])<8){
 								echo "<span style='color:red;'>".$l['employee_no']."</span>";
 								if(strlen($l['employee_no'])==0){
@@ -106,15 +106,15 @@
 								echo $l['employee_no'];
 							}?></td>
             <?php else:?>
-            <td class='text-center'></td>
+            <td class='text-center'style='min-width:80px;'></td>
             <?php endif?>
-            <td class='text-center'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?>
+            <td class='text-center'style='min-width:100px;'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?>
             </td>
-            <td class='text-center' style='width:60px;'><?php switch($l['gender']){
+            <td class='text-center' style='min-width:80px;'><?php switch($l['gender']){
 						case "1": echo "男性"; break;
 						case "2": echo "女性"; break;
 					}?></td>
-            <td class='text-left'>
+            <td class='text-left'style='min-width:100px;'>
                 <?php switch($l['employee_type']){
 						case "1": echo "正社員"; break;
 						case "2": echo "契約社員"; break;
@@ -122,7 +122,7 @@
 						case "4": echo "その他"; break;
 						case "5": echo "個人事業主"; break;
 					}?></td>
-            <td class='text-left' style='font-size:10pt;max-width:200px;'><?php
+            <td class='text-left' style='font-size:10pt;min-width:180px;'><?php
 						for($agi=0;$agi<sizeof($this->allgroupmaster);$agi++){
 							if($this->allgroupmaster[$agi]['codes']==$l['depart_code']){
 								$na=str_replace("aaa","",$this->allgroupmaster[$agi]['names']);
@@ -136,7 +136,7 @@
 								echo $na;
 							}
 						}?></td>
-            <td class='text-center' style='width:60px;'><?php echo $l['position_name']?></td>
+            <td class='text-center' style='min-width:60px;'><?php echo $l['position_name']?></td>
             <!-- 					<td class='text-center' style='font-size:10pt;max-width:200px;'><p style='height:1.2em;overflow:hidden;padding:0;margin:0;'><?php echo $l['project_name']?></p></td>
 					<td class='text-center' style='font-size:8pt;'><?php 
 						if($l['project_start_date']!=''){
