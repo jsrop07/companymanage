@@ -114,7 +114,7 @@ $yobi = array("日","月","火","水","木","金","土");
         <tr class='thead'>
         <!-- 修正
         作成：丁錫圓
-        作成日：2024/02/15
+        作成日：2024/02/15 ->0219 min-width　修正
         修正前：
             <th class='text-right' style='max-width:;'>NO</th>  
             <th class='text-center' style='max-width:;'>名前</th>
@@ -122,7 +122,7 @@ $yobi = array("日","月","火","水","木","金","土");
             <th class='text-center' style='max-width:;'>勤務時間</th>
        修正後： -->
             <th class='text-center' style='max-width:;'>NO</th>
-            <th class='text-center' style='max-width:;'>名前</th>
+            <th class='text-center' style='min-width:60px;'>名前</th>
             <th class='text-left' style='max-width:;'>プロジェクト</th>
             <th class='text-left' style='max-width:;'>勤務時間</th>
         <!-- ここまで -->
@@ -180,7 +180,7 @@ $yobi = array("日","月","火","水","木","金","土");
         <!-- <td class='text-center'> -->
         <!-- 修正後： -->
             <td class='text-left'><?php echo $l['project_name']?></td>
-            <td class='text-left'>
+            <td class='text-left'style='min-width:120px;'>
                 <?php echo \Custom\Session\UserFunc::calc_hours($l['working_fulltime'])['kanji'];?>
             </td>
         <!-- ここまで -->   
@@ -197,16 +197,16 @@ $yobi = array("日","月","火","水","木","金","土");
 							echo "(".$lwp.\Custom\Session\UserFunc::calc_hours(abs($l['working_realtime']-($l['all_days']*8*60*60)))['all'].")</span>";?>
             </td>
 
-            <td class='text-center'>
+            <td class='text-center'style='min-width:100px;'>
                 <?php echo \Custom\Session\UserFunc::calc_hours($l['working_fullfree']+$l['working_halffree'])['kanji'];?>
             </td>
-            <td class='text-center'>
+            <td class='text-center'style='min-width:60px;'>
                 <?php echo $l['working_late'];?>
             </td>
-            <td class='text-center'>
+            <td class='text-center'style='min-width:60px;'>
                 <?php echo $l['working_early'];?>
             </td>
-            <td class='text-center'>
+            <td class='text-center'style='min-width:60px;'>
                 <?php echo $l['working_freeday'];?>
             </td>
 
