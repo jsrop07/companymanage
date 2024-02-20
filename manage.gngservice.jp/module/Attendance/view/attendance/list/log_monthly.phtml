@@ -100,7 +100,7 @@ $yobi = array("日","月","火","水","木","金","土");
         <tr class='thead'>
         <!-- 修正
         作成：丁錫圓
-        作成日：2024/02/15 
+        作成日：2024/02/15 ->02/19 min-width　修正
         修正前： -->
         <!-- text-center->text-left -->
         <!-- 修正後 -->
@@ -154,18 +154,18 @@ $yobi = array("日","月","火","水","木","金","土");
 				?>
         <tr<?php if($l['consent_status']=='complete'){echo " style='background-color:#eeeeee;'";}?>>
             <td class='text-center'><?php echo $i?></td>
-            <td class='text-center'><a
+            <td class='text-center' style='min-width:150px;'><a
                     href='/attendance/log_member?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $this->dates?>'
                     style='color:black;text-decoration:none;'><?php echo $l['employee_name_kanji_1']?>
                     <?php echo $l['employee_name_kanji_2']?><br />
                     <span style='font-size:12px;'>（<?php echo $l['employee_name_kana_1']?>
                         <?php echo $l['employee_name_kana_2']?>）</span></a></td>
-            <td class='text-left'><?php echo $l['project_name']?></td>
+            <td class='text-left'style='min-width:150px;'><?php echo $l['project_name']?></td>
 
-            <td class='text-left'>
+            <td class='text-left'style='min-width:150px;'>
                 <?php echo $l['gintai_full']['kanji'];?>
             </td>
-            <td class='text-left'>
+            <td class='text-left'style='min-width:150px;'>
                 <?php echo $l['gintai_justwork']['kanji'];?>
                 <br /><?php if($l['work_pluspay']<0){ $lwp='▼'; }else if($l['work_pluspay']==0){ $lwp='-'; }else{ $lwp='▲'; }
 							if($lwp=='▼'){
@@ -201,26 +201,26 @@ $yobi = array("日","月","火","水","木","金","土");
 							echo "(".$lwp.\Custom\Session\UserFunc::calc_hours(abs($ju))['all'].")</span>";?>
             </td>
 
-            <td class='text-center'>
+            <td class='text-center'style='min-width:80px;'>
                 <?php echo $l['calc_fullfree']['kanji'];?>
             </td>
-            <td class='text-center'>
+            <td class='text-center'style='min-width:80px;'>
                 <?php echo $l['calc_halffree']['kanji'];?>
             </td>
-            <td class='text-center'>
+            <td class='text-center'style='min-width:80px;'>
                 <?php echo $l['work_night']['kanji'];?>
             </td>
-            <td class='text-center'>
+            <td class='text-center'style='min-width:60px;'>
                 <?php echo $l['calc_late'];?>
             </td>
-            <td class='text-center'>
+            <td class='text-center'style='min-width:60px;'>
                 <?php echo $l['calc_early'];?>
             </td>
-            <td class='text-center'>
+            <td class='text-center'style='min-width:60px;'>
                 <?php echo $l['calc_freeday'];?>
             </td>
 
-            <td class='text-center'><?php switch($l['consent_status']){
+            <td class='text-center'style='min-width:80px;'><?php switch($l['consent_status']){
 						case "mid_complete": echo "<span style='color:green;'>最終承認待ち</span>"; break;
 						case "mid_fail": echo "<span style='color:red;'>中間承認却下</span>"; break;
 						case "complete": echo "承認完了"; break;

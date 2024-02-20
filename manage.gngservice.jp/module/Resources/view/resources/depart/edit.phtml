@@ -545,7 +545,7 @@
 	<li class="breadcrumb-item active">組織編集</li>
   </ol>
 </nav>
-<h1><img src="/img/ic_menu07_round_bl.svg">組織編集</h1>
+<h1><img src="/img/ic_menu06_round_bl.svg">組織編集</h1>
 
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -553,6 +553,16 @@
 	.red{color:red;}
 	.error_active{border-color:red;background-color:#ef9a9a;}
 	.error_text{color:red;padding:0;margin:0;}
+
+	/* CSS追加
+		作成：朴夏成
+		作成日：2024/02/19
+	*/
+
+	/* 作成後： */
+	div.col-sm-3 { text-align: left !important; }
+	select { margin-top: 10px; }
+	/* ここまで */
 </style>
 
 
@@ -590,7 +600,7 @@
 				</div>
 			</div>
 			<div class='col-sm-3'>
-				<span class=''>■</span> 組織名（中）<br/>
+				 組織名（中）<br/>
 				<select id='depart_2' name='depart_2' class='form-control' size='10' onchange='changeGroupList(document.getElementById("depart_1").value,this.value);' onclick='changedCheck(event,this);'>
 				</select>
 				<div class='input-group' style='margin-top:10px;'>
@@ -602,7 +612,7 @@
 				</div>
 			</div>
 			<div class='col-sm-3'>
-				<span class=''>■</span> 組織名（小）<br/>
+				 組織名（小）<br/>
 				<select id='depart_3' name='depart_3' class='form-control' size='10' onchange='changeGroupList(document.getElementById("depart_1").value,document.getElementById("depart_2").value,this.value);' onclick='changedCheck(event,this);'>
 				</select>
 				<div class='input-group' style='margin-top:10px;'>
@@ -614,7 +624,7 @@
 				</div>
 			</div>
 			<div class='col-sm-3'>
-				<span class=''>■</span> 組織名（ユニット）<br/>
+				 組織名（ユニット）<br/>
 				<select id='depart_4' name='depart_4' class='form-control' size='10' onclick='changedCheck(event,this);'>
 				</select>
 				<div class='input-group' style='margin-top:10px;'>

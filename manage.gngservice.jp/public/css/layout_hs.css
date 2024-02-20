@@ -68,6 +68,7 @@ body > nav {
 .btn_nav {
 	border: 0px;
 	padding: 3px 8px;
+	flex-shrink: 0;
 	background: none;
 	color: #6C757D;
 	font-size: 14px;
