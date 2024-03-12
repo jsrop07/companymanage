@@ -749,6 +749,71 @@ if(isset($_SESSION['developer'])){
 	</div>
 
 
+
+	<div class='flo'>
+		<div class='inner'>
+			<h2>ポイント保存<small>/benefits/api [setpointrecord]</small></h2>
+			<iframe name='setpointrecord' id='setpointrecord' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/benefits/api' target='setpointrecord'>
+				action : <select name='action'>
+							<option value='setpointrecord'>setpointrecord</option>
+						</select>
+				<br/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
+				password :  <input type='password' name='password' value='' placeholder='パスワード'/>
+				<br/>
+				point_title : <input type='text' name='point_title' value='勤怠登録、ログインなど'/>
+				point_type : <select name='point_type'>
+					<option value='save'>save : 保存</option>
+					<option value='use'>use : 使用</option>
+				</select>
+				point_amount : <input type='text' name='point_amount' value='5'/>
+				wdate : <input type='text' name='wdate' value='20240312115900'/>
+				<br/>※point_typeが使用の場合でも、point_amountはintegerで入力（✕-5、〇5）
+				<br/><input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+	<div class='flo'>
+		<div class='inner'>
+			<h2>合計ポイント<small>/benefits/api [getpointtotal]</small></h2>
+			<iframe name='getpointtotal' id='getpointtotal' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/benefits/api' target='getpointtotal'>
+				action : <select name='action'>
+							<option value='getpointtotal'>getpointtotal</option>
+						</select>
+				<br/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
+				password :  <input type='password' name='password' value='' placeholder='パスワード'/>
+				<br/><input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+	<div class='flo'>
+		<div class='inner'>
+			<h2>ポイント履歴<small>/benefits/api [getpointhistory]</small></h2>
+			<iframe name='getpointhistory' id='getpointhistory' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/benefits/api' target='getpointhistory'>
+				action : <select name='action'>
+							<option value='getpointhistory'>getpointhistory</option>
+						</select>
+				<br/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
+				password :  <input type='password' name='password' value='' placeholder='パスワード'/>
+				updatedate  :  <input type='text' name='updatedate' value='20240312000000' placeholder='20240312000000'/>
+				<br/>※updatedateは空白の場合すべておを表示する。
+				<br/><input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+
+
 	<p class='clearfix'></p>
 </div>
 

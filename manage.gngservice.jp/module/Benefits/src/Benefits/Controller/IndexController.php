@@ -144,6 +144,43 @@ class IndexController extends AbstractActionController
         switch($p['action']){
 
 
+            case "setpointrecord":
+                $res=$tbl->setPointRecord($p);
+                if($res['status']=='OK'){
+                    $vm->result='0';
+                    $vm->data=$res;
+                }else{
+                    $vm->result='1';
+                    $vm->resultcode=$res['errorcode'];
+                }
+            break;
+
+            case "getpointtotal":
+                $res=$tbl->getPointTotal($p);
+                if($res['status']=='OK'){
+                    $vm->result='0';
+                    $vm->data=$res['data'];
+                }else{
+                    $vm->result='1';
+                    $vm->resultcode=$res['errorcode'];
+                }
+            break;
+
+            case "getpointhistory":
+                $res=$tbl->getPointHistory($p);
+                if($res['status']=='OK'){
+                    $vm->result='0';
+                    $vm->data=$res['data'];
+                }else{
+                    $vm->result='1';
+                    $vm->resultcode=$res['errorcode'];
+                }
+            break;
+
+
+
+
+
             case "loadBill":
                 $check=$tbl->getAttandanceExpense($p);
                 if($check['user']['employee_idx']==''){

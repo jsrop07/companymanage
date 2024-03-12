@@ -43,6 +43,156 @@ class BenefitsTable {
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
 
+    public function setPointRecord($p){
+        $pwd=hash('sha256',$p['password'].'%gNgS!!%');
+        $p['user_id']=str_replace("%40","@",$p['user_id']);
+
+        $qry=$this->sql->select("employee_info_1")->where("company_mail='".urldecode($p['user_id'])."'");
+        $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array(),"INNER");
+        $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."')");
+
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($res){
+            $ret['status']='OK';
+
+            $qry=$this->sql->select("user_point_history")
+                ->where(array(
+                    "employee_idx"=>$res['employee_idx'],
+                    "point_title"=>$p['point_title'],
+                    "point_type"=>$p['point_type'],
+                    "point_amount"=>$p['point_amount'],
+                    "wdate"=>date("Y-m-d",strtotime($p['wdate']))
+                ));
+            $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($chk['idx']==''){
+                $qry=$this->sql->insert("user_point_history")->values(array(
+                    "employee_idx"=>$res['employee_idx'],
+                    "point_title"=>$p['point_title'],
+                    "point_type"=>$p['point_type'],
+                    "point_amount"=>$p['point_amount'],
+                    "wdate"=>date("Y-m-d",strtotime($p['wdate']))
+                ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+                $qry=$this->sql->select("user_point")->where(array(
+                    "employee_idx"=>$res['employee_idx'],
+                ));
+                $chk_point = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                if($chk_point['idx']!=''){
+                    if($p['point_type']=='save'){
+                        $qry=$this->sql->update("user_point")->set(array(
+                            "point_total" => new Expression("point_total+".$p['point_amount']),"point_remain"=> new Expression("point_remain+".$p['point_amount'])
+                        ))->where(array(
+                            "employee_idx"=>$res['employee_idx'],
+                        ));
+                        $this->sql->prepareStatementForSqlObject($qry)->execute();
+                    }else{
+                        $qry=$this->sql->update("user_point")->set(array(
+                            "point_total" => new Expression("point_remain-".$p['point_amount']),"point_use"=> new Expression("point_use+".$p['point_amount'])
+                        ))->where(array(
+                            "employee_idx"=>$res['employee_idx'],
+                        ));
+                        $this->sql->prepareStatementForSqlObject($qry)->execute();
+                    }
+                }else{
+                    $qry=$this->sql->insert("user_point")->values(array(
+                        "point_total" => $p['point_amount'],
+                        "point_remain"=> $p['point_amount'],
+                        "point_use" => "0",
+                        "employee_idx"=>$res['employee_idx'],
+                    ));
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+            }else{
+                $ret=false;
+                $ret['status']='FAIL';
+                $ret['errorcode']="ALEADY_SAVED";
+            }
+        }else{
+            $ret=false;
+            $ret['status']='FAIL';
+            $ret['errorcode']="AUTHENTICATION_ERROR";
+
+        }
+        return $ret;
+    }
+
+    public function getPointTotal($p){
+        $pwd=hash('sha256',$p['password'].'%gNgS!!%');
+        $p['user_id']=str_replace("%40","@",$p['user_id']);
+
+        $qry=$this->sql->select("employee_info_1")->where("company_mail='".urldecode($p['user_id'])."'");
+        $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array(),"INNER");
+        $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."')");
+
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($res){
+            $ret['status']='OK';
+
+            $qry=$this->sql->select("user_point")
+                ->where(array(
+                    "employee_idx"=>$res['employee_idx'],
+                ));
+            $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($chk['idx']==''){
+                $qry=$this->sql->insert("user_point")->values(array(
+                    "point_total" => "0",
+                    "point_remain"=> "0",
+                    "point_use" => "0",
+                    "employee_idx"=>$res['employee_idx'],
+                ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+                $qry=$this->sql->select("user_point")
+                    ->where(array(
+                        "employee_idx"=>$res['employee_idx'],
+                    ));
+                $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            }
+            $ret['data']=$chk;
+        }else{
+            $ret=false;
+            $ret['status']='FAIL';
+            $ret['errorcode']="AUTHENTICATION_ERROR";
+
+        }
+        return $ret;
+    }
+
+    public function getPointHistory($p){
+        $pwd=hash('sha256',$p['password'].'%gNgS!!%');
+        $p['user_id']=str_replace("%40","@",$p['user_id']);
+
+        $qry=$this->sql->select("employee_info_1")->where("company_mail='".urldecode($p['user_id'])."'");
+        $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array(),"INNER");
+        $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."')");
+
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($res){
+            $ret['status']='OK';
+
+            $qry=$this->sql->select("user_point_history")
+                ->where(array(
+                    "employee_idx"=>$res['employee_idx'],
+                ))->order("wdate asc");
+            if($p['updatedate']!=''){
+                $qry->where("wdate>='".date("Y-m-d",strtotime($p['updatedate']))."'");
+            }
+            $chk = $this->sql->prepareStatementForSqlObject($qry)->execute();
+            $cc = [];
+            foreach($chk as $c){
+                $cc[] = $c;
+            }
+            $ret['data']=$cc;
+        }else{
+            $ret=false;
+            $ret['status']='FAIL';
+            $ret['errorcode']="AUTHENTICATION_ERROR";
+
+        }
+        return $ret;
+    }
+
+
+
     public function getReceiptList($par){
         $qry=$this->sql->select("receipt_data")->columns(array(
             "idx"=>"idx",
