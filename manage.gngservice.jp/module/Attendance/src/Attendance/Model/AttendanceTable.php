@@ -643,6 +643,15 @@ class AttendanceTable {
                     $wc['company']['lunch_start_time']=$cres['break_start_time'];
                     $wc['company']['lunch_end_time']=$cres['break_end_time'];
 
+                    $wc['company']['break_start_time']=$cres['break_start_time'];
+                    $wc['company']['break_end_time']=$cres['break_start_time'];
+                    $wc['company']['break_start_time_2']=$cres['break_start_time'];
+                    $wc['company']['break_end_time_2']=$cres['break_start_time'];
+                    $wc['company']['break_start_time_3']=$cres['break_start_time'];
+                    $wc['company']['break_end_time_3']=$cres['break_start_time'];
+                    $wc['company']['break_start_time_4']=$cres['break_start_time'];
+                    $wc['company']['break_end_time_4']=$cres['break_start_time'];
+
                 }
 
                 $user['work_company'][]=$wc;
