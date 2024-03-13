@@ -969,6 +969,110 @@ class AttendanceTable {
 
 
 
+    public function loadWorkRecord2024($p){
+        $employee_idx=$this->getuserid($p['user_id']);
+        $pj_no=$this->getprojectno($j['com_id'],$employee_idx);
+
+        $qry = $this->sql->select("commute_work_record_2024")->where(array(
+            "employee_idx"=>$employee_idx,
+            "project_no"=>$pj_no,
+            "month"=>$p['month']
+        ));
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rr = [];
+        foreach($res as $r){
+            unset($jrow);
+            $jrow['com_id'] = $r['project_no'];
+            $jrow['date'] = $r['project_no'];
+            $jrow['start_at'] = $r['project_no'];
+            $jrow['end_at'] = $r['project_no'];
+            $jrow['reason'] = $r['project_no'];
+            $jrow['is_telework'] = $r['project_no'];
+            $jrow['is_late'] = $r['project_no'];
+            $jrow['is_early'] = $r['project_no'];
+            $jrow['work_time_mins'] = $r['project_no'];
+            $jrow['rest_time_mins'] = $r['project_no'];
+            $jrow['in_legal_overtime_mins'] = $r['project_no'];
+            $jrow['out_legal_overtime_mins'] = $r['project_no'];
+            $jrow['night_overtime_mins'] = $r['project_no'];
+            $jrow['holiday_overtime_mins'] = $r['project_no'];
+            $jrow['legal_holiday_overtime_mins'] = $r['project_no'];
+            $jrow['holiday_night_overtime_mins'] = $r['project_no'];
+
+           $rr[] = $jrow; 
+        }
+
+        $jdata = json_encode($rr);
+        return $jdata;
+    }
+
+
+    public function editWorkRecord2024($p){
+        $employee_idx=$this->getuserid($p['user_id']);
+        $jdata = (array) json_decode($p['json']);
+
+        $ret = [];
+        foreach($jdata as $jrow){
+            $j = (array) $jrow;
+            $pj_no=$this->getprojectno($j['com_id'],$employee_idx);
+
+            $qry = $this->sql->select("commute_work_record_2024")->where(array(
+                "employee_idx"=>$employee_idx,
+                "project_no"=>$pj_no,
+                "date"=>$j['date']
+            ));
+            $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $data = array(
+                "start_at"=>$j['start_at'],
+                "end_at"=>$j['end_at'],
+                "reg_date"=>date("Y-m-d H:i:s"),
+                "month"=>substr($j['date'],0,6),
+                "reason"=>$j['reason'],
+                "is_telework"=>$j['is_telework'],
+                "is_late"=>$j['is_late'],
+                "is_early"=>$j['is_early'],
+                "work_time_mins"=>$j['work_time_mins'],
+                "rest_time_mins"=>$j['rest_time_mins'],
+                "in_legal_overtime_mins"=>$j['in_legal_overtime_mins'],
+                "out_legal_overtime_mins"=>$j['out_legal_overtime_mins'],
+                "night_overtime_mins"=>$j['night_overtime_mins'],
+                "holiday_overtime_mins"=>$j['holiday_overtime_mins'],
+                "legal_holiday_overtime_mins"=>$j['legal_holiday_overtime_mins'],
+                "holiday_night_overtime_mins"=>$j['holiday_night_overtime_mins'],
+            );
+
+            if($chk['idx']!=''){
+                $qry = $this->sql->update("commute_work_record_2024")->set($data)->where(array(
+                "employee_idx"=>$employee_idx,
+                "project_no"=>$pj_no,
+                "date"=>$j['date']
+                ));
+                $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }else{
+                $data['employee_idx']=$employee_idx;
+                $data['project_no']=$pj_no;
+                $data['date']=$j['date'];
+                $qry = $this->sql->insert("commute_work_record_2024")->values($data);
+                $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }
+
+            if($res){
+                unset($rets);
+                $rets['date']=$j['date'];
+                $rets['status']='OK';
+                $ret[]=$rets;
+            }else{
+                unset($rets);
+                $rets['date']=$j['date'];
+                $rets['status']='FAIL';
+                $rets['error_code']="CAN'T_INSERT_WORK_RECORD";
+                $ret[]=$rets;
+            }
+        }
+        return $ret;
+    }
+
+
     public function editWorkRecord($p){
         $employee_idx=$this->getuserid($p['user_id']);
         $pj_no=$this->getprojectno($p['com_id'],$employee_idx);

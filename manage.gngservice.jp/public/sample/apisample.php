@@ -421,7 +421,7 @@ if(isset($_SESSION['developer'])){
 	</div>
 
 
-	<div class='flo' style='<?php if(time()<strtotime("2022-07-01 00:00:00")){ echo "display:block;";}?>'>
+	<div class='flo' style='<?php if(time()<strtotime("2024-04-01 00:00:00")){ echo "display:block;";}?>'>
 		<div class='inner' style='height:470px;'>
 			<h2><small>/system/consentapi [registerConsent]</small></h2>
 			<iframe name='registerConsent' id='registerConsent' style='width:100%;height:150px;border:1px solid black;'></iframe>
@@ -457,6 +457,7 @@ if(isset($_SESSION['developer'])){
 				<br/><p style='font-size:11px;line-height:13px;'>
 					勤怠報告(01)の場合inside_column1に報告する年月(202005)を入力,inside_column2にcom_id(0とか),inside_column4に理由を入力<br/>
 					休暇申請(02)の場合inside_column1に休暇開始日(20200501)を,inside_column2に休暇終了日(20200503)を,inside_column3に休暇タイプ(10,11,12,20等一つ)を,inside_column4に理由を入力<br/>
+					<span style='color:red;'>（2024新規APP）休暇申請(02)の場合inside_column1に休暇開始日(20200501)を,inside_column2に休暇終了日(20200503)を,inside_column3に休暇タイプ(10,11,12,20等一つ)を,inside_column4に理由を入力,inside_column5に代休日・振替休暇日を入力</span><br/>
 				<br/>
 					交通費・定期券申請(03)の場合<br/>
 					<span style='color:red;font-weight:bold;'>　　inside_column1にbill_type(0:定期券、1:交通費)を,<br/>
@@ -750,7 +751,7 @@ if(isset($_SESSION['developer'])){
 
 
 
-	<div class='flo'>
+	<div class='flo' style='display:block;'>
 		<div class='inner'>
 			<h2>ポイント保存<small>/benefits/api [setpointrecord]</small></h2>
 			<iframe name='setpointrecord' id='setpointrecord' style='width:100%;height:150px;border:1px solid black;'></iframe>
@@ -776,7 +777,7 @@ if(isset($_SESSION['developer'])){
 			</form>
 		</div>
 	</div>
-	<div class='flo'>
+	<div class='flo' style='display:block;'>
 		<div class='inner'>
 			<h2>合計ポイント<small>/benefits/api [getpointtotal]</small></h2>
 			<iframe name='getpointtotal' id='getpointtotal' style='width:100%;height:150px;border:1px solid black;'></iframe>
@@ -793,7 +794,7 @@ if(isset($_SESSION['developer'])){
 			</form>
 		</div>
 	</div>
-	<div class='flo'>
+	<div class='flo' style='display:block;'>
 		<div class='inner'>
 			<h2>ポイント履歴<small>/benefits/api [getpointhistory]</small></h2>
 			<iframe name='getpointhistory' id='getpointhistory' style='width:100%;height:150px;border:1px solid black;'></iframe>
@@ -927,7 +928,7 @@ if(isset($_SESSION['developer'])){
 	<h1>勤怠 <button class='pmbutton' onclick='opencloser(this);'>開ける</button></h1>
 
 
-	<div class='flo'>
+	<div class='flo' style='display:block;'>
 		<div class='inner' style='height:350px;'>
 			<h2><small>/attendance/api [setcustomprojectinfo]</small></h2>
 			<iframe name='setcustomprojectinfo' id='setcustomprojectinfo' style='width:100%;height:150px;border:1px solid black;'></iframe>
@@ -969,7 +970,7 @@ if(isset($_SESSION['developer'])){
 		</div>
 	</div>
 
-	<div class='flo'>
+	<div class='flo' style='display:block;'>
 		<div class='inner' style='height:350px;'>
 			<h2><small>/attendance/api [getcustomprojectinfo]</small></h2>
 			<iframe name='getcustomprojectinfo' id='getcustomprojectinfo' style='width:100%;height:150px;border:1px solid black;'></iframe>
@@ -1069,6 +1070,47 @@ if(isset($_SESSION['developer'])){
 				reg_time :  <input type='text' name='reg_time' value='' placeholder=''/>
 				<br/><span style='color:red;font-size:12px;'>変更点： user_idはメールアドレスそのまま（.を_に変更しない。）
 
+				<input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+
+
+	<div class='flo' style='display:block;'>
+		<div class='inner' style='height:350px;'>
+			<h2><small>/attendance/api [editWorkRecord2024]</small></h2>
+			<iframe name='editWorkRecord2024' id='editWorkRecord2024' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/attendance/api' target='editWorkRecord2024'>
+				action : <select name='action'>
+							<option value='editWorkRecord2024'>editWorkRecord2024</option>
+						</select>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
+				com_id :  <input type='text' name='com_id' value='0'/>
+				<br/>
+				json : <textarea name='json'>[{"com_id":"000162","delete":"0","date":"20240313","start_at":"093000","end_at":"183000","reason":"riyuu1","is_telework":"y","is_late":"n","is_early":"n","work_time_mins":"480","rest_time_mins":"60","in_legal_overtime_mins":"0","out_legal_overtime_mins":"0","night_overtime_mins":"0","holiday_overtime_mins":"0","legal_holiday_overtime_mins":"0","holiday_night_overtime_mins":"0"},{"com_id":"000162","delete":"0","date":"20240314","start_at":"092501","end_at":"203000","reason":"riyuu1","is_telework":"y","is_late":"n","is_early":"n","work_time_mins":"480","rest_time_mins":"60","in_legal_overtime_mins":"0","out_legal_overtime_mins":"0","night_overtime_mins":"0","holiday_overtime_mins":"0","legal_holiday_overtime_mins":"0","holiday_night_overtime_mins":"0"}]</textarea>
+				<br/>
+				<input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+
+	<div class='flo' style='display:block;'>
+		<div class='inner' style='height:350px;'>
+			<h2><small>/attendance/api [loadWorkRecord2024]</small></h2>
+			<iframe name='loadWorkRecord2024' id='loadWorkRecord2024' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/attendance/api' target='loadWorkRecord2024'>
+				action : <select name='action'>
+							<option value='loadWorkRecord2024'>loadWorkRecord2024</option>
+						</select>
+				user_id :  <input type='text' name='user_id' value='drapiece@gngs.co.jp'/>
+				com_id :  <input type='text' name='com_id' value='000162'/>
+				<br/>
+				month :  <input type='text' name='month' value='202403'/>
+				<br/>
 				<input type='submit' value='送信'/>
 				<br/><p style='font-size:11px;line-height:13px;'>
 				</p>

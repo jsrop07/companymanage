@@ -2098,6 +2098,7 @@ class CommonTable {
                         $use_days=$this->calcAttandanceHolidays($par);
                         $retd['employee_idx']=$r['consent_id'];
                         $retd['reason']=$r['inside_column4']." （".$use_days."日間）";
+                        $retd['reserved']=$r['inside_column5']; // 20240313 振替休暇を使うため。（日付が入る）
                         $retd['reason_type']=$r['inside_column3'];
                         if($retd['reason_type']=='11' || $retd['reason_type']=='12'){
                             $use_days-=0.5;
@@ -2228,7 +2229,8 @@ class CommonTable {
                 "start_date"=>date("Ymd",strtotime($retd['wdate'])),
                 "end_date"=>date("Ymd",strtotime($retd['edate'])),
                 "holiday_type"=>$retd['reason_type'],
-                "reason"=>$retd['reason']
+                "reason"=>$retd['reason'],
+                "reserved"=>$retd['reserved'],
             ));
             $this->sql->prepareStatementForSqlObject($qry)->execute();
 

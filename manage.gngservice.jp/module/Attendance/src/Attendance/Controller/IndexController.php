@@ -569,7 +569,7 @@ delete from commute_holiday where project_no is null;
 		$p=$this->params()->fromPost();
         $pa=[];
         foreach($p as $pk => $pv){
-            $pa[$pk]=str_replace('#',"",str_replace('--',"",str_replace('"',"",str_replace("'","",stripslashes(strip_tags($pv))))));
+            $pa[$pk]=str_replace('#',"",str_replace('--',"",str_replace('""','"',str_replace("'","",stripslashes(strip_tags($pv))))));
         }
         $p=$pa;
         $config=$this->getServiceLocator()->get('config');
@@ -923,6 +923,12 @@ delete from commute_holiday where project_no is null;
                     $vm->result=1;
                     $vm->error_reason=$res['error_code'];
                 }
+            break;
+            case "editWorkRecord2024":
+                $vm->result=$tbl->editWorkRecord2024($p);
+            break;
+            case "loadWorkRecord2024":
+                $vm->result=$tbl->loadWorkRecord2024($p);
             break;
             case "today":
                 $res=$tbl->getToday($p);
