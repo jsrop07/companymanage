@@ -802,6 +802,7 @@ class AttendanceTable {
                         $wc['company']['com_id']=$cres['project_no'];
                     }
                     $wc['company']['com_name']=$cres['project_name'];
+                    $wc['company']['project_place']=$cres['project_place'];
                     $wc['company']['start_time']=$cres['work_start_time'];
                     $wc['company']['end_time']=$cres['work_end_time'];
                     $wc['company']['lunch_time']=(strtotime("20200101".$cres['break_end_time']."00")-strtotime("20200101".$cres['break_start_time']."00"))/60;

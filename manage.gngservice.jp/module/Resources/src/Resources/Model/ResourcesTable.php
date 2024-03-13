@@ -118,6 +118,7 @@ class ResourcesTable {
         $data['address_1']=$p['address_1'];
         $data['address_2']=$p['address_2'];
         $data['project_work']=$p['project_work'];
+        $data['project_place']=$p['project_place'];
         $data['work_start_time']=$p['work_start_time'];
         $data['work_end_time']=$p['work_end_time'];
         $data['work_min_time']=$p['work_min_time'];
