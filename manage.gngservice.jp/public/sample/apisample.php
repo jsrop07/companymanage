@@ -1087,7 +1087,6 @@ if(isset($_SESSION['developer'])){
 							<option value='editWorkRecord2024'>editWorkRecord2024</option>
 						</select>
 				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
-				com_id :  <input type='text' name='com_id' value='0'/>
 				<br/>
 				json : <textarea name='json'>[{"com_id":"000162","delete":"0","date":"20240313","start_at":"093000","end_at":"183000","reason":"riyuu1","is_telework":"y","is_late":"n","is_early":"n","work_time_mins":"480","rest_time_mins":"60","in_legal_overtime_mins":"0","out_legal_overtime_mins":"0","night_overtime_mins":"0","holiday_overtime_mins":"0","legal_holiday_overtime_mins":"0","holiday_night_overtime_mins":"0"},{"com_id":"000162","delete":"0","date":"20240314","start_at":"092501","end_at":"203000","reason":"riyuu1","is_telework":"y","is_late":"n","is_early":"n","work_time_mins":"480","rest_time_mins":"60","in_legal_overtime_mins":"0","out_legal_overtime_mins":"0","night_overtime_mins":"0","holiday_overtime_mins":"0","legal_holiday_overtime_mins":"0","holiday_night_overtime_mins":"0"}]</textarea>
 				<br/>
