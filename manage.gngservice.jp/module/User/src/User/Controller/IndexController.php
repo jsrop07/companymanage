@@ -57,7 +57,15 @@ class IndexController extends AbstractActionController
 			"description"=>$translate(""),
 			"keywords"=>$translate("Logout").",".$translate("Smart English")
 		);
-		$this->layout()->setVariables($metaInfo);
+		// コントローラ修正
+		// 作成：丁錫圓
+		// 作成日：2024/02/13
+		// 修正前：
+		// $this->layout()->setVariables($metaInfo);
+		// 修正後：
+		$this->layout("layout/logoutlayout");
+		// ここまで
+
 		return $vModel;
 	}
 
@@ -215,6 +223,8 @@ class IndexController extends AbstractActionController
 		}
 
 		$vModel->config=$config;
+		$this->layout("layout/loginlayout");
+
 		return $vModel;
 	}
 

@@ -1,29 +1,55 @@
-<h4></h4>
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/notice.phtml';?>
-<h1>お知らせ一覧</h1>
 <nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
-    <li class="breadcrumb-item">お知らせ</li>
-    <li class="breadcrumb-item active"><a href='/resources/employee'>お知らせ一覧</a></li>
-  </ol>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+        <li class="breadcrumb-item">お知らせ</li>
+        <li class="breadcrumb-item active"><a href='/resources/employee'>お知らせ一覧</a></li>
+    </ol>
 </nav>
+<!-- style追加
+作成：丁錫圓
+作成日：2024/02/15
+修正前：<h1>お知らせ一覧</h1>
+--> 
+<h1><img src="/img/ic_menu01_round_bl.svg">お知らせ一覧</h1>
+<!-- ここまで -->
 <style type='text/css'>
-    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
-</style>
+.card .card-body dt {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
 
-<div class='list'>
-    <table class='tbl-small-fonts table table-bordered table-hover table-sm'>
-        <tr class='thead-dark'>
-            <th class='text-right' style='max-width:;'>NO</th>
-            <th class='text-center' style='max-width:;'>発信日</th>
-            <th class='text-center' style='max-width:;'>満了日</th>
+.card .card-body dd {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+
+. tr th,
+. tr td {
+    font-size: 11pt;
+    font-family: meiryo;
+}
+</style>
+<!-- style追加
+    作成：丁錫圓
+    作成日：2024/02/06 -> 02/15 -> 02/19
+    --> 
+<div class='list' style="margin-top:40px;">
+    <table class='table  ' style="max-width:100%">
+        <tr class='thead'>  
+            <th class='text-center' style='width:50px;'>NO</th>
+            <th class='text-center' style='width:80px;'>発信日</th>
+            <th class='text-center' style='width:80px;'>満了日</th>
+            <!-- 修正前： 
             <th class='text-center' style='max-width:;'>区分</th>
             <th class='text-center' style='max-width:;'>タイトル</th>
-            <th class='text-center' style='max-width:;'>確認/対象</th>
-            <th class='text-center' style='max-width:;'>作成者</th>
+            修正後： -->
+            <th class='text-center' style='min-width:90px;'>区分</th>
+            <th class='text-left' style='min-width:90px;'>タイトル</th>
+            <!-- ここまで -->
+            <th class='text-center' style='min-width:100px;'>確認/対象</th>
+            <th class='text-center' style='min-width:180px;'>作成者</th>
         </tr>
         <?php $aii=0; 
         if(sizeof($this->noticelist)>0):
@@ -31,27 +57,40 @@
                 if($l['work_status']!='4'):
                     $pcount=$this->totalpagenum-($this->pagecount*($this->pagenum-1)) -$aii;
                     ?>
-                <tr <?php
+        <tr <?php
                 
-                ?> onclick='location.href="/notice/view?notice_no=<?php echo $l['notice_no']?>";' title='<?php echo $l['notice_title']?>' style='cursor:pointer;'>
-                    <td class='text-right'><?php echo $pcount?>
-                    </td>
-                    <td class='text-center'><?php if($l['publish_date']!=''){ echo date("Y-m-d H:i",strtotime($l['publish_date'])); }else{ echo "<span style='color:gray;'>未設定</span>"; }?></td>
-                    <td class='text-center'><?php if($l['validate_date']!=''){ echo date("Y-m-d H:i",strtotime($l['validate_date'])); }else{ echo "<span style='color:gray;'>未設定</span>"; }?></td>
-                    <td class='text-center'><?php switch($l['notice_type']){
+                ?> onclick='location.href="/notice/view?notice_no=<?php echo $l['notice_no']?>";'
+            title='<?php echo $l['notice_title']?>' style='cursor:pointer;'>
+            <td class='text-center'><?php echo $pcount?>
+            </td>
+            <td class='text-center'style='min-width:150px;'>
+                <?php if($l['publish_date']!=''){ echo date("Y-m-d H:i",strtotime($l['publish_date'])); }else{ echo "<span style='color:gray;'>未設定</span>"; }?>
+            </td>
+            <td class='text-center'style='min-width:150px;'>
+                <?php if($l['validate_date']!=''){ echo date("Y-m-d H:i",strtotime($l['validate_date'])); }else{ echo "<span style='color:gray;'>未設定</span>"; }?>
+            </td>
+            <!-- 修正前：
+            <td class='text-center'><?php switch($l['notice_type']){
                         case "0": echo "お知らせ";break;
                         case "1": echo "アンケート";break;
                     }?></td>
-                    <td class='text-left'><?php echo $l['notice_title']?></td>
-                    <td class='text-center'><?php echo $l['read_status']?>/<?php echo $l['read_all']?></td>
-                    <td class='text-center'><?php echo $l['admin_name']?></td>
-                </tr>
+            <td class='text-center'><?php echo $l['notice_title']?></td>
+            修正後： -->
+            <td class='text-center'><?php switch($l['notice_type']){
+                        case "0": echo "お知らせ";break;
+                        case "1": echo "アンケート";break;
+                    }?></td>
+            <!-- ここまで -->
+            <td class='text-left'><?php echo $l['notice_title']?></td>
+            <td class='text-center'><?php echo $l['read_status']?>/<?php echo $l['read_all']?></td>
+            <td class='text-center'><?php echo $l['admin_name']?></td>
+        </tr>
         <?php $aii++; endif;
          endforeach;
         else:?>
-            <tr>
-                <td colspan='7' class='text-center'>データがありません。</td>
-            </tr>
+        <tr>
+            <td colspan='7' class='text-center'>データがありません。</td>
+        </tr>
         <?php endif; ?>
     </table>
 </div>
@@ -65,6 +104,3 @@
     );
     ?>
 </div>
-
-
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

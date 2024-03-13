@@ -338,7 +338,20 @@ class AttendanceTable {
             $exists_ws=[];
             foreach($motodir as $m){
                 if(mb_substr($m,0,2,'UTF-8')=='源泉'){
+                    /* メニュー削除
+                        作成：林
+                        削除：朴夏成
+                        削除日：2024/02/13
+                    */
+
+                    /* 修正前：
                     if(strstr($m,str_replace(" ","",$res['username']['employeename']))){
+                    */
+
+                    /* 修正後： */
+                    if(@strstr($m, str_replace(" ", "", $res["username"]["employeename"]))) {
+                    /* ここまで */
+                    
                         $me['filename']=$m;
                         $me['year']=mb_substr($m,2,4);
                         $me['exists']=false;
@@ -659,9 +672,7 @@ class AttendanceTable {
 
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
-        $user['employee']['employee_name']=$res['employee_name_kanji_1']." ".$res['employee_name_kanji_2'];
-        $user['employee']['employee_kana']=$res['employee_name_kana_1']." ".$res['employee_name_kana_2'];
-
+        $user['employee']['employee_name']=$res['employee_name_kanji_1'].$res['employee_name_kanji_2'];
         $user['employee']['employee_idx']=$res['employee_idx'];
         $user['employee']['holiday_days']=$res['holidays'];
         $user['employee']['holiday_days_prevyear']=(!$res['holidays_prevyear'])?"0":$res['holidays_prevyear'];

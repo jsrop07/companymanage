@@ -1,6 +1,16 @@
+<!-- メニュー削除
+	作成：林
+	削除：朴夏成
+	削除日：2024/02/13
+<?php /* ?>
+
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
 
-
+<?php */ ?> ここまで -->
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
 <h1 style='float:left;'>「<?php echo $this->data['employeename']?>」 様の源泉徴収票発行（<?php echo $this->data['wdate']?>）</h1>
 <p class='clearfix'></p>
 
@@ -13,10 +23,34 @@
     <li class="breadcrumb-item"><?php echo $this->data['wdate']?></li>
   </ol>
 </nav>
+修正後： -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">各種申請管理</li>
+    <li class="breadcrumb-item"><a href='/application/tax'>源泉徴収票発行管理</a></li>
+    <li class="breadcrumb-item"><?php echo $this->data['employeename']?></li>
+    <li class="breadcrumb-item"><?php echo $this->data['wdate']?></li>
+  </ol>
+</nav>
+
+<h1 style='float:left;'><img src="/img/ic_menu02_round_bl.svg">
+「<?php echo $this->data['employeename']?>」 様の源泉徴収票発行（<?php echo $this->data['wdate']?>）</h1>
+<p class='clearfix'></p>
+
+<!-- ここまで -->
+
+<!-- CSS変更
+	作成：林
+	修正：朴夏成
+	修正日：2024/02/13
+-->
+
+<!-- 修正前： <?php /* ?>
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+    . tr th,. tr td{font-size:11pt;font-family:meiryo;}
     h2{font-size:14pt;margin-top:10px;}
 </style>
 <style type='text/css'>
@@ -32,7 +66,7 @@
 	<div class='card-header'>社員情報</div>
 	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 社員名</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 社員名</label>
 			<div class='col-sm-9'>
 				<?php echo $this->data['username']['employeename']?>
 			</div>
@@ -44,13 +78,13 @@
 	<div class='card-header'>申請情報</div>
 	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 発行年度</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 発行年度</label>
 			<div class='col-sm-9'>
 				<?php echo $this->data['from']?>年～<?php echo $this->data['to']?>年
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> ファイル確認情報</label>
+			<label class='col-sm-3'><span class='red'>必須</span> ファイル確認情報</label>
 			<div class='col-sm-9'>
 				<!-- <pre><?php print_r($this->data['ws'])?></pre> -->
 			<?php
@@ -80,7 +114,7 @@
 	<div class='card-header'>発行情報</div>
 	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 有効期間</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 有効期間</label>
 			<div class='col-sm-9'>
 				発行日から
 				<select name='expire_date'>
@@ -91,13 +125,13 @@
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> 発行備考</label>
+			<label class='col-sm-3'><span class='red'>必須</span> 発行備考</label>
 			<div class='col-sm-9'>
 				<input type='text' class='form-control form-control-sm' name='paid_comment' value='' style='display:inline-block;width:400px;' placeholder='問題がある時、入力してください。'/>
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> パスワード</label>
+			<label class='col-sm-3'><span class='red'>必須</span> パスワード</label>
 			<div class='col-sm-9'>
 				<input type='text' class='form-control form-control-sm' name='password' value='<?php echo rand(111111,999999)?>' style='display:inline-block;width:200px;'/>
 			</div>
@@ -111,6 +145,90 @@
 </div>
 
 </form>
+<?php */ ?> -->
+
+<!-- 修正後 -->
+<style type="text/css">
+	dl.emegra { grid-template-columns: 210px 1fr; }
+	dl.emegra > dt.essential.lh-28::after { margin-top: 4px; }
+	dl.emegra > dt.essential.lh-31::after { margin-top: 5.5px; }
+</style>
+
+<form style="padding-top: 0; padding-bottom: 0;" method="post" action="/application/taxinsert?idx=<?php echo $this->idx; ?>" id="employee_form" onsubmit="chk_employee_form(this); return false;">
+	<div class="card emegra">
+		<div class="card-header">社員情報</div>
+
+		<div class="card-body">
+			<dl class="emegra">
+				<dt class="essential">社員名</dt>
+				<dd><?php echo $this->data["username"]["employeename"]; ?></dd>
+			</dl>
+		</div>
+	</div>
+
+	<div class="card emegra">
+		<div class="card-header">申請情報</div>
+
+		<div class="card-body">
+			<dl class="emegra">
+				<dt class="essential">申請情報</dt>
+				<dd><?php echo $this->data["from"]; ?>年～<?php echo $this->data["to"]; ?>年</dd>
+				
+				<dt class="essential">ファイル確認情報</dt>
+				<dd>
+					<!-- <pre><?php print_r($this->data["ws"]) ?></pre> -->
+					<?php
+						for ($i = $this->data["from"]; $i <= $this->data["to"]; $i++) {
+							echo $i . "年度：";
+							unset($exi);
+							
+							foreach ($this->data["ws"] as $ws) {
+								if ($ws["year"] == $i) { $exi = $ws; }
+							}
+							
+							if ($exi): ?>
+								<?php echo $exi["filename"]; ?> <a><span class="badge badge-success">ファイルあり</span></a>
+							<?php else: ?>
+								<a><span class="badge badge-danger">ファイルなし</span></a>
+							<?php endif;
+						}
+					?>
+				</dd>
+			</dl>
+		</div>
+	</div>
+
+	<div class="card emegra">
+		<div class="card-header">発行情報</div>
+
+		<div class="card-body">
+			<dl class="emegra" style="line-height: 31px;">
+				<dt class="essential lh-28" style="line-height: 28px;">有効期間</dt>
+				<dd style="line-height: 28px;">
+					発行日から&nbsp;
+					<select name="expire_date">
+						<?php for ($i = 1; $i <= 31; $i++): ?>
+							<option value="<?php echo $i; ?>" <?php if ($i == 7) { echo "selected='selected'"; }?>><?php echo $i; ?>日</option>
+						<?php endfor; ?>
+					</select>
+					間有効
+				</dd>	
+				
+				<dt class="essential lh-31">発行備考</dt>
+				<dd><input type="text" class="form-control form-control-sm" name="paid_comment" value="" style="width: 400px;" placeholder="問題がある時、入力してください。"/></dd>
+				
+				<dt class="essential lh-31">パスワード</dt>
+				<dd><input type="text" class="form-control form-control-sm" name="password" value="<?php echo rand(111111, 999999); ?>" style="width: 200px;"/></dd>
+			</dl>	
+		</div>
+	</div>
+	
+	<div class="text-center" style="margin-top: 20px;">
+		<button class="btn btn-danger">発行する</button>
+	</div>
+</form>
+<!-- ここまで -->
+
 <script type='text/javascript'>
 function chk_employee_form(f){
 	if(f.password.value.length<6){
@@ -124,7 +242,15 @@ function chk_employee_form(f){
 }
 </script>
 
+<!-- メニュー削除
+	作成：林
+	削除：朴夏成
+	削除日：2024/02/13
+	<?php /* ?>
+
 <script type='text/javascript'>
 </script>
 
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+
+<?php */ ?> ここまで -->

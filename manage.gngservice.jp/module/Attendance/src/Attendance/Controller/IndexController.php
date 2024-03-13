@@ -851,7 +851,7 @@ delete from commute_holiday where project_no is null;
                     $vm->result=3;
                 }else{
                     $check=$tbl->checkAttendanceAppLogin($p);
-                    if(str_replace(" ","",$check['employee']['employee_name'])!=''){
+                    if($check['employee']['employee_name']!=''){
                         $vm->result=0;
                         $vm->employee=$check['employee'];
                         $vm->employee_company=$check['employee_company'];

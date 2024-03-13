@@ -1,12 +1,8 @@
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?>
-
-
-<h1 style='float:left;'>在職証明書発行管理</h1>
-<div style='float:right;margin-bottom:5px;'>
-	<input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;' placeholder='氏名' onkeydown='check_enter(event);' value='<?php echo $this->employee_search?>'/>
-	<a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25" title=""/></a>
-</div>
-<p class='clearfix'></p>
+ <!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
+ <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?> 
 
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
@@ -15,10 +11,17 @@
     <li class="breadcrumb-item"><a href='/application/job'>在職証明書発行管理</a></li>
   </ol>
 </nav>
+
+<h1 style='float:left;'>在職証明書発行管理</h1>
+<div style='float:right;margin-bottom:5px;'>
+	<input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;' placeholder='氏名' onkeydown='check_enter(event);' value='<?php echo $this->employee_search?>'/>
+	<a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25" title=""/></a>
+</div>
+<p class='clearfix'></p>
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
     .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-    .tbl-small-fonts tr th,.tbl-small-fonts tr td{font-size:11pt;font-family:meiryo;}
+    . tr th,. tr td{font-size:11pt;font-family:meiryo;}
     h2{font-size:14pt;margin-top:10px;}
 </style>
 
@@ -96,9 +99,9 @@ var employee_idx='<?php echo $this->employee_idx?>';
 
 
 
-<div class='list'>
-    <table class='tbl-small-fonts table table-bordered table-hover table-sm'>
-        <tr class='thead-dark'>
+<div class='list' style='margin-top: 24px;'>
+    <table class=' table  '>
+        <tr class='thead'>
             <th class='text-right' style='max-width:;'>NO</th>
             <th class='text-center' style='max-width:;'>登録者</th>
             <th class='text-center' style='max-width:;'>登録日</th>
@@ -317,7 +320,409 @@ var employee_idx='<?php echo $this->employee_idx?>';
       	</div>
 
       </div>
-      <table id='history_table' class='table table-hover table-bordered table-sm"'>
+      <table id='history_table' class='table  table-bordered "'>
+      </table>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">閉じる</button>
+      </div>
+    </div>
+	</form>
+  </div>
+</div>
+
+
+<div class="modal fade" id="viewimagemodal" tabindex="-1" role="dialog" aria-labelledby="viewimagemodal" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+    <div class="modal-content">
+	<form method='post'>
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">領収書イメージ</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body text-center">
+      	<img src='' id='viewimagesrc' style='width:100%;'/>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">閉じる</button>
+      </div>
+    </div>
+	</form>
+  </div>
+</div>
+
+
+<div class="modal fade" id="statusmodal" tabindex="-1" role="dialog" aria-labelledby="statusmodal" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+	<form method='post' action='/application/setapplicationstatus'>
+	<input type='hidden' name='idx' id='idx'/>
+	<input type='hidden' name='kubun' id='kubun' value='<?php echo $this->kubun?>'/>
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">経費処理ステータス変更</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body text-center">
+		<div class='form-group row'>
+			<label class='col-sm-3'>ステータス</label>
+			<div class='col-sm-9'>
+				<select id='paid_status' name='paid_status' class='form-control form-control-sm' onchange=''>
+					<option value='1'>申請</option>
+					 <option value='2'>支給保留</option> 
+					<option value='3'>完了</option>
+					<option value='4'>却下</option>
+				</select>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>処理日</label>
+			<div class='col-sm-9'>
+				<input type='text' id='paid_date' name='paid_date' class='form-control form-control-sm'/>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>処理備考</label>
+			<div class='col-sm-9'>
+				<input type='text' id='paid_comment' name='paid_comment' class='form-control form-control-sm'/>
+			</div>
+		</div>
+      </div>
+      <div class="modal-footer">
+		<button class='btn btn-danger' onclick=''>変更</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+      </div>
+    </div>
+	</form>
+  </div>
+</div>
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+
+
+修正後：  -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">各種申請管理</li>
+    <li class="breadcrumb-item"><a href='/application/job'>在職証明書発行管理</a></li>
+  </ol>
+</nav>
+
+<h1 style='float:left;'><img src="/img/ic_menu02_round_bl.svg">在職証明書発行管理</h1>
+<div style='float:right;margin-bottom:5px;'>
+	<input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;' placeholder='氏名' onkeydown='check_enter(event);' value='<?php echo $this->employee_search?>'/>
+	<a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25" title=""/></a>
+</div>
+<p class='clearfix'></p>
+<style type='text/css'>
+    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+    . tr th,. tr td{font-size:11pt;font-family:meiryo;}
+    h2{font-size:14pt;margin-top:10px;}
+</style>
+
+
+<div class='' style='position:relative;height:34px;overflow:hidden;'>
+<script type='text/javascript'>
+var sort='<?php echo $this->sort?>';
+var datatype='<?php echo $this->datatype?>';
+var employee_idx='<?php echo $this->employee_idx?>';
+ function change_sort(ids,val){
+ 	typenametemp=ids.id.split("_");
+ 	cngtype=typenametemp[1];
+ 	switch(cngtype){
+ 		case "sort": sort=val; break;
+ 		case "datatype": datatype=val; break;
+ 		case "employee": employee_idx=val; datatype='all'; break;
+ 	}
+
+    location.href='/application/job?&employee_idx='+employee_idx+'&sort='+sort+'&datatype='+datatype;
+ }
+
+ function search_start(val){
+ 	datatype='all';
+	sort='';
+    location.href='/application/job?&employee_search='+val+'&sort='+sort+'&datatype='+datatype;
+ }
+ function check_enter(e){
+	if ( e.keyCode == 13 || ( e.keyCode === 13 && (e.shiftKey === true || e.ctrlKey === true || e.altKey === true) )) {
+ 		search_start($("#search_key").val());
+	}
+ }
+
+</script>
+    <div style='position:relative;float:left;z-index:5;'>
+    	<?php if($this->employee_idx):?>
+    		<h2>「<?php echo $this->employee_name['employee_name_kanji_1'];?> <?php echo $this->employee_name['employee_name_kanji_2'];?>」様の領収書一覧</h2>
+    	<?php endif?>
+    	<?php if($this->employee_search):?>
+    		<h2>「<?php echo $this->employee_search;?>」キーワード検索結果</h2>
+    	<?php endif?>
+    </div>
+
+    <div style='position:relative;float:right;z-index:5;'>
+        並び替え
+        <select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort' onchange='change_sort(this,this.value);'>
+            <option value=''>登録順（降順）</option>
+            <option value='idx_asc'>登録順（昇順）</option>
+            <option value='employeename_asc'>名前（降順）</option>
+            <option value='employeename_desc'>名前（昇順）</option>
+            <option value='udate_desc'>情報更新日（昇順）</option>
+            <option value='udate_asc'>情報更新日（降順）</option>
+            <option value='wdate_desc'>使用日（昇順）</option>
+            <option value='wdate_asc'>使用日（降順）</option>
+        </select>
+
+        <select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_datatype' onchange='change_sort(this,this.value);'>
+            <option value=''>申請件</option>
+            <option value='executed'>完了件</option>
+            <option value='all'>全て</option>
+        </select>
+
+    </div>
+    <?php if($this->sort!=''):?>
+        <script type='text/javascript'>
+            document.getElementById("page_sort").value='<?php echo $this->sort?>';
+        </script>
+    <?php endif?>
+    <?php if($this->datatype!=''):?>
+        <script type='text/javascript'>
+            document.getElementById("page_datatype").value='<?php echo $this->datatype?>';
+        </script>
+    <?php endif?>
+    <p class='clearfix'></p>
+</div>
+
+
+
+<div class='list' style='margin-top: 10px;'>
+    <table class=' table  '>
+        <tr class='thead'>
+            <th class='text-center' style='max-width:;'>NO</th>
+            <th class='text-center' style='min-width:70px;'>登録者</th>
+            <th class='text-center' style='min-width:100px;'>登録日</th>
+            <th class='text-left' style='min-width:;'>備考</th>
+            <th class='text-center' style='min-width:100px;'>履歴</th>
+            <th class='text-center' style='min-width:100px;'>ステータス</th>
+            <th class='text-center' style='min-width:100px;'></th>
+        </tr>
+        <?php $aii=1; 
+        if(sizeof($this->list)>0):
+            foreach($this->list as $l):
+                if(!strstr($l['employeename'],"テスト")):?>
+                <tr <?php
+                
+                ?> title='<?php echo $l['notice_title']?>'>
+                    <td class='text-center'><?php echo $aii?></td>
+                    <td class='text-center'><a href='#none' id='page_employee_idx_<?php echo $l['employee_idx']?>' onclick='change_sort(this,"<?php echo $l['employee_idx']?>");' style='color:black;'><?php echo $l['employeename'];?></a></td>
+                    <td class='text-center'><?php echo $l['wdate']?></td>
+                    <td class='text-left'><?php echo $l['comment']?></td>
+                    <td class='text-center'><?php echo (($l['histories']!=0)?"<a href='/application/jobhistory?idx=".$l['idx']."' onclick='/*viewHistory(\"".$l['idx']."\");*/'>".$l['histories']."件</a>":"<span style='color:#dddddd;'>無し</span>")?></td>
+                    <td class='text-center'><?php switch($l['paid_status']){
+                    	case "1": echo "申請"; break;
+                    	case "2": echo "保留"; break;
+                    	case "3": echo "完了"; break;
+                    	case "4": echo "却下"; break;
+                    }?></td>
+                    <td class='text-center'><a class='btn btn-danger btn-sm' href='/application/jobwrite?idx=<?php echo $l['idx']?>'><?php if($l['paid_status']=='3'){ echo "再発行"; }else{ echo "発　行"; }?></a></td>
+                </tr>
+        <?php $aii++; endif;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='10' class='text-center'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+
+	<div class=''>
+		<div style='float:right;'>
+			<?php if($this->employee_idx!=''):?>
+				<a href='#none' id='parh_employee_idx_none' onclick='change_sort(this,"");' class='btn btn-secondary'>全員に戻る</a>
+			<?php endif?>
+		</div>
+
+		<div class='text-center'>
+			<?php
+			echo $this->paginationControl(
+				$this->list,
+				'sliding',
+				array('layout/pagination', 'Notice'),
+				array('url' => "/application/job?sort=".$this->sort."&datatype=".$this->datatype."&employee_idx=".$this->employee_idx."&employee_search=".$this->employee_search)
+			);
+			?>
+		</div>
+	</div>
+
+
+</div>
+
+<script type='text/javascript'>
+	function statuschange(idx,status,date,comment){
+		$('#idx').val(idx);
+		$('#paid_status').val(status);
+		$('#paid_date').val(date);
+		$('#paid_comment').val(comment);
+		$('#statusmodal').modal('show');
+	}
+	function viewImage(imagesrc){
+		document.getElementById("viewimagesrc").src=imagesrc;
+		document.getElementById("viewimagesrc").onload=function(){
+			$('#viewimagemodal').modal('show');
+		}
+	}
+	function viewHistory(idx){
+		var fd = new FormData();
+		fd.append("idx",idx);
+		fd.append("action","getapplicationhistory");
+		var postData = {
+			type : "POST",
+			dataType : "json",
+			data : fd,
+			processData : false,
+			contentType : false
+		};
+		$.ajax(
+			"/application/api", postData
+		).done(function(response){
+			if(response.result=="0"){
+				ada='<tr class="table-secondary"><th class="text-center">修正日</th>\
+					<th class="text-center">登録日付</th>\
+					<th>備考</th>\
+					<th class="text-center" style="border-left:2px solid #aaaaaa;">ステータス</th>\
+					<th class="text-center">発行日</th>\
+					<th class="text-center">発行備考</th>\
+					<th class="text-center">発行者</th>\
+					<th class="text-center">ダウンロード</th>\
+					</tr>';
+				print_wdate=response.row[0]['wdate'];
+				print_comment=response.row[0]['comment'];
+				print_paid_status=response.row[0]['paid_status'];
+				print_paid_date=response.row[0]['paid_date'];
+				print_paid_comment=response.row[0]['paid_comment'];
+				print_paid_executer=response.row[0]['paid_executer'];
+				for(var i=0;i<response.row.length;i++){
+					ad=response.row[i];
+					if(response.row.length-1==i){
+						ada+="<tr class='table-warning'>";
+					}else{
+						ada+="<tr>";
+					}
+					if(i==0){
+						ada+="<td class='text-center'>";
+						ada+="<span style='color:red;'>新規</span>";
+					}else{
+						ada+="<td class='text-center' data-toggle='tooltip' data-placement='top' title='"+response.row[i-1]['logdate']+"' title='"+response.row[i-1]['logdate']+"'>";
+						ada+=response.row[i-1]['logdate'].substring(0,10);
+					}
+					ada+="</td>";
+					ada+="<td class='text-center'";
+					if(print_wdate!=ad['wdate']){
+						print_wdate=ad['wdate'];
+						ada+=" style='background-color:#ef9a9a'";
+					}
+					ada+=">"+ad['wdate']+"</td>";
+					ada+="<td";
+					if(print_comment!=ad['comment']){
+						print_comment=ad['comment'];
+						ada+=" style='background-color:#ef9a9a'";
+					}
+					ada+=">"+ad['comment']+"</td>";
+
+					ada+="<td class='text-center'";
+					ada+=" style='border-left:2px solid #aaaaaa;";
+					if(print_paid_status!=ad['paid_status']){
+						print_paid_status=ad['paid_status'];
+						ada+="background-color:#ef9a9a;";
+					}
+					ada+="'";
+					ada+=">";
+					switch(ad['paid_status']){
+                    	case "1": ada+="申請"; break;
+                    	case "2": ada+="保留"; break;
+                    	case "3": ada+="完了"; break;
+                    	case "4": ada+="却下"; break;
+                    }
+					ada+="</td>";
+					ada+="<td class='text-center'";
+					if(print_paid_date!=ad['paid_date']){
+						print_paid_date=ad['paid_date'];
+						ada+=" style='background-color:#ef9a9a'";
+					}
+					ada+=" data-toggle='tooltip' data-placement='top' title='"+ad['paid_date']+"' title='"+ad['paid_date']+"'>";
+					if(ad['paid_date']=='' || ad['paid_date']==null || ad['paid_date']==undefined){
+						ada+='<span style="color:#dddddd;">未処理</span';
+					}else{
+						ada+=ad['paid_date'].substring(0,10);
+					}
+					ada+="</td>";
+					ada+="<td";
+					if(print_paid_comment!=ad['paid_comment']){
+						print_paid_comment=ad['paid_comment'];
+						ada+=" style='background-color:#ef9a9a'";
+					}
+					ada+=">"+ad['paid_comment']+"</td>";
+					ada+="<td class='text-center'";
+					if(print_paid_executer!=ad['paid_executer']){
+						print_paid_executer=ad['paid_executer'];
+						ada+=" style='background-color:#ef9a9a'";
+					}
+					ada+=">";
+					if(ad['executer_name']=='' || ad['executer_name']==null || ad['executer_name']==undefined){
+						ada+='<span style="color:#dddddd;">未処理</span';
+					}else{
+						ada+=ad['executer_name'];
+					}
+					ada+="</td>";
+
+					ada+="<td class='text-center'";
+					if(ad['download_lasttime']!=null){
+						ada+=" style='background-color:#ef9a9a' data-toggle='tooltip' data-placement='top' title='"+ad['download_lasttime']+"' title='"+ad['download_lasttime']+"'";
+					}
+					ada+=">";
+					if(ad['download_lasttime']=='' || ad['download_lasttime']=='null' || ad['download_lasttime']==undefined){
+						ada+='<span style="color:#dddddd;">しない</span';
+					}else{
+						ada+=ad['download_lasttime'].split(' ')[0];
+						if(ad['download_cnt']>1){
+							ada+='('+ad['download_cnt']+'回)';
+						}
+					}
+					ada+="</td>";
+
+					ada+="</tr>";
+				}
+				document.getElementById("history_table").innerHTML=ada;
+				$('#viewhistorymodal').modal('show');
+				$(function () {
+				  $('[data-toggle="tooltip"]').tooltip()
+				});
+			}else{
+				alert("履歴を取得できません。");
+			}
+		});
+
+	}
+</script>
+
+<div class="modal fade" id="viewhistorymodal" tabindex="-1" role="dialog" aria-labelledby="viewhistorymodal" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style='max-width:90%;' role="document">
+    <div class="modal-content">
+	<form method='post'>
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">領収書修正履歴</h5>
+      	<div style='float:left;'>
+      		<span style='color:#ef9a9a'>■</span>更新データ　<span style='color:#ffdf7e'>■</span>最終データ
+      	</div>
+
+      </div>
+      <table id='history_table' class='table  table-bordered "'>
       </table>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">閉じる</button>
@@ -395,8 +800,4 @@ var employee_idx='<?php echo $this->employee_idx?>';
 	</form>
   </div>
 </div>
-
-
-
-
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+<!-- ここまで -->

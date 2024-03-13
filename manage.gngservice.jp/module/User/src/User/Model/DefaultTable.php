@@ -418,6 +418,12 @@ class DefaultTable {
                     $session = new Container('userInfo');
                     $session->offsetSet('user_email',$ud['company_mail']);
                     $session->offsetSet('past_login_date',$ud['login_date']);
+                    /* 一時的な作成
+                        作成：朴夏成
+                        作成日：2024/02/14
+                    */
+                    $session->offsetSet("user_name", $ud["admin_name"]);
+                    /* ここまで */
                     $qry=$this->sql->update("account_info")->set(array("certification_fail_cnt"=>0,"past_login_date"=>$ud['login_date'],"login_date"=>date("YmdHis")))->where("company_mail='".$ud['company_mail']."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                     $qry=$this->sql->update("session")->set(array("user_idx"=>$ud['company_mail']))->where("id='".$_COOKIE['PHPSESSID']."'");

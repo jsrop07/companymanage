@@ -1,5 +1,18 @@
+<!-- 不必要なものを削除
+	作成：林
+	削除：朴夏成
+	削除日：2024/02/15
+-->
+
+<!-- 削除前： <?php /* ?>
 <h4></h4>
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/project.phtml';?>
+<?php */ ?> ここまで　-->
+
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
 <h1><?php if($this->data['project_no']!=''):?>「<?php echo $this->data['project_name']?>」修正<?php else:?>プロジェクト登録<?php endif?></h1>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
@@ -13,6 +26,31 @@
     </li>
   </ol>
 </nav>
+
+修正後： -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item active"><a href='/resources/project'>プロジェクト情報管理</a></li>
+    <li class="breadcrumb-item active"><?php if($this->data['project_no']!=''):?>
+        <a href='/resources/projectedit?project_no=<?php echo $this->data['project_no']?>&cng_sort=<?php echo $this->cng_sort?>&cng_open=<?php echo $cng_open?>'>「<?php echo $this->data['project_name']?>」修正</a>
+    <?php else:?>
+        <a href='/resources/projectedit'>登録</a>
+    <?php endif?>
+    </li>
+  </ol>
+</nav>
+<h1><img src="/img/ic_menu04_round_bl.svg">
+<?php if($this->data['project_no']!=''):?>「<?php echo $this->data['project_name']?>」修正<?php else:?>プロジェクト登録<?php endif?></h1>
+<!-- ここまで -->
+
+<!-- 以前のCSS削除
+	作成：林
+	削除：朴夏成
+	削除日：2024/02/15
+-->
+
+<!-- 削除前： <?php /* ?>
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
 	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -22,6 +60,8 @@
 	.error_active{border-color:red;background-color:#ef9a9a;}
 	.error_text{color:red;padding:0;margin:0;}
 </style>
+<?php */ ?> ここまで　-->
+
 <script type='text/javascript'>
 function chk_forms(f){
     if(f.project_name.value.length<1){
@@ -198,14 +238,20 @@ foreach($this->skilldata as $s){
 }?>
 </script>
 
+<!-- CSS変更
+	作成：林
+	修正：朴夏成
+	修正日：2024/02/15
+-->
 
+<!-- 修正前： <?php /* ?>
 <form style='padding-top:0;padding-bottom:0;' method='post' action='' id='project_base' onsubmit='chk_forms(this);return false;'>
 	<input type='hidden' name='project_no' value='<?php echo $this->data['project_no']?>'/>
 <div class='card employee_insert'>
 	<div class='card-header'>基本情報</div>
 	<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> プロジェクト名</label>
+			<label class='col-sm-3'><span class='red'>必須</span> プロジェクト名</label>
 			<div class='col-sm-9'>
 				<input type='text' class='form-control form-control-sm' name='project_name' value='<?php echo $this->data['project_name']?>' placeholder='' style='display:inline-block;'/>
 			</div>
@@ -243,7 +289,7 @@ foreach($this->skilldata as $s){
 			</div>
 		</div>
 		<div class='form-group row'>
-			<label class='col-sm-3'><span class='red'>■</span> プロジェクト期間</label>
+			<label class='col-sm-3'><span class='red'>必須</span> プロジェクト期間</label>
 			<div class='col-sm-9'>
 				<?php
 				$start_date[0]=substr($this->data['start_date'],0,4);
@@ -616,6 +662,416 @@ foreach($this->skilldata as $s){
         <p class='clearfix' style='height:15px;'></p>
 	</div>
 </div>
+<?php */ ?> -->
+
+<!-- 修正後： -->
+<style type="text/css">
+	dl.emegra {
+		grid-template-columns: 180px 1fr;
+		line-height: 31px;
+	}
+	dl.emegra > dt.essential { line-height: 31px; }
+	dl.emegra > dt.essential::after { margin-top: 5.5px; }
+</style>
+
+
+
+<form style="padding-top:0;padding-bottom:0;" method="post" action="" id="project_base" onsubmit="chk_forms(this); return false;">
+	<input type="hidden" name="project_no" value="<?php echo $this->data["project_no"]; ?>"/>
+	
+	<div class="card emegra">
+		<div class="card-header">基本情報</div>
+
+		<div class="card-body">
+			<dl class="emegra">
+				<dt class="essential">プロジェクト名</dt>
+				<dd><input type="text" class="form-control form-control-sm" name="project_name" value="<?php echo $this->data["project_name"]; ?>" placeholder=""/></dd>
+				
+				<dt>業務内容</dt>
+				<dd><input type="text" class="form-control form-control-sm" name="project_work" value="<?php echo $this->data["project_work"]; ?>" placeholder=""/></dd>
+				
+				<dt>郵便番号</dt>
+				<dd>
+					<?php
+						$zipcode[0] = substr($this->data["postal_code"], 0, 3);
+						$zipcode[1] = substr($this->data["postal_code"], -4, 4);
+					?>
+					<p class="error_text" id="postal_code_msgbox"></p>
+					<input type="text" class="form-control form-control-sm" id="postal_code_1" name="postal_code_1" maxlength="3" value="<?php echo $zipcode[0]; ?>" size="3" placeholder="123" style="width:auto;" onkeyup="this.value = zennkak_change(this.value); cng_zipcode_jp(this, 1, 'user')"/>
+					&nbsp;-&nbsp;
+					<input type="text" class="form-control form-control-sm" id="postal_code_2" name="postal_code_2" maxlength="4" size="4" value="<?php echo $zipcode[1]; ?>" placeholder="4567" style="width:auto;" onkeyup="this.value = zennkak_change(this.value); cng_zipcode_jp(this, 2, 'user')"/>
+				</dd>
+				
+				<dt>住所 1</dt>
+				<dd>
+					<p class="error_text" id="address_1_msgbox"></p>
+					<input type="text" class="form-control form-control-sm" id="address_1" name="address_1" value="<?php echo $this->data["address_1"]; ?>" placeholder="東京都港区芝"/>
+				</dd>
+				
+				<dt>住所 2</dt>
+				<dd>
+					<p class="error_text" id="address_2_msgbox"></p>
+					<input type="text" class="form-control form-control-sm" id="address_2" name="address_2" value="<?php echo $this->data["address_2"]; ?>" placeholder="２−２２−１５ＳＴＫビール１Ｆ"/>
+				</dd>
+
+				<dt class="essential">プロジェクト期間</dt>
+				<dd>
+					<?php
+						$start_date[0] = substr($this->data["start_date"], 0, 4);
+						$start_date[1] = substr($this->data["start_date"], 4, 2);
+						$start_date[2] = substr($this->data["start_date"], -2, 2);
+						$ftime = date("Ymd", time() + 60 * 60 * 24 * 365 * 10);
+
+						if ($this->data["end_date"] < $ftime) {
+							$end_date[0] = substr($this->data["end_date"], 0, 4);
+							$end_date[1] = substr($this->data["end_date"], 4, 2);
+							$end_date[2] = substr($this->data["end_date"], -2, 2);
+						} else {
+							$end_date[0] = "";
+							$end_date[1] = "";
+							$end_date[2] = "";
+						}
+					?>
+
+					<p class="error_text" id="start_date_msgbox"></p>
+					<select name="start_date_y" class="form-control form-control-sm" style="width: 80px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i < 100; $i++): ?>
+							<option style="text-align: right;" value="<?php echo (2000 + $i); ?>" <?php if ((2000+$i) == $start_date[0]) {echo "selected='selected'"; }?>><?php echo (2000 + $i); ?></option>
+							<?php if ((2000 + $i) >= date("Y")) { $i = 100; }
+						endfor; ?>
+					</select>年&nbsp;
+					<select name="start_date_m" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> -- </option>
+						<?php for ($i = 1; $i <= 12; $i++): ?>
+							<option style="text-align: right;" value="<?php echo ($i); ?>" <?php if (($i) == $start_date[1]) { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>月&nbsp;
+					<select name="start_date_d" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> -- </option>
+						<?php for ($i = 1; $i <= 31; $i++): ?>
+							<option style="text-align: right;" value="<?php echo ($i); ?>" <?php if (($i) == $start_date[2]) { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>日 〜&nbsp;
+					<select name="end_date_y" class="form-control form-control-sm" style="width: 80px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i < 20; $i++): ?>
+							<option style="text-align: right;" value="<?php echo (date("Y") + $i); ?>" <?php if ((date("Y") + $i) == $end_date[0]) { echo "selected='selected'"; }?>><?php echo (date("Y") + $i); ?></option>
+						<?php endfor; ?>
+					</select>年&nbsp;
+					<select name="end_date_m" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> -- </option>
+						<?php for ($i = 1; $i <= 12; $i++): ?>
+							<option style="text-align: right;" value="<?php echo ($i); ?>" <?php if (($i) == $end_date[1]) { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>月&nbsp;
+					<select name="end_date_d" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> -- </option>
+						<?php for ($i = 1; $i <= 31; $i++): ?>
+							<option style="text-align: right;" value="<?php echo ($i); ?>" <?php if (($i) == $end_date[2]) { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>日
+				</dd>
+
+				<dt>勤務時間</dt>
+				<dd>
+					<?php
+						$work_start_time[0] = substr($this->data["work_start_time"], 0, 2);
+						$work_start_time[1] = substr($this->data["work_start_time"], -2, 2);
+						$work_end_time[0] = substr($this->data["work_end_time"], 0, 2);
+						$work_end_time[1] = substr($this->data["work_end_time"], -2, 2);
+					?>
+
+					<p class="error_text" id="start_date_msgbox"></p>
+					<select name="work_start_time_h" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 23; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $work_start_time[0] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>:
+					<select name='work_start_time_m' class='form-control form-control-sm' style='width: 60px; text-align: right;'>
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 59; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $work_start_time[1] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					&nbsp;〜&nbsp;
+					<select name="work_end_time_h" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 23; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $work_end_time[0] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>:
+					<select name="work_end_time_m" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> -- </option>
+						<?php for ($i = 0; $i <= 59; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $work_end_time[1] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+				</dd>
+
+				<dt>休憩時間１</dt>
+				<dd>
+					<?php
+						$break_start_time[0] = substr($this->data["break_start_time"], 0, 2);
+						$break_start_time[1] = substr($this->data["break_start_time"], -2, 2);
+						$break_end_time[0] = substr($this->data["break_end_time"], 0, 2);
+						$break_end_time[1] = substr($this->data["break_end_time"], -2, 2);
+					?>
+
+					<p class="error_text" id="start_date_msgbox"></p>
+					<select name="break_start_time_h" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 23; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if ($i . "" == $break_start_time[0] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					:
+					<select name="break_start_time_m" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 59; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $break_start_time[1] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					&nbsp;〜&nbsp;
+					<select name="break_end_time_h" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 23; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $break_end_time[0] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					:
+					<select name="break_end_time_m" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> -- </option>
+						<?php for ($i = 0; $i <= 59; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $break_end_time[1] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+				</dd>
+
+				<dt>休憩時間２</dt>
+				<dd>
+					<?php
+						$break_start_time[0] = substr($this->data["break_start_time_2"], 0, 2);
+						$break_start_time[1] = substr($this->data["break_start_time_2"], -2, 2);
+						$break_end_time[0] = substr($this->data["break_end_time_2"], 0, 2);
+						$break_end_time[1] = substr($this->data["break_end_time_2"], -2, 2);
+					?>
+
+					<p class="error_text" id="start_date_msgbox"></p>
+					<select name="break_start_time_2_h" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 23; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if ($i . "" == $break_start_time[0] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					:
+					<select name="break_start_time_2_m" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 59; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $break_start_time[1] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					&nbsp;〜&nbsp;
+					<select name="break_end_time_2_h" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 23; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $break_end_time[0] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					:
+					<select name="break_end_time_2_m" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> -- </option>
+						<?php for ($i = 0; $i <= 59; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $break_end_time[1] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+				</dd>
+
+				<dt>休憩時間３</dt>
+				<dd>
+					<?php
+						$break_start_time[0] = substr($this->data["break_start_time_3"], 0, 2);
+						$break_start_time[1] = substr($this->data["break_start_time_3"], -2, 2);
+						$break_end_time[0] = substr($this->data["break_end_time_3"], 0, 2);
+						$break_end_time[1] = substr($this->data["break_end_time_3"], -2, 2);
+					?>
+
+					<p class="error_text" id="start_date_msgbox"></p>
+					<select name="break_start_time_3_h" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 23; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if ($i . "" == $break_start_time[0] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					:
+					<select name="break_start_time_3_m" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 59; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $break_start_time[1] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					&nbsp;〜&nbsp;
+					<select name="break_end_time_3_h" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 23; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $break_end_time[0] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					:
+					<select name="break_end_time_3_m" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> -- </option>
+						<?php for ($i = 0; $i <= 59; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $break_end_time[1] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+				</dd>
+
+				<dt>休憩時間４</dt>
+				<dd>
+					<?php
+						$break_start_time[0] = substr($this->data["break_start_time_4"], 0, 2);
+						$break_start_time[1] = substr($this->data["break_start_time_4"], -2, 2);
+						$break_end_time[0] = substr($this->data["break_end_time_4"], 0, 2);
+						$break_end_time[1] = substr($this->data["break_end_time_4"], -2, 2);
+					?>
+
+					<p class="error_text" id="start_date_msgbox"></p>
+					<select name="break_start_time_4_h" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 23; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if ($i . "" == $break_start_time[0] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					:
+					<select name="break_start_time_4_m" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 59; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $break_start_time[1] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					&nbsp;〜&nbsp;
+					<select name="break_end_time_4_h" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> ---- </option>
+						<?php for ($i = 0; $i <= 23; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $break_end_time[0] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+					:
+					<select name="break_end_time_4_m" class="form-control form-control-sm" style="width: 60px; text-align: right;">
+						<option value=""> -- </option>
+						<?php for ($i = 0; $i <= 59; $i++): ?>
+							<option style="text-align: right;" value="<?php echo substr("0" . $i, -2, 2); ?>" <?php if (($i . "") == $break_end_time[1] . "") { echo "selected='selected'"; }?>><?php echo ($i); ?></option>
+						<?php endfor; ?>
+					</select>
+				</dd>
+
+				<dt>基準時間</dt>
+				<dd>
+					<p class="error_text" id="address_1_msgbox"></p>
+					<input type="text" class="form-control form-control-sm" id="work_min_time" name="work_min_time" value="<?php echo $this->data["work_min_time"]?>" placeholder="140" style="width: 60px;"/>&nbsp;時間
+				</dd>
+
+				<dt>精算時間単位</dt>
+				<dd>
+					<p class="error_text" id="address_1_msgbox"></p>
+					<select name="work_pay_unit" class="form-control form-control-sm" style="width: 60px;">
+						<option value="">---</option>
+						<option value="1">1</option>
+						<option value="5">5</option>
+						<option value="10">10</option>
+						<option value="15">15</option>
+						<option value="30">30</option>
+						<option value="60">60</option>
+					</select>&nbsp;分
+				</dd>
+			</dl>
+		</div>
+	</div>
+
+	<div class="card emegra">
+		<div class="card-header">取引先情報</div>
+
+		<div class="card-body">
+			<dl class="emegra">
+				<dt>顧客会社</dt>
+				<dd>
+					<p class="error_text" id="company_name_msgbox"></p>
+					<input type="text" class="form-control form-control-sm" id="company_name" name="company_name" value="<?php echo $this->data["company_name"]?>" placeholder=""/>
+				</dd>
+				
+				<dt>取引会社</dt>
+				<dd>
+					<p class="error_text" id="client_code_msgbox"></p>
+					<input type="text" class="form-control form-control-sm" id="client_code" name="client_code" value="<?php echo $this->data["client_code"]?>" placeholder=""/>
+				</dd>
+				
+				<dt>取引先担当者</dt>
+				<dd>
+					<p class="error_text" id="client_person_msgbox"></p>
+					<input type="text" class="form-control form-control-sm" id="client_person" name="client_person" value="<?php echo $this->data["client_person"]?>" placeholder=""/>
+				</dd>
+				
+				<dt>取引先担当者メール</dt>
+				<dd>
+					<?php $client_email = explode("@", $this->data["client_email"]); ?>
+					<p class="error_text" id="client_email_msgbox"></p>
+					<input type="text" class="form-control form-control-sm" id="client_email_m" name="client_email_m" value="<?php echo $client_email[0]; ?>" placeholder="abc" style="width: 300px;"/>@
+					<input type="text" class="form-control form-control-sm" id="client_email_d" name="client_email_d" value="<?php echo $client_email[1]; ?>" placeholder="def.com" style="width: 200px;"/>
+				</dd>
+				
+				<dt>取引先担当者連絡先</dt>
+				<dd>
+					<p class="error_text" id="client_tel_msgbox"></p>
+					<input type="text" class="form-control form-control-sm" id="client_tel" name="client_tel" value="<?php echo $this->data["client_tel"]; ?>" placeholder="000-0000-0000"/>
+				</dd>
+			</dl>
+		</div>
+	</div>
+
+
+	<div class="card emegra">
+		<div class="card-header">スキル情報</div>
+
+		<div class="card-body">
+			<select class="form-control" id="skilltype" onchange="cng_skills(this.value);" style="display: inline-block; width: 200px;">
+				<option value="1">業務スキル</option>
+				<option value="2">プログラムスキル</option>
+				<option value="3">ﾐﾄﾞﾙｳｪｱ･ﾂｰﾙスキル</option>
+				<option value="4">ＯＳスキル</option>
+				<option value="5">ＤＢスキル</option>
+			</select>
+			
+			<div class="row" style="border-bottom: 0;">
+				<div class="col-sm-3">
+					<select id="skills_box" class="form-control" style="width: 100%; height: 150px;" multiple>
+						<?php foreach ($this->memberList as $m):
+							$exists_employee = false;
+
+							foreach ($this->d["notice_connect_user"] as $u) {
+								if ($u["employee_idx"] == $m["employee_idx"]) { $exists_employee = true; }
+							}
+							
+							if ($exists_employee == false): ?>
+								<option value="<?php echo $m["employee_idx"]; ?>"><?php echo $m["employee_name_kanji_1"]; ?> <?php echo $m["employee_name_kanji_2"]; ?> (<?php echo $m["employee_name_kana_1"]; ?> <?php echo $m["employee_name_kana_2"]; ?>)</option>
+							<?php endif;
+						endforeach; ?>
+					</select>
+				</div>
+				
+				<div class="col-sm-1 text-center" style="border: 0; padding: 0; margin: 0; padding-top: 70px; text-align: center;">
+					<button class="btn btn-warning" st onclick="selectSkill(); return false;"><svg class="bi bi-caret-right" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 12.796L11.481 8 6 3.204v9.592zm.659.753l5.48-4.796a1 1 0 000-1.506L6.66 2.451C6.011 1.885 5 2.345 5 3.204v9.592a1 1 0 001.659.753z" clip-rule="evenodd"/></svg></button>
+				</div>
+				
+				<div class="col-sm-8">
+					<div style="border: 1px solid #aaaaaa; height: 150px; border-radius: 5px; padding: 10px;" id="skill_selected"></div>
+				</div>
+			</div>
+		</div>
+		
+		<p class="clearfix" style="height: 15px;"></p>
+	</div>
+<!-- ここまで -->
 
 <script type='text/javascript'>
 function cng_skills(val){
@@ -684,4 +1140,12 @@ cng_skills(1);
 </p>
 </form>
 
+<!-- 不必要なものを削除
+	作成：林
+	削除：朴夏成
+	削除日：2024/02/15
+-->
+
+<!-- 削除前： <?php /* ?>
 <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
+<?php */ ?> -->
