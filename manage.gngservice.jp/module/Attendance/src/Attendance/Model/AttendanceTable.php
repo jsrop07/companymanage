@@ -78,6 +78,160 @@ class AttendanceTable {
     }
 
 
+    public function setCustomerProjectInfo($p){
+        $pwd=hash('sha256',$p['password'].'%gNgS!!%');
+        $p['user_id']=str_replace("%40","@",$p['user_id']);
+
+        $qry=$this->sql->select("employee_info_1")->where("company_mail='".urldecode($p['user_id'])."'");
+        $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array(),"INNER");
+        $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."')");
+
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($res){
+
+            $qry=$this->sql->select("project_info")->where(array(
+                "(project_no='".$p['com_id']."' or project_code='".$p['com_id']."')",
+            ));
+            $chk1 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $qry=$this->sql->select("project_history")->where(array(
+                "project_no"=>$chk1['project_no'],
+                "start_date"=>$p['start_date'],
+                "end_date"=>$p['end_date'],
+            ));
+            $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($chk['employee_idx']==''){
+                $ret=false;
+                $ret['status']='FAIL';
+                $ret['errorcode']="NOT_EXISTS_PROJECT";
+
+            }else{
+
+
+                $qry=$this->sql->select("user_project_custom_info")->where(array(
+                    "employee_idx"=>$res['employee_idx'],
+                    "com_id"=>$p['com_id'],
+                    "start_date"=>$p['start_date'],
+                    "end_date"=>$p['end_date'],
+                ));
+                $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                if($chk['employee_idx']!=''){
+                    $qry = $this->sql->update("user_project_custom_info")->set(array(
+                        "work_start_time"=>$p['work_start_time'],
+                        "work_end_time"=>$p['work_end_time'],
+                        "break_start_time"=>$p['break_start_time'],
+                        "break_end_time"=>$p['break_end_time'],
+                        "break_start_time_2"=>$p['break_start_time_2'],
+                        "break_end_time_2"=>$p['break_end_time_2'],
+                        "break_start_time_3"=>$p['break_start_time_3'],
+                        "break_end_time_3"=>$p['break_end_time_3'],
+                        "break_start_time_4"=>$p['break_start_time_4'],
+                        "break_end_time_4"=>$p['break_end_time_4'],
+                        "flex_time"=>$p['flex_time'],
+                        "telework"=>$p['telework'],
+                        "wdate"=>date("Y-m-d H:i:s"),
+                    ))->where(array(
+                        "employee_idx"=>$res['employee_idx'],
+                        "com_id"=>$p['com_id'],
+                        "start_date"=>$p['start_date'],
+                        "end_date"=>$p['end_date'],
+                    ));
+                    $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                }else{
+                    $qry = $this->sql->insert("user_project_custom_info")->values(array(
+                        "employee_idx"=>$res['employee_idx'],
+                        "com_id"=>$p['com_id'],
+                        "start_date"=>$p['start_date'],
+                        "end_date"=>$p['end_date'],
+                        "work_start_time"=>$p['work_start_time'],
+                        "work_end_time"=>$p['work_end_time'],
+                        "break_start_time"=>$p['break_start_time'],
+                        "break_end_time"=>$p['break_end_time'],
+                        "break_start_time_2"=>$p['break_start_time_2'],
+                        "break_end_time_2"=>$p['break_end_time_2'],
+                        "break_start_time_3"=>$p['break_start_time_3'],
+                        "break_end_time_3"=>$p['break_end_time_3'],
+                        "break_start_time_4"=>$p['break_start_time_4'],
+                        "break_end_time_4"=>$p['break_end_time_4'],
+                        "flex_time"=>$p['flex_time'],
+                        "telework"=>$p['telework'],
+                        "wdate"=>date("Y-m-d H:i:s"),
+                    ));
+                    $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                }
+
+                $qry=$this->sql->select("user_project_custom_info")->where(array(
+                    "employee_idx"=>$res['employee_idx'],
+                    "com_id"=>$p['com_id'],
+                    "start_date"=>$p['start_date'],
+                    "end_date"=>$p['end_date'],
+                ));
+                $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+                $ret['status']='OK';
+                $ret['data']=$chk;
+            }
+        }else{
+            $ret=false;
+            $ret['status']='FAIL';
+            $ret['errorcode']="AUTHENTICATION_ERROR";
+
+        }
+        return $ret;
+    }
+
+
+
+    public function getCustomerProjectInfo($p){
+        $pwd=hash('sha256',$p['password'].'%gNgS!!%');
+        $p['user_id']=str_replace("%40","@",$p['user_id']);
+
+        $qry=$this->sql->select("employee_info_1")->where("company_mail='".urldecode($p['user_id'])."'");
+        $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array(),"INNER");
+        $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."')");
+
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($res){
+
+            $qry=$this->sql->select("project_info")->where(array(
+                "(project_no='".$p['com_id']."' or project_code='".$p['com_id']."')",
+            ));
+            $chk1 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $qry=$this->sql->select("project_history")->where(array(
+                "project_no"=>$chk1['project_no'],
+                "start_date"=>$p['start_date'],
+                "end_date"=>$p['end_date'],
+            ));
+            $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($chk['employee_idx']==''){
+                $ret=false;
+                $ret['status']='FAIL';
+                $ret['errorcode']="NOT_EXISTS_PROJECT";
+
+            }else{
+
+                $qry=$this->sql->select("user_project_custom_info")->where(array(
+                    "employee_idx"=>$res['employee_idx'],
+                    "com_id"=>$p['com_id'],
+                    "start_date"=>$p['start_date'],
+                    "end_date"=>$p['end_date'],
+                ));
+                $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                if($chk['employee_idx']!=''){
+                    $ret['status']='OK';
+                    $ret['data']=$chk;
+                }else{
+                    $ret['status']='FAIL';
+                    $ret['errorcode']="NOT_CUSTOM_DATA";
+                }
+            }
+        }else{
+            $ret=false;
+            $ret['status']='FAIL';
+            $ret['errorcode']="AUTHENTICATION_ERROR";
+
+        }
+        return $ret;
+    }
 
     public function saveApplicationChange($params){
         $qry=$this->sql->select("application_data")->where(array("idx"=>$params['idx']));

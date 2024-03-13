@@ -579,6 +579,99 @@ delete from commute_holiday where project_no is null;
 		switch($p['action']){
 
 
+
+            case "setcustomprojectinfo":
+                if($p['user_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO user_id';
+                    return $vm;
+                }
+                if($p['password']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO password';
+                    return $vm;
+                }
+                if($p['com_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO com_id';
+                    return $vm;
+                }
+                if($p['start_date']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO start_date';
+                    return $vm;
+                }
+                if($p['end_date']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO end_date';
+                    return $vm;
+                }
+                if($p['work_start_time']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO work_start_time';
+                    return $vm;
+                }
+                if($p['work_end_time']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO work_end_time';
+                    return $vm;
+                }
+                if($p['break_start_time']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO break_start_time';
+                    return $vm;
+                }
+                if($p['break_end_time']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO break_end_time';
+                    return $vm;
+                }
+                $res=$tbl->setCustomerProjectInfo($p);
+                $vm->result=$res['status'];
+                if($res['status']=='FAIL'){
+                    $vm->error_reason=$res['errorcode'];
+                }else{
+                    $vm->data=$res['data'];
+                }
+                break;
+
+            case "getcustomprojectinfo":
+                if($p['user_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO user_id';
+                    return $vm;
+                }
+                if($p['password']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO password';
+                    return $vm;
+                }
+                if($p['com_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO com_id';
+                    return $vm;
+                }
+                if($p['start_date']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO start_date';
+                    return $vm;
+                }
+                if($p['end_date']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO end_date';
+                    return $vm;
+                }
+                $res=$tbl->getCustomerProjectInfo($p);
+                $vm->result=$res['status'];
+                if($res['status']=='FAIL'){
+                    $vm->error_reason=$res['errorcode'];
+                }else{
+                    $vm->data=$res['data'];
+                }
+                break;
+
+
+
             case "getapplicationhistory":
                 //権限確認
                 $this->chkOperationTeam();

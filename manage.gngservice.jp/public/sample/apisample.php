@@ -926,6 +926,94 @@ if(isset($_SESSION['developer'])){
 <div class='topbox'>
 	<h1>勤怠 <button class='pmbutton' onclick='opencloser(this);'>開ける</button></h1>
 
+
+	<div class='flo'>
+		<div class='inner' style='height:350px;'>
+			<h2><small>/attendance/api [setcustomprojectinfo]</small></h2>
+			<iframe name='setcustomprojectinfo' id='setcustomprojectinfo' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/attendance/api' target='setcustomprojectinfo'>
+				action : <select name='action'>
+							<option value='setcustomprojectinfo'>setcustomprojectinfo</option>
+						</select>
+				<br/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
+				password :  <input type='password' name='password' value='' placeholder='パスワード'/>
+				com_id :  <input type='text' name='com_id' value='000162' placeholder='000162'/>
+				start_date :  <input type='text' name='start_date' value='20140301' placeholder='20140301'/>
+				end_date :  <input type='text' name='end_date' value='20370101' placeholder='20370101'/>
+				work_start_time :  <input type='text' name='work_start_time' value='0930' placeholder='0930'/>
+				work_end_time :  <input type='text' name='work_end_time' value='1830' placeholder='1830'/>
+				break_start_time :  <input type='text' name='break_start_time' value='1300' placeholder='1300'/>
+				break_end_time :  <input type='text' name='break_end_time' value='1400' placeholder='1400' />
+				break_start_time_2 :  <input type='text' name='break_start_time_2' value=''/>
+				break_end_time_2 :  <input type='text' name='break_end_time_2' value=''/>
+				break_start_time_3 :  <input type='text' name='break_start_time_3' value=''/>
+				break_end_time_3 :  <input type='text' name='break_end_time_3' value=''/>
+				break_start_time_4 :  <input type='text' name='break_start_time_4' value=''/>
+				break_end_time_4 :  <input type='text' name='break_end_time_4' value=''/><br/>
+				flex_time : <select name='flex_time'>
+							<option value='y'>y : FLEXする</option>
+							<option value='n'>n : しない</option>
+						</select>
+				telework : <select name='telework'>
+							<option value='y'>y : テレワーク</option>
+							<option value='n'>n : しない</option>
+						</select>
+
+
+				<br/>
+				<input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+
+	<div class='flo'>
+		<div class='inner' style='height:350px;'>
+			<h2><small>/attendance/api [getcustomprojectinfo]</small></h2>
+			<iframe name='getcustomprojectinfo' id='getcustomprojectinfo' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/attendance/api' target='getcustomprojectinfo'>
+				action : <select name='action'>
+							<option value='getcustomprojectinfo'>getcustomprojectinfo</option>
+						</select>
+				<br/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
+				password :  <input type='password' name='password' value='' placeholder='パスワード'/>
+				com_id :  <input type='text' name='com_id' value=''/>
+				start_date :  <input type='text' name='start_date' value='20140301' placeholder='20140301'/>
+				end_date :  <input type='text' name='end_date' value='20370101' placeholder='20370101'/>
+
+				<br/><input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+
+
+
+	<div class='flo'>
+		<div class='inner' style='height:350px;'>
+			<h2><small>/attendance/api [loadWorkRecord]</small></h2>
+			<iframe name='loadWorkRecord' id='loadWorkRecord' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/attendance/api' target='loadWorkRecord'>
+				action : <select name='action'>
+							<option value='loadWorkRecord'>loadWorkRecord</option>
+						</select>
+				<br/>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp'/>
+				com_id :  <input type='text' name='com_id' value='0'/><br/>
+				year :  <input type='text' name='year' value='' placeholder='2020'/>
+				month :  <input type='text' name='month' value='' placeholder='01'/>
+				<br/><span style='color:red;font-size:12px;'>変更点： user_idはメールアドレスそのまま（.を_に変更しない。）
+				<input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+
 	<div class='flo'>
 		<div class='inner' style='height:350px;'>
 			<h2><small>/attendance/api [loadWorkRecord]</small></h2>
