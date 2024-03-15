@@ -1055,19 +1055,28 @@ class AttendanceTable {
                 "holiday_night_overtime_mins"=>$j['holiday_night_overtime_mins'],
             );
 
-            if($chk['idx']!=''){
-                $qry = $this->sql->update("commute_work_record_2024")->set($data)->where(array(
-                "employee_idx"=>$employee_idx,
-                "project_no"=>$pj_no,
-                "date"=>$j['date']
+            if($j['delete']=='0'){
+                if($chk['idx']!=''){
+                    $qry = $this->sql->update("commute_work_record_2024")->set($data)->where(array(
+                    "employee_idx"=>$employee_idx,
+                    "project_no"=>$pj_no,
+                    "date"=>$j['date']
+                    ));
+                    $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }else{
+                    $data['employee_idx']=$employee_idx;
+                    $data['project_no']=$pj_no;
+                    $data['date']=$j['date'];
+                    $qry = $this->sql->insert("commute_work_record_2024")->values($data);
+                    $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+            }else if($j['delete']=='1'){
+                $qry = $this->sql->delete("commute_work_record_2024")->where(array(
+                    "employee_idx"=>$employee_idx,
+                    "project_no"=>$pj_no,
+                    "date"=>$j['date']
                 ));
-                $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
-            }else{
-                $data['employee_idx']=$employee_idx;
-                $data['project_no']=$pj_no;
-                $data['date']=$j['date'];
-                $qry = $this->sql->insert("commute_work_record_2024")->values($data);
-                $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+                $res = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             }
 
             if($res){
