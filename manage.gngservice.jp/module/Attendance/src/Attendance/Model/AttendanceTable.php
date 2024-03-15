@@ -928,7 +928,8 @@ class AttendanceTable {
     public function getConsentEditable($p){
         $employee_idx=$this->getuserid($p['user_id']);
         /* 2023-04-24 現場ごとの報告を削除するため com_id を削除 */
-        $qry=$this->sql->select("consent_info")->where("consent_id='".$employee_idx."' and consent_type='01' and inside_column1='".$p['year'].substr("0".$p['month'],-2,2)."'")->order("consent_idx desc")->limit(1);
+        /* 2024-03-15 新規勤怠報告(11)を追加 */
+        $qry=$this->sql->select("consent_info")->where("consent_id='".$employee_idx."' and (consent_type='01' or consent_type='11') and inside_column1='".$p['year'].substr("0".$p['month'],-2,2)."'")->order("consent_idx desc")->limit(1);
         /* 修正前 */
         /* $qry=$this->sql->select("consent_info")->where("consent_id='".$employee_idx."' and consent_type='01' and inside_column1='".$p['year'].substr("0".$p['month'],-2,2)."' and inside_column2='".$p['com_id']."'")->order("consent_idx desc")->limit(1); */
         $chks=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
@@ -1022,7 +1023,6 @@ class AttendanceTable {
     public function editWorkRecord2024($p){
         $employee_idx=$this->getuserid($p['user_id']);
         $p['json']=str_replace("\n","",str_replace("\r","",($p['json'])));
-        print_r($p['json']);
         $jdata = (array) json_decode($p['json']);
         $ret = [];
         foreach($jdata as $jrow){

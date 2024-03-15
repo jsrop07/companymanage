@@ -932,6 +932,27 @@ class ServiceController extends AbstractActionController
 	                //     $vm->resultcode='NOT inside_column5 (TYPE:base64_encoded image)';
 	                //     return $vm;
                 	// }
+                }else if($p['consent_type']=='11'){
+                	if($p['inside_column1']==''){
+	                    $vm->result='error';
+	                    $vm->resultcode='NOT inside_column1 (TYPE:YYYYMM)';
+	                    return $vm;
+                	}
+                	if($p['inside_column2']==''){
+	                    $vm->result='error';
+	                    $vm->resultcode='NOT inside_column2 (TYPE:000162)';
+	                    return $vm;
+                	}
+                	if($p['inside_column4']==''){
+	                    $vm->result='error';
+	                    $vm->resultcode='NOT inside_column4 (TYPE:text)';
+	                    return $vm;
+                	}
+                	if($p['inside_column5']==''){
+	                    $vm->result='error';
+	                    $vm->resultcode='NOT inside_column5 (TYPE:json type all workrecord)';
+	                    return $vm;
+                	}
                 }
 
                 $res=$tbl->registerConsentInfo($p);
@@ -943,7 +964,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['mid_consenter']['token'];
 
 							switch($res['data']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -952,7 +973,7 @@ class ServiceController extends AbstractActionController
 		                	$params['title']=$title_head."申請が変更されました。";
 
 		                	switch($res['data']['consent_type']){
-		                		case "01":$params['body']="【勤怠情報】".substr($res['data']['inside_column1'],0,4)."年".intval(substr($res['data']['inside_column1'],4,2))."月　申請者：".$res['mid_consenter']['consenter']."様";break;
+		                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['data']['inside_column1'],0,4)."年".intval(substr($res['data']['inside_column1'],4,2))."月　申請者：".$res['mid_consenter']['consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
 		                				if($h['holiday_code']==$res['data']['inside_column3']){
@@ -973,7 +994,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['mid_consenter']['token'];
 
 							switch($res['data']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -982,7 +1003,7 @@ class ServiceController extends AbstractActionController
 		                	$params['title']=$title_head."申請が取消されました。";
 
 		                	switch($res['data']['consent_type']){
-		                		case "01":
+		                		case "01":case "11":
 		                			$params['body']="【勤怠情報】".substr($res['data']['inside_column1'],0,4)."年".intval(substr($res['data']['inside_column1'],4,2))."月　申請者：".$res['mid_consenter']['consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
@@ -1002,7 +1023,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['last_consenter']['token'];
 
 							switch($res['data']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -1011,7 +1032,7 @@ class ServiceController extends AbstractActionController
 		                	$params['title']=$title_head."申請が取消されました。";
 
 		                	switch($res['data']['consent_type']){
-		                		case "01":$params['body']="【勤怠情報】".substr($res['data']['inside_column1'],0,4)."年".intval(substr($res['data']['inside_column1'],4,2))."月　申請者：".$res['mid_consenter']['consenter']."様";break;
+		                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['data']['inside_column1'],0,4)."年".intval(substr($res['data']['inside_column1'],4,2))."月　申請者：".$res['mid_consenter']['consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
 		                				if($h['holiday_code']==$res['data']['inside_column3']){
@@ -1033,7 +1054,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['mid_consenter']['token'];
 
 							switch($res['data']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -1042,7 +1063,8 @@ class ServiceController extends AbstractActionController
 		                	$params['title']=$title_head."承認依頼が届きました。";
 
 		                	switch($res['data']['consent_type']){
-		                		case "01":$params['body']="【勤怠情報】".substr($res['data']['inside_column1'],0,4)."年".intval(substr($res['data']['inside_column1'],4,2))."月　申請者：".$res['mid_consenter']['consenter']."様";break;
+		                		case "01":case "11":
+		                			$params['body']="【勤怠情報】".substr($res['data']['inside_column1'],0,4)."年".intval(substr($res['data']['inside_column1'],4,2))."月　申請者：".$res['mid_consenter']['consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
 		                				if($h['holiday_code']==$res['data']['inside_column3']){
@@ -1095,7 +1117,7 @@ class ServiceController extends AbstractActionController
 	                	$params['token']=$res['inserter']['token'];
 
 						switch($res['contents']['consent_type']){
-							case"01":$title_head="勤怠報告";break;
+							case"01":case"11":$title_head="勤怠報告";break;
 							case"02":$title_head="休暇";break;
 							case"03":$title_head="休職・退職";break;
 							case"04":$title_head="図書購入";break;
@@ -1104,7 +1126,8 @@ class ServiceController extends AbstractActionController
 	                	$params['title']=$title_head."代理承認依頼が届きました。";
 
 	                	switch($res['contents']['consent_type']){
-	                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['inserter']['consenter']."様 中間承認者：".$res['inserter']['mid_consenter']."様";break;
+	                		case "01":case "11":
+	                			$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['inserter']['consenter']."様 中間承認者：".$res['inserter']['mid_consenter']."様";break;
 	                		case "02":
 	                			$htype=''; foreach($holiday_type as $h){
 	                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1169,7 +1192,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['inserter']['token'];
 
 							switch($res['contents']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -1178,7 +1201,7 @@ class ServiceController extends AbstractActionController
 		                	$params['title']=$title_head."最終承認待ちの状態です。";
 
 		                	switch($res['contents']['consent_type']){
-		                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+		                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
 		                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1198,7 +1221,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['last_consenter']['token'];
 
 							switch($res['contents']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -1207,7 +1230,7 @@ class ServiceController extends AbstractActionController
 		                	$params['title']=$title_head."承認依頼が届きました。";
 
 		                	switch($res['contents']['consent_type']){
-		                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['last_consenter']['consenter']."様 中間承認者：".$res['last_consenter']['mid_consenter']."様";break;
+		                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['last_consenter']['consenter']."様 中間承認者：".$res['last_consenter']['mid_consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
 		                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1238,7 +1261,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['inserter']['token'];
 
 							switch($res['contents']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -1248,7 +1271,7 @@ class ServiceController extends AbstractActionController
 
 	                /*Debug*/if($dbg==true){echo "2<br/>";}
 		                	switch($res['contents']['consent_type']){
-		                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様";break;
+		                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
 		                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1281,7 +1304,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['inserter']['token'];
 
 							switch($res['contents']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -1290,7 +1313,7 @@ class ServiceController extends AbstractActionController
 		                	$params['title']=$title_head."申請が承認されました。";
 
 		                	switch($res['contents']['consent_type']){
-		                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+		                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
 		                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1309,7 +1332,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['mid_consenter']['token'];
 
 							switch($res['contents']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -1318,7 +1341,7 @@ class ServiceController extends AbstractActionController
 		                	$params['title']=$title_head."申請が承認されました。";
 
 		                	switch($res['contents']['consent_type']){
-		                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様 中間承認者：".$res['mid_consenter']['mid_consenter']."様";break;
+		                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様 中間承認者：".$res['mid_consenter']['mid_consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
 		                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1347,7 +1370,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['inserter']['token'];
 
 							switch($res['contents']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -1356,7 +1379,7 @@ class ServiceController extends AbstractActionController
 		                	$params['title']=$title_head."申請が却下されました。";
 
 		                	switch($res['contents']['consent_type']){
-		                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+		                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
 		                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1375,7 +1398,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['mid_consenter']['token'];
 
 							switch($res['contents']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -1384,7 +1407,7 @@ class ServiceController extends AbstractActionController
 		                	$params['title']=$title_head."申請が却下されました。";
 
 		                	switch($res['contents']['consent_type']){
-		                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様 中間承認者：".$res['mid_consenter']['mid_consenter']."様";break;
+		                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様 中間承認者：".$res['mid_consenter']['mid_consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
 		                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1413,7 +1436,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['inserter']['token'];
 
 							switch($res['contents']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -1422,7 +1445,7 @@ class ServiceController extends AbstractActionController
 		                	$params['title']=$title_head."承認が取消されました。";
 
 		                	switch($res['contents']['consent_type']){
-		                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+		                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
 		                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1441,7 +1464,7 @@ class ServiceController extends AbstractActionController
 		                	$params['token']=$res['mid_consenter']['token'];
 
 							switch($res['contents']['consent_type']){
-								case"01":$title_head="勤怠報告";break;
+								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
 								case"03":$title_head="休職・退職";break;
 								case"04":$title_head="図書購入";break;
@@ -1450,7 +1473,7 @@ class ServiceController extends AbstractActionController
 		                	$params['title']=$title_head."承認が取消されました。";
 
 		                	switch($res['contents']['consent_type']){
-		                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様 中間承認者：".$res['mid_consenter']['mid_consenter']."様";break;
+		                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様 中間承認者：".$res['mid_consenter']['mid_consenter']."様";break;
 		                		case "02":
 		                			$htype=''; foreach($holiday_type as $h){
 		                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1492,7 +1515,7 @@ class ServiceController extends AbstractActionController
 	                	$params['token']=$res['inserter']['token'];
 
 						switch($res['contents']['consent_type']){
-							case"01":$title_head="勤怠報告";break;
+							case"01":case"11":$title_head="勤怠報告";break;
 							case"02":$title_head="休暇";break;
 							case"03":$title_head="休職・退職";break;
 							case"04":$title_head="図書購入";break;
@@ -1501,7 +1524,7 @@ class ServiceController extends AbstractActionController
 	                	$params['title']=$title_head."最終承認待ちの状態です。";
 
 	                	switch($res['contents']['consent_type']){
-	                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+	                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
 	                		case "02":
 	                			$htype=''; foreach($holiday_type as $h){
 	                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1521,7 +1544,7 @@ class ServiceController extends AbstractActionController
 	                	$params['token']=$res['last_consenter']['token'];
 
 						switch($res['contents']['consent_type']){
-							case"01":$title_head="勤怠報告";break;
+							case"01":case"11":$title_head="勤怠報告";break;
 							case"02":$title_head="休暇";break;
 							case"03":$title_head="休職・退職";break;
 							case"04":$title_head="図書購入";break;
@@ -1530,7 +1553,7 @@ class ServiceController extends AbstractActionController
 	                	$params['title']=$title_head."承認依頼が届きました。";
 
 	                	switch($res['contents']['consent_type']){
-	                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['last_consenter']['consenter']."様 中間承認者：".$res['last_consenter']['mid_consenter']."様";break;
+	                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['last_consenter']['consenter']."様 中間承認者：".$res['last_consenter']['mid_consenter']."様";break;
 	                		case "02":
 	                			$htype=''; foreach($holiday_type as $h){
 	                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1564,7 +1587,7 @@ class ServiceController extends AbstractActionController
 	                	$params['token']=$res['inserter']['token'];
 
 						switch($res['contents']['consent_type']){
-							case"01":$title_head="勤怠報告";break;
+							case"01":case"11":$title_head="勤怠報告";break;
 							case"02":$title_head="休暇";break;
 							case"03":$title_head="休職・退職";break;
 							case"04":$title_head="図書購入";break;
@@ -1573,7 +1596,7 @@ class ServiceController extends AbstractActionController
 	                	$params['title']=$title_head."申請が却下されました。";
 
 	                	switch($res['contents']['consent_type']){
-	                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様";break;
+	                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様";break;
 	                		case "02":
 	                			$htype=''; foreach($holiday_type as $h){
 	                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1608,7 +1631,7 @@ class ServiceController extends AbstractActionController
 	                	$params['token']=$res['inserter']['token'];
 
 						switch($res['contents']['consent_type']){
-							case"01":$title_head="勤怠報告";break;
+							case"01":case"11":$title_head="勤怠報告";break;
 							case"02":$title_head="休暇";break;
 							case"03":$title_head="休職・退職";break;
 							case"04":$title_head="図書購入";break;
@@ -1617,7 +1640,7 @@ class ServiceController extends AbstractActionController
 	                	$params['title']=$title_head."申請が承認されました。";
 
 	                	switch($res['contents']['consent_type']){
-	                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+	                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
 	                		case "02":
 	                			$htype=''; foreach($holiday_type as $h){
 	                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1636,7 +1659,7 @@ class ServiceController extends AbstractActionController
 	                	$params['token']=$res['mid_consenter']['token'];
 
 						switch($res['contents']['consent_type']){
-							case"01":$title_head="勤怠報告";break;
+							case"01":case"11":$title_head="勤怠報告";break;
 							case"02":$title_head="休暇";break;
 							case"03":$title_head="休職・退職";break;
 							case"04":$title_head="図書購入";break;
@@ -1645,7 +1668,7 @@ class ServiceController extends AbstractActionController
 	                	$params['title']=$title_head."申請が承認されました。";
 
 	                	switch($res['contents']['consent_type']){
-	                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様 中間承認者：".$res['mid_consenter']['mid_consenter']."様";break;
+	                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様 中間承認者：".$res['mid_consenter']['mid_consenter']."様";break;
 	                		case "02":
 	                			$htype=''; foreach($holiday_type as $h){
 	                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1680,7 +1703,7 @@ class ServiceController extends AbstractActionController
 	                	$params['token']=$res['inserter']['token'];
 
 						switch($res['contents']['consent_type']){
-							case"01":$title_head="勤怠報告";break;
+							case"01":case"11":$title_head="勤怠報告";break;
 							case"02":$title_head="休暇";break;
 							case"03":$title_head="休職・退職";break;
 							case"04":$title_head="図書購入";break;
@@ -1689,7 +1712,7 @@ class ServiceController extends AbstractActionController
 	                	$params['title']=$title_head."申請が却下されました。";
 
 	                	switch($res['contents']['consent_type']){
-	                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+	                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
 	                		case "02":
 	                			$htype=''; foreach($holiday_type as $h){
 	                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1708,7 +1731,7 @@ class ServiceController extends AbstractActionController
 	                	$params['token']=$res['mid_consenter']['token'];
 
 						switch($res['contents']['consent_type']){
-							case"01":$title_head="勤怠報告";break;
+							case"01":case"11":$title_head="勤怠報告";break;
 							case"02":$title_head="休暇";break;
 							case"03":$title_head="休職・退職";break;
 							case"04":$title_head="図書購入";break;
@@ -1717,7 +1740,7 @@ class ServiceController extends AbstractActionController
 	                	$params['title']=$title_head."申請が却下されました。";
 
 	                	switch($res['contents']['consent_type']){
-	                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様 中間承認者：".$res['mid_consenter']['mid_consenter']."様";break;
+	                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様 中間承認者：".$res['mid_consenter']['mid_consenter']."様";break;
 	                		case "02":
 	                			$htype=''; foreach($holiday_type as $h){
 	                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1752,7 +1775,7 @@ class ServiceController extends AbstractActionController
 	                	$params['token']=$res['inserter']['token'];
 
 						switch($res['contents']['consent_type']){
-							case"01":$title_head="勤怠報告";break;
+							case"01":case"11":$title_head="勤怠報告";break;
 							case"02":$title_head="休暇";break;
 							case"03":$title_head="休職・退職";break;
 							case"04":$title_head="図書購入";break;
@@ -1761,7 +1784,7 @@ class ServiceController extends AbstractActionController
 	                	$params['title']=$title_head."承認が取消されました。";
 
 	                	switch($res['contents']['consent_type']){
-	                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+	                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
 	                		case "02":
 	                			$htype=''; foreach($holiday_type as $h){
 	                				if($h['holiday_code']==$res['contents']['inside_column3']){
@@ -1780,7 +1803,7 @@ class ServiceController extends AbstractActionController
 	                	$params['token']=$res['mid_consenter']['token'];
 
 						switch($res['contents']['consent_type']){
-							case"01":$title_head="勤怠報告";break;
+							case"01":case"11":$title_head="勤怠報告";break;
 							case"02":$title_head="休暇";break;
 							case"03":$title_head="休職・退職";break;
 							case"04":$title_head="図書購入";break;
@@ -1789,7 +1812,7 @@ class ServiceController extends AbstractActionController
 	                	$params['title']=$title_head."承認が取消されました。";
 
 	                	switch($res['contents']['consent_type']){
-	                		case "01":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様 中間承認者：".$res['mid_consenter']['mid_consenter']."様";break;
+	                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様 中間承認者：".$res['mid_consenter']['mid_consenter']."様";break;
 	                		case "02":
 	                			$htype=''; foreach($holiday_type as $h){
 	                				if($h['holiday_code']==$res['contents']['inside_column3']){
