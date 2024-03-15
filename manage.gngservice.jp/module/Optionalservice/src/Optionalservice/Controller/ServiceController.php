@@ -497,6 +497,22 @@ class ServiceController extends AbstractActionController
 	                //     $vm->resultcode='NOT inside_column5 (TYPE:base64_encoded image)';
 	                //     return $vm;
                 	// }
+                }else if($p['consent_type']=='11'){
+                	if($p['inside_column1']==''){
+	                    $vm->result='error';
+	                    $vm->resultcode='NOT inside_column1 (TYPE:YYYYMMDD)';
+	                    return $vm;
+                	}
+                	if($p['inside_column3']==''){
+	                    $vm->result='error';
+	                    $vm->resultcode='NOT inside_column3 (TYPE:member info text)';
+	                    return $vm;
+                	}
+                	if($p['inside_column5']==''){
+	                    $vm->result='error';
+	                    $vm->resultcode='NOT inside_column5 (TYPE:base64_encoded image)';
+	                    return $vm;
+                	}
                 }
 
                 $res=$tbl->registerConsentInfo($p);

@@ -58,6 +58,7 @@
 						case "03": echo "休職・退職"; break;
 						case "04": echo "図書購入"; break;
 						case "05": echo "社員情報修正"; break;
+						case "11": echo "勤怠報告(".substr($l['inside_column1'],0,4)."年".intval(substr($l['inside_column1'],-2,2))."月)"; break;
 					}?></td>
 					<td class='text-center'><?php echo $l['consent_name'];?></td>
 					<td class='text-center'><?php echo $l['middle_consent_name'];?></td>

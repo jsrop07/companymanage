@@ -2090,8 +2090,10 @@ class CommonTable {
     public function executeConsentResult($r,$execute){
         if($r['consent_idx']!=''){
             switch($r['consent_type']){
-                case "01": //勤怠
+                case "11": //勤怠(2024)
                     if($execute=='execute'){
+                        $jdata = json_decode($r['inside_column5']);
+                        // 여기까지 했다. 20240315
 
                     }else if($execute=='revert'){
 
@@ -2411,7 +2413,7 @@ class CommonTable {
                 $qry->where->equalTo("consent_info.consent_status",$q['type']);
             }
             switch($q['type']){
-                case "6": $qry->where("consent_type='01'");break;
+                case "6": $qry->where("(consent_type='01' or consent_type='11')");break;
                 case "7": $qry->where("consent_type='02'");break;
                 case "8": $qry->where("consent_type='03'");break;
                 case "9": $qry->where("consent_type='04'");break;
