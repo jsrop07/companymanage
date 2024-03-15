@@ -6,8 +6,8 @@ $yobi = array("日","月","火","水","木","金","土");
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
     <li class="breadcrumb-item"><a href='/attendance' onclick='showon();'>勤怠管理</a></li>
-    <li class="breadcrumb-item"><a href='/attendance'>出退勤管理</a></li>
-    <li class="breadcrumb-item"><a href='/attendance/log_daily' onclick='showon();'>出退勤一覧</a></li>
+    <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
+    <li class="breadcrumb-item"><a href='/attendance/log_daily' onclick='showon();'>勤怠一覧</a></li>
     <li class="breadcrumb-item active"><a href='/attendance/log_member?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo $this->dates?>' onclick='showon();'><?php echo $this->attendancelist['worker_name']?></a></li>
   </ol>
 </nav>

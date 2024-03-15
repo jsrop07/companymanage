@@ -995,21 +995,21 @@ class AttendanceTable {
         foreach($res as $r){
             unset($jrow);
             $jrow['com_id'] = $r['project_no'];
-            $jrow['date'] = $r['project_no'];
-            $jrow['start_at'] = $r['project_no'];
-            $jrow['end_at'] = $r['project_no'];
-            $jrow['reason'] = $r['project_no'];
-            $jrow['is_telework'] = $r['project_no'];
-            $jrow['is_late'] = $r['project_no'];
-            $jrow['is_early'] = $r['project_no'];
-            $jrow['work_time_mins'] = $r['project_no'];
-            $jrow['rest_time_mins'] = $r['project_no'];
-            $jrow['in_legal_overtime_mins'] = $r['project_no'];
-            $jrow['out_legal_overtime_mins'] = $r['project_no'];
-            $jrow['night_overtime_mins'] = $r['project_no'];
-            $jrow['holiday_overtime_mins'] = $r['project_no'];
-            $jrow['legal_holiday_overtime_mins'] = $r['project_no'];
-            $jrow['holiday_night_overtime_mins'] = $r['project_no'];
+            $jrow['date'] = $r['date'];
+            $jrow['start_at'] = $r['start_at'];
+            $jrow['end_at'] = $r['end_at'];
+            $jrow['reason'] = $r['reason'];
+            $jrow['is_telework'] = $r['is_telework'];
+            $jrow['is_late'] = $r['is_late'];
+            $jrow['is_early'] = $r['is_early'];
+            $jrow['work_time_mins'] = $r['work_time_mins'];
+            $jrow['rest_time_mins'] = $r['rest_time_mins'];
+            $jrow['in_legal_overtime_mins'] = $r['in_legal_overtime_mins'];
+            $jrow['out_legal_overtime_mins'] = $r['out_legal_overtime_mins'];
+            $jrow['night_overtime_mins'] = $r['night_overtime_mins'];
+            $jrow['holiday_overtime_mins'] = $r['holiday_overtime_mins'];
+            $jrow['legal_holiday_overtime_mins'] = $r['legal_holiday_overtime_mins'];
+            $jrow['holiday_night_overtime_mins'] = $r['holiday_night_overtime_mins'];
 
            $rr[] = $jrow; 
         }
@@ -1021,11 +1021,13 @@ class AttendanceTable {
 
     public function editWorkRecord2024($p){
         $employee_idx=$this->getuserid($p['user_id']);
+        $p['json']=str_replace("\n","",str_replace("\r","",($p['json'])));
+        print_r($p['json']);
         $jdata = (array) json_decode($p['json']);
-
         $ret = [];
         foreach($jdata as $jrow){
             $j = (array) $jrow;
+
             $pj_no=$this->getprojectno($j['com_id'],$employee_idx);
 
             $qry = $this->sql->select("commute_work_record_2024")->where(array(
@@ -2076,6 +2078,51 @@ BS     BE
         return $aar;
     }
 
+
+
+    public function getAttendanceListMember2024($params){
+        $ar=[];
+        $holiday=$this->getHolidayAll($params['dates']);
+        $member_holiday=$this->getMemberHolidayMonth($params);
+
+        $qry = $this->sql->select("commute_work_record_2024")->where(array(
+            "employee_idx"=>$params['employee_idx'],
+            "month"=>str_replace("-","",$params['dates']),
+        ));
+        $qry -> join("project_info","commute_work_record_2024.project_no=project_info.project_no",array("project_name"=>"project_name"),"LEFT");
+        $wdata = $this->sql->prepareStatementForSqlObject($qry)->execute();
+        $aar = [];
+        foreach($wdata as $w){
+            $ar[$w['date']]=$w;
+        }
+
+        // echo "<pre>";
+        $aar = [];
+        for($i=1;$i<=31;$i++){
+            // if(isset($ar[str_replace("-","",$params['dates']."-".substr("0".$i,-2,2))])){
+
+                $aar[$params['dates']."-".substr("0".$i,-2,2)] = $ar[str_replace("-","",$params['dates']."-".substr("0".$i,-2,2))];
+
+                foreach($member_holiday as $h){
+                    if(strtotime($h['start_date'])<=strtotime($params['dates']."-".substr("0".$i,-2,2)) && strtotime($h['end_date'])>=strtotime($params['dates']."-".substr("0".$i,-2,2))){
+                        $aar[$params['dates']."-".substr("0".$i,-2,2)]['holiday']=$h;
+                    }
+                }
+                foreach($holiday as $h){
+                    if(strtotime($h['holiday_date'])==strtotime($params['dates']."-".substr("0".$i,-2,2))){
+                        $aar[$params['dates']."-".substr("0".$i,-2,2)]['govholiday']=$h;
+                    }
+                }
+
+            // }
+        }
+        // print_r($aar);exit;
+        // $aar['daily_list']=$ar;
+
+        return $aar;
+    }
+
+
     public function getHolidayHistory($date,$employee_idx){
         if($date!='' && $employee_idx!=''){
             $qry=$this->sql->select("holiday_history")->where("employee_idx='".$employee_idx."' and left(wdate,10)='".$date."'");
@@ -2184,6 +2231,56 @@ BS     BE
         }
         return $ar;
     }
+
+    public function getAttendanceList2024($params){
+        $dates=str_replace("-","",$params['dates']);
+        $qry=$this->sql->select("commute_work_record_2024")->where("date='".$dates."'")->group("employee_idx");
+        $qry->group("employee_idx");
+        $qry->join("employee_info_1","commute_work_record_2024.employee_idx=employee_info_1.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2"),"INNER");
+        $qry->join("project_info","commute_work_record_2024.project_no=project_info.project_no",array("project_name"=>"project_name"),"INNER");
+
+        if($params['sort']=='name_asc'){
+            $employee_info_1_included=true;
+            $qry->order(new Expression("concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) asc"));
+        }else if($params['sort']=='name_desc'){
+            $employee_info_1_included=true;
+            $qry->order(new Expression("concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) desc"));
+        }else if($params['sort']=='project_asc'){
+            $project_info_included=true;
+            $qry->order(new Expression("concat(project_info.project_name) asc"));
+        }else if($params['sort']=='project_desc'){
+            $project_info_included=true;
+            $qry->order(new Expression("concat(project_info.project_name) desc"));
+        }
+
+        if($params['search_key']!=''){
+            if($employee_info_1_included!=true){
+            }
+            if($project_info_included!=true){
+            }
+            $qry->where("
+                    (concat(employee_info_1.employee_name_kanji_1,employee_info_1.employee_name_kanji_2) like '%".$params['search_key']."%'
+                    or concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) like '%".$params['search_key']."%'
+                    or project_info.project_name like '%".$params['search_key']."%'
+                    )and time is not null
+                ");
+        }
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $ar=[];
+        foreach($res as $r){
+            $ar[]=$r;
+        }
+       // echo "<pre>";print_r($ar);exit;
+        if($params['sort']=='worktime_asc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_ASC);
+        }else if($params['sort']=='worktime_desc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_DESC);
+        }
+        return $ar;
+    }
+
 
 
     public function sortArrayByKey( $array, $sortKey, $sortType = SORT_ASC ) {

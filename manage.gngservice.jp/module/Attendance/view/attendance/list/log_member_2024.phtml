@@ -1,0 +1,375 @@
+<?php
+$yobi = array("日","月","火","水","木","金","土");
+?>
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item"><a href='/attendance' onclick='showon();'>勤怠管理</a></li>
+    <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
+    <li class="breadcrumb-item"><a href='/attendance/log_daily' onclick='showon();'>勤怠一覧</a></li>
+    <li class="breadcrumb-item active"><a href='/attendance/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo $this->dates?>' onclick='showon();'><?php echo $this->employeeinfo['data1']['employee_name_kanji_1']." ".$this->employeeinfo['data1']['employee_name_kanji_2']?></a></li>
+  </ol>
+</nav>
+<!-- <div style="margin-bottom:40px;">
+	作成日：2024/02/15(layout_sw)
+	<h1 style='float:left;'><img src="/img/ic_menu03_round_bl.svg">
+<?php echo $this->employeeinfo['data1']['employee_name_kanji_1']." ".$this->employeeinfo['data1']['employee_name_kanji_2']?>月別勤怠状況 </h1>
+	<div style='float:right;margin-bottom:5px;'>
+	</div>
+	<p class='clearfix'></p>
+</div>
+ --><!-- ここまで -->
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+</style>
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css"/>
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);'/>
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>'/>
+
+
+<div class='' style='position:relative;height:34px;overflow:hidden;'>
+	<div style='position:relative;float:left;margin-top:2px;z-index:5;'>
+		<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+			<a href='/attendance/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo $this->dates?>' class="btn btn-secondary active" onclick='showon();'>月</a>
+			<!-- <a href='/attendance/log_member_yearly?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo substr($this->dates,0,4)?>' class="btn btn-secondary" onclick='showon();'>年</a> -->
+		</div>
+	</div>
+	<div style='position:relative;float:right;z-index:5;'>
+	</div>
+	<p class='clearfix'></p>
+	<div style='text-align:center;position:relative;top:-33px;left:-70px;z-index:4;font-size:14pt;'>
+		<a href='/attendance/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01")-60*60*24*25)?>' onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー"/></a>
+		&nbsp; &nbsp;
+		<?php echo substr($this->dates,0,4)."年 ".substr($this->dates,-2,2)."月";?> <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt="" width="28" height="28" title="カレンダー" id='datepickerview'/></a>
+		&nbsp; &nbsp;
+		<a <?php
+		if(strtotime($this->dates." 23:59:59")+60*60*24*31>strtotime(date("Y-m-d"))){
+			?>onclick='alert("未来の日付です。")'<?php 
+		}else{
+			?>href='/attendance/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01")+60*60*24*31)?>'<?php
+		}
+		?> onclick='showon();'><img src="/icons/chevron-right.svg" alt="" width="28" height="28" title="カレンダー"/></a>
+	</div>
+</div>
+<?php
+function toviewtime($time){
+	$h = substr($time,0,2);
+	$m = substr($time,2,2);
+	$s = substr($time,-2,2);
+	if($h=='' && $m==''){
+		return "";
+	}else{
+		return $h.":".$m;
+	}
+}
+function tocalctime($time){
+	$h = substr("0".(floor($time/60)),-3,3);
+	if(strlen($h)>2 && substr($h,0,1)=="0"){
+		$h=substr($h,-2,2);
+	}
+	$m = substr("0".($time - ($h*60)),-2,2);
+
+	if($h=='00' && $m=='00'){
+		return "";
+	}else{
+		return $h.":".$m;
+	}
+}
+?>
+
+
+<?php if(sizeof($this->attendancelist)>0):
+
+$paid_holiday=0.0;
+$holidays=0;
+$working_day=0;
+$not_working_day=0;
+$early_day=0;
+$late_day=0;
+
+$in_legal_overtime_mins=0;
+$out_legal_overtime_mins=0;
+$night_overtime_mins=0;
+$holiday_overtime_mins=0;
+$legal_holiday_overtime_mins=0;
+$holiday_night_overtime_mins=0;
+
+	foreach($this->attendancelist as $date => $l):		
+		$addreason = false;
+
+		if($l['holiday']['holiday_type']=='10'){
+			$paid_holiday+=1.0;
+		}
+		if($l['holiday']['holiday_type']=='11' || $l['holiday']['holiday_type']=='12'){
+			$paid_holiday+=0.5;
+		}
+		if($l['holiday']['holiday_type']!=''){
+			$holidays+=1;
+		}
+
+		if($l['start_at']!=''){
+			$working_day++;
+		}
+		if($l['is_early']=='y'){
+			$early_day++;
+		}
+		if($l['is_late']=='y'){
+			$late_day++;
+		}
+
+		$work_time_mins += $l['work_time_mins'];
+		$in_legal_overtime_mins += $l['in_legal_overtime_mins'];
+		$out_legal_overtime_mins += $l['out_legal_overtime_mins'];
+		$night_overtime_mins += $l['night_overtime_mins'];
+		$holiday_overtime_mins += $l['holiday_overtime_mins'];
+		$legal_holiday_overtime_mins += $l['legal_holiday_overtime_mins'];
+		$holiday_night_overtime_mins += $l['holiday_night_overtime_mins'];
+
+ endforeach;
+endif;
+
+$paid_holiday_times = (intval($paid_holiday)*8)*60;
+$total_paid_times = $work_time_mins + $paid_holiday_times;
+?>
+
+<div class='list' style='margin-top:10px;'>
+	<table class='table table-bordered'>
+		<tr>
+			<td rowspan='2' style='font-size:1.5em;'><?php echo $this->employeeinfo['depart_name']?></td>
+			<th>出勤日数</th>
+			<th>欠勤日数</th>
+			<th>遅刻日数</th>
+			<th>早退日数</th>
+			<th>休日出勤</th>
+			<th>有給休暇</th>
+		</tr>
+		<tr>
+			<td><?php echo $working_day?></td>
+			<td><?php echo $not_working_day?></td>
+			<td><?php echo $late_day?></td>
+			<td><?php echo $early_day?></td>
+			<td><?php echo $holidays?></td>
+			<td><?php echo $paid_holiday?></td>
+		</tr>
+
+		<tr>
+			<td rowspan='2' style='font-size:2em;'><?php echo $this->employeeinfo['data1']['employee_name_kanji_1']." ".$this->employeeinfo['data1']['employee_name_kanji_2']?></td>
+			<th>勤務時間</th>
+			<th>法定外<br/>残業時間</th>
+			<th>深夜<br/>残業時間</th>
+			<th>法定外休日<br/>労働時間</th>
+			<th>法定休日<br/>労働時間</th>
+			<th>休日深夜<br/>残業時間</th>
+			<th>有給休暇</th>
+			<th>総労働時間</th>
+		</tr>
+		<tr>
+			<td><?php echo tocalctime($work_time_mins)?></td>
+			<td><?php echo tocalctime($out_legal_overtime_mins)?></td>
+			<td><?php echo tocalctime($night_overtime_mins)?></td>
+
+			<td><?php echo tocalctime($holiday_overtime_mins)?></td>
+			<td><?php echo tocalctime($legal_holiday_overtime_mins)?></td>
+			<td><?php echo tocalctime($holiday_night_overtime_mins)?></td>
+			<td><?php echo tocalctime($paid_holiday_times)?></td>
+			<td><?php echo tocalctime($total_paid_times)?></td>
+			
+		</tr>
+
+
+		</tr>
+	</table>
+</div>
+
+
+
+<div class='list' style='margin-top:10px;'>
+	<table class='table table-bordered'>
+		<tr class='thead'>
+		<!-- 修正
+		作成：丁錫圓
+		作成日：2024/02/15
+		修正前：text-center
+		修正後： -->
+			<th class='text-center' style='width:10%;'>日付</th>
+			<!-- <th class='text-left' style='max-width:;'>プロジェクト</th> -->
+			<th class='text-left' style='max-width:;'>勤怠区分</th>
+			<th class='text-center' style='max-width:;'>始業時刻</th>
+			<th class='text-center' style='max-width:;'>終業時刻</th>
+			<th class='text-center' style='max-width:;'>休憩時間</th>
+			<th class='text-center' style='max-width:;'>勤務時間</th>
+			<th class='text-center' style='max-width:;'>法定内<br/>残業時間</th>
+			<th class='text-center' style='max-width:;'>法定外<br/>残業時間</th>
+			<th class='text-center' style='max-width:;'>深夜<br/>残業時間</th>
+			<th class='text-center' style='max-width:;'>法定外休日<br/>労働時間</th>
+			<th class='text-center' style='max-width:;'>法定休日<br/>労働時間</th>
+			<th class='text-center' style='max-width:;'>休日深夜<br/>残業時間</th>
+			<th class='text-left' style='max-width:;'>備考</th>
+		</tr>
+		<?php if(sizeof($this->attendancelist)>0):
+
+			foreach($this->attendancelist as $date => $l):
+				
+				?>
+				<tr>
+					<td class='text-center'<?php if($l['rowspan']=='2'):?> style='vertical-align:middle;' rowspan='2'<?php endif?>>
+						<?php if(date('w', strtotime($date." 01:01:01"))==6):?><span style='color:blue;'><?php endif?>
+						<?php if(date('w', strtotime($date." 01:01:01"))==0):?><span style='color:red;'><?php endif?>
+						<?php if($l['govholiday']!=''):?><span style='color:red;'><?php endif?>
+						<?php if($l['member_holiday']!=''):?><span style='color:blue;'><?php endif?>
+						<?php ?>
+							<?php echo intval(date('d', strtotime($date." 01:01:01")))?>（<?php echo($yobi[date('w', strtotime($date." 01:01:01"))]);?>）
+						</span>
+					</td>
+<!-- 
+					<td class='text-left'>
+						<?php if(date('w', strtotime($date." 01:01:01"))!=6):?>
+							<?php if($l['holiday']!=''):?><span style='color:red;'><?php echo $l['holiday']?></span><?php endif?>
+							<?php echo $l['project_name']?>
+						<?php endif?>
+					</td> -->
+
+					<td class='text-center'>
+						<?php
+						$addreason = false;
+						if($l['holiday']['holiday_type']!=''):
+							$addreason = true;?><span style='color:blue;'><?php 
+							switch($l['holiday']['holiday_type']){
+								case "10": echo "有給休暇";break;
+								case "11": echo "午前半休";break;
+								case "12": echo "午後半休";break;
+								case "20": echo "夏休み";break;
+								case "21": echo "創立記念日";break;
+								case "30": echo "特別休暇（結婚）";break;
+								case "31": echo "特別休暇（妻の出産）";break;
+								case "32": echo "特別休暇（親族死亡）";break;
+								case "33": echo "特別休暇（在留資格取得）";break;
+								case "40": echo "代休";break;
+								case "41": echo "振替休日";break;
+								case "80": echo "休暇";break;
+								case "81": echo "午前半休";break;
+								case "82": echo "午後半休";break;
+								case "90": echo "その他の休暇";break;
+								default: echo "その他";break;
+							}
+						?></span><?php endif?>
+						<?php if($l['is_late']=='y'): $addreason = true;?><span style='color:red;'>遅刻</span><?php endif?>
+						<?php if($l['is_early']=='y'): $addreason = true;?><span style='color:red;'>早退</span><?php endif?>
+
+						<?php if($l['govholiday']!='' && $l['start_at']!=''): $addreason = true;?><span style='color:red;'><?php echo "休日出勤"; ?></span><?php endif?>
+
+						<?php if($l['start_at']!='' && $addreason==false):?>出勤<?php endif?></td>
+					</td>
+					<td class='text-center'><?php echo toviewtime($l['start_at'])?></td>
+					<td class='text-center'><?php echo toviewtime($l['end_at'])?></td>
+					<td class='text-center'><?php echo tocalctime($l['rest_time_mins'])?></td>
+					<td class='text-center'><?php echo tocalctime($l['work_time_mins'])?></td>
+
+					<td class='text-center'><?php echo tocalctime($l['in_legal_overtime_mins'])?></td>
+					<td class='text-center'><?php echo tocalctime($l['out_legal_overtime_mins'])?></td>
+					<td class='text-center'><?php echo tocalctime($l['night_overtime_mins'])?></td>
+					<td class='text-center'><?php echo tocalctime($l['holiday_overtime_mins'])?></td>
+					<td class='text-center'><?php echo tocalctime($l['legal_holiday_overtime_mins'])?></td>
+					<td class='text-left'><?php echo tocalctime($l['holiday_night_overtime_mins'])?></td>
+
+					<td><?php
+						echo $l['holiday']['reason'];
+						echo $l['reason'];
+					?></td>
+			<!-- ここまで -->
+		</tr>
+		<?php $i++; endforeach;
+		else:?>
+			<tr>
+				<td colspan='9' class='text-center'>データがありません。</td>
+			</tr>
+		<?php endif; ?>
+		<tr>
+			<td colspan='9' >
+				     勤務時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['calc_full'])['kanji']?>
+				   　実時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['calc_real'])['kanji']?>
+				   　遅刻：<?php echo $this->attendancelist['calc_late']?>回
+				   　早退：<?php echo $this->attendancelist['calc_early']?>回
+				   　休暇：<?php echo $this->attendancelist['calc_freeday']?>日　
+				<br/>法定休日：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['calc_fullfree'])['kanji']?>
+				   　所定休日：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['calc_halffree'])['kanji']?>
+				   　深夜勤務：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['work_night'])['kanji']?>
+				   　法廷残業時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['work_pluspay'])['kanji']?>
+				   　所定残業時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['work_controltime'])['kanji']?>
+				<br/>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<div class='text-center'>
+	<?php
+	?>
+</div>
+
+<script>
+$(function(){
+	$('#viewdate').datetimepicker({
+		format:'Y-m',
+		value:'<?php echo $this->dates?>',
+		onShow:function( ct ){
+			this.setOptions({
+				maxDate:$('#maxdate').val()?$('#maxdate').val():false
+			}),
+			setTimeout(function() {
+				$('.xdsoft_datetimepicker').css({
+				    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
+				    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
+				});
+				$('.xdsoft_calendar').css({'display':'none'});
+//				console.log(getRealOffsetTop(document.getElementById("datepickerview"))+'px'+' '+getRealOffsetLeft(document.getElementById("datepickerview"))+'px');
+				$('.xdsoft_datetimepicker').css({
+					'visibility' : 'visible'
+				});
+			}, 100);
+		},
+		onChangeMonth: function ( ct ) {
+			if((ct.getMonth()+1)<10){
+				act='0'+(ct.getMonth()+1);
+			}else{
+				act=(ct.getMonth()+1);
+			}
+			val=ct.getFullYear()+'-'+act;
+			change_location(val);
+		},
+		onClose: function () {
+			$('.xdsoft_datetimepicker').css({
+				'visibility' : 'hidden'
+			});
+		},
+		timepicker:false
+	});
+	$('.xdsoft_datetimepicker').css({
+		'visibility' : 'hidden'
+	});
+	$.datetimepicker.setLocale('ja');
+});
+
+ function getRealOffsetTop(el){
+  return el ? el.offsetTop + getRealOffsetTop(el.offsetParent) : 0;
+ }
+ function getRealOffsetLeft(el){
+  return el ? el.offsetLeft + getRealOffsetLeft(el.offsetParent) : 0;
+ }
+ function change_location(val){
+ 	va=val.split(' ');
+ 	va2=va[0].split('-');
+ 	showon();
+ 	location.href='/attendance/log_member?employee_idx=<?php echo $this->employee_idx?>&dates='+va2[0]+'-'+va2[1];
+ }
+</script>
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

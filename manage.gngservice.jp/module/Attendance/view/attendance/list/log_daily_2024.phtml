@@ -1,0 +1,232 @@
+<?php
+$yobi = array("日","月","火","水","木","金","土");
+?>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
+    <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
+    <li class="breadcrumb-item active"><a href='/attendance/logdaily_2024'>勤怠一覧（日）</a></li>
+  </ol>
+</nav>
+<!-- style追加
+    作成：丁錫圓
+    作成日：2024/02/06
+    --> 
+
+<div style="margin-bottom:40px;">
+<!-- 作成日：2024/02/15(layout_sw) -->
+	<h1 style='float:left;'><img src="/img/ic_menu03_round_bl.svg">勤怠一覧</h1>
+<!-- ここまで -->
+	<div style='float:right;margin-bottom:5px;'>
+		<input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;' placeholder='名前、プロジェクト' onkeydown='check_enter(event);' value='<?php echo $this->search_key?>'/>
+		<a onclick='search_start($("#search_key").val());'><img src="/iconsearch.svg" alt="" width="25" height="25" title=""/></a>
+	</div>
+	<p class='clearfix'></p>
+</div>
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css"/>
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);'/>
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>'/>
+
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+</style>
+
+
+<div class='' style='position:relative;height:34px;overflow:hidden;'>
+	<div style='position:relative;float:left;margin-top:2px;z-index:5;'>
+		<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+<!-- 			<a href='/attendance/logdaily_2024' class="btn btn-secondary active" onclick='showon();'>日</a>
+			<a href='/attendance/log_monthly_2024' class="btn btn-secondary" onclick='showon();'>月</a>
+			<a href='/attendance/log_yearly_2024' class="btn btn-secondary" onclick='showon();'>年</a>
+ -->		</div>
+	</div>
+	<div style='position:relative;float:right;z-index:5;'>
+		並び替え
+		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort' onchange='change_sort(this.value);'>
+			<option value='name_asc'>名前（昇順）</option>
+			<option value='name_desc'>名前（降順）</option>
+			<option value='project_asc'>プロジェクト（昇順）</option>
+			<option value='project_desc'>プロジェクト（降順）</option>
+			<option value='worktime_desc'>勤務時間が多い順</option>
+			<option value='worktime_asc'>勤務時間が少ない順</option>
+		</select>
+	</div>
+	<?php if($this->sort!=''):?>
+		<script type='text/javascript'>
+			document.getElementById("page_sort").value='<?php echo $this->sort?>';
+		</script>
+	<?php endif?>
+	<p class='clearfix'></p>
+	<div style='text-align:center;position:relative;top:-33px;left:-70px;z-index:4;font-size:14pt;'>
+		<a href='/attendance/logdaily_2024?dates=<?php echo date("Y-m-d",strtotime($this->dates." 01:01:01")-60*60*24)?>' onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー"/></a>
+		&nbsp; &nbsp;
+		<?php echo $this->dates?>（<?php echo($yobi[date('w', strtotime($this->dates." 01:01:01"))]);?>） <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt="" width="28" height="28" title="カレンダー" id='datepickerview'/></a>
+		&nbsp; &nbsp;
+		<a <?php
+/*
+		if(strtotime($this->dates." 23:59:59")+60*60*24>strtotime(date("Y-m-d 23:59:59"))){
+			?>onclick='alert("未来の日付です。")'<?php 
+		}else{
+*/
+			?>href='/attendance/logdaily_2024?dates=<?php echo date("Y-m-d",strtotime($this->dates." 01:01:01")+60*60*24)?>'<?php
+//		}
+		?> onclick='showon();'><img src="/icons/chevron-right.svg" alt="" width="28" height="28" title="カレンダー"/></a>
+	</div>
+</div>
+
+
+<div class='list' style='margin-top:24px;'>
+        <!-- 修正
+        作成：丁錫圓
+        作成日：2024/02/15 
+        修正前： -->
+        <!-- text-center->text-left -->
+        <!-- 修正後 -->
+    <table class='table ' style="max-width:100%">
+        <tr class='thead'>
+			<th class='text-center' style='max-width:;'>NO</th>
+			<th class='text-center' style='max-width:;'>名前</th>
+			<th class='text-left' style='max-width:;'>プロジェクト</th>
+			<th class='text-center' style='max-width:;'>始業時刻</th>
+			<th class='text-center' style='max-width:;'>終業時刻</th>
+			<th class='text-center' style='max-width:;'>休憩時間</th>
+			<th class='text-center' style='max-width:;'>勤務時間</th>
+			<th class='text-center' style='max-width:;'>法定内<br/>残業時間</th>
+			<th class='text-center' style='max-width:;'>法定外<br/>残業時間</th>
+			<th class='text-center' style='max-width:;'>深夜<br/>残業時間</th>
+			<th class='text-center' style='max-width:;'>法定外休日<br/>労働時間</th>
+			<th class='text-center' style='max-width:;'>法定休日<br/>労働時間</th>
+			<th class='text-center' style='max-width:;'>休日深夜<br/>残業時間</th>
+			<th class='text-left' style='max-width:;'>備考</th>
+		</tr>
+		<?php
+		function toviewtime($time){
+			$h = substr($time,0,2);
+			$m = substr($time,2,2);
+			$s = substr($time,-2,2);
+			return $h.":".$m;
+		}
+		function tocalctime($time){
+			$h = substr("0".(floor($time/60)),-2,2);
+			$m = substr("0".($time - ($h*60)),-2,2);
+
+			if($h=='00' && $m=='00'){
+				return "";
+			}else{
+				return $h.":".$m;
+			}
+		}
+		?>
+		<?php if(sizeof($this->attendancelist)>0):
+			$i=1;
+			foreach($this->attendancelist as $l):
+				// foreach($lr as $l):
+					// echo "<pre>";print_r($l);echo "</pre>";
+				?>
+					<tr>
+						<td class='text-center'><?php echo $i?></td>
+						<td class='text-center'>
+							<a href='/attendance/logmember_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01"))?>' style='text-decoration:none;color:black;'>
+								<?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?><br/>
+								<span style='font-size:12px;'>（<?php echo $l['employee_name_kana_1']?> <?php echo $l['employee_name_kana_2']?>）</span>
+							</a>
+						</td>
+						<td class='text-left'><?php echo $l['project_name']?></td>
+
+						<td class='text-center'><?php echo toviewtime($l['start_at'])?></td>
+						<td class='text-center'><?php echo toviewtime($l['end_at'])?></td>
+						<td class='text-center'><?php echo tocalctime($l['rest_time_mins'])?></td>
+						<td class='text-center'><?php echo tocalctime($l['work_time_mins'])?></td>
+
+						<td class='text-center'><?php echo tocalctime($l['in_legal_overtime_mins'])?></td>
+						<td class='text-center'><?php echo tocalctime($l['out_legal_overtime_mins'])?></td>
+						<td class='text-center'><?php echo tocalctime($l['night_overtime_mins'])?></td>
+						<td class='text-center'><?php echo tocalctime($l['holiday_overtime_mins'])?></td>
+						<td class='text-center'><?php echo tocalctime($l['legal_holiday_overtime_mins'])?></td>
+						<td class='text-center'><?php echo tocalctime($l['holiday_night_overtime_mins'])?></td>
+
+						<td class='text-left'><?php echo $l['reason'];?></td>
+            <!-- ここまで -->
+
+
+					</tr>
+			<?php $i++; 
+			endforeach;
+		else:?>
+			<tr>
+				<td colspan='15' class='text-center'>データがありません。</td>
+			</tr>
+		<?php endif; ?>
+	</table>
+</div>
+
+<div class='text-center'>
+	<?php
+	?>
+</div>
+
+<script>
+$(function(){
+	$('#viewdate').datetimepicker({
+		format:'Y-m-d H:i:s',
+		value:'<?php echo date("Y-m-d H:i:s")?>',
+		onShow:function( ct ){
+			this.setOptions({
+				maxDate:$('#maxdate').val()?$('#maxdate').val():false
+			}),
+			setTimeout(function() {
+				$('.xdsoft_datetimepicker').css({
+				    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
+				    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
+				});
+//				console.log(getRealOffsetTop(document.getElementById("datepickerview"))+'px'+' '+getRealOffsetLeft(document.getElementById("datepickerview"))+'px');
+				$('.xdsoft_datetimepicker').css({
+					'visibility' : 'visible'
+				});
+			}, 100);
+		},
+		onClose: function () {
+			$('.xdsoft_datetimepicker').css({
+				'visibility' : 'hidden'
+			});
+		},
+		timepicker:false
+	});
+	$('.xdsoft_datetimepicker').css({
+		'visibility' : 'hidden'
+	});
+	$.datetimepicker.setLocale('ja');
+
+});
+ function getRealOffsetTop(el){
+  return el ? el.offsetTop + getRealOffsetTop(el.offsetParent) : 0;
+ }
+ function getRealOffsetLeft(el){
+  return el ? el.offsetLeft + getRealOffsetLeft(el.offsetParent) : 0;
+ }
+ function change_location(val){
+ 	va=val.split(' ');
+ 	showon();
+ 	location.href='/attendance/logdaily_2024?dates='+va[0]+'&sort=<?php echo $this->sort?>&search_key=<?php echo $this->search_key?>';
+ }
+ function change_sort(val){
+ 	showon();
+ 	location.href='/attendance/logdaily_2024?dates=<?php echo $this->dates?>&sort='+val+'&search_key=<?php echo $this->search_key?>';
+ }
+ function search_start(val){
+ 	showon();
+ 	location.href='/attendance/logdaily_2024?dates=<?php echo $this->dates?>&sort=<?php echo $this->sort?>&search_key='+val;
+ }
+ function check_enter(e){
+	if ( e.keyCode == 13 || ( e.keyCode === 13 && (e.shiftKey === true || e.ctrlKey === true || e.altKey === true) )) {
+ 		search_start($("#search_key").val());
+	}
+ }
+</script>
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

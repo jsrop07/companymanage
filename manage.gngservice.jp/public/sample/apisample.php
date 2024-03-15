@@ -422,7 +422,7 @@ if(isset($_SESSION['developer'])){
 
 
 	<div class='flo' style='<?php if(time()<strtotime("2024-04-01 00:00:00")){ echo "display:block;";}?>'>
-		<div class='inner' style='height:470px;'>
+		<div class='inner' style='height:570px;'>
 			<h2><small>/system/consentapi [registerConsent]</small></h2>
 			<iframe name='registerConsent' id='registerConsent' style='width:100%;height:150px;border:1px solid black;'></iframe>
 			<form method='post' enctype='multipart/form-data' action='/system/consentapi' target='registerConsent' id='registerConsentf'>
@@ -437,6 +437,7 @@ if(isset($_SESSION['developer'])){
 							<option value='03'>03 交通費・定期券</option>
 							<option value='04'>04 図書購入</option>
 							<option value='05'>05 社員情報修正</option>
+							<option value='11'>11 新勤怠報告(2024)</option>
 						</select>
 				consent_id（申請者） :  <input type='text' style='width:130px;' name='consent_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
 				cancel_yn (申請者からのキャンセル) : <select name='cancel_yn'>
@@ -460,10 +461,17 @@ if(isset($_SESSION['developer'])){
 					<span style='color:red;'>（2024新規APP）休暇申請(02)の場合inside_column1に休暇開始日(20200501)を,inside_column2に休暇終了日(20200503)を,inside_column3に休暇タイプ(10,11,12,20等一つ)を,inside_column4に理由を入力,inside_column5に代休日・振替休暇日を入力</span><br/>
 				<br/>
 					交通費・定期券申請(03)の場合<br/>
-					<span style='color:red;font-weight:bold;'>　　inside_column1にbill_type(0:定期券、1:交通費)を,<br/>
+					　　inside_column1にbill_type(0:定期券、1:交通費)を,<br/>
 					　　inside_column2にカテゴリー|出発地|到着地|利用年月（例：電車|新橋|田町|202006）を,<br/>
 					　　inside_column3に金額（25000）を,<br/>
-					　　inside_column4に理由を入力<br/></span>
+					　　inside_column4に理由を入力<br/>
+				<br/>
+					<span style='color:red;'>
+						新勤怠報告(2024)の場合<br/>
+						inside_column1に報告する年月(202005)を入力,inside_column2にcom_id(0とか),inside_column4に理由を入力,
+						<br/>inside_column5にJSONタイプで全体報告内容を入力
+					</span>
+
 				</p>
 			</form>
 		</div>

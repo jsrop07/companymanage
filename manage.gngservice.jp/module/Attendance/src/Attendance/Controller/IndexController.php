@@ -928,6 +928,8 @@ delete from commute_holiday where project_no is null;
                 $vm->result=$tbl->editWorkRecord2024($p);
             break;
             case "loadWorkRecord2024":
+                /* 2023-04-24 現場ごとの報告を削除するため com_id を削除 */
+                $vm->editable=($tbl->getConsentEditable($p)==true)?"yes":"no";
                 $vm->result=$tbl->loadWorkRecord2024($p);
             break;
             case "today":
@@ -1218,6 +1220,34 @@ delete from commute_holiday where project_no is null;
         return $vm;
     }
 
+    public function logmember2024Action(){
+        $this->loginCheck();
+        $config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('ResourcesTable');
+        $atttbl=$this->getServiceLocator()->get('AttendanceTable');
+
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $r=$this->params()->fromRoute();
+        $vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y-m");
+        }
+        $atttbl->getHolidayJsonCalendar();
+        $vm->dates=$q['dates'];
+        $vm->employee_idx=$q['employee_idx'];
+        $vm->attendancelist=$atttbl->getAttendanceListMember2024($q);
+        $vm->employeeinfo=$tbl->getEmployeeInfo($q['employee_idx']);
+        // print_r($vm->employeeinfo);
+
+//        echo "<pre>";print_r($vm->attendancelist);echo "</pre>";
+//        exit;
+
+        $this->layout()->setVariables(array('config'=>$config));
+        $vm->setTemplate("attendance/list/log_member_2024");
+        return $vm;
+    }
+
 
     public function logmemberyearlyAction(){
         $this->loginCheck();
@@ -1271,6 +1301,30 @@ delete from commute_holiday where project_no is null;
 		$vm->setTemplate("attendance/list/log_daily");
 		return $vm;
 	}
+    public function logdaily2024Action(){
+        $this->loginCheck();
+        $config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('ResourcesTable');
+        $atttbl=$this->getServiceLocator()->get('AttendanceTable');
+
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $r=$this->params()->fromRoute();
+        $vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y-m-d");
+        }
+        $atttbl->getHolidayJsonCalendar();
+        $vm->dates=$q['dates'];
+        if($q['sort']==''){$q['sort']='name_asc';}
+        $vm->sort=$q['sort'];
+        $vm->search_key=str_replace("'",'"',$q['search_key']);
+        $vm->attendancelist=$atttbl->getAttendanceList2024($q);
+
+        $this->layout()->setVariables(array('config'=>$config));
+        $vm->setTemplate("attendance/list/log_daily_2024");
+        return $vm;
+    }
 
     public function logmonthlyAction(){
         $this->loginCheck();
