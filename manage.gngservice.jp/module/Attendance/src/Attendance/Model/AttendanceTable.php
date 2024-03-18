@@ -801,7 +801,10 @@ class AttendanceTable {
                     }else{
                         $wc['company']['com_id']=$cres['project_no'];
                     }
+                    $wc['company']['project_no']=$cres['project_no'];
                     $wc['company']['com_name']=$cres['project_name'];
+                    $wc['company']['work_min_time']=$cres['work_min_time'];
+                    $wc['company']['work_max_time']=$cres['work_max_time'];
                     $wc['company']['project_place']=$cres['project_place'];
                     $wc['company']['start_time']=$cres['work_start_time'];
                     $wc['company']['end_time']=$cres['work_end_time'];
@@ -988,9 +991,11 @@ class AttendanceTable {
 
         $qry = $this->sql->select("commute_work_record_2024")->where(array(
             "employee_idx"=>$employee_idx,
-            "project_no"=>$pj_no,
             "month"=>$p['month']
         ));
+        if($j['com_id']!=''){
+            $qry->where("project_no"=>$pj_no);
+        }
         $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr = [];
         foreach($res as $r){
