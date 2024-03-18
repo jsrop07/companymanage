@@ -960,6 +960,8 @@ if(isset($_SESSION['developer'])){
 				break_end_time_3 :  <input type='text' name='break_end_time_3' value=''/>
 				break_start_time_4 :  <input type='text' name='break_start_time_4' value=''/>
 				break_end_time_4 :  <input type='text' name='break_end_time_4' value=''/><br/>
+
+				project_place :  <input type='text' name='project_place' value='田町'/>
 				flex_time : <select name='flex_time'>
 							<option value='y'>y : FLEXする</option>
 							<option value='n'>n : しない</option>

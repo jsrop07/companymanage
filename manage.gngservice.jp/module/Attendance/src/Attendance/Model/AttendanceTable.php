@@ -126,6 +126,7 @@ class AttendanceTable {
                         "break_end_time_3"=>$p['break_end_time_3'],
                         "break_start_time_4"=>$p['break_start_time_4'],
                         "break_end_time_4"=>$p['break_end_time_4'],
+                        "project_place"=>$p['project_place'],
                         "flex_time"=>$p['flex_time'],
                         "telework"=>$p['telework'],
                         "wdate"=>date("Y-m-d H:i:s"),
@@ -152,7 +153,6 @@ class AttendanceTable {
                         "break_end_time_3"=>$p['break_end_time_3'],
                         "break_start_time_4"=>$p['break_start_time_4'],
                         "break_end_time_4"=>$p['break_end_time_4'],
-                        "flex_time"=>$p['flex_time'],
                         "telework"=>$p['telework'],
                         "wdate"=>date("Y-m-d H:i:s"),
                     ));
@@ -994,7 +994,7 @@ class AttendanceTable {
             "month"=>$p['month']
         ));
         if($j['com_id']!=''){
-            $qry->where("project_no"=>$pj_no);
+            $qry->where(array("project_no"=>$pj_no));
         }
         $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr = [];
