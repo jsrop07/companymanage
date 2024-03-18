@@ -742,6 +742,18 @@ class AttendanceTable {
         );
 
 
+        $qry=$this->sql->select("employee_salary_evaluation_info")->where(array("employee_idx"=>$res['employee_idx'],"salary_year>='".date("Y",time()-60*60*24*365)."'"))->order("salary_year desc")->limit(1);
+        $salary_info = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        unset($salary_info['employee_idx']);
+        unset($salary_info['first_half_evaluation_detail']);
+        unset($salary_info['second_half_evaluation_detail']);
+        $user['employee']['salary_evaluation_info'] = $salary_info;
+
+
+        $qry=$this->sql->select("employee_salary_info")->where(array("employee_idx"=>$res['employee_idx'],"salary_start_date>='".date("Y",time()-60*60*24*365)."'"))->order("salary_start_date desc")->limit(1);
+        $salary_info = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        unset($salary_info['employee_idx']);
+        $user['employee']['salary_info'] = $salary_info;
 
 
         $qry=$this->sql->select("holiday_master")->columns(array("date"=>"holiday_date","name"=>"holiday_name","type"=>"holiday_type"))->where("holiday_date>='".date("Y-01-01",time()-60*60*24*365)."' and holiday_date<='".date("Y-12-31",time()+60*60*24*365)."'");

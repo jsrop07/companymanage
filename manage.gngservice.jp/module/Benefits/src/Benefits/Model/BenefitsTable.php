@@ -55,7 +55,7 @@ class BenefitsTable {
         if($res){
             $ret['status']='OK';
 
-            $qry=$this->sql->select("user_point_history")
+            $qry=$this->sql->select("employee_point_history")
                 ->where(array(
                     "employee_idx"=>$res['employee_idx'],
                     "point_title"=>$p['point_title'],
@@ -65,7 +65,7 @@ class BenefitsTable {
                 ));
             $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($chk['idx']==''){
-                $qry=$this->sql->insert("user_point_history")->values(array(
+                $qry=$this->sql->insert("employee_point_history")->values(array(
                     "employee_idx"=>$res['employee_idx'],
                     "point_title"=>$p['point_title'],
                     "point_type"=>$p['point_type'],
@@ -73,20 +73,20 @@ class BenefitsTable {
                     "wdate"=>date("Y-m-d",strtotime($p['wdate']))
                 ));
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
-                $qry=$this->sql->select("user_point")->where(array(
+                $qry=$this->sql->select("employee_point")->where(array(
                     "employee_idx"=>$res['employee_idx'],
                 ));
                 $chk_point = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 if($chk_point['idx']!=''){
                     if($p['point_type']=='save'){
-                        $qry=$this->sql->update("user_point")->set(array(
+                        $qry=$this->sql->update("employee_point")->set(array(
                             "point_total" => new Expression("point_total+".$p['point_amount']),"point_remain"=> new Expression("point_remain+".$p['point_amount'])
                         ))->where(array(
                             "employee_idx"=>$res['employee_idx'],
                         ));
                         $this->sql->prepareStatementForSqlObject($qry)->execute();
                     }else{
-                        $qry=$this->sql->update("user_point")->set(array(
+                        $qry=$this->sql->update("employee_point")->set(array(
                             "point_total" => new Expression("point_remain-".$p['point_amount']),"point_use"=> new Expression("point_use+".$p['point_amount'])
                         ))->where(array(
                             "employee_idx"=>$res['employee_idx'],
@@ -94,7 +94,7 @@ class BenefitsTable {
                         $this->sql->prepareStatementForSqlObject($qry)->execute();
                     }
                 }else{
-                    $qry=$this->sql->insert("user_point")->values(array(
+                    $qry=$this->sql->insert("employee_point")->values(array(
                         "point_total" => $p['point_amount'],
                         "point_remain"=> $p['point_amount'],
                         "point_use" => "0",
@@ -128,20 +128,20 @@ class BenefitsTable {
         if($res){
             $ret['status']='OK';
 
-            $qry=$this->sql->select("user_point")
+            $qry=$this->sql->select("employee_point")
                 ->where(array(
                     "employee_idx"=>$res['employee_idx'],
                 ));
             $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($chk['idx']==''){
-                $qry=$this->sql->insert("user_point")->values(array(
+                $qry=$this->sql->insert("employee_point")->values(array(
                     "point_total" => "0",
                     "point_remain"=> "0",
                     "point_use" => "0",
                     "employee_idx"=>$res['employee_idx'],
                 ));
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
-                $qry=$this->sql->select("user_point")
+                $qry=$this->sql->select("employee_point")
                     ->where(array(
                         "employee_idx"=>$res['employee_idx'],
                     ));
@@ -169,7 +169,7 @@ class BenefitsTable {
         if($res){
             $ret['status']='OK';
 
-            $qry=$this->sql->select("user_point_history")
+            $qry=$this->sql->select("employee_point_history")
                 ->where(array(
                     "employee_idx"=>$res['employee_idx'],
                 ))->order("wdate asc");
