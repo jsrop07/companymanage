@@ -78,6 +78,38 @@ class AttendanceTable {
     }
 
 
+    public function getMySalaryInfo($p){
+        $pwd=hash('sha256',$p['password'].'%gNgS!!%');
+        $p['user_id']=str_replace("%40","@",$p['user_id']);
+
+        $qry=$this->sql->select("employee_info_1")->where("company_mail='".urldecode($p['user_id'])."'");
+        $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array(),"INNER");
+        $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."')");
+
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($res){
+            $ret['status']='OK';
+            $qry=$this->sql->select("employee_salary_info")->where(array(
+                "employee_idx"=>$res['employee_idx'],
+                "salary_start_date>='".date("Y-m-d",time()-60*60*24*365)."'"
+            ))->order("salary_start_date desc")->limit(1);
+            $sares = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $qry=$this->sql->select("salary_masterdata_info")->where(array(
+                "grade_id"=>$sares['grade_id'],
+                "class_id"=>$sares['class_id'],
+                "salary_end_date"=>null
+            ))->order("grade_id asc")->order("class_id asc")->order(new Expression("cast(rank_id as SIGNED)"));
+            $saires = $this->sql->prepareStatementForSqlObject($qry)->execute();
+            $ret['data']=$saires;
+            $ret['info']=$sares;
+            return $ret;
+        }else{
+            $ret['status']='FAIL';
+            return $ret;
+        }
+
+    }
+
     public function setCustomerProjectInfo($p){
         $pwd=hash('sha256',$p['password'].'%gNgS!!%');
         $p['user_id']=str_replace("%40","@",$p['user_id']);

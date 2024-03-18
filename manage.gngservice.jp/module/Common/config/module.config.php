@@ -140,6 +140,7 @@
             'construction'             => 'error/construction',
             'template_map' => array(
                 // 'layout/layout2'           => __DIR__ . '/../view/layout/layout.phtml',
+                'layout/nolayout'           => __DIR__ . '/../view/layout/nolayout.phtml',
                 'layout/pagination'           => __DIR__ . '/../view/layout/pagination.phtml',
             ),
             'template_path_stack' => array(

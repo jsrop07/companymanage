@@ -1,0 +1,34 @@
+<table class='table table-bordered table-sm'>
+<thead class='table-secondary'>
+	<tr class='text-center'>
+		<th>ランク</th>
+		<th>基本給</th>
+		<th>時間給</th>
+		<th>固定残業</th>
+		<th>退職手当</th>
+		<th>住宅手当</th>
+		<?php if($this->info['class_id']=='A'):?>
+			<th>役職手当</th>
+		<?php endif?>
+		<th>月額</th>
+		<th>年俸</th>
+	</tr>
+</thead>
+<tbody>
+<?php foreach($this->data as $d):?>
+	<tr class='text-right <?php if($this->info['rank_id']==$d['rank_id']):?>table-warning<?php endif?>'>
+		<td><?php echo $d['rank_id']?></td>
+		<td><?php echo number_format($d['salary_base'])?></td>
+		<td><?php echo number_format($d['salary_timebase'])?></td>
+		<td><?php echo number_format($d['salary_overtime'])?></td>
+		<td><?php echo number_format($d['salary_retire'])?></td>
+		<td><?php echo number_format($d['salary_housing'])?></td>
+		<?php if($this->info['class_id']=='A'):?>
+			<td><?php echo number_format($d['salary_position'])?></td>
+		<?php endif?>
+		<td><?php echo number_format($d['salary_total_monthly'])?></td>
+		<td><?php echo number_format($d['salary_total_yearly'])?></td>
+	</tr>
+<?php endforeach?>
+</tbody>
+</table>

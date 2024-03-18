@@ -838,6 +838,38 @@ delete from commute_holiday where project_no is null;
                 }
                 break;
 
+            case "mySalary":
+                $tbl->tester_logger('appLogin');
+
+                if($p['user_id']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO user_id';
+                    return $vm;
+                }
+                if($p['password']==''){
+                    $vm->result='error';
+                    $vm->resultcode='NO password';
+                    return $vm;
+                }
+
+                $data = $tbl->getMySalaryInfo($p);
+                if($data['status']=='FAIL'){
+                    $vm->result='error';
+                    $vm->resultcode='NOT AUTHENICATE EMPLOYEE';
+                    return $vm;
+                }
+
+                $pvm = new ViewModel();
+
+                $pvm->info = $data['info'];
+                $pvm->data = $data['data'];
+
+                $this->layout("layout/nolayout");
+                $pvm->setTemplate("attendance/salary/salary_list");
+                return $pvm;
+
+
+
             case "appLogin":
                 $tbl->tester_logger('appLogin');
 

@@ -691,7 +691,26 @@ if(isset($_SESSION['developer'])){
 		</div>
 	</div>
 
-	<div class='flo'>
+	<div class='flo' style='<?php if(time()<strtotime("2024-06-01 00:00:00")){ echo "display:block;";}?>'>
+		<div class='inner' style='height:350px;'>
+			<h2><small>/attendance/api [mySalary]</small></h2>
+			<iframe name='applogin' id='applogin' style='width:100%;height:150px;border:1px solid black;'></iframe>
+			<form method='post' enctype='multipart/form-data' action='/attendance/api' target='mySalary' id='mySalary'>
+				action : <select name='action'>
+							<option value='mySalary'>mySalary</option>
+						</select>
+				user_id :  <input type='text' name='user_id' value='test@gngs.co.jp' placeholder='test@gngs.co.jp'/>
+				password :  <input type='password' name='password' value='gngs1234' placeholder='パスワード'/>
+				<br/>
+				<br/><span style='color:red;font-size:12px;'>HTML式で表示される
+				<input type='submit' value='送信'/>
+				<br/><p style='font-size:11px;line-height:13px;'>
+				</p>
+			</form>
+		</div>
+	</div>
+
+	<div class='flo' style='<?php if(time()<strtotime("2024-06-01 00:00:00")){ echo "display:block;";}?>'>
 		<div class='inner' style='height:350px;'>
 			<h2><small>/attendance/api [appLogin]</small></h2>
 			<iframe name='applogin' id='applogin' style='width:100%;height:150px;border:1px solid black;'></iframe>
