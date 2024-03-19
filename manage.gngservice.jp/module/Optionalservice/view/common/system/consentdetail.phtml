@@ -45,6 +45,8 @@
 					case "03": echo "休職・退職"; break;
 					case "04": echo "図書購入"; break;
 					case "05": echo "社員情報修正"; break;
+
+
 				}
 			?></dd>
 			<dt class="col-sm-3">申請者</dt>
@@ -267,6 +269,7 @@
 						case "03": echo "休職・退職"; break;
 						case "04": echo "図書購入"; break;
 						case "05": echo "社員情報修正"; break;
+						case "11": echo "勤怠報告(".substr($this->data['inside_column1'],0,4)."年".intval(substr($this->data['inside_column1'],-2,2))."月)"; break;
 					}
 				?>
 			</dd>
@@ -309,6 +312,16 @@
 
 				<dt>内容</dt>
 				<dd><a href="/attendance/log_member?employee_idx=<?php echo $this->data["consent_id"] ?>&dates=<?php echo substr($this->data["inside_column1"], 0, 4); ?>-<?php echo (substr($this->data["inside_column1"], -2, 2)) ?>" target="_blank">内容はこちら</a></dd>
+			</dl>
+		<?php endif; ?>
+
+		<?php if ($this->data["consent_type"] == "11"): ?>
+			<dl class="emegra">
+				<dt>年月</dt>
+				<dd><?php echo substr($this->data["inside_column1"], 0, 4); ?>年<?php echo intval(substr($this->data["inside_column1"], -2, 2)) ?>月</dd>
+
+				<dt>内容</dt>
+				<dd><a href="/attendance/log_member_2024?employee_idx=<?php echo $this->data["consent_id"] ?>&dates=<?php echo substr($this->data["inside_column1"], 0, 4); ?>-<?php echo (substr($this->data["inside_column1"], -2, 2)) ?>" target="_blank">内容はこちら</a></dd>
 			</dl>
 		<?php endif; ?>
 

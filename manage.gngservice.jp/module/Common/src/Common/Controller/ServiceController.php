@@ -938,11 +938,6 @@ class ServiceController extends AbstractActionController
 	                    $vm->resultcode='NOT inside_column1 (TYPE:YYYYMM)';
 	                    return $vm;
                 	}
-                	if($p['inside_column2']==''){
-	                    $vm->result='error';
-	                    $vm->resultcode='NOT inside_column2 (TYPE:000162)';
-	                    return $vm;
-                	}
                 	if($p['inside_column4']==''){
 	                    $vm->result='error';
 	                    $vm->resultcode='NOT inside_column4 (TYPE:text)';

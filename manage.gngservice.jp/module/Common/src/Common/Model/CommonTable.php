@@ -2091,8 +2091,88 @@ class CommonTable {
         if($r['consent_idx']!=''){
             switch($r['consent_type']){
                 case "11": //勤怠(2024)
+                    // print_r($r);
                     if($execute=='execute'){
                         $jdata = json_decode($r['inside_column5']);
+                        // print_r($jdata);
+                        $total_data = (array) $jdata->total;
+                        $qry=$this->sql->select("commute_work_record_monthly")->where(array(
+                            "employee_idx"=>$r['consent_id'],
+                            "reg_date"=>$r['inside_column1'],
+                        ));
+                        $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+                        $data = array(
+                            "new_type"=>"y",
+                            "required_work_days"=>$total_data['required_work_days'],
+                            "base_work_time_mins"=>$total_data['base_work_time_mins'],
+                            "base_overwork_time_mins"=>$total_data['base_overwork_time_mins'],
+                            "work_time_mins"=>$total_data['work_time_mins'],
+                            "overwork_time_mins"=>$total_data['overwork_time_mins'],
+                            "work_days"=>$total_data['work_days'],
+                            "work_days_home"=>$total_data['work_days_home'],
+                            "late_days"=>$total_data['late_days'],
+                            "early_out"=>$total_data['early_out'],
+                            "absence_days"=>$total_data['absence_days'],
+                            "work_in_holiday_days"=>$total_data['work_in_holiday_days'],
+                            "legal_holiday_overtime_mins"=>$total_data['legal_holiday_overtime_mins'],
+                            "holiday_overtime_mins"=>$total_data['holiday_overtime_mins'],
+                            "night_overwork_time_mins"=>$total_data['night_overwork_time_mins'],
+                            "night_overwork_time_in_holiday_mins"=>$total_data['night_overwork_time_in_holiday_mins'],
+                            "paid_vac_days"=>$total_data['paid_vac_days'],
+                            "consent_status"=>"complete",
+                            "wdate"=>date("Y-m-d H:i:s")
+                        );
+                        if($chk['idx']!=''){
+                            $qry = $this->sql->update("commute_work_record_monthly")->set($data)->where(array(
+                                "employee_idx"=>$r['consent_id'],
+                                "reg_date"=>$r['inside_column1'],
+                            ));
+                        }else{
+                            $data['employee_idx']=$r['consent_id'];
+                            $data['reg_date']=$r['inside_column1'];
+                            $qry = $this->sql->insert("commute_work_record_monthly")->values($data);
+                        }
+                        $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+
+                        $qry=$this->sql->delete("commute_work_record_2024")->where(array(
+                            "employee_idx"=>$r['consent_id'],
+                            "month"=>$r['inside_column1'],
+                        ));
+                        $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+                        foreach($jdata->daily as $drow){
+                            $j = (array) $drow;
+                            print_r($j);
+                            $data = array(
+                                "employee_idx"=>$r['consent_id'],
+                                "project_no"=>$j['com_id'],
+                                "start_at"=>$j['start_at'],
+                                "end_at"=>$j['end_at'],
+                                "reg_date"=>date("Y-m-d H:i:s"),
+                                "month"=>substr($j['date'],0,6),
+                                "date"=>$j['date'],
+                                "reason"=>$j['reason'],
+                                "is_telework"=>$j['is_telework'],
+                                "is_late"=>$j['is_late'],
+                                "is_early"=>$j['is_early'],
+                                "work_time_mins"=>$j['work_time_mins'],
+                                "rest_time_mins"=>$j['rest_time_mins'],
+                                "in_legal_overtime_mins"=>$j['in_legal_overtime_mins'],
+                                "out_legal_overtime_mins"=>$j['out_legal_overtime_mins'],
+                                "night_overtime_mins"=>$j['night_overtime_mins'],
+                                "holiday_overtime_mins"=>$j['holiday_overtime_mins'],
+                                "legal_holiday_overtime_mins"=>$j['legal_holiday_overtime_mins'],
+                                "holiday_night_overtime_mins"=>$j['holiday_night_overtime_mins']
+                            );
+                            $qry = $this->sql->insert("commute_work_record_2024")->values($data);
+                            $this->sql->prepareStatementForSqlObject($qry)->execute();
+                        }
+
+
+
+                        exit;
                         // 여기까지 했다. 20240315
 
                     }else if($execute=='revert'){
@@ -2646,6 +2726,7 @@ class CommonTable {
                     "inside_column2"=>$p['inside_column2'],
                     "inside_column3"=>$p['inside_column3'],
                     "inside_column4"=>$p['inside_column4'],
+                    "inside_column5"=>$p['inside_column5'],
                 );
 
                 if($p['mid_consent_id']!=''){

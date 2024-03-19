@@ -32,16 +32,16 @@ $yobi = array("日","月","火","水","木","金","土");
 
 
 <div class='' style='position:relative;height:34px;overflow:hidden;'>
-	<div style='position:relative;float:left;margin-top:2px;z-index:5;'>
+<!-- 	<div style='position:relative;float:left;margin-top:2px;z-index:5;'>
 		<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-			<a href='/attendance/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo $this->dates?>' class="btn btn-secondary active" onclick='showon();'>月</a>
+ -->			<!-- <a href='/attendance/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo $this->dates?>' class="btn btn-secondary active" onclick='showon();'>月</a> -->
 			<!-- <a href='/attendance/log_member_yearly?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo substr($this->dates,0,4)?>' class="btn btn-secondary" onclick='showon();'>年</a> -->
-		</div>
+<!-- 		</div>
 	</div>
 	<div style='position:relative;float:right;z-index:5;'>
 	</div>
-	<p class='clearfix'></p>
-	<div style='text-align:center;position:relative;top:-33px;left:-70px;z-index:4;font-size:14pt;'>
+ -->	<p class='clearfix'></p>
+	<div style='text-align:center;position:relative;z-index:4;font-size:14pt;'>
 		<a href='/attendance/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01")-60*60*24*25)?>' onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー"/></a>
 		&nbsp; &nbsp;
 		<?php echo substr($this->dates,0,4)."年 ".substr($this->dates,-2,2)."月";?> <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt="" width="28" height="28" title="カレンダー" id='datepickerview'/></a>
@@ -168,7 +168,7 @@ $total_paid_times = $work_time_mins + $paid_holiday_times;
 			<th>休日出勤</th>
 			<th>休日出勤</th>
 		</tr>
-		<tr>
+		<tr style="color: #000000;font-family: 'Noto Sans JP', sans-serif;font-size: 20px;">
 			<td><?php echo $need_working_day?></td>
 			<td colspan='2'><?php echo $working_day?>(<?php echo $telework_day?>)</td>
 			<td><?php echo $not_working_day?></td>
@@ -192,7 +192,7 @@ $total_paid_times = $work_time_mins + $paid_holiday_times;
 			<th style='padding-top:4px;padding-bottom:4px;'>実質勤務時間</th>
 			<th style='padding-top:4px;padding-bottom:4px;'>有給休暇分</th>
 		</tr>
-		<tr>
+		<tr style="color: #000000;font-family: 'Noto Sans JP', sans-serif;font-size: 20px;">
 			<td><?php echo ($need_working_day*8)?>h ~ <?php echo ($need_working_day*8)+20?>h</td>
 			<td><?php echo tocalctime($work_time_mins)?></td>
 			<td><?php echo tocalctime($paid_holiday_times)?></td>
@@ -299,9 +299,9 @@ $total_paid_times = $work_time_mins + $paid_holiday_times;
 					<td class='text-center'><?php echo tocalctime($l['night_overtime_mins'])?></td>
 					<td class='text-center'><?php echo tocalctime($l['holiday_overtime_mins'])?></td>
 					<td class='text-center'><?php echo tocalctime($l['legal_holiday_overtime_mins'])?></td>
-					<td class='text-left'><?php echo tocalctime($l['holiday_night_overtime_mins'])?></td>
+					<td class='text-center'><?php echo tocalctime($l['holiday_night_overtime_mins'])?></td>
 
-					<td><?php
+					<td class='text-left'><?php
 						echo $l['holiday']['reason'];
 						echo $l['reason'];
 					?></td>
@@ -310,24 +310,9 @@ $total_paid_times = $work_time_mins + $paid_holiday_times;
 		<?php $i++; endforeach;
 		else:?>
 			<tr>
-				<td colspan='9' class='text-center'>データがありません。</td>
+				<td colspan='13' class='text-center'>データがありません。</td>
 			</tr>
 		<?php endif; ?>
-		<tr>
-			<td colspan='9' >
-				     勤務時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['calc_full'])['kanji']?>
-				   　実時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['calc_real'])['kanji']?>
-				   　遅刻：<?php echo $this->attendancelist['calc_late']?>回
-				   　早退：<?php echo $this->attendancelist['calc_early']?>回
-				   　休暇：<?php echo $this->attendancelist['calc_freeday']?>日　
-				<br/>法定休日：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['calc_fullfree'])['kanji']?>
-				   　所定休日：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['calc_halffree'])['kanji']?>
-				   　深夜勤務：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['work_night'])['kanji']?>
-				   　法廷残業時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['work_pluspay'])['kanji']?>
-				   　所定残業時間：<?php echo \Custom\Session\UserFunc::calc_hours($this->attendancelist['work_controltime'])['kanji']?>
-				<br/>
-			</td>
-		</tr>
 	</table>
 </div>
 
