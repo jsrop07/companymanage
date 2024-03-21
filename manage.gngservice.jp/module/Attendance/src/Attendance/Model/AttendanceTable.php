@@ -1127,6 +1127,19 @@ class AttendanceTable {
                     $qry = $this->sql->insert("commute_work_record_2024")->values($data);
                     $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }
+
+                if($res){
+                    unset($rets);
+                    $rets['date']=$j['date'];
+                    $rets['status']='OK';
+                    $ret[]=$rets;
+                }else{
+                    unset($rets);
+                    $rets['date']=$j['date'];
+                    $rets['status']='FAIL';
+                    $rets['error_code']="CAN'T_INSERT_WORK_RECORD";
+                    $ret[]=$rets;
+                }
             }else if($j['delete']=='1'){
                 $qry = $this->sql->delete("commute_work_record_2024")->where(array(
                     "employee_idx"=>$employee_idx,
@@ -1140,18 +1153,7 @@ class AttendanceTable {
                 $ret[]=$rets;
             }
 
-            if($res){
-                unset($rets);
-                $rets['date']=$j['date'];
-                $rets['status']='OK';
-                $ret[]=$rets;
-            }else{
-                unset($rets);
-                $rets['date']=$j['date'];
-                $rets['status']='FAIL';
-                $rets['error_code']="CAN'T_INSERT_WORK_RECORD";
-                $ret[]=$rets;
-            }
+
         }
         return $ret;
     }
