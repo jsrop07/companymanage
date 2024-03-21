@@ -2293,6 +2293,7 @@ class CommonTable {
                         }
                         $this->sql->prepareStatementForSqlObject($qry)->execute();
                     }else if($execute=='revert'){
+                        $pexp = explode("|",$r['inside_column2']);
                         $qry = $this->sql->select("commute_expense")->where(array(
                             "employee_idx"=>$r['consent_id'],
                             "category"=>$r['inside_column1'],

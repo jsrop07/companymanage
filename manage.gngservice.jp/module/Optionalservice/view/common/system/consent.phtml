@@ -170,6 +170,15 @@
 		</tr>
 		<?php if(sizeof($this->loglist)>0):
 			foreach($this->loglist as $l):?>
+
+				<?php
+				if($l["consent_status"]=='1' && $l['mid_consenter']==''){
+					$consent_status='2';
+				}else{
+					$consent_status=$l['consent_status'];
+				}?>
+
+
 				<tr style='cursor:pointer' onclick='location.href="/system/consent/detail?consent_idx=<?php echo $l['consent_idx']?>";'>
 					<td class='text-center'><?php echo date("Y/m/d H:i",strtotime($l['consent_date']))?></td>
 					<td class='text-center'><?php switch($l['consent_type']){
@@ -183,7 +192,7 @@
 					<td class='text-center'><?php echo $l['consent_name'];?></td>
 					<td class='text-center'><?php echo $l['middle_consent_name'];?></td>
 					<td class='text-center'><?php if($l['final_consent_name']!=''){ echo $l['final_consent_name']; }else{ echo "<span style='color:gray'>未定</span>"; }?></td>
-					<td class='text-center'><?php echo $this->range[$l['consent_status']]?></td>
+					<td class='text-center'><?php echo $this->range[$consent_status]?></td>
 				</tr>
 		<?php endforeach;
 		endif; ?>
