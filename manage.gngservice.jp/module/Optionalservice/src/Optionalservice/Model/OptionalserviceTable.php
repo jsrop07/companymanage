@@ -134,7 +134,7 @@ class OptionalserviceTable {
 
 
     public function getMailForm($mail_key){
-        $qry=$this->sql->select("mailform_master")->where("mailkey='".$mail_key."'");
+        $qry=$this->sql->select("master_mailform")->where("mailkey='".$mail_key."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         return $res;
     }
@@ -602,7 +602,7 @@ class OptionalserviceTable {
 
         $qry->join("depart_info",new Expression("concat(depart_info.depart_first_code,depart_info.depart_second_code,depart_info.depart_third_code,depart_info.depart_forth_code)=employee_info_1.depart_code"),array("depart_name"=>"depart_name"),"LEFT");
 
-        $qry->join("position_master","position_master.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
+        $qry->join("master_position","master_position.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
 
         $qry->join("project_info","project_info.project_no=employee_info_1.project_no_1",array("project_name"=>"project_name"),"LEFT");
 
@@ -925,7 +925,7 @@ class OptionalserviceTable {
 
         $qry->join("depart_info",new Expression("concat(depart_info.depart_first_code,depart_info.depart_second_code,depart_info.depart_third_code,depart_info.depart_forth_code)=employee_info_1.depart_code"),array("depart_name"=>"depart_name"),"LEFT");
 
-        $qry->join("position_master","position_master.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
+        $qry->join("master_position","master_position.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
 
         $qry->join("project_info","project_info.project_no=employee_info_1.project_no_1",array("project_name"=>"project_name"),"LEFT");
 
@@ -1517,7 +1517,7 @@ class OptionalserviceTable {
 
 
     public function getHolidayType(){
-        $qry=$this->sql->select("holiday_type_master")->order("holiday_code asc");
+        $qry=$this->sql->select("master_holiday_type")->order("holiday_code asc");
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rrr=[];
         foreach($r as $rr){
@@ -1528,7 +1528,7 @@ class OptionalserviceTable {
 
 
     public function getVisaMaster(){
-        $qry=$this->sql->select("visa_master")->order("seq asc");
+        $qry=$this->sql->select("master_visa")->order("seq asc");
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rrr=[];
         foreach($r as $rr){
@@ -2096,8 +2096,8 @@ class OptionalserviceTable {
                         if($retd['reason_type']=='11' || $retd['reason_type']=='12'){
                             $use_days-=0.5;
                         }
-                        $holiday_type_master=$this->getHolidayTypeMaster();
-                        foreach($holiday_type_master as $htm){
+                        $master_holiday_type=$this->getHolidayTypeMaster();
+                        foreach($master_holiday_type as $htm){
                             if($htm['holiday_type']=='unpaid'){
                                 if($r['inside_column3']==$htm['holiday_code']){
                                     $use_days=0;
@@ -2124,8 +2124,8 @@ class OptionalserviceTable {
                         $retd['employee_idx']=$r['consent_id'];
                         $retd['reason']=$r['inside_column4']." （".$use_days."日間）";
                         $retd['reason_type']=$r['inside_column3'];
-                        $holiday_type_master=$this->getHolidayTypeMaster();
-                        foreach($holiday_type_master as $htm){
+                        $master_holiday_type=$this->getHolidayTypeMaster();
+                        foreach($master_holiday_type as $htm){
                             if($htm['holiday_type']=='unpaid'){
                                 if($r['inside_column3']==$htm['holiday_code']){
                                     $use_days=0;
@@ -2173,9 +2173,9 @@ class OptionalserviceTable {
     }
 
     public function setHolidayHistory($retd){
-        $holiday_type_master=$this->getHolidayTypeMaster();
+        $master_holiday_type=$this->getHolidayTypeMaster();
         $paid_type='paid';
-        foreach($holiday_type_master as $htm){
+        foreach($master_holiday_type as $htm){
             if($htm['holiday_type']=='unpaid'){
                 if($htm['holiday_code']==$retd['reason_type']){
                     $paid_type='unpaid';
@@ -2356,7 +2356,7 @@ class OptionalserviceTable {
 
     }
     public function getHolidayAll($dates){
-        $qry=$this->sql->select("holiday_master")->where("left(holiday_date,7)='".$dates."'");
+        $qry=$this->sql->select("master_holiday")->where("left(holiday_date,7)='".$dates."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         foreach($res as $r){
@@ -2365,7 +2365,7 @@ class OptionalserviceTable {
         return $rr;
     }
     public function getHolidayTypeMaster(){
-        $qry=$this->sql->select("holiday_type_master")->order("holiday_code asc");
+        $qry=$this->sql->select("master_holiday_type")->order("holiday_code asc");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         foreach($res as $r){
@@ -2462,7 +2462,7 @@ class OptionalserviceTable {
 
         // get consenter position
         if($res['position_code']!=''){
-            $qry=$this->sql->select("position_master")->where("position_code='".$res['position_code']."'");
+            $qry=$this->sql->select("master_position")->where("position_code='".$res['position_code']."'");
             $cres=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             $data['position_name']=$cres['position_name'];
         }

@@ -69,7 +69,7 @@
 				<div class='error_text' id='position_msgbox'></div>
 				<select name='position' class='form-control form-control-sm' style='width:163px;'>
 					<option value=''> ---- </option>
-					<?php foreach($this->position_master as $p):?>
+					<?php foreach($this->master_position as $p):?>
 						<option value='<?php echo $p['position_code']?>'><?php echo $p['position_name']?></option>
 					<?php endforeach?>
 				</select>

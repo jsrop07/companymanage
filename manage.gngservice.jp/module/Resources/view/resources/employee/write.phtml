@@ -505,7 +505,7 @@
 					<div class='col-sm-9'>
 						<p class='error_text' id='visa_code_msgbox'></p>
 						<select name='visa_code' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-							<?php foreach($this->visa_master as $v):?>
+							<?php foreach($this->master_visa as $v):?>
 								<option value='<?php echo $v['visa_code']?>'><?php echo $v['visa_name']?></option>
 							<?php endforeach?>
 						</select>

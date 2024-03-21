@@ -496,7 +496,7 @@ class ResourcesTable {
 
         $qry->join("depart_info",new Expression("employee_info_1.depart_code=concat(depart_info.depart_first_code,depart_info.depart_second_code,depart_info.depart_third_code,depart_info.depart_forth_code)"),array("depart_name"=>"depart_name"),"LEFT");
 
-        $qry->join("position_master",new Expression("employee_info_1.position_code=position_master.position_code"),array("position_name"=>"position_name"),"LEFT");
+        $qry->join("master_position",new Expression("employee_info_1.position_code=master_position.position_code"),array("position_name"=>"position_name"),"LEFT");
 
         $qry->join("project_history","employee_info_1.employee_idx=project_history.employee_idx",array("project_start_date"=>"start_date","project_end_date"=>"end_date"),"LEFT");
         // $qry->where("(project_history.end_date>'".date("Ymd")."' or project_history.end_date is null)");
@@ -621,7 +621,7 @@ class ResourcesTable {
             $ret['data1']['last_consent_name_'.$i]=$res2['consent_name'];
         }
 
-        $qry=$this->sql->select("visa_master")->where("visa_code='".$ret['data4']['visa_code']."'");
+        $qry=$this->sql->select("master_visa")->where("visa_code='".$ret['data4']['visa_code']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $ret['data4']['visa_name']=$res['visa_name'];
 
@@ -671,7 +671,7 @@ class ResourcesTable {
             }
         }
 
-        $qry=$this->sql->select("position_master")->where("position_code='".$ret['data1']['position_code']."'");
+        $qry=$this->sql->select("master_position")->where("position_code='".$ret['data1']['position_code']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $ret['position_name']=$res['position_name'];
 
@@ -736,7 +736,7 @@ class ResourcesTable {
 
 
     public function getVisaMaster(){
-        $qry=$this->sql->select("visa_master")->order("seq asc");
+        $qry=$this->sql->select("master_visa")->order("seq asc");
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
 
@@ -791,7 +791,7 @@ class ResourcesTable {
     }
 
     public function getPositionMaster(){
-        $qry=$this->sql->select("position_master")->order("seq asc");
+        $qry=$this->sql->select("master_position")->order("seq asc");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         foreach($res as $r){

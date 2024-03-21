@@ -120,7 +120,7 @@
 			<div class='form-group row' style='border-bottom:0;'>
 				<label class='col-sm-3'>役職</label>
 				<div class='col-sm-9'>
-					<?php foreach($this->position_master as $ps){
+					<?php foreach($this->master_position as $ps){
 						if($ps['position_code']==$this->s['position']){
 							echo $ps['position_name'];
 						}
@@ -313,7 +313,7 @@
 					<div class='form-group row'>
 						<label class='col-sm-3'>在留資格</label>
 						<div class='col-sm-9'>
-							<?php foreach($this->visa_master as $v):
+							<?php foreach($this->master_visa as $v):
 								if($this->s['visa_code']==$v['visa_code']):?>
 									<?php echo $v['visa_name']?>
 								<?php endif?>

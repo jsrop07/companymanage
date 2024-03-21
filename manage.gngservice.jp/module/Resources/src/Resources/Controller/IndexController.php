@@ -375,7 +375,7 @@ class IndexController extends AbstractActionController
 		$r=$this->params()->fromRoute();
 		$vm=new ViewModel();
 
-		$vm->visa_master=$tbl->getVisaMaster();
+		$vm->master_visa=$tbl->getVisaMaster();
 
 		if($q['idx']!=''){
 			if($_SESSION['adminInfo']['UW']['idx']!=$q['idx']){
@@ -543,7 +543,7 @@ class IndexController extends AbstractActionController
 			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
 		}
 
-		$vm->position_master=$tbl->getPositionMaster();
+		$vm->master_position=$tbl->getPositionMaster();
 
 		if($q['idx']!=''){
 			$vmd=$tbl->getEmployeeInfo($q['idx']);
@@ -829,8 +829,8 @@ class IndexController extends AbstractActionController
 		}
 
 
-		$vm->position_master=$tbl->getPositionMaster();
-		$vm->visa_master=$tbl->getVisaMaster();
+		$vm->master_position=$tbl->getPositionMaster();
+		$vm->master_visa=$tbl->getVisaMaster();
 		$vm->all_group_master=$tbl->getAllGroupMaster();
 
 		$vm->departInfo=$tbl->getSelectedDepartInfo($vm->s['depart_1'],$vm->s['depart_2'],$vm->s['depart_3'],$vm->s['depart_4']);

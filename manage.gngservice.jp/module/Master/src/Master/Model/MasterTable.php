@@ -46,7 +46,7 @@ class MasterTable {
 
 
     public function getPaymentmanagerList(){
-        $qry=$this->sql->select("paymentmanager_master")->order("seq asc");
+        $qry=$this->sql->select("master_paymentmanager")->order("seq asc");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rets=[];
         foreach($res as $r){
@@ -61,7 +61,7 @@ class MasterTable {
 
 
     public function getPositionList(){
-        $qry=$this->sql->select("position_master")->order("seq asc");
+        $qry=$this->sql->select("master_position")->order("seq asc");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rets=[];
         foreach($res as $r){
@@ -74,7 +74,7 @@ class MasterTable {
     }
 
     public function getPositionInfo($p){
-        $qry=$this->sql->select("position_master")->where("position_code='".$p['position_code']."'");
+        $qry=$this->sql->select("master_position")->where("position_code='".$p['position_code']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         if($res['position_code']!=''){
             $qry=$this->sql->select("employee_info_1")->where("position_code='".$res['position_code']."' and work_status!=4 and record_status='0'");
@@ -91,16 +91,16 @@ class MasterTable {
 
     public function setPositionInfo($p){
         if($p['actions']=='edit'){
-            $qry=$this->sql->select("position_master")->where("position_code='".$p['position_code']."'");
+            $qry=$this->sql->select("master_position")->where("position_code='".$p['position_code']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['position_code']==''){
                 return 'nocode';
             }
-            $qry=$this->sql->update("position_master")->set(array("position_name"=>$p['position_name']))->where("position_code='".$p['position_code']."'");
+            $qry=$this->sql->update("master_position")->set(array("position_name"=>$p['position_name']))->where("position_code='".$p['position_code']."'");
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             return 'ok';
         }else if($p['actions']=='delete'){
-            $qry=$this->sql->select("position_master")->where("position_code='".$p['position_code']."'");
+            $qry=$this->sql->select("master_position")->where("position_code='".$p['position_code']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['position_code']==''){
                 return 'nocode';
@@ -110,21 +110,21 @@ class MasterTable {
                 if($chk->count()>0){
                     return 'existsmember';
                 }else{
-                    $qry=$this->sql->delete("position_master")->where("position_code='".$p['position_code']."'");
+                    $qry=$this->sql->delete("master_position")->where("position_code='".$p['position_code']."'");
                     $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
                     return 'ok';
                 }
             }
         }else{
-            $qry=$this->sql->select("position_master")->where("position_code='".$p['position_code']."'");
+            $qry=$this->sql->select("master_position")->where("position_code='".$p['position_code']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['position_code']!=''){
                 return 'existscode';
             }
-            $qry=$this->sql->select("position_master")->order("seq desc")->limit(1);
+            $qry=$this->sql->select("master_position")->order("seq desc")->limit(1);
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             $seq=$res['seq']+1;
-            $qry=$this->sql->insert("position_master")->values(array("position_code"=>$p['position_code'],"position_name"=>$p['position_name'],"seq"=>$seq));
+            $qry=$this->sql->insert("master_position")->values(array("position_code"=>$p['position_code'],"position_name"=>$p['position_name'],"seq"=>$seq));
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             return 'ok';
         }
@@ -137,7 +137,7 @@ class MasterTable {
 
 
     public function getSkillList($q){
-        $qry=$this->sql->select("skill_master")->order("skill_type asc")->order("skill_name asc");
+        $qry=$this->sql->select("master_skill")->order("skill_type asc")->order("skill_name asc");
         if($q['skill_type']!=''){
             $qry->where("skill_type='".$q['skill_type']."'");
         }
@@ -170,7 +170,7 @@ class MasterTable {
     }
 
     public function getSkillInfo($p){
-        $qry=$this->sql->select("skill_master")->where("skill_code='".$p['skill_code']."' and skill_type='".$p['skill_type']."'");
+        $qry=$this->sql->select("master_skill")->where("skill_code='".$p['skill_code']."' and skill_type='".$p['skill_type']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         if($res['skill_code']!=''){
             $qry=$this->sql->select("project_info");
@@ -199,16 +199,16 @@ class MasterTable {
 
     public function setSkillInfo($p){
         if($p['actions']=='edit'){
-            $qry=$this->sql->select("skill_master")->where("skill_code='".$p['skill_code']."' and skill_type='".$p['origin_skill_type']."'");
+            $qry=$this->sql->select("master_skill")->where("skill_code='".$p['skill_code']."' and skill_type='".$p['origin_skill_type']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['skill_code']==''){
                 return 'nocode';
             }
-            $qry=$this->sql->update("skill_master")->set(array("skill_name"=>$p['skill_name'],"skill_type"=>$p['skill_type']))->where("skill_code='".$p['skill_code']."' and skill_type='".$p['origin_skill_type']."'");
+            $qry=$this->sql->update("master_skill")->set(array("skill_name"=>$p['skill_name'],"skill_type"=>$p['skill_type']))->where("skill_code='".$p['skill_code']."' and skill_type='".$p['origin_skill_type']."'");
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             return 'ok';
         }else if($p['actions']=='delete'){
-            $qry=$this->sql->select("skill_master")->where("skill_code='".$p['skill_code']."' and skill_type='".$p['origin_skill_type']."'");
+            $qry=$this->sql->select("master_skill")->where("skill_code='".$p['skill_code']."' and skill_type='".$p['origin_skill_type']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['skill_code']==''){
                 return 'nocode';
@@ -235,23 +235,23 @@ class MasterTable {
                 if(sizeof($mm)>0){
                     return 'existsmember';
                 }else{
-                    $qry=$this->sql->delete("skill_master")->where("skill_code='".$p['skill_code']."' and skill_type='".$p['origin_skill_type']."'");
+                    $qry=$this->sql->delete("master_skill")->where("skill_code='".$p['skill_code']."' and skill_type='".$p['origin_skill_type']."'");
                     $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
                     return 'ok';
                 }
             }
         }else{
-            $qry=$this->sql->select("skill_master")->where("skill_code='".$p['skill_code']."' and skill_type='".$p['skill_type']."'");
+            $qry=$this->sql->select("master_skill")->where("skill_code='".$p['skill_code']."' and skill_type='".$p['skill_type']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['skill_code']!=''){
                 return 'existscode';
             }
-            $qry=$this->sql->select("skill_master")->where("skill_name='".$p['skill_name']."' and skill_type='".$p['skill_type']."'");
+            $qry=$this->sql->select("master_skill")->where("skill_name='".$p['skill_name']."' and skill_type='".$p['skill_type']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['skill_code']!=''){
                 return 'existsname';
             }
-            $qry=$this->sql->insert("skill_master")->values(array("skill_code"=>$p['skill_code'],"skill_type"=>$p['skill_type'],"skill_name"=>$p['skill_name']));
+            $qry=$this->sql->insert("master_skill")->values(array("skill_code"=>$p['skill_code'],"skill_type"=>$p['skill_type'],"skill_name"=>$p['skill_name']));
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             return 'ok';
         }
@@ -259,19 +259,19 @@ class MasterTable {
     }
 
     public function getNewSkillType(){
-        $qry=$this->sql->select("skill_master")->where("skill_type='1'")->order("skill_code desc")->limit(1);
+        $qry=$this->sql->select("master_skill")->where("skill_type='1'")->order("skill_code desc")->limit(1);
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $ret[1]=substr("000".(intval($res['skill_code'])+1),-3,3);
-        $qry=$this->sql->select("skill_master")->where("skill_type='2'")->order("skill_code desc")->limit(1);
+        $qry=$this->sql->select("master_skill")->where("skill_type='2'")->order("skill_code desc")->limit(1);
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $ret[2]=substr("000".(intval($res['skill_code'])+1),-3,3);
-        $qry=$this->sql->select("skill_master")->where("skill_type='3'")->order("skill_code desc")->limit(1);
+        $qry=$this->sql->select("master_skill")->where("skill_type='3'")->order("skill_code desc")->limit(1);
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $ret[3]=substr("000".(intval($res['skill_code'])+1),-3,3);
-        $qry=$this->sql->select("skill_master")->where("skill_type='4'")->order("skill_code desc")->limit(1);
+        $qry=$this->sql->select("master_skill")->where("skill_type='4'")->order("skill_code desc")->limit(1);
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $ret[4]=substr("000".(intval($res['skill_code'])+1),-3,3);
-        $qry=$this->sql->select("skill_master")->where("skill_type='5'")->order("skill_code desc")->limit(1);
+        $qry=$this->sql->select("master_skill")->where("skill_type='5'")->order("skill_code desc")->limit(1);
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $ret[5]=substr("000".(intval($res['skill_code'])+1),-3,3);
 
@@ -290,7 +290,7 @@ class MasterTable {
 
 
     public function getHolidaytypeList($q){
-        $qry=$this->sql->select("holiday_type_master")->order("holiday_code asc");
+        $qry=$this->sql->select("master_holiday_type")->order("holiday_code asc");
         if($q['holiday_type']!=''){
             $qry->where("holiday_type='".$q['holiday_type']."'");
         }
@@ -309,7 +309,7 @@ class MasterTable {
     }
 
     public function getHolidaytypeInfo($p){
-        $qry=$this->sql->select("holiday_type_master")->where("holiday_code='".$p['holiday_code']."'");
+        $qry=$this->sql->select("master_holiday_type")->where("holiday_code='".$p['holiday_code']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         if($res['holiday_code']!=''){
             $qry=$this->sql->select("holiday_history")->where("reason_type='".$res['holiday_code']."'");
@@ -327,16 +327,16 @@ class MasterTable {
 
     public function setHolidaytypeInfo($p){
         if($p['actions']=='edit'){
-            $qry=$this->sql->select("holiday_type_master")->where("holiday_code='".$p['holiday_code']."'");
+            $qry=$this->sql->select("master_holiday_type")->where("holiday_code='".$p['holiday_code']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['holiday_code']==''){
                 return 'nocode';
             }
-            $qry=$this->sql->update("holiday_type_master")->set(array("holiday_name"=>$p['holiday_name'],"holiday_type"=>$p['holiday_type'],"max_date"=>$p['max_date'],"use_start"=>$p['use_start'],"use_end"=>$p['use_end'],"date_set"=>$p['date_set'],"comment_flg"=>$p['comment_flg'],"description"=>$p['description'],"show_member"=>$p['show_member']))->where("holiday_code='".$p['holiday_code']."'");
+            $qry=$this->sql->update("master_holiday_type")->set(array("holiday_name"=>$p['holiday_name'],"holiday_type"=>$p['holiday_type'],"max_date"=>$p['max_date'],"use_start"=>$p['use_start'],"use_end"=>$p['use_end'],"date_set"=>$p['date_set'],"comment_flg"=>$p['comment_flg'],"description"=>$p['description'],"show_member"=>$p['show_member']))->where("holiday_code='".$p['holiday_code']."'");
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             return 'ok';
         }else if($p['actions']=='delete'){
-            $qry=$this->sql->select("holiday_type_master")->where("holiday_code='".$p['holiday_code']."'");
+            $qry=$this->sql->select("master_holiday_type")->where("holiday_code='".$p['holiday_code']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['holiday_code']==''){
                 return 'nocode';
@@ -352,23 +352,23 @@ class MasterTable {
                 if(sizeof($mm)>0){
                     return 'existsmember';
                 }else{
-                    $qry=$this->sql->delete("holiday_type_master")->where("holiday_code='".$p['holiday_code']."'");
+                    $qry=$this->sql->delete("master_holiday_type")->where("holiday_code='".$p['holiday_code']."'");
                     $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
                     return 'ok';
                 }
             }
         }else{
-            $qry=$this->sql->select("holiday_type_master")->where("holiday_code='".$p['holiday_code']."'");
+            $qry=$this->sql->select("master_holiday_type")->where("holiday_code='".$p['holiday_code']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['holiday_code']!=''){
                 return 'existscode';
             }
-            $qry=$this->sql->select("holiday_type_master")->where("holiday_name='".$p['holiday_name']."'");
+            $qry=$this->sql->select("master_holiday_type")->where("holiday_name='".$p['holiday_name']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['holiday_code']!=''){
                 return 'existsname';
             }
-            $qry=$this->sql->insert("holiday_type_master")->values(array("holiday_code"=>$p['holiday_code'],"holiday_name"=>$p['holiday_name'],"holiday_type"=>$p['holiday_type'],"max_date"=>$p['max_date'],"use_start"=>$p['use_start'],"use_end"=>$p['use_end'],"date_set"=>$p['date_set'],"comment_flg"=>$p['comment_flg'],"description"=>$p['description'],"show_member"=>$p['show_member']));
+            $qry=$this->sql->insert("master_holiday_type")->values(array("holiday_code"=>$p['holiday_code'],"holiday_name"=>$p['holiday_name'],"holiday_type"=>$p['holiday_type'],"max_date"=>$p['max_date'],"use_start"=>$p['use_start'],"use_end"=>$p['use_end'],"date_set"=>$p['date_set'],"comment_flg"=>$p['comment_flg'],"description"=>$p['description'],"show_member"=>$p['show_member']));
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             return 'ok';
         }
@@ -386,7 +386,7 @@ class MasterTable {
 
 
     public function getHolidaysYears(){
-        $qry=$this->sql->select("holiday_master")->columns(array("years"=>new Expression("left(holiday_date,4)")))->group(new Expression("left(holiday_date,4)"))->order(new Expression("left(holiday_date,4) asc"));
+        $qry=$this->sql->select("master_holiday")->columns(array("years"=>new Expression("left(holiday_date,4)")))->group(new Expression("left(holiday_date,4)"))->order(new Expression("left(holiday_date,4) asc"));
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         foreach($res as $r){
@@ -396,7 +396,7 @@ class MasterTable {
     }
 
     public function getholidaysList($q){
-        $qry=$this->sql->select("holiday_master")->order("holiday_date asc");
+        $qry=$this->sql->select("master_holiday")->order("holiday_date asc");
         if($q['holiday_year']!=''){
             $qry->where("left(holiday_date,4)='".$q['holiday_year']."'");
         }
@@ -410,38 +410,38 @@ class MasterTable {
     }
 
     public function getholidaysInfo($p){
-        $qry=$this->sql->select("holiday_master")->where("holiday_date='".$p['holiday_date']."'");
+        $qry=$this->sql->select("master_holiday")->where("holiday_date='".$p['holiday_date']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         return $res;
     }
 
     public function setholidaysInfo($p){
         if($p['actions']=='edit'){
-            $qry=$this->sql->select("holiday_master")->where("holiday_date='".$p['holiday_date']."'");
+            $qry=$this->sql->select("master_holiday")->where("holiday_date='".$p['holiday_date']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['holiday_date']==''){
                 return 'nocode';
             }
-            $qry=$this->sql->update("holiday_master")->set(array("holiday_name"=>$p['holiday_name'],"holiday_type"=>$p['holiday_type']))->where("holiday_date='".$p['holiday_date']."'");
+            $qry=$this->sql->update("master_holiday")->set(array("holiday_name"=>$p['holiday_name'],"holiday_type"=>$p['holiday_type']))->where("holiday_date='".$p['holiday_date']."'");
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             return 'ok';
         }else if($p['actions']=='delete'){
-            $qry=$this->sql->select("holiday_master")->where("holiday_date='".$p['holiday_date']."'");
+            $qry=$this->sql->select("master_holiday")->where("holiday_date='".$p['holiday_date']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['holiday_date']==''){
                 return 'nocode';
             }else{
-                $qry=$this->sql->delete("holiday_master")->where("holiday_date='".$p['holiday_date']."'");
+                $qry=$this->sql->delete("master_holiday")->where("holiday_date='".$p['holiday_date']."'");
                 $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
                 return 'ok';
             }
         }else{
-            $qry=$this->sql->select("holiday_master")->where("holiday_date='".$p['holiday_date']."'");
+            $qry=$this->sql->select("master_holiday")->where("holiday_date='".$p['holiday_date']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['holiday_date']!=''){
                 return 'existscode';
             }
-            $qry=$this->sql->insert("holiday_master")->values(array("holiday_date"=>$p['holiday_date'],"holiday_name"=>$p['holiday_name'],"holiday_type"=>$p['holiday_type']));
+            $qry=$this->sql->insert("master_holiday")->values(array("holiday_date"=>$p['holiday_date'],"holiday_name"=>$p['holiday_name'],"holiday_type"=>$p['holiday_type']));
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             return 'ok';
         }
@@ -461,7 +461,7 @@ class MasterTable {
 
 
     public function getVisaList($q){
-        $qry=$this->sql->select("visa_master")->order("seq asc");
+        $qry=$this->sql->select("master_visa")->order("seq asc");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rets=[];
         foreach($res as $r){
@@ -471,44 +471,44 @@ class MasterTable {
     }
 
     public function getVisaInfo($p){
-        $qry=$this->sql->select("visa_master")->where("visa_code='".$p['visa_code']."'");
+        $qry=$this->sql->select("master_visa")->where("visa_code='".$p['visa_code']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         return $res;
     }
 
     public function setVisaInfo($p){
         if($p['actions']=='edit'){
-            $qry=$this->sql->select("visa_master")->where("visa_code='".$p['visa_code']."'");
+            $qry=$this->sql->select("master_visa")->where("visa_code='".$p['visa_code']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['visa_code']==''){
                 return 'nocode';
             }
-            $qry=$this->sql->update("visa_master")->set(array("visa_name"=>$p['visa_name'],"seq"=>$p['seq']))->where("visa_code='".$p['visa_code']."'");
+            $qry=$this->sql->update("master_visa")->set(array("visa_name"=>$p['visa_name'],"seq"=>$p['seq']))->where("visa_code='".$p['visa_code']."'");
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             return 'ok';
         }else if($p['actions']=='delete'){
-            $qry=$this->sql->select("visa_master")->where("visa_code='".$p['visa_code']."'");
+            $qry=$this->sql->select("master_visa")->where("visa_code='".$p['visa_code']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['visa_code']==''){
                 return 'nocode';
             }else{
-                $qry=$this->sql->delete("visa_master")->where("visa_code='".$p['visa_code']."'");
+                $qry=$this->sql->delete("master_visa")->where("visa_code='".$p['visa_code']."'");
                 $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
                 return 'ok';
             }
         }else{
-            $qry=$this->sql->select("visa_master")->where("visa_code='".$p['visa_code']."'");
+            $qry=$this->sql->select("master_visa")->where("visa_code='".$p['visa_code']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['visa_code']!=''){
                 return 'existscode';
             }
-            $qry=$this->sql->select("visa_master")->order("seq desc")->limit(1);
+            $qry=$this->sql->select("master_visa")->order("seq desc")->limit(1);
             $chkseq=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             $seq=$chkseq['seq']+1;
             if($p['seq']==''){
                 $p['seq']=$seq;
             }
-            $qry=$this->sql->insert("visa_master")->values(array("visa_code"=>$p['visa_code'],"visa_name"=>$p['visa_name'],"seq"=>$p['seq']));
+            $qry=$this->sql->insert("master_visa")->values(array("visa_code"=>$p['visa_code'],"visa_name"=>$p['visa_name'],"seq"=>$p['seq']));
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             return 'ok';
         }

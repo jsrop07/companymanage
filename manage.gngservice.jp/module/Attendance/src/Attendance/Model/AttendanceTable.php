@@ -59,7 +59,7 @@ class AttendanceTable {
     }
 
     public function getMailForm($mail_key){
-        $qry=$this->sql->select("mailform_master")->where(array("mailkey"=>$mail_key));
+        $qry=$this->sql->select("master_mailform")->where(array("mailkey"=>$mail_key));
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         return $res;
     }
@@ -94,7 +94,7 @@ class AttendanceTable {
                 "salary_start_date>='".date("Y-m-d",time()-60*60*24*365)."'"
             ))->order("salary_start_date desc")->limit(1);
             $sares = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-            $qry=$this->sql->select("salary_masterdata_info")->where(array(
+            $qry=$this->sql->select("master_salary_masterdata")->where(array(
                 "grade_id"=>$sares['grade_id'],
                 "class_id"=>$sares['class_id'],
                 "salary_end_date"=>null
@@ -341,12 +341,12 @@ class AttendanceTable {
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
         $qry=$this->sql->select("employee_info_1")->columns(array("employeename"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)"),"employeename_eng"=>new Expression("concat(employee_name_eng_1,' ',employee_name_eng_2)"),"employeename_kana"=>new Expression("concat(employee_name_kana_1,' ',employee_name_kana_2)"),"hire_date"=>"hire_date","depart_code"=>"depart_code","company_mail"=>"company_mail"));
-        $qry->join("position_master","employee_info_1.position_code=position_master.position_code",array("position_name"=>"position_name"),"INNER");
+        $qry->join("master_position","employee_info_1.position_code=master_position.position_code",array("position_name"=>"position_name"),"INNER");
         $qry->where(array("employee_info_1.employee_idx"=>$res['employee_idx']));
         $res_temp=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $res['username']=$res_temp;
 
-        $qry=$this->sql->select("position_master")->order("position_code asc");
+        $qry=$this->sql->select("master_position")->order("position_code asc");
         $res_temp=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $res['position_default']=$res_temp;
 
@@ -699,7 +699,7 @@ class AttendanceTable {
         $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."') and work_status!=4");
 
 
-        $qry->join("position_master","position_master.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
+        $qry->join("master_position","master_position.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
 
 
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
@@ -796,7 +796,7 @@ class AttendanceTable {
         $user['employee']['salary_info'] = $salary_info;
 
 
-        $qry=$this->sql->select("holiday_master")->columns(array("date"=>"holiday_date","name"=>"holiday_name","type"=>"holiday_type"))->where("holiday_date>='".date("Y-01-01",time()-60*60*24*365)."' and holiday_date<='".date("Y-12-31",time()+60*60*24*365)."'");
+        $qry=$this->sql->select("master_holiday")->columns(array("date"=>"holiday_date","name"=>"holiday_name","type"=>"holiday_type"))->where("holiday_date>='".date("Y-01-01",time()-60*60*24*365)."' and holiday_date<='".date("Y-12-31",time()+60*60*24*365)."'");
         $hres=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $hh=[];
         foreach($hres as $h){
@@ -1700,7 +1700,7 @@ class AttendanceTable {
 
 
     public function getHolidayAll($dates){
-        $qry=$this->sql->select("holiday_master")->where("left(holiday_date,7)='".$dates."'");
+        $qry=$this->sql->select("master_holiday")->where("left(holiday_date,7)='".$dates."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         foreach($res as $r){
@@ -2878,13 +2878,13 @@ BS     BE
 //        $da=file_get_contents("https://holidays-jp.github.io/api/v1/date.json");
 //        $da=file_get_contents($_SERVER['DOCUMENT_ROOT']."/js/yasumi2018.json");
 /*
-        $holiday_master=json_decode($da);
-        if(sizeof($holiday_master)>0){
-            foreach($holiday_master as $dates => $name){
-                $qry=$this->sql->select("holiday_master")->where("holiday_date='".$dates."'");
+        $master_holiday=json_decode($da);
+        if(sizeof($master_holiday)>0){
+            foreach($master_holiday as $dates => $name){
+                $qry=$this->sql->select("master_holiday")->where("holiday_date='".$dates."'");
                 $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 if($res['holiday_date']==''){
-                    $qry=$this->sql->insert("holiday_master")->values(array("holiday_date"=>$dates,"holiday_name"=>$name));
+                    $qry=$this->sql->insert("master_holiday")->values(array("holiday_date"=>$dates,"holiday_name"=>$name));
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }
             }
@@ -3145,7 +3145,7 @@ BS     BE
 
         $qry->join("depart_info",new Expression("employee_info_1.depart_code=concat(depart_info.depart_first_code,depart_info.depart_second_code,depart_info.depart_third_code,depart_info.depart_forth_code)"),array("depart_name"=>"depart_name"),"LEFT");
 
-        $qry->join("position_master",new Expression("employee_info_1.position_code=position_master.position_code"),array("position_name"=>"position_name"),"LEFT");
+        $qry->join("master_position",new Expression("employee_info_1.position_code=master_position.position_code"),array("position_name"=>"position_name"),"LEFT");
 
         $qry->join("project_info",new Expression("employee_info_1.project_no_1=project_info.project_no"),array("project_name"=>"project_name","start_date"=>"start_date","end_date"=>"end_date"),"LEFT");
 
@@ -3157,7 +3157,7 @@ BS     BE
 
 
     public function getVisaMaster(){
-        $qry=$this->sql->select("visa_master")->order("seq asc");
+        $qry=$this->sql->select("master_visa")->order("seq asc");
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
 
@@ -3211,7 +3211,7 @@ BS     BE
     }
 
     public function getPositionMaster(){
-        $qry=$this->sql->select("position_master")->order("seq asc");
+        $qry=$this->sql->select("master_position")->order("seq asc");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         return $res;
     }

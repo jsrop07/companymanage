@@ -1422,7 +1422,7 @@ delete from commute_holiday where project_no is null;
 		$r=$this->params()->fromRoute();
 		$vm=new ViewModel();
 
-		$vm->visa_master=$tbl->getVisaMaster();
+		$vm->master_visa=$tbl->getVisaMaster();
 		$vm->last_employee_no=substr("000".(intval($tbl->getLastEmployeeNo())+1),-4,4);
 
 		$vm->s=$_SESSION['adminInfo']['UW'];
@@ -1468,7 +1468,7 @@ delete from commute_holiday where project_no is null;
 			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
 		}
 
-		$vm->position_master=$tbl->getPositionMaster();
+		$vm->master_position=$tbl->getPositionMaster();
 			$vm->s=$_SESSION['adminInfo']['UW'];
 		$this->layout()->setVariables(array('config'=>$config));
 		$vm->setTemplate("resources/employee/write_3step");
@@ -1579,8 +1579,8 @@ delete from commute_holiday where project_no is null;
 
 		$vm->all_live_project_master=$tbl->getAllLiveProjectMaster();
 		$vm->s=$_SESSION['adminInfo']['UW'];
-		$vm->position_master=$tbl->getPositionMaster();
-		$vm->visa_master=$tbl->getVisaMaster();
+		$vm->master_position=$tbl->getPositionMaster();
+		$vm->master_visa=$tbl->getVisaMaster();
 		$vm->all_group_master=$tbl->getAllGroupMaster();
 
 		$vm->departInfo=$tbl->getSelectedDepartInfo($vm->s['depart_1'],$vm->s['depart_2'],$vm->s['depart_3'],$vm->s['depart_4']);
