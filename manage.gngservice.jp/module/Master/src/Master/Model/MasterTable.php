@@ -50,9 +50,19 @@ class MasterTable {
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rets=[];
         foreach($res as $r){
-            $qry=$this->sql->select("employee_info_1")->where("position_code='".$r['position_code']."' and work_status!=4 and record_status='0'");
-            $mem=$this->sql->prepareStatementForSqlObject($qry)->execute();
-            $r['member_length']=$mem->count();
+            $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$r['employee_idx']."'");
+            $qry->join(
+                "master_depart",
+                new Expression("employee_info_1.depart_code=concat(master_depart.depart_first_code,master_depart.depart_second_code,master_depart.depart_third_code,master_depart.depart_forth_code)"),array("depart_name"=>"depart_name"),"INNER");
+            $mem=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $qry=$this->sql->select("master_depart")->where(array(
+                "depart_first_code"=>substr($mem['depart_code'],0,3),
+                "depart_second_code"=>"000",
+                "depart_third_code"=>"000",
+                "depart_forth_code"=>"000"));
+            $depart_first_name = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $mem['depart_first_name']=$depart_first_name['depart_name'];
+            $r['info']=$mem;
             $rets[]=$r;
         }
         return $rets;

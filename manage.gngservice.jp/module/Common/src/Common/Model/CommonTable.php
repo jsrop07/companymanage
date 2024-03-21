@@ -490,12 +490,12 @@ class CommonTable {
             $ret['comment']=$res['comment'];
             $ret['comment_open']=$res['comment_open'];
 
-            $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3)));
+            $qry=$this->sql->select("master_depart")->where(array("depart_first_code"=>substr($res['depart_code'],0,3)));
             $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             $ret['depart1_name'] = $cret['depart_name'];
 
             if(substr($res['depart_code'],3,3)!='000'){
-                $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3)));
+                $qry=$this->sql->select("master_depart")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3)));
                 $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 $ret['depart2_name'] = $cret['depart_name'];
             }else{
@@ -503,7 +503,7 @@ class CommonTable {
             }
 
             if(substr($res['depart_code'],6,3)!='000'){
-                $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3),"depart_third_code"=>substr($res['depart_code'],6,3)));
+                $qry=$this->sql->select("master_depart")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3),"depart_third_code"=>substr($res['depart_code'],6,3)));
                 $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 $ret['depart3_name'] = $cret['depart_name'];
             }else{
@@ -511,7 +511,7 @@ class CommonTable {
             }
 
             if(substr($res['depart_code'],9,3)!='000'){
-                $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3),"depart_third_code"=>substr($res['depart_code'],6,3),"depart_forth_code"=>substr($res['depart_code'],6,3)));
+                $qry=$this->sql->select("master_depart")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3),"depart_third_code"=>substr($res['depart_code'],6,3),"depart_forth_code"=>substr($res['depart_code'],6,3)));
                 $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 $ret['depart4_name'] = $cret['depart_name'];
             }else{
@@ -561,7 +561,7 @@ class CommonTable {
 
         $qry->join("employee_info_5","employee_info_1.employee_idx=employee_info_5.employee_idx",array("personal_mail_open"=>"personal_mail_open"),"LEFT");
 
-        $qry->join("depart_info",new Expression("concat(depart_info.depart_first_code,depart_info.depart_second_code,depart_info.depart_third_code,depart_info.depart_forth_code)=employee_info_1.depart_code"),array("depart_name"=>"depart_name"),"LEFT");
+        $qry->join("master_depart",new Expression("concat(master_depart.depart_first_code,master_depart.depart_second_code,master_depart.depart_third_code,master_depart.depart_forth_code)=employee_info_1.depart_code"),array("depart_name"=>"depart_name"),"LEFT");
 
         $qry->join("master_position","master_position.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
 
@@ -856,7 +856,7 @@ class CommonTable {
         /* 2023-03-14  getDepartList */
     public function getDepartList(){
 
-        $qry=$this->sql->select("depart_info");
+        $qry=$this->sql->select("master_depart");
   
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
 
@@ -930,7 +930,7 @@ class CommonTable {
 
         $qry->join("employee_info_5","employee_info_1.employee_idx=employee_info_5.employee_idx",array("personal_mail_open"=>"personal_mail_open"),"LEFT");
 
-        $qry->join("depart_info",new Expression("concat(depart_info.depart_first_code,depart_info.depart_second_code,depart_info.depart_third_code,depart_info.depart_forth_code)=employee_info_1.depart_code"),array("depart_name"=>"depart_name"),"LEFT");
+        $qry->join("master_depart",new Expression("concat(master_depart.depart_first_code,master_depart.depart_second_code,master_depart.depart_third_code,master_depart.depart_forth_code)=employee_info_1.depart_code"),array("depart_name"=>"depart_name"),"LEFT");
 
         $qry->join("master_position","master_position.position_code=employee_info_1.position_code",array("position_name"=>"position_name"),"LEFT");
 
@@ -2548,7 +2548,7 @@ class CommonTable {
             $code_s=substr($res['depart_code'],3,3);
             $code_t=substr($res['depart_code'],6,3);
 
-            $qry=$this->sql->select("depart_info")->where("depart_first_code='".$code_f."' and depart_second_code='".$code_s."' and depart_third_code='".$code_t."'");
+            $qry=$this->sql->select("master_depart")->where("depart_first_code='".$code_f."' and depart_second_code='".$code_s."' and depart_third_code='".$code_t."'");
             $cres=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             $data['depart_name']=$cres['depart_name'];
         }

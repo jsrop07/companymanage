@@ -18,10 +18,9 @@
 <div class='list' style='margin-top:40px;'>
     <table class=' table  '>
         <tr class='thead'>
-            <th class='text-center' style='width:50px;'>NO</th>
-            <th class='text-center' style='width:200px;'>職位コード</th>
-            <th class='text-center' style='width:200px;'>役職名</th>
-            <th class='text-center' style='width:200px;'>人数</th>
+            <th class='text-center' style='width:100px;'>担当順番</th>
+            <th class='text-left' style=''>部署</th>
+            <th class='text-left' style=''>社員名</th>
         </tr>
         <?php $aii=1; 
         if(sizeof($this->data)>0):
@@ -30,9 +29,8 @@
                 
                 ?> onclick='location.href="/master/positionedit?position_code=<?php echo $l['position_code']?>";' title='<?php echo $l['position_name']?>' style='cursor:pointer;'>
                     <td class='text-center'><?php echo $aii?></td>
-                    <td class='text-center'><?php echo $l['position_code']; ?></td>
-                    <td class='text-center'><?php echo $l['position_name']; ?></td>
-                    <td class='text-center'><?php echo number_format($l['member_length']); ?>人</td>
+                    <td class='text-left'><?php echo $l['info']['depart_first_name']; ?>　<?php echo $l['info']['depart_name']; ?></td>
+                    <td class='text-left'><?php echo $l['info']['employee_name_kanji_1']." ".$l['info']['employee_name_kanji_2']; ?></td>
                 </tr>
         <?php $aii++;
          endforeach;

@@ -1209,9 +1209,9 @@ class OrderTable {
     }
 
 
-    public function search_zipcode_jp($p){
+    public function search_master_zipcode($p){
         $p['zipcode']=stripslashes(strip_tags($p['zipcode']));
-        $qry=$this->sql->select("zipcode_jp")->where("zipcode='".$p['zipcode']."'");
+        $qry=$this->sql->select("master_zipcode")->where("zipcode='".$p['zipcode']."'");
         $rr=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         return $rr;
     }

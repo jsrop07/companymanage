@@ -226,12 +226,12 @@ class ResourcesTable {
 
 
     public function departsChangeName($p){
-        $qry=$this->sql->update("depart_info")->set(array("depart_name"=>$p['name']))->where("concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code)='".$p['idx']."'");
+        $qry=$this->sql->update("master_depart")->set(array("depart_name"=>$p['name']))->where("concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code)='".$p['idx']."'");
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
 
     public function departsAddName($p){
-        $qry=$this->sql->select("depart_info")->where("left(concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code),".strlen($s_idx).")='".$s_idx."'")->order("depart_first_code desc")->order("depart_second_code desc")->order("depart_third_code desc")->order("depart_forth_code desc")->limit(1);
+        $qry=$this->sql->select("master_depart")->where("left(concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code),".strlen($s_idx).")='".$s_idx."'")->order("depart_first_code desc")->order("depart_second_code desc")->order("depart_third_code desc")->order("depart_forth_code desc")->limit(1);
         if($p['idx']==''){
             $qry->where("concat(depart_second_code,depart_third_code,depart_forth_code)='000000000'");
             $s_ind=1;
@@ -272,28 +272,28 @@ class ResourcesTable {
                 $n4=substr("00".(intval($chk['depart_forth_code'])+1),-3,3);
             break;
         }
-        $qry=$this->sql->insert("depart_info")->values(array("depart_name"=>$p['name'],"depart_first_code"=>$n1,"depart_second_code"=>$n2,"depart_third_code"=>$n3,"depart_forth_code"=>$n4,"record_status"=>0,"record_update_date"=>date("YmdHis")));
+        $qry=$this->sql->insert("master_depart")->values(array("depart_name"=>$p['name'],"depart_first_code"=>$n1,"depart_second_code"=>$n2,"depart_third_code"=>$n3,"depart_forth_code"=>$n4,"record_status"=>0,"record_update_date"=>date("YmdHis")));
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
 
     public function departsDeleteName($p){
         switch($p['num']){
             case "1":
-                $qry=$this->sql->select("depart_info")->where("depart_first_code='".substr($p['idx'],0,3)."' and depart_second_code!='000'");
+                $qry=$this->sql->select("master_depart")->where("depart_first_code='".substr($p['idx'],0,3)."' and depart_second_code!='000'");
                 $chk=$this->sql->prepareStatementForSqlObject($qry)->execute();
                 if($chk->count()>0){
                     return "insidedepart";
                 }
             break;
             case "2":
-                $qry=$this->sql->select("depart_info")->where("concat(depart_first_code,depart_second_code)='".substr($p['idx'],0,6)."' and depart_third_code!='000'");
+                $qry=$this->sql->select("master_depart")->where("concat(depart_first_code,depart_second_code)='".substr($p['idx'],0,6)."' and depart_third_code!='000'");
                 $chk=$this->sql->prepareStatementForSqlObject($qry)->execute();
                 if($chk->count()>0){
                     return "insidedepart";
                 }
             break;
             case "3":
-                $qry=$this->sql->select("depart_info")->where("concat(depart_first_code,depart_second_code,depart_third_code)='".substr($p['idx'],0,9)."' and depart_forth_code!='000'");
+                $qry=$this->sql->select("master_depart")->where("concat(depart_first_code,depart_second_code,depart_third_code)='".substr($p['idx'],0,9)."' and depart_forth_code!='000'");
                 $chk=$this->sql->prepareStatementForSqlObject($qry)->execute();
                 if($chk->count()>0){
                     return "insidedepart";
@@ -307,7 +307,7 @@ class ResourcesTable {
         }
 
 
-        $qry=$this->sql->delete("depart_info")->where("concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code)='".$p['idx']."'");
+        $qry=$this->sql->delete("master_depart")->where("concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code)='".$p['idx']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         if($res){
             return "OK";
@@ -318,7 +318,7 @@ class ResourcesTable {
 
 
     public function getAllDepartList(){
-        $qry=$this->sql->select("depart_info")->where("record_status='0'")->order("depart_first_code asc")->order("depart_second_code asc")->order("depart_third_code asc")->order("depart_forth_code asc");
+        $qry=$this->sql->select("master_depart")->where("record_status='0'")->order("depart_first_code asc")->order("depart_second_code asc")->order("depart_third_code asc")->order("depart_forth_code asc");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         foreach($res as $r){
@@ -494,7 +494,7 @@ class ResourcesTable {
 
         $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender"),"INNER");
 
-        $qry->join("depart_info",new Expression("employee_info_1.depart_code=concat(depart_info.depart_first_code,depart_info.depart_second_code,depart_info.depart_third_code,depart_info.depart_forth_code)"),array("depart_name"=>"depart_name"),"LEFT");
+        $qry->join("master_depart",new Expression("employee_info_1.depart_code=concat(master_depart.depart_first_code,master_depart.depart_second_code,master_depart.depart_third_code,master_depart.depart_forth_code)"),array("depart_name"=>"depart_name"),"LEFT");
 
         $qry->join("master_position",new Expression("employee_info_1.position_code=master_position.position_code"),array("position_name"=>"position_name"),"LEFT");
 
@@ -643,12 +643,12 @@ class ResourcesTable {
 
 
         $ret['depart_1']=substr($ret['data1']['depart_code'],0,3);
-        $qry=$this->sql->select("depart_info")->where("depart_first_code='".$ret['depart_1']."'");
+        $qry=$this->sql->select("master_depart")->where("depart_first_code='".$ret['depart_1']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $ret['depart_name']=$res['depart_name'];
 
         $ret['depart_2']=substr($ret['data1']['depart_code'],3,3);
-        $qry=$this->sql->select("depart_info")->where("depart_first_code='".$ret['depart_1']."' and depart_second_code='".$ret['depart_2']."'");
+        $qry=$this->sql->select("master_depart")->where("depart_first_code='".$ret['depart_1']."' and depart_second_code='".$ret['depart_2']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         if($res['depart_name']!=''){
             $ret['depart_name'].=" ".$res['depart_name'];
@@ -656,7 +656,7 @@ class ResourcesTable {
 
         $ret['depart_3']=substr($ret['data1']['depart_code'],6,3);
         if($ret['depart_3']!='000'){
-            $qry=$this->sql->select("depart_info")->where("depart_first_code='".$ret['depart_1']."' and depart_second_code='".$ret['depart_2']."' and depart_third_code='".$ret['depart_3']."'");
+            $qry=$this->sql->select("master_depart")->where("depart_first_code='".$ret['depart_1']."' and depart_second_code='".$ret['depart_2']."' and depart_third_code='".$ret['depart_3']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['depart_name']!=''){
                 $ret['depart_name'].=" ".$res['depart_name'];
@@ -664,7 +664,7 @@ class ResourcesTable {
         }
         $ret['depart_4']=substr($ret['data1']['depart_code'],-3,3);
         if($ret['depart_4']!='000'){
-            $qry=$this->sql->select("depart_info")->where("depart_first_code='".$ret['depart_1']."' and depart_second_code='".$ret['depart_2']."' and depart_third_code='".$ret['depart_3']."' and depart_forth_code='".$ret['depart_4']."'");
+            $qry=$this->sql->select("master_depart")->where("depart_first_code='".$ret['depart_1']."' and depart_second_code='".$ret['depart_2']."' and depart_third_code='".$ret['depart_3']."' and depart_forth_code='".$ret['depart_4']."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             if($res['depart_name']!=''){
                 $ret['depart_name'].=" ".$res['depart_name'];
@@ -765,7 +765,7 @@ class ResourcesTable {
     }
 
     public function getGroupList($g1='',$g2='',$g3=''){
-        $qry=$this->sql->select("depart_info");
+        $qry=$this->sql->select("master_depart");
         if($g1!=''){
             $qry->where("depart_first_code='".$g1."' and depart_second_code!='000'");
         }else{
@@ -811,10 +811,10 @@ class ResourcesTable {
     }
 
     public function getAllGroupMaster(){
-        $qry=$this->sql->select("depart_info")->where("depart_second_code='000'")->order("depart_first_code asc");
+        $qry=$this->sql->select("master_depart")->where("depart_second_code='000'")->order("depart_first_code asc");
         $res1=$this->sql->prepareStatementForSqlObject($qry)->execute();
         foreach($res1 as $r1){
-            $qry=$this->sql->select("depart_info")->where("depart_first_code='".$r1['depart_first_code']."' and depart_second_code!='000' and depart_third_code='000'")->order("depart_second_code asc");
+            $qry=$this->sql->select("master_depart")->where("depart_first_code='".$r1['depart_first_code']."' and depart_second_code!='000' and depart_third_code='000'")->order("depart_second_code asc");
             $res2=$this->sql->prepareStatementForSqlObject($qry)->execute();
             if($res2->count()==0){
                 $r['codes']=$r1['depart_first_code'].$r1['depart_second_code'].$r1['depart_third_code'].$r1['depart_forth_code'];
@@ -822,7 +822,7 @@ class ResourcesTable {
                 $rr[]=$r;
             }
             foreach($res2 as $r2){
-                $qry=$this->sql->select("depart_info")->where("depart_first_code='".$r1['depart_first_code']."' and depart_second_code='".$r2['depart_second_code']."' and depart_third_code!='000' and depart_forth_code='000'")->order("depart_third_code asc");
+                $qry=$this->sql->select("master_depart")->where("depart_first_code='".$r1['depart_first_code']."' and depart_second_code='".$r2['depart_second_code']."' and depart_third_code!='000' and depart_forth_code='000'")->order("depart_third_code asc");
                 $res3=$this->sql->prepareStatementForSqlObject($qry)->execute();
                 if($res3->count()==0){
                     $r['codes']=$r2['depart_first_code'].$r2['depart_second_code'].$r2['depart_third_code'].$r2['depart_forth_code'];
@@ -830,7 +830,7 @@ class ResourcesTable {
                     $rr[]=$r;
                 }
                 foreach($res3 as $r3){
-                    $qry=$this->sql->select("depart_info")->where("depart_first_code='".$r1['depart_first_code']."' and depart_second_code='".$r2['depart_second_code']."' and depart_third_code='".$r3['depart_third_code']."' and depart_forth_code!='000'")->order("depart_forth_code asc");
+                    $qry=$this->sql->select("master_depart")->where("depart_first_code='".$r1['depart_first_code']."' and depart_second_code='".$r2['depart_second_code']."' and depart_third_code='".$r3['depart_third_code']."' and depart_forth_code!='000'")->order("depart_forth_code asc");
                     $res4=$this->sql->prepareStatementForSqlObject($qry)->execute();
                     if($res4->count()==0){
                         $r['codes']=$r3['depart_first_code'].$r3['depart_second_code'].$r3['depart_third_code'].$r3['depart_forth_code'];
@@ -849,27 +849,27 @@ class ResourcesTable {
     }
 
     public function getSelectedDepartInfo($dp1,$dp2,$dp3,$dp4){
-        $qry=$this->sql->select("depart_info");
+        $qry=$this->sql->select("master_depart");
         $qry->where("depart_first_code='".$dp1."' and depart_second_code='000' and depart_third_code='000' and depart_forth_code='000'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $rr['1']=$res['depart_name'];
 
         if($dp2!=''){
-            $qry=$this->sql->select("depart_info");
+            $qry=$this->sql->select("master_depart");
             $qry->where("depart_first_code='".$dp1."' and depart_second_code='".$dp2."' and depart_third_code='000' and depart_forth_code='000'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             $rr['2']=$res['depart_name'];
         }
 
         if($dp3!=''){
-            $qry=$this->sql->select("depart_info");
+            $qry=$this->sql->select("master_depart");
             $qry->where("depart_first_code='".$dp1."' and depart_second_code='".$dp2."' and depart_third_code='".$dp3."' and depart_forth_code='000'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             $rr['3']=$res['depart_name'];
         }
 
         if($dp4!=''){
-            $qry=$this->sql->select("depart_info");
+            $qry=$this->sql->select("master_depart");
             $qry->where("depart_first_code='".$dp1."' and depart_second_code='".$dp2."' and depart_third_code='".$dp3."' and depart_forth_code='".$dp4."'");
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             $rr['4']=$res['depart_name'];

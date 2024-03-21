@@ -84,8 +84,8 @@ dl{margin-bottom:0;padding-bottom:0;}
 
 				<dt class="col-sm-3">住所</dt>
 				<dd class="col-sm-9">
-					<input type='text' class='form-control' id='employeer_zipcode_1' name='employeer_zipcode_1' value='<?php echo $zipcode[0]?>' size='3' placeholder='123' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,1,"user")'/> - <input type='text' class='form-control' id='employeer_zipcode_2' name='employeer_zipcode_2' size='4' value='<?php echo $zipcode[1]?>' placeholder='4567' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,2,"user")'/>
-					<button class='btn btn-warning' onclick='search_zipcode_jp("user","manual");return false;'>検索</button>
+					<input type='text' class='form-control' id='employeer_zipcode_1' name='employeer_zipcode_1' value='<?php echo $zipcode[0]?>' size='3' placeholder='123' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_master_zipcode(this,1,"user")'/> - <input type='text' class='form-control' id='employeer_zipcode_2' name='employeer_zipcode_2' size='4' value='<?php echo $zipcode[1]?>' placeholder='4567' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_master_zipcode(this,2,"user")'/>
+					<button class='btn btn-warning' onclick='search_master_zipcode("user","manual");return false;'>検索</button>
 					<br/>
 					<input type='text' class='form-control' id='employeer_address1' name='employeer_address1' readonly='readonly' value='<?php echo $this->data['main']['employeer_address1']?>' placeholder='東京都港区芝' style='width:300px;display:inline-block;margin-top:5px;'/>
 					<br/>
@@ -523,12 +523,12 @@ dl{margin-bottom:0;padding-bottom:0;}
 	} 
 
 
-	function search_zipcode_jp(types,inserter){
+	function search_master_zipcode(types,inserter){
 		var types_val='';
 		var zipcode=$('#employeer_zipcode_1').val()+''+$('#employeer_zipcode_2').val();
 		$.ajax({
 			type: 'POST',
-			url: '/order/api/search_zipcode_jp',
+			url: '/order/api/search_master_zipcode',
 			data: {
 				zipcode:zipcode,
 			},
@@ -550,7 +550,7 @@ dl{margin-bottom:0;padding-bottom:0;}
 		});
 	}
 
-	function cng_zipcode_jp(ids,types,user_type){
+	function cng_master_zipcode(ids,types,user_type){
 		if(types==1){
 			if(ids.value.length==3){
 				run_next_inputs(ids,2);
@@ -558,7 +558,7 @@ dl{margin-bottom:0;padding-bottom:0;}
 		}
 		if(types==2){
 			if(ids.value.length==4){
-				search_zipcode_jp(user_type);
+				search_master_zipcode(user_type);
 			}
 		}
 	}

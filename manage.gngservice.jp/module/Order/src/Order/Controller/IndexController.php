@@ -57,8 +57,8 @@ class IndexController extends AbstractActionController
 			case 'base_corp_member_selecter':
 				$return=$tbl->search_base_corp_member($this->params()->fromPost());
 				break;
-			case 'search_zipcode_jp':
-				$return=$tbl->search_zipcode_jp($this->params()->fromPost());
+			case 'search_master_zipcode':
+				$return=$tbl->search_master_zipcode($this->params()->fromPost());
 				break;
 		}
 		$vm->return=$return;

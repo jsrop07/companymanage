@@ -109,7 +109,7 @@ function zennkak_change(value){
 	return value; 
 } 
 
-function cng_zipcode_jp(ids,types,user_type){
+function cng_master_zipcode(ids,types,user_type){
 	if(types==1){
 		if(ids.value.length==3){
 			run_next_inputs(ids,2);
@@ -117,16 +117,16 @@ function cng_zipcode_jp(ids,types,user_type){
 	}
 	if(types==2){
 		if(ids.value.length==4){
-			search_zipcode_jp(user_type);
+			search_master_zipcode(user_type);
 		}
 	}
 }
-function search_zipcode_jp(types,inserter){
+function search_master_zipcode(types,inserter){
 	var types_val='';
 	var zipcode=$('#postal_code_1').val()+''+$('#postal_code_2').val();
 	$.ajax({
 		type: 'POST',
-		url: '/order/api/search_zipcode_jp',
+		url: '/order/api/search_master_zipcode',
 		data: {
 			zipcode:zipcode,
 		},
@@ -269,9 +269,9 @@ foreach($this->skilldata as $s){
 					  $zipcode[1]=substr($this->data['postal_code'],-4,4);
 				?>
 				<p class='error_text' id='postal_code_msgbox'></p>
-				<input type='text' class='form-control form-control-sm' id='postal_code_1' name='postal_code_1' maxlength='3' value='<?php echo $zipcode[0]?>' size='3' placeholder='123' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,1,"user")'/>
+				<input type='text' class='form-control form-control-sm' id='postal_code_1' name='postal_code_1' maxlength='3' value='<?php echo $zipcode[0]?>' size='3' placeholder='123' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_master_zipcode(this,1,"user")'/>
 				 - 
-				 <input type='text' class='form-control form-control-sm' id='postal_code_2' name='postal_code_2' maxlength='4' size='4' value='<?php echo $zipcode[1]?>' placeholder='4567' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_zipcode_jp(this,2,"user")'/>
+				 <input type='text' class='form-control form-control-sm' id='postal_code_2' name='postal_code_2' maxlength='4' size='4' value='<?php echo $zipcode[1]?>' placeholder='4567' style='width:auto;display:inline-block;' onkeyup='this.value=zennkak_change(this.value);cng_master_zipcode(this,2,"user")'/>
 			</div>
 		</div>
 		<div class='form-group row'>
@@ -700,9 +700,9 @@ foreach($this->skilldata as $s){
 						$zipcode[1] = substr($this->data["postal_code"], -4, 4);
 					?>
 					<p class="error_text" id="postal_code_msgbox"></p>
-					<input type="text" class="form-control form-control-sm" id="postal_code_1" name="postal_code_1" maxlength="3" value="<?php echo $zipcode[0]; ?>" size="3" placeholder="123" style="width:auto;" onkeyup="this.value = zennkak_change(this.value); cng_zipcode_jp(this, 1, 'user')"/>
+					<input type="text" class="form-control form-control-sm" id="postal_code_1" name="postal_code_1" maxlength="3" value="<?php echo $zipcode[0]; ?>" size="3" placeholder="123" style="width:auto;" onkeyup="this.value = zennkak_change(this.value); cng_master_zipcode(this, 1, 'user')"/>
 					&nbsp;-&nbsp;
-					<input type="text" class="form-control form-control-sm" id="postal_code_2" name="postal_code_2" maxlength="4" size="4" value="<?php echo $zipcode[1]; ?>" placeholder="4567" style="width:auto;" onkeyup="this.value = zennkak_change(this.value); cng_zipcode_jp(this, 2, 'user')"/>
+					<input type="text" class="form-control form-control-sm" id="postal_code_2" name="postal_code_2" maxlength="4" size="4" value="<?php echo $zipcode[1]; ?>" placeholder="4567" style="width:auto;" onkeyup="this.value = zennkak_change(this.value); cng_master_zipcode(this, 2, 'user')"/>
 				</dd>
 				
 				<dt>住所 1</dt>
