@@ -82,69 +82,95 @@ function tocalctime($time){
 ?>
 
 
-<?php if(sizeof($this->attendancelist)>0):
-
-$paid_holiday=0.0;
-$holidays=0;
-$need_working_day=0;
-$working_day=0;
-$not_working_day=0;
-$early_day=0;
-$late_day=0;
-$telework_day=0;
-
-$in_legal_overtime_mins=0;
-$out_legal_overtime_mins=0;
-$night_overtime_mins=0;
-$holiday_overtime_mins=0;
-$legal_holiday_overtime_mins=0;
-$holiday_night_overtime_mins=0;
-
-	foreach($this->attendancelist as $date => $l):		
-		$addreason = false;
-
-		if($l['holiday']['holiday_type']=='10'){
-			$paid_holiday+=1.0;
-		}
-		if($l['holiday']['holiday_type']=='11' || $l['holiday']['holiday_type']=='12'){
-			$paid_holiday+=0.5;
-		}
-		if($l['holiday']['holiday_type']!=''){
-			$holidays+=1;
-		}
-
-		if($l['start_at']!=''){
-			$working_day++;
-		}
-		if($l['is_early']=='y'){
-			$early_day++;
-		}
-		if($l['is_late']=='y'){
-			$late_day++;
-		}
-
-		$work_time_mins += $l['work_time_mins'];
-		$in_legal_overtime_mins += $l['in_legal_overtime_mins'];
-		$out_legal_overtime_mins += $l['out_legal_overtime_mins'];
-		$night_overtime_mins += $l['night_overtime_mins'];
-		$holiday_overtime_mins += $l['holiday_overtime_mins'];
-		$legal_holiday_overtime_mins += $l['legal_holiday_overtime_mins'];
-		$holiday_night_overtime_mins += $l['holiday_night_overtime_mins'];
-
-		if(date("w",strtotime($date))!=6 && date("w",strtotime($date))!=0 && $l['govholiday']==''){
-			$need_working_day++;
-		}
-
-		if($l['is_telework']=='y'){
-			$telework_day++;
-		}
 
 
- endforeach;
-endif;
+<?php
+if($this->monthlyresult['consent_status']!='complete'){
 
-$paid_holiday_times = (intval($paid_holiday)*8)*60;
-$total_paid_times = $work_time_mins + $paid_holiday_times;
+	if(sizeof($this->attendancelist)>0){
+
+		$paid_holiday=0.0;
+		$holidays=0;
+		$need_working_day=0;
+		$working_day=0;
+		$not_working_day=0;
+		$early_day=0;
+		$late_day=0;
+		$telework_day=0;
+
+		$in_legal_overtime_mins=0;
+		$out_legal_overtime_mins=0;
+		$night_overtime_mins=0;
+		$holiday_overtime_mins=0;
+		$legal_holiday_overtime_mins=0;
+		$holiday_night_overtime_mins=0;
+
+		foreach($this->attendancelist as $date => $l):		
+			$addreason = false;
+
+			if($l['holiday']['holiday_type']=='10'){
+				$paid_holiday+=1.0;
+			}
+			if($l['holiday']['holiday_type']=='11' || $l['holiday']['holiday_type']=='12'){
+				$paid_holiday+=0.5;
+			}
+			if($l['holiday']['holiday_type']!=''){
+				$holidays+=1;
+			}
+
+			if($l['start_at']!=''){
+				$working_day++;
+			}
+			if($l['is_early']=='y'){
+				$early_day++;
+			}
+			if($l['is_late']=='y'){
+				$late_day++;
+			}
+
+			$work_time_mins += $l['work_time_mins'];
+			$in_legal_overtime_mins += $l['in_legal_overtime_mins'];
+			$out_legal_overtime_mins += $l['out_legal_overtime_mins'];
+			$night_overtime_mins += $l['night_overtime_mins'];
+			$holiday_overtime_mins += $l['holiday_overtime_mins'];
+			$legal_holiday_overtime_mins += $l['legal_holiday_overtime_mins'];
+			$holiday_night_overtime_mins += $l['holiday_night_overtime_mins'];
+
+			if(date("w",strtotime($date))!=6 && date("w",strtotime($date))!=0 && $l['govholiday']==''){
+				$need_working_day++;
+			}
+
+			if($l['is_telework']=='y'){
+				$telework_day++;
+			}
+
+
+	 endforeach;
+	}
+	$paid_holiday_times = (intval($paid_holiday)*8)*60;
+
+// work_in_holiday_days
+}else{
+	$paid_holiday=$this->monthlyresult['paid_vac_days'];
+	$holidays=$this->monthlyresult['work_in_holiday_days'];
+	$need_working_day=$this->monthlyresult['required_work_days'];
+	$working_day=$this->monthlyresult['work_days'];
+	$not_working_day=$this->monthlyresult['absence_days'];
+	$early_day=$this->monthlyresult['early_out'];
+	$late_day=$this->monthlyresult['late_days'];
+	$telework_day=$this->monthlyresult['work_days_home'];
+	$paid_holiday_times = $this->monthlyresult['paid_vac_days']*8*60;
+	$work_time_mins = $this->monthlyresult['work_time_mins'];
+	$total_paid_times = $work_time_mins + $paid_holiday_times;
+
+	$in_legal_overtime_mins=$this->monthlyresult['required_work_days'];
+	$out_legal_overtime_mins=$this->monthlyresult['required_work_days'];
+	$night_overtime_mins=$this->monthlyresult['night_overwork_time_mins'];
+	$holiday_overtime_mins=$this->monthlyresult['holiday_overtime_mins'];
+	$legal_holiday_overtime_mins=$this->monthlyresult['legal_holiday_overtime_mins'];
+	$holiday_night_overtime_mins=$this->monthlyresult['night_overwork_time_in_holiday_mins'];
+
+}
 ?>
 
 
@@ -155,6 +181,7 @@ $total_paid_times = $work_time_mins + $paid_holiday_times;
 				<?php echo $this->employeeinfo['depart_name']?>
 				&nbsp;&nbsp;&nbsp;&nbsp;
 				<?php echo $this->employeeinfo['data1']['employee_name_kanji_1']." ".$this->employeeinfo['data1']['employee_name_kanji_2']?>
+				<?php if($this->monthlyresult['consent_status']=='complete'):?>　<span class='badge badge-success'>報告承認済み</span><?php endif?>
 			</th>
 			<th>総労働時間</th>
 			<td style='font-size:1.4em;font-weight:bold;'><?php echo tocalctime($total_paid_times)?></td>

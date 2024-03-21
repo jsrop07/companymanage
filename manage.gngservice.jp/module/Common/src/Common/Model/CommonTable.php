@@ -1360,7 +1360,7 @@ class CommonTable {
 
         $qry=$this->sql->select("employee_info_3")->where("employee_idx='".$ores['consent_id']."'");
         $res3=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        $res=array_merge($res,$res3);
+        $res=@array_merge($res,$res3);
         if(is_array($res3)){
             $res=array_merge($res,$res3);
         }
@@ -2144,7 +2144,6 @@ class CommonTable {
 
                         foreach($jdata->daily as $drow){
                             $j = (array) $drow;
-                            print_r($j);
                             $data = array(
                                 "employee_idx"=>$r['consent_id'],
                                 "project_no"=>$j['com_id'],
@@ -2172,8 +2171,6 @@ class CommonTable {
 
 
 
-                        exit;
-                        // 여기까지 했다. 20240315
 
                     }else if($execute=='revert'){
 

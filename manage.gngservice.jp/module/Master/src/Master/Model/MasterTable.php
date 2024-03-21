@@ -43,6 +43,23 @@ class MasterTable {
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
 
+
+
+    public function getPaymentmanagerList(){
+        $qry=$this->sql->select("paymentmanager_master")->order("seq asc");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rets=[];
+        foreach($res as $r){
+            $qry=$this->sql->select("employee_info_1")->where("position_code='".$r['position_code']."' and work_status!=4 and record_status='0'");
+            $mem=$this->sql->prepareStatementForSqlObject($qry)->execute();
+            $r['member_length']=$mem->count();
+            $rets[]=$r;
+        }
+        return $rets;
+    }
+
+
+
     public function getPositionList(){
         $qry=$this->sql->select("position_master")->order("seq asc");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();

@@ -733,6 +733,13 @@ class AttendanceTable {
         $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $user['employee']['depart1_name'] = $cret['depart_name'];
 
+        if(substr($res['depart_code'],0,3)=='001'){
+            $user['employee']['officer_type']='y';
+        }else{
+            $user['employee']['officer_type']='n';
+        }
+
+
         if(substr($res['depart_code'],3,3)!='000'){
             $qry=$this->sql->select("depart_info")->where(array("depart_first_code"=>substr($res['depart_code'],0,3),"depart_second_code"=>substr($res['depart_code'],3,3)));
             $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
@@ -756,6 +763,7 @@ class AttendanceTable {
         }else{
             $user['employee']['depart4_name'] = '';
         }
+
 
         $user['employee']['position']=$res['position_name'];
         $user['employee']['photo']="https://".$_SERVER['HTTP_HOST']."/member_face/".$res['employee_idx'];
@@ -976,12 +984,12 @@ class AttendanceTable {
         $employee_idx=$this->getuserid($p['user_id']);
         /* 2023-04-24 現場ごとの報告を削除するため com_id を削除 */
         /* 2024-03-15 新規勤怠報告(11)を追加 */
-        $qry=$this->sql->select("consent_info")->where("consent_id='".$employee_idx."' and (consent_type='01' or consent_type='11') and inside_column1='".$p['year'].substr("0".$p['month'],-2,2)."'")->order("consent_idx desc")->limit(1);
+        $qry=$this->sql->select("consent_info")->where("consent_id='".$employee_idx."' and (consent_type='01' or consent_type='11') and inside_column1='".$p['month']."'")->order("consent_idx desc")->limit(1);
         /* 修正前 */
         /* $qry=$this->sql->select("consent_info")->where("consent_id='".$employee_idx."' and consent_type='01' and inside_column1='".$p['year'].substr("0".$p['month'],-2,2)."' and inside_column2='".$p['com_id']."'")->order("consent_idx desc")->limit(1); */
         $chks=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $editable=true;
-        if($chks['consent_status']=='1' || $chks['consent_status']=='2' || $chks['consent_status']=='3'){
+        if($chks['consent_status']=='2' || $chks['consent_status']=='3'){
             $editable=false;
         }
         return $editable;
@@ -1126,6 +1134,10 @@ class AttendanceTable {
                     "date"=>$j['date']
                 ));
                 $res = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                unset($rets);
+                $rets['date']=$j['date'];
+                $rets['status']='OK';
+                $ret[]=$rets;
             }
 
             if($res){
@@ -2137,6 +2149,14 @@ BS     BE
     }
 
 
+    public function getAttendanceResult2024($params){
+        $qry=$this->sql->select("commute_work_record_monthly")->where(array(
+            "employee_idx"=>$params['employee_idx'],
+            "reg_date"=>str_replace("-","",$params['dates'])
+        ));
+        $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        return $chk;
+    }
 
     public function getAttendanceListMember2024($params){
         $ar=[];

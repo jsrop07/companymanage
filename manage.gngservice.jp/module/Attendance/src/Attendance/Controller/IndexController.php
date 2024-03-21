@@ -1269,6 +1269,7 @@ delete from commute_holiday where project_no is null;
         $vm->dates=$q['dates'];
         $vm->employee_idx=$q['employee_idx'];
         $vm->attendancelist=$atttbl->getAttendanceListMember2024($q);
+        $vm->monthlyresult=$atttbl->getAttendanceResult2024($q);
         $vm->employeeinfo=$tbl->getEmployeeInfo($q['employee_idx']);
         // print_r($vm->employeeinfo);
 
