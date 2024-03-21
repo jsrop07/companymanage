@@ -690,6 +690,7 @@ class ServiceController extends AbstractActionController
 	public function consentapiAction(){
 		$tbl=$this->getServiceLocator()->get('CommonTable');
 		$deftbl=$this->getServiceLocator()->get('DefaultTable');
+		$atttbl=$this->getServiceLocator()->get('AttendanceTable');
 		$pushtbl=$this->getServiceLocator()->get('PushTable');
 		$config=$this->getServiceLocator()->get('config');
         $g=$this->params()->fromQuery();
@@ -1170,13 +1171,16 @@ class ServiceController extends AbstractActionController
 
 
                 $chks=$tbl->checkConsenterId($p);
+
                 if($chks==''){
+					$permissions = false;
                     $vm->result='error';
                     $vm->resultcode='NO EXISTS EMPLOYEE_IDX FROM MY ID';
                     return $vm;
                 }else{
                 	$p['consenter_id']=$chks;
                 }
+
 
                 $p['last_consenter_selected']=$p['last_consenter_id'];
 

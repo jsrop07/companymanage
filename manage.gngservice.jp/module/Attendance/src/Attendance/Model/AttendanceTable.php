@@ -3628,7 +3628,7 @@ BS     BE
 
     public function getuserid($ids){
         if(strstr($ids,'@')){
-            $qry=$this->sql->select("employee_info_1")->columns(array("employee_idx"=>"employee_idx"))->where("company_mail='".$ids."'");
+            $qry=$this->sql->select("employee_info_1")->columns(array("employee_idx"=>"employee_idx"))->where(array("company_mail"=>$ids));
             $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             $employee_idx=$res['employee_idx'];
         }else{

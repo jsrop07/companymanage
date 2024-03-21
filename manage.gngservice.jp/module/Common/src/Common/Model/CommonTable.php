@@ -1397,6 +1397,8 @@ class CommonTable {
                 $ret['last_consenter_'.$i]=$temp;
             }
         }
+
+        $res['consent_info']=$ores;
         $ret['userinfo']=$res;
         if(sizeof($ret)>0){
             return $ret;
@@ -1834,11 +1836,29 @@ class CommonTable {
         }
 
         $ures=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+
         $consenter_idx=$ures['employee_idx'];
 
         $qry=$this->sql->select("consent_info")->where("consent_idx='".$p['consent_idx']."'");
         $ores=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
+        if($ores['consent_type']=='03'){
+            $qry=$this->sql->select("master_paymentmanager")->order("seq asc")->limit(1);
+            $qry->join("employee_info_1","master_paymentmanager.employee_idx=employee_info_1.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+            $qry->where(array(
+                "employee_info_1.work_status"=>"0",
+            ));
+            $payment_manager = $this->sql->prepareStatementForSqlObject($qry)->execute();
+            $qry=$this->sql->select("employee_info_1")->where("company_mail='".$_SESSION['userInfo']['user_email']."'");
+            $ures=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $execute = false;
+            foreach($payment_manager as $pm){
+                if($pm['employee_idx']==$ures['employee_idx']){
+                    $execute = true;
+                }
+            }
+        }
 
 
         $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$ores['consent_id']."'");
@@ -2240,12 +2260,57 @@ class CommonTable {
                 break;
                 case "03": //交通費
                     if($execute=='execute'){
-                        $par['start_date']=$r['inside_column1'];
-                        $par['end_date']=$r['inside_column2'];
-                        return true;
+                        $pexp = explode("|",$r['inside_column2']);
+                        $qry = $this->sql->select("commute_expense")->where(array(
+                            "employee_idx"=>$r['consent_id'],
+                            "category"=>$r['inside_column1'],
+                            "use_date"=>$pexp[4]
+                        ));
+                        $chk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                        $pdata = array(
+                            "bill_type"=>"0",
+                            "category"=>$pexp[0],
+                            "from_location"=>$pexp[1],
+                            "via_location"=>$pexp[2],
+                            "to_location"=>$pexp[3],
+                            "use_date"=>$pexp[4],
+                            "month_range"=>$pexp[5],
+                            "pass_start"=>$pexp[6],
+                            "pass_end"=>$pexp[7],
+                            "reason"=>$r['inside_column4'],
+                            "price"=>$r['inside_column3'],
+                            "reg_date"=>date("Y-m-d H:i:s")
+                        );
+                        if($chk['idx']!=''){
+                            $qry = $this->sql->update("commute_expense")->set($pdata)->where(array(
+                                "employee_idx"=>$r['consent_id'],
+                                "category"=>$r['inside_column1'],
+                                "use_date"=>$pexp[4]
+                            ));
+                        }else{
+                            $pdata['employee_idx']=$r['consent_id'];
+                            $qry = $this->sql->insert("commute_expense")->values($pdata);
+                        }
+                        $this->sql->prepareStatementForSqlObject($qry)->execute();
                     }else if($execute=='revert'){
-                        $par['start_date']=$r['inside_column1'];
-                        $par['end_date']=$r['inside_column2'];
+                        $qry = $this->sql->select("commute_expense")->where(array(
+                            "employee_idx"=>$r['consent_id'],
+                            "category"=>$r['inside_column1'],
+                            "use_date"=>$pexp[4]
+                        ));
+                        $chk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                        $pexp = explode("|",$r['inside_column2']);
+                        if($chk['idx']!=''){
+                            $qry = $this->sql->delete("commute_expense")->set($pdata)->where(array(
+                                "employee_idx"=>$r['consent_id'],
+                                "category"=>$pexp[0],
+                                "use_date"=>$pexp[4]
+                            ));
+                        }else{
+                            $pdata['employee_idx']=$r['consent_id'];
+                            $qry = $this->sql->insert("commute_expense")->values($pdata);
+                        }
+                        $this->sql->prepareStatementForSqlObject($qry)->execute();
 
                     }
 
