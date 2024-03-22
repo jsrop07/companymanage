@@ -30,21 +30,24 @@ class IndexController extends AbstractActionController
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();
         $tbl=$this->getServiceLocator()->get('MasterTable');
-        if($p['position_code']!=''){
-            $res=$tbl->setPositionInfo($p);
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        if($p['employee_idx']!=''){
+            $res=$tbl->setPaymentmanagerInfo($p);
             header('Content-Type: text/html; charset=utf-8');
-            if($res=='ok'){
-                echo "<script type='text/javascript'>alert('処理しました。');location.href='/master/position';</script>";
-            }else if($res=='nocode'){
-                echo "<script type='text/javascript'>alert('修正するデータがありません。リストからクリックして修正してください。');location.href='/master/position';</script>";
-            }else if($res=='existscode'){
-                echo "<script type='text/javascript'>alert('すでに登録されているコードです。ほかのコードを入力してください。');history.go(-1);</script>";
-            }else if($res=='existsmember'){
-                echo "<script type='text/javascript'>alert('登録されている社員がいます。社員の職位を変更した後削除してください。');history.go(-1);</script>";
+            if($res==true){
+                echo "<script type='text/javascript'>alert('処理しました。');location.href='/master/paymentmanager';</script>";
+            }else {
+                echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');location.href='/master/paymentmanager';</script>";
+
             }
             exit;
         }
-        $vm->data=$tbl->getPositionInfo($q);
+        $vm->data=$tbl->getPaymentmanagerInfo($q);
+        $vm->newSeq = $tbl->getNewPaymentmanagerSeq();
+        $param['allload']='yes';
+        $param['work_status']='0';
+        $vm->employeelist = $restbl->getEmployeeList($param);
+        $vm->aleadypaymentmanagerlist = $tbl->getPaymentmanagerList();
         $vm->settemplate('master/paymentmanager/edit.phtml');
         return $vm;
     }

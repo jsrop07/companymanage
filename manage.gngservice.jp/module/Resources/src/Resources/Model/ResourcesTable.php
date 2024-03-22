@@ -494,7 +494,12 @@ class ResourcesTable {
 
         $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender"),"INNER");
 
-        $qry->join("master_depart",new Expression("employee_info_1.depart_code=concat(master_depart.depart_first_code,master_depart.depart_second_code,master_depart.depart_third_code,master_depart.depart_forth_code)"),array("depart_name"=>"depart_name"),"LEFT");
+        $qry->join(["md1" =>"master_depart"],new Expression("employee_info_1.depart_code=concat(md1.depart_first_code,md1.depart_second_code,md1.depart_third_code,md1.depart_forth_code)"),array("depart_name"=>"depart_name"),"LEFT");
+
+        $qry->join(["md2"=>"master_depart"],new Expression("left(employee_info_1.depart_code,3)=concat(md2.depart_first_code)"),array("depart_first_name"=>"depart_name"),"LEFT");
+        $qry->join(["md3"=>"master_depart"],new Expression("left(employee_info_1.depart_code,6)=concat(md3.depart_first_code,md3.depart_second_code)"),array("depart_second_name"=>"depart_name"),"LEFT");
+        $qry->join(["md4"=>"master_depart"],new Expression("left(employee_info_1.depart_code,9)=concat(md4.depart_first_code,md4.depart_second_code,md4.depart_third_code)"),array("depart_third_name"=>"depart_name"),"LEFT");
+        $qry->join(["md5"=>"master_depart"],new Expression("left(employee_info_1.depart_code,12)=concat(md5.depart_first_code,md5.depart_second_code,md5.depart_third_code,md5.depart_forth_code)"),array("depart_forth_name"=>"depart_name"),"LEFT");
 
         $qry->join("master_position",new Expression("employee_info_1.position_code=master_position.position_code"),array("position_name"=>"position_name"),"LEFT");
 

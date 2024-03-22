@@ -1,118 +1,17 @@
-<!-- 修正
-作成：丁錫圓
-作成日：2024/02/16
-修正前：
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
     <li class="breadcrumb-item">マスタ管理</li>
-    <li class="breadcrumb-item active"><a href='/master/position'>職責管理</a></li>
-    <li class="breadcrumb-item active"><?php if($this->data['position_code']!=''):?>
-        <a href='/master/positionedit?position_code=<?php echo $this->data['position_code']?>'>「<?php echo $this->data['position_name']?>」修正</a>
+    <li class="breadcrumb-item active"><a href='/master/paymentmanager'>定期券承認者管理</a></li>
+    <li class="breadcrumb-item active"><?php if($this->data['employee_idx']!=''):?>
+        <a href='/master/paymentmanageredit?employee_idx=<?php echo $this->data['employee_idx']?>'>「<?php echo $this->data['info']['employee_name_kanji_1']." ".$this->data['info']['employee_name_kanji_2']?>」修正</a>
     <?php else:?>
-        <a href='/master/positionedit'>登録</a>
+        <a href='/master/paymentmanageredit'>登録</a>
     <?php endif?>
     </li>
   </ol>
 </nav>
-<h1>職責管理</h1>
-
-修正後： -->
-<nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
-    <li class="breadcrumb-item">マスタ管理</li>
-    <li class="breadcrumb-item active"><a href='/master/position'>役職管理</a></li>
-    <li class="breadcrumb-item active"><?php if($this->data['position_code']!=''):?>
-        <a href='/master/positionedit?position_code=<?php echo $this->data['position_code']?>'>「<?php echo $this->data['position_name']?>」修正</a>
-    <?php else:?>
-        <a href='/master/positionedit'>登録</a>
-    <?php endif?>
-    </li>
-  </ol>
-</nav>
-<h1><img src="/img/ic_menu09_round_bl.svg">役職管理</h1>
-<!-- ここまで -->
-
-
-<!-- CSS変更及び構造変更
-	作成：林, 丁
-	修正：朴夏成
-	修正日：2024/02/12
--->
-
-<!-- 修正前： <?php /* ?>
-<style type='text/css'>
-    .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-    .card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
-    . tr th,. tr td{font-size:11pt;font-family:meiryo;}
-</style>
-<script type='text/javascript'>
-function chk_forms(f){
-    if(f.position_code.value.length<1){
-        alert("職位コードを入力してください。");
-        f.position_code.focus();
-        return false;
-    }
-    if(f.position_name.value.length<1){
-        alert("職位名を入力してください。");
-        f.position_name.focus();
-        return false;
-    }
-    f.submit();
-}
-function delete_this(code){
-    if(confirm("削除したら回復できません。よろしいですか？")){
-        forms=document.getElementsByTagName("form");
-        forms[1].actions.value='delete';
-        chk_forms(forms[1]);
-    }
-}
-</script>
-
-
-<div class='list' style='margin-top:40px;'>
-    <form method='post' action='' onsubmit='chk_forms(this);return false;'>
-        <?php if($this->data['position_code']!=''):?>
-            <input type='hidden' name='actions' value='edit'/>
-        <?php endif?>
-        <table class=' table  '>
-            <tr>
-                <th style='width:150px;'><p class='col-form-label'>職位コード</p></th>
-                <td><input type='text' name='position_code' <?php if($this->data['position_code']!=''){ echo " readonly='readonly'";}?> class='form-control' value='<?php echo $this->data['position_code']?>'/></td>
-            </tr>
-            <tr>
-                <th><p class='col-form-label'>職位名</p></th>
-                <td><input type='text' name='position_name' class='form-control' value='<?php echo $this->data['position_name']?>'/></td>
-            </tr>
-            <?php if(sizeof($this->data['member_list'])>0):?>
-                <tr>
-                    <th><p class='col-form-label'>所属社員</p></th>
-                    <td>
-                        <?php foreach($this->data['member_list'] as $m):?>
-                            <a style='font-size:13pt;' href='/resources/employeeview?idx=<?php echo $m['employee_idx']?>' target='_blank'><span class='badge badge-secondary'><?php echo $m['employee_name_kanji_1']?> <?php echo $m['employee_name_kanji_2']?></span></a>
-                        <?php endforeach?>
-                    </td>
-                </tr>
-            <?php endif?>
-        </table>
-       
-    </form>
-</div>  
-!-- style追加
-    作成：丁錫圓
-    作成日：2024/02/07
-    --
-<p class='text-center'>
-            <button class='btn btn-warning'><?php if($this->data['position_code']!=''):?>修正<?php else:?>登録<?php endif?></button>
-            <?php if($this->data['position_code']!=''):?><button onclick='delete_this("<?php echo $this->data['position_code']?>");return false;' class='btn btn-danger'>削除</button><?php endif?>
-            <button class='btn btn-secondary' onclick='location.href="/master/position";return false;'>戻る</button>
-        </p>
-
-<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>
-<?php */ ?> -->
-
-<!-- 修正後： -->
+<h1><img src="/img/ic_menu09_round_bl.svg">定期券承認者管理</h1>
 <style type="text/css">
 	dl.emegra {
 		padding: 16px;
@@ -124,25 +23,49 @@ function delete_this(code){
 
 
 <form method="post" action="" onsubmit="chk_forms(this);return false;">
+    <input type='hidden' name='old_seq' value='<?php echo $this->data['seq']?>'/>
+    <input type='hidden' name='old_employee_idx' value='<?php echo $this->data['employee_idx']?>'/>
+    <?php if ($this->data["employee_idx"] != ""): ?>
+        <input type="hidden" name="actions" value="edit"/>
+    <?php endif; ?>
+
 	<div class="list" style="margin: 40px 0;">
-		<?php if ($this->data["position_code"] != ""): ?>
-			<input type="hidden" name="actions" value="edit"/>
-		<?php endif; ?>
 
 		<dl class="emegra">
-			<dt>職位コード</dt>
-			<dd><input type="text" name="position_code" <?php if ($this->data["position_code"] != "") { echo "readonly='readonly'"; }?> class="form-control" value="<?php echo $this->data["position_code"] ?>"/></dd>
-
-			<dt>職位名</dt>
-			<dd><input type="text" name="position_name" class="form-control" value="<?php echo $this->data["position_name"] ?>"/></dd>
-			
-			<dt>所属社員</dt>
+			<dt>処理順番</dt>
 			<dd>
-				<?php foreach ($this->data["member_list"] as $m): ?>
-					<a style="font-size: 13pt;" href="/resources/employeeview?idx=<?php echo $m["employee_idx"] ?>" target="_blank">
-						<span class="badge badge-secondary"><?php echo $m["employee_name_kanji_1"] ?> <?php echo $m["employee_name_kanji_2"] ?></span>
-					</a>
-				<?php endforeach; ?>
+                <select name='seq' class='form-control' style='width:auto;min-width:auto;'>
+                    <?php
+                    $formax = $this->newSeq;
+                    if($this->data['employee_idx']!=''){ $formax--; }
+                    for($i=1;$i<=$formax;$i++):?>
+                        <option value='<?php echo $i?>' <?php
+                        if($i==$this->newSeq || $i==$this->data['seq']):?>selected='selected'<?php endif;
+                    ?>><?php echo $i?></option>
+                    <?php endfor?>
+                </select>
+                　<span style='display:block;color:#666666;'>（定期券承認申請を受けた時、処理順番が一番低い人に申請受け通知が送信されます。）</span>
+            </dd>
+			
+			<dt>担当者</dt>
+			<dd>
+                <select name='employee_idx' class='form-control' style='width:auto;min-width:auto;'>
+                    <?php
+                    foreach($this->employeelist as $e):
+                        $exists = false;
+                        foreach($this->aleadypaymentmanagerlist as $a){
+                            if($e['employee_idx']==$a['employee_idx'] && $a['employee_idx']!=$this->data['employee_idx']){
+                                $exists = true;
+                            }
+                        }
+                        if($exists == false):
+                        ?>
+                            <option value='<?php echo $e['employee_idx']?>' <?php
+                            if($e['employee_idx']==$this->data['employee_idx']):?>selected='selected'<?php endif;
+                        ?>>「<?php echo $e['depart_first_name']?><?php if(substr($e['depart_code'],3,3)!='000'){ echo "　".$e['depart_second_name'];}?><?php if(substr($e['depart_code'],6,3)!='000'){ echo "　".$e['depart_third_name'];}?><?php  if(substr($e['depart_code'],-3,3)!='000'){ echo "　".$e['depart_forth_name'];}?>」　<?php echo $e['employee_name_kanji_1']?> <?php echo $e['employee_name_kanji_2']?> </option>
+                        <?php endif?>
+                    <?php endforeach?>
+                </select>
 			</dd>
 		</dl>
 	</div>
@@ -153,13 +76,13 @@ function delete_this(code){
 	-->
 
 	<p class="text-center">
-		<button class="btn btn-warning"><?php if ($this->data["position_code"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
+		<button class="btn btn-warning"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
 		
-		<?php if($this->data["position_code"] != ""): ?>
-			<button onclick="delete_this('<?php echo $this->data['position_code'] ?>'); return false;" class="btn btn-danger">削除</button>
+		<?php if($this->data["employee_idx"] != ""): ?>
+			<button onclick="delete_this('<?php echo $this->data['employee_idx'] ?>'); return false;" class="btn btn-danger">削除</button>
 		<?php endif; ?>
 			
-		<button class="btn btn-secondary" onclick="location.href='/master/position'; return false;">戻る</button>
+		<button class="btn btn-secondary" onclick="location.href='/master/paymentmanager'; return false;">戻る</button>
   </p>
 </form>
 
@@ -167,26 +90,14 @@ function delete_this(code){
 
 <script type="text/javascript">
   function chk_forms(f) {
-    if (f.position_code.value.length < 1){
-      alert("職位コードを入力してください。");
-      f.position_code.focus();
-      return false;
-    }
-    
-    if (f.position_name.value.length < 1) {
-      alert("職位名を入力してください。");
-      f.position_name.focus();
-      return false;
-    }
-    
     f.submit();
   }
   
   function delete_this(code) {
-    if (confirm("削除したら回復できません。よろしいですか？")) {
+    if (confirm("削除しますか？")) {
       forms = document.getElementsByTagName("form");
-      forms[1].actions.value="delete";
-      chk_forms(forms[1]);
+      forms[0].actions.value="delete";
+      chk_forms(forms[0]);
     }
   }
 </script>

@@ -181,7 +181,7 @@ if($this->monthlyresult['consent_status']!='complete'){
 				<?php echo $this->employeeinfo['depart_name']?>
 				&nbsp;&nbsp;&nbsp;&nbsp;
 				<?php echo $this->employeeinfo['data1']['employee_name_kanji_1']." ".$this->employeeinfo['data1']['employee_name_kanji_2']?>
-				<?php if($this->monthlyresult['consent_status']=='complete'):?>　<span class='badge badge-success'>報告承認済み</span><?php endif?>
+				<?php if($this->monthlyresult['consent_status']=='complete'):?>　<span class='badge badge-success'>報告承認済み</span><?php else:?>　<span class='badge badge-warning'>報告前</span><?php endif?>
 			</th>
 			<th>総労働時間</th>
 			<td style='font-size:1.4em;font-weight:bold;'><?php echo tocalctime($total_paid_times)?></td>

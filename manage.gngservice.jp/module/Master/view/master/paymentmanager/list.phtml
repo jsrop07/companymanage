@@ -5,7 +5,7 @@
     <li class="breadcrumb-item active"><a href='/master/position'>定期券承認者管理</a></li>
   </ol>
 </nav>
-<h1><img src="/img/ic_menu09_round_bl.svg">定期券承認者</h1>
+<h1><img src="/img/ic_menu09_round_bl.svg">定期券承認者一覧</h1>
 
 <style type='text/css'>
     .card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -21,22 +21,30 @@
             <th class='text-center' style='width:100px;'>担当順番</th>
             <th class='text-left' style=''>部署</th>
             <th class='text-left' style=''>社員名</th>
+            <th class='text-left' style=''>状況</th>
         </tr>
         <?php $aii=1; 
         if(sizeof($this->data)>0):
             foreach($this->data as $l):?>
                 <tr <?php
                 
-                ?> onclick='location.href="/master/positionedit?position_code=<?php echo $l['position_code']?>";' title='<?php echo $l['position_name']?>' style='cursor:pointer;'>
+                ?> onclick='location.href="/master/paymentmanageredit?employee_idx=<?php echo $l['employee_idx']?>";' title='<?php echo $l['position_name']?>' style='cursor:pointer;'>
                     <td class='text-center'><?php echo $aii?></td>
                     <td class='text-left'><?php echo $l['info']['depart_first_name']; ?>　<?php echo $l['info']['depart_name']; ?></td>
                     <td class='text-left'><?php echo $l['info']['employee_name_kanji_1']." ".$l['info']['employee_name_kanji_2']; ?></td>
+                    <td class='text-left'><?php switch($l['info']['work_status']){
+                        case "0": echo "<span class='badge badge-success'>在職中</span>"; break;
+                        case "1": echo "<span class='badge badge-danger'>休職申出中</span>"; break;
+                        case "2": echo "<span class='badge badge-danger'>休職中</span>"; break;
+                        case "3": echo "<span class='badge badge-danger'>退職申出中</span>"; break;
+                        case "4": echo "<span class='badge badge-danger'>退職済み</span>"; break;
+                    };?></td>
                 </tr>
         <?php $aii++;
          endforeach;
         else:?>
             <tr>
-                <td colspan='7' class='text-center'>データがありません。</td>
+                <td colspan='4' class='text-center'>データがありません。</td>
             </tr>
         <?php endif; ?>
     </table>

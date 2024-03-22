@@ -44,7 +44,11 @@ class MasterTable {
     }
 
 
-
+    public function getNewPaymentmanagerSeq(){
+        $qry=$this->sql->select("master_paymentmanager")->order("seq desc");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        return ($res['seq']+1);
+    }
     public function getPaymentmanagerList(){
         $qry=$this->sql->select("master_paymentmanager")->order("seq asc");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
@@ -66,6 +70,77 @@ class MasterTable {
             $rets[]=$r;
         }
         return $rets;
+    }
+    public function getPaymentmanagerInfo($q){
+        $qry=$this->sql->select("master_paymentmanager")->where(array(
+            "employee_idx"=>$q['employee_idx']
+        ));
+        $r=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+        $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$r['employee_idx']."'");
+        $qry->join(
+            "master_depart",
+            new Expression("employee_info_1.depart_code=concat(master_depart.depart_first_code,master_depart.depart_second_code,master_depart.depart_third_code,master_depart.depart_forth_code)"),array("depart_name"=>"depart_name"),"INNER");
+        $mem=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $qry=$this->sql->select("master_depart")->where(array(
+            "depart_first_code"=>substr($mem['depart_code'],0,3),
+            "depart_second_code"=>"000",
+            "depart_third_code"=>"000",
+            "depart_forth_code"=>"000"));
+        $depart_first_name = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $mem['depart_first_name']=$depart_first_name['depart_name'];
+        $r['info']=$mem;
+
+        return $r;
+    }
+    public function setPaymentmanagerInfo($p){
+
+        if($p['actions']=='delete'){
+            $qry=$this->sql->delete("master_paymentmanager")->where(array("seq"=>$p['seq'],"employee_idx"=>$p['employee_idx']));
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+            $qry=$this->sql->update("master_paymentmanager")->set(array("seq"=>new Expression("seq-1")))->where(array("seq>'".$p['seq']."'"));
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+            return true;
+        }
+
+
+        if($p['old_seq'] ==''){
+            $qry=$this->sql->update("master_paymentmanager")->set(array("seq"=>new Expression("seq+1")))->where(array("seq>='".$p['seq']."'"));
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+            $qry=$this->sql->insert("master_paymentmanager")->values(array(
+                "seq"=>$p['seq'],
+                "employee_idx"=>$p['employee_idx'],
+                "wdate"=>date("Y-m-d H:i:s")
+            ));
+            return $this->sql->prepareStatementForSqlObject($qry)->execute();
+        }else{
+            if($p['seq']<$p['old_seq']){
+                $qry=$this->sql->update("master_paymentmanager")->set(array("seq"=>new Expression("seq+1")))->where(array("seq>='".$p['seq']."'","seq!='".$p['old_seq']."'","employee_idx!='".$p['old_employee_idx']."'"));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+                $qry=$this->sql->update("master_paymentmanager")->set(array("seq"=>new Expression("seq-1")))->where(array("seq>'".$p['old_seq']."'","seq!='".$p['old_seq']."'","employee_idx!='".$p['old_employee_idx']."'"));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+            }
+
+            if($p['seq']>$p['old_seq']){
+                $qry=$this->sql->update("master_paymentmanager")->set(array("seq"=>new Expression("seq-1")))->where(array("seq>='".$p['old_seq']."'","seq<='".$p['seq']."'","seq!='".$p['old_seq']."'","employee_idx!='".$p['old_employee_idx']."'"));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }
+
+            $qry=$this->sql->update("master_paymentmanager")->set(array(
+                "seq"=>$p['seq'],
+                "employee_idx"=>$p['employee_idx'],
+                "wdate"=>date("Y-m-d H:i:s")
+            ))->where(array(
+                "seq"=>$p['old_seq'],
+                "employee_idx"=>$p['old_employee_idx'],
+            ));
+            return $this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+
     }
 
 
