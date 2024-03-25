@@ -750,6 +750,16 @@ function chk_employee_form(f,action=''){
 	$(f.birthday_m).removeClass('error_active');
 	$(f.birthday_d).removeClass('error_active');
 
+	$('#grade_id_msgbox').html('');
+	$(f.grade_id).removeClass('error_active');
+	$('#grade_id_msgbox').html('');
+	$(f.grade_up_date).removeClass('error_active');
+	$('#class_id_msgbox').html('');
+	$(f.class_id).removeClass('error_active');
+	$('#rank_id_msgbox').html('');
+	$(f.rank_id).removeClass('error_active');
+
+
 	$('#tel_msgbox').html('');
 	$(f.tel_1).removeClass('error_active');
 	$(f.tel_2).removeClass('error_active');
@@ -1004,6 +1014,32 @@ function chk_employee_form_2(f){
 			return false;
 		}
 	}
+
+	if(f.grade_id.value==''){
+		$('#grade_id_msgbox').html('等級を選択してください。');
+		$(f.grade_id).addClass('error_active');
+		f.grade_id.focus();
+		return false;
+	}
+	if(f.grade_up_date.value==''){
+		$('#grade_id_msgbox').html('等級の適用日を入力してください。');
+		$(f.grade_up_date).addClass('error_active');
+		f.grade_up_date.focus();
+		return false;
+	}
+	if(f.class_id.value==''){
+		$('#class_id_msgbox').html('区分を選択してください。');
+		$(f.class_id).addClass('error_active');
+		f.class_id.focus();
+		return false;
+	}
+	if(f.rank_id.value==''){
+		$('#rank_id_msgbox').html('ランクを選択してください。');
+		$(f.rank_id).addClass('error_active');
+		f.rank_id.focus();
+		return false;
+	}
+
 	var date = new Date(f.birthday_y.value,f.birthday_m.value-1,f.birthday_d.value);
 	var month = date.getMonth() + 1;
 	if(f.birthday_m.value!=month){
