@@ -130,6 +130,13 @@
 			</div>
 		</div>
 
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'>ランク</label>
+			<div class='col-sm-9'>
+				<?php echo $this->salary_info['grade_id']?><?php echo $this->salary_info['class_id']?> (<?php echo $this->salary_info['rank_id']?>) <span class='badge badge-warning'><?php echo date("Y-m-d",strtotime($this->salary_info['salary_start_date']))?>〜</span>
+			</div>
+		</div>
+
 	</div>
 </div>
 

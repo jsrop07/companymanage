@@ -50,7 +50,19 @@ class ResourcesTable {
     }
 
 
+    public function getEmployeeSalary($employee_idx){
+        $qry=$this->sql->select("employee_salary_info")->where(array("employee_idx"=>$employee_idx,"salary_end_date is null"));
+        return $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+    }
 
+    public function getSalaryLevelMaster(){
+        $qry=$this->sql->select("master_salary_level")->order("grade_id asc");
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
+    public function getSalaryClassMaster(){
+        $qry=$this->sql->select("master_salary_class")->order("class_id asc");
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
 
     public function resetAppPassword($employee_idx){
         $qry=$this->sql->update("employee_info_app")->set(array("password"=>"gngs1234"))->where("employee_idx='".$employee_idx."'");
@@ -1166,6 +1178,32 @@ class ResourcesTable {
         }
         if($last_idx!=''){
             $s['employee_idx']=$last_idx;
+        }
+
+
+
+        if($s['employee_idx']==''){
+            $qry=$this->sql->insert("employee_salary_info")->values(array("employee_idx"=>$s['employee_idx'],"grade_id"=>$s['grade_id'],"class_id"=>$s['class_id'],"rank_id"=>$s['rank_id'],"salary_start_date"=>date("Y-m-d H:i:s")));
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+        }else{
+            $qry=$this->sql->select("employee_salary_info")->where(array("employee_idx"=>$s['employee_idx'],"salary_end_date is null"));
+            $chksalary = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($chksalary['employee_idx']!=''){
+                if(
+                    $chksalary['grade_id']!=$s['grade_id'] || 
+                    $chksalary['class_id']!=$s['class_id'] || 
+                    $chksalary['rank_id']!=$s['rank_id']
+                ){                    
+                    $qry=$this->sql->update("employee_salary_info")->set(array("salary_end_date"=>date("Y-m-d H:i:s")))->where(array("employee_idx"=>$s['employee_idx']));
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                    $qry=$this->sql->insert("employee_salary_info")->values(array("employee_idx"=>$s['employee_idx'],"grade_id"=>$s['grade_id'],"class_id"=>$s['class_id'],"rank_id"=>$s['rank_id'],"salary_start_date"=>date("Y-m-d H:i:s")));
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+            }else{
+                $qry=$this->sql->insert("employee_salary_info")->values(array("employee_idx"=>$s['employee_idx'],"grade_id"=>$s['grade_id'],"class_id"=>$s['class_id'],"rank_id"=>$s['rank_id'],"salary_start_date"=>date("Y-m-d H:i:s")));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+            }
         }
 
 

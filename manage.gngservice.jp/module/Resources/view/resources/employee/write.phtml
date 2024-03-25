@@ -167,6 +167,52 @@
 					</div>
 				</div>
 			</div>
+
+			<div>
+				<div class='form-group row' style='border-bottom:0;'>
+					<label class='col-sm-3 text-right'> 等級 <span class='red'>必須</span></label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='grade_id_msgbox'></p>
+						<select name='grade_id' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+							<option value=''> ---- </option>
+							<?php foreach($this->master_salary_level as $msl):?>
+								<option style='text-align:right;' value='<?php echo $msl['grade_id']?>'<?php
+									if($this->salary_info['grade_id']==$msl['grade_id']){ echo " selected='selected';";}
+								?>><?php echo $msl['grade_name'];?></option>
+							<?php endforeach;?>
+						</select>等級
+					</div>
+				</div>
+				<div class='form-group row' style='border-bottom:0;'>
+					<label class='col-sm-3 text-right'> 区分 <span class='red'>必須</span></label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='class_id_msgbox'></p>
+						<select name='class_id' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+							<option value=''> ---- </option>
+							<?php foreach($this->master_salary_class as $msc):?>
+								<option style='text-align:right;' value='<?php echo $msc['class_id']?>'<?php
+									if($this->salary_info['class_id']==$msc['class_id']){ echo " selected='selected';";}
+								?>><?php echo $msc['class_name'];?></option>
+							<?php endforeach;?>
+						</select>
+					</div>
+				</div>
+				<div class='form-group row' style='border-bottom:0;'>
+					<label class='col-sm-3 text-right'> ランク <span class='red'>必須</span></label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='rank_id_msgbox'></p>
+						<select name='rank_id' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+							<option value=''> ---- </option>
+							<?php for($i=1;$i<=50;$i++):?>
+								<option style='text-align:right;' value='<?php echo $i?>'<?php
+									if($this->salary_info['rank_id']==$i){ echo " selected='selected';";}
+								?>><?php echo $i;?></option>
+							<?php endfor;?>
+						</select>
+					</div>
+				</div>
+			</div>
+
 		</div>
 	</div>
 </div>
@@ -310,7 +356,7 @@
 				</div>
 			</div> -->
 			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3 text-right'>健康保険番号 <span class='red'>必須</span> </label>
+				<label class='col-sm-3 text-right'>健康保険番号 </label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='health_insurance_no_msgbox'></p>
 					記号
@@ -320,7 +366,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3 text-right'> 基礎年金番号<span class='red'>必須</span></label>
+				<label class='col-sm-3 text-right'> 基礎年金番号</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='pension_insurance_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' name='pension_insurance_no_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:70px;'/> -
@@ -357,7 +403,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3 text-right'> 雇用被保護者番号 <span class='red'>必須</span></label>
+				<label class='col-sm-3 text-right'> 雇用被保護者番号</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='emp_insurance_no_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' name='emp_insurance_no_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:60px;'/> -
@@ -374,7 +420,7 @@
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">給与口座情報</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 			<div class='form-group row'>
-				<label class='col-sm-3 text-right'> 銀行名 <span class='red'>必須</span></label>
+				<label class='col-sm-3 text-right'> 銀行名</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='bank_code_msgbox'></p>
 					<input type='text' readonly='readonly' class='form-control form-control-sm' id='bank_name' name='bank_name' value='' placeholder='検索ボタンをクリックしてください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:250px;display:inline-block;'/>
@@ -383,7 +429,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3 text-right'> 支店名 <span class='red'>必須</span></label>
+				<label class='col-sm-3 text-right'> 支店名</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='branch_code_msgbox'></p>
 					<input type='text' readonly='readonly' class='form-control form-control-sm' id='branch_name' name='branch_name' value='' placeholder='検索ボタンをクリックしてください。' maxlength='30' onclick="$('#bankSelecter').modal('show')" style='width:250px;display:inline-block;'/>
@@ -421,7 +467,7 @@
 				</script>
 			<?php endif?>
 			<div class='form-group row'>
-				<label class='col-sm-3 text-right'>口座番号 <span class='red'>必須</span></label>
+				<label class='col-sm-3 text-right'>口座番号</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='bank_number_msgbox'></p>
 					<select id='bank_type' name='bank_type' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
@@ -433,7 +479,7 @@
 				</div>
 			</div>
 			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3 text-right'> 預金名義人（フリガナ）<span class='red'>必須</span></label>
+				<label class='col-sm-3 text-right'> 預金名義人（フリガナ）</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='bank_name_kana_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' name='bank_name_kana_1' value='' placeholder='キン' style='display:inline-block;width:247px;'/>
@@ -1033,42 +1079,42 @@ function chk_employee_form_2(f){
 	}
 
 	if(f.bank_number.value.length>0){
-		if(f.bank_code.value.length<1){
-			$('#bank_code_msgbox').html('銀行を選択してください。');
-			$(f.bank_code).addClass('error_active');
-			f.bank_code.focus();
-			return false;
-		}
-		if(f.branch_code.value.length<1){
-			$('#branch_code_msgbox').html('支店を選択してください。');
-			$(f.branch_code).addClass('error_active');
-			f.branch_code.focus();
-			return false;
-		}
-		if(!ja2Bitnum(f.bank_number.value)){
-			$('#bank_number_msgbox').html('口座番号を半角数字で入力してください。');
-			$(f.bank_number).addClass('error_active');
-			f.bank_number.focus();
-			return false;
-		}
-		if(f.bank_name_kana_1.value.length<1){
-			$('#bank_name_kana_msgbox').html('預金名義人（カナ）を入力してください。');
-			$(f.bank_name_kana_1).addClass('error_active');
-			f.bank_name_kana_1.focus();
-			return false;
-		}
-		if(!ja2Bitkana(f.bank_name_kana_1.value)){
-			// $('#bank_name_kana_msgbox').html('預金名義人（カナ）を全角カナで入力してください。');
-			// $(f.bank_name_kana_1).addClass('error_active');
-			// f.bank_name_kana_1.focus();
-			// return false;
-		}
-		if(f.bank_name_kana_2.value.length<1){
-			$('#bank_name_kana_msgbox').html('預金名義人（カナ）を入力してください。');
-			$(f.bank_name_kana_2).addClass('error_active');
-			f.bank_name_kana_2.focus();
-			return false;
-		}
+		// if(f.bank_code.value.length<1){
+		// 	$('#bank_code_msgbox').html('銀行を選択してください。');
+		// 	$(f.bank_code).addClass('error_active');
+		// 	f.bank_code.focus();
+		// 	return false;
+		// }
+		// if(f.branch_code.value.length<1){
+		// 	$('#branch_code_msgbox').html('支店を選択してください。');
+		// 	$(f.branch_code).addClass('error_active');
+		// 	f.branch_code.focus();
+		// 	return false;
+		// }
+		// if(!ja2Bitnum(f.bank_number.value)){
+		// 	$('#bank_number_msgbox').html('口座番号を半角数字で入力してください。');
+		// 	$(f.bank_number).addClass('error_active');
+		// 	f.bank_number.focus();
+		// 	return false;
+		// }
+		// if(f.bank_name_kana_1.value.length<1){
+		// 	$('#bank_name_kana_msgbox').html('預金名義人（カナ）を入力してください。');
+		// 	$(f.bank_name_kana_1).addClass('error_active');
+		// 	f.bank_name_kana_1.focus();
+		// 	return false;
+		// }
+		// if(!ja2Bitkana(f.bank_name_kana_1.value)){
+		// 	$('#bank_name_kana_msgbox').html('預金名義人（カナ）を全角カナで入力してください。');
+		// 	$(f.bank_name_kana_1).addClass('error_active');
+		// 	f.bank_name_kana_1.focus();
+		// 	return false;
+		// }
+		// if(f.bank_name_kana_2.value.length<1){
+		// 	$('#bank_name_kana_msgbox').html('預金名義人（カナ）を入力してください。');
+		// 	$(f.bank_name_kana_2).addClass('error_active');
+		// 	f.bank_name_kana_2.focus();
+		// 	return false;
+		// }
 		if(!ja2Bitkana(f.bank_name_kana_2.value)){
 			// $('#bank_name_kana_msgbox').html('預金名義人（カナ）を全角カナで入力してください。');
 			// $(f.bank_name_kana_2).addClass('error_active');
@@ -1102,53 +1148,53 @@ function chk_employee_form_2(f){
 
 	}
 
-	if(f.my_number_1.value.length>0 || f.my_number_2.value.length>0 || f.my_number_3.value.length>0){
-		if(f.my_number_1.value.length<1){
-			$('#my_number_msgbox').html('個人番号を入力してください。');
-			$(f.my_number_1).addClass('error_active');
-			f.my_number_1.focus();
-			return false;
-		}
-		if(!ja2Bitnum(f.my_number_1.value)){
-			$('#my_number_msgbox').html('個人番号を半角数字で入力してください。');
-			$(f.my_number_1).addClass('error_active');
-			f.my_number_1.focus();
-			return false;
-		}
-		if(f.my_number_2.value.length<1){
-			$('#my_number_msgbox').html('個人番号を入力してください。');
-			$(f.my_number_2).addClass('error_active');
-			f.my_number_2.focus();
-			return false;
-		}
-		if(!ja2Bitnum(f.my_number_2.value)){
-			$('#my_number_msgbox').html('個人番号を半角数字で入力してください。');
-			$(f.my_number_2).addClass('error_active');
-			f.my_number_2.focus();
-			return false;
-		}
-		if(f.my_number_3.value.length<1){
-			$('#my_number_msgbox').html('個人番号を入力してください。');
-			$(f.my_number_3).addClass('error_active');
-			f.my_number_3.focus();
-			return false;
-		}
-		if(!ja2Bitnum(f.my_number_3.value)){
-			$('#my_number_msgbox').html('個人番号を半角数字で入力してください。');
-			$(f.my_number_3).addClass('error_active');
-			f.my_number_3.focus();
-			return false;
-		}
-	}
+	// if(f.my_number_1.value.length>0 || f.my_number_2.value.length>0 || f.my_number_3.value.length>0){
+	// 	if(f.my_number_1.value.length<1){
+	// 		$('#my_number_msgbox').html('個人番号を入力してください。');
+	// 		$(f.my_number_1).addClass('error_active');
+	// 		f.my_number_1.focus();
+	// 		return false;
+	// 	}
+	// 	if(!ja2Bitnum(f.my_number_1.value)){
+	// 		$('#my_number_msgbox').html('個人番号を半角数字で入力してください。');
+	// 		$(f.my_number_1).addClass('error_active');
+	// 		f.my_number_1.focus();
+	// 		return false;
+	// 	}
+	// 	if(f.my_number_2.value.length<1){
+	// 		$('#my_number_msgbox').html('個人番号を入力してください。');
+	// 		$(f.my_number_2).addClass('error_active');
+	// 		f.my_number_2.focus();
+	// 		return false;
+	// 	}
+	// 	if(!ja2Bitnum(f.my_number_2.value)){
+	// 		$('#my_number_msgbox').html('個人番号を半角数字で入力してください。');
+	// 		$(f.my_number_2).addClass('error_active');
+	// 		f.my_number_2.focus();
+	// 		return false;
+	// 	}
+	// 	if(f.my_number_3.value.length<1){
+	// 		$('#my_number_msgbox').html('個人番号を入力してください。');
+	// 		$(f.my_number_3).addClass('error_active');
+	// 		f.my_number_3.focus();
+	// 		return false;
+	// 	}
+	// 	if(!ja2Bitnum(f.my_number_3.value)){
+	// 		$('#my_number_msgbox').html('個人番号を半角数字で入力してください。');
+	// 		$(f.my_number_3).addClass('error_active');
+	// 		f.my_number_3.focus();
+	// 		return false;
+	// 	}
+	// }
 
 	// if(f.emp_insurance_date_y2.value!='' || f.emp_insurance_date_m.value!='' || f.emp_insurance_date_d.value!='' || f.emp_insurance_no_1.value!='' || f.emp_insurance_no_2.value!='' || f.emp_insurance_no_3.value!=''){
-	if(f.emp_insurance_no_1.value!='' || f.emp_insurance_no_2.value!='' || f.emp_insurance_no_3.value!=''){
-	    var era = $(f.emp_insurance_date_y1).val();
-	    var y = $(f.emp_insurance_date_y2).val();
-	    var m = parseInt($(f.emp_insurance_date_m).val())-1;
-	    var d = $(f.emp_insurance_date_d).val();
-	    var dt = new Date();
-	    if (y != '') dt.setEraYear(era, y, m, d);
+	// if(f.emp_insurance_no_1.value!='' || f.emp_insurance_no_2.value!='' || f.emp_insurance_no_3.value!=''){
+	//     var era = $(f.emp_insurance_date_y1).val();
+	//     var y = $(f.emp_insurance_date_y2).val();
+	//     var m = parseInt($(f.emp_insurance_date_m).val())-1;
+	//     var d = $(f.emp_insurance_date_d).val();
+	//     var dt = new Date();
+	//     if (y != '') dt.setEraYear(era, y, m, d);
 //	    console.log('FDATE: '+dt.toLocaleDateString());
 //	    var r = dt.getEraDate();
 //	    console.log('ERADATE: '+r);
@@ -1164,43 +1210,43 @@ function chk_employee_form_2(f){
 		// 	return false;
 		// }
 
-		if(f.emp_insurance_no_1.value.length<1){
-			$('#emp_insurance_no_msgbox').html('雇用被保護者番号を入力してください。');
-			$(f.emp_insurance_no_1).addClass('error_active');
-			f.emp_insurance_no_1.focus();
-			return false;
-		}
-		if(!ja2Bitnum(f.emp_insurance_no_1.value)){
-			$('#emp_insurance_no_msgbox').html('雇用被保護者番号を半角数字で入力してください。');
-			$(f.emp_insurance_no_1).addClass('error_active');
-			f.emp_insurance_no_1.focus();
-			return false;
-		}
-		if(f.emp_insurance_no_2.value.length<1){
-			$('#emp_insurance_no_msgbox').html('雇用被保護者番号を入力してください。');
-			$(f.emp_insurance_no_2).addClass('error_active');
-			f.emp_insurance_no_2.focus();
-			return false;
-		}
-		if(!ja2Bitnum(f.emp_insurance_no_2.value)){
-			$('#emp_insurance_no_msgbox').html('雇用被保護者番号を半角数字で入力してください。');
-			$(f.emp_insurance_no_2).addClass('error_active');
-			f.emp_insurance_no_2.focus();
-			return false;
-		}
-		if(f.emp_insurance_no_3.value.length<1){
-			$('#emp_insurance_no_msgbox').html('雇用被保護者番号を入力してください。');
-			$(f.emp_insurance_no_3).addClass('error_active');
-			f.emp_insurance_no_3.focus();
-			return false;
-		}
-		if(!ja2Bitnum(f.emp_insurance_no_3.value)){
-			$('#emp_insurance_no_msgbox').html('雇用被保護者番号を半角数字で入力してください。');
-			$(f.emp_insurance_no_3).addClass('error_active');
-			f.emp_insurance_no_3.focus();
-			return false;
-		}
-	}
+	// 	if(f.emp_insurance_no_1.value.length<1){
+	// 		$('#emp_insurance_no_msgbox').html('雇用被保護者番号を入力してください。');
+	// 		$(f.emp_insurance_no_1).addClass('error_active');
+	// 		f.emp_insurance_no_1.focus();
+	// 		return false;
+	// 	}
+	// 	if(!ja2Bitnum(f.emp_insurance_no_1.value)){
+	// 		$('#emp_insurance_no_msgbox').html('雇用被保護者番号を半角数字で入力してください。');
+	// 		$(f.emp_insurance_no_1).addClass('error_active');
+	// 		f.emp_insurance_no_1.focus();
+	// 		return false;
+	// 	}
+	// 	if(f.emp_insurance_no_2.value.length<1){
+	// 		$('#emp_insurance_no_msgbox').html('雇用被保護者番号を入力してください。');
+	// 		$(f.emp_insurance_no_2).addClass('error_active');
+	// 		f.emp_insurance_no_2.focus();
+	// 		return false;
+	// 	}
+	// 	if(!ja2Bitnum(f.emp_insurance_no_2.value)){
+	// 		$('#emp_insurance_no_msgbox').html('雇用被保護者番号を半角数字で入力してください。');
+	// 		$(f.emp_insurance_no_2).addClass('error_active');
+	// 		f.emp_insurance_no_2.focus();
+	// 		return false;
+	// 	}
+	// 	if(f.emp_insurance_no_3.value.length<1){
+	// 		$('#emp_insurance_no_msgbox').html('雇用被保護者番号を入力してください。');
+	// 		$(f.emp_insurance_no_3).addClass('error_active');
+	// 		f.emp_insurance_no_3.focus();
+	// 		return false;
+	// 	}
+	// 	if(!ja2Bitnum(f.emp_insurance_no_3.value)){
+	// 		$('#emp_insurance_no_msgbox').html('雇用被保護者番号を半角数字で入力してください。');
+	// 		$(f.emp_insurance_no_3).addClass('error_active');
+	// 		f.emp_insurance_no_3.focus();
+	// 		return false;
+	// 	}
+	// }
 
 	// if(f.health_insurance_date_y2.value!='' || 
 	// 	f.health_insurance_date_m.value!='' || 
@@ -1238,24 +1284,24 @@ function chk_employee_form_2(f){
 		// 	f.health_insurance_no_1.focus();
 		// 	return false;
 		// }
-		if(f.health_insurance_no_2.value.length<1){
-			$('#health_insurance_no_msgbox').html('健康保険番号を入力してください。');
-			$(f.health_insurance_no_2).addClass('error_active');
-			f.health_insurance_no_2.focus();
-			return false;
-		}
-		if(!ja2Bitnum(f.health_insurance_no_2.value)){
-			$('#health_insurance_no_msgbox').html('健康保険番号を半角数字で入力してください。');
-			$(f.health_insurance_no_2).addClass('error_active');
-			f.health_insurance_no_2.focus();
-			return false;
-		}
-	}
+		// if(f.health_insurance_no_2.value.length<1){
+		// 	$('#health_insurance_no_msgbox').html('健康保険番号を入力してください。');
+		// 	$(f.health_insurance_no_2).addClass('error_active');
+		// 	f.health_insurance_no_2.focus();
+		// 	return false;
+		// }
+		// if(!ja2Bitnum(f.health_insurance_no_2.value)){
+		// 	$('#health_insurance_no_msgbox').html('健康保険番号を半角数字で入力してください。');
+		// 	$(f.health_insurance_no_2).addClass('error_active');
+		// 	f.health_insurance_no_2.focus();
+		// 	return false;
+		// }
+	// }
 
-	if(f.nationality.value!='01'){
+	// if(f.nationality.value!='01'){
 
 		// if(f.resident_expire_y.value!='' || f.resident_expire_m.value!='' || f.resident_expire_d.value!=''){
-		if(f.resident_expire_y.value!=''){
+		// if(f.resident_expire_y.value!=''){
 			// var date = new Date(f.resident_expire_y.value,f.resident_expire_m.value-1,f.resident_expire_d.value);
 			// var month = date.getMonth() + 1;
 			// if(f.resident_expire_m.value!=month){
@@ -1282,78 +1328,78 @@ function chk_employee_form_2(f){
 
 		// if(f.passport.value!='' || f.passport_expire_y.value!='' || f.passport_expire_m.value!='' || f.passport_expire_d.value!=''
 		// 	 || f.resident_card_1.value!='' || f.resident_card_2.value!='' || f.resident_card_3.value!='' || f.resident_card_expire_y.value!='' || f.resident_card_expire_m.value!='' || f.resident_card_expire_d.value!=''){
-		if(f.resident_card_1.value!='' || f.resident_card_2.value!='' || f.resident_card_3.value!='' || f.resident_card_expire_y.value!='' || f.resident_card_expire_m.value!='' || f.resident_card_expire_d.value!=''){
+	// 	if(f.resident_card_1.value!='' || f.resident_card_2.value!='' || f.resident_card_3.value!='' || f.resident_card_expire_y.value!='' || f.resident_card_expire_m.value!='' || f.resident_card_expire_d.value!=''){
 
-			// if(f.passport.value.length<10){
-			// 	$('#passport_msgbox').html('パスポート番号を入力してください。');
-			// 	$(f.passport).addClass('error_active');
-			// 	f.passport.focus();
-			// 	return false;
-			// }else{
-			// 	$(f.passport).removeClass('error_active');
-			// }
-			// var date = new Date(f.passport_expire_y.value,f.passport_expire_m.value-1,f.passport_expire_d.value);
-			// var month = date.getMonth() + 1;
-			// if(f.passport_expire_m.value!=month){
-			// 	$('#passport_expire_msgbox').html('不正な値です。');
-			// 	$(f.passport_expire_y).addClass('error_active');
-			// 	$(f.passport_expire_m).addClass('error_active');
-			// 	$(f.passport_expire_d).addClass('error_active');
-			// 	f.passport_expire_d.focus();
-			// 	return false;
-			// }
-
-
-			if(f.resident_card_1.value.length<1){
-				$('#resident_card_msgbox').html('在留カード番号を入力してください。');
-				$(f.resident_card_1).addClass('error_active');
-				f.resident_card_1.focus();
-				return false;
-			}
-			if(!ja2Bitengnum(f.resident_card_1.value)){
-				$('#resident_card_msgbox').html('半角英文字で入力してください。');
-				$(f.resident_card_1).addClass('error_active');
-				f.resident_card_1.focus();
-				return false;
-			}
-			if(f.resident_card_2.value.length<1){
-				$('#resident_card_msgbox').html('在留カード番号を入力してください。');
-				$(f.resident_card_2).addClass('error_active');
-				f.resident_card_2.focus();
-				return false;
-			}
-			if(!ja2Bitnum(f.resident_card_2.value)){
-				$('#resident_card_msgbox').html('半角数字で入力してください。');
-				$(f.resident_card_2).addClass('error_active');
-				f.resident_card_2.focus();
-				return false;
-			}
-			if(f.resident_card_3.value.length<1){
-				$('#resident_card_msgbox').html('在留カード番号を入力してください。');
-				$(f.resident_card_3).addClass('error_active');
-				f.resident_card_3.focus();
-				return false;
-			}
-			if(!ja2Bitengnum(f.resident_card_3.value)){
-				$('#resident_card_msgbox').html('半角英文字で入力してください。');
-				$(f.resident_card_3).addClass('error_active');
-				f.resident_card_3.focus();
-				return false;
-			}
-			var date = new Date(f.resident_card_expire_y.value,f.resident_card_expire_m.value-1,f.resident_card_expire_d.value);
-			var month = date.getMonth() + 1;
-			if(f.resident_card_expire_m.value!=month){
-				$('#resident_card_expire_msgbox').html('不正な値です。');
-				$(f.resident_card_expire_y).addClass('error_active');
-				$(f.resident_card_expire_m).addClass('error_active');
-				$(f.resident_card_expire_d).addClass('error_active');
-				f.resident_card_expire_d.focus();
-				return false;
-			}
-		}
+	// 		if(f.passport.value.length<10){
+	// 			$('#passport_msgbox').html('パスポート番号を入力してください。');
+	// 			$(f.passport).addClass('error_active');
+	// 			f.passport.focus();
+	// 			return false;
+	// 		}else{
+	// 			$(f.passport).removeClass('error_active');
+	// 		}
+	// 		var date = new Date(f.passport_expire_y.value,f.passport_expire_m.value-1,f.passport_expire_d.value);
+	// 		var month = date.getMonth() + 1;
+	// 		if(f.passport_expire_m.value!=month){
+	// 			$('#passport_expire_msgbox').html('不正な値です。');
+	// 			$(f.passport_expire_y).addClass('error_active');
+	// 			$(f.passport_expire_m).addClass('error_active');
+	// 			$(f.passport_expire_d).addClass('error_active');
+	// 			f.passport_expire_d.focus();
+	// 			return false;
+	// 		}
 
 
-	}
+	// 		if(f.resident_card_1.value.length<1){
+	// 			$('#resident_card_msgbox').html('在留カード番号を入力してください。');
+	// 			$(f.resident_card_1).addClass('error_active');
+	// 			f.resident_card_1.focus();
+	// 			return false;
+	// 		}
+	// 		if(!ja2Bitengnum(f.resident_card_1.value)){
+	// 			$('#resident_card_msgbox').html('半角英文字で入力してください。');
+	// 			$(f.resident_card_1).addClass('error_active');
+	// 			f.resident_card_1.focus();
+	// 			return false;
+	// 		}
+	// 		if(f.resident_card_2.value.length<1){
+	// 			$('#resident_card_msgbox').html('在留カード番号を入力してください。');
+	// 			$(f.resident_card_2).addClass('error_active');
+	// 			f.resident_card_2.focus();
+	// 			return false;
+	// 		}
+	// 		if(!ja2Bitnum(f.resident_card_2.value)){
+	// 			$('#resident_card_msgbox').html('半角数字で入力してください。');
+	// 			$(f.resident_card_2).addClass('error_active');
+	// 			f.resident_card_2.focus();
+	// 			return false;
+	// 		}
+	// 		if(f.resident_card_3.value.length<1){
+	// 			$('#resident_card_msgbox').html('在留カード番号を入力してください。');
+	// 			$(f.resident_card_3).addClass('error_active');
+	// 			f.resident_card_3.focus();
+	// 			return false;
+	// 		}
+	// 		if(!ja2Bitengnum(f.resident_card_3.value)){
+	// 			$('#resident_card_msgbox').html('半角英文字で入力してください。');
+	// 			$(f.resident_card_3).addClass('error_active');
+	// 			f.resident_card_3.focus();
+	// 			return false;
+	// 		}
+	// 		var date = new Date(f.resident_card_expire_y.value,f.resident_card_expire_m.value-1,f.resident_card_expire_d.value);
+	// 		var month = date.getMonth() + 1;
+	// 		if(f.resident_card_expire_m.value!=month){
+	// 			$('#resident_card_expire_msgbox').html('不正な値です。');
+	// 			$(f.resident_card_expire_y).addClass('error_active');
+	// 			$(f.resident_card_expire_m).addClass('error_active');
+	// 			$(f.resident_card_expire_d).addClass('error_active');
+	// 			f.resident_card_expire_d.focus();
+	// 			return false;
+	// 		}
+	// 	}
+
+
+	// }
 
 
 	if(f.employee_memo.value.length>1000){
@@ -1408,10 +1454,6 @@ Date.prototype.getEraDate = function() {
   var s = this.toLocaleDateString(locales, opt);
   return s.replace(/[\u200E\s]+/g, '');
 };
-
-
-
-
 
 </script>
 

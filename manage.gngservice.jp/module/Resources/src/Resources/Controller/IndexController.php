@@ -344,6 +344,7 @@ class IndexController extends AbstractActionController
 		}
 		$_SESSION['adminInfo']['UW']=null;
 		$vm->data=$data;
+		$vm->salary_info = $tbl->getEmployeeSalary($q['idx']);
 		$vm->setTemplate("resources/employee/view");
 		return $vm;
 	}
@@ -377,9 +378,15 @@ class IndexController extends AbstractActionController
 
 		$vm->master_visa=$tbl->getVisaMaster();
 
+		$vm->master_salary_level=$tbl->getSalaryLevelMaster();
+		$vm->master_salary_class=$tbl->getSalaryClassMaster();
+
+
 		if($q['idx']!=''){
+			$vm->salary_info = $tbl->getEmployeeSalary($q['idx']);
 			if($_SESSION['adminInfo']['UW']['idx']!=$q['idx']){
 				$data=$tbl->getEmployeeInfo($q['idx']);
+
 				if(is_array($data['data2'])){
 					$mergedata=array_merge($data['data1'],$data['data2']);
 				}
