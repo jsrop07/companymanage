@@ -805,7 +805,17 @@ class AttendanceTable {
         $qry=$this->sql->select("employee_salary_info")->where(array("employee_idx"=>$res['employee_idx'],"salary_start_date>='".date("Y",time()-60*60*24*365)."'"))->order("salary_start_date desc")->limit(1);
         $salary_info = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         unset($salary_info['employee_idx']);
+
+        $qry=$this->sql->select("master_salary_level")->where(array("grade_id"=>$salary_info['grade_id'],"grade_end_date is null"));
+        $grade_info = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        unset($salary_info['employee_idx']);
+        unset($salary_info['salary_end_date']);
+
+
+        $salary_info['grade_min_date'] = $grade_info['grade_min_date'];
         $user['employee']['salary_info'] = $salary_info;
+
+
 
 
         $qry=$this->sql->select("master_holiday")->columns(array("date"=>"holiday_date","name"=>"holiday_name","type"=>"holiday_type"))->where("holiday_date>='".date("Y-01-01",time()-60*60*24*365)."' and holiday_date<='".date("Y-12-31",time()+60*60*24*365)."'");
