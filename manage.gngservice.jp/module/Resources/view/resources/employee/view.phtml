@@ -126,14 +126,22 @@
 			<label class='col-sm-3'>役職</label>
 			<div class='col-sm-9'>
 				<a href='/resources/employeewrite3step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
-				<?php echo str_replace("役員 ","",$this->data['depart_name'])?> 
+				<?php if($this->data['depart_name']==''):?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php else:?>
+					<?php echo str_replace("役員 ","",$this->data['depart_name'])?>
+				<?php endif?> 
 			</div>
 		</div>
 
 		<div class='form-group row' style='border-bottom:0;'>
 			<label class='col-sm-3'>ランク</label>
 			<div class='col-sm-9'>
-				<?php echo $this->salary_info['grade_id']?><?php echo $this->salary_info['class_id']?> (<?php echo $this->salary_info['rank_id']?>) <span class='badge badge-warning'><?php echo date("Y-m-d",strtotime($this->salary_info['salary_start_date']))?>〜</span>
+				<?php if($this->salary_info['grade_id']==''):?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php else:?>
+					<?php echo $this->salary_info['grade_id']?><?php echo $this->salary_info['class_id']?> (<?php echo $this->salary_info['rank_id']?>) <span class='badge badge-warning'><?php echo date("Y-m-d",strtotime($this->salary_info['salary_start_date']))?>〜</span>
+				<?php endif?>
 			</div>
 		</div>
 
