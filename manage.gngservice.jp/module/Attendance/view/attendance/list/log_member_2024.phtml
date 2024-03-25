@@ -149,6 +149,8 @@ if($this->monthlyresult['consent_status']!='complete'){
 	}
 	$paid_holiday_times = (intval($paid_holiday)*8)*60;
 
+	$total_paid_times = $work_time_mins + $paid_holiday_times;
+
 // work_in_holiday_days
 }else{
 	$paid_holiday=$this->monthlyresult['paid_vac_days'];
