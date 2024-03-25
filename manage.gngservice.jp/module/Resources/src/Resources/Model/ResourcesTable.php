@@ -1183,7 +1183,7 @@ class ResourcesTable {
 
 
         if($s['employee_idx']==''){
-            $qry=$this->sql->insert("employee_salary_info")->values(array("employee_idx"=>$s['employee_idx'],"grade_id"=>$s['grade_id'],"class_id"=>$s['class_id'],"rank_id"=>$s['rank_id'],"salary_start_date"=>date("Y-m-d H:i:s")));
+            $qry=$this->sql->insert("employee_salary_info")->values(array("employee_idx"=>$s['employee_idx'],"grade_id"=>$s['grade_id'],"grade_up_date"=>$s['grade_up_date'],"class_id"=>$s['class_id'],"rank_id"=>$s['rank_id'],"salary_start_date"=>date("Y-m-d H:i:s")));
             $this->sql->prepareStatementForSqlObject($qry)->execute();
         }else{
             $qry=$this->sql->select("employee_salary_info")->where(array("employee_idx"=>$s['employee_idx'],"salary_end_date is null"));
@@ -1191,16 +1191,29 @@ class ResourcesTable {
             if($chksalary['employee_idx']!=''){
                 if(
                     $chksalary['grade_id']!=$s['grade_id'] || 
+                    $chksalary['grade_up_date']!=$s['grade_up_date'] || 
                     $chksalary['class_id']!=$s['class_id'] || 
                     $chksalary['rank_id']!=$s['rank_id']
                 ){                    
                     $qry=$this->sql->update("employee_salary_info")->set(array("salary_end_date"=>date("Y-m-d H:i:s")))->where(array("employee_idx"=>$s['employee_idx']));
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
-                    $qry=$this->sql->insert("employee_salary_info")->values(array("employee_idx"=>$s['employee_idx'],"grade_id"=>$s['grade_id'],"class_id"=>$s['class_id'],"rank_id"=>$s['rank_id'],"salary_start_date"=>date("Y-m-d H:i:s")));
+                    $salary_data = array(
+                        "employee_idx"=>$s['employee_idx'],
+                        "grade_id"=>$s['grade_id'],
+                        "class_id"=>$s['class_id'],
+                        "rank_id"=>$s['rank_id'],
+                        "salary_start_date"=>date("Y-m-d H:i:s")
+                    );
+                    if($chksalary['grade_id']!=$s['grade_id'] || $chksalary['grade_up_date']==''){
+                        $salary_data['grade_up_date']=$s['grade_up_date'];
+                    }else{
+                        $salary_data['grade_up_date']=$chksalary['grade_up_date'];
+                    }
+                    $qry=$this->sql->insert("employee_salary_info")->values($salary_data);
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }
             }else{
-                $qry=$this->sql->insert("employee_salary_info")->values(array("employee_idx"=>$s['employee_idx'],"grade_id"=>$s['grade_id'],"class_id"=>$s['class_id'],"rank_id"=>$s['rank_id'],"salary_start_date"=>date("Y-m-d H:i:s")));
+                $qry=$this->sql->insert("employee_salary_info")->values(array("employee_idx"=>$s['employee_idx'],"grade_up_date"=>$s['grade_up_date'],"grade_id"=>$s['grade_id'],"class_id"=>$s['class_id'],"rank_id"=>$s['rank_id'],"salary_start_date"=>date("Y-m-d H:i:s")));
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
 
             }
