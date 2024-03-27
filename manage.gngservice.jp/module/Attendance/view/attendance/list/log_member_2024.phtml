@@ -85,6 +85,7 @@ function tocalctime($time){
 
 
 <?php
+$default_daily_work_mins = 8*60;
 if($this->monthlyresult['consent_status']!='complete'){
 
 	if(sizeof($this->attendancelist)>0){
@@ -144,11 +145,13 @@ if($this->monthlyresult['consent_status']!='complete'){
 				$telework_day++;
 			}
 
+			if($l['default_daily_work_mins']!='' && $l['default_daily_work_mins']!='0'){
+				$default_daily_work_mins=$l['default_daily_work_mins'];
+			}
 
 	 endforeach;
 	}
-	$paid_holiday_mins = (intval($paid_holiday)*8)*60;
-
+	$paid_holiday_mins = $paid_holiday*$default_daily_work_mins;
 	$total_paid_mins = $work_time_mins + $paid_holiday_mins;
 
 // work_in_holiday_days
@@ -231,7 +234,7 @@ if($this->monthlyresult['consent_status']!='complete'){
 			<td><?php echo tocalctime($holiday_overtime_mins)?></td>
 			<td><?php echo tocalctime($legal_holiday_overtime_mins)?></td>
 			<td><?php echo tocalctime($holiday_night_overtime_mins)?></td>
-			
+
 		</tr>
 
 
