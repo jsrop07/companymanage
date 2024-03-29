@@ -190,7 +190,7 @@
 		padding: 0;
 	}
 	.depart-chart {
-		width: 1800px;
+		width: 1600px;
 		margin-bottom: 20px;
 		display: flex;
 		flex-direction: column;
@@ -213,34 +213,35 @@
 	}
 	div.depart.bottom-space {
 		display: grid;
-		grid-template-columns: 50px 350px;
+		grid-template-columns: 40px 350px;
 	}
 
 
 	button.depart {
 		height: 50px;
-		width: 300px;
+		width: 280px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		color: white;
 	}
 	button.depart.top {
-		width: 600px;
+		width: 500px;
 		margin-top: 40px;
 		background: #264557;
 	}
 	button.depart.middle {
-		width: 400px;
+		width: 350px;
 		margin: 0 20px;
 		background: #335b74;
 	}
 	button.depart.bottom {
 		height: 120px;
-		width: 300px;
+		width: 280px;
 		display: grid;
 		grid-template-columns: 100px 200px;
 		background: #CEDFDF;
+		color:black;
 	}
 </style>
 
@@ -291,7 +292,7 @@
 				<?php if(!strstr($depart[0]["depart_name"],"テスト")):?>
 					<button class="depart top"><?php echo $depart[0]["depart_name"]; ?></button>
 						<hr class="line" style="height: 12px;"/>
-						<hr class="line" style="width: <?php echo 440 * ($maxNum - 2); ?>px;"/>
+						<hr class="line" style="width: <?php echo 390 * ($maxNum - 2); ?>px;"/>
 
 						<div class="row">
 							<?php for ($i = 1; $i < $maxNum; $i++): ?>
