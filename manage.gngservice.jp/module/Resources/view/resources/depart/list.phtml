@@ -276,7 +276,6 @@
 					if (empty($memberList[$firstCode][$secondCode])) {
 						$memberList[$firstCode][$secondCode] = array();
 					}
-					
 					array_push($memberList[$firstCode][$secondCode], $member);
 				}
 				
@@ -289,62 +288,75 @@
 			?>
 
 			<?php foreach ($departList as $top_idx => $depart): $maxNum = count($depart) ?>
-				<button class="depart top"><?php echo $depart[0]["depart_name"]; ?></button>
-					<hr class="line" style="height: 12px;"/>
-					<hr class="line" style="width: <?= 440 * ($maxNum - 2); ?>px;"/>
+				<?php if(!strstr($depart[0]["depart_name"],"テスト")):?>
+					<button class="depart top"><?php echo $depart[0]["depart_name"]; ?></button>
+						<hr class="line" style="height: 12px;"/>
+						<hr class="line" style="width: <?php echo 440 * ($maxNum - 2); ?>px;"/>
 
-					<div class="row">
-						<?php for ($i = 1; $i < $maxNum; $i++): ?>
-							<div class="column">
-								<hr class="line" style="height: 12px;"/>
-								<button class="depart middle" data-target="bottom-<?= $top_idx . "-" . $i; ?>" onclick="openBottom(this)"><?php echo $depart[$i]["depart_name"]; ?></button>
+						<div class="row">
+							<?php for ($i = 1; $i < $maxNum; $i++): ?>
+								<div class="column">
+									<hr class="line" style="height: 12px;"/>
+									<button class="depart middle" data-target="bottom-<?php echo $top_idx . "-" . $i; ?>" onclick="openBottom(this)"><?php echo $depart[$i]["depart_name"]; ?></button>
 
-								<?php if (!empty($memberList[$top_idx][$i])): ?>
-									<div class="depart bottom-space" id="bottom-<?= $top_idx . "-" . $i; ?>">
-									<div style="width: 100%; display: flex; justify-content: right;">
-										<hr class="line" style="height: <?php echo 79 + (140 * (count($memberList[$top_idx][$i]) - 1)); ?>px"/>
+									<?php
+										$seckeys = [];
+										$si=1;
+										foreach($memberList[$top_idx] as $key => $v){
+											$seckeys[$si]=$key;
+											$si++;
+										}
+									?>
+
+									<?php if (!empty($memberList[$top_idx][$seckeys[$i]])): ?>
+										<div class="depart bottom-space" id="bottom-<?php echo $top_idx . "-" . $i; ?>">
+										<div style="width: 100%; display: flex; justify-content: right;">
+											<hr class="line" style="height: <?php echo 79 + (140 * (count($memberList[$top_idx][$seckeys[$i]]) - 1)); ?>px"/>
+										</div>
+
+
+
+										<div>
+											<?php foreach ($memberList[$top_idx][$seckeys[$i]] as $member): ?>
+												<div class="row" style="width: 100%; margin-top: 20px; align-items: center;">
+													<hr class="line" style="width: 30px;"/>
+													<button class="depart bottom" onclick="window.open('/resources/employeeview?idx=<?php echo $member['employee_idx']?>')" target="_blank">
+														<div style="width: 100%; display: flex; justify-content: right;">
+															<?php if (is_file($_SERVER["DOCUMENT_ROOT"] . "/member_face/" . $member["employee_idx"])): ?>
+																<img src="/member_face/<?php echo $member["employee_idx"]; ?>?t=<?php echo  date("YmdHis"); ?>" style="max-width: 80px; max-height: 100px;"/>
+															<?php else: ?>
+																<img src="/img/user_profile.png" style="max-width: 80px; max-height: 100px;"/>
+															<?php endif; ?>
+														</div>	
+
+														<div style="padding: 5px; font-size: 15px">
+															<span style="font-weight: bold;"><?php echo $member["employee_name_kanji_1"] . " " . $member["employee_name_kanji_2"]; ?></span>
+															<?php echo $positionList[$member["position_code"]]["position_name"]; ?><br/>
+															<span class="small"><?php echo $member["employee_name_kana_1"] . " " . $member["employee_name_kana_2"]; ?></span><br/>
+															<?php
+																switch ($member["employee_type"]) {
+																	case "1": echo "正社員"; break;
+																	case "2": echo "契約社員"; break;
+																	case "3": echo "パート"; break;
+																	case "4": echo "BP"; break;
+																	case "5": echo "個人事業主"; break;
+																}
+
+																if (($member["employee_type"] == 1 || $member["employee_type"] == "5") && strlen($member["employee_no"]) > 1) { echo " (" . $member["employee_no"] . ")"; }
+															?><br/>
+															<span style="font-size: 12px;"><?php echo $member["company_mail"]?></span><br/>
+															<?php if(strlen($member["tel"]) > 3) { echo $member["tel"];} ?>
+														</div>
+													</button>
+												</div>
+											<?php endforeach; ?>
+										</div>
 									</div>
-
-									<div>
-										<?php foreach ($memberList[$top_idx][$i] as $member): ?>
-											<div class="row" style="width: 100%; margin-top: 20px; align-items: center;">
-												<hr class="line" style="width: 30px;"/>
-												<button class="depart bottom" onclick="window.open('/resources/employeeview?idx=<?php echo $member['employee_idx']?>')" target="_blank">
-													<div style="width: 100%; display: flex; justify-content: right;">
-														<?php if (is_file($_SERVER["DOCUMENT_ROOT"] . "/member_face/" . $member["employee_idx"])): ?>
-															<img src="/member_face/<?php echo $member["employee_idx"]; ?>?t=<?= date("YmdHis"); ?>" style="max-width: 80px; max-height: 100px;"/>
-														<?php else: ?>
-															<img src="/img/user_profile.png" style="max-width: 80px; max-height: 100px;"/>
-														<?php endif; ?>
-													</div>	
-
-													<div style="padding: 5px; font-size: 15px">
-														<span style="font-weight: bold;"><?php echo $member["employee_name_kanji_1"] . " " . $member["employee_name_kanji_2"]; ?></span>
-														<?php echo $positionList[$member["position_code"]]["position_name"]; ?><br/>
-														<span class="small"><?php echo $member["employee_name_kana_1"] . " " . $member["employee_name_kana_2"]; ?></span><br/>
-														<?php
-															switch ($member["employee_type"]) {
-																case "1": echo "正社員"; break;
-																case "2": echo "契約社員"; break;
-																case "3": echo "パート"; break;
-																case "4": echo "BP"; break;
-																case "5": echo "個人事業主"; break;
-															}
-
-															if (($member["employee_type"] == 1 || $member["employee_type"] == "5") && strlen($member["employee_no"]) > 1) { echo " (" . $member["employee_no"] . ")"; }
-														?><br/>
-														<span style="font-size: 12px;"><?php echo $member["company_mail"]?></span><br/>
-														<?php if(strlen($member["tel"]) > 3) { echo $member["tel"];} ?>
-													</div>
-												</button>
-											</div>
-										<?php endforeach; ?>
-									</div>
-								</div>
-							<?php endif; ?>
-						</div>
-					<?php endfor; ?>
-				</div>
+								<?php endif; ?>
+							</div>
+						<?php endfor; ?>
+					</div>
+				<?php endif?>
 			<?php endforeach; ?>
 
 			<script type="text/javascript">
