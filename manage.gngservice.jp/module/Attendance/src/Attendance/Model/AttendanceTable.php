@@ -139,7 +139,7 @@ class AttendanceTable {
             }else{
 
 
-                $qry=$this->sql->select("user_project_custom_info")->where(array(
+                $qry=$this->sql->select("employee_project_custom_info")->where(array(
                     "employee_idx"=>$res['employee_idx'],
                     "com_id"=>$p['com_id'],
                     "start_date"=>$p['start_date'],
@@ -147,7 +147,7 @@ class AttendanceTable {
                 ));
                 $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 if($chk['employee_idx']!=''){
-                    $qry = $this->sql->update("user_project_custom_info")->set(array(
+                    $qry = $this->sql->update("employee_project_custom_info")->set(array(
                         "work_start_time"=>$p['work_start_time'],
                         "work_end_time"=>$p['work_end_time'],
                         "break_start_time"=>$p['break_start_time'],
@@ -170,7 +170,7 @@ class AttendanceTable {
                     ));
                     $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 }else{
-                    $qry = $this->sql->insert("user_project_custom_info")->values(array(
+                    $qry = $this->sql->insert("employee_project_custom_info")->values(array(
                         "employee_idx"=>$res['employee_idx'],
                         "com_id"=>$p['com_id'],
                         "start_date"=>$p['start_date'],
@@ -191,7 +191,7 @@ class AttendanceTable {
                     $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 }
 
-                $qry=$this->sql->select("user_project_custom_info")->where(array(
+                $qry=$this->sql->select("employee_project_custom_info")->where(array(
                     "employee_idx"=>$res['employee_idx'],
                     "com_id"=>$p['com_id'],
                     "start_date"=>$p['start_date'],
@@ -241,7 +241,7 @@ class AttendanceTable {
 
             }else{
 
-                $qry=$this->sql->select("user_project_custom_info")->where(array(
+                $qry=$this->sql->select("employee_project_custom_info")->where(array(
                     "employee_idx"=>$res['employee_idx'],
                     "com_id"=>$p['com_id'],
                     "start_date"=>$p['start_date'],
