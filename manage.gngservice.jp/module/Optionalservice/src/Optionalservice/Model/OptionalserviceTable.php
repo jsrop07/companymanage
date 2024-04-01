@@ -28,6 +28,16 @@ class OptionalserviceTable {
         $this->sql = new Sql($this->adapter);
     }
 
+    public function adminPermission($employee_idx){
+        $qry = $this->sql->select("admin_permission")->where(array("employee_idx"=>$employee_idx));
+        $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($chk['employee_idx']==''){
+            return false;
+        }else{
+            $json = json_decode($chk['permission']);
+            return $json;
+        }
+    }
 
     public function getNamecardList($p){
         $qry=$this->sql->select("employee_info_app")->where(array("namecard_auth_code"=>$p['auth_code']));

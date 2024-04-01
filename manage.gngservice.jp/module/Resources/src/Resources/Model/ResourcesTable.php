@@ -36,6 +36,16 @@ class ResourcesTable {
         return $res;
     }
 
+    public function adminPermission($employee_idx){
+        $qry = $this->sql->select("admin_permission")->where(array("employee_idx"=>$employee_idx));
+        $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($chk['employee_idx']==''){
+            return false;
+        }else{
+            $json = json_decode($chk['permission']);
+            return $json;
+        }
+    }
 
     public function LogInserter($params){
         $qry=$this->sql->insert("system_log")

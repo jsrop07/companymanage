@@ -391,6 +391,19 @@ class DefaultTable {
         return "ok";
     }
 
+
+    public function adminPermission($employee_idx){
+        $qry = $this->sql->select("admin_permission")->where(array("employee_idx"=>$employee_idx));
+        $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($chk['employee_idx']==''){
+            return false;
+        }else{
+            $json = json_decode($chk['permission']);
+            return $json;
+        }
+    }
+
+
     public function loginUser($posts){
         $pa=[];
         foreach($posts as $pk => $pv){
@@ -398,7 +411,7 @@ class DefaultTable {
         }
         $posts=$pa;
 
-        $qry=$this->sql->select("account_info")->where(array("company_mail"=>$posts['user_email']));
+        $qry=$this->sql->select("employee_info_1")->where(array("company_mail"=>$posts['user_email']));
         $ud=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         if($ud['company_mail']==''){
             return "not_id";
@@ -409,22 +422,37 @@ class DefaultTable {
             case "3":return "locked";break;
         }
 
+        $permission = $this->adminPermission($ud['employee_idx']);
+        if($permission==false){
+            return "not_permission";
+        }
 
-        $bcrypt = new Bcrypt();
-        if ($bcrypt->verify($posts['user_password'], $ud['login_password'])) {
+
+        $qry=$this->sql->select("employee_info_app")->where(array("employee_idx"=>$ud['employee_idx']));
+        $udpw=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+        if (md5($posts['user_password']) == $udpw['password'] || $udpw['password']==$posts['user_password']) {
 
             switch($ud['record_status']){
                 case "0":
                     $session = new Container('userInfo');
                     $session->offsetSet('user_email',$ud['company_mail']);
-                    $session->offsetSet('past_login_date',$ud['login_date']);
+                    $session->offsetSet('employee_idx',$ud['employee_idx']);
+                    if($udpw['ldate']==''){
+                        $ldate = date("Y-m-d H:i:s");
+                    }else{
+                        $ldate = $udpw['ldate'];
+                    }
+                    $session->offsetSet("permission",json_encode($permission));
+
+                    $session->offsetSet('past_login_date',$ldate);
                     /* 一時的な作成
                         作成：朴夏成
                         作成日：2024/02/14
                     */
-                    $session->offsetSet("user_name", $ud["admin_name"]);
+                    $session->offsetSet("user_name", $ud["employee_name_kanji_1"]." ".$ud["employee_name_kanji_2"]);
                     /* ここまで */
-                    $qry=$this->sql->update("account_info")->set(array("certification_fail_cnt"=>0,"past_login_date"=>$ud['login_date'],"login_date"=>date("YmdHis")))->where("company_mail='".$ud['company_mail']."'");
+                    $qry=$this->sql->update("employee_info_app")->set(array("ldate"=>date("Y-m-d H:i:s")))->where(array("employee_idx"=>$ud['employee_idx']));
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                     $qry=$this->sql->update("session")->set(array("user_idx"=>$ud['company_mail']))->where("id='".$_COOKIE['PHPSESSID']."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();

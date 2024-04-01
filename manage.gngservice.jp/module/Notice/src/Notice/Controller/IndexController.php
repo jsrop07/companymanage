@@ -20,12 +20,22 @@ class IndexController extends AbstractActionController
         return $vm;
     }
 
+    public function chkperms(){
+        $tbl=$this->getServiceLocator()->get('NoticeTable');
+        $chkperms = $tbl->adminPermission($_SESSION['userInfo']['employee_idx']);
+        if($chkperms->notice=='n'){
+            echo "<script type='text/javascript'>alert('利用権限がありません。');history.go(-1);</script>";
+            exit;
+        }
+    }
 
     public function listAction(){
         $vm=new ViewModel();
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();
         $tbl=$this->getServiceLocator()->get('NoticeTable');
+
+        $this->chkperms();
 
         $pagenum=(int) $this->params()->fromQuery('page', 1);
         $pagecount=20;
@@ -39,6 +49,8 @@ class IndexController extends AbstractActionController
     }
 
     public function registerAction(){
+        $this->chkperms();
+
         $vm=new ViewModel();
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();
@@ -59,6 +71,8 @@ class IndexController extends AbstractActionController
     }
 
     public function viewAction(){
+        $this->chkperms();
+
         $vm=new ViewModel();
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();

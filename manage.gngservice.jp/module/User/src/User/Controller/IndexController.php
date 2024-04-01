@@ -172,6 +172,10 @@ class IndexController extends AbstractActionController
 								$this->redirect()->toUrl("/");
 							}
 						break;
+						case "not_permission":
+							$ret=$config['MSG']['ERR00001'];
+							$vModel->errmsg=("管理者権限がありません。");
+						break;
 						case "deleted":
 							$ret=$config['MSG']['ERR00001'];
 							$vModel->errmsg=($ret);

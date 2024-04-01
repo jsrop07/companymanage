@@ -2543,7 +2543,12 @@ class CommonTable {
         $qry->join(array("ei1"=>"employee_info_1"),"consent_info.mid_consent_id=ei1.employee_idx",array("middle_consent_name"=>new Expression("concat(ei1.employee_name_kanji_1,' ',ei1.employee_name_kanji_2)")),"LEFT");
         $qry->join(array("fi1"=>"employee_info_1"),"consent_info.last_consent_id=fi1.employee_idx",array("final_consent_name"=>new Expression("concat(fi1.employee_name_kanji_1,' ',fi1.employee_name_kanji_2)")),"LEFT");
 
+        if($q['consent_type']!=''){
+            $qry->where(array("consent_type"=>$q['consent_type']));
+        }else{
+            $qry->where(array("consent_type!='03'"));
 
+        }
 
         // ONLY START
         if($q['type']=='' && $q['sort']=='' && $q['keyword']==''){

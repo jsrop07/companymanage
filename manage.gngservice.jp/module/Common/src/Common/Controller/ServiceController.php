@@ -569,6 +569,45 @@ class ServiceController extends AbstractActionController
 		return $vm;
 	}
 
+	/* system / consent */
+	public function passconsentAction(){
+		$this->loginCheck();
+
+		$tbl=$this->getServiceLocator()->get('CommonTable');
+		$deftbl=$this->getServiceLocator()->get('DefaultTable');
+		$config=$this->getServiceLocator()->get('config');
+		$q=$this->params()->fromQuery();
+
+		$translate = $this->getServiceLocator()->get('viewhelpermanager')->get('translate');
+		$metaInfo=array();
+		$this->layout()->setVariables($metaInfo);
+		$this->layout()->pagename='main';
+
+		$vm=new ViewModel();
+		$vm->config=$config;
+		$vm->myinfo=$myinfo;
+		$qq=[];
+		$q['consent_type']='03';
+		foreach($q as $qk=> $qv){
+			$qv=strip_tags(stripslashes(str_replace("'","`",$qv)));
+			$qq[$qk]=$qv;
+		}
+		$vm->q=$qq;
+//		echo "<pre>";print_r($config);exit;
+		$vm->range=$config['FORM_DATA']['SYSTEM_ACCESS_RANGE'];
+
+		$vm->loglist=$tbl->getConsentlist($q);
+        $vm->loglist->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+        $vm->loglist->setItemCountPerPage(15);
+
+		$vars=array('config'=>$config,'myinfo'=>$myinfo);
+		$vm->setTemplate("common/system/passconsent.phtml");
+		$this->layout()->setVariables($vars);
+
+		return $vm;
+	}
+
+
 
 
 
@@ -1900,6 +1939,51 @@ class ServiceController extends AbstractActionController
 
 		$vars=array('config'=>$config,'myinfo'=>$myinfo);
 		$vm->setTemplate("common/system/consentdetail.phtml");
+		$this->layout()->setVariables($vars);
+
+		return $vm;
+	}
+
+	public function passconsentdetailAction(){
+		$this->loginCheck();
+
+		$tbl=$this->getServiceLocator()->get('CommonTable');
+		$deftbl=$this->getServiceLocator()->get('DefaultTable');
+		$atttbl=$this->getServiceLocator()->get('AttendanceTable');
+		$config=$this->getServiceLocator()->get('config');
+		$q=$this->params()->fromQuery();
+
+		$translate = $this->getServiceLocator()->get('viewhelpermanager')->get('translate');
+		$metaInfo=array();
+		$this->layout()->setVariables($metaInfo);
+		$this->layout()->pagename='main';
+
+		$vm=new ViewModel();
+		$vm->config=$config;
+		$vm->myinfo=$myinfo;
+		$qq=[];
+		foreach($q as $qk=> $qv){
+			$qv=strip_tags(stripslashes(str_replace("'","`",$qv)));
+			$qq[$qk]=$qv;
+		}
+		$vm->q=$qq;
+		$vm->consent_idx=$vm->q['consent_idx'];
+		$vm->range=$config['FORM_DATA']['SYSTEM_ACCESS_RANGE'];
+		$vm->data=$tbl->getConsentinfo($vm->q['consent_idx']);
+        $vm->consenter=$tbl->getConsenterIdx($vm->q);
+        $vm->holiday_type=$tbl->getHolidayType();
+
+
+		if($vm->data['consent_type']=='02'){
+			$pe['start_date']=$vm->data['inside_column1'];
+			$pe['end_date']=$vm->data['inside_column2'];
+		    $peres=$tbl->calcAttandanceHolidays($pe);
+		    $vm->data_holiday_days=$peres;
+		}
+
+
+		$vars=array('config'=>$config,'myinfo'=>$myinfo);
+		$vm->setTemplate("common/system/passconsentdetail.phtml");
 		$this->layout()->setVariables($vars);
 
 		return $vm;
