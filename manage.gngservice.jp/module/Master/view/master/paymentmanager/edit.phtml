@@ -2,7 +2,7 @@
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
     <li class="breadcrumb-item">マスタ管理</li>
-    <li class="breadcrumb-item active"><a href='/master/paymentmanager'>定期券承認者管理</a></li>
+    <li class="breadcrumb-item active"><a href='/master/paymentmanager'>承認者管理</a></li>
     <li class="breadcrumb-item active"><?php if($this->data['employee_idx']!=''):?>
         <a href='/master/paymentmanageredit?employee_idx=<?php echo $this->data['employee_idx']?>'>「<?php echo $this->data['info']['employee_name_kanji_1']." ".$this->data['info']['employee_name_kanji_2']?>」修正</a>
     <?php else:?>
@@ -11,7 +11,7 @@
     </li>
   </ol>
 </nav>
-<h1><img src="/img/ic_menu09_round_bl.svg">定期券承認者管理</h1>
+<h1><img src="/img/ic_menu09_round_bl.svg">承認者管理</h1>
 <style type="text/css">
 	dl.emegra {
 		padding: 16px;
