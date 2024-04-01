@@ -85,6 +85,7 @@ function tocalctime($time){
 
 
 <?php
+$default_daily_work_mins = 8*60;
 if($this->monthlyresult['consent_status']!='complete'){
 
 	if(sizeof($this->attendancelist)>0){
@@ -144,12 +145,14 @@ if($this->monthlyresult['consent_status']!='complete'){
 				$telework_day++;
 			}
 
+			if($l['default_daily_work_mins']!='' && $l['default_daily_work_mins']!='0'){
+				$default_daily_work_mins=$l['default_daily_work_mins'];
+			}
 
 	 endforeach;
 	}
-	$paid_holiday_times = (intval($paid_holiday)*8)*60;
-
-	$total_paid_times = $work_time_mins + $paid_holiday_times;
+	$paid_holiday_mins = $paid_holiday*$default_daily_work_mins;
+	$total_paid_mins = $work_time_mins + $paid_holiday_mins;
 
 // work_in_holiday_days
 }else{
@@ -161,9 +164,7 @@ if($this->monthlyresult['consent_status']!='complete'){
 	$early_day=$this->monthlyresult['early_out'];
 	$late_day=$this->monthlyresult['late_days'];
 	$telework_day=$this->monthlyresult['work_days_home'];
-	$paid_holiday_times = $this->monthlyresult['paid_vac_days']*8*60;
 	$work_time_mins = $this->monthlyresult['work_time_mins'];
-	$total_paid_times = $work_time_mins + $paid_holiday_times;
 
 	$in_legal_overtime_mins=$this->monthlyresult['required_work_days'];
 	$out_legal_overtime_mins=$this->monthlyresult['required_work_days'];
@@ -172,6 +173,8 @@ if($this->monthlyresult['consent_status']!='complete'){
 	$legal_holiday_overtime_mins=$this->monthlyresult['legal_holiday_overtime_mins'];
 	$holiday_night_overtime_mins=$this->monthlyresult['night_overwork_time_in_holiday_mins'];
 
+	$paid_holiday_mins = $this->monthlyresult['paid_holiday_mins'];
+	$total_paid_mins = $this->monthlyresult['total_paid_mins'];
 }
 ?>
 
@@ -186,7 +189,7 @@ if($this->monthlyresult['consent_status']!='complete'){
 				<?php if($this->monthlyresult['consent_status']=='complete'):?>　<span class='badge badge-success'>報告承認済み</span><?php else:?>　<span class='badge badge-warning'>報告前</span><?php endif?>
 			</th>
 			<th>総労働時間</th>
-			<td style='font-size:1.4em;font-weight:bold;'><?php echo tocalctime($total_paid_times)?></td>
+			<td style='font-size:1.4em;font-weight:bold;'><?php echo tocalctime($total_paid_mins)?></td>
 		</tr>
 		<tr style='background-color:#efefef;'>
 			<th>要出勤日数</th>
@@ -224,14 +227,14 @@ if($this->monthlyresult['consent_status']!='complete'){
 		<tr style="color: #000000;font-family: 'Noto Sans JP', sans-serif;font-size: 20px;">
 			<td><?php echo ($need_working_day*8)?>h ~ <?php echo ($need_working_day*8)+20?>h</td>
 			<td><?php echo tocalctime($work_time_mins)?></td>
-			<td><?php echo tocalctime($paid_holiday_times)?></td>
+			<td><?php echo tocalctime($paid_holiday_mins)?></td>
 			<td><?php echo tocalctime($out_legal_overtime_mins)?></td>
 			<td><?php echo tocalctime($night_overtime_mins)?></td>
 
 			<td><?php echo tocalctime($holiday_overtime_mins)?></td>
 			<td><?php echo tocalctime($legal_holiday_overtime_mins)?></td>
 			<td><?php echo tocalctime($holiday_night_overtime_mins)?></td>
-			
+
 		</tr>
 
 

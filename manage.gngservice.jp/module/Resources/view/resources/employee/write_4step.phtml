@@ -373,13 +373,13 @@
 			exists_selected=true;
 		}
 
-		if(exists_selected==false){
-			$('#mid_msgbox').html('中間承認者選択してください。');
-			$(f.mid_consent_group).addClass('error_active');
-			$(f.mid_consent_id).addClass('error_active');
-			f.mid_consent_group.focus();
-			return false;
-		}
+		// if(exists_selected==false){
+		// 	$('#mid_msgbox').html('中間承認者選択してください。');
+		// 	$(f.mid_consent_group).addClass('error_active');
+		// 	$(f.mid_consent_id).addClass('error_active');
+		// 	f.mid_consent_group.focus();
+		// 	return false;
+		// }
 
 		var mgroupidxchk=document.getElementById("selected_last_list").getElementsByTagName("li");
 		var checkresult=false;

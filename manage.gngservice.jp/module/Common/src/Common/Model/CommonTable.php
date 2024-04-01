@@ -2140,6 +2140,9 @@ class CommonTable {
                             "night_overwork_time_mins"=>$total_data['night_overwork_time_mins'],
                             "night_overwork_time_in_holiday_mins"=>$total_data['night_overwork_time_in_holiday_mins'],
                             "paid_vac_days"=>$total_data['paid_vac_days'],
+                            "paid_holiday_mins"=>$total_data['paid_holiday_mins'],
+                            "total_paid_mins"=>$total_data['total_paid_mins'],
+
                             "consent_status"=>"complete",
                             "wdate"=>date("Y-m-d H:i:s")
                         );

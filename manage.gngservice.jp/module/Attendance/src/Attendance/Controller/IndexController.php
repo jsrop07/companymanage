@@ -885,6 +885,11 @@ delete from commute_holiday where project_no is null;
                     $check=$tbl->checkAttendanceAppLogin($p);
                     if($check['employee']['employee_name']!=''){
                         $vm->result=0;
+                        /* 20240327 황과장 작업에 버그가 많아 $check['employee']['consenter']['payment_consenter']를
+                        $check['employee']['payment_consenter']안으로 이동해줌. */
+                        $check['employee']['payment_consenter'] = $check['employee']['consenter']['payment_consenter'];
+                        unset($check['employee']['consenter']['payment_consenter']);
+
                         $vm->employee=$check['employee'];
                         $vm->employee_company=$check['employee_company'];
                         $vm->holidays=$check['holidays'];

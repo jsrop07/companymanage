@@ -139,7 +139,7 @@ class AttendanceTable {
             }else{
 
 
-                $qry=$this->sql->select("user_project_custom_info")->where(array(
+                $qry=$this->sql->select("employee_project_custom_info")->where(array(
                     "employee_idx"=>$res['employee_idx'],
                     "com_id"=>$p['com_id'],
                     "start_date"=>$p['start_date'],
@@ -147,7 +147,7 @@ class AttendanceTable {
                 ));
                 $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 if($chk['employee_idx']!=''){
-                    $qry = $this->sql->update("user_project_custom_info")->set(array(
+                    $qry = $this->sql->update("employee_project_custom_info")->set(array(
                         "work_start_time"=>$p['work_start_time'],
                         "work_end_time"=>$p['work_end_time'],
                         "break_start_time"=>$p['break_start_time'],
@@ -170,7 +170,7 @@ class AttendanceTable {
                     ));
                     $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 }else{
-                    $qry = $this->sql->insert("user_project_custom_info")->values(array(
+                    $qry = $this->sql->insert("employee_project_custom_info")->values(array(
                         "employee_idx"=>$res['employee_idx'],
                         "com_id"=>$p['com_id'],
                         "start_date"=>$p['start_date'],
@@ -191,7 +191,7 @@ class AttendanceTable {
                     $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 }
 
-                $qry=$this->sql->select("user_project_custom_info")->where(array(
+                $qry=$this->sql->select("employee_project_custom_info")->where(array(
                     "employee_idx"=>$res['employee_idx'],
                     "com_id"=>$p['com_id'],
                     "start_date"=>$p['start_date'],
@@ -241,7 +241,7 @@ class AttendanceTable {
 
             }else{
 
-                $qry=$this->sql->select("user_project_custom_info")->where(array(
+                $qry=$this->sql->select("employee_project_custom_info")->where(array(
                     "employee_idx"=>$res['employee_idx'],
                     "com_id"=>$p['com_id'],
                     "start_date"=>$p['start_date'],
@@ -1006,7 +1006,12 @@ class AttendanceTable {
         $employee_idx=$this->getuserid($p['user_id']);
         /* 2023-04-24 現場ごとの報告を削除するため com_id を削除 */
         /* 2024-03-15 新規勤怠報告(11)を追加 */
-        $qry=$this->sql->select("consent_info")->where("consent_id='".$employee_idx."' and (consent_type='01' or consent_type='11') and inside_column1='".$p['month']."'")->order("consent_idx desc")->limit(1);
+        if($p['year']!=''){
+            $search_month = $p['year'].substr("0".$p['month'],-2,2);
+        }else{
+            $search_month = $p['month'];
+        }
+        $qry=$this->sql->select("consent_info")->where("consent_id='".$employee_idx."' and (consent_type='01' or consent_type='11') and inside_column1='".$search_month."'")->order("consent_idx desc")->limit(1);
         /* 修正前 */
         /* $qry=$this->sql->select("consent_info")->where("consent_id='".$employee_idx."' and consent_type='01' and inside_column1='".$p['year'].substr("0".$p['month'],-2,2)."' and inside_column2='".$p['com_id']."'")->order("consent_idx desc")->limit(1); */
         $chks=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
@@ -1090,6 +1095,7 @@ class AttendanceTable {
             $jrow['holiday_overtime_mins'] = $r['holiday_overtime_mins'];
             $jrow['legal_holiday_overtime_mins'] = $r['legal_holiday_overtime_mins'];
             $jrow['holiday_night_overtime_mins'] = $r['holiday_night_overtime_mins'];
+            $jrow['default_daily_work_mins'] = $r['default_daily_work_mins'];
 
            $rr[] = $jrow; 
         }
@@ -1132,6 +1138,7 @@ class AttendanceTable {
                 "holiday_overtime_mins"=>$j['holiday_overtime_mins'],
                 "legal_holiday_overtime_mins"=>$j['legal_holiday_overtime_mins'],
                 "holiday_night_overtime_mins"=>$j['holiday_night_overtime_mins'],
+                "default_daily_work_mins"=>$j['default_daily_work_mins'],
             );
 
             if($j['delete']=='0'){
