@@ -1087,6 +1087,7 @@ class AttendanceTable {
             $jrow['is_telework'] = $r['is_telework'];
             $jrow['is_late'] = $r['is_late'];
             $jrow['is_early'] = $r['is_early'];
+            $jrow['not_normal_start'] = $r['not_normal_start'];            
             $jrow['work_time_mins'] = $r['work_time_mins'];
             $jrow['rest_time_mins'] = $r['rest_time_mins'];
             $jrow['in_legal_overtime_mins'] = $r['in_legal_overtime_mins'];
@@ -1130,6 +1131,7 @@ class AttendanceTable {
                 "is_telework"=>$j['is_telework'],
                 "is_late"=>$j['is_late'],
                 "is_early"=>$j['is_early'],
+                "not_normal_start"=>$j['not_normal_start'],
                 "work_time_mins"=>$j['work_time_mins'],
                 "rest_time_mins"=>$j['rest_time_mins'],
                 "in_legal_overtime_mins"=>$j['in_legal_overtime_mins'],
