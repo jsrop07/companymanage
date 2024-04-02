@@ -431,7 +431,8 @@ class DefaultTable {
         $qry=$this->sql->select("employee_info_app")->where(array("employee_idx"=>$ud['employee_idx']));
         $udpw=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
-        if (md5($posts['user_password']) == $udpw['password'] || $udpw['password']==$posts['user_password']) {
+        $pwd=hash('sha256',$posts['user_password'].'%gNgS!!%');
+        if ($pwd == $udpw['password'] || $udpw['password']==$posts['user_password']) {
 
             switch($ud['record_status']){
                 case "0":
