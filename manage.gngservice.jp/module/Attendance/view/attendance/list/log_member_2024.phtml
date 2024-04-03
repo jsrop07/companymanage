@@ -197,8 +197,7 @@ if($this->monthlyresult['consent_status']!='complete'){
 			<th>欠勤日数</th>
 			<th>遅刻日数</th>
 			<th>早退日数</th>
-			<th>休日出勤</th>
-			<th>休日出勤</th>
+			<th colspan='2'>有給休憩</th>
 		</tr>
 		<tr style="color: #000000;font-family: 'Noto Sans JP', sans-serif;font-size: 20px;">
 			<td><?php echo $need_working_day?></td>
@@ -206,8 +205,7 @@ if($this->monthlyresult['consent_status']!='complete'){
 			<td><?php echo $not_working_day?></td>
 			<td><?php echo $late_day?></td>
 			<td><?php echo $early_day?></td>
-			<td><?php echo $holidays?></td>
-			<td><?php echo $paid_holiday?></td>
+			<td colspan='2'><?php echo $paid_holiday?></td>
 		</tr>
 
 		<tr style='background-color:#efefef;'>
