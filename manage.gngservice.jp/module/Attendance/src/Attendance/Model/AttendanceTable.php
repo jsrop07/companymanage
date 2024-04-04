@@ -725,12 +725,21 @@ class AttendanceTable {
             }
         }
 
-        $qry=$this->sql->select("master_paymentmanager")->order("seq asc")->limit(1);
-        $qry->join("employee_info_1","master_paymentmanager.employee_idx=employee_info_1.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+        $qry=$this->sql->select("master_paymentmanager")->where(array("idx"=>"1"));
+        $qry->join("employee_info_1","master_paymentmanager.first_manager_employee_idx=employee_info_1.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
         $qry->where(array(
             "employee_info_1.work_status"=>"0",
         ));
         $payment_manager = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        if($payment_manager['idx']==''){
+            $qry=$this->sql->select("master_paymentmanager")->where(array("idx"=>"1"));
+            $qry->join("employee_info_1","master_paymentmanager.second_manager_employee_idx=employee_info_1.employee_idx",array("employee_idx"=>"employee_idx","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+            $qry->where(array(
+                "employee_info_1.work_status"=>"0",
+            ));
+            $payment_manager = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        }
+
         $pm['idx']=$payment_manager['employee_idx'];
         $pm['name']=$payment_manager['employee_name_kanji_1']." ".$payment_manager['employee_name_kanji_2'];
         $consenter['payment_consenter']=$pm;
@@ -2547,6 +2556,54 @@ BS     BE
         return $rr;
     }
 
+    public function getAttendanceListMonthly2024($params){
+        $dates=str_replace("-","",$params['dates']);
+        $qry=$this->sql->select("commute_work_record_2024")->where("date='".$dates."'")->group("employee_idx");
+        $qry->group("employee_idx");
+        $qry->join("employee_info_1","commute_work_record_2024.employee_idx=employee_info_1.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2"),"INNER");
+        $qry->join("project_info","commute_work_record_2024.project_no=project_info.project_no",array("project_name"=>"project_name"),"INNER");
+
+        if($params['sort']=='name_asc'){
+            $employee_info_1_included=true;
+            $qry->order(new Expression("concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) asc"));
+        }else if($params['sort']=='name_desc'){
+            $employee_info_1_included=true;
+            $qry->order(new Expression("concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) desc"));
+        }else if($params['sort']=='project_asc'){
+            $project_info_included=true;
+            $qry->order(new Expression("concat(project_info.project_name) asc"));
+        }else if($params['sort']=='project_desc'){
+            $project_info_included=true;
+            $qry->order(new Expression("concat(project_info.project_name) desc"));
+        }
+
+        if($params['search_key']!=''){
+            if($employee_info_1_included!=true){
+            }
+            if($project_info_included!=true){
+            }
+            $qry->where("
+                    (concat(employee_info_1.employee_name_kanji_1,employee_info_1.employee_name_kanji_2) like '%".$params['search_key']."%'
+                    or concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) like '%".$params['search_key']."%'
+                    or project_info.project_name like '%".$params['search_key']."%'
+                    )and time is not null
+                ");
+        }
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $ar=[];
+        foreach($res as $r){
+            $ar[]=$r;
+        }
+       // echo "<pre>";print_r($ar);exit;
+        if($params['sort']=='worktime_asc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_ASC);
+        }else if($params['sort']=='worktime_desc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_DESC);
+        }
+        return $ar;
+    }
 
 
     public function getAttendanceListMonthly($params){

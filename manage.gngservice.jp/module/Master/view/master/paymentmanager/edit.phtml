@@ -23,7 +23,7 @@
 
 
 <form method="post" action="" onsubmit="chk_forms(this);return false;">
-    <input type='hidden' name='old_seq' value='<?php echo $this->data['seq']?>'/>
+    <input type='hidden' name='idx' value='<?php echo $this->data['idx']?>'/>
     <input type='hidden' name='old_employee_idx' value='<?php echo $this->data['employee_idx']?>'/>
     <?php if ($this->data["employee_idx"] != ""): ?>
         <input type="hidden" name="actions" value="edit"/>
@@ -32,42 +32,43 @@
 	<div class="list" style="margin: 40px 0;">
 
 		<dl class="emegra">
-			<dt>処理順番</dt>
-			<dd>
-                <select name='seq' class='form-control' style='width:auto;min-width:auto;'>
-                    <?php
-                    $formax = $this->newSeq;
-                    if($this->data['employee_idx']!=''){ $formax--; }
-                    for($i=1;$i<=$formax;$i++):?>
-                        <option value='<?php echo $i?>' <?php
-                        if($i==$this->newSeq || $i==$this->data['seq']):?>selected='selected'<?php endif;
-                    ?>><?php echo $i?></option>
-                    <?php endfor?>
-                </select>
-                　<span style='display:block;color:#666666;'>（定期券承認申請を受けた時、処理順番が一番低い人に申請受け通知が送信されます。）</span>
+            <dt>項目</dt>
+            <dd>
+                <input type='text' class='form-control' name='consent_type_name' value='<?php echo $this->data['consent_type_name']?>'/>
             </dd>
-			
-			<dt>担当者</dt>
-			<dd>
-                <select name='employee_idx' class='form-control' style='width:auto;min-width:auto;'>
+<!--             <dt>項目開発番号</dt>
+            <dd>
+                <input type='text' class='form-control' name='consent_type' value='<?php echo $this->data['consent_type']?>' readonly='readonly'/>
+            </dd>
+ -->
+            <dt>承認者（正）</dt>
+            <dd>
+                <select name='first_manager_employee_idx' class='form-control' style='width:auto;min-width:auto;'>
                     <?php
                     foreach($this->employeelist as $e):
-                        $exists = false;
-                        foreach($this->aleadypaymentmanagerlist as $a){
-                            if($e['employee_idx']==$a['employee_idx'] && $a['employee_idx']!=$this->data['employee_idx']){
-                                $exists = true;
-                            }
-                        }
-                        if($exists == false):
                         ?>
                             <option value='<?php echo $e['employee_idx']?>' <?php
-                            if($e['employee_idx']==$this->data['employee_idx']):?>selected='selected'<?php endif;
+                            if($e['employee_idx']==$this->data['first_manager_employee_idx']):?>selected='selected'<?php endif;
                         ?>>「<?php echo $e['depart_first_name']?><?php if(substr($e['depart_code'],3,3)!='000'){ echo "　".$e['depart_second_name'];}?><?php if(substr($e['depart_code'],6,3)!='000'){ echo "　".$e['depart_third_name'];}?><?php  if(substr($e['depart_code'],-3,3)!='000'){ echo "　".$e['depart_forth_name'];}?>」　<?php echo $e['employee_name_kanji_1']?> <?php echo $e['employee_name_kanji_2']?> </option>
-                        <?php endif?>
                     <?php endforeach?>
                 </select>
-			</dd>
+            </dd>
+            <dt>承認者（副）</dt>
+            <dd>
+                <select name='second_manager_employee_idx' class='form-control' style='width:auto;min-width:auto;'>
+                    <?php
+                    foreach($this->employeelist as $e):
+                        ?>
+                            <option value='<?php echo $e['employee_idx']?>' <?php
+                            if($e['employee_idx']==$this->data['second_manager_employee_idx']):?>selected='selected'<?php endif;
+                        ?>>「<?php echo $e['depart_first_name']?><?php if(substr($e['depart_code'],3,3)!='000'){ echo "　".$e['depart_second_name'];}?><?php if(substr($e['depart_code'],6,3)!='000'){ echo "　".$e['depart_third_name'];}?><?php  if(substr($e['depart_code'],-3,3)!='000'){ echo "　".$e['depart_forth_name'];}?>」　<?php echo $e['employee_name_kanji_1']?> <?php echo $e['employee_name_kanji_2']?> </option>
+                    <?php endforeach?>
+                </select>
+            </dd>
 		</dl>
+        <?php if($this->data['idx']==''):
+            ?><p style='padding:10px;color:#777777;'>※新規承認機能を追加後、開発チームが権限を付与するように連絡ください。</p><?php
+        endif;?>
 	</div>
 
 	<!-- style追加  
@@ -78,9 +79,6 @@
 	<p class="text-center">
 		<button class="btn btn-warning"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
 		
-		<?php if($this->data["employee_idx"] != ""): ?>
-			<button onclick="delete_this('<?php echo $this->data['employee_idx'] ?>'); return false;" class="btn btn-danger">削除</button>
-		<?php endif; ?>
 			
 		<button class="btn btn-secondary" onclick="location.href='/master/paymentmanager'; return false;">戻る</button>
   </p>

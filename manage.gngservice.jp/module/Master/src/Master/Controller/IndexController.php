@@ -21,6 +21,8 @@ class IndexController extends AbstractActionController
         $q=$this->params()->fromQuery();
         $tbl=$this->getServiceLocator()->get('MasterTable');
         $vm->data=$tbl->getPaymentmanagerList($q);
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $vm->employeelist = $restbl->getEmployeeList($param);
         $vm->settemplate('master/paymentmanager/list.phtml');
         return $vm;
     }
@@ -31,7 +33,7 @@ class IndexController extends AbstractActionController
         $q=$this->params()->fromQuery();
         $tbl=$this->getServiceLocator()->get('MasterTable');
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
-        if($p['employee_idx']!=''){
+        if($p['first_manager_employee_idx']!=''){
             $res=$tbl->setPaymentmanagerInfo($p);
             header('Content-Type: text/html; charset=utf-8');
             if($res==true){

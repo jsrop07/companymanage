@@ -1844,19 +1844,24 @@ class CommonTable {
         $ores=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
         if($ores['consent_type']=='03'){
-            $qry=$this->sql->select("master_paymentmanager")->order("seq asc")->limit(1);
-            $qry->join("employee_info_1","master_paymentmanager.employee_idx=employee_info_1.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+
+            $qry=$this->sql->select("master_paymentmanager")->where(array("idx"=>"1"));
+            $qry->join("employee_info_1","master_paymentmanager.first_manager_employee_idx=employee_info_1.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
             $qry->where(array(
                 "employee_info_1.work_status"=>"0",
             ));
-            $payment_manager = $this->sql->prepareStatementForSqlObject($qry)->execute();
-            $qry=$this->sql->select("employee_info_1")->where("company_mail='".$_SESSION['userInfo']['user_email']."'");
-            $ures=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $first_payment_manager = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $qry=$this->sql->select("master_paymentmanager")->where(array("idx"=>"1"));
+            $qry->join("employee_info_1","master_paymentmanager.second_manager_employee_idx=employee_info_1.employee_idx",array("employee_idx"=>"employee_idx","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+            $qry->where(array(
+                "employee_info_1.work_status"=>"0",
+            ));
+            $second_payment_manager = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
             $execute = false;
-            foreach($payment_manager as $pm){
-                if($pm['employee_idx']==$ures['employee_idx']){
-                    $execute = true;
-                }
+            if( $first_payment_manager['employee_idx']==$_SESSION['userInfo']['user_idx'] ||
+                $second_payment_manager['employee_idx']==$_SESSION['userInfo']['user_idx']){
+                $execute = true;
             }
         }
 

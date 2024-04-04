@@ -438,6 +438,7 @@ class DefaultTable {
                 case "0":
                     $session = new Container('userInfo');
                     $session->offsetSet('user_email',$ud['company_mail']);
+                    $session->offsetSet('user_idx',$ud['employee_idx']);
                     $session->offsetSet('employee_idx',$ud['employee_idx']);
                     if($udpw['ldate']==''){
                         $ldate = date("Y-m-d H:i:s");
@@ -491,6 +492,8 @@ class DefaultTable {
         $session->offsetSet("user_email",'');
         $session->offsetSet("user_idx",'');
         $session->offsetSet("user_nickname",'');
+        $session->offsetSet("employee_idx",'');
+
         return true;
     }
 

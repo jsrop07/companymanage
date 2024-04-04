@@ -1981,6 +1981,9 @@ class ServiceController extends AbstractActionController
 		    $vm->data_holiday_days=$peres;
 		}
 
+		$mastertbl=$this->getServiceLocator()->get('MasterTable');
+		$mq['idx']='1';
+		$vm->paymentconsenter = $mastertbl->getPaymentmanagerInfo($mq);
 
 		$vars=array('config'=>$config,'myinfo'=>$myinfo);
 		$vm->setTemplate("common/system/passconsentdetail.phtml");

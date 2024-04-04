@@ -140,7 +140,7 @@
 				<?php if($this->salary_info['grade_id']==''):?>
 					<span style='color:#aaaaaa;'>未登録</span>
 				<?php else:?>
-					<?php echo $this->salary_info['grade_id']?><?php echo $this->salary_info['class_id']?> (<?php echo $this->salary_info['rank_id']?>) <span class='badge badge-warning'><?php echo date("Y-m-d",strtotime($this->salary_info['salary_start_date']))?>〜</span>
+					<?php echo $this->salary_info['grade_id']?><?php echo $this->salary_info['class_id']?> (<?php echo $this->salary_info['rank_id']?>) <span class='badge badge-warning'><?php echo date("Y-m-d",strtotime($this->salary_info['grade_up_date']))?>〜</span>
 				<?php endif?>
 			</div>
 		</div>

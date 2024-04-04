@@ -562,21 +562,8 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 
 	switch($consent_status){
 		case "1":
-			if($_SESSION['userInfo']['user_email']==$this->data['mid_consenter_email'] || $mid_consenter==true):
-				?>
-				<button onclick='mid_consent_ok();return false;' class='btn btn-danger'>承認する</button>
-				<button onclick='mid_consent_no();return false;' class='btn btn-danger'>却下する</button>
-				<?php
-			endif;
-			if($_SESSION['userInfo']['user_email']==$this->data['last_consenter_email'] || $last_consenter==true):
-				?>
-				<button onclick='last_consent_ok();return false;' class='btn btn-danger'>承認する</button>
-				<button onclick='last_consent_no();return false;' class='btn btn-danger'>却下する</button>
-				<?php
-			endif;
-		break;
 		case "2":
-			if($_SESSION['userInfo']['user_email']==$this->data['last_consenter_email'] || $last_consenter==true):
+			if($_SESSION['userInfo']['user_idx']==$this->paymentconsenter['first_manager_employee_idx'] || $_SESSION['userInfo']['user_idx']==$this->paymentconsenter['second_manager_employee_idx'] || $last_consenter==true):
 				?>
 				<button onclick='last_consent_ok();return false;' class='btn btn-danger'>承認する</button>
 				<button onclick='last_consent_no();return false;' class='btn btn-danger'>却下する</button>

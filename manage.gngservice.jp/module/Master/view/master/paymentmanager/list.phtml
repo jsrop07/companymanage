@@ -18,27 +18,37 @@
 <div class='list' style='margin-top:40px;'>
     <table class=' table  '>
         <tr class='thead'>
-            <th class='text-center' style='width:100px;'>担当順番</th>
-            <th class='text-left' style=''>部署</th>
-            <th class='text-left' style=''>社員名</th>
-            <th class='text-left' style=''>状況</th>
+            <th class='text-center' style=''>No</th>
+            <th class='text-left' style='width:200px;'>項目</th>
+            <th class='text-left' style=''>承認者（正）</th>
+            <th class='text-left' style=''>承認者（副）</th>
+            <th class='text-center' style=''>更新日</th>
         </tr>
         <?php $aii=1; 
         if(sizeof($this->data)>0):
             foreach($this->data as $l):?>
                 <tr <?php
                 
-                ?> onclick='location.href="/master/paymentmanageredit?employee_idx=<?php echo $l['employee_idx']?>";' title='<?php echo $l['position_name']?>' style='cursor:pointer;'>
-                    <td class='text-center'><?php echo $aii?></td>
-                    <td class='text-left'><?php echo $l['info']['depart_first_name']; ?>　<?php echo $l['info']['depart_name']; ?></td>
-                    <td class='text-left'><?php echo $l['info']['employee_name_kanji_1']." ".$l['info']['employee_name_kanji_2']; ?></td>
-                    <td class='text-left'><?php switch($l['info']['work_status']){
-                        case "0": echo "<span class='badge badge-success'>在職中</span>"; break;
-                        case "1": echo "<span class='badge badge-danger'>休職申出中</span>"; break;
-                        case "2": echo "<span class='badge badge-danger'>休職中</span>"; break;
-                        case "3": echo "<span class='badge badge-danger'>退職申出中</span>"; break;
-                        case "4": echo "<span class='badge badge-danger'>退職済み</span>"; break;
-                    };?></td>
+                ?> onclick='location.href="/master/paymentmanageredit?idx=<?php echo $l['idx']?>";' title='<?php echo $l['position_name']?>' style='cursor:pointer;'>
+                    <td class='text-center'><?php echo $l['idx']?></td>
+                    <td class='text-left'><?php echo $l['consent_type_name']?></td>
+                    <td class='text-left'>
+                    <?php
+                    foreach($this->employeelist as $e):
+                        if($e['employee_idx']==$l['first_manager_employee_idx']):
+                            ?><?php echo $e['employee_name_kanji_1']?> <?php echo $e['employee_name_kanji_2']?><?php
+                        endif;
+                        ?>
+                    <?php endforeach?></td>
+                    <td class='text-left'>
+                    <?php
+                    foreach($this->employeelist as $e):
+                        if($e['employee_idx']==$l['second_manager_employee_idx']):
+                            ?><?php echo $e['employee_name_kanji_1']?> <?php echo $e['employee_name_kanji_2']?><?php
+                        endif;
+                        ?>
+                    <?php endforeach?></td>
+                    <td class='text-center'><?php echo date("Y/m/d",strtotime($l['wdate']))?></td>
                 </tr>
         <?php $aii++;
          endforeach;
@@ -53,3 +63,4 @@
         <a href='/master/paymentmanageredit' class='btn btn-warning'>担当者追加</a>
     </p> 
 <!-- ここまで -->
+
