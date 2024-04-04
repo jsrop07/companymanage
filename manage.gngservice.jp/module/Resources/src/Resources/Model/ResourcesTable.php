@@ -1351,7 +1351,6 @@ class ResourcesTable {
                     ->where("project_no='".$s['project_no_'.$i]."'");
                 $projectinfo=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 if($chks['employee_idx']==''){
-
                     if($s['end_date_m_'.$i]=='' || $s['end_date_y_'.$i]==''){
                         if(substr($projectinfo['end_date'],0,4)==''){
                             $s['end_date_y_'.$i]='2100';
@@ -1363,20 +1362,23 @@ class ResourcesTable {
                             $s['end_date_d_'.$i]=substr($projectinfo['end_date'],-2,2);
                         }
                     }
+                    // if($s['end_date_y_'.$i].substr("0".$s['end_date_m_'.$i],-2,2).substr("0".$s['end_date_d_'.$i],-2,2)>$projectinfo['end_date']){
 
-                    if($s['end_date_y_'.$i].substr("0".$s['end_date_m_'.$i],-2,2).substr("0".$s['end_date_d_'.$i],-2,2)>$projectinfo['end_date']){
-                        $s['end_date_y_'.$i]=substr($projectinfo['end_date'],0,4);
-                        $s['end_date_m_'.$i]=substr($projectinfo['end_date'],4,2);
-                        $s['end_date_d_'.$i]=substr($projectinfo['end_date'],-2,2);
-                        $ret['status_info']='max_enddate';
-                    }
-
-                    $qry=$this->sql->insert("project_history")->values(array(
+                    //     $s['end_date_y_'.$i]=substr($projectinfo['end_date'],0,4);
+                    //     $s['end_date_m_'.$i]=substr($projectinfo['end_date'],4,2);
+                    //     $s['end_date_d_'.$i]=substr($projectinfo['end_date'],-2,2);
+                    //     // $ret['status_info']='max_enddate';
+                    // }
+                    // print_r($projectinfo);
+                    // exit;
+                    $data = array(
                         "employee_idx"=>$s['employee_idx'],
                         "project_no"=>$s['project_no_'.$i],
                         "start_date"=>$s['start_date_y_'.$i].substr("0".$s['start_date_m_'.$i],-2,2).substr("0".$s['start_date_d_'.$i],-2,2),
                         "end_date"=>$s['end_date_y_'.$i].substr("0".$s['end_date_m_'.$i],-2,2).substr("0".$s['end_date_d_'.$i],-2,2)
-                    ));
+                    );
+                    $qry=$this->sql->insert("project_history")->values($data
+                    );
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }else{
 
