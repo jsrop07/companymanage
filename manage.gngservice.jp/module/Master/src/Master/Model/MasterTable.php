@@ -72,7 +72,6 @@ class MasterTable {
         return $rets;
     }
     public function getPaymentmanagerInfo($q){
-        echo "a";exit;
         $qry=$this->sql->select("master_paymentmanager")->where(array(
             "idx"=>$q['idx']
         ));
