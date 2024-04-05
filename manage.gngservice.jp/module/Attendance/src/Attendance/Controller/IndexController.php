@@ -721,23 +721,28 @@ delete from commute_holiday where project_no is null;
                     $vm->result='0';
                     $vm->row=$res['list'];
 
+
+                    $mastertbl=$this->getServiceLocator()->get('MasterTable');
+                    $mq['idx']='2';
+                    $paymentconsenter = $mastertbl->getNowPaymentmanagerInfo($mq);
                     $mailform=$tbl->getMailForm('otherbillpay_request');
                     $params=array(
-                        'to'=>$config['receipt_receive_mail_1'],
+                        'to'=>$paymentconsenter['company_mail'],
                         'title'=>$mailform['mail_title'],
                         'content'=>$mailform['mail_content'],
                         'sei'=>$res['name'],
                     );
                     $mail= new \Custom\MailSender();
                     $ress=$mail->mailsender($params);
-                    $params=array(
-                        'to'=>$config['receipt_receive_mail_2'],
-                        'title'=>$mailform['mail_title'],
-                        'content'=>$mailform['mail_content'],
-                        'sei'=>$res['name'],
-                    );
-                    $mail= new \Custom\MailSender();
-                    $ress=$mail->mailsender($params);
+                    // 20240405 選択した承認者にメールが届くように修正。
+                    // $params=array(
+                    //     'to'=>$config['receipt_receive_mail_2'],
+                    //     'title'=>$mailform['mail_title'],
+                    //     'content'=>$mailform['mail_content'],
+                    //     'sei'=>$res['name'],
+                    // );
+                    // $mail= new \Custom\MailSender();
+                    // $ress=$mail->mailsender($params);
 
                 }else{
                     $vm->result='error';

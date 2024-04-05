@@ -7,6 +7,7 @@ use Zend\Mvc\MvcEvent;
 
 use Attendance\Model\AttendanceTable;
 use Attendance\Model\VacationTable;
+use Master\Model\MasterTable;
 
 use Zend\ModuleManager\Feature\AutoloaderProviderInterface;
 use Zend\Mvc\ModuleRouteListener;
@@ -45,6 +46,11 @@ class Module implements AutoloaderProviderInterface, ConfigProviderInterface
              'AttendanceTable' =>  function($sm){
                 $dbAdapter = $sm->get('Zend\Db\Adapter\Adapter');
                 $table = new AttendanceTable($dbAdapter);
+                return $table;
+             },
+             'MasterTable' =>  function($sm){
+                $dbAdapter = $sm->get('Zend\Db\Adapter\Adapter');
+                $table = new MasterTable($dbAdapter);
                 return $table;
              },
              'VacationTable' =>  function($sm){
