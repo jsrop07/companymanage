@@ -1091,7 +1091,7 @@ class ServiceController extends AbstractActionController
 							switch($res['data']['consent_type']){
 								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
-								case"03":$title_head="休職・退職";break;
+								case"03":$title_head="定期券申請";break;
 								case"04":$title_head="図書購入";break;
 								case"05":$title_head="社員情報修正";break;
 							} $title_head.="の";
