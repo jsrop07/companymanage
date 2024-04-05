@@ -2308,9 +2308,8 @@ class CommonTable {
                             "use_date"=>$pexp[4]
                         ));
                         $chk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-                        $pexp = explode("|",$r['inside_column2']);
                         if($chk['idx']!=''){
-                            $qry = $this->sql->delete("commute_expense")->set($pdata)->where(array(
+                            $qry = $this->sql->delete("commute_expense")->where(array(
                                 "employee_idx"=>$r['consent_id'],
                                 "category"=>$pexp[0],
                                 "use_date"=>$pexp[4]
