@@ -1388,6 +1388,30 @@ delete from commute_holiday where project_no is null;
         $vm->setTemplate("attendance/list/log_monthly");
         return $vm;
     }
+    public function logmonthly2024Action(){
+        $this->loginCheck();
+        $config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('ResourcesTable');
+        $atttbl=$this->getServiceLocator()->get('AttendanceTable');
+
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $r=$this->params()->fromRoute();
+        $vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y-m");
+        }
+        $atttbl->getHolidayJsonCalendar();
+        $vm->dates=$q['dates'];
+        if($q['sort']==''){$q['sort']='name_asc';}
+        $vm->sort=$q['sort'];
+        $vm->search_key=str_replace("'",'"',$q['search_key']);
+        $vm->attendancelist=$atttbl->getAttendanceListMonthly2024($q);
+
+        $this->layout()->setVariables(array('config'=>$config));
+        $vm->setTemplate("attendance/list/log_monthly");
+        return $vm;
+    }
 
 
     public function logyearlyAction(){
