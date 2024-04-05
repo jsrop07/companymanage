@@ -2304,7 +2304,7 @@ class CommonTable {
                         $pexp = explode("|",$r['inside_column2']);
                         $qry = $this->sql->select("commute_expense")->where(array(
                             "employee_idx"=>$r['consent_id'],
-                            "category"=>$r['inside_column1'],
+                            "category"=>$pexp[0],
                             "use_date"=>$pexp[4]
                         ));
                         $chk=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
@@ -2315,11 +2315,10 @@ class CommonTable {
                                 "category"=>$pexp[0],
                                 "use_date"=>$pexp[4]
                             ));
+                            $this->sql->prepareStatementForSqlObject($qry)->execute();
                         }else{
                             $pdata['employee_idx']=$r['consent_id'];
-                            $qry = $this->sql->insert("commute_expense")->values($pdata);
                         }
-                        $this->sql->prepareStatementForSqlObject($qry)->execute();
 
                     }
 
