@@ -26,7 +26,7 @@
 				switch($this->data['consent_type']){
 					case "01": echo "勤怠報告(".substr($this->data['inside_column1'],0,4)."年".intval(substr($this->data['inside_column1'],-2,2))."月)"; break;
 					case "02": echo "休暇申請"; break;
-					case "03": echo "定期券申請"; break;
+					case "03": echo "定期券購入"; break;
 					case "04": echo "図書購入"; break;
 					case "05": echo "社員情報修正"; break;
 					case "11": echo "勤怠報告(".substr($this->data['inside_column1'],0,4)."年".intval(substr($this->data['inside_column1'],-2,2))."月)"; break;
@@ -237,7 +237,7 @@
                 "5"=>"キャンセル",
                 "6"=>"勤怠報告",
                 "7"=>"休暇申請",
-                "8"=>"定期券申請",
+                "8"=>"定期券購入",
                 "9"=>"図書購入",
 */
 	$im_mid_consenter=false;
