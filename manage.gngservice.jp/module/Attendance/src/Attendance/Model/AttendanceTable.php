@@ -2564,17 +2564,12 @@ BS     BE
 
     public function getAttendanceListMonthly2024($params){
         $dates=str_replace("-","",$params['dates']);
-        $emp_info_array =array("sortname"=>new Expression("concat(employee_name_kanji_1,employee_name_kanji_2)"),"employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2");
+        $emp_info_array =array("sortname"=>new Expression("concat(employee_name_kanji_1,employee_name_kanji_2)"),"employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2","depart_code"=>"depart_code");
 
         $qry=$this->sql->select("commute_work_record_monthly")->where(array("reg_date"=>$dates,"new_type"=>"y"))->group("employee_idx");
         $qry->group("employee_idx");
         $qry->join("employee_info_1","commute_work_record_monthly.employee_idx=employee_info_1.employee_idx",$emp_info_array,"INNER");
 
-        $dep_asc = false;
-        if($params['sort']=='depart_asc'){
-            $qry->order("employee_info_1.depart_code asc");
-            $dep_asc = true;
-        }
 
         if($params['search_key']!=''){
             $qry->where("
@@ -2611,20 +2606,21 @@ BS     BE
 
 
        // echo "<pre>";print_r($ar);exit;
-        if($dep_asc == false){
-            if($params['sort']=='worktime_asc'){
-                $aan=$ar;
-                $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_ASC);
-            }else if($params['sort']=='worktime_desc'){
-                $aan=$ar;
-                $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_DESC);
-            }else if($params['sort']=='name_asc'){
-                $aan=$ar;
-                $ar=$this->sortArrayByKey($aan,'sortname',SORT_ASC);
-            }else if($params['sort']=='name_desc'){
-                $aan=$ar;
-                $ar=$this->sortArrayByKey($aan,'sortname',SORT_DESC);
-            }
+        if($params['sort']=='depart_asc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'depart_code',SORT_ASC);
+        }else if($params['sort']=='worktime_asc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_ASC);
+        }else if($params['sort']=='worktime_desc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_DESC);
+        }else if($params['sort']=='name_asc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'sortname',SORT_ASC);
+        }else if($params['sort']=='name_desc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'sortname',SORT_DESC);
         }
 
         return $ar;
