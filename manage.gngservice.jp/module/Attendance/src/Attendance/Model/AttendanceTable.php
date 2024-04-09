@@ -2570,6 +2570,13 @@ BS     BE
         $qry->group("employee_idx");
         $qry->join("employee_info_1","commute_work_record_monthly.employee_idx=employee_info_1.employee_idx",$emp_info_array,"INNER");
 
+        if($params['sort']=='depart_asc'){
+            $qry->order("employee_info_1.depart_code asc");
+        }
+        if($params['sort']=='depart_desc'){
+            $qry->order("employee_info_1.depart_code desc");
+        }
+
         if($params['sort']=='name_asc'){
             $employee_info_1_included=true;
             $qry->order(new Expression("concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) asc"));
