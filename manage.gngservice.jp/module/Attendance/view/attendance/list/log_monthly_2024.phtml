@@ -1,0 +1,306 @@
+<?php
+$yobi = array("日","月","火","水","木","金","土");
+?>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+        <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
+        <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
+        <li class="breadcrumb-item active"><a href='/attendance/logmonthly_2024'>勤怠一覧（月）</a></li>
+    </ol>
+</nav>
+<style type='text/css'>
+.card .card-body dt {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+
+.card .card-body dd {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+</style>
+<!-- style追加
+    作成：丁錫圓
+    作成日：2024/02/06
+    -->
+
+<div style="margin-bottom:40px;">
+<!-- 作成日：2024/02/15(layout_sw) -->
+    <h1 style='float:left;'><img src="/img/ic_menu03_round_bl.svg">勤怠一覧</h1>
+    <!-- ここまで -->
+    <div style='float:right;margin-bottom:5px;'>
+        <input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;'
+            placeholder='名前' onkeydown='check_enter(event);' value='<?php echo $this->search_key?>' />
+        <a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25"
+                title="" /></a>
+    </div>
+    <p class='clearfix'></p>
+</div>
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);' />
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>' />
+
+
+<div class='' style='position:relative;height:34px;overflow:hidden;'>
+    <div style='position:relative;float:left;margin-top:2px;z-index:5;'>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+            <a href='/attendance/log_daily_2024' class="btn btn-secondary" onclick='showon();'>日</a>
+            <a href='/attendance/logmonthly_2024' class="btn btn-secondary active" onclick='showon();'>月</a>
+        </div>
+    </div>
+    <div style='position:relative;float:right;z-index:5;'>
+        並び替え
+        <select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort'
+            onchange='change_sort(this.value);'>
+            <option value='name_asc'>名前（昇順）</option>
+            <option value='name_desc'>名前（降順）</option>
+            <option value='worktime_desc'>勤務時間が多い順</option>
+            <option value='worktime_asc'>勤務時間が少ない順</option>
+        </select>
+    </div>
+    <?php if($this->sort!=''):?>
+    <script type='text/javascript'>
+    document.getElementById("page_sort").value = '<?php echo $this->sort?>';
+    </script>
+    <?php endif?>
+    <p class='clearfix'></p>
+    <div style='text-align:center;position:relative;top:-33px;left:-70px;z-index:4;font-size:14pt;'>
+        <a href='/attendance/logmonthly_2024?dates=<?php echo date("Y-m",strtotime("1 months ago",strtotime($this->dates." 01:01:01")))?>'
+            onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー" /></a>
+        &nbsp; &nbsp;
+        <?php echo $this->dates;?>
+        <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt=""
+                width="28" height="28" title="カレンダー" id='datepickerview' /></a>
+        &nbsp; &nbsp;
+        <a <?php
+/*
+		if(date("Ym",strtotime("+1 months",strtotime($this->dates."-01 01:01:01")))>date("Ym",strtotime(date("Y-m-01 01:01:01")))){
+			?>onclick='alert("未来の日付です。")'
+            <?php 
+		}else{
+*/
+			?>href='/attendance/logmonthly_2024?dates=<?php echo date("Y-m",strtotime("+1 months",strtotime($this->dates."-01 01:01:01")))?>' <?php
+//		}
+		?> onclick='showon();'><img src="/icons/chevron-right.svg" alt="" width="28" height="28" title="カレンダー" /></a>
+    </div>
+</div>
+
+
+<div class='list' style='margin-top:10px;'>
+    <table class='table '>
+        <tr class='thead'>
+            <th class='text-center' style='max-width:;'>NO</th>
+            <th class='text-center' style='max-width:;'>名前</th>
+            <th>出勤日数<br/>（在宅）</th>
+            <th>欠勤<br/>日数</th>
+            <th>遅刻<br/>日数</th>
+            <th>早退<br/>日数</th>
+            <th>有給<br/>休憩</th>
+            <th>所定労働<br/>時間</th>
+            <th style='padding-top:4px;padding-bottom:4px;'>実質勤務<br/>時間</th>
+            <th style='padding-top:4px;padding-bottom:4px;'>有給<br/>休暇分</th>
+            <th>法定外<br/>残業時間</th>
+            <th>深夜<br/>残業時間</th>
+            <th>法定外休日<br/>労働時間</th>
+            <th>休日<br/>労働時間</th>
+            <th>休日深夜<br/>残業時間</th>
+            <th style='padding-top:4px;padding-bottom:4px;'>報告状況</th>
+        </tr>
+        <?php
+        function toviewtime($time){
+            $h = substr($time,0,2);
+            $m = substr($time,2,2);
+            $s = substr($time,-2,2);
+            return $h.":".$m;
+        }
+        function tocalctime($time){
+            $h = substr("000".(floor($time/60)),-3,3);
+            $m = substr("0".($time - ($h*60)),-2,2);
+
+            if($h=='00' && $m=='00'){
+                return "";
+            }else{
+                if(substr($h,0,1)=="0"){
+                    $h = substr($h,-2,2);
+                }
+                return $h.":".$m;
+            }
+        }
+         if(sizeof($this->attendancelist)>0):
+			$i=1;
+			foreach($this->attendancelist as $l):
+
+                $paid_holiday=$l['paid_vac_days'];
+                $holidays=$l['work_in_holiday_days'];
+                $need_working_day=$l['required_work_days'];
+                $working_day=$l['work_days'];
+                $not_working_day=($l['absence_days']<0)?0:$l['absence_days'];
+                $early_day=$l['early_out'];
+                $late_day=$l['late_days'];
+                $telework_day=$l['work_days_home'];
+                $work_time_mins = $l['work_time_mins'];
+
+                $in_legal_overtime_mins=$l['required_work_days'];
+                $out_legal_overtime_mins=$l['required_work_days'];
+                $night_overtime_mins=$l['night_overwork_time_mins'];
+                $holiday_overtime_mins=$l['holiday_overtime_mins'];
+                $legal_holiday_overtime_mins=$l['legal_holiday_overtime_mins'];
+                $holiday_night_overtime_mins=$l['night_overwork_time_in_holiday_mins'];
+
+                $paid_holiday_mins = $l['paid_holiday_mins'];
+                $total_paid_mins = $l['total_paid_mins'];
+
+
+				?>
+        <tr<?php if($l['consent_status']=='complete'){echo " style='background-color:#eeeeee;'";}?>>
+            <td class='text-center'><?php echo $i?></td>
+            <td class='text-center' style='min-width:150px;'><a
+                    href='/attendance/log_member_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $this->dates?>'
+                    style='color:black;text-decoration:none;'><?php echo $l['employee_name_kanji_1']?>
+                    <?php echo $l['employee_name_kanji_2']?><br />
+                    <span style='font-size:12px;'>（<?php echo $l['employee_name_kana_1']?>
+                        <?php echo $l['employee_name_kana_2']?>）</span></a></td>
+            <td><?php if($working_day!=''){ echo $working_day?>(<?php echo $telework_day?>)<?php }?></td>
+            <td><?php echo $not_working_day?></td>
+            <td><?php echo $late_day?></td>
+            <td><?php echo $early_day?></td>
+            <td><?php echo $paid_holiday?></td>
+
+            <td><?php if($need_working_day!=0){ echo ($need_working_day*8)?>h ~ <?php echo ($need_working_day*8)+20?>h<?php }?></td>
+            <td><?php echo tocalctime($work_time_mins)?></td>
+            <td><?php echo tocalctime($paid_holiday_mins)?></td>
+            <td><?php echo tocalctime($out_legal_overtime_mins)?></td>
+            <td><?php echo tocalctime($night_overtime_mins)?></td>
+
+            <td><?php echo tocalctime($holiday_overtime_mins)?></td>
+            <td><?php echo tocalctime($legal_holiday_overtime_mins)?></td>
+            <td><?php echo tocalctime($holiday_night_overtime_mins)?></td>
+
+
+
+            <td class='text-center'style='min-width:80px;'><?php switch($l['consent_status']){
+						case "mid_complete": echo "<span style='color:green;'>最終<br/>承認待ち</span>"; break;
+						case "mid_fail": echo "<span style='color:red;'>中間<br/>承認却下</span>"; break;
+						case "complete": echo "承認完了"; break;
+						case "last_fail": echo "<span style='color:red;'>最終<br/>承認却下</span>"; break;
+						case "cancel": echo "<span style='color:red;'>最終<br/>キャンセル</span>"; break;
+						case "registered": echo "<span style='color:green;'>中間<br/>承認待ち</span>"; break;
+						case "self_canceled": echo "<span style='color:red;'>自分<br/>キャンセル</span>"; break;
+						case "re_registered": echo "<span style='color:green;'>中間<br/>承認待ち（再登録）</span>"; break;
+                        default: echo "未提出";break;
+					}?></td>
+
+            </tr>
+            <?php $i++; endforeach;
+else:?>
+            <!-- style追加
+			作成：丁錫圓
+			作成日：2024/02/06
+			-->
+
+            <tr>
+                <td colspan='16' class='text-center'>データがありません。</td>
+            </tr>
+            <?php endif; ?>
+    </table>
+</div>
+
+<div class='text-center'>
+    <?php
+	?>
+</div>
+
+<script>
+$(function() {
+    $('#viewdate').datetimepicker({
+        format: 'Y-m',
+        value: '<?php echo $this->dates?>',
+        onShow: function(ct) {
+            this.setOptions({
+                    maxDate: $('#maxdate').val() ? $('#maxdate').val() : false
+                }),
+                setTimeout(function() {
+                    $('.xdsoft_datetimepicker').css({
+                        'top': getRealOffsetTop(document.getElementById(
+                            "datepickerview")) + 'px',
+                        'left': getRealOffsetLeft(document.getElementById(
+                            "datepickerview")) + 'px'
+                    });
+                    $('.xdsoft_calendar').css({
+                        'display': 'none'
+                    });
+                    //				console.log(getRealOffsetTop(document.getElementById("datepickerview"))+'px'+' '+getRealOffsetLeft(document.getElementById("datepickerview"))+'px');
+                    $('.xdsoft_datetimepicker').css({
+                        'visibility': 'visible'
+                    });
+                }, 100);
+        },
+        onChangeMonth: function(ct) {
+            if ((ct.getMonth() + 1) < 10) {
+                act = '0' + (ct.getMonth() + 1);
+            } else {
+                act = (ct.getMonth() + 1);
+            }
+            val = ct.getFullYear() + '-' + act;
+            change_location(val);
+        },
+        onClose: function() {
+            $('.xdsoft_datetimepicker').css({
+                'visibility': 'hidden'
+            });
+        },
+        timepicker: false
+    });
+    $('.xdsoft_datetimepicker').css({
+        'visibility': 'hidden'
+    });
+    $.datetimepicker.setLocale('ja');
+});
+
+function getRealOffsetTop(el) {
+    return el ? el.offsetTop + getRealOffsetTop(el.offsetParent) : 0;
+}
+
+function getRealOffsetLeft(el) {
+    return el ? el.offsetLeft + getRealOffsetLeft(el.offsetParent) : 0;
+}
+
+function change_location(val) {
+    va = val.split(' ');
+    va2 = va[0].split('-');
+    showon();
+    location.href = '/attendance/logmonthly_2024?dates=' + va2[0] + '-' + va2[1] +
+        '&sort=<?php echo $this->sort?>&search_key=<?php echo $this->search_key?>';
+}
+
+function change_sort(val) {
+    showon();
+    location.href = '/attendance/logmonthly_2024?dates=<?php echo $this->dates?>&sort=' + val +
+        '&search_key=<?php echo $this->search_key?>';
+}
+
+function search_start(val) {
+    showon();
+    location.href =
+        '/attendance/logmonthly_2024?dates=<?php echo $this->dates?>&sort=<?php echo $this->sort?>&search_key=' + val;
+}
+
+function check_enter(e) {
+    if (e.keyCode == 13 || (e.keyCode === 13 && (e.shiftKey === true || e.ctrlKey === true || e.altKey === true))) {
+        search_start($("#search_key").val());
+    }
+}
+</script>
+
+
+
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

@@ -85,6 +85,7 @@ class AttendanceTable {
         $qry=$this->sql->select("employee_info_1")->where("company_mail='".urldecode($p['user_id'])."'");
         $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array(),"INNER");
         $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."')");
+        $qry->where("(employee_type='1')");
 
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         if($res){
@@ -2563,10 +2564,11 @@ BS     BE
 
     public function getAttendanceListMonthly2024($params){
         $dates=str_replace("-","",$params['dates']);
-        $qry=$this->sql->select("commute_work_record_2024")->where("date='".$dates."'")->group("employee_idx");
+        $emp_info_array =array("sortname"=>new Expression("concat(employee_name_kanji_1,employee_name_kanji_2)"),"employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2");
+
+        $qry=$this->sql->select("commute_work_record_monthly")->where(array("reg_date"=>$dates,"new_type"=>"y"))->group("employee_idx");
         $qry->group("employee_idx");
-        $qry->join("employee_info_1","commute_work_record_2024.employee_idx=employee_info_1.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2"),"INNER");
-        $qry->join("project_info","commute_work_record_2024.project_no=project_info.project_no",array("project_name"=>"project_name"),"INNER");
+        $qry->join("employee_info_1","commute_work_record_monthly.employee_idx=employee_info_1.employee_idx",$emp_info_array,"INNER");
 
         if($params['sort']=='name_asc'){
             $employee_info_1_included=true;
@@ -2574,13 +2576,8 @@ BS     BE
         }else if($params['sort']=='name_desc'){
             $employee_info_1_included=true;
             $qry->order(new Expression("concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) desc"));
-        }else if($params['sort']=='project_asc'){
-            $project_info_included=true;
-            $qry->order(new Expression("concat(project_info.project_name) asc"));
-        }else if($params['sort']=='project_desc'){
-            $project_info_included=true;
-            $qry->order(new Expression("concat(project_info.project_name) desc"));
         }
+
 
         if($params['search_key']!=''){
             if($employee_info_1_included!=true){
@@ -2590,15 +2587,40 @@ BS     BE
             $qry->where("
                     (concat(employee_info_1.employee_name_kanji_1,employee_info_1.employee_name_kanji_2) like '%".$params['search_key']."%'
                     or concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) like '%".$params['search_key']."%'
-                    or project_info.project_name like '%".$params['search_key']."%'
-                    )and time is not null
+                    )
                 ");
         }
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $ar=[];
+        $emp = '';
         foreach($res as $r){
             $ar[]=$r;
+            $emp.=$r['employee_idx'].",";
         }
+
+        $emp = substr($emp,0,strlen($emp)-1);
+        $qry=$this->sql->select("employee_info_1")->columns($emp_info_array)->where(array("work_status"=>'0',"record_status"=>"0"));
+        if($emp!=''){
+            $qry->where(array("employee_idx not in (".$emp.")"));
+        }
+        if($params['search_key']!=''){
+            if($employee_info_1_included!=true){
+            }
+            if($project_info_included!=true){
+            }
+            $qry->where("
+                    (concat(employee_info_1.employee_name_kanji_1,employee_info_1.employee_name_kanji_2) like '%".$params['search_key']."%'
+                    or concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) like '%".$params['search_key']."%'
+                    )
+                ");
+        }
+
+        $row=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        foreach($row as $r){
+            $ar[]=$r;
+        }
+
+
        // echo "<pre>";print_r($ar);exit;
         if($params['sort']=='worktime_asc'){
             $aan=$ar;
@@ -2606,7 +2628,14 @@ BS     BE
         }else if($params['sort']=='worktime_desc'){
             $aan=$ar;
             $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_DESC);
+        }else if($params['sort']=='name_asc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'sortname',SORT_ASC);
+        }else if($params['sort']=='name_desc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'sortname',SORT_DESC);
         }
+
         return $ar;
     }
 

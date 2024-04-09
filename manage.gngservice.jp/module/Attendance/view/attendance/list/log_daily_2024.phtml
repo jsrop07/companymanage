@@ -37,13 +37,12 @@ $yobi = array("日","月","火","水","木","金","土");
 
 
 <div class='' style='position:relative;height:34px;overflow:hidden;'>
-	<div style='position:relative;float:left;margin-top:2px;z-index:5;'>
-		<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-<!-- 			<a href='/attendance/logdaily_2024' class="btn btn-secondary active" onclick='showon();'>日</a>
-			<a href='/attendance/log_monthly_2024' class="btn btn-secondary" onclick='showon();'>月</a>
-			<a href='/attendance/log_yearly_2024' class="btn btn-secondary" onclick='showon();'>年</a>
- -->		</div>
-	</div>
+    <div style='position:relative;float:left;margin-top:2px;z-index:5;'>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+            <a href='/attendance/log_daily_2024' class="btn btn-secondary active" onclick='showon();'>日</a>
+            <a href='/attendance/logmonthly_2024' class="btn btn-secondary" onclick='showon();'>月</a>
+        </div>
+    </div>
 	<div style='position:relative;float:right;z-index:5;'>
 		並び替え
 		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort' onchange='change_sort(this.value);'>

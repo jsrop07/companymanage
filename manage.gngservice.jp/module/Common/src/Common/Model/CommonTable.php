@@ -1808,6 +1808,13 @@ class CommonTable {
                 $qry=$this->sql->update("commute_work_record_monthly")->set(array("consent_status"=>"mid_fail"))->where("employee_idx='".$res['employee_idx']."' and reg_date='".$ores['inside_column1']."'");
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
             }
+            if($ores['consent_type']=='11'){
+                $qry = $this->sql->update("commute_work_record_monthly")->set(array("consent_status"=>"mid_fail"))->where(array(
+                    "employee_idx"=>$res['employee_idx'],
+                    "reg_date"=>$ores['inside_column1'],
+                ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();                
+            }
 
             $ret['inserter']['token']=$cinfo['token'];
             $ret['inserter']['mid_consenter']=$ures['employee_name_kanji_1']." ".$ures['employee_name_kanji_2'];
@@ -2014,7 +2021,13 @@ class CommonTable {
                 $qry=$this->sql->update("commute_work_record_monthly")->set(array("consent_status"=>"last_fail"))->where("employee_idx='".$res['employee_idx']."' and reg_date='".$ores['inside_column1']."'");
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
             }
-
+            if($ores['consent_type']=='11'){
+                $qry = $this->sql->update("commute_work_record_monthly")->set(array("consent_status"=>"last_fail"))->where(array(
+                    "employee_idx"=>$res['employee_idx'],
+                    "reg_date"=>$ores['inside_column1'],
+                ));
+                $this->sql->prepareStatementForSqlObject($qry)->execute();                
+            }
             $ret['inserter']['mid_consenter']=$minfo['employee_name_kanji_1']." ".$minfo['employee_name_kanji_2'];
             $ret['inserter']['last_consenter']=$finfo['employee_name_kanji_1']." ".$finfo['employee_name_kanji_2'];
             $ret['inserter']['company_mail']=$cinfo['company_mail'];
@@ -2197,11 +2210,12 @@ class CommonTable {
                             $this->sql->prepareStatementForSqlObject($qry)->execute();
                         }
 
-
-
-
                     }else if($execute=='revert'){
-
+                        $qry = $this->sql->update("commute_work_record_monthly")->set(array("consent_status"=>"cancel"))->where(array(
+                            "employee_idx"=>$r['consent_id'],
+                            "reg_date"=>$r['inside_column1'],
+                        ));
+                        $this->sql->prepareStatementForSqlObject($qry)->execute();
                     }
                 break;
                 case "02": //休暇

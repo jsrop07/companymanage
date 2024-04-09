@@ -1414,7 +1414,7 @@ delete from commute_holiday where project_no is null;
         $vm->attendancelist=$atttbl->getAttendanceListMonthly2024($q);
 
         $this->layout()->setVariables(array('config'=>$config));
-        $vm->setTemplate("attendance/list/log_monthly");
+        $vm->setTemplate("attendance/list/log_monthly_2024");
         return $vm;
     }
 
