@@ -2570,27 +2570,13 @@ BS     BE
         $qry->group("employee_idx");
         $qry->join("employee_info_1","commute_work_record_monthly.employee_idx=employee_info_1.employee_idx",$emp_info_array,"INNER");
 
+        $dep_asc = false;
         if($params['sort']=='depart_asc'){
             $qry->order("employee_info_1.depart_code asc");
+            $dep_asc = true;
         }
-        if($params['sort']=='depart_desc'){
-            $qry->order("employee_info_1.depart_code desc");
-        }
-
-        if($params['sort']=='name_asc'){
-            $employee_info_1_included=true;
-            $qry->order(new Expression("concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) asc"));
-        }else if($params['sort']=='name_desc'){
-            $employee_info_1_included=true;
-            $qry->order(new Expression("concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) desc"));
-        }
-
 
         if($params['search_key']!=''){
-            if($employee_info_1_included!=true){
-            }
-            if($project_info_included!=true){
-            }
             $qry->where("
                     (concat(employee_info_1.employee_name_kanji_1,employee_info_1.employee_name_kanji_2) like '%".$params['search_key']."%'
                     or concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) like '%".$params['search_key']."%'
@@ -2611,10 +2597,6 @@ BS     BE
             $qry->where(array("employee_idx not in (".$emp.")"));
         }
         if($params['search_key']!=''){
-            if($employee_info_1_included!=true){
-            }
-            if($project_info_included!=true){
-            }
             $qry->where("
                     (concat(employee_info_1.employee_name_kanji_1,employee_info_1.employee_name_kanji_2) like '%".$params['search_key']."%'
                     or concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) like '%".$params['search_key']."%'
@@ -2629,18 +2611,20 @@ BS     BE
 
 
        // echo "<pre>";print_r($ar);exit;
-        if($params['sort']=='worktime_asc'){
-            $aan=$ar;
-            $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_ASC);
-        }else if($params['sort']=='worktime_desc'){
-            $aan=$ar;
-            $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_DESC);
-        }else if($params['sort']=='name_asc'){
-            $aan=$ar;
-            $ar=$this->sortArrayByKey($aan,'sortname',SORT_ASC);
-        }else if($params['sort']=='name_desc'){
-            $aan=$ar;
-            $ar=$this->sortArrayByKey($aan,'sortname',SORT_DESC);
+        if($dep_asc == false){
+            if($params['sort']=='worktime_asc'){
+                $aan=$ar;
+                $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_ASC);
+            }else if($params['sort']=='worktime_desc'){
+                $aan=$ar;
+                $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_DESC);
+            }else if($params['sort']=='name_asc'){
+                $aan=$ar;
+                $ar=$this->sortArrayByKey($aan,'sortname',SORT_ASC);
+            }else if($params['sort']=='name_desc'){
+                $aan=$ar;
+                $ar=$this->sortArrayByKey($aan,'sortname',SORT_DESC);
+            }
         }
 
         return $ar;
