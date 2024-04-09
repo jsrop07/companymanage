@@ -2587,7 +2587,7 @@ BS     BE
         }
 
         $emp = substr($emp,0,strlen($emp)-1);
-        $qry=$this->sql->select("employee_info_1")->columns($emp_info_array)->where(array("work_status"=>'0',"record_status"=>"0"));
+        $qry=$this->sql->select("employee_info_1")->columns($emp_info_array)->where(array("employee_no!=''","work_status"=>'0',"record_status"=>"0"));
         if($emp!=''){
             $qry->where(array("employee_idx not in (".$emp.")"));
         }
