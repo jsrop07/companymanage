@@ -96,7 +96,7 @@ class IndexController extends AbstractActionController
 		$image=$this->transparentImage($_SERVER['DOCUMENT_ROOT'].'/include/gng_hanko.png');
 		$fileinfo=getimagesize($_SERVER['DOCUMENT_ROOT'].'/include/gng_hanko.png');
 		$image_data = 'data:'.$fileinfo['mime'] . ';base64,' . base64_encode($image);
-		$data['stamp']="<img style='position:absolute;right:-45px;top:30px;width:100px;' src=\"".$image_data."\"/>";
+		$data['stamp']="<img style='position:absolute;right:-30px;top:-5px;width:100px;' src=\"".$image_data."\"/>";
 
 		foreach($data['data1'] as $k => $d){
 			$html = str_replace("{{".$k."}}",$d,$html);
