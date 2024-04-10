@@ -55,6 +55,20 @@ class BenefitsTable {
         if($res){
             $ret['status']='OK';
 
+
+            /* 2024/04については先支給したことで、処理しない*/
+            if(date("Y-m",strtotime($p['wdate']))=='2024-04'){
+                if(
+                    strstr($p['point_title'],"勤怠入力") || 
+                    strstr($p['point_title'],"出勤") || 
+                    strstr($p['point_title'],"退勤")
+                ){
+                    $ret=false;
+                    $ret['status']='OK';
+                    return $ret;
+                }
+            }
+
             $qry=$this->sql->select("employee_point_history")
                 ->where(array(
                     "employee_idx"=>$res['employee_idx'],
