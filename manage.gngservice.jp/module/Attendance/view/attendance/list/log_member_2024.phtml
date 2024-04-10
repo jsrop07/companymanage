@@ -268,7 +268,9 @@ if($this->monthlyresult['consent_status']!='complete'){
 		<?php if(sizeof($this->attendancelist)>0):
 
 			foreach($this->attendancelist as $date => $l):
-				
+				if(date("Y-m",strtotime($date))!=$this->dates){
+					continue;
+				}
 				?>
 				<tr>
 					<td class='text-center'<?php if($l['rowspan']=='2'):?> style='vertical-align:middle;' rowspan='2'<?php endif?>>
