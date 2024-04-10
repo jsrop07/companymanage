@@ -69,6 +69,14 @@ class BenefitsTable {
                 }
             }
 
+            if($res['employee_type']!='1' || $res['work_status']!='0' || $res['record_status']!='0'){
+                $ret=false;
+                $ret['status']='FAIL';
+                $ret['errorcode']="NOT_NORMAL_EMPLOYEER";
+                return $ret;
+            }
+
+
             $qry=$this->sql->select("employee_point_history")
                 ->where(array(
                     "employee_idx"=>$res['employee_idx'],
