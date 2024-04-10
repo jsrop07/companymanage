@@ -66,7 +66,7 @@ class IndexController extends AbstractActionController
 		$data=$tbl->getEmployeeInfo($q['employee_idx']);
 		$salary = $tbl->getEmployeeSalary($q['employee_idx']);
 
-		$html=file_get_contents($_SERVER['DOCUMENT_ROOT'].'/../module/Resources/view/Resources/forms/rankpaper.phtml');
+		$html=file_get_contents($_SERVER['DOCUMENT_ROOT'].'/../module/Resources/view/resources/forms/rankpaper.phtml');
 		$data['receiver_name']=$data['prj_kokyaku_name'];
 
 		$dt = (array) json_decode(file_get_contents($config['api-server']['wareki']."?date=".$salary['grade_up_date']));
@@ -96,8 +96,6 @@ class IndexController extends AbstractActionController
 			$html = str_replace("{{".$k."}}",$d,$html);
 		}
 		$html = str_replace("{{corp_name}}",$config['corp']['name'],$html);
-
-
 
 
 		$filename="「".$salary['grade_up_date']."」".$data['depart_name']." ".$data['data1']['employee_name_kanji_1'].$data['data1']['employee_name_kanji_2']." ".$data['position_name']." 給与辞令.pdf";
