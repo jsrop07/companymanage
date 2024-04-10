@@ -92,6 +92,12 @@ class IndexController extends AbstractActionController
             exit;
 		}
 
+
+		$image=$this->transparentImage($_SERVER['DOCUMENT_ROOT'].'/include/gng_hanko.png');
+		$fileinfo=getimagesize($_SERVER['DOCUMENT_ROOT'].'/include/gng_hanko.png');
+		$image_data = 'data:'.$fileinfo['mime'] . ';base64,' . base64_encode($image);
+		$data['stamp']="<img style='position:absolute;right:-45px;top:30px;width:100px;' src=\"".$image_data."\"/>";
+
 		foreach($data['data1'] as $k => $d){
 			$html = str_replace("{{".$k."}}",$d,$html);
 		}
@@ -102,6 +108,8 @@ class IndexController extends AbstractActionController
 			$html = str_replace("{{".$k."}}",$d,$html);
 		}
 		$html = str_replace("{{corp_name}}",$config['corp']['name'],$html);
+
+
 
 
 		$filename="「".$salary['grade_up_date']."」".$data['depart_name']." ".$data['data1']['employee_name_kanji_1'].$data['data1']['employee_name_kanji_2']." ".$data['position_name']." 給与辞令.pdf";
@@ -155,6 +163,39 @@ class IndexController extends AbstractActionController
 
 	}
 
+	private function transparentImage($file) {
+		$fileinfo=getimagesize($file);
+		switch($fileinfo['mime']){
+			case "image/png": $im = @imagecreatefrompng($file); break;
+			case "image/gif": $im = @imagecreatefromgif($file); break;
+			case "image/jpg": case "image/jpeg": $im = imagecreatefromjpeg($file); break;
+		}
+		$width = imagesx($im);
+		$height = imagesy($im);
+
+		$newPicture = imagecreatetruecolor( $width, $height );
+		imagesavealpha( $newPicture, true );
+		$rgb = imagecolorallocatealpha( $newPicture, 0, 0, 0, 127 );
+		imagefill( $newPicture, 0, 0, $rgb );
+
+		$color = imagecolorat( $im, $width-1, 1);
+
+		for( $x = 0; $x < $width; $x++ ) {
+		    for( $y = 0; $y < $height; $y++ ) {
+		        $c = imagecolorat( $im, $x, $y );
+		        if($color!=$c){         
+		            imagesetpixel( $newPicture, $x, $y,    $c);             
+		        }           
+		    }
+		}
+
+		ob_start();
+		imagepng($newPicture);
+		$ImageData=ob_get_contents();
+		ob_end_clean();
+
+		return $ImageData;
+	}
 
 
 
