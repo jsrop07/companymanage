@@ -14,6 +14,7 @@ use Zend\Mime\Part as MimePart;
 use Zend\Mail\Transport\Smtp as SmtpTransport;
 use Zend\Mail\Transport\SmtpOptions;
 
+use Dompdf\Dompdf;
 
 use DOMPDFModule\View\Model\PdfModel;
 
@@ -32,6 +33,136 @@ class IndexController extends AbstractActionController
 		$this->redirect()->toUrl("/resources/employee");
 
 	}
+
+	function hankakutozenkaku($str){
+        $val =  str_replace("1","１",
+                str_replace("2","２",
+                str_replace("3","３",
+                str_replace("4","４",
+                str_replace("5","５",
+                str_replace("6","６",
+                str_replace("7","７",
+                str_replace("8","８",
+                str_replace("9","９",
+                str_replace("0","０",
+            $str
+        ))))))))));
+
+        $val =  str_replace("A","Ａ",
+                str_replace("B","Ｂ",
+            $val
+        ));
+
+        return $val;
+	}
+
+
+	public function rankpreviewpdfAction(){
+		$config=$this->getServiceLocator()->get('config');
+		$this->layout()->setVariables(array('config'=>$config));
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+		$q=$this->params()->fromQuery();
+		$p=$this->params()->fromPost();
+		$data=$tbl->getEmployeeInfo($q['employee_idx']);
+		$salary = $tbl->getEmployeeSalary($q['employee_idx']);
+
+		$html=file_get_contents($_SERVER['DOCUMENT_ROOT'].'/../module/Resources/view/Resources/forms/rankpaper.phtml');
+		$data['receiver_name']=$data['prj_kokyaku_name'];
+
+		$dt = (array) json_decode(file_get_contents($config['api-server']['wareki']."?date=".$salary['grade_up_date']));
+		$salary['grade_up_date_view'] = $dt['result']->YMDzenkak;
+		$salary['paystart_date_view'] = $dt['result']->YMzenkak;
+
+		$salary['rank_id_view'] = $this->hankakutozenkaku($salary['rank_id']);
+		$salary['grade_id_view'] = $this->hankakutozenkaku($salary['grade_id']);
+		$salary['class_id_view'] = $this->hankakutozenkaku($salary['class_id']);
+
+
+		$salary['salary_base_view']=number_format($salary['detail']['salary_base']);
+		$salary['salary_overtime_view']=number_format($salary['detail']['salary_overtime']);
+		$salary['salary_retire_view']=number_format($salary['detail']['salary_retire']);
+		$salary['salary_position_view']=number_format($salary['detail']['salary_position']);
+		$salary['salary_housing_view']=number_format($salary['detail']['salary_housing']);
+		$salary['salary_total_monthly_view']=number_format($salary['detail']['salary_total_monthly']);
+		$salary['salary_total_yearly_view']=number_format($salary['detail']['salary_total_yearly']);
+
+		foreach($data['data1'] as $k => $d){
+			$html = str_replace("{{".$k."}}",$d,$html);
+		}
+		foreach($data as $k => $d){
+			$html = str_replace("{{".$k."}}",$d,$html);
+		}
+		foreach($salary as $k => $d){
+			$html = str_replace("{{".$k."}}",$d,$html);
+		}
+		$html = str_replace("{{corp_name}}",$config['corp']['name'],$html);
+
+
+
+
+		$filename="「".$salary['grade_up_date']."」".$data['depart_name']." ".$data['data1']['employee_name_kanji_1'].$data['data1']['employee_name_kanji_2']." ".$data['position_name']." 給与辞令.pdf";
+
+		if(!is_dir($_SERVER['DOCUMENT_ROOT'] . "/../data/rank")){
+			mkdir($_SERVER['DOCUMENT_ROOT'] . "/../data/rank");
+		}
+		if(!is_file($_SERVER['DOCUMENT_ROOT'] . "/../data/rank/".$filename) || $q['act']=='test'){
+			$dompdf = new Dompdf();
+			$dompdf->set_option("paperSize", "a4");
+			$dompdf->set_option('defaultMediaType', 'all');
+			$dompdf->set_option('isFontSubsettingEnabled', true);
+			$dompdf->loadHtml($html, 'UTF-8');
+			$dompdf->render();
+			$f = fopen($_SERVER['DOCUMENT_ROOT'] . "/../data/rank/".$filename ,'w+');
+			fwrite($f, $dompdf->output( array("compress" => 0)));
+			fclose($f);
+		}
+		$fileOpen = fopen($_SERVER['DOCUMENT_ROOT'] . "/../data/rank/".$filename, "r");
+		$contents='';
+		if($fileOpen){
+			while(!feof($fileOpen)){
+			    $contents.= fgets($fileOpen);
+			}
+			fclose($fileOpen);
+		}
+		$contentsChange=($contents);
+
+
+		$viewModel = new ViewModel(array(
+			'filename' => $filename,
+			'contents' => $contentsChange,
+		));
+
+		header('Pragma: public');
+		header('Expires: 0');
+		header('Content-Type: application/pdf');
+		header('Content-Description: File Transfer');
+		if($q['inline']!=true){
+			header("Content-Disposition: attachment; filename*=UTF-8''" . rawurlencode($filename));
+		}else{
+			header("Content-Disposition: inline; filename*=UTF-8''" . rawurlencode($filename));
+		}
+		header('Content-Transfer-Encoding: binary');
+		header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
+		header('Content-Length' . sizeof($contentsChange));
+		ob_clean();
+		flush();
+		echo $contentsChange;
+
+
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	public function apiAction(){
 		$vm= new JsonModel();
@@ -348,6 +479,84 @@ class IndexController extends AbstractActionController
 		$vm->setTemplate("resources/employee/view");
 		return $vm;
 	}
+
+	public function employeerankpreviewAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+		$this->layout()->setVariables(array('config'=>$config));
+		$data=$tbl->getEmployeeInfo($q['idx']);
+		$vm->data=$data;
+
+		$vm->salary_info = $tbl->getEmployeeSalary($q['idx']);
+
+		$vm->setTemplate("resources/employee/rankpreview");
+		return $vm;
+	}
+
+
+	public function employeeranksendAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+        $attantbl=$this->getServiceLocator()->get('AttendanceTable');
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+
+		$this->layout()->setVariables(array('config'=>$config));
+		$userdata=$tbl->getEmployeeInfo($p['employee_idx']);
+		$salary = $tbl->getEmployeeSalary($p['employee_idx']);
+		$dt = (array) json_decode(file_get_contents($config['api-server']['wareki']."?date=".$salary['grade_up_date']));
+		$salary['grade_up_date_view'] = $dt['result']->YMDzenkak;
+
+		$filename="「".$salary['grade_up_date']."」".$userdata['depart_name']." ".$userdata['data1']['employee_name_kanji_1'].$userdata['data1']['employee_name_kanji_2']." ".$userdata['position_name']." 給与辞令.pdf";
+
+        $mailform=$attantbl->getMailForm('rank_order');
+        $mailform['mail_title']=str_replace('{{sei}}',$userdata['data1']['employee_name_kanji_1']." ".$userdata['data1']['employee_name_kanji_2'],$mailform['mail_title']);
+        $mailform['mail_title']=str_replace('{{wareki_salary_date}}',$salary['grade_up_date_view'],$mailform['mail_title']);
+        $mailform['mail_content']=str_replace('{{sei}}',$userdata['data1']['employee_name_kanji_1']." ".$userdata['data1']['employee_name_kanji_2'],$mailform['mail_content']);
+        $mailform['mail_content']=str_replace('{{wareki_salary_date}}',$salary['grade_up_date_view'],$mailform['mail_content']);
+
+        $params=array(
+            'email'=>$userdata['data1']['company_mail'],
+            'title'=>$mailform['mail_title'],
+            'content'=>$mailform['mail_content'],
+            'attachment'=>$_SERVER['DOCUMENT_ROOT'].'/../data/rank/'.$filename,
+            'config'=>$config,
+        );
+        $mail= new \Custom\MailSender();
+        $result=$mail->mailsender2024($params);
+        $result_row = $result['transport']->getConnection()->getResponse();
+
+        $results = str_replace("\r","",str_replace("\n","",str_replace(" ","",$result_row[0])));
+        switch(substr(strtolower($results),0,5)){
+            case "250ok":
+            	$status = 'OK';
+                break;
+            default:
+            	$status = 'FALSE';
+                break;
+        }
+        if($status == 'OK'){
+        	$tbl->setRankorderDate($p['employee_idx']);
+            header("Content-Type: text/html; charset=UTF-8");
+            echo "<script type='text/javascript'>alert('送信しました。');location.href='/resources/employeeview?idx=".$p['employee_idx']."';</script>";
+            exit;
+        }else{
+            header("Content-Type: text/html; charset=UTF-8");
+            echo "<script type='text/javascript'>alert('送信を失敗しました。\\nメールアドレスを確認してください。');location.href='/resources/employeeview?idx=".$p['employee_idx']."';</script>";
+            exit;
+        }
+	}
+
 
 
 	public function setemployeetypeAction(){

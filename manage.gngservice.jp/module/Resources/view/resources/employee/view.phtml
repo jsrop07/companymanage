@@ -135,8 +135,9 @@
 		</div>
 
 		<div class='form-group row' style='border-bottom:0;'>
-			<label class='col-sm-3'>ランク</label>
+			<label class='col-sm-3'>等級・ランク</label>
 			<div class='col-sm-9'>
+				<a href='/resources/employee_rankpreview?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-primary btn-sm' style='display:inline-block;float:right;'>給与辞令PDF送信</a>
 				<?php if($this->salary_info['grade_id']==''):?>
 					<span style='color:#aaaaaa;'>未登録</span>
 				<?php else:?>

@@ -1,0 +1,147 @@
+<html>
+<meta http-ｅquiv='Content-Type' content='text/html; charset=utf-8' />
+<style>
+body,div,p,span { font-family:ipaexm; }
+.page_break p{padding:0;margin:0;}
+</style>
+<body>
+<div style='margin:25px;padding-left:40px;padding-right:40px;'>
+	<div style='float:right;margin-top:30px;margin-bottom:20px;'>
+		{{grade_up_date_view}}
+	</div>
+	<p style='clear:both;'></p>
+	<p style='margin:0;padding:0;padding-top:10px;padding-bottom:10px;font-family:ipaexm;font-size:18pt;text-align:center;font-weight:900;'>給　与　辞　令</p>
+
+
+
+	<div style='letter-spacing:-1px;margin-top:0px;margin-top:100px;font-size:18px;line-height:1.7em;font-family:ipaexm;'>
+			<p style='display:inline-block;margin:0;width:200px;border-bottom:1px solid #555555;padding-left:20px;'>{{employee_name_kanji_1}}　{{employee_name_kanji_2}}</p>
+			<p style='display:inline-block;margin:0;'>殿</p>
+	</div>
+	<p style='margin-top:10px;text-align:right;'>
+		{{corp_name}}
+		<br/>代表取締役　　　宋　齊鎬&nbsp;
+	</p>
+	<p style='margin-top:50px;'>
+		{{paystart_date_view}}度給与から、貴殿の給与額が下記のとおりに決定しました。
+		<br/>今後とも職務に専念され、社業の発展に寄与されるよう期待しています。
+	</p>
+	<p style='margin-top:30px;text-align:center;'>
+		記
+	</p>
+
+	<p style='margin-top:30px;line-height:1.5em;'>
+		所　属：{{depart_name}}<br/>
+		役　職：{{position_name}}<br/>
+		等　級：{{grade_id_view}}{{class_id_view}}<br/>
+		ランク：{{rank_id_view}}<br/>
+		年　俸：{{salary_total_yearly_view}} 円
+	</p>
+
+	<table cellpadding='1' cellspacing='1' style='font-family:ipaexm;background-color:black;font-size:17px;width:70%;margin:0 auto;'>
+		<tr style='text-align:center;background-color:#eeeeee;'>
+			<td style='width:200px;text-align:center;height:40px;'>項　　目</td>
+			<td style='text-align:center;'>金　　額</td>
+		</tr>
+		<tr style='text-align:center;background-color:white;'>
+			<td style='text-align:center;height:30px;'>基本給</td>
+			<td style='text-align:right;padding-right:20px;'>{{salary_base_view}} 円</td>
+		</tr>
+		<tr style='text-align:center;background-color:white;'>
+			<td style='text-align:center;height:30px;'>残業手当</td>
+			<td style='text-align:right;padding-right:20px;'>{{salary_overtime_view}} 円</td>
+		</tr>
+		<tr style='text-align:center;background-color:white;'>
+			<td style='text-align:center;height:30px;'>退職手当</td>
+			<td style='text-align:right;padding-right:20px;'>{{salary_retire_view}} 円</td>
+		</tr>
+		<tr style='text-align:center;background-color:white;'>
+			<td style='text-align:center;height:30px;'>役職手当</td>
+			<td style='text-align:right;padding-right:20px;'>{{salary_position_view}} 円</td>
+		</tr>
+		<tr style='text-align:center;background-color:white;'>
+			<td style='text-align:center;height:30px;'>住宅手当</td>
+			<td style='text-align:right;padding-right:20px;'>{{salary_housing_view}} 円</td>
+		</tr>
+		<tr style='text-align:center;background-color:white;'>
+			<td style='text-align:center;height:30px;'>月額合計（年俸÷12）</td>
+			<td style='text-align:right;padding-right:20px;'>{{salary_total_monthly_view}} 円</td>
+		</tr>
+	</table>
+	<p style='margin-top:20px;text-align:right;'>
+		以上
+	</p>
+
+</div>
+
+
+<style type='text/css'>
+@page {
+    margin: 20px;
+    margin-bottom:0px;
+}
+</style>
+<!--
+<div class="page_break" style='page-break-before: always;word-break:break-all;word-wrap:break-word;font-size:8.1pt;padding:0;margin:0;'>
+	<p style='text-align:center;font-size:10pt;'>契約条項</p>
+	第1条（契約）
+	<p style='margin-left:15px;'>株式会社ジエンジサービス（以下「甲｣という）と{{partner_name}}（以下「乙」という）とは，本書表面および以下の契約条項に従い契約を締結する。</p>
+	第2条（業務内容，作業範囲及び開発期間）
+	<p style='margin-left:15px;'>本書表面記載のとおりの業務（以下「本件業務」という）を行う。</p>
+	第3条（委託料）
+	<p style='margin-left:15px;'>1　甲は，本件業務の対価として，本書表面記載のとおり委託料を支払う。</p>
+	<p style='margin-left:15px;'>2　本書表面記載の委託料については本書表面に定めのない乙に生じる一切の費用を含むものとする。</p>
+	第4条（作業場所）
+	<p style='margin-left:15px;'>乙は，本書表面記載の作業場所にて本件業務を行う。</p>
+	第5条（業務の履行）
+	<p style='margin-left:15px;'>1　乙は，準委任契約における受託者として，自己の裁量と責任において本件業務を行う。</p>
+	<p style='margin-left:15px;'>2　乙は，情報システムの専門家としての善良なる管理者の注意をもって本件業務を行う。</p>
+	<p style='margin-left:15px;'>3　乙は，本件業務への従事者の雇用者として，職業安定法，労働基準法，労働安全衛生法，労働者災害補償保険法，雇用保険法，社会保険関連<br/>　 法令，その他被用者に対する関係法令上の責任のすべてを負う。</p>
+	<p style='margin-left:15px;'>4　甲が乙に対して契約締結の時点で特定できない細部の注文指図を行う必要のある場合，作業従業者への指揮監督は乙のみが行
+	う。</p>
+	第6条（資料等の提供）
+	<p style='margin-left:15px;'>1　甲は乙に対し，本件業務の履行に必要な資料・情報等（以下「資料等」という）を無償で提供する。</p>
+	<p style='margin-left:15px;'>2　乙は，前項の規定により提供された資料等について，善良なる管理者の注意をもって保管する。</p>
+	<p style='margin-left:15px;'>3　乙は，第1項の規定により提供された資料等を，甲の許諾なく複製，本件業務以外に使用してはならず，また本件業務のために指定された<br/>　 場所から，甲の許可なくして持ち出してはならない。</p>
+	第7条（業務の終了確認）
+	<p style='margin-left:15px;'>本件業務は，すべての成果物及び作業報告書の確認・検査の完了をもって，業務の終了確認とする。</p>
+	第8条（請求及び支払方法）
+	<p style='margin-left:15px;'>乙は本書表面記載の委託料を翌月5日までに甲に請求し，甲は本書表面記載の方法により，乙の予め指定する銀行口座に現金にて振り込む。</p>
+	第9条（損害賠償）
+	<p style='margin-left:15px;'>乙が本件業務の履行により，乙の責に帰するべき事由により甲に損害を及ぼしたときは，甲は乙に対し損害賠償を請求することができるものとする。</p>
+	第10条（産業財産権および著作権の取扱い）
+	<p style='margin-left:15px;'>委託業務の履行の成果として得られる成果物に関する産業財産権および著作権等の無体財産権，若しくはそれらの利用に関する一切の権利は発生後直ちに甲に移転するものとする。</p>
+	第11条（機密保持）
+	<p style='margin-left:15px;'>乙は本件業務に関し，甲より提供された一切の資料・情報（書面，記録媒体，電子情報の別を問わない）及び本件業務の履行中に知り得た一切の資料・情報を機密に保持し，乙の従業員以外の者に開示し，または本件業務の履行以外の目的には使用してはならない。但し，甲より公表を認められた資料・情報についてはこの限りではない。なお本項は，本契約の終了後，或いは解除後も有効に存続する。</p>
+	第12条（機密情報等の返却義務）
+	<p style='margin-left:15px;'>本契約が終了若しくは解除された場合，或いは甲の要求があった場合，乙は甲より提供された一切の資料・情報を速やかに甲に返却し，複製複写を行っていた場合は，これを返却しなければならない。また，本件業務の成果物に含まれる情報及び成果物に関連して乙が作成した関連資料は，甲の指示に従い，直ちに，返却し，破棄し，消去し，複製複写物を一切保存してはならない。</p>
+	第13条（不具合の修正）
+	<p style='margin-left:15px;'>甲は，本件業務の終了確認の時から１年以内に不具合を発見したときは，乙に対して，当該不具合の修正を請求でき，乙は甲の請求に従い，甲の指定期日までに無償にて修正しなければならない。不具合の修正が完了しない間，甲は，委託料の支払を拒むことができる。</p>
+	第14条（保証）
+	<p style='margin-left:15px;'>乙は，納入物件がそのいかなる部分も第三者の権利を侵害していないことを保証する。</p>
+	第15条（権利義務の譲渡）
+	<p style='margin-left:15px;'>乙は甲の書面による事前の同意のない限り，本契約に基づくいかなる権利義務も譲渡し，または再委託に出してはならない。</p>
+	第16条（注文内容の変更）
+	<p style='margin-left:15px;'>注文内容の変更は，甲が乙に書面により通知し，乙が同意することにより行う。料金については甲乙別途協議するものとする。</p>
+	第17条（債務不履行と契約解除）
+	<p style='margin-left:15px;'>乙に次の各号に該当する事由が発生した場合は，甲は別段の催告をせずに直ちに本契約の全部または一部を解除できるものとする。</p>
+	<p style='margin-left:15px;'>(1)正当な理由なく本件業務を実施する見込みがないと甲において認めたとき</p>
+	<p style='margin-left:15px;'>(2)乙，現場責任者，開発責任者，技術者その他使用人が不正をなし，または甲の指示に従わず，若しくは甲および顧客の従業員の職務の遂行を<br/>　 妨げたとき</p>
+	<p style='margin-left:15px;'>(3)租税その他の債務により支払を停止し，または財産上の信用に関わる差押，仮差押，仮処分，競売，強制執行の申立を受け，あるいは，破産<br/>　 手続開始，特別清算開始，民事再生手続開始，会社更生手続開始の申立てがあったとき</p>
+	<p style='margin-left:15px;'>(4)手形交換所の取引停止処分があったとき，或いは，支払停止の状態となったとき</p>
+	<p style='margin-left:15px;'>(5)合併によらないで解散の決議をし，またはその営業の全部または重要な一部を第三者に譲渡したとき</p>
+	<p style='margin-left:15px;'>(6)乙の甲に対する債務の履行が困難になり，または，そのおそれがあると甲が認めたとき</p>
+	<p style='margin-left:15px;'>(7)前各号に掲げる場合のほか，乙が，本契約に違反し，当該違反に関する書面による催告を受領した後14日以内にこれを是正しないとき</p>
+	第18条（その他）
+	<p style='margin-left:15px;'>明らかな生産性，作業品質の不良や作業態度の不良が認められた場合，話し合いの上，上記金額に関わらず控除の対象となる場合がある。また，都合により，契約期間満了の前に契約を終了する場合がある。</p>
+	第19条（反社会的勢力の排除）
+	<p style='margin-left:15px;'>1　甲および乙は，自己またはその役員及び実質上経営に関与している者が，暴力団，暴力団員，暴力団関係企業，総会屋，その他これに準ずる<br/>　 者（以下，これらを「反社会的勢力」という）に該当せず現在及び将来にわたって反社会的勢力との関係を一切持たないことを表明し確約する。</p>
+	<p style='margin-left:15px;'>2　甲及び乙は，自らまたは第三者を利用して，暴力的な要求行為，法的責任を超えた不当な要求行為，脅迫行為，業務妨害行為，その他これに<br/>　 準ずる行為を行わないことを確約する。</p>
+	第20条（合意管轄）
+	<p style='margin-left:15px;'>本契約に関する一切の訴訟は，東京地方裁判所を専属的合意管轄裁判所とする。</p>
+	第21条（協議）
+	<p style='margin-left:15px;'>本契約に定めなき事項，または本契約の解釈に疑義が生じた場合は，甲乙協議の上，信義誠実の原則に基づき円満に解決するものとする。</p>
+</div>
+-->
+</body>
+</html>

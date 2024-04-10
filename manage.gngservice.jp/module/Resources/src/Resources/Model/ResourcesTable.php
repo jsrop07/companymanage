@@ -62,9 +62,17 @@ class ResourcesTable {
 
     public function getEmployeeSalary($employee_idx){
         $qry=$this->sql->select("employee_salary_info")->where(array("employee_idx"=>$employee_idx,"salary_end_date is null"));
-        return $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $rows = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+        $qry=$this->sql->select("master_salary_masterdata")->where(array("grade_id"=>$rows['grade_id'],"class_id"=>$rows['class_id'],"rank_id"=>$rows['rank_id'],"salary_end_date is null"));
+        $rows['detail'] = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        return $rows;
     }
 
+    public function setRankorderDate($employee_idx){
+        $qry=$this->sql->update("employee_salary_info")->set(array("sended_order_date"=>date("Y-m-d H:i:s")))->where(array("employee_idx"=>$employee_idx,"salary_end_date is null"));
+        $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
     public function getSalaryLevelMaster(){
         $qry=$this->sql->select("master_salary_level")->order("grade_id asc");
         return $this->sql->prepareStatementForSqlObject($qry)->execute();

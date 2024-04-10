@@ -15,6 +15,22 @@ return array(
                     'buffer_results' => true,
                 ),
         ),
+        'api-server' => array(
+            'wareki' => 'http://api.goms.jp/api/wareki',
+        ),
+        'smtp' => array(
+            'name'              => 'gngs.co.jp',
+            'host'              => 'smtp.mail.us-east-1.awsapps.com',
+            'port' => 465,
+            'fromemail' => 'biz-support@gngs.co.jp',
+            'fromname' => 'GNGService',
+            'connection_class' => 'login',
+            'connection_config' => array(
+                'username' => 'biz-support@gngs.co.jp',
+                'password' => 'GngService12321!',
+                'ssl'=> 'ssl',
+            ),
+        ),
         'service_manager' => array(
                 'factories' => array(
                         'Zend\Db\Adapter\Adapter'

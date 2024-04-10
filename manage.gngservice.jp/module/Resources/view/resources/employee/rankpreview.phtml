@@ -1,0 +1,301 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">人事・考課管理</li>
+    <li class="breadcrumb-item"><a href='/resources/employee'>社員一覧</a></li>
+    <li class="breadcrumb-item"><a href='/resources/employeeview?idx=<?php echo $this->data['data1']['employee_idx']?>'><?php echo $this->data['data1']['employee_name_kanji_1']?> <?php echo $this->data['data1']['employee_name_kanji_2']?></a></li>
+    <li class="breadcrumb-item active"><a href='/resources/employee_rankpreview?idx=<?php echo $this->data['data1']['employee_idx']?>'>辞令書プレビュー</a></li>
+  </ol>
+</nav>
+<!-- 作成日：2024/02/15(layout_sw) -->
+<h1><img src="/img/ic_menu07_round_bl.svg"><?php echo $this->data['data1']['employee_name_kanji_1']?> <?php echo $this->data['data1']['employee_name_kanji_2']?>（<?php echo $this->data['data1']['employee_name_kana_1']?> <?php echo $this->data['data1']['employee_name_kana_2']?>）
+<!-- ここまで -->
+
+</h1>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	/* <!-- style追加
+	作成：丁錫圓
+	作成日：2024/02/08
+	--> */
+	/* .employee_insert .row{height:20px;} */
+	/* ここまで */
+	.employee_insert .col-sm-2{border-right:1px solid #aaaaaa;padding-top:3px;}
+	.red{color:red;}
+	.error_active{border-color:red;background-color:#ef9a9a;}
+	.error_text{color:red;padding:0;margin:0;}
+</style>
+<script type='text/javascript'>
+
+</script>
+
+<form style='margin-top:40px;padding-top:0;padding-bottom:0;' method='post' enctype='multipart/form-data' action='/resources/employee_ranksend' id='employee_form' onsubmit=''>
+	<input type='hidden' name='employee_idx' value='<?php echo $this->data['data1']['employee_idx']?>'/>
+<!-- ここまで -->
+
+<div class="maincontent" style='padding:40px; margin:0'>
+	<div class='card employee_insert' style='float:right;width:81%;'>
+</div>
+<!-- style追加
+	作成：丁錫圓
+	作成日：2024/02/09
+	--> 
+	<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">社員情報</div>
+		<!-- ここまで -->
+	<div class='card-body'>
+		<?php if($this->data['data1']['employee_type']!='4'):?>
+			<div class='form-group row' style='margin-top:40px;'>
+	
+				<label class='col-sm-3'>社員番号</label>
+				<div class='col-sm-9'>
+					<?php if($this->data['data1']['employee_no']!=''):?>
+						<?php echo $this->data['data1']['employee_no']?>
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未発行</span>
+					<?php endif?>
+				</div>
+			</div>
+		<?php endif?>
+		<div class='form-group row'>
+			<label class='col-sm-3'>氏名</label>
+			<div class='col-sm-9'>
+				<?php echo $this->data['data1']['employee_name_kanji_1']?> <?php echo $this->data['data1']['employee_name_kanji_2']?>
+				（
+				<?php echo $this->data['data1']['employee_name_kana_1']?> <?php echo $this->data['data1']['employee_name_kana_2']?>,
+				<?php echo $this->data['data1']['employee_name_eng_1']?> <?php echo $this->data['data1']['employee_name_eng_2']?>
+				）<?php echo $this->data['position_name']?>  <?php echo $this->data['position_addname']?>
+			</div>
+		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>社員区分</label>
+			<div class='col-sm-9'>
+				<?php switch($this->data['data1']['employee_type']){
+					case "1": echo "正社員"; break;
+					case "2": echo "契約社員"; break;
+					case "3": echo "アルバイト"; break;
+					case "4": echo "その他"; break;
+					case "5": echo "個人事業主"; break;
+				}
+			?> ( <?php switch($this->data['data1']['work_status']){
+					case "0": echo "在職中"; break;
+					case "1": echo "休職申出中"; break;
+					case "2": echo "休職中"; break;
+					case "3": echo "退職申出中"; break;
+					case "4": echo "退職"; break;
+				}?> )
+			</div>
+		</div>
+
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'>役職</label>
+			<div class='col-sm-9'>
+				<?php if($this->data['depart_name']==''):?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php else:?>
+					<?php echo str_replace("役員 ","",$this->data['depart_name'])?>
+				<?php endif?> 
+			</div>
+		</div>
+
+		<div class='form-group row' style='border-bottom:0;'>
+			<label class='col-sm-3'>等級・ランク</label>
+			<div class='col-sm-9'>
+				<?php if($this->salary_info['grade_id']==''):?>
+					<span style='color:#aaaaaa;'>未登録</span>
+				<?php else:?>
+					<?php echo $this->salary_info['grade_id']?><?php echo $this->salary_info['class_id']?> (<?php echo $this->salary_info['rank_id']?>) <span class='badge badge-warning'><?php echo date("Y-m-d",strtotime($this->salary_info['grade_up_date']))?>〜</span>
+				<?php endif?>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<p class='clearfix'></p>
+
+<div class="maincontent">
+	<div class='card employee_insert' style='margin-top:10px;'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">送信する給与辞令PDF</div>
+		<div class='card-body'>
+			<div class='form-group row'>
+
+					<iframe style='width:100%;height:1000px;' src='/resources/rankpreviewpdf?employee_idx=<?php echo $this->data['data1']['employee_idx']?>&act=test&inline=true'></iframe>
+
+			</div>
+
+		</div>
+	</div>
+</div>
+
+
+<div class="maincontent">
+	<div class='card employee_insert' style='margin-top:10px;'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">送信情報</div>
+		<div class='card-body'>
+			<div class='form-group row' style='border-bottom:0;margin-top:30px;'>
+				<label class='col-sm-3'>社内メールアドレス</label>
+				<div class='col-sm-9'>
+					<?php echo $this->data['data1']['company_mail']?>
+				</div>
+			</div>
+			<div class='form-group row' style='border-bottom:0;'>
+				<label class='col-sm-3'>送信履歴</label>
+				<div class='col-sm-9'>
+					<?php if($this->salary_info['sended_order_date']==''):?>
+						<span style='color:#aaaaaa;'>未送信</span>
+					<?php else:?>
+						<span style='color:red;'><?php echo $this->salary_info['sended_order_date']?></span>
+					<?php endif?>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<div style='text-align:center;margin-top:10px;'>
+	<button class='btn btn-danger' onclick='if(confirm("送信しますか？")){}else{return false;};'>送信する</button>
+	<a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employee";return false;'>戻る</a>
+
+
+</div>
+
+</form>
+
+
+
+<script type='text/javascript'>
+	function cngWorkstatus(){
+		employee_type=$('#employee_type').val();
+		work_status=$('#work_status').val();
+		document.getElementById('employee_form').action='/resources/setemployeetype';
+		document.getElementById('employee_form').employee_type.value=employee_type;
+		document.getElementById('employee_form').work_status.value=work_status;
+		document.getElementById('employee_form').submit();
+	}
+</script>
+<div class="modal fade" id="drawmodal" tabindex="-1" role="dialog" aria-labelledby="drawmodal" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+	<form method='post'>
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">社員区分</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body text-center">
+		<select id='employee_type' class='form-control form-control-sm' style='display:inline-block;width:163px;' onchange=''>
+			<option value='1'>正社員</option>
+			<option value='2'>契約社員</option>
+			<option value='3'>アルバイト</option>
+			<option value='5'>個人事業主</option>
+			<option value='4'>その他</option>
+		</select>
+		<select id='work_status' class='form-control form-control-sm' style='display:inline-block;width:163px;' onchange=''>
+			<option value='0'>在職中</option>
+			<!-- <option value='1'>休職申出中</option> -->
+			<option value='2'>休職中</option>
+			<!-- <option value='3'>退職申出中</option> -->
+			<option value='4'>退職</option>
+		</select>
+		<script type='text/javascript'>
+			$('#employee_type').val("<?php echo $this->data['data1']['employee_type']?>");
+			$('#work_status').val("<?php echo $this->data['data1']['work_status']?>");
+		</script>
+		<button class='btn btn-danger btn-sm' onclick='cngWorkstatus();return false;'>変更</button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+      </div>
+    </div>
+	</form>
+  </div>
+</div>
+
+
+<div class="modal fade" id="photoupload" tabindex="-1" role="dialog" aria-labelledby="photoupload" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+	<form method='post'>
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">写真登録</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      	<input type='file' id='fileupload' name='fileupload' onchange='upload_photo(this);return false;'/>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+      </div>
+    </div>
+	</form>
+  </div>
+</div>
+
+<script type='text/javascript'>
+$('#photoupload').on('show.bs.modal', function () {
+
+});
+function password_reset(){
+	if(confirm("本当にリセットしますか？")){
+		var fd = new FormData();
+		fd.append("employee_idx",'<?php echo $this->data['data1']['employee_idx']?>');
+		var postData = {
+			type : "POST",
+			dataType : "json",
+			data : fd,
+
+			processData : false,
+			contentType : false
+		};
+		$.ajax(
+			"/resources/api/apppasswordreset", postData
+		).done(function(response){
+			if(response.return=='OK'){
+				alert("初期パスワードで変更しました。");
+				location.reload();
+			}else{
+				alert('ERROR');
+			}
+		});
+
+	}
+}
+function photouploadstart(){
+    $('#photoupload').modal('show');
+}
+function upload_photo(ids){
+	var fd = new FormData();
+	if ($("input[name='fileupload']").val()!== '') {
+		fd.append( "file", $("input[name='fileupload']").prop("files")[0] );
+	}
+	fd.append("dir",$("#fileupload").val());
+	fd.append("filename",'preview_file');
+	fd.append("employee_idx",'<?php echo $this->data['data1']['employee_idx']?>');
+	var postData = {
+		type : "POST",
+		dataType : "json",
+		data : fd,
+
+		processData : false,
+		contentType : false
+	};
+	$.ajax(
+		"/resources/api/uploadProfilePhotoDirect", postData
+	).done(function(response){
+		if(response.return=='OK'){
+			location.reload();
+		}else{
+			alert('ERROR');
+		}
+	});
+
+
+}
+
+
+</script>
