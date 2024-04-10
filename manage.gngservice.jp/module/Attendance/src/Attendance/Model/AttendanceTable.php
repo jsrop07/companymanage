@@ -169,7 +169,7 @@ class AttendanceTable {
                         "start_date"=>$p['start_date'],
                         "end_date"=>$p['end_date'],
                     ));
-                    $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }else{
                     $qry = $this->sql->insert("employee_project_custom_info")->values(array(
                         "employee_idx"=>$res['employee_idx'],
@@ -189,7 +189,7 @@ class AttendanceTable {
                         "telework"=>$p['telework'],
                         "wdate"=>date("Y-m-d H:i:s"),
                     ));
-                    $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }
 
                 $qry=$this->sql->select("employee_project_custom_info")->where(array(
