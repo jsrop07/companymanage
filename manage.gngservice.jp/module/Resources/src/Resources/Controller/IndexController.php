@@ -86,6 +86,12 @@ class IndexController extends AbstractActionController
 		$salary['salary_total_monthly_view']=number_format($salary['detail']['salary_total_monthly']);
 		$salary['salary_total_yearly_view']=number_format($salary['detail']['salary_total_yearly']);
 
+		if($salary['rank_id']=='' || $salary['grade_id']=='' || $salary['class_id']==''){
+            header('Content-Type: text/html; charset=utf-8');
+            echo "<script type='text/javascript'>alert('等級・ランク情報を正しく入力してください。');history.go(-1);</script>";
+            exit;
+		}
+
 		foreach($data['data1'] as $k => $d){
 			$html = str_replace("{{".$k."}}",$d,$html);
 		}
