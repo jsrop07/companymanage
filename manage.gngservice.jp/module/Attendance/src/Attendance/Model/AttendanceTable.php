@@ -2564,7 +2564,7 @@ BS     BE
 
     public function getAttendanceListMonthly2024($params){
         $dates=str_replace("-","",$params['dates']);
-        $emp_info_array =array("sortname"=>new Expression("concat(employee_name_kanji_1,employee_name_kanji_2)"),"employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2","depart_code"=>"depart_code");
+        $emp_info_array =array("sortname"=>new Expression("concat(employee_name_kanji_1,employee_name_kanji_2)"),"employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2","depart_code"=>"depart_code","employee_idx"=>"employee_idx");
 
         $qry=$this->sql->select("commute_work_record_monthly")->where(array("reg_date"=>$dates,"new_type"=>"y"))->group("employee_idx");
         $qry->group("employee_idx");
