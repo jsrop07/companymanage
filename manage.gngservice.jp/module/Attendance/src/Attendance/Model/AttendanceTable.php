@@ -1192,7 +1192,7 @@ class AttendanceTable {
                     "project_no"=>$pj_no,
                     "date"=>$j['date']
                 ));
-                $res = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
                 unset($rets);
                 $rets['date']=$j['date'];
                 $rets['status']='OK';
