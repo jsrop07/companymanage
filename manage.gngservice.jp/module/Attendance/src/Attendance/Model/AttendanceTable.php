@@ -1488,7 +1488,9 @@ class AttendanceTable {
 
     public function getAttandanceHolidays($p){
         $employee_idx=$this->getuserid($p['user_id']);
+
         $qry=$this->sql->select("commute_holiday")->where("employee_idx='".$employee_idx."' and left(start_date,4)>'".date("Y",time()-60*60*24*365*10)."'")->order("start_date desc")->order("end_date desc");
+
         if($p['com_id']!=''){
             $pj_no=$this->getprojectno($p['com_id'],$employee_idx);
             $qry->where("project_no='".$pj_no."'");
@@ -1500,6 +1502,23 @@ class AttendanceTable {
 
         $qry=$this->sql->select("employee_info_app")->where("employee_idx='".$employee_idx."'");
         $res['remain_holidays']=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+
+        /* 決算日を取得*/
+        $qry=$this->sql->select("master_config")->where(array("config_key"=>"closing_date"));
+        $closing_row = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $cdate = $closing_row['config_value'];
+        if(intval($cdate)>intval(date("m"))){
+            $nowyear = date("Y",time()-60*60*24*365);
+        }else{
+            $nowyear = date("Y");
+        }
+        $sdate = $nowyear.substr("0".$cdate,-2,2)."01";
+
+        $qry=$this->sql->select("commute_holiday")->where(array("employee_idx"=>$employee_idx,"holiday_type in (11,12)","left(start_date,8)>'".$sdate."'"));
+        $used = $this->sql->prepareStatementForSqlObject($qry)->execute();
+        $res['used_half_holidays']=$used->count();
+
         return $res;
     }
 

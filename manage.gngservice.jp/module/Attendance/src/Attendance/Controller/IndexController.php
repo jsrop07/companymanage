@@ -1075,6 +1075,7 @@ delete from commute_holiday where project_no is null;
                     $remain['prevyear_used']=($check['remain_holidays']['holidays_prevyear_used']=='')?0:$check['remain_holidays']['holidays_prevyear_used'];
                     $remain['thisyear_total']=($check['remain_holidays']['holidays']=='')?0:$check['remain_holidays']['holidays'];
                     $remain['thisyear_used']=($check['remain_holidays']['holidays_used']=='')?0:$check['remain_holidays']['holidays_used'];
+                    $remain['used_half_holidays']=$check['used_half_holidays'];
                     $vm->remain=$remain;
                     $vm->items=$cc;
                 }
