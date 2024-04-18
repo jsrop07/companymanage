@@ -2627,6 +2627,22 @@ BS     BE
             $new_r = null;
             foreach($pres as $date => $l){
 
+                if($new_r['work_days']==''){
+                    $new_r['work_days']=0;
+                }
+                if($new_r['early_out']==''){
+                    $new_r['early_out']=0;
+                }
+                if($new_r['late_days']==''){
+                    $new_r['late_days']=0;
+                }
+                if($new_r['work_days_home']==''){
+                    $new_r['work_days_home']=0;
+                }
+                if($new_r['paid_vac_days']==''){
+                    $new_r['paid_vac_days']=0;
+                }
+
                 if($l['holiday']['holiday_type']=='10'){
                     $new_r['paid_vac_days']+=1.0;
                 }
