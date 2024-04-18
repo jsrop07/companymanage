@@ -102,11 +102,13 @@ $yobi = array("日","月","火","水","木","金","土");
             <th>出勤日数<br/>（在宅）</th>
             <th>欠勤<br/>日数</th>
             <th>遅刻<br/>日数</th>
+
             <th>早退<br/>日数</th>
             <th>有給<br/>休憩</th>
             <th>所定労働<br/>時間</th>
             <th style='padding-top:4px;padding-bottom:4px;'>実質勤務<br/>時間</th>
             <th style='padding-top:4px;padding-bottom:4px;'>有給<br/>休暇分</th>
+
             <th>法定外<br/>残業時間</th>
             <th>深夜<br/>残業時間</th>
             <th>法定外休日<br/>労働時間</th>
@@ -149,7 +151,7 @@ $yobi = array("日","月","火","水","木","金","土");
                 $work_time_mins = $l['work_time_mins'];
 
                 $in_legal_overtime_mins=$l['required_work_days'];
-                $out_legal_overtime_mins=$l['required_work_days'];
+                $out_legal_overtime_mins=$l['out_legal_overtime_mins'];
                 $night_overtime_mins=$l['night_overwork_time_mins'];
                 $holiday_overtime_mins=$l['holiday_overtime_mins'];
                 $legal_holiday_overtime_mins=$l['legal_holiday_overtime_mins'];
@@ -171,19 +173,18 @@ $yobi = array("日","月","火","水","木","金","土");
             <td><?php if($working_day!=''){ echo $working_day?>(<?php echo $telework_day?>)<?php }?></td>
             <td><?php echo $not_working_day?></td>
             <td><?php echo $late_day?></td>
+
             <td><?php echo $early_day?></td>
             <td><?php echo $paid_holiday?></td>
-
             <td><?php if($need_working_day!=0){ echo ($need_working_day*8)?>h ~ <?php echo ($need_working_day*8)+20?>h<?php }?></td>
             <td><?php echo tocalctime($work_time_mins)?></td>
             <td><?php echo tocalctime($paid_holiday_mins)?></td>
+
             <td><?php echo tocalctime($out_legal_overtime_mins)?></td>
             <td><?php echo tocalctime($night_overtime_mins)?></td>
-
             <td><?php echo tocalctime($holiday_overtime_mins)?></td>
             <td><?php echo tocalctime($legal_holiday_overtime_mins)?></td>
             <td><?php echo tocalctime($holiday_night_overtime_mins)?></td>
-
 
 
             <td class='text-center'style='min-width:80px;'><?php switch($l['consent_status']){
