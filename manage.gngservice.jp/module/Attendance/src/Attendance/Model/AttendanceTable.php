@@ -2617,12 +2617,68 @@ BS     BE
                     )
                 ");
         }
-
         $row=$this->sql->prepareStatementForSqlObject($qry)->execute();
         foreach($row as $r){
+            $qa['employee_idx']=$r['employee_idx'];
+            $qa['dates']=$params['dates'];
+            // echo "<pre>";print_r($qa);echo "</pre>";
+            $pres = $this->getAttendanceListMember2024($qa);
+            // echo "<pre>";
+            $new_r = null;
+            foreach($pres as $date => $l){
+
+                if($l['holiday']['holiday_type']=='10'){
+                    $new_r['paid_vac_days']+=1.0;
+                }
+                if($l['holiday']['holiday_type']=='11' || $l['holiday']['holiday_type']=='12'){
+                    $new_r['paid_vac_days']+=0.5;
+                }
+                if($l['holiday']['holiday_type']!=''){
+                    $new_r['holidays']+=1;
+                }
+
+                if($l['start_at']!=''){
+                    $new_r['work_days']++;
+                }
+                if($l['is_early']=='y'){
+                    $new_r['early_out']++;
+                }
+                if($l['is_late']=='y'){
+                    $new_r['late_days']++;
+                }
+
+                $new_r['work_time_mins'] += $l['work_time_mins'];
+                $new_r['in_legal_overtime_mins'] += $l['in_legal_overtime_mins'];
+                $new_r['overwork_time_mins'] += $l['out_legal_overtime_mins'];
+                $new_r['night_overtime_mins'] += $l['night_overtime_mins'];
+                $new_r['holiday_overtime_mins'] += $l['holiday_overtime_mins'];
+                $new_r['legal_holiday_overtime_mins'] += $l['legal_holiday_overtime_mins'];
+                $new_r['holiday_night_overtime_mins'] += $l['holiday_night_overtime_mins'];
+                if(date("w",strtotime($date))!=6 && date("w",strtotime($date))!=0 && $l['govholiday']==''){
+                    $new_r['required_work_days']++;
+                }
+                $new_r['paid_holiday_mins']=$new_r['paid_vac_days']*$new_r['default_daily_work_mins'];
+
+                if($l['is_telework']=='y'){
+                    $new_r['work_days_home']++;
+                }
+
+                if($l['default_daily_work_mins']!='' && $l['default_daily_work_mins']!='0'){
+                    $new_r['default_daily_work_mins']=$l['default_daily_work_mins'];
+                }
+
+                $new_r['total_paid_mins'] = $new_r['work_time_mins'] + $new_r['paid_holiday_mins'];
+
+            }
+            // print_r($new_r);
+            // echo "</pre>";
+
+            if(is_array($new_r)){
+                $r = array_merge($r,$new_r);
+            }
+            unset($new_r);
             $ar[]=$r;
         }
-
 
        // echo "<pre>";print_r($ar);exit;
         if($params['sort']=='depart_asc'){
@@ -2641,7 +2697,7 @@ BS     BE
             $aan=$ar;
             $ar=$this->sortArrayByKey($aan,'sortname',SORT_DESC);
         }
-
+            // exit;
         return $ar;
     }
 
