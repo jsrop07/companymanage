@@ -2360,24 +2360,14 @@ BS     BE
 
     public function getAttendanceList2024($params){
         $dates=str_replace("-","",$params['dates']);
-        $qry=$this->sql->select("commute_work_record_2024")->where("date='".$dates."'")->group("employee_idx");
-        $qry->group("employee_idx");
-        $qry->join("employee_info_1","commute_work_record_2024.employee_idx=employee_info_1.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2"),"INNER");
+
+        $emp_info_array =array("sortname"=>new Expression("concat(employee_name_kanji_1,employee_name_kanji_2)"),"employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2","depart_code"=>"depart_code","employee_idx"=>"employee_idx");
+
+
+        $qry=$this->sql->select("commute_work_record_2024")->where("date='".$dates."'")->group("commute_work_record_2024.employee_idx");
+        $qry->join("employee_info_1","commute_work_record_2024.employee_idx=employee_info_1.employee_idx",$emp_info_array,"INNER");
         $qry->join("project_info","commute_work_record_2024.project_no=project_info.project_no",array("project_name"=>"project_name"),"INNER");
 
-        if($params['sort']=='name_asc'){
-            $employee_info_1_included=true;
-            $qry->order(new Expression("concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) asc"));
-        }else if($params['sort']=='name_desc'){
-            $employee_info_1_included=true;
-            $qry->order(new Expression("concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) desc"));
-        }else if($params['sort']=='project_asc'){
-            $project_info_included=true;
-            $qry->order(new Expression("concat(project_info.project_name) asc"));
-        }else if($params['sort']=='project_desc'){
-            $project_info_included=true;
-            $qry->order(new Expression("concat(project_info.project_name) desc"));
-        }
 
         if($params['search_key']!=''){
             if($employee_info_1_included!=true){
@@ -2392,18 +2382,83 @@ BS     BE
                 ");
         }
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+
         $ar=[];
+        $emp = '';
         foreach($res as $r){
             $ar[]=$r;
+            $emp.=$r['employee_idx'].",";
+            // echo "<pre>";print_r($r);echo "</pre>";
         }
+        // exit;
+
+
+        $emp = substr($emp,0,strlen($emp)-1);
+        $qry=$this->sql->select("employee_info_1")->columns($emp_info_array)->where(array("employee_no!=''","work_status"=>'0',"record_status"=>"0"));
+        if($emp!=''){
+            $qry->where(array("employee_idx not in (".$emp.")"));
+        }
+        if($params['search_key']!=''){
+            $qry->where("
+                    (concat(employee_info_1.employee_name_kanji_1,employee_info_1.employee_name_kanji_2) like '%".$params['search_key']."%'
+                    or concat(employee_info_1.employee_name_kana_1,employee_info_1.employee_name_kana_2) like '%".$params['search_key']."%'
+                    )
+                ");
+        }
+
+        $row=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        foreach($row as $r){
+            $ar[]=$r;
+        }
+
+        $aar = [];
+        foreach($ar as $r){
+            $qry=$this->sql->select("commute_holiday")->where(array(
+                "employee_idx"=>$r['employee_idx'],
+                "start_date >='".$r['date']."' and end_date <= '".$r['date']."'"
+
+            ));
+            $ch_holiday = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $holidays = '';
+            switch($ch_holiday['holiday_type']){
+                case '10': $holidays = "1"; break;
+                case '11': $holidays = "0.5"; break;
+                case '12': $holidays = "0.5"; break;
+            }
+            $r['holidays'] = $holidays;
+            if($ch_holiday['reason']!=''){
+                $r['reason'] = $ch_holiday['reason'];
+            }
+            $aar[] = $r;
+        }
+        $ar = $aar;
+
+
+
        // echo "<pre>";print_r($ar);exit;
-        if($params['sort']=='worktime_asc'){
+        if($params['sort']=='depart_asc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'depart_code',SORT_ASC);
+        }else if($params['sort']=='project_asc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'project_name',SORT_ASC);
+        }else if($params['sort']=='project_desc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'project_name',SORT_DESC);
+        }else if($params['sort']=='worktime_asc'){
             $aan=$ar;
             $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_ASC);
         }else if($params['sort']=='worktime_desc'){
             $aan=$ar;
             $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_DESC);
+        }else if($params['sort']=='name_asc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'sortname',SORT_ASC);
+        }else if($params['sort']=='name_desc'){
+            $aan=$ar;
+            $ar=$this->sortArrayByKey($aan,'sortname',SORT_DESC);
         }
+
         return $ar;
     }
 
