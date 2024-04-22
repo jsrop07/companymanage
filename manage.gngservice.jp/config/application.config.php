@@ -5,6 +5,7 @@ return array(
         'Batch',
         'Resources',
         'Attendance',
+        'AttendanceV2',
         'User',
         'Order',
         'Notice',
