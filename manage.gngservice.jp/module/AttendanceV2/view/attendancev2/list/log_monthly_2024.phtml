@@ -353,6 +353,7 @@ foreach($this->attendancelist as $l){
             <th>休日勤</th>
             <th>休日深残</th>
             <th style='padding-top:4px;padding-bottom:4px;'>勤怠承認</th>
+            <th><input type='checkbox'/></th>
         </tr>
         <?php
         function toviewtime($time){
@@ -463,6 +464,7 @@ foreach($this->attendancelist as $l){
 						case "re_registered": echo "<span style='color:green;'>中間<br/>承認待ち（再登録）</span>"; break;
                         default: echo "未提出";break;
 					}?></td>
+                <td><input type='checkbox'/></td>
 
             </tr>
             <?php $i++; endforeach;
@@ -479,7 +481,8 @@ else:?>
     </table>
 </div>
 
-<div class='text-center'>
+<div class='text-right'>
+    <button class='btn btn-primary' onclick='alert("準備中です。");'>勤務表作成</button>
     <?php
 	?>
 </div>
