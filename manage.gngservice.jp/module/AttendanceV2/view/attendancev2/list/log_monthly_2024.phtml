@@ -7,7 +7,7 @@ $yobi = array("日","月","火","水","木","金","土");
         <li class="breadcrumb-item"><a href="/">ホーム</a></li>
         <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
         <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
-        <li class="breadcrumb-item active"><a href='/attendance/logmonthly_2024'>勤怠一覧（月）</a></li>
+        <li class="breadcrumb-item active"><a href='/attendance/v2/logmonthly_2024'>勤怠一覧（月）</a></li>
     </ol>
 </nav>
 <style type='text/css'>
@@ -23,23 +23,7 @@ $yobi = array("日","月","火","水","木","金","土");
     border-bottom: 1px dotted #aaaaaa;
 }
 </style>
-<!-- style追加
-    作成：丁錫圓
-    作成日：2024/02/06
-    -->
 
-<div style="margin-bottom:40px;">
-<!-- 作成日：2024/02/15(layout_sw) -->
-    <h1 style='float:left;'><img src="/img/ic_menu03_round_bl.svg">勤怠一覧</h1>
-    <!-- ここまで -->
-    <div style='float:right;margin-bottom:5px;'>
-        <input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;'
-            placeholder='名前' onkeydown='check_enter(event);' value='<?php echo $this->search_key?>' />
-        <a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25"
-                title="" /></a>
-    </div>
-    <p class='clearfix'></p>
-</div>
 
 <link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
 <script src="/js/datetimepicker.js"></script>
@@ -47,15 +31,285 @@ $yobi = array("日","月","火","水","木","金","土");
 <input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>' />
 
 
-<div class='' style='position:relative;height:34px;overflow:hidden;'>
+<div class='' style='position:relative;height:34px;overflow:hidden;margin-top:20px;'>
     <div style='position:relative;float:left;margin-top:2px;z-index:5;'>
         <div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-            <a href='/attendance/log_daily_2024' class="btn btn-secondary" onclick='showon();'>日</a>
-            <a href='/attendance/logmonthly_2024' class="btn btn-secondary active" onclick='showon();'>月</a>
+            <a href='/attendance/v2/log_daily_2024' class="btn btn-secondary" onclick='showon();'>日</a>
+            <a href='/attendance/v2/logmonthly_2024' class="btn btn-secondary active" onclick='showon();'>月</a>
         </div>
     </div>
-    <div style='position:relative;float:right;z-index:5;'>
-        並び替え
+
+    <p class='clearfix'></p>
+    <div style='text-align:center;position:relative;top:-33px;left:-70px;z-index:4;font-size:16pt;'>
+        <a href='/attendance/v2/logmonthly_2024?dates=<?php echo date("Y-m",strtotime("1 months ago",strtotime($this->dates." 01:01:01")))?>'
+            onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー" /></a>
+        &nbsp; &nbsp;
+        <?php echo date("Y年n月",strtotime($this->dates."-01"));?>
+        <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt=""
+                width="28" height="28" title="カレンダー" id='datepickerview' /></a>
+        &nbsp; &nbsp;
+        <a <?php
+/*
+		if(date("Ym",strtotime("+1 months",strtotime($this->dates."-01 01:01:01")))>date("Ym",strtotime(date("Y-m-01 01:01:01")))){
+			?>onclick='alert("未来の日付です。")'
+            <?php 
+		}else{
+*/
+			?>href='/attendance/v2/logmonthly_2024?dates=<?php echo date("Y-m",strtotime("+1 months",strtotime($this->dates."-01 01:01:01")))?>' <?php
+//		}
+		?> onclick='showon();'><img src="/icons/chevron-right.svg" alt="" width="28" height="28" title="カレンダー" /></a>
+    </div>
+</div>
+
+
+<?php
+$total_worker=0;
+$is_notwork=0;
+$is_late=0;
+$is_early=0;
+$normal_holidays=0;
+$night_overtime_mins=0;
+$holidays=0;
+$holiday_work=0;
+$is_6hours=0;
+foreach($this->attendancelist as $l){
+
+    $total_worker++;
+    $not_working_day=($l['absence_days']<0)?0:$l['absence_days'];
+
+    if($not_working_day>0){
+        $is_notwork++;
+    }
+    if($l['late_days']>0){
+        $is_late++;
+    }
+    if($l['early_out']>0){
+        $is_early++;
+    }
+    if($l['holidays']>0){
+        $normal_holidays++;
+    }
+    if($l['night_overwork_time_mins']>0){
+        $night_overtime_mins++;
+    }
+    if($l['paid_vac_days']!=''){
+        $holidays++;
+    }
+    if($l['out_legal_overtime_mins']+$l['in_legal_overtime_mins']>60*90){
+        $is_6hours++;
+    }
+    if($l['paid_holiday']!=''){
+        $holidays++;
+    }
+    if($l['legal_holiday_overtime_mins']>0){
+        $holiday_work++;
+    }
+
+}
+
+
+?>
+<style type='text/css'>
+    .top_listed{
+        margin-top:20px;
+        position:relative;
+        width:100%;
+        display:flex;
+    }
+    .listed_box{
+        position:relative;
+        margin-top:2px;
+        z-index:5;
+        padding:0;
+        width:100%;
+        display:block;
+    }
+    .listed_box .case{
+        display:inline-block;
+        width: calc(12.5%);
+        padding:0;
+        margin:0;
+        position:relative;
+    }
+    .listed_box .case .inner{
+        height:50px;
+        padding:0;
+        margin:10px;
+        margin-top:0;
+        padding-left:10px;
+        padding-right:10px;
+        position:relative;
+        background-color:white;
+        border:1px solid #aaaaaa;
+        border-radius:10px;
+        cursor:pointer;
+    }
+    .listed_box .case .inner:hover{
+        background-color:#efefef;
+    }
+
+    .listed_box .case-first{
+        margin-left:0;
+    }
+    .listed_box .case-last{
+        background-color: red;
+    }
+
+    .listed_box .case .inner p{
+        display:inline-block;
+        position:absolute;
+        bottom:5px;
+        padding:0;
+        margin:0;
+    }
+    .listed_box .case .inner div{
+        display:inline-block;
+        position:absolute;
+        bottom:0px;
+        right:10px;
+        min-width:60px;
+        text-align:right;
+        background-color:transparent;
+        vertical-align: bottom;
+        border:0;
+    }
+    .listed_box .case .inner div span{
+        font-size:2em;
+    }
+    .listed_box .big{
+        width:25%;
+    }
+
+</style>
+<div class='top_listed' style='min-width:1282px;'>
+    <div class='listed_box'>
+        <div class='case big'>
+            <div class='inner case-first' style='margin-left:0;' onclick='location_change(" ");' id='ac_all'>
+                <p>就業者</p>
+                <div>
+                    <span><?php echo $total_worker?></span>名
+                </div>
+            </div>
+        </div><div class='case'>
+            <div class='inner' onclick='location_change("is_notwork");' id='ac_notwork'>
+                <p>欠勤</p>
+                <div>
+                    <span><?php echo $is_notwork?></span>件
+                </div>
+            </div>
+        </div><div class='case'>
+            <div class='inner' onclick='location_change("is_late");' id='ac_late'>
+                <p>遅刻</p>
+                <div>
+                    <span><?php echo $is_late?></span>件
+                </div>
+            </div>
+        </div><div class='case'>
+            <div class='inner' onclick='location_change("is_early");' id='ac_early'>
+                <p>早退</p>
+                <div>
+                    <span><?php echo $is_early?></span>件
+                </div>
+            </div>
+        </div><div class='case'>
+            <div class='inner' onclick='location_change("is_in_legal_overtime_mins");' id='ac_in_legal_overtime_mins'>
+                <p>休日勤</p>
+                <div>
+                    <span><?php echo $holiday_work?></span>件
+                </div>
+            </div>
+        </div><div class='case'>
+            <div class='inner' onclick='location_change("is_holidays");' id='ac_holidays'>
+                <p>有給申請</p>
+                <div>
+                    <span><?php echo $holidays?></span>名
+                </div>
+            </div>
+        </div><div class='case'>
+            <div class='inner' style='margin-right:0;' onclick='location_change("is_normal_holidays");' id='ac_normal_holidays'>
+                <p>その他休</p>
+                <div>
+                    <span><?php echo $normal_holidays?></span>名
+                </div>
+            </div>
+        </div><div class='case big'>
+            <div class='inner case-first' style='margin-left:0;'>
+                <p>要出勤日数</p>
+                <div>
+                    <span><?php echo $this->attendancelist[0]['required_work_days']?></span>日
+                </div>
+            </div>
+        </div><div class='case big'>
+            <div class='inner case-first' >
+                <p>所定労働時間</p>
+                <div>
+                    <span style='font-size:1.7em;'><?php echo ($this->attendancelist[0]['required_work_days']*8)?>h ~ <?php echo ($this->attendancelist[0]['required_work_days']*8)+20?>h</span>
+                </div>
+            </div>
+        </div><div class='case big' style='float:right;'>
+            <div class='inner case-first' style='margin-right:0;' onclick='location_change("is_6hours");' id='ac_6hours'>
+                <p>時間外労働 90時間超え</p>
+                <div>
+                    <span><?php echo $is_6hours?></span>名
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script type='text/javascript'>
+    var nowen = ' ';
+    function location_change(str){
+        var trs = document.getElementById("workstatus_listed").getElementsByTagName("tr");
+        for(var i=0; i<trs.length;i++){
+            if(trs[i].className=='thead'){
+                continue;
+            }
+            trs[i].style.display='none';
+        }
+
+        for(var i=0; i<trs.length;i++){
+            if(trs[i].className=='thead'){
+                continue;
+            }
+            if(trs[i].className.indexOf(str)!=-1){
+                trs[i].style.display='table-row';
+            }
+        }
+
+
+        document.getElementById("ac_all").style.borderColor='#aaaaaa';
+        document.getElementById("ac_notwork").style.borderColor='#aaaaaa';
+        document.getElementById("ac_late").style.borderColor='#aaaaaa';
+        document.getElementById("ac_early").style.borderColor='#aaaaaa';
+        document.getElementById("ac_in_legal_overtime_mins").style.borderColor='#aaaaaa';
+        document.getElementById("ac_normal_holidays").style.borderColor='#aaaaaa';
+
+        document.getElementById("ac_holidays").style.borderColor='#aaaaaa';
+        document.getElementById("ac_6hours").style.borderColor='#aaaaaa';
+        if(str == ' '){
+            document.getElementById("ac_all").style.borderColor='#aa0000';
+        }else{
+            document.getElementById((str.replace("is_","ac_"))).style.borderColor='#aa0000';
+        }
+    }
+
+</script>
+
+
+
+<div style="margin-top:20px;margin-bottom:20px;">
+<!-- 作成日：2024/02/15(layout_sw) -->
+
+    <!-- ここまで -->
+    <div style='float:right;margin-bottom:5px;'>
+        <input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;'
+            placeholder='名前' onkeydown='check_enter(event);' value='<?php echo $this->search_key?>' />
+        <a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25"
+                title="" /></a>
+
+        　並び替え
         <select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort'
             onchange='change_sort(this.value);'>
             <option value='depart_asc'>所属</option>
@@ -72,30 +326,9 @@ $yobi = array("日","月","火","水","木","金","土");
     </script>
     <?php endif?>
     <p class='clearfix'></p>
-    <div style='text-align:center;position:relative;top:-33px;left:-70px;z-index:4;font-size:14pt;'>
-        <a href='/attendance/logmonthly_2024?dates=<?php echo date("Y-m",strtotime("1 months ago",strtotime($this->dates." 01:01:01")))?>'
-            onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー" /></a>
-        &nbsp; &nbsp;
-        <?php echo $this->dates;?>
-        <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt=""
-                width="28" height="28" title="カレンダー" id='datepickerview' /></a>
-        &nbsp; &nbsp;
-        <a <?php
-/*
-		if(date("Ym",strtotime("+1 months",strtotime($this->dates."-01 01:01:01")))>date("Ym",strtotime(date("Y-m-01 01:01:01")))){
-			?>onclick='alert("未来の日付です。")'
-            <?php 
-		}else{
-*/
-			?>href='/attendance/logmonthly_2024?dates=<?php echo date("Y-m",strtotime("+1 months",strtotime($this->dates."-01 01:01:01")))?>' <?php
-//		}
-		?> onclick='showon();'><img src="/icons/chevron-right.svg" alt="" width="28" height="28" title="カレンダー" /></a>
-    </div>
 </div>
-
-
 <div class='list' style='margin-top:10px;'>
-    <table class='table '>
+    <table class='table ' id='workstatus_listed'>
         <tr class='thead'>
             <th class='text-center' style='max-width:;'>NO</th>
             <th class='text-center' style='max-width:;'>名前</th>
@@ -160,10 +393,37 @@ $yobi = array("日","月","火","水","木","金","土");
 
 
 				?>
-        <tr<?php if($l['consent_status']=='complete'){echo " style='background-color:#eeeeee;'";}?>>
+        <tr<?php if($l['consent_status']=='complete'){echo " style='background-color:#eeeeee;'";}?> class='<?php 
+                    if($not_working_day>0){
+                        echo "is_notwork ";
+                    }
+                    if($late_day>0){
+                        echo "is_late ";
+                    }
+                    if($early_day>0){
+                        echo "is_early ";
+                    }
+                    if($l['holidays']>0){
+                        echo "is_normal_holidays ";
+                    }
+                    if($night_overtime_mins>0){
+                        echo "is_night_overtime_mins ";
+                    }
+                    if($l['out_legal_overtime_mins']>60*90){
+                        echo "is_6hours ";
+                    }
+
+                    if($l['legal_holiday_overtime_mins']>0){
+                        echo "is_in_legal_overtime_mins ";
+                    }
+
+                    if($paid_holiday>0){
+                        echo "is_holidays ";
+                    }
+                    ?> '>
             <td class='text-center'><?php echo $i?></td>
             <td class='text-center' style='min-width:150px;'><a
-                    href='/attendance/log_member_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $this->dates?>'
+                    href='/attendance/v2/log_member_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $this->dates?>'
                     style='color:black;text-decoration:none;'><?php echo $l['employee_name_kanji_1']?>
                     <?php echo $l['employee_name_kanji_2']?><br />
                     <span style='font-size:12px;'>（<?php echo $l['employee_name_kana_1']?>
@@ -277,20 +537,20 @@ function change_location(val) {
     va = val.split(' ');
     va2 = va[0].split('-');
     showon();
-    location.href = '/attendance/logmonthly_2024?dates=' + va2[0] + '-' + va2[1] +
+    location.href = '/attendance/v2/logmonthly_2024?dates=' + va2[0] + '-' + va2[1] +
         '&sort=<?php echo $this->sort?>&search_key=<?php echo $this->search_key?>';
 }
 
 function change_sort(val) {
     showon();
-    location.href = '/attendance/logmonthly_2024?dates=<?php echo $this->dates?>&sort=' + val +
+    location.href = '/attendance/v2/logmonthly_2024?dates=<?php echo $this->dates?>&sort=' + val +
         '&search_key=<?php echo $this->search_key?>';
 }
 
 function search_start(val) {
     showon();
     location.href =
-        '/attendance/logmonthly_2024?dates=<?php echo $this->dates?>&sort=<?php echo $this->sort?>&search_key=' + val;
+        '/attendance/v2/logmonthly_2024?dates=<?php echo $this->dates?>&sort=<?php echo $this->sort?>&search_key=' + val;
 }
 
 function check_enter(e) {

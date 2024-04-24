@@ -14,15 +14,7 @@ $yobi = array("日","月","火","水","木","金","土");
     作成日：2024/02/06
     --> 
 
-<div style="margin-bottom:40px;">
-<!-- 作成日：2024/02/15(layout_sw) -->
-<!-- ここまで -->
-	<div style='float:right;margin-bottom:5px;'>
-		<input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;' placeholder='名前、プロジェクト' onkeydown='check_enter(event);' value='<?php echo $this->search_key?>'/>
-		<a onclick='search_start($("#search_key").val());'><img src="/iconsearch.svg" alt="" width="25" height="25" title=""/></a>
-	</div>
-	<p class='clearfix'></p>
-</div>
+
 
 <link rel="stylesheet" type="text/css" href="/css/datetimepicker.css"/>
 <script src="/js/datetimepicker.js"></script>
@@ -35,34 +27,19 @@ $yobi = array("日","月","火","水","木","金","土");
 </style>
 
 
-<div class='' style='position:relative;height:34px;overflow:hidden;'>
+<div class='' style='position:relative;height:34px;overflow:hidden;margin-top:20px;'>
     <div style='position:relative;float:left;margin-top:2px;z-index:5;'>
         <div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
             <a href='/attendance/v2/log_daily_2024' class="btn btn-secondary active" onclick='showon();'>日</a>
-            <a href='/attendance/logmonthly_2024' class="btn btn-secondary" onclick='showon();'>月</a>
+            <a href='/attendance/v2/logmonthly_2024' class="btn btn-secondary" onclick='showon();'>月</a>
         </div>
     </div>
-	<div style='position:relative;float:right;z-index:5;'>
-		並び替え
-		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort' onchange='change_sort(this.value);'>
-			<option value='name_asc'>名前（昇順）</option>
-			<option value='name_desc'>名前（降順）</option>
-			<option value='project_asc'>プロジェクト（昇順）</option>
-			<option value='project_desc'>プロジェクト（降順）</option>
-			<option value='worktime_desc'>勤務時間が多い順</option>
-			<option value='worktime_asc'>勤務時間が少ない順</option>
-		</select>
-	</div>
-	<?php if($this->sort!=''):?>
-		<script type='text/javascript'>
-			document.getElementById("page_sort").value='<?php echo $this->sort?>';
-		</script>
-	<?php endif?>
+
 	<p class='clearfix'></p>
-	<div style='text-align:center;position:relative;top:-33px;left:-70px;z-index:4;font-size:14pt;'>
+	<div style='text-align:center;position:relative;top:-33px;left:-70px;z-index:4;font-size:16pt;'>
 		<a href='/attendance/v2/log_daily_2024?dates=<?php echo date("Y-m-d",strtotime($this->dates." 01:01:01")-60*60*24)?>' onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー"/></a>
 		&nbsp; &nbsp;
-		<?php echo $this->dates?>（<?php echo($yobi[date('w', strtotime($this->dates." 01:01:01"))]);?>） <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt="" width="28" height="28" title="カレンダー" id='datepickerview'/></a>
+		<?php echo date("Y年n月j日",strtotime($this->dates))?>（<?php echo($yobi[date('w', strtotime($this->dates." 01:01:01"))]);?>） <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt="" width="28" height="28" title="カレンダー" id='datepickerview'/></a>
 		&nbsp; &nbsp;
 		<a <?php
 			?>href='/attendance/v2/log_daily_2024?dates=<?php echo date("Y-m-d",strtotime($this->dates." 01:01:01")+60*60*24)?>'<?php
@@ -78,6 +55,7 @@ $is_early=0;
 $in_legal_overtime_mins=0;
 $night_overtime_mins=0;
 $holidays=0;
+$is_6hours=0;
 foreach($this->attendancelist as $l){
 	$total_worker++;
 	if($l['start_at']==''){
@@ -89,7 +67,7 @@ foreach($this->attendancelist as $l){
 	if($l['is_early']=='y'){
 		$is_early++;
 	}
-	if($l['out_legal_overtime_mins']+$l['in_legal_overtime_mins']>0){
+	if($l['out_legal_overtime_mins']>0){
 		$in_legal_overtime_mins++;
 	}
 	if($l['night_overtime_mins']>0){
@@ -98,6 +76,10 @@ foreach($this->attendancelist as $l){
 	if($l['holidays']!=''){
 		$holidays++;
 	}
+	if($l['out_legal_overtime_mins']>60*6){
+		$is_6hours++;
+	}
+
 }
 
 
@@ -135,7 +117,12 @@ foreach($this->attendancelist as $l){
 		background-color:white;
 		border:1px solid #aaaaaa;
 		border-radius:10px;
+		cursor:pointer;
 	}
+	.listed_box .case .inner:hover{
+		background-color:#efefef;
+	}
+
 	.listed_box .case-first{
 		margin-left:0;
 	}
@@ -153,8 +140,8 @@ foreach($this->attendancelist as $l){
 	.listed_box .case .inner div{
 		display:inline-block;
 		position:absolute;
-		bottom:-10px;
-		right:0;
+		bottom:0px;
+		right:10px;
 		min-width:60px;
 		text-align:right;
 		background-color:transparent;
@@ -172,59 +159,59 @@ foreach($this->attendancelist as $l){
 <div class='top_listed'>
     <div class='listed_box'>
     	<div class='case big'>
-	    	<div class='inner case-first'>
+	    	<div class='inner case-first' style='margin-left:0;' onclick='location_change(" ");' id='ac_all'>
 	    		<p>就業者</p>
 		    	<div>
 		    		<span><?php echo $total_worker?></span>名
 		    	</div>
 		    </div>
 		</div><div class='case'>
-		    <div class='inner'>
+		    <div class='inner' onclick='location_change("is_notwork");' id='ac_notwork'>
 	    		<p>欠勤</p>
 		    	<div>
 			    	<span><?php echo $is_notwork?></span>件
 		    	</div>
 	    	</div>
 		</div><div class='case'>
-		    <div class='inner'>
+		    <div class='inner' onclick='location_change("is_late");' id='ac_late'>
 	    		<p>遅刻</p>
 		    	<div>
 		    		<span><?php echo $is_late?></span>件
 		    	</div>
 	    	</div>
 		</div><div class='case'>
-		    <div class='inner'>
+		    <div class='inner' onclick='location_change("is_early");' id='ac_early'>
 	    		<p>早退</p>
 		    	<div>
 			    	<span><?php echo $is_early?></span>件
 		    	</div>
 	    	</div>
 		</div><div class='case'>
-		    <div class='inner'>
+		    <div class='inner' onclick='location_change("is_in_legal_overtime_mins");' id='ac_in_legal_overtime_mins'>
 	    		<p>残業</p>
 		    	<div>
 			    	<span><?php echo $in_legal_overtime_mins?></span>件
 		    	</div>
 	    	</div>
 		</div><div class='case'>
-		    <div class='inner'>
+		    <div class='inner' onclick='location_change("is_night_overtime_mins");' id='ac_night_overtime_mins'>
 	    		<p>深夜残業</p>
 		    	<div>
 			    	<span><?php echo $night_overtime_mins?></span>名
 		    	</div>
 	    	</div>
 		</div><div class='case'>
-		    <div class='inner'>
+		    <div class='inner' style='margin-right:0;' onclick='location_change("is_holidays");' id='ac_holidays'>
 	    		<p>有給</p>
 		    	<div>
 			    	<span><?php echo $holidays?></span>名
 		    	</div>
 	    	</div>
-		</div><div class='case big'>
-		    <div class='inner case-first'>
+		</div><div class='case big' style='float:right;'>
+		    <div class='inner case-first' style='margin-right:0;' onclick='location_change("is_6hours");' id='ac_6hours'>
 	    		<p>時間外労働残業６時間超え</p>
 		    	<div>
-			    	<span><?php echo $is_early?></span>名
+			    	<span><?php echo $is_6hours?></span>名
 		    	</div>
 		    </div>
 		</div>
@@ -232,9 +219,69 @@ foreach($this->attendancelist as $l){
 	</div>
 </div>
 
+<script type='text/javascript'>
+	var nowen = ' ';
+	function location_change(str){
+		var trs = document.getElementById("workstatus_listed").getElementsByTagName("tr");
+		for(var i=0; i<trs.length;i++){
+			if(trs[i].className=='thead'){
+				continue;
+			}
+			trs[i].style.display='none';
+		}
+
+		for(var i=0; i<trs.length;i++){
+			if(trs[i].className=='thead'){
+				continue;
+			}
+			if(trs[i].className.indexOf(str)!=-1){
+				trs[i].style.display='table-row';
+			}
+		}
 
 
+		document.getElementById("ac_all").style.borderColor='#aaaaaa';
+		document.getElementById("ac_notwork").style.borderColor='#aaaaaa';
+		document.getElementById("ac_late").style.borderColor='#aaaaaa';
+		document.getElementById("ac_early").style.borderColor='#aaaaaa';
+		document.getElementById("ac_in_legal_overtime_mins").style.borderColor='#aaaaaa';
+		document.getElementById("ac_night_overtime_mins").style.borderColor='#aaaaaa';
+		document.getElementById("ac_holidays").style.borderColor='#aaaaaa';
+		document.getElementById("ac_6hours").style.borderColor='#aaaaaa';
+		if(str == ' '){
+			document.getElementById("ac_all").style.borderColor='#aa0000';
+		}else{
+			document.getElementById((str.replace("is_","ac_"))).style.borderColor='#aa0000';
+		}
+	}
 
+</script>
+<div style="margin-top:20px;margin-bottom:20px;">
+<!-- 作成日：2024/02/15(layout_sw) -->
+<!-- ここまで -->
+	<div style='float:right;margin-bottom:5px;'>
+		<input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;' placeholder='名前、勤務先' onkeydown='check_enter(event);' value='<?php echo $this->search_key?>'/>
+        <a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25"
+                title="" /></a>
+
+
+		　並び替え
+		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort' onchange='change_sort(this.value);'>
+			<option value='name_asc'>名前（昇順）</option>
+			<option value='name_desc'>名前（降順）</option>
+			<option value='project_asc'>勤務先（昇順）</option>
+			<option value='project_desc'>勤務先（降順）</option>
+			<option value='worktime_desc'>勤務時間が多い順</option>
+			<option value='worktime_asc'>勤務時間が少ない順</option>
+		</select>
+	</div>
+	<p class='clearfix'></p>
+</div>
+<?php if($this->sort!=''):?>
+	<script type='text/javascript'>
+		document.getElementById("page_sort").value='<?php echo $this->sort?>';
+	</script>
+<?php endif?>
 
 <div class='list' style='margin-top:24px;'>
         <!-- 修正
@@ -243,9 +290,9 @@ foreach($this->attendancelist as $l){
         修正前： -->
         <!-- text-center->text-left -->
         <!-- 修正後 -->
-    <table class='table ' style="max-width:100%">
+    <table class='table' id='workstatus_listed' style="max-width:100%">
         <tr class='thead'>
-			<th class='text-center' style='max-width:;'>NO</th>
+			<th class='text-center' style='max-width:40px;'>NO</th>
 			<th class='text-center' style='max-width:;'>社員名</th>
 			<th class='text-left' style='max-width:;'>勤務先</th>
 			<th class='text-center' style='max-width:;'>開始</th>
@@ -293,7 +340,31 @@ foreach($this->attendancelist as $l){
 			foreach($this->attendancelist as $l):
 
 				?>
-					<tr>
+					<tr class='<?php 
+					if($l['is_late']==''){
+						echo "is_notwork ";
+					}
+					if($l['is_late']=='y'){
+						echo "is_late ";
+					}
+					if($l['is_early']=='y'){
+						echo "is_early ";
+					}
+					if($l['is_late']==''){
+					}
+					if($l['out_legal_overtime_mins']>0){
+						echo "is_in_legal_overtime_mins ";
+					}
+					if($l['night_overtime_mins']>0){
+						echo "is_night_overtime_mins ";
+					}
+					if($l['out_legal_overtime_mins']>60*6){
+						echo "is_6hours ";
+					}
+					if($l['holidays']!=''){
+						echo "is_holidays ";
+					}
+					?>'>
 						<td class='text-center'><?php echo $i?></td>
 						<td class='text-center'>
 							<a href='/attendance/logmember_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01"))?>' style='text-decoration:none;color:black;'>
@@ -309,7 +380,7 @@ foreach($this->attendancelist as $l){
 
 						<td class='text-center'><?php echo tocalctime($l['work_time_mins'])?></td>
 
-						<td class='text-center'><?php echo tocalctime($l['out_legal_overtime_mins']+$l['in_legal_overtime_mins'])?></td>
+						<td class='text-center'><?php echo tocalctime($l['out_legal_overtime_mins'])?></td>
 
 						<td class='text-center'><?php echo tocalctime($l['night_overtime_mins'])?></td>
 
