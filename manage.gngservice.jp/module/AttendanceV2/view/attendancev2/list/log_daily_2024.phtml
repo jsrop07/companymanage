@@ -230,14 +230,25 @@ foreach($this->attendancelist as $l){
 			trs[i].style.display='none';
 		}
 
-		for(var i=0; i<trs.length;i++){
-			if(trs[i].className=='thead'){
-				continue;
-			}
-			if(trs[i].className.indexOf(str)!=-1){
-				trs[i].style.display='table-row';
-			}
-		}
+        if(str == ' '){
+            for(var i=0; i<trs.length;i++){
+                if(trs[i].className=='thead'){
+                    continue;
+                }
+                trs[i].style.display='table-row';
+            }
+
+        }else{
+            for(var i=0; i<trs.length;i++){
+                if(trs[i].className=='thead'){
+                    continue;
+                }
+                if(trs[i].className.indexOf(str)!=-1){
+                    trs[i].style.display='table-row';
+                }
+            }
+
+        }
 
 
 		document.getElementById("ac_all").style.borderColor='#aaaaaa';
