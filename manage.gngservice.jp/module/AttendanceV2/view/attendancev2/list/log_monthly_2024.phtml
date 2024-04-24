@@ -342,22 +342,17 @@ foreach($this->attendancelist as $l){
 <div class='list' style='margin-top:10px;'>
     <table class='table ' id='workstatus_listed'>
         <tr class='thead'>
-            <th class='text-center' style='max-width:;'>NO</th>
-            <th class='text-center' style='max-width:;'>名前</th>
-            <th>出勤日数<br/>（在宅）</th>
-            <th>欠勤<br/>日数</th>
-            <th>遅刻<br/>日数</th>
-            <th>早退<br/>日数</th>
-            <th>有給<br/>休憩</th>
-            <th>所定労働<br/>時間</th>
-            <th style='padding-top:4px;padding-bottom:4px;'>実質勤務<br/>時間</th>
-            <th style='padding-top:4px;padding-bottom:4px;'>有給<br/>休暇分</th>
-            <th>法定外<br/>残業時間</th>
-            <th>深夜<br/>残業時間</th>
-            <th>法定外休日<br/>労働時間</th>
-            <th>休日<br/>労働時間</th>
-            <th>休日深夜<br/>残業時間</th>
-            <th style='padding-top:4px;padding-bottom:4px;'>報告状況</th>
+            <th class='text-center' style='max-width:;'>No</th>
+            <th class='text-center' style='max-width:;'>社員名</th>
+            <th>出勤日数</th>
+            <th>その他の状況</th>
+            <th style='padding-top:4px;padding-bottom:4px;'>実稼働時間</th>
+            <th style='padding-top:4px;padding-bottom:4px;'>有給分</th>
+            <th>残業</th>
+            <th>深夜残業</th>
+            <th>休日勤</th>
+            <th>休日深残</th>
+            <th style='padding-top:4px;padding-bottom:4px;'>勤怠承認</th>
         </tr>
         <?php
         function toviewtime($time){
@@ -382,7 +377,6 @@ foreach($this->attendancelist as $l){
          if(sizeof($this->attendancelist)>0):
 			$i=1;
 			foreach($this->attendancelist as $l):
-
                 $paid_holiday=$l['paid_vac_days'];
                 $holidays=$l['work_in_holiday_days'];
                 $need_working_day=$l['required_work_days'];
@@ -441,27 +435,27 @@ foreach($this->attendancelist as $l){
                     <span style='font-size:12px;'>（<?php echo $l['employee_name_kana_1']?>
                         <?php echo $l['employee_name_kana_2']?>）</span></a></td>
             <td><?php if($working_day!=''){ echo $working_day?>(<?php echo $telework_day?>)<?php }?></td>
-            <td><?php echo $not_working_day?></td>
-            <td><?php echo $late_day?></td>
-            <td><?php echo $early_day?></td>
-            <td><?php echo $paid_holiday?></td>
 
-            <td><?php if($need_working_day!=0){ echo ($need_working_day*8)?>h ~ <?php echo ($need_working_day*8)+20?>h<?php }?></td>
+            <td class='text-center'>
+                <input type='checkbox' <?php echo (($not_working_day!='0')?"checked":"")?>/>欠勤
+                <input type='checkbox' <?php echo (($late_day!='0')?"checked":"")?>/>遅刻
+                <input type='checkbox' <?php echo (($early_day!='0')?"checked":"")?>/>早退
+            </td>
+
             <td><?php echo tocalctime($work_time_mins)?></td>
             <td><?php echo tocalctime($paid_holiday_mins)?></td>
             <td><?php echo tocalctime($out_legal_overtime_mins)?></td>
             <td><?php echo tocalctime($night_overtime_mins)?></td>
 
-            <td><?php echo tocalctime($holiday_overtime_mins)?></td>
             <td><?php echo tocalctime($legal_holiday_overtime_mins)?></td>
             <td><?php echo tocalctime($holiday_night_overtime_mins)?></td>
 
 
 
             <td class='text-center'style='min-width:80px;'><?php switch($l['consent_status']){
+                        case "complete": echo date("Y.m.d",strtotime($l['consented_date'])); break;
 						case "mid_complete": echo "<span style='color:green;'>最終<br/>承認待ち</span>"; break;
 						case "mid_fail": echo "<span style='color:red;'>中間<br/>承認却下</span>"; break;
-						case "complete": echo "承認完了"; break;
 						case "last_fail": echo "<span style='color:red;'>最終<br/>承認却下</span>"; break;
 						case "cancel": echo "<span style='color:red;'>最終<br/>キャンセル</span>"; break;
 						case "registered": echo "<span style='color:green;'>中間<br/>承認待ち</span>"; break;
