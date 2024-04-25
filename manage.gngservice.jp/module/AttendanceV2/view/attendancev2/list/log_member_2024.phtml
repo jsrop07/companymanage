@@ -7,8 +7,8 @@ $yobi = array("日","月","火","水","木","金","土");
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
     <li class="breadcrumb-item"><a href='/attendance' onclick='showon();'>勤怠管理</a></li>
     <li class="breadcrumb-item"><a href='/attendance'>勤怠管理</a></li>
-    <li class="breadcrumb-item"><a href='/attendance/log_daily' onclick='showon();'>勤怠一覧</a></li>
-    <li class="breadcrumb-item active"><a href='/attendance/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo $this->dates?>' onclick='showon();'><?php echo $this->employeeinfo['data1']['employee_name_kanji_1']." ".$this->employeeinfo['data1']['employee_name_kanji_2']?></a></li>
+    <li class="breadcrumb-item"><a href='/attendance/v2/log_daily' onclick='showon();'>勤怠一覧</a></li>
+    <li class="breadcrumb-item active"><a href='/attendance/v2/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo $this->dates?>' onclick='showon();'><?php echo $this->employeeinfo['data1']['employee_name_kanji_1']." ".$this->employeeinfo['data1']['employee_name_kanji_2']?></a></li>
   </ol>
 </nav>
 <!-- <div style="margin-bottom:40px;">
@@ -42,7 +42,7 @@ $yobi = array("日","月","火","水","木","金","土");
 	</div>
  -->	<p class='clearfix'></p>
 	<div style='text-align:center;position:relative;z-index:4;font-size:14pt;'>
-		<a href='/attendance/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01")-60*60*24*25)?>' onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー"/></a>
+		<a href='/attendance/v2/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01")-60*60*24*25)?>' onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー"/></a>
 		&nbsp; &nbsp;
 		<?php echo substr($this->dates,0,4)."年 ".substr($this->dates,-2,2)."月";?> <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt="" width="28" height="28" title="カレンダー" id='datepickerview'/></a>
 		&nbsp; &nbsp;
@@ -50,7 +50,7 @@ $yobi = array("日","月","火","水","木","金","土");
 		if(strtotime($this->dates." 23:59:59")+60*60*24*31>strtotime(date("Y-m-d"))){
 			?>onclick='alert("未来の日付です。")'<?php 
 		}else{
-			?>href='/attendance/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01")+60*60*24*31)?>'<?php
+			?>href='/attendance/v2/logmember_2024?employee_idx=<?php echo $this->employee_idx?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01")+60*60*24*31)?>'<?php
 		}
 		?> onclick='showon();'><img src="/icons/chevron-right.svg" alt="" width="28" height="28" title="カレンダー"/></a>
 	</div>
@@ -178,24 +178,38 @@ if($this->monthlyresult['consent_status']!='complete'){
 }
 ?>
 
+<div>
+	<div style='display:block;float:left;'>
+		<div style='display:flex;justify-content:center;align-items:center;height:100px;width:150px;overflow:hidden;border:1px solid #aaaaaa;'>
+			<img style='flex-shrink: 1;min-width: 100%;min-height: 100%;object-fit: cover;' src='/member_face/<?php echo $this->employeeinfo['data1']['employee_idx']?>' onerror='this.src="/img/user_profile.png";'/>
+		</div>
+	</div>
+	<div style='float:left;margin-left:30px;margin-top:30px;border-bottom:2px solid #aaaaaa;padding-right:5px;padding-left:5px;'>
+		<div style='float:left;'>
+			<?php echo $this->employeeinfo['depart_name']?>
+			<br/>
+			<?php echo $this->employeeinfo['position_name']?>
+		</div>
+		<div style='float:left;margin-left:20px;font-size:32px;'>
+			<?php echo $this->employeeinfo['data1']['employee_name_kanji_1']."　".$this->employeeinfo['data1']['employee_name_kanji_2']?>
+		</div>
+		<p class='clearfix'></p>
+	</div>
+	<div class='list' style='float:right;margin:0;padding:0;margin-top:30px;'>
+		<table class='table table-bordered' style='padding:0;margin:0;'>
+			<tr>
+				<th style='background-color:#efefef;'>総労働時間</th>
+				<td style='font-size:1.4em;font-weight:bold;'>
+					<?php if($this->monthlyresult['consent_status']=='complete'):?>　<span class='badge badge-success'>報告承認済み</span><?php else:?>　<span class='badge badge-warning'>報告前</span><?php endif?>
+					<?php echo tocalctime($total_paid_mins)?></td>
+			</tr>
+		</table>
+	</div>
+	<p class='clearfix'></p>
+</div>
 
-	<div style='    display: flex;justify-content: center;align-items: center;height:120px;width:150px;overflow:hidden;border:1px solid #aaaaaa;'>
-		<img style='flex-shrink: 1;min-width: 100%;min-height: 100%;object-fit: cover;' src='/member_face/<?php echo $this->employeeinfo['data1']['employee_idx']?>' onerror='this.src="/img/user_profile.png";'/>
-	</div>	
-
-
-<div class='list' style='margin-top:10px;padding:0px;background-color:transparent;'>
+<div class='list' style='margin-top:10px;padding:0px;'>
 	<table class='table table-bordered'>
-		<tr>
-			<th colspan='6' style='text-align:left;margin-top:20px;margin-bottom:10px;font-size:1.3em;'>
-				<?php echo $this->employeeinfo['depart_name']?>
-				&nbsp;&nbsp;&nbsp;&nbsp;
-				<?php echo $this->employeeinfo['data1']['employee_name_kanji_1']." ".$this->employeeinfo['data1']['employee_name_kanji_2']?>
-				<?php if($this->monthlyresult['consent_status']=='complete'):?>　<span class='badge badge-success'>報告承認済み</span><?php else:?>　<span class='badge badge-warning'>報告前</span><?php endif?>
-			</th>
-			<th>総労働時間</th>
-			<td style='font-size:1.4em;font-weight:bold;'><?php echo tocalctime($total_paid_mins)?></td>
-		</tr>
 		<tr style='background-color:#efefef;'>
 			<th>要出勤日数</th>
 			<th colspan='2'>出勤日数（在宅）</th>
@@ -358,6 +372,8 @@ if($this->monthlyresult['consent_status']!='complete'){
 </div>
 
 <div class='text-center'>
+	<button class='btn btn-secondary' onclick='history.go(-1);'>戻る</button>
+
 	<?php
 	?>
 </div>
@@ -419,7 +435,7 @@ $(function(){
  	va=val.split(' ');
  	va2=va[0].split('-');
  	showon();
- 	location.href='/attendance/log_member?employee_idx=<?php echo $this->employee_idx?>&dates='+va2[0]+'-'+va2[1];
+ 	location.href='/attendance/v2/log_member?employee_idx=<?php echo $this->employee_idx?>&dates='+va2[0]+'-'+va2[1];
  }
 </script>
 
