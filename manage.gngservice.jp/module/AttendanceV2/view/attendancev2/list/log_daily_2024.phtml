@@ -295,14 +295,14 @@ foreach($this->attendancelist as $l){
 	</script>
 <?php endif?>
 
-<div class='list' style='margin-top:24px;'>
+<div class='list' style='margin-top:24px;overflow:hidden;'>
         <!-- 修正
         作成：丁錫圓
         作成日：2024/02/15 
         修正前： -->
         <!-- text-center->text-left -->
         <!-- 修正後 -->
-    <table class='table' id='workstatus_listed' style="max-width:100%">
+    <table class='table' id='workstatus_listed' style="width:calc(100% + 36px);margin-left:-18px;margin-right:-18px;">
         <tr class='thead'>
 			<th class='text-center' style='max-width:40px;'>NO</th>
 			<th class='text-left' style='max-width:;'>社員名</th>
@@ -353,7 +353,7 @@ foreach($this->attendancelist as $l){
                 if($now_departs != $l['depart_name']){
                     $now_departs = $l['depart_name'];
                     if($this->sort=='depart_asc'){
-                        ?><tr style='border-left:1px solid #aaaaaa;'><td class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;' colspan='12'><?php echo $l['depart_name']?></td></tr><?php 
+                        ?><tr style='border-left:1px solid #aaaaaa;'><td class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;' colspan='14'><?php echo $l['depart_name']?></td></tr><?php 
                     }
                 }
 
