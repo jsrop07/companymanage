@@ -305,7 +305,7 @@ foreach($this->attendancelist as $l){
     <table class='table' id='workstatus_listed' style="max-width:100%">
         <tr class='thead'>
 			<th class='text-center' style='max-width:40px;'>NO</th>
-			<th class='text-center' style='max-width:;'>社員名</th>
+			<th class='text-left' style='max-width:;'>社員名</th>
 			<th class='text-left' style='max-width:;'>勤務先</th>
 			<th class='text-center' style='max-width:;'>開始</th>
 			<th class='text-center' style='max-width:;'>終了</th>
@@ -378,14 +378,17 @@ foreach($this->attendancelist as $l){
 					}
 					?>'>
 						<td class='text-center'><?php echo $i?></td>
-						<td class='text-center'>
-							<?php echo $l['depart_code']?>
+						<td class='text-left'>
+							<?php if($this->sort=='depart_asc'):?>
+								<span style='color:#222222;font-size:0.8em;'><?php echo $l['depart_name']?></span><br/>
+							<?php endif?>
 							<a href='/attendance/logmember_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01"))?>' style='text-decoration:none;color:black;'>
 								<?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?><br/>
-								<span style='font-size:12px;'>（<?php echo $l['employee_name_kana_1']?> <?php echo $l['employee_name_kana_2']?>）</span>
+								<span style='font-size:12px;font-size:0.7em;'>（<?php echo $l['employee_name_kana_1']?> <?php echo $l['employee_name_kana_2']?>）</span>
 							</a>
 						</td>
-						<td class='text-left'><?php echo $l['project_name']?></td>
+						<td class='text-left'>
+							<?php echo $l['project_name']?></td>
 
 						<td class='text-center'><?php echo toviewtime($l['start_at'])?></td>
 						<td class='text-center'><?php echo toviewtime($l['end_at'])?></td>

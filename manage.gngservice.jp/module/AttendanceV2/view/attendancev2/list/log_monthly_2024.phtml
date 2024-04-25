@@ -343,7 +343,7 @@ foreach($this->attendancelist as $l){
     <table class='table ' id='workstatus_listed'>
         <tr class='thead'>
             <th class='text-center' style='max-width:;'>No</th>
-            <th class='text-center' style='max-width:;'>社員名</th>
+            <th class='text-left' style='max-width:;'>社員名</th>
             <th>出勤日数</th>
             <th>その他の状況</th>
             <th style='padding-top:4px;padding-bottom:4px;'>実稼働時間</th>
@@ -429,11 +429,18 @@ foreach($this->attendancelist as $l){
                     }
                     ?> '>
             <td class='text-center'><?php echo $i?></td>
-            <td class='text-center' style='min-width:150px;'><a
-                    href='/attendance/v2/log_member_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $this->dates?>'
+            <td class='text-left' style='min-width:150px;'>
+                <?php if($this->sort=='depart_asc'):?>
+                    <span style='color:#222222;font-size:0.8em;'><?php echo $l['depart_name']?></span><br/>
+                <?php endif?>
+                <a href='/attendance/v2/log_member_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $this->dates?>'
                     style='color:black;text-decoration:none;'><?php echo $l['employee_name_kanji_1']?>
-                    <?php echo $l['employee_name_kanji_2']?><br />
-                    <span style='font-size:12px;'>（<?php echo $l['employee_name_kana_1']?>
+                    <?php echo $l['employee_name_kanji_2']?>
+                    <?php if($this->sort=='depart_asc'):?>
+                        <span style='color:#222222;font-size:0.8em;'><?php echo $l['position_name']?></span>
+                    <?php endif?>
+                    <br />
+                    <span style='font-size:12px;font-size:0.7em;'>（<?php echo $l['employee_name_kana_1']?>
                         <?php echo $l['employee_name_kana_2']?>）</span></a></td>
             <td><?php if($working_day!=''){ echo $working_day?>(<?php echo $telework_day?>)<?php }?></td>
 
