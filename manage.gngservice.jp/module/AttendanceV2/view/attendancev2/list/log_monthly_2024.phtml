@@ -403,7 +403,6 @@ foreach($this->attendancelist as $l){
                     if($this->sort=='depart_asc'){
                         ?><tr style='border-left:1px solid #aaaaaa;'><td class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;' colspan='12'><?php echo $l['depart_name']?></td></tr><?php 
                     }
-
                 }
 
 
@@ -439,14 +438,15 @@ foreach($this->attendancelist as $l){
             <td class='text-center'><?php echo $i?></td>
             <td class='text-left' style='min-width:150px;'>
                 <a href='/attendance/v2/log_member_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $this->dates?>'
-                    style='color:black;text-decoration:none;'><?php echo $l['employee_name_kanji_1']?>
+                    style='color:black;text-decoration:none;'>
+                    <p style='font-size:12px;font-size:0.7em;margin-top:0px;margin-bottom:0;padding-bottom:0;color:#aaaaaa;'><?php echo $l['employee_name_kana_1']?>
+                        <?php echo $l['employee_name_kana_2']?></p>
+                    <?php echo $l['employee_name_kanji_1']?>
                     <?php echo $l['employee_name_kanji_2']?>
                     <?php if($this->sort=='depart_asc'):?>
                         <span style='color:#222222;font-size:0.8em;'><?php echo $l['position_name']?></span>
                     <?php endif?>
-                    <br />
-                    <span style='font-size:12px;font-size:0.7em;'>（<?php echo $l['employee_name_kana_1']?>
-                        <?php echo $l['employee_name_kana_2']?>）</span></a></td>
+                </a></td>
             <td><?php if($working_day!=''){ echo $working_day?>(<?php echo $telework_day?>)<?php }?></td>
 
             <td class='text-center'>

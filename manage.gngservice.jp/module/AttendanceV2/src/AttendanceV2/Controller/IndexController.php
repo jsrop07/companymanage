@@ -1266,7 +1266,7 @@ delete from commute_holiday where project_no is null;
         $this->loginCheck();
         $config=$this->getServiceLocator()->get('config');
         $tbl=$this->getServiceLocator()->get('ResourcesTable');
-        $atttbl=$this->getServiceLocator()->get('AttendanceTable');
+        $atttbl=$this->getServiceLocator()->get('AttendanceTable2');
 
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();
@@ -1287,7 +1287,7 @@ delete from commute_holiday where project_no is null;
 //        exit;
 
         $this->layout()->setVariables(array('config'=>$config));
-        $vm->setTemplate("attendance/list/log_member_2024");
+        $vm->setTemplate("attendancev2/list/log_member_2024");
         return $vm;
     }
 

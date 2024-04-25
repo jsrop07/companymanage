@@ -2381,6 +2381,7 @@ BS     BE
                     )
                 ");
         }
+        $qry->join("master_position","employee_info_1.position_code=master_position.position_code",array("position_name"=>"position_name"),"LEFT");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
 
         $ar=[];
@@ -2405,6 +2406,7 @@ BS     BE
                     )
                 ");
         }
+        $qry->join("master_position","employee_info_1.position_code=master_position.position_code",array("position_name"=>"position_name"),"LEFT");
 
         $row=$this->sql->prepareStatementForSqlObject($qry)->execute();
         foreach($row as $r){

@@ -385,9 +385,15 @@ foreach($this->attendancelist as $l){
 					?>'>
 						<td class='text-center'><?php echo $i?></td>
 						<td class='text-left'>
-							<a href='/attendance/logmember_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01"))?>' style='text-decoration:none;color:black;'>
-								<?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?><br/>
-								<span style='font-size:12px;font-size:0.7em;'>（<?php echo $l['employee_name_kana_1']?> <?php echo $l['employee_name_kana_2']?>）</span>
+							<a href='/attendance/v2/logmember_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01"))?>' style='text-decoration:none;color:black;'>
+			                    <p style='font-size:12px;font-size:0.7em;margin-top:0px;margin-bottom:0;padding-bottom:0;color:#aaaaaa;'><?php echo $l['employee_name_kana_1']?>
+			                        <?php echo $l['employee_name_kana_2']?></p>
+
+								<?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?>
+			                    <?php if($this->sort=='depart_asc'):?>
+			                        <span style='color:#222222;font-size:0.8em;'><?php echo $l['position_name']?></span>
+			                    <?php endif?>
+
 							</a>
 						</td>
 						<td class='text-left'>
