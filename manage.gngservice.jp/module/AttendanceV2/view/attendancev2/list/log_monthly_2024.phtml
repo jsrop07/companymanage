@@ -398,6 +398,14 @@ foreach($this->attendancelist as $l){
                 $paid_holiday_mins = $l['paid_holiday_mins'];
                 $total_paid_mins = $l['total_paid_mins'];
 
+                if($now_departs != $l['depart_name']){
+                    $now_departs = $l['depart_name'];
+                    if($this->sort=='depart_asc'){
+                        ?><tr style='border-left:1px solid #aaaaaa;'><td class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;' colspan='12'><?php echo $l['depart_name']?></td></tr><?php 
+                    }
+
+                }
+
 
 				?>
         <tr<?php if($l['consent_status']=='complete'){echo " style='background-color:#eeeeee;'";}?> class='<?php 
@@ -430,9 +438,6 @@ foreach($this->attendancelist as $l){
                     ?> '>
             <td class='text-center'><?php echo $i?></td>
             <td class='text-left' style='min-width:150px;'>
-                <?php if($this->sort=='depart_asc'):?>
-                    <span style='color:#222222;font-size:0.8em;'><?php echo $l['depart_name']?></span><br/>
-                <?php endif?>
                 <a href='/attendance/v2/log_member_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $this->dates?>'
                     style='color:black;text-decoration:none;'><?php echo $l['employee_name_kanji_1']?>
                     <?php echo $l['employee_name_kanji_2']?>

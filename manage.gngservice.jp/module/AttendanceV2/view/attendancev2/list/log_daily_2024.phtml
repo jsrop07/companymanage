@@ -350,6 +350,12 @@ foreach($this->attendancelist as $l){
 		<?php if(sizeof($this->attendancelist)>0):
 			$i=1;
 			foreach($this->attendancelist as $l):
+                if($now_departs != $l['depart_name']){
+                    $now_departs = $l['depart_name'];
+                    if($this->sort=='depart_asc'){
+                        ?><tr style='border-left:1px solid #aaaaaa;'><td class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;' colspan='12'><?php echo $l['depart_name']?></td></tr><?php 
+                    }
+                }
 
 				?>
 					<tr class='<?php 
@@ -379,9 +385,6 @@ foreach($this->attendancelist as $l){
 					?>'>
 						<td class='text-center'><?php echo $i?></td>
 						<td class='text-left'>
-							<?php if($this->sort=='depart_asc'):?>
-								<span style='color:#222222;font-size:0.8em;'><?php echo $l['depart_name']?></span><br/>
-							<?php endif?>
 							<a href='/attendance/logmember_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01"))?>' style='text-decoration:none;color:black;'>
 								<?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?><br/>
 								<span style='font-size:12px;font-size:0.7em;'>（<?php echo $l['employee_name_kana_1']?> <?php echo $l['employee_name_kana_2']?>）</span>
