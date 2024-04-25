@@ -278,6 +278,7 @@ foreach($this->attendancelist as $l){
 
 		　並び替え
 		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort' onchange='change_sort(this.value);'>
+            <option value='depart_asc'>所属</option>
 			<option value='name_asc'>名前（昇順）</option>
 			<option value='name_desc'>名前（降順）</option>
 			<option value='project_asc'>勤務先（昇順）</option>
@@ -378,6 +379,7 @@ foreach($this->attendancelist as $l){
 					?>'>
 						<td class='text-center'><?php echo $i?></td>
 						<td class='text-center'>
+							<?php echo $l['depart_code']?>
 							<a href='/attendance/logmember_2024?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo date("Y-m",strtotime($this->dates." 01:01:01"))?>' style='text-decoration:none;color:black;'>
 								<?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?><br/>
 								<span style='font-size:12px;'>（<?php echo $l['employee_name_kana_1']?> <?php echo $l['employee_name_kana_2']?>）</span>

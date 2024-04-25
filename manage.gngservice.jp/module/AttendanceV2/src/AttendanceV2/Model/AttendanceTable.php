@@ -2361,7 +2361,7 @@ BS     BE
     public function getAttendanceList2024($params){
         $dates=str_replace("-","",$params['dates']);
 
-        $emp_info_array =array("sortname"=>new Expression("concat(employee_name_kanji_1,employee_name_kanji_2)"),"employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2","depart_code"=>"depart_code","employee_idx"=>"employee_idx");
+        $emp_info_array =array("sortname"=>new Expression("concat(employee_name_kanji_1,employee_name_kanji_2)"),"employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2","depart_code"=>"depart_code","position_code"=>"position_code","employee_idx"=>"employee_idx");
 
 
         $qry=$this->sql->select("commute_work_record_2024")->where("date='".$dates."'")->group("commute_work_record_2024.employee_idx");
@@ -2438,7 +2438,7 @@ BS     BE
        // echo "<pre>";print_r($ar);exit;
         if($params['sort']=='depart_asc'){
             $aan=$ar;
-            $ar=$this->sortArrayByKey($aan,'depart_code',SORT_ASC);
+            $ar=$this->sortArrayByKey($aan,'depart_code',SORT_ASC,'position_code',SORT_ASC);
         }else if($params['sort']=='project_asc'){
             $aan=$ar;
             $ar=$this->sortArrayByKey($aan,'project_name',SORT_ASC);
@@ -2464,12 +2464,21 @@ BS     BE
 
 
 
-    public function sortArrayByKey( $array, $sortKey, $sortType = SORT_ASC ) {
+    public function sortArrayByKey( $array, $sortKey, $sortType = SORT_ASC, $secondsortKey = null, $secondsortType = null ) {
         $tmpArray = array();
         foreach ( $array as $key => $row ) {
             $tmpArray[$key] = $row[$sortKey];
         }
-        array_multisort( $tmpArray, $sortType, $array );
+        if($secondsortKey == null){
+            array_multisort( $tmpArray, $sortType, $array );
+        }else{
+            $tmpArray2 = array();
+            foreach ( $array as $key => $row ) {
+                $tmpArray2[$key] = $row[$secondsortKey];
+            }
+            array_multisort( $tmpArray, $sortType, $tmpArray2, $secondsortType, $array );
+        }
+
         unset( $tmpArray );
         return $array;
     }
@@ -2619,7 +2628,7 @@ BS     BE
 
     public function getAttendanceListMonthly202404($params){
         $dates=str_replace("-","",$params['dates']);
-        $emp_info_array =array("sortname"=>new Expression("concat(employee_name_kanji_1,employee_name_kanji_2)"),"employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2","depart_code"=>"depart_code","employee_idx"=>"employee_idx");
+        $emp_info_array =array("sortname"=>new Expression("concat(employee_name_kanji_1,employee_name_kanji_2)"),"employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2","depart_code"=>"depart_code","position_code"=>"position_code","employee_idx"=>"employee_idx");
 
         $qry=$this->sql->select("commute_work_record_monthly")->where(array("reg_date"=>$dates,"new_type"=>"y"))->group("commute_work_record_monthly.employee_idx");
         $qry->group("commute_work_record_monthly.employee_idx");
@@ -2735,7 +2744,7 @@ BS     BE
        // echo "<pre>";print_r($ar);exit;
         if($params['sort']=='depart_asc'){
             $aan=$ar;
-            $ar=$this->sortArrayByKey($aan,'depart_code',SORT_ASC);
+            $ar=$this->sortArrayByKey($aan,'depart_code',SORT_ASC,'position_code',SORT_ASC);
         }else if($params['sort']=='worktime_asc'){
             $aan=$ar;
             $ar=$this->sortArrayByKey($aan,'work_time_mins',SORT_ASC);
@@ -2894,7 +2903,20 @@ BS     BE
         }
 
 
-        if($params['sort']=='name_asc'){
+
+        if($params['sort']=='depart_asc'){
+            $aan=[];
+            foreach($ar as $ax){
+                $aan[]=$ax;
+            }
+            $ar=$this->sortArrayByKey($aan,'depart_code',SORT_ASC);
+            $aax=[];
+            foreach($ar as $ax){
+                $aax[]=$ax;
+            }
+            $ar=$aax;
+
+        }else if($params['sort']=='name_asc'){
             $aan=[];
             foreach($ar as $ax){
                 $aan[]=$ax;

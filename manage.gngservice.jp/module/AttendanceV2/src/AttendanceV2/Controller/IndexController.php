@@ -1359,7 +1359,7 @@ delete from commute_holiday where project_no is null;
         }
         $atttbl->getHolidayJsonCalendar();
         $vm->dates=$q['dates'];
-        if($q['sort']==''){$q['sort']='name_asc';}
+        if($q['sort']==''){$q['sort']='depart_asc';}
         $vm->sort=$q['sort'];
         $vm->search_key=str_replace("'",'"',$q['search_key']);
         $vm->attendancelist=$atttbl->getAttendanceList2024($q);
