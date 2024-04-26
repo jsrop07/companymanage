@@ -2365,23 +2365,37 @@ class CommonTable {
             $qry=$this->sql->select("employee_info_app")->where("employee_idx='".$retd['employee_idx']."'");
             $ures=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
             $hol_total=$ures['holidays']+$ures['holidays_prevyear'];
+
+            //작년도 휴가가 1일이라도 남은 경우
             if($ures['holidays_prevyear']-$ures['holidays_prevyear_used']>0){
+                //작년도 남은 휴가가 지금 사용할 휴가만큼 존재할 경우
                 if($retd['amount']<=$ures['holidays_prevyear']-$ures['holidays_prevyear_used']){
-                    $addprevuses=$ures['holidays_prevyear_used']+$retd['amount'];
+
+                    // 남은 휴일을 작년도 사용한 휴가일에 합산
+                    $addprevuses=$ures['holidays_prevyear_used']+intval($retd['amount']);
                     $qry=$this->sql->update("employee_info_app")->set(array("holidays_prevyear_used"=>$addprevuses))->where("employee_idx='".$retd['employee_idx']."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                     $hol_remain=$addprevuses;
                     $execute=true;
+
+                //작년도 남은 휴가가 지금 사용할 휴가보다는 적은 경우.
                 }else{
-                    $addnowuses=$retd['amount']-$ures['holidays_prevyear']-$ures['holidays_prevyear_used'];
+                    $addnowuses=$retd['amount']-($ures['holidays_prevyear']-$ures['holidays_prevyear_used']);
+
+                    //작년도 사용한 휴가에는 max치를 입력하고,
+                    //금년도 사용한 휴가에는 추가적으로 사용될 휴가일수를 넣어준다.
                     $qry=$this->sql->update("employee_info_app")->set(array("holidays_prevyear_used"=>$ures['holidays_prevyear'],"holidays_used"=>$addnowuses))->where("employee_idx='".$retd['employee_idx']."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                     $hol_remain=$addnowuses+$ures['holidays_prevyear'];
                     $execute=true;
                 }
+            //작년도 휴가가 남지 않은 경우
             }else{
+                //금년도 휴가일수가 금년도 사용한 휴가일수+이번에 사용할 휴가일수보다 큰 경우
                 if($ures['holidays']-($ures['holidays_used']+$retd['amount'])>=0){
+                    //금년도 사용한 휴가일수+이번에 사용할 휴가일수로 계산하고
                     $addnowuses=$ures['holidays_used']+$retd['amount'];
+                    //업데이트 한다.
                     $qry=$this->sql->update("employee_info_app")->set(array("holidays_used"=>$addnowuses))->where("employee_idx='".$retd['employee_idx']."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                     $hol_remain=$addnowuses+$ures['holidays_prevyear'];
