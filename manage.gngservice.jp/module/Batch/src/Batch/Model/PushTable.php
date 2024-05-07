@@ -152,7 +152,7 @@ class PushTable {
 
         /* DEBUG */if($debug==true){ echo "push-getbadge-6<br/>"; }
 
-            $qry=$this->sql->select("consent_info")->where("mid_consent_id='".$cres['employee_idx']."' and pushstatus_mid='y'");
+            $qry=$this->sql->select("consent_info")->where("mid_consent_id='".$cres['employee_idx']."' and consent_status='1' and pushstatus_mid='y'");
             if(sizeof($midc)!=0){
                 $qry->where->notIn('consent_idx',$midc);
             }
@@ -162,7 +162,7 @@ class PushTable {
 
         /* DEBUG */if($debug==true){ echo "push-getbadge-7<br/>"; }
 
-            $qry=$this->sql->select("consent_info")->where("last_consent_id='".$cres['employee_idx']."' and pushstatus_last='y'");
+            $qry=$this->sql->select("consent_info")->where("last_consent_id='".$cres['employee_idx']."' and consent_status='2' and pushstatus_last='y'");
             if(sizeof($lastc)!=0){
                 $qry->where->notIn('consent_idx',$lastc);
             }
