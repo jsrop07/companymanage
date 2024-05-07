@@ -103,6 +103,7 @@ class PushTable {
         return $cres['token'];
     }
 
+
     public function getBadgeNums($company_mail,$debug=false){
         /* DEBUG */if($debug==true){ echo "push-getbadge-1<br/>"; }
         $qry=$this->sql->select("employee_info_1")->where("company_mail='".$company_mail."'");
