@@ -27,7 +27,9 @@ class PushTable {
         $cres=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         foreach($cres as $r){
-            $rr[]=$r;
+            if(!strstr($r['employee_name_kanji_1'],"テスト") && !strstr($r['employee_name_kanji_2'],"テスト") && !strstr($r['company_mail'],"test")){
+                $rr[]=$r;
+            }
         }
         return $rr;
     }

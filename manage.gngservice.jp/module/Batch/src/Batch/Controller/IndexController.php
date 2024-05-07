@@ -32,6 +32,12 @@ class IndexController extends AbstractActionController
     public function gettokentestAction(){
         $push_tbl=$this->getServiceLocator()->get('Batch\Model\PushTable');
         print_r($push_tbl->getBadgeNums("songjeho@gngs.co.jp"));
+        
+    }
+    public function testgetbirthAction(){
+        $push_tbl=$this->getServiceLocator()->get('Batch\Model\PushTable');
+        print_r($push_tbl->getBirthdayList());
+        
     }
 
 
