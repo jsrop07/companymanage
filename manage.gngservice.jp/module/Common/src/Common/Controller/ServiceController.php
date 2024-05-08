@@ -995,9 +995,14 @@ class ServiceController extends AbstractActionController
                 if($res){
                 	if($res['data']['consent_status']=='6'){
 		                $vm->result='0';
+		                $params['token']='';
 		                if($res['mid_consenter']['token']!=''){
 		                	$params['token']=$res['mid_consenter']['token'];
-
+		                }
+		                if($res['mid_consenter']['token']=='' && $res['last_consenter']['token']!=''){
+		                	$params['token']=$res['last_consenter']['token'];
+		                }
+		                if($params['token']!=''){
 							switch($res['data']['consent_type']){
 								case"01":case"11":$title_head="勤怠報告";break;
 								case"02":$title_head="休暇";break;
@@ -1085,8 +1090,14 @@ class ServiceController extends AbstractActionController
 
                 	}else if($res['data']['consent_status']=='1' || $res['data']['consent_status']=='2'){
 		                $vm->result='0';
+		                $params['token']='';
 		                if($res['mid_consenter']['token']!=''){
 		                	$params['token']=$res['mid_consenter']['token'];
+		                }
+		                if($res['mid_consenter']['token']=='' && $res['last_consenter']['token']!=''){
+		                	$params['token']=$res['last_consenter']['token'];
+		                }
+		                if($params['token']!=''){
 
 							switch($res['data']['consent_type']){
 								case"01":case"11":$title_head="勤怠報告";break;
