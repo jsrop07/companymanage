@@ -1093,9 +1093,11 @@ class ServiceController extends AbstractActionController
 		                $params['token']='';
 		                if($res['mid_consenter']['token']!=''){
 		                	$params['token']=$res['mid_consenter']['token'];
+		                	$params['company_mail']=$res['mid_consenter']['company_mail'];
 		                }
 		                if($res['mid_consenter']['token']=='' && $res['last_consenter']['token']!=''){
 		                	$params['token']=$res['last_consenter']['token'];
+		                	$params['company_mail']=$res['last_consenter']['company_mail'];
 		                }
 		                if($params['token']!=''){
 
@@ -1121,7 +1123,6 @@ class ServiceController extends AbstractActionController
 		                	}
 		                	$params['push_type']='consent';
 		                	$params['push_idx']=$res['data']['consent_idx'];
-		                	$params['company_mail']=$res['mid_consenter']['company_mail'];
 		                	$params['push_table']=$pushtbl;
 		                	\Batch\Controller\IndexController::send_gcm_notify($params);
 		                }
