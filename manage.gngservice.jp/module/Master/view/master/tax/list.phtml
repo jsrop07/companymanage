@@ -1,0 +1,180 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/master/tax'>住民税管理</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+.card .card-body dt {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+
+.card .card-body dd {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+</style>
+
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);' />
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>' />
+
+
+<div class='' style='position:relative;height:34px;overflow:hidden;margin-top:20px;'>
+    <div style='text-align:center;position:relative;;z-index:4;font-size:16pt;'>
+        <a href='/master/tax?dates=<?php echo date("Y",strtotime("1 years ago",strtotime($this->dates."-04-01 01:01:01")))?>'
+            onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー" /></a>
+        &nbsp; &nbsp;
+        <?php echo date("Y年",strtotime($this->dates."-04-01"));?>～<?php echo date("Y年",strtotime($this->dates."-04-01")+60*60*24*365);?>
+        <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt=""
+                width="28" height="28" title="カレンダー" id='datepickerview' /></a>
+        &nbsp; &nbsp;
+        <a <?php
+/*
+        if(date("Ym",strtotime("+1 months",strtotime($this->dates."-01 01:01:01")))>date("Ym",strtotime(date("Y-m-01 01:01:01")))){
+            ?>onclick='alert("未来の日付です。")'
+            <?php 
+        }else{
+*/
+            ?>href='/master/tax?dates=<?php echo date("Y",strtotime("+1 years",strtotime($this->dates."-04-01 01:01:01")))?>' <?php
+//      }
+        ?> onclick='showon();'><img src="/icons/chevron-right.svg" alt="" width="28" height="28" title="カレンダー" /></a>
+    </div>
+</div>
+
+
+<style type='text/css'>
+    .list{
+        overflow:hidden;
+    }
+    .list .table{
+        position:relative;
+        left:-20px;
+        right:-20px;
+        width:calc(100% + 40px);
+    }
+
+    .list .table tr th{
+        background-color:#efffff;
+    }
+</style>
+<script type='text/javascript'>
+    function fixMonth(year,month){
+        if(confirm("納付を確定しますか？")){
+            location.href='/master/taxfix?year='+year+'&month='+month;
+        }
+    }
+</script>
+<div class='list' style='margin-top:40px;'>
+    <table class=' table table-bordered '>
+        <tr class='thead'>
+            <th class='text-center' colspan='3' rowspan='5' style=''>社員名・項目</th>
+            <th class='text-center' rowspan='2' style=''>期間</th>
+            <th class='text-center' colspan='9' style=''><?php echo date("Y年",strtotime($this->dates."-04-01"));?></th>
+            <th class='text-center' colspan='9' style=''><?php echo date("Y年",strtotime($this->dates."-04-01")+60*60*24*365);?></th>
+        </tr>
+        <tr>
+            <?php for($i=0;$i<9;$i++):?>
+                <th class='text-center' style=''><?php echo (4+$i)?>月</th>
+            <?php endfor?>
+            <?php for($i=0;$i<3;$i++):?>
+                <th class='text-center' style=''><?php echo (1+$i)?>月</th>
+            <?php endfor?>
+        </tr>
+
+        <tr>
+            <th class='text-center' style='width:60px;'>対象</th>
+            <?php for($i=0;$i<9;$i++):?>
+                <td class='text-center' style=''><?php echo $this->data['yearinfo']['month_'.(4+$i)."_nums"]?></td>
+            <?php endfor?>
+            <?php for($i=0;$i<3;$i++):?>
+                <td class='text-center' style=''><?php echo $this->data['yearinfo']['month_'.(1+$i)."_nums"]?></td>
+            <?php endfor?>
+        </tr>
+
+        <tr>
+            <th class='text-center' style=''>総計</th>
+            <?php for($i=0;$i<9;$i++):?>
+                <td class='text-right' style=''><?php echo number_format($this->data['yearinfo']['month_'.(4+$i)."_amount"])?></td>
+            <?php endfor?>
+            <?php for($i=0;$i<3;$i++):?>
+                <td class='text-right' style=''><?php echo number_format($this->data['yearinfo']['month_'.(1+$i)."_amount"])?></td>
+            <?php endfor?>
+        </tr>
+        <tr>
+            <th class='text-center' style=''>状況</th>
+            <?php for($i=0;$i<9;$i++):?>
+                <td class='text-center' style=''><?php 
+                if($this->data['yearinfo']['month_'.(4+$i)."_check"]==''){
+                    ?><button class='btn btn-block btn-success btn-sm' onclick='fixMonth("<?php echo $this->dates?>","<?php echo (4+$i)?>");return false;'>納付</button><?php
+                }else{
+                    echo date("y.n.j",strtotime($this->data['yearinfo']['month_'.(4+$i)."_check"]));
+                }
+                ?></td>
+            <?php endfor?>
+            <?php for($i=0;$i<3;$i++):?>
+                <td class='text-center' style=''><?php
+                    if($this->data['yearinfo']['month_'.(1+$i)."_check"]==''){
+                        ?><button class='btn btn-block btn-success btn-sm' onclick='fixMonth("<?php echo $this->dates?>","<?php echo (1+$i)?>");return false;'>納付</button><?php
+                    }else{
+                        echo date("y.n.j",strtotime($this->data['yearinfo']['month_'.(1+$i)."_check"]));
+                    }
+                ?></td>
+            <?php endfor?>
+        </tr>
+
+
+        <?php $aii=1; 
+        if(sizeof($this->data['memberinfo'])>0):
+            $i=0;
+            foreach($this->data['memberinfo'] as $l):
+                $i++;?>
+                <tr <?php
+                ?>>
+
+                    <td class='text-center' style='width:50px;'><?php echo $i?></td>
+                    <td class='text-left' colspan='3'><a href='/master/taxedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['tax_year']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
+
+                    <?php for($i=0;$i<9;$i++):?>
+                        <td class='text-center' style=''><?php 
+                        if($l['month_'.(4+$i).""]==''){
+                            ?>-<?php
+                        }else{
+                            echo number_format($l['month_'.(4+$i)]);
+                        }
+                        ?></td>
+                    <?php endfor?>
+                    <?php for($i=0;$i<3;$i++):?>
+                        <td class='text-center' style=''><?php
+                        if($l['month_'.(1+$i).""]==''){
+                            ?>-<?php
+                        }else{
+                            echo number_format($l['month_'.(1+$i)]);
+                        }
+                        ?></td>
+                    <?php endfor?>
+
+
+
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;text-weight:bold;'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+</div>
+<p class='text-right' style='margin-top:15px;'>
+        <a href='#none' onclick='alert("準備中です");return false;' class='btn btn-warning'>新規作成（年度）</a>
+        <a href='/master/taxedit?dates=<?php echo $this->dates?>' class='btn btn-warning'>新規登録（個別）</a>
+    </p> 
+<!-- ここまで -->
+

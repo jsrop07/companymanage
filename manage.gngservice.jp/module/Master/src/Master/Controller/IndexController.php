@@ -14,6 +14,68 @@ class IndexController extends AbstractActionController
 
 
 
+    public function taxAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+
+        if($q['dates']==''){
+            $q['dates']=date("Y");
+        }
+        $vm->dates=$q['dates'];
+
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $vm->data=$tbl->getTaxList($q);
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $vm->employeelist = $restbl->getEmployeeList($param);
+        $vm->settemplate('master/tax/list.phtml');
+        return $vm;
+    }
+    public function taxfixAction(){
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+
+        $res=$tbl->setTaxStatus($q);
+        header('Content-Type: text/html; charset=utf-8');
+        if($res==true){
+            echo "<script type='text/javascript'>alert('処理しました。');location.href='/master/tax?dates=".$q['year']."';</script>";
+        }else {
+            echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');location.href='/master/tax?dates=".$q['year']."';</script>";
+        }
+        exit;
+
+    }
+    public function taxeditAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+
+        $vm->yeardata=$tbl->getTaxList($q);
+
+
+        if($p['employee_idx']!=''){
+            $res=$tbl->setTaxInfo($p);
+            header('Content-Type: text/html; charset=utf-8');
+            if($res==true){
+                echo "<script type='text/javascript'>alert('処理しました。');location.href='/master/tax';</script>";
+            }else {
+                echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');location.href='/master/tax';</script>";
+
+            }
+            exit;
+        }
+        $vm->dates = $this->params()->fromQuery("dates");
+        $vm->data=$tbl->getTaxInfo($q);
+        $vm->employeelist = $restbl->getEmployeeList($param);
+        $vm->settemplate('master/tax/edit.phtml');
+        return $vm;
+    }
+
+
+
 
     public function paymentmanagerAction(){
         $vm=new ViewModel();
