@@ -447,7 +447,7 @@ class IndexController extends AbstractActionController
             }
         }
         $client= new \Google_Client();
-        $client->setAuthConfig($filelocation.'firebasekey.json');
+        $client->setAuthConfig($filelocation.'firebasekey_'.$config['push']['FCM_PROJECT_ID'].'.json');
         $client->addScope('https://www.googleapis.com/auth/firebase.messaging');
         $client->refreshTokenWithAssertion();
         $token = $client->getAccessToken();
