@@ -2245,6 +2245,7 @@ BS     BE
         $aar = [];
         for($i=1;$i<=31;$i++){
             // if(isset($ar[str_replace("-","",$params['dates']."-".substr("0".$i,-2,2))])){
+            if($this->validateDate($params['dates']."-".substr("0".$i,-2,2), 'Y-m-d')){
 
                 $aar[$params['dates']."-".substr("0".$i,-2,2)] = $ar[str_replace("-","",$params['dates']."-".substr("0".$i,-2,2))];
 
@@ -2259,13 +2260,18 @@ BS     BE
                     }
                 }
 
-            // }
+            }
         }
         // print_r($aar);exit;
         // $aar['daily_list']=$ar;
 
         return $aar;
     }
+
+    public function validateDate($date) { 
+        $res = date("Y-m-d",strtotime($date));
+        return $res == $date ? true : false; 
+    } 
 
 
     public function getHolidayHistory($date,$employee_idx){
