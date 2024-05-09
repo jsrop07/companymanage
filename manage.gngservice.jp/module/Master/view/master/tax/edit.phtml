@@ -4,9 +4,9 @@
     <li class="breadcrumb-item">マスタ管理</li>
     <li class="breadcrumb-item active"><a href='/master/tax'>住民税管理</a></li>
     <li class="breadcrumb-item active"><?php if($this->data['employee_idx']!=''):?>
-        <a href='/master/paymentmanageredit?employee_idx=<?php echo $this->data['employee_idx']?>'>「<?php echo $this->data['info']['employee_name_kanji_1']." ".$this->data['info']['employee_name_kanji_2']?>」修正</a>
+        <a href='/master/taxedit?employee_idx=<?php echo $this->data['employee_idx']?>'>「<?php echo $this->data['info']['employee_name_kanji_1']." ".$this->data['info']['employee_name_kanji_2']?>」修正</a>
     <?php else:?>
-        <a href='/master/paymentmanageredit'>登録</a>
+        <a href='/master/taxedit'>登録</a>
     <?php endif?>
     </li>
   </ol>

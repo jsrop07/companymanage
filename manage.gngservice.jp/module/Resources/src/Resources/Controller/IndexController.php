@@ -57,6 +57,92 @@ class IndexController extends AbstractActionController
 	}
 
 
+
+
+
+    public function salarydataAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+
+        if($q['dates']==''){
+            $q['dates']=date("Y");
+        }
+        if($q['month']==''){
+            $q['month']=date("m");
+        }
+        $vm->dates=$q['dates'];
+        $vm->month=$q['month'];
+
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $vm->data=$restbl->getSalaryDataList($q);
+        $vm->employeelist = $restbl->getEmployeeList($param);
+        $vm->settemplate('resources/salarydata/list.phtml');
+        return $vm;
+    }
+    public function salarydatafixAction(){
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+
+        $res=$restbl->setSalaryDataStatus($q);
+        header('Content-Type: text/html; charset=utf-8');
+        if($res==true){
+            echo "<script type='text/javascript'>alert('処理しました。');location.href='/master/tax?dates=".$q['year']."';</script>";
+        }else {
+            echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');location.href='/master/tax?dates=".$q['year']."';</script>";
+        }
+        exit;
+
+    }
+    public function salarydataeditAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+
+        $vm->yeardata=$restbl->getSalaryDataList($q);
+
+
+        if($p['employee_idx']!=''){
+            $res=$tbl->setTaxInfo($p);
+            header('Content-Type: text/html; charset=utf-8');
+            if($res==true){
+                echo "<script type='text/javascript'>alert('処理しました。');location.href='/master/tax';</script>";
+            }else {
+                echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');location.href='/master/tax';</script>";
+
+            }
+            exit;
+        }
+        $vm->dates = $this->params()->fromQuery("dates");
+        $vm->month = $this->params()->fromQuery("month");
+
+        $vm->data=$restbl->getSalaryDataInfo($q);
+        $setdata['employee_idx']=$this->params()->fromQuery("employee_idx");
+
+        if($vm->data['employee_idx']!=''){
+	       	$setdata['employee_idx']=$vm->data['employee_idx'];
+        }
+
+        $setdata['employeeinfo'] = $restbl->getEmployeeInfoSimple($setdata['employee_idx']);
+
+		if($setdata['employeeinfo']['employee_idx']!=''){
+			$setdata['salaryinfo'] = $restbl->getEmployeeSalary($setdata['employeeinfo']['employee_idx']);
+		}
+        $vm->setdata = $setdata;
+
+        $vm->employeelist = $restbl->getEmployeeList($param);
+        $vm->settemplate('resources/salarydata/edit.phtml');
+        return $vm;
+    }
+
+
+
+
+
 	public function rankpreviewpdfAction(){
 		$config=$this->getServiceLocator()->get('config');
 		$this->layout()->setVariables(array('config'=>$config));
