@@ -30,7 +30,7 @@ function toviewtime($time){
     }
 }
 function tocalctime($time){
-    $h = substr("0".(floor($time/60)),-3,3);
+    $h = (floor($time/60));
     if(strlen($h)>2 && substr($h,0,1)=="0"){
         $h=substr($h,-2,2);
     }
@@ -266,14 +266,22 @@ function tocalctime($time){
                             if($this->data['salary_overworktime_mins']!=''){
                                 echo $this->data['salary_overworktime_mins'];
                             }else{
-                                echo tocalctime($this->data['workinfo']['overwork_time_mins']);
+                                if(tocalctime($this->data['workinfo']['overwork_time_mins'])<=(60)){
+                                    echo tocalctime($this->data['workinfo']['overwork_time_mins']);
+                                }else{
+                                    echo "60.0";
+                                }
                             }
                         ?>'/><br/>
                         手当<input type='text' class='form-control cardboxsize2' name='salary_overworktime_amount' value='<?php
                             if($this->data['salary_overworktime_amount']!=''){
                                 echo $this->data['salary_overworktime_amount'];
                             }else{
-                                echo $this->setdata['salaryinfo']['detail']['salary_overworktime_amount'];
+                                if(tocalctime($this->data['workinfo']['overwork_time_mins'])<(60)){
+                                    echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*tocalctime($this->data['workinfo']['overwork_time_mins']))*1.25);
+                                }else{
+                                    echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*(tocalctime(60*60))*1.25));
+                                }
                             }
                         ?>'/>
                     </p>
@@ -285,14 +293,22 @@ function tocalctime($time){
                             if($this->data['salary_60overtime_mins']!=''){
                                 echo $this->data['salary_60overtime_mins'];
                             }else{
-                                echo $this->setdata['salaryinfo']['detail']['salary_60overtime_mins'];
+                                if(tocalctime($this->data['workinfo']['overwork_time_mins'])>60){
+                                    echo tocalctime($this->data['workinfo']['overwork_time_mins']-(60*60));
+                                }else{
+                                    echo 0;
+                                }
                             }
                         ?>'/><br/>
                         手当<input type='text' class='form-control cardboxsize2' name='salary_60overtime_amount' value='<?php
                             if($this->data['salary_60overtime_amount']!=''){
                                 echo $this->data['salary_60overtime_amount'];
                             }else{
-                                echo $this->setdata['salaryinfo']['detail']['salary_60overtime_amount'];
+                                if(tocalctime($this->data['workinfo']['overwork_time_mins'])<=60){
+                                    echo 0;
+                                }else{
+                                    echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*(tocalctime($this->data['workinfo']['overwork_time_mins'])-60))*1.25);
+                                }
                             }
                         ?>'/>
                     </p>
@@ -304,14 +320,14 @@ function tocalctime($time){
                             if($this->data['salary_overnight_mins']!=''){
                                 echo $this->data['salary_overnight_mins'];
                             }else{
-                                echo $this->setdata['salaryinfo']['detail']['salary_overnight_mins'];
+                                echo tocalctime($this->data['workinfo']['night_overwork_time_mins']);
                             }
                         ?>'/><br/>
                         手当<input type='text' class='form-control cardboxsize2' name='salary_overnight_amount' value='<?php
                             if($this->data['salary_overnight_amount']!=''){
                                 echo $this->data['salary_overnight_amount'];
                             }else{
-                                echo $this->setdata['salaryinfo']['detail']['salary_overnight_amount'];
+                                echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*tocalctime($this->data['workinfo']['night_overwork_time_mins']))*1.5);
                             }
                         ?>'/>
                     </p>
@@ -323,14 +339,14 @@ function tocalctime($time){
                             if($this->data['salary_holidaywork_mins']!=''){
                                 echo $this->data['salary_holidaywork_mins'];
                             }else{
-                                echo $this->setdata['salaryinfo']['detail']['salary_holidaywork_mins'];
+                                echo tocalctime($this->data['workinfo']['holiday_overtime_mins']);
                             }
                         ?>'/><br/>
                         手当<input type='text' class='form-control cardboxsize2' name='salary_holidaywork_amount' value='<?php
                             if($this->data['salary_holidaywork_amount']!=''){
                                 echo $this->data['salary_holidaywork_amount'];
                             }else{
-                                echo $this->setdata['salaryinfo']['detail']['salary_holidaywork_amount'];
+                                echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*tocalctime($this->data['workinfo']['holiday_overtime_mins']))*1.35);
                             }
                         ?>'/>
                     </p>
@@ -342,14 +358,25 @@ function tocalctime($time){
                             if($this->data['salary_holidaynightwork_mins']!=''){
                                 echo $this->data['salary_holidaynightwork_mins'];
                             }else{
-                                echo $this->setdata['salaryinfo']['detail']['salary_holidaynightwork_mins'];
+                                echo $this->data['workinfo']['night_overwork_time_in_holiday_mins'];
+                                echo tocalctime($this->data['workinfo']['night_overwork_time_in_holiday_mins']);
                             }
                         ?>'/><br/>
                         手当<input type='text' class='form-control cardboxsize2' name='salary_holidaynightwork_amount' value='<?php
                             if($this->data['salary_holidaynightwork_amount']!=''){
                                 echo $this->data['salary_holidaynightwork_amount'];
                             }else{
-                                echo $this->setdata['salaryinfo']['detail']['salary_holidaynightwork_amount'];
+                                echo @ceil(
+                                            (
+                                                $this->setdata['salaryinfo']['detail']['salary_timebase']
+                                                *
+                                                tocalctime(
+                                                    $this->data['workinfo']['night_overwork_time_in_holiday_mins']
+                                                )
+                                            )
+                                            *
+                                            1.65
+                                        );
                             }
                         ?>'/>
                     </p>
