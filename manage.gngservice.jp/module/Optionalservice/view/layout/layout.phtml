@@ -126,8 +126,8 @@
         <ul class="navbar-nav mr-auto" style='display:block;'>
           <?php
           $i=0;
-          $menu_id=['/notice','/resources/employee',['/attendance','/vacation'],'/benefits',['/system/consent','/application/job','/application/tax'],'/resources/depart','/resources/project','/master'];
-          $menu_name=['お知らせ管理','人事・考課管理','勤怠管理','交通費・その他経費管理','各種申請管理','所属管理','プロジェクト情報管理','マスタ管理'];
+          $menu_id=['/notice','/resources/employee',['/attendance','/vacation'],'/benefits',['/system/consent','/application/job','/application/tax'],'/resources/salarydata','/resources/depart','/resources/project','/master'];
+          $menu_name=['お知らせ管理','人事・考課管理','勤怠管理','交通費・その他経費管理','各種申請管理','給与データ管理','所属管理','プロジェクト情報管理','マスタ管理'];
 
           foreach($menu_id as $k => $v):?>
             <li class="nav-item<?php 
@@ -222,6 +222,10 @@
 					$main_uri[]="/master";
 					$main_title[] = "マスタ管理";
 				}
+				if($perm->salarydata=='y'){
+					$main_uri[]="/resources/salarydata";
+					$main_title[] = "給与データ管理";
+				}
 
 
 				// $main_uri = [
@@ -270,7 +274,7 @@
 				?>
 				
 				<button class="btn_nav <?php echo $menu_active ? "active" : "" ?>" onclick="location.href='<?php echo is_array($value) ? $value[0] : $value; ?>'">
-					<img src="/img/ic_nav<?= $i + 1 ?>.svg" height="auto" width="14px" style="margin-right: 8px; -webkit-filter: invert(100%);">
+					<img src="/img/ic_nav<?php $z = $i + 1; if($z>8){ $z = 8; } echo $z; ?>.svg" height="auto" width="14px" style="margin-right: 8px; -webkit-filter: invert(100%);">
 					<?= $main_title[$i] ?>
 				</button>
 			<?php endforeach; ?>
@@ -287,7 +291,9 @@
 				[["/resources/depart"]],
 				[["/resources/project"]],
 				[["/master/position"], ["/master/skill"], ["/master/holidays"], ["/master/holidaytype"], ["/master/paymentmanager"], ["/master/tax"]],
-				[["/system/log"], ["/system/pushlog"]]];
+				[["/system/log"], ["/system/pushlog"]],
+				[["/resources/salarydata"]],
+			];
 
 			$sub_title = [["お知らせ一覧", "お知らせ登録"],
 				["社員一覧", "考課管理"],
@@ -297,7 +303,9 @@
 				["所属管理"],
 				["プロジェクト情報管理"],
 				["役職管理", "スキル情報管理", "休日情報管理", "休暇情報管理", "承認者管理", "住民税管理"],
-				["システムログ", "プッシュログ"]];
+				["システムログ", "プッシュログ"],
+				["給与データ管理"],
+			];
 		?>
 		
 		<?php if (count($sub_uri[$active_index]) > 1 ): ?>

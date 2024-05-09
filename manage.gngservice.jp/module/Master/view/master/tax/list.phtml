@@ -101,10 +101,10 @@
         <tr>
             <th class='text-center' style=''>総計</th>
             <?php for($i=0;$i<9;$i++):?>
-                <td class='text-right' style=''><?php echo number_format($this->data['yearinfo']['month_'.(4+$i)."_amount"])?></td>
+                <td class='text-center' style=''><?php echo number_format($this->data['yearinfo']['month_'.(4+$i)."_amount"])?></td>
             <?php endfor?>
             <?php for($i=0;$i<3;$i++):?>
-                <td class='text-right' style=''><?php echo number_format($this->data['yearinfo']['month_'.(1+$i)."_amount"])?></td>
+                <td class='text-center' style=''><?php echo number_format($this->data['yearinfo']['month_'.(1+$i)."_amount"])?></td>
             <?php endfor?>
         </tr>
         <tr>
@@ -132,30 +132,30 @@
 
         <?php $aii=1; 
         if(sizeof($this->data['memberinfo'])>0):
-            $i=0;
+            $abci=0;
             foreach($this->data['memberinfo'] as $l):
-                $i++;?>
+                $abci++;?>
                 <tr <?php
                 ?>>
 
-                    <td class='text-center' style='width:50px;'><?php echo $i?></td>
+                    <td class='text-center' style='width:50px;'><?php echo $abci?></td>
                     <td class='text-left' colspan='3'><a href='/master/taxedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['tax_year']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
 
                     <?php for($i=0;$i<9;$i++):?>
-                        <td class='text-center' style=''><?php 
+                        <?php 
                         if($l['month_'.(4+$i).""]==''){
-                            ?>-<?php
+                            ?><td class='text-center' style=''>-<?php
                         }else{
-                            echo number_format($l['month_'.(4+$i)]);
+                            ?><td class='text-center' style=''><?php echo number_format($l['month_'.(4+$i)]);
                         }
                         ?></td>
                     <?php endfor?>
                     <?php for($i=0;$i<3;$i++):?>
-                        <td class='text-center' style=''><?php
+                        <?php
                         if($l['month_'.(1+$i).""]==''){
-                            ?>-<?php
+                            ?><td class='text-center' style=''>-<?php
                         }else{
-                            echo number_format($l['month_'.(1+$i)]);
+                            ?><td class='text-center' style=''><?php echo number_format($l['month_'.(1+$i)]);
                         }
                         ?></td>
                     <?php endfor?>

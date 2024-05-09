@@ -1284,7 +1284,7 @@ delete from commute_holiday where project_no is null;
         // print_r($vm->employeeinfo);
 
 //        echo "<pre>";print_r($vm->attendancelist);echo "</pre>";
-//        exit;
+       // exit;
 
         $this->layout()->setVariables(array('config'=>$config));
         $vm->setTemplate("attendancev2/list/log_member_2024");
