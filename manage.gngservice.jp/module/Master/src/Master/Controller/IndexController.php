@@ -27,6 +27,8 @@ class IndexController extends AbstractActionController
         $tbl=$this->getServiceLocator()->get('MasterTable');
         $vm->data=$tbl->getTaxList($q);
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $param['allload']='yes';
+        $param['work_status']='0';
         $vm->employeelist = $restbl->getEmployeeList($param);
         $vm->settemplate('master/tax/list.phtml');
         return $vm;
@@ -69,6 +71,8 @@ class IndexController extends AbstractActionController
         }
         $vm->dates = $this->params()->fromQuery("dates");
         $vm->data=$tbl->getTaxInfo($q);
+        $param['allload']='yes';
+        $param['work_status']='0';
         $vm->employeelist = $restbl->getEmployeeList($param);
         $vm->settemplate('master/tax/edit.phtml');
         return $vm;

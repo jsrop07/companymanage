@@ -77,6 +77,8 @@ class IndexController extends AbstractActionController
         $tbl=$this->getServiceLocator()->get('MasterTable');
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
         $vm->data=$restbl->getSalaryDataList($q);
+        $param['allload']='yes';
+        $param['work_status']='0';
         $vm->employeelist = $restbl->getEmployeeList($param);
         $vm->settemplate('resources/salarydata/list.phtml');
         return $vm;
@@ -134,6 +136,8 @@ class IndexController extends AbstractActionController
 		}
         $vm->setdata = $setdata;
 
+        $param['allload']='yes';
+        $param['work_status']='0';
         $vm->employeelist = $restbl->getEmployeeList($param);
         $vm->settemplate('resources/salarydata/edit.phtml');
         return $vm;
