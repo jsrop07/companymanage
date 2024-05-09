@@ -34,7 +34,7 @@ function tocalctime($time){
     if(strlen($h)>2 && substr($h,0,1)=="0"){
         $h=substr($h,-2,2);
     }
-    $m = 10*(($time - ($h*60))/60);
+    $m = ceil(100*(($time - ($h*60))/60));
 
     if($h=='00' && $m=='00'){
         return "";
