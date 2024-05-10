@@ -2681,9 +2681,37 @@ BS     BE
         $ar=[];
         $emp = '';
         foreach($res as $r){
+            $qry = $this->sql->select("master_depart")->where(array("depart_first_code"=>substr($r['depart_code'],0,3),"depart_second_code"=>"000"));
+            $fname = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $dname1 = $fname['depart_name'];
+            $dname2 = '';
+            $dname3 = '';
+            $dname4 = '';
+            if(substr($r['depart_code'],3,3)!='000'){
+                $qry = $this->sql->select("master_depart")->where(array("depart_first_code"=>substr($r['depart_code'],0,3),"depart_second_code"=>substr($r['depart_code'],3,3),"depart_third_code"=>"000"));
+                $fname = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $dname2 = $fname['depart_name'];
+            }
+            if(substr($r['depart_code'],6,3)!='000'){
+                $qry = $this->sql->select("master_depart")->where(array("depart_first_code"=>substr($r['depart_code'],0,3),"depart_second_code"=>substr($r['depart_code'],3,3),"depart_third_code"=>substr($r['depart_code'],6,3),"depart_forth_code"=>"000"));
+                $fname = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $dname3 = $fname['depart_name'];
+            }
+            if(substr($r['depart_code'],-3,3)!='000'){
+                $qry = $this->sql->select("master_depart")->where(array("depart_first_code"=>substr($r['depart_code'],0,3),"depart_second_code"=>substr($r['depart_code'],3,3),"depart_third_code"=>substr($r['depart_code'],6,3),"depart_forth_code"=>substr($r['depart_code'],-3,3)));
+                $fname = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $dname4 = $fname['depart_name'];
+            }
+            $r['depart_name']=$dname1." ".$dname2." ".$dname3." ".$dname4;
+            if(str_replace(" ","",$r['depart_name'])==""){
+                $r['depart_name'] = '未設定';
+            }
+
             $ar[]=$r;
             $emp.=$r['employee_idx'].",";
         }
+
+
 
         $emp = substr($emp,0,strlen($emp)-1);
         $qry=$this->sql->select("employee_info_1")->columns($emp_info_array)->where(array("employee_no!=''","work_status"=>'0',"record_status"=>"0"));
