@@ -1867,7 +1867,7 @@ class OptionalserviceTable {
 
             /* 월별 근태 테이블 승인 기록 업데이트 */
             if($ores['consent_type']=='01'){
-                $qry=$this->sql->update("commute_work_record_monthly")->set(array("consent_status"=>"complete"))->where("employee_idx='".$res['employee_idx']."' and reg_date='".$ores['inside_column1']."'");
+                $qry=$this->sql->update("commute_work_record_monthly")->set(array("consent_status"=>"complete","consented_date"=>date("Y-m-d H:i:s")))->where("employee_idx='".$res['employee_idx']."' and reg_date='".$ores['inside_column1']."'");
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
             }else if($ores['consent_type']=='05'){
                 $af=explode(":A:A:",$ores['inside_column3']); 
