@@ -267,7 +267,7 @@ function tocalctime($time){
                                 echo $this->data['salary_overworktime_mins'];
                             }else{
                                 if(tocalctime($this->data['workinfo']['overwork_time_mins'])<=(60)){
-                                    echo ceil(tocalctime($this->data['workinfo']['overwork_time_mins']));
+                                    echo ceil(tocalctime($this->data['workinfo']['overwork_time_mins'])*100)/100;
                                 }else{
                                     echo "60.0";
                                 }
@@ -278,7 +278,7 @@ function tocalctime($time){
                                 echo $this->data['salary_overworktime_amount'];
                             }else{
                                 if(tocalctime($this->data['workinfo']['overwork_time_mins'])<(60)){
-                                    echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['overwork_time_mins'])))*1.25);
+                                    echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['overwork_time_mins']))*100)/100*1.25);
                                 }else{
                                     echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*60*1.25));
                                 }
