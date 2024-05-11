@@ -31,53 +31,75 @@ class ResourcesTable {
     }
  
 
+    public function getTransportInfo($q){
+        $qry=$this->sql->select("commute_expense")->where(array(
+            "employee_idx"=>$q['employee_idx'],
+            new Expression("left(use_date,6)='".$q['dates'].$q['month']."'")
+        ));
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rr = [];
+        foreach($res as $r){
+            $rr[] = $r;
+        }
+        return $rr;
+    }
+
+    public function getBenefitInfo($q){
+        $qry=$this->sql->select("receipt_data")->where(array(
+            "employee_idx"=>$q['employee_idx'],
+            new Expression("left(wdate,7)='".$q['dates']."-".$q['month']."'")
+        ));
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rr = [];
+        foreach($res as $r){
+            $rr[] = $r;
+        }
+        return $rr;
+    }
+
+
+    public function getTaxInfo($q){
+        $qry=$this->sql->select("master_tax_detail")->where(array(
+            "employee_idx"=>$q['employee_idx'],
+            "tax_year"=>$q['dates'],
+            "end_date"=>"",
+        ));
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        return $res;
+    }
+
 
     public function setSalaryDataStatus($q){
         $qry=$this->sql->update("master_tax")->set(array("month_".$q['month']."_check"=>date("Y-m-d H:i:s")))->where(array("start_year"=>$q['year']));
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
     public function getSalaryDataList($q){
-        $qry=$this->sql->select("master_tax")->where(array("start_year"=>$q['dates']));
-        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        if($res['start_year']==''){
-            $qry=$this->sql->insert("master_tax")->values(array(
-                "start_year"=>$q['dates'],
-                "end_year"=>date("Y",strtotime($q['dates']."-04-01")+60*60*24*365),
-                "month_4_nums"=>0,
-                "month_5_nums"=>0,
-                "month_6_nums"=>0,
-                "month_7_nums"=>0,
-                "month_8_nums"=>0,
-                "month_9_nums"=>0,
-                "month_10_nums"=>0,
-                "month_11_nums"=>0,
-                "month_12_nums"=>0,
-                "month_1_nums"=>0,
-                "month_2_nums"=>0,
-                "month_3_nums"=>0,
-                "month_4_amount"=>0,
-                "month_5_amount"=>0,
-                "month_6_amount"=>0,
-                "month_7_amount"=>0,
-                "month_8_amount"=>0,
-                "month_9_amount"=>0,
-                "month_10_amount"=>0,
-                "month_11_amount"=>0,
-                "month_12_amount"=>0,
-                "month_1_amount"=>0,
-                "month_2_amount"=>0,
-                "month_3_amount"=>0,
-                "wdate"=>date("Y-m-d H:i:s"),
-            ));
-            $this->sql->prepareStatementForSqlObject($qry)->execute();
-            $qry=$this->sql->select("master_tax")->where(array("start_year"=>$q['dates']));
-            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        }
-        $ret['yearinfo'] = $res;
 
+        $qry=$this->sql->select("employee_salarydata_detail")
+            ->where(array(
+                "year"=>$q['dates'],
+                "month"=>$q['month'],
+                "end_date"=>"",
+            ));        
+        $qry->join("employee_info_1","employee_salarydata_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
 
-        $qry=$this->sql->select("master_tax_detail")->where(array("tax_year"=>$q['dates'],"end_date"=>""));
-        $qry->join("employee_info_1","master_tax_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+        $qry->join("commute_work_record_monthly",
+            new Expression(
+                "employee_salarydata_detail.employee_idx=commute_work_record_monthly.employee_idx and commute_work_record_monthly.reg_date=
+                        replace(
+                            replace(
+                                DATE_SUB(
+                                    concat(
+                                        employee_salarydata_detail.year,
+                                        '-',
+                                        employee_salarydata_detail.month,
+                                        '-21'
+                                    ), 
+                                    INTERVAL 1 MONTH
+                                ),'-21','')
+                            ,'-',''
+                        )"),
+            array("consented_date"=>"consented_date"),"LEFT");
 
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $ret['memberinfo'] = $res;
@@ -85,12 +107,23 @@ class ResourcesTable {
         return $ret;
 
     }
-    public function getSalaryDataInfo($q){
+    public function getSalaryDataInfo($qa){
+        $qa['month']=substr("0".$qa['month'],-2,2);
+        $q['dates']=$qa['dates'];
+        $q['month']=substr("0".$qa['month'],-2,2);
+        $q['employee_idx']=$qa['employee_idx'];
+
+        $change1monthpast = date("Ym",strtotime("-1 months",strtotime($q['dates']."-".substr("0".$q['month'],-2,2))."-01"));
+        $q['dates']=substr($change1monthpast,0,4);
+        $q['month']=substr($change1monthpast,4,2);
+
+
         $qry=$this->sql->select("employee_salarydata_detail")
             ->where(array(
                 "employee_salarydata_detail.employee_idx"=>$q['employee_idx'],
-                "year"=>$q['dates'],
-                "month"=>$q['month'],
+                "year"=>$qa['dates'],
+                "month"=>$qa['month'],
+                "end_date"=>"",
             ));
         $qry->join("employee_info_1","employee_salarydata_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
         $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
@@ -111,69 +144,32 @@ class ResourcesTable {
         $qry=$this->sql->select("employee_salarydata_detail")
             ->where(array(
                 "employee_idx"=>$p['employee_idx'],
-                "year"=>$p['dates'],
-                "month"=>$q['month'],
+                "year"=>$p['year'],
+                "month"=>$p['month'],
                 "end_date"=>""
             ));
         $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $data = $p;
         unset($data['actions']);
-
         if($chk['employee_idx']!=''){
             $fdata['end_date']=date("Y-m-d H:i:s");
-            $qry = $this->sql->update("employee_salarydata_detail")->set($fdata)->where(array("employee_idx"=>$p['employee_idx'],"year"=>$p['dates'],
-                "month"=>$q['month'],"end_date"=>""));
+            $qry = $this->sql->update("employee_salarydata_detail")->set($fdata)->where(array("employee_idx"=>$p['employee_idx'],"year"=>$p['year'],
+                "month"=>$p['month'],"end_date"=>""));
             $this->sql->prepareStatementForSqlObject($qry)->execute();
         }
 
         $data['start_date']=date("Y-m-d H:i:s");
         $data['end_date']="";
-        for($i=1;$i<=12;$i++){
-            if($data['month_'.$i]==''){
-                unset($data['month_'.$i]);
-            }
-        }
         $qry = $this->sql->insert("employee_salarydata_detail")->values($data);
-        if($this->sql->prepareStatementForSqlObject($qry)->execute()){
-            $qry=$this->sql->select("employee_salarydata_detail")->where(array("year"=>$p['dates'],
-                "month"=>$q['month'],"end_date"=>""));
-            $row = $this->sql->prepareStatementForSqlObject($qry)->execute();
-            for($i=1;$i<=12;$i++){
-                ${'month_'.$i} = 0;
-            }
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
 
-            $udata = [];
-            $qry=$this->sql->select("master_tax")->where(array("start_year"=>$p['tax_year']));
-            $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-
-            foreach($row as $r){
-                for($i=1;$i<=12;$i++){
-                    ${'month_'.$i} = ${'month_'.$i} + $r['month_'.$i];
-                    if($chk['month_'.$i.'_check']==''){
-                        if($r['gubun']=='1' && $r['month_'.$i]!=''){
-                            $udata['month_'.$i.'_nums']++;
-                        }
-                    }
-                }
-            }
-            for($i=1;$i<=12;$i++){
-                if($chk['month_'.$i.'_check']==''){
-                    $udata['month_'.$i.'_amount'] = ${'month_'.$i};
-                }
-            }
-            $qry=$this->sql->update("master_tax")->set($udata)->where(array("start_year"=>$p['tax_year']));
-            return $this->sql->prepareStatementForSqlObject($qry)->execute();
-
-        }else{
-            return false;
-        }
     }
 
 
 
 
 
-    public function getFakeData(){ //
+    public function getFakeData(){
         $qry=$this->sql->select("project_info")->where("project_no='".$p['project_no']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         return $res;

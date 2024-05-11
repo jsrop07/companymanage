@@ -273,29 +273,95 @@
 					}
 				?>
 				
-				<button class="btn_nav <?php echo $menu_active ? "active" : "" ?>" onclick="location.href='<?php echo is_array($value) ? $value[0] : $value; ?>'">
+				<a class="btn_nav <?php echo $menu_active ? "active" : "" ?>" href='<?php echo is_array($value) ? $value[0] : $value; ?>' style='padding-top:10px;text-decoration: none;'>
 					<img src="/img/ic_nav<?php $z = $i + 1; if($z>8){ $z = 8; } echo $z; ?>.svg" height="auto" width="14px" style="margin-right: 8px; -webkit-filter: invert(100%);">
 					<?= $main_title[$i] ?>
-				</button>
+				</a>
 			<?php endforeach; ?>
 		</nav>
 		
 		<?php
-			$sub_uri = [[["/notice/list", "/notice/view"], ["/notice/register"]],
-				[["/resources/employee"], ["/resources/koka"]],
-				[["/attendance/logdaily_2024","/attendance/logmonthly_2024","/attendance/logyearly_2024","/attendance/logmember_2024"],
-				 ["/attendance/v2/logdaily_2024","/attendance/v2/logmonthly_2024","/attendance/v2/logyearly_2024","/attendance/logmember_2024"],
-				 ["/attendance/log_daily", "/attendance/	", "/attendance/log_yearly", "/attendance/log_member"], ["/vacation"]],
-				[["/benefits/commute"], ["/benefits/others"]],
-				[["/system/consent"], ["/system/passconsent"], ["/application/job"], ["/application/tax"]],
+			$sub_uri = [
+				[
+					[
+						"/notice/list", 
+						"/notice/view"
+					], 
+					[
+						"/notice/register"
+					]
+				],
+
+				[
+					[
+						"/resources/employee"
+					], 
+					[
+						"/resources/koka"
+					]
+				],
+
+				[
+					[
+						"/attendance/logdaily_2024",
+						"/attendance/logmonthly_2024",
+						"/attendance/logyearly_2024",
+						"/attendance/logmember_2024"
+					],
+					[
+						"/attendance/v2/logdaily_2024",
+						"/attendance/v2/logmonthly_2024",
+						"/attendance/v2/logyearly_2024",
+						"/attendance/logmember_2024"
+					],
+					[
+						"/attendance/log_daily", 
+						"/attendance/", 
+						"/attendance/log_yearly", 
+						"/attendance/log_member"
+					], 
+					[
+						"/vacation"
+					]
+				],
+
+				[
+					[
+						"/benefits/commute"
+					], 
+					[
+						"/benefits/others"
+					]
+				],
+
+				[
+					[
+						"/system/consent"
+					], 
+					[
+						"/system/passconsent"
+					], 
+					[
+						"/application/job"
+					], 
+					[
+						"/application/tax"
+					]
+				],
+
 				[["/resources/depart"]],
+
 				[["/resources/project"]],
+
 				[["/master/position"], ["/master/skill"], ["/master/holidays"], ["/master/holidaytype"], ["/master/paymentmanager"], ["/master/tax"]],
-				[["/system/log"], ["/system/pushlog"]],
+
 				[["/resources/salarydata"]],
+				[["/system/log"], ["/system/pushlog"]],
+
 			];
 
-			$sub_title = [["お知らせ一覧", "お知らせ登録"],
+			$sub_title = [
+				["お知らせ一覧", "お知らせ登録"],
 				["社員一覧", "考課管理"],
 				["勤怠管理(202404~)", "勤怠管理β","勤怠管理(~202404)",  "休暇管理"],
 				["交通費", "その他経費管理"],
@@ -303,8 +369,8 @@
 				["所属管理"],
 				["プロジェクト情報管理"],
 				["役職管理", "スキル情報管理", "休日情報管理", "休暇情報管理", "承認者管理", "住民税管理"],
-				["システムログ", "プッシュログ"],
 				["給与データ管理"],
+				["システムログ", "プッシュログ"],
 			];
 		?>
 		

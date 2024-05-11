@@ -70,65 +70,26 @@
         }
     }
 </script>
+<form method='post' action='' id='actform'>
+<input type='hidden' name='year' value='<?php echo $this->dates?>'/>
+<input type='hidden' name='month' value='<?php echo $this->month?>'/>
+
 <div class='list' style='margin-top:40px;'>
-    <table class=' table table-bordered '>
+    <table class=' table table-bordered ' style='margin-bottom:0;'>
         <tr class='thead'>
-            <th class='text-center' colspan='3' rowspan='5' style=''>社員名・項目</th>
-            <th class='text-center' rowspan='2' style=''>期間</th>
-            <th class='text-center' colspan='9' style=''><?php echo date("Y年",strtotime($this->dates."-04-01"));?></th>
-            <th class='text-center' colspan='9' style=''><?php echo date("Y年",strtotime($this->dates."-04-01")+60*60*24*365);?></th>
+            <th class='text-center' style=''>No</th>
+            <th class='text-left' style=''>社員名</th>
+            <th class='text-center' style=''>等級＆ランク</th>
+            <th class='text-center' style=''>支給総額</th>
+            <th class='text-center' style=''>給与額</th>
+            <th class='text-center' style=''>残業手当</th>
+            <th class='text-center' style=''>通勤手当</th>
+            <th class='text-center' style=''>その他の支給</th>
+            <th class='text-center' style=''>住民税</th>
+            <th class='text-center' style=''>控除</th>
+            <th class='text-center' style=''>勤怠承認</th>
+            <th class='text-center' style=''><input type='checkbox' onclick='checkall(this);'></th>
         </tr>
-        <tr>
-            <?php for($i=0;$i<9;$i++):?>
-                <th class='text-center' style=''><?php echo (4+$i)?>月</th>
-            <?php endfor?>
-            <?php for($i=0;$i<3;$i++):?>
-                <th class='text-center' style=''><?php echo (1+$i)?>月</th>
-            <?php endfor?>
-        </tr>
-
-        <tr>
-            <th class='text-center' style='width:60px;'>対象</th>
-            <?php for($i=0;$i<9;$i++):?>
-                <td class='text-center' style=''><?php echo $this->data['yearinfo']['month_'.(4+$i)."_nums"]?></td>
-            <?php endfor?>
-            <?php for($i=0;$i<3;$i++):?>
-                <td class='text-center' style=''><?php echo $this->data['yearinfo']['month_'.(1+$i)."_nums"]?></td>
-            <?php endfor?>
-        </tr>
-
-        <tr>
-            <th class='text-center' style=''>総計</th>
-            <?php for($i=0;$i<9;$i++):?>
-                <td class='text-center' style=''><?php echo number_format($this->data['yearinfo']['month_'.(4+$i)."_amount"])?></td>
-            <?php endfor?>
-            <?php for($i=0;$i<3;$i++):?>
-                <td class='text-center' style=''><?php echo number_format($this->data['yearinfo']['month_'.(1+$i)."_amount"])?></td>
-            <?php endfor?>
-        </tr>
-        <tr>
-            <th class='text-center' style=''>状況</th>
-            <?php for($i=0;$i<9;$i++):?>
-                <td class='text-center' style=''><?php 
-                if($this->data['yearinfo']['month_'.(4+$i)."_check"]==''){
-                    ?><button class='btn btn-block btn-success btn-sm' onclick='fixMonth("<?php echo $this->dates?>","<?php echo (4+$i)?>");return false;'>納付</button><?php
-                }else{
-                    echo date("y.n.j",strtotime($this->data['yearinfo']['month_'.(4+$i)."_check"]));
-                }
-                ?></td>
-            <?php endfor?>
-            <?php for($i=0;$i<3;$i++):?>
-                <td class='text-center' style=''><?php
-                    if($this->data['yearinfo']['month_'.(1+$i)."_check"]==''){
-                        ?><button class='btn btn-block btn-success btn-sm' onclick='fixMonth("<?php echo $this->dates?>","<?php echo (1+$i)?>");return false;'>納付</button><?php
-                    }else{
-                        echo date("y.n.j",strtotime($this->data['yearinfo']['month_'.(1+$i)."_check"]));
-                    }
-                ?></td>
-            <?php endfor?>
-        </tr>
-
-
         <?php $aii=1; 
         if(sizeof($this->data['memberinfo'])>0):
             $abci=0;
@@ -138,27 +99,17 @@
                 ?>>
 
                     <td class='text-center' style='width:50px;'><?php echo $abci?></td>
-                    <td class='text-left' colspan='3'><a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['year']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
-
-                    <?php for($i=0;$i<9;$i++):?>
-                        <?php 
-                        if($l['month_'.(4+$i).""]==''){
-                            ?><td class='text-center' style=''>-<?php
-                        }else{
-                            ?><td class='text-center' style=''><?php echo number_format($l['month_'.(4+$i)]);
-                        }
-                        ?></td>
-                    <?php endfor?>
-                    <?php for($i=0;$i<3;$i++):?>
-                        <?php
-                        if($l['month_'.(1+$i).""]==''){
-                            ?><td class='text-center' style=''>-<?php
-                        }else{
-                            ?><td class='text-center' style=''><?php echo number_format($l['month_'.(1+$i)]);
-                        }
-                        ?></td>
-                    <?php endfor?>
-
+                    <td class='text-left'><a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['year']?>&month=<?php echo $l['month']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
+                    <td class='text-center'><?php echo $l['grade_id']?><?php echo $l['class_id']?>-<?php echo $l['rank_id']?></td>
+                    <td class='text-right'><?php echo number_format($l['total_salary_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_total_default_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_total_overtime_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_expense_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_total_other_benefit_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_tax_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_total_deduction_amount'])?></td>
+                    <td class='text-center'><?php if($l['consented_date']!=''){ echo date("Y.m.d",strtotime($l['consented_date'])); }?></td>
+                    <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']?>'/></td>
 
 
                 </tr>
@@ -171,9 +122,41 @@
         <?php endif; ?>
     </table>
 </div>
+</form>
+<script type='text/javascript'>
+    function checkall(ids){
+        var checks = document.getElementsByName("salary[]");
+        if(ids.checked==true){
+            for(var i=0;i<checks.length;i++){
+                checks[i].checked=true;
+            }
+        }else{
+            for(var i=0;i<checks.length;i++){
+                checks[i].checked=false;
+            }
+        }
+    }
+    function downloaddata(){
+        var checks = document.getElementsByName("salary[]");
+        checkeduser = false;
+        for(var i=0;i<checks.length;i++){
+            if(checks[i].checked==true){
+                checkeduser=true;
+            }
+        }
+        if(checkeduser == false){
+            alert("給与データをダウンロードする社員をチェックしてください。");
+            return false;
+        }
+        document.getElementById("actform").submit();
+
+    }
+</script>
 <p class='text-right' style='margin-top:15px;'>
-        <a href='#none' onclick='alert("準備中です");return false;' class='btn btn-warning'>新規作成（年度）</a>
-        <a href='/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>' class='btn btn-warning'>新規登録（個別）</a>
+        <a href='#none' onclick='alert("準備中です");return false;' class='disabled btn btn-warning'>新規作成（月）</a>
+        <a href='/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>' class='btn btn-warning'>新規作成（個別）</a>
+        <a href='#none' onclick='downloaddata();return false;' class='btn btn-success'>給与データExcelダウンロード</a>
+        <a href='#none' onclick='alert("準備中です");return false;' class='disabled btn btn-success'>給与明細書作成</a>
     </p> 
 <!-- ここまで -->
 

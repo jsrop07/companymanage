@@ -67,9 +67,9 @@ $total_worker=0;
 $is_notwork=0;
 $is_late=0;
 $is_early=0;
-$normal_holidays=0;
+$normal_holidays_print=0;
 $night_overtime_mins=0;
-$holidays=0;
+$holidays_print=0;
 $holiday_work=0;
 $is_6hours=0;
 foreach($this->attendancelist as $l){
@@ -87,13 +87,13 @@ foreach($this->attendancelist as $l){
         $is_early++;
     }
     if($l['holidays']>0){
-        $normal_holidays++;
+        $normal_holidays_print++;
     }
     if($l['night_overwork_time_mins']>0){
         $night_overtime_mins++;
     }
     if($l['paid_vac_days']!=''){
-        $holidays++;
+        $holidays_print++;
     }
     if($l['out_legal_overtime_mins']+$l['in_legal_overtime_mins']>60*90){
         $is_6hours++;
@@ -222,14 +222,14 @@ foreach($this->attendancelist as $l){
             <div class='inner' onclick='location_change("is_holidays");' id='ac_holidays'>
                 <p>有給申請</p>
                 <div>
-                    <span><?php echo $holidays?></span>名
+                    <span><?php echo $holidays_print?></span>名
                 </div>
             </div>
         </div><div class='case'>
             <div class='inner' style='margin-right:0;' onclick='location_change("is_normal_holidays");' id='ac_normal_holidays'>
                 <p>その他休</p>
                 <div>
-                    <span><?php echo $normal_holidays?></span>名
+                    <span><?php echo $normal_holidays_print?></span>名
                 </div>
             </div>
         </div><div class='case big'>
