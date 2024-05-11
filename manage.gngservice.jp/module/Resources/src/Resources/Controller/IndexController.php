@@ -173,7 +173,7 @@ class IndexController extends AbstractActionController
 			$filename = date("YmdHis")."_".$_SESSION['userInfo']['user_email'].".xlsx";
 			$writer->save($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/'.$filename);
 
-			$download_name = $p['month']."月給与データ.xlsx";
+			$download_name = intval($p['month'])."月給与データ.xlsx";
 			$file_size = filesize($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/'.$filename);
 			header("Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 			header("Content-Length: ".$file_size);
