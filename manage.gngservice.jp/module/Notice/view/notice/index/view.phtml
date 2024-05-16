@@ -177,6 +177,23 @@ $(function(){
                 </div>
             </div>
             <div class='form-group row'>
+                <label class='col-sm-3 text-right'>締切日</label>
+                <div class='col-sm-9'>
+                <?php if($this->d['limit_date']!=''){ echo date("Y-m-d",strtotime($this->d['limit_date'])); }else{ echo "<span style='color:#bbbbbb;'>未設定</span>"; }?>
+                </div>
+            </div>
+            <div class='form-group row'>
+                <label class='col-sm-3 text-right'>優先度</label>
+                <div class='col-sm-9'>
+                    <?php 
+                        switch($this->d['priority']){
+                            case "0": echo "基本"; break;
+                            case "1": echo "重要"; break;
+                            case "2": echo "緊急"; break;
+                        };?>
+                </div>
+            </div>
+            <div class='form-group row'>
                 <label class='col-sm-3 text-right'> プッシュ通知有無</label>
                 <div class='col-sm-9'>
                     <?php switch($this->d['push_send']){

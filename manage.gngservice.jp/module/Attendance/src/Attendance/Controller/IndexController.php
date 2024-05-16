@@ -814,6 +814,8 @@ delete from commute_holiday where project_no is null;
                     $item['pub_date']=date("Y-m-d H:i:s",strtotime($r['publish_date']));
                     $item['end_date']=date("Y-m-d H:i:s",strtotime($r['validate_date']));
                     $item['title']=$r['notice_title'];
+                    $item['priority']=$r['priority'];
+                    $item['limit_date']=$r['limit_date'];
                     $item['content']=$r['notice_detail'];
                     $item['del_flag']=$r['record_status'];
                     $item['read_flag']=$r['confirm_status'];

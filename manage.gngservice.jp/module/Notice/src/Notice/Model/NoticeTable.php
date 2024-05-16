@@ -103,6 +103,8 @@ class NoticeTable {
             "validate_date"=>"validate_date",
             "notice_title"=>"notice_title",
             "notice_type"=>"notice_type",
+            "limit_date"=>"limit_date",
+            "priority"=>"priority",
             "read_status"=>new Expression("(select count(*) from notice_connect_info where notice_no=notice_info.notice_no and confirm_status='1')"),
             "read_all"=>new Expression("(select count(*) from notice_connect_info where notice_no=notice_info.notice_no)"),
         ));
@@ -143,6 +145,8 @@ class NoticeTable {
             "publish_type"=>$p['publish_type'],
             "validate_date"=>date("YmdHis",strtotime($p['validate_date'])),
             "push_send"=>$p['push_send'],
+            "limit_date"=>$p['limit_date'],
+            "priority"=>$p['priority'],
             "record_status"=>'0',
             "record_update_date"=>date("YmdHis"),
         );
