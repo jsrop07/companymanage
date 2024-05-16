@@ -41,8 +41,8 @@
             <th class='text-center' style='width:50px;'>NO</th>
             <th class='text-center' style='width:80px;'>発信日</th>
             <th class='text-center' style='width:80px;'>満了日</th>
-            <th class='text-center' style='width:80px;'>優先度</th>
-            <th class='text-center' style='width:100px;'>締切日</th>
+            <th class='text-center' style='width:70px;'>優先度</th>
+            <th class='text-center' style='width:150px;'>締切日</th>
             <!-- 修正前： 
             <th class='text-center' style='max-width:;'>区分</th>
             <th class='text-center' style='max-width:;'>タイトル</th>
@@ -65,10 +65,10 @@
             title='<?php echo $l['notice_title']?>' style='cursor:pointer;'>
             <td class='text-center'><?php echo $pcount?>
             </td>
-            <td class='text-center'style='min-width:150px;'>
+            <td class='text-center' style='min-width:150px;'>
                 <?php if($l['publish_date']!=''){ echo date("Y-m-d H:i",strtotime($l['publish_date'])); }else{ echo "<span style='color:gray;'>未設定</span>"; }?>
             </td>
-            <td class='text-center'style='min-width:150px;'>
+            <td class='text-center' style='min-width:150px;'>
                 <?php if($l['validate_date']!=''){ echo date("Y-m-d H:i",strtotime($l['validate_date'])); }else{ echo "<span style='color:gray;'>未設定</span>"; }?>
             </td>
             <td class='text-center'style=''>
@@ -79,8 +79,8 @@
                         case "2": echo "緊急"; break;
                     };?>
             </td>
-            <td class='text-center'style=''>
-                <?php if($l['limit_date']!=''){ echo date("Y-m-d",strtotime($l['limit_date'])); }else{ echo "<span style='color:#bbbbbb;'>未設定</span>"; }?>
+            <td class='text-center' style='min-width:150px;'>
+                <?php if($l['limit_date']!=''){ echo date("Y-m-d H:i",strtotime($l['limit_date'])); }else{ echo "<span style='color:#bbbbbb;'>未設定</span>"; }?>
             </td>
             <!-- 修正前：
             <td class='text-center'><?php switch($l['notice_type']){
