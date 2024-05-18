@@ -20,6 +20,62 @@ class IndexController extends AbstractActionController
 
 
 
+    public function insurancerateAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $config=\Custom\Session\UserFunc::getConfig();
+
+
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+
+
+        if($q['dates']==''){
+            $q['dates']=date("Y");
+        }
+        $vm->dates=$q['dates'];
+        $remuneration_config=$tbl->getRemunerationConfig($q);
+        $vm->remuneration_config=$remuneration_config;
+
+
+        $vm->data=$tbl->getInsurancerateList($q);
+        $param['allload']='yes';
+        $param['work_status']='0';
+        $vm->employeelist = $restbl->getEmployeeList($param);
+        $vm->settemplate('master/insurancerate/list.phtml');
+        return $vm;
+    }
+    public function insurancerateeditAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+
+        $vm->yeardata=$tbl->getInsurancerateList($q);
+        if($p['employee_idx']!=''){
+            $res=$tbl->setInsurancerateInfo($p);
+            header('Content-Type: text/html; charset=utf-8');
+            if($res==true){
+                echo "<script type='text/javascript'>alert('処理しました。');location.href='/salarymaster/insurancerate';</script>";
+            }else {
+                echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');location.href='/salarymaster/insurancerate';</script>";
+            }
+            exit;
+        }
+        $vm->dates = $this->params()->fromQuery("dates");
+        $vm->data=$tbl->getInsurancerateInfo($q);
+        $param['allload']='yes';
+        $param['work_status']='0';
+        $vm->employeelist = $restbl->getEmployeeList($param);
+        $vm->settemplate('master/insurancerate/edit.phtml');
+        return $vm;
+    }
+
+
+
+
     public function remunerationAction(){
         $vm=new ViewModel();
         $p=$this->params()->fromPost();
@@ -190,7 +246,7 @@ class IndexController extends AbstractActionController
 
 
             $wareki=array("明治"=>"1","大正"=>"3","昭和"=>"5","平成"=>"7","令和"=>"9");
-
+            $savedate=date("YmdHis");
             // echo "<pre>";
             foreach($p['checkedval'] as $emp){
                 $qa['dates']=$q['dates'];
@@ -224,24 +280,71 @@ class IndexController extends AbstractActionController
                 // $ic['C'.($srn+$ri)] = $d['grade_id'].$d['class_id'];
                 // $ic['D'.($srn+$ri)] = $d['rank_id'];
 
-
                 $ri++;
 
+                if($ri==6){
+                    foreach ($ic as $cell => $content) {
+                        $worksheet->getCell($cell)->setValue($content);
+                    }
+                    $writer = new Xlsx($spreadsheet);
+                    $filename = $savedate."_".$_SESSION['userInfo']['user_email']."_".$fileno.".xlsx";
+                    $writer->save($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$filename);
+
+                    for($xi=1;$xi<=5;$xi++){
+                        foreach($rownums[$xi] as $k => $v){
+                            unset($ic[$v]);
+                            $worksheet->getCell($v)->setValue("");
+                        }
+                    }
+
+                    $ri=1;
+                    $fileno++;
+                }
+
             }
-            // print_r($ic);
-            // exit;
             foreach ($ic as $cell => $content) {
                 $worksheet->getCell($cell)->setValue($content);
             }
             $writer = new Xlsx($spreadsheet);
-            $filename = date("YmdHis")."_".$_SESSION['userInfo']['user_email']."_".$fileno.".xlsx";
+            $filename = $savedate."_".$_SESSION['userInfo']['user_email']."_".$fileno.".xlsx";
             $writer->save($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$filename);
-            $download_name = "改定申請書(No.".$fileno.").xlsx";
-            $file_size = filesize($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$filename);
-            header("Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-            header("Content-Length: ".$file_size);
-            header("Content-Disposition: attachment; filename=".$download_name);
-            readfile($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$filename);
+
+            if($fileno==1){
+                $download_name = "【".$savedate."】改定申請書(No.".$fileno.").xlsx";
+                $file_size = filesize($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$filename);
+                header("Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+                header("Content-Length: ".$file_size);
+                header("Content-Disposition: attachment; filename=".$download_name);
+                readfile($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$filename);
+            }else{
+
+                $download_name = "【".$savedate."】改定申請書.zip";
+
+                $zip = new \ZipArchive();
+                if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/')){
+                    mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/');
+                }
+                $zip->open($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$download_name, \ZipArchive::CREATE);
+                $findfile = scandir($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp');
+                // print_r($findfile);
+                foreach($findfile as $f){
+                    if(strstr($f,$savedate."_".$_SESSION['userInfo']['user_email']."_")){
+                        $exp=explode($savedate."_".$_SESSION['userInfo']['user_email']."_",$f);
+                        // echo $f."<br/>";
+                        $zip->addFile($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$f,"【".$savedate."】改定申請書_".$exp[1]);
+                    }
+                }
+                // exit;
+                $zip->close();
+
+                $file_size = filesize($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$download_name);
+                header("Content-Type: application/stream");
+                header("Content-Length: ".$file_size);
+                header("Content-Disposition: attachment; filename=".$download_name);
+                readfile($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$download_name);
+
+
+            }
 
             exit;
 
