@@ -45,59 +45,59 @@ class MasterTable {
 
 
 
-    public function setInsurancerateStatus($q){
-        $qry=$this->sql->update("master_remuneration_detail")->set(array("month_".$q['month']."_check"=>date("Y-m-d H:i:s")))->where(array("start_year"=>$q['year']));
-        return $this->sql->prepareStatementForSqlObject($qry)->execute();
-    }
+
     public function getInsurancerateList($q){
-        $qry=$this->sql->select("master_remuneration_detail")->where(array("(left(apply_startdate,4)='".$q['dates']."' or left(apply_enddate,4)='".$q['dates']."')","end_date"=>""));
-        $qry->join("employee_info_1","master_remuneration_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+        $qry=$this->sql->select("master_insurance_rate")->where(array("location"=>$q['location'],"end_date"=>""))->order("level_1 asc")->order("level_2 asc");
 
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
-        $ret['memberinfo'] = $res;
-
+        $ret['listinfo'] = $res;
         return $ret;
-
     }
     public function getInsurancerateInfo($q){
-        $qry=$this->sql->select("master_remuneration_detail")
+        $qry=$this->sql->select("master_insurance_rate")
             ->where(array(
-                "master_remuneration_detail.employee_idx"=>$q['employee_idx'],
-                "year"=>$q['dates']
+                "location"=>$q['location'],
+                "level_1"=>$q['level_1'],
+                "level_2"=>$q['level_2'],
+                "end_date"=>""
             ));
-        $qry->join("employee_info_1","master_remuneration_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
-        $qry->join("employee_info_2","master_remuneration_detail.employee_idx=employee_info_2.employee_idx",array("birthday"=>"birthday"),"INNER");
         $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         return $chk;
     }
 
     public function setInsurancerateInfo($p){
-        $qry=$this->sql->select("master_remuneration_detail")
+        $qry=$this->sql->select("master_insurance_rate")
             ->where(array(
-                "employee_idx"=>$p['employee_idx'],
-                "year"=>$p['year'],
+                "location"=>$p['location'],
+                "level_1"=>$p['level_1'],
+                "level_2"=>$p['level_2'],
                 "end_date"=>""
             ));
         $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $data = $p;
         unset($data['actions']);
 
-        if($chk['employee_idx']!=''){
+        if($chk['level_1']!=''){
             $fdata['end_date']=date("Y-m-d H:i:s");
-            $qry = $this->sql->update("master_remuneration_detail")->set($fdata)->where(array("employee_idx"=>$p['employee_idx'],"year"=>$p['year'],"end_date"=>""));
+            $qry = $this->sql->update("master_insurance_rate")->set($fdata)->where(array(
+                "location"=>$p['location'],
+                "level_1"=>$p['level_1'],
+                "level_2"=>$p['level_2'],
+                "end_date"=>""
+            ));
             $this->sql->prepareStatementForSqlObject($qry)->execute();
         }
 
         $data['start_date']=date("Y-m-d H:i:s");
         $data['end_date']="";
-        for($i=1;$i<=12;$i++){
-            if($data['month_'.$i]==''){
-                unset($data['month_'.$i]);
-            }
-        }
-        $qry = $this->sql->insert("master_remuneration_detail")->values($data);
+        $qry = $this->sql->insert("master_insurance_rate")->values($data);
         if($this->sql->prepareStatementForSqlObject($qry)->execute()){
-            $qry=$this->sql->select("master_remuneration_detail")->where(array("year"=>$p['year'],"end_date"=>""));
+            $qry=$this->sql->select("master_insurance_rate")->where(array(
+                "location"=>$p['location'],
+                "level_1"=>$p['level_1'],
+                "level_2"=>$p['level_2'],
+                "end_date"=>""
+            ));
             return $this->sql->prepareStatementForSqlObject($qry)->execute();
         }else{
             return false;

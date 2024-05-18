@@ -141,7 +141,6 @@
             format:'Y-m-d',
             step:10,
 
-            value:'<?php echo ($this->d['apply_startdate']=='')?date("Y-m-d H:",time()).(ceil(date("i",time())/10)*10).":00":$this->d['apply_startdate'];?>',
             onShow:function( ct ){
                 this.setOptions({
                 }),
@@ -167,7 +166,6 @@
             format:'Y-m-d',
             step:10,
 
-            value:'<?php echo ($this->d['apply_enddate']=='')?date("Y-m-d H:",time()+60*60*24*365).(ceil(date("i",time()+60*60*24*365)/10)*10).":00":$this->d['apply_enddate'];?>',
             onShow:function( ct ){
                 this.setOptions({
                 }),

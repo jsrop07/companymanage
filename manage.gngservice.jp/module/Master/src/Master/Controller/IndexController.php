@@ -31,10 +31,10 @@ class IndexController extends AbstractActionController
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
 
 
-        if($q['dates']==''){
-            $q['dates']=date("Y");
+        if($q['location']==''){
+            $q['location']="01";
         }
-        $vm->dates=$q['dates'];
+        $vm->location=$q['location'];
         $remuneration_config=$tbl->getRemunerationConfig($q);
         $vm->remuneration_config=$remuneration_config;
 
@@ -54,7 +54,7 @@ class IndexController extends AbstractActionController
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
 
         $vm->yeardata=$tbl->getInsurancerateList($q);
-        if($p['employee_idx']!=''){
+        if($p['level_1']!=''){
             $res=$tbl->setInsurancerateInfo($p);
             header('Content-Type: text/html; charset=utf-8');
             if($res==true){
@@ -64,7 +64,7 @@ class IndexController extends AbstractActionController
             }
             exit;
         }
-        $vm->dates = $this->params()->fromQuery("dates");
+        $vm->location = $this->params()->fromQuery("location");
         $vm->data=$tbl->getInsurancerateInfo($q);
         $param['allload']='yes';
         $param['work_status']='0';

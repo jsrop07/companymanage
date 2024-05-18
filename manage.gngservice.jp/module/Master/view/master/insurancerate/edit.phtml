@@ -2,7 +2,7 @@
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
     <li class="breadcrumb-item">給与マスタ管理</li>
-    <li class="breadcrumb-item active"><a href='/salarymaster/insurancerate'>標準報酬月額管理</a></li>
+    <li class="breadcrumb-item active"><a href='/salarymaster/insurancerate'>保険料率管理</a></li>
     <li class="breadcrumb-item active"><?php if($this->data['employee_idx']!=''):?>
         <a href='/salarymaster/insurancerateedit?employee_idx=<?php echo $this->data['employee_idx']?>&dates=<?php echo $this->dates?>'>「<?php echo $this->data['employee_name_kanji_1']." ".$this->data['employee_name_kanji_2']?>」修正</a>
     <?php else:?>
@@ -11,7 +11,7 @@
     </li>
   </ol>
 </nav>
-<h1><img src="/img/ic_menu09_round_bl.svg">標準報酬月額管理</h1>
+<h1><img src="/img/ic_menu09_round_bl.svg">保険料率管理</h1>
 <style type="text/css">
 	dl.emegra {
 		padding: 16px;
@@ -26,90 +26,65 @@
 
 
 <form method="post" action="" onsubmit="chk_forms(this);return false;">
-    <?php if ($this->data["employee_idx"] != ""): ?>
-        <input type="hidden" name="actions" value="edit"/>
-        <input type='hidden' name='employee_idx' value='<?php echo $this->data['employee_idx']?>'/>
-    <?php endif; ?>
-    <input type='hidden' name='year' value='<?php if($this->data['year']!=''){ echo $this->data['year']; }else{ echo $this->dates; }?>'/>
+    <input type="hidden" name="actions" value="edit"/>
 
 	<div class="list" style="margin: 40px 0;">
 
 		<dl class="emegra">
-            <?php if($this->data['employee_idx']!=''):?>
-                <dt>社員番号</dt>
-                <dd>
-                    <input type='text' style='width:150px;' readonly='readonly' class='form-control' value='<?php echo $this->data['employee_no']?>'/>
-                </dd>
-                <dt>社員名</dt>
-                <dd>
-                    <input type='text' style='width:150px;' readonly='readonly' class='form-control' value='<?php echo $this->data['employee_name_kanji_1']." ".$this->data['employee_name_kanji_2']?>'/>
-                </dd>
-            <?php else:?>
-                <dt>社員選択</dt>
-                <dd>
-                    <select name='employee_idx' class='form-control' style='width:auto;min-width:auto;'>
-                        <?php
-                        foreach($this->employeelist as $e):
-                            ?>
-                                <option value='<?php echo $e['employee_idx']?>' <?php
-                                if($e['employee_idx']==$this->data['employee_idx']):?>selected='selected'<?php endif;
-                            ?>>「<?php echo $e['employee_no']?>」<?php echo $e['depart_first_name']?><?php if(substr($e['depart_code'],3,3)!='000'){ echo "　".$e['depart_second_name'];}?><?php if(substr($e['depart_code'],6,3)!='000'){ echo "　".$e['depart_third_name'];}?><?php  if(substr($e['depart_code'],-3,3)!='000'){ echo "　".$e['depart_forth_name'];}?>　<?php echo $e['employee_name_kanji_1']?> <?php echo $e['employee_name_kanji_2']?> </option>
-                        <?php endforeach?>
-                    </select>
-                </dd>
-            <?php endif?>
-            <dt><span style='font-size:0.9em;'>被保険者整理番号</span></dt>
+            <dt><span style='font-size:0.9em;'>地域</span></dt>
             <dd>
-                <input type='text' class='form-control' size='4' maxlength='4' style='width:auto;' name='insured_number' value='<?php echo $this->data['insured_number']?>'/>
-            </dd>
-            <dt>種別</dt>
-            <dd>
-                <select name='gubun' class='form-control' style='width:auto;min-width:auto;'>
-                    <option value='11' <?php if($this->data['gubun']=='11'){ echo "selected='selected'";}?>>第一種:男性</option>
-                    <option value='12' <?php if($this->data['gubun']=='12'){ echo "selected='selected'";}?>>第二種:女性</option>
-                    <option value='13' <?php if($this->data['gubun']=='13'){ echo "selected='selected'";}?>>第三種:坑内員</option>
-                    <option value='21' <?php if($this->data['gubun']=='21'){ echo "selected='selected'";}?>>特例第一種:男性（基金加入）</option>
-                    <option value='22' <?php if($this->data['gubun']=='22'){ echo "selected='selected'";}?>>特例第二種:女性（基金加入）</option>
-                    <option value='23' <?php if($this->data['gubun']=='23'){ echo "selected='selected'";}?>>特例第三種:坑内員（基金加入）</option>
+                <select name='location' class='form-control' style='width:auto;min-width:auto;'>
+                    <option value='01' <?php if($this->data['location']=='01'){ echo "selected='selected'";}?>>東京</option>
                 </select>
             </dd>
-            <dt>標準報酬改定給</dt>
+            <dt>大分類</dt>
             <dd>
-                <input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='revised_salary' value='<?php echo $this->data['revised_salary']?>'/>円　　<span style='color:gray;'>※3ヶ月間の支給総額の返金額</span>
-            </dd>
-
-            <dt>標準報酬月額</dt>
-            <dd>
-                <div style='width:100%;border-radius:3px;border:1px solid #aaaaaa;'>
-                    <dl class="emegra">
-                        <dt>適用期間</dt>
-                        <dd><input type='text' class='form-control' readonly='readonly' name='apply_startdate' id='apply_startdate' style='width:150px;' value='<?php echo $this->data['apply_startdate']?>'/>　～　<input type='text' class='form-control' readonly='readonly' name='apply_enddate' id='apply_enddate' style='width:150px;' value='<?php echo $this->data['apply_enddate']?>'/></dd>
-                        <dt>健康保険</dt>
-                        <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='health_amount' value='<?php echo $this->data['health_amount']?>'/>円</dd>
-                        <dt>厚生年金</dt>
-                        <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='pension_amount' value='<?php echo $this->data['pension_amount']?>'/>円</dd>
-                    </dl>
-                    <div style='text-align:right;margin-right:10px;margin-bottom:10px;'>
-                        <button class='btn btn-warning' onclick='window.open("/include/remuneration.png");return false;'>保険料額表を見る</button>
-                    </div>
-                </div>
-            </dd>
-
-
-            <dt>改定状況</dt>
-            <dd>
-                <select name='revision_status' class='form-control' style='width:auto;min-width:auto;'>
-                    <option value='1' <?php if($this->data['revision_status']=='1'){ echo "checked='checked'";}?>>改定要</option>
-                    <option value='2' <?php if($this->data['revision_status']=='2'){ echo "checked='checked'";}?>>申請中</option>
-                    <option value='3' <?php if($this->data['revision_status']=='3'){ echo "checked='checked'";}?>>申請不要</option>
-                    <option value='0' <?php if($this->data['revision_status']=='0'){ echo "checked='checked'";}?>>改定完了</option>
+                <select id='level_1' name='level_1' class='form-control' style='width:auto;min-width:auto;' onchange='select_change();'>
+                    <option value='01' <?php if($this->data['level_1']=='01'){ echo "selected='selected'";}?>>健康保険</option>
+                    <option value='02' <?php if($this->data['level_1']=='02'){ echo "selected='selected'";}?>>雇用保険料率</option>
                 </select>
             </dd>
+            <dt>小分類</dt>
+            <dd>
+                <select id='level_2' name='level_2' class='form-control' style='width:auto;min-width:auto;'>
+                    <option value='0101' <?php if($this->data['level_1']=='02'):?> style='display:none;'<?php endif?><?php if($this->data['level_2']=='0101'){ echo "selected='selected'";}?>>一般</option>
+                    <option value='0102' <?php if($this->data['level_1']=='02'):?> style='display:none;'<?php endif?> <?php if($this->data['level_2']=='0102'){ echo "selected='selected'";}?>>介護</option>
+                    <option value='0103' <?php if($this->data['level_1']=='02'):?> style='display:none;'<?php endif?> <?php if($this->data['level_2']=='0103'){ echo "selected='selected'";}?>>合計</option>
+                    <option value='0104' <?php if($this->data['level_1']=='02'):?> style='display:none;'<?php endif?> <?php if($this->data['level_2']=='0104'){ echo "selected='selected'";}?>>子ども・子育て拠出金率</option>
+                    <option value='0201' <?php if($this->data['level_1']=='01'):?> style='display:none;'<?php endif?> <?php if($this->data['level_2']=='0201'){ echo "selected='selected'";}?>>従業員</option>
+                    <option value='0202' <?php if($this->data['level_1']=='01'):?> style='display:none;'<?php endif?> <?php if($this->data['level_2']=='0202'){ echo "selected='selected'";}?>>事業主</option>
+                </select>
+            </dd>
+            <script type='text/javascript'>
+                function select_change(){
+                    lv = document.getElementById("level_1").value;
+                    sel = document.getElementById("level_2").getElementsByTagName("option");
+                    fi = null;
+                    for( var i=0;i<sel.length;i++){
+                        if(sel[i].value.substring(0,2)==lv){
+                            if(fi == null){
+                                fi = sel[i];
+                            }
+                            sel[i].style.display='inline';
+                        }else{
+                            sel[i].style.display='none';
+                        }
+                    }
+                    fi.selected = true;
+                }
+            </script>
+            <dt>料率</dt>
+            <dd>
+                <input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='rate' value='<?php echo $this->data['rate']?>'/>%
+            </dd>
+
+            <dt>適用期間</dt>
+            <dd><input type='text' class='form-control' readonly='readonly' name='apply_startdate' id='apply_startdate' style='width:150px;' value='<?php echo $this->data['apply_startdate']?>'/>　～　<input type='text' class='form-control' readonly='readonly' name='apply_enddate' id='apply_enddate' style='width:150px;' value='<?php echo $this->data['apply_enddate']?>'/></dd>
+
             <dt>備考</dt>
             <dd>
                 <input type='text' class='form-control' id='comment' name='comment' value='<?php echo $this->data['comment']?>'/>
             </dd>
-
 
             <dt>作成日</dt>
             <dd>
@@ -141,7 +116,6 @@
             format:'Y-m-d',
             step:10,
 
-            value:'<?php echo ($this->d['apply_startdate']=='')?date("Y-m-d H:",time()).(ceil(date("i",time())/10)*10).":00":$this->d['apply_startdate'];?>',
             onShow:function( ct ){
                 this.setOptions({
                 }),
@@ -167,7 +141,7 @@
             format:'Y-m-d',
             step:10,
 
-            value:'<?php echo ($this->d['apply_enddate']=='')?date("Y-m-d H:",time()+60*60*24*365).(ceil(date("i",time()+60*60*24*365)/10)*10).":00":$this->d['apply_enddate'];?>',
+
             onShow:function( ct ){
                 this.setOptions({
                 }),
