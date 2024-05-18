@@ -73,7 +73,7 @@ class MasterTable {
                 "master_remuneration_detail.employee_idx"=>$q['employee_idx'],
                 "year"=>$q['dates']
             ));
-        $qry->join("employee_info_1","master_remuneration_detail.employee_idx=employee_info_2.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+        $qry->join("employee_info_1","master_remuneration_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
         $qry->join("employee_info_2","master_remuneration_detail.employee_idx=employee_info_2.employee_idx",array("birthday"=>"birthday"),"INNER");
         $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         return $chk;
