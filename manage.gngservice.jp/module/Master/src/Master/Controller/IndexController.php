@@ -5,6 +5,11 @@ use Zend\Mvc\Controller\AbstractActionController;
 use Zend\View\Model\ViewModel;
 use Master\Model\MasterTable;
 
+
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
+
 class IndexController extends AbstractActionController
 {
 
@@ -12,6 +17,271 @@ class IndexController extends AbstractActionController
 		$this->redirect()->toUrl("/master/position");
     }
 
+
+
+
+    public function remunerationAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $config=\Custom\Session\UserFunc::getConfig();
+
+
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+
+
+        if($q['dates']==''){
+            $q['dates']=date("Y");
+        }
+        $vm->dates=$q['dates'];
+        $remuneration_config=$tbl->getRemunerationConfig($q);
+        $vm->remuneration_config=$remuneration_config;
+
+        if($p['checkedval']){
+
+
+            $template = $_SERVER['DOCUMENT_ROOT'].'/include/remunerationrequest.xlsx';
+
+            $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader('Xlsx');
+            $reader->setIncludeCharts(true);
+            $spreadsheet = $reader->load($template);
+
+
+
+
+            $worksheet = $spreadsheet->getActiveSheet();
+
+            $ic['P6'] = mb_substr($remuneration_config['symbol'],0,1,'UTF-8');
+            $ic['S6'] = mb_substr($remuneration_config['symbol'],1,1,'UTF-8');
+            $ic['Y6'] = mb_substr($remuneration_config['symbol'],-3,1,'UTF-8');
+            $ic['AB6'] = mb_substr($remuneration_config['symbol'],-2,1,'UTF-8');
+            $ic['AE6'] = mb_substr($remuneration_config['symbol'],-1,1,'UTF-8');
+            $ic['M15'] = "105";
+            $ic['T15'] = "0014";
+            $ic['J18'] = "東京部港区芝2-22-15 STKビル1F";
+            $ic['J26'] = "株式会社ジエンジサービス";
+            $ic['J36'] = "宋齊鎬";
+            $ic['M44'] = "03";
+            $ic['V44'] = "6435";
+            $ic['AH44'] = "0349";
+
+
+
+            if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/')){
+                mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/');
+            }
+            if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/')){
+                mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/');
+            }
+
+
+            $path = $_SERVER['DOCUMENT_ROOT'].'/include/remuneration_lt1.png';
+            (new Drawing())
+                ->setPath($path) // 画像のパス
+                ->setCoordinates('B6') // ここで指定したセル番地が画像の一番左上になる
+                ->setOffsetX(5)
+                ->setWidth(100) // 画像の幅を何pxで出力するか
+                ->setHeight(326) // 画像の高さを何pxで出力するか
+                ->setResizeProportional(true) // アスペクト比を維持するならfalse
+                ->setWorksheet($worksheet); // どのExcelシートに画像を出力するか
+            $path = $_SERVER['DOCUMENT_ROOT'].'/include/remuneration_lt2.png';
+            (new Drawing())
+                ->setPath($path) // 画像のパス
+                ->setCoordinates('B50') // ここで指定したセル番地が画像の一番左上になる
+                ->setOffsetX(5)
+                ->setWidth(100) // 画像の幅を何pxで出力するか
+                ->setHeight(130) // 画像の高さを何pxで出力するか
+                ->setResizeProportional(true) // アスペクト比を維持するならfalse
+                ->setWorksheet($worksheet); // どのExcelシートに画像を出力するか
+            $path = $_SERVER['DOCUMENT_ROOT'].'/include/remuneration_lt3.png';
+            (new Drawing())
+                ->setPath($path) // 画像のパス
+                ->setCoordinates('B64') // ここで指定したセル番地が画像の一番左上になる
+                ->setOffsetX(3)
+                ->setWidth(100) // 画像の幅を何pxで出力するか
+                ->setHeight(238) // 画像の高さを何pxで出力するか
+                ->setResizeProportional(true) // アスペクト比を維持するならfalse
+                ->setWorksheet($worksheet); // どのExcelシートに画像を出力するか
+            $path = $_SERVER['DOCUMENT_ROOT'].'/include/remuneration_lt4.png';
+            (new Drawing())
+                ->setPath($path) // 画像のパス
+                ->setCoordinates('B95') // ここで指定したセル番地が画像の一番左上になる
+                ->setOffsetX(3)
+                ->setWidth(100) // 画像の幅を何pxで出力するか
+                ->setHeight(238) // 画像の高さを何pxで出力するか
+                ->setResizeProportional(true) // アスペクト比を維持するならfalse
+                ->setWorksheet($worksheet); // どのExcelシートに画像を出力するか
+            $path = $_SERVER['DOCUMENT_ROOT'].'/include/remuneration_lt5.png';
+            (new Drawing())
+                ->setPath($path) // 画像のパス
+                ->setCoordinates('B126') // ここで指定したセル番地が画像の一番左上になる
+                ->setOffsetX(3)
+                ->setWidth(100) // 画像の幅を何pxで出力するか
+                ->setHeight(238) // 画像の高さを何pxで出力するか
+                ->setResizeProportional(true) // アスペクト比を維持するならfalse
+                ->setWorksheet($worksheet); // どのExcelシートに画像を出力するか
+            $path = $_SERVER['DOCUMENT_ROOT'].'/include/remuneration_lt6.png';
+            (new Drawing())
+                ->setPath($path) // 画像のパス
+                ->setCoordinates('B157') // ここで指定したセル番地が画像の一番左上になる
+                ->setOffsetX(3)
+                ->setWidth(100) // 画像の幅を何pxで出力するか
+                ->setHeight(238) // 画像の高さを何pxで出力するか
+                ->setResizeProportional(true) // アスペクト比を維持するならfalse
+                ->setWorksheet($worksheet); // どのExcelシートに画像を出力するか
+            $path = $_SERVER['DOCUMENT_ROOT'].'/include/remuneration_lt7.png';
+            (new Drawing())
+                ->setPath($path) // 画像のパス
+                ->setCoordinates('B188') // ここで指定したセル番地が画像の一番左上になる
+                ->setOffsetX(3)
+                ->setWidth(100) // 画像の幅を何pxで出力するか
+                ->setHeight(238) // 画像の高さを何pxで出力するか
+                ->setResizeProportional(true) // アスペクト比を維持するならfalse
+                ->setWorksheet($worksheet); // どのExcelシートに画像を出力するか
+            $path = $_SERVER['DOCUMENT_ROOT'].'/include/remuneration_lr1.png';
+            (new Drawing())
+                ->setPath($path) // 画像のパス
+                ->setCoordinates('CH5') // ここで指定したセル番地が画像の一番左上になる
+                ->setWidth(205) // 画像の幅を何pxで出力するか
+                ->setHeight(250) // 画像の高さを何pxで出力するか
+                ->setResizeProportional(true) // アスペクト比を維持するならfalse
+                ->setWorksheet($worksheet); // どのExcelシートに画像を出力するか
+
+
+            $rownums[1]['no']='C64';
+            $rownums[1]['name']='R64';
+            $rownums[1]['birthday']='AV64';
+            $rownums[1]['change_year']='BU64';
+            $rownums[1]['change_month']='CB64';
+
+            $rownums[2]['no']='C95';
+            $rownums[2]['name']='R95';
+            $rownums[2]['birthday']='AV95';
+            $rownums[2]['change_year']='BU95';
+            $rownums[2]['change_month']='CB95';
+
+            $rownums[3]['no']='C126';
+            $rownums[3]['name']='R126';
+            $rownums[3]['birthday']='AV126';
+            $rownums[3]['change_year']='BU126';
+            $rownums[3]['change_month']='CB126';
+
+            $rownums[4]['no']='C157';
+            $rownums[4]['name']='R157';
+            $rownums[4]['birthday']='AV157';
+            $rownums[4]['change_year']='BU157';
+            $rownums[4]['change_month']='CB157';
+
+            $rownums[5]['no']='C188';
+            $rownums[5]['name']='R188';
+            $rownums[5]['birthday']='AV188';
+            $rownums[5]['change_year']='BU188';
+            $rownums[5]['change_month']='CB188';
+
+            // $rownums[1]['no']='F70';
+            // $rownums[1]['no']='U70';
+            // $rownums[1]['no']='AH70';
+            // $rownums[1]['no']='AO70';
+
+            $srn = '7';
+            $ri=1;
+            $fileno=1;
+
+
+            $wareki=array("明治"=>"1","大正"=>"3","昭和"=>"5","平成"=>"7","令和"=>"9");
+
+            // echo "<pre>";
+            foreach($p['checkedval'] as $emp){
+                $qa['dates']=$q['dates'];
+                $qa['employee_idx']=$emp;
+                $d=$tbl->getRemunerationInfo($qa);
+                // print_r($d);
+
+                $dtrow = (array) json_decode(file_get_contents($config['api-server']['wareki']."?date=".date("Y-m-d",strtotime($d['birthday']))));
+                $dt = (array) $dtrow['result'];
+
+                $nentemps = explode("年",$dt['YMD']);
+                $nentemp = explode($dt['K'],$nentemps[0]);
+                $nen = substr("0".$nentemp[1],-2,2);
+
+                $getsutemp = explode("月",$nentemps[1]);
+                $getsu = substr("0".$getsutemp[0],-2,2);
+
+                $nichitemp = explode("日",$getsutemp[1]);
+                $nichi = substr("0".$nichitemp[0],-2,2);
+                $birthday = $wareki[$dt['K']]."-".$nen.$getsu.$nichi;
+
+                // print_r($dt);
+                // // C64
+                // $ic['C64'] = "0349";
+
+
+                $ic[$rownums[$ri]['no']] = $d['insured_number'];
+                $ic[$rownums[$ri]['name']] = $d['employee_name_kanji_1']."　".$d['employee_name_kanji_2'];
+                $ic[$rownums[$ri]['birthday']] = $birthday;
+                // $ic['B'.($srn+$ri)] = $d['employee_name_kanji_1']." ".$d['employee_name_kanji_2'];
+                // $ic['C'.($srn+$ri)] = $d['grade_id'].$d['class_id'];
+                // $ic['D'.($srn+$ri)] = $d['rank_id'];
+
+
+                $ri++;
+
+            }
+            // print_r($ic);
+            // exit;
+            foreach ($ic as $cell => $content) {
+                $worksheet->getCell($cell)->setValue($content);
+            }
+            $writer = new Xlsx($spreadsheet);
+            $filename = date("YmdHis")."_".$_SESSION['userInfo']['user_email']."_".$fileno.".xlsx";
+            $writer->save($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$filename);
+            $download_name = "改定申請書(No.".$fileno.").xlsx";
+            $file_size = filesize($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$filename);
+            header("Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+            header("Content-Length: ".$file_size);
+            header("Content-Disposition: attachment; filename=".$download_name);
+            readfile($_SERVER['DOCUMENT_ROOT'].'/../data/remuneration_temp/'.$filename);
+
+            exit;
+
+        }
+
+
+
+        $vm->data=$tbl->getRemunerationList($q);
+        $param['allload']='yes';
+        $param['work_status']='0';
+        $vm->employeelist = $restbl->getEmployeeList($param);
+        $vm->settemplate('master/remuneration/list.phtml');
+        return $vm;
+    }
+    public function remunerationeditAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+
+        $vm->yeardata=$tbl->getRemunerationList($q);
+        if($p['employee_idx']!=''){
+            $res=$tbl->setRemunerationInfo($p);
+            header('Content-Type: text/html; charset=utf-8');
+            if($res==true){
+                echo "<script type='text/javascript'>alert('処理しました。');location.href='/salarymaster/remuneration';</script>";
+            }else {
+                echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');location.href='/salarymaster/remuneration';</script>";
+            }
+            exit;
+        }
+        $vm->dates = $this->params()->fromQuery("dates");
+        $vm->data=$tbl->getRemunerationInfo($q);
+        $param['allload']='yes';
+        $param['work_status']='0';
+        $vm->employeelist = $restbl->getEmployeeList($param);
+        $vm->settemplate('master/remuneration/edit.phtml');
+        return $vm;
+    }
 
 
     public function taxAction(){
@@ -33,21 +303,6 @@ class IndexController extends AbstractActionController
         $vm->settemplate('master/tax/list.phtml');
         return $vm;
     }
-    public function taxfixAction(){
-        $q=$this->params()->fromQuery();
-        $tbl=$this->getServiceLocator()->get('MasterTable');
-        $restbl=$this->getServiceLocator()->get('ResourcesTable');
-
-        $res=$tbl->setTaxStatus($q);
-        header('Content-Type: text/html; charset=utf-8');
-        if($res==true){
-            echo "<script type='text/javascript'>alert('処理しました。');location.href='/master/tax?dates=".$q['year']."';</script>";
-        }else {
-            echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');location.href='/master/tax?dates=".$q['year']."';</script>";
-        }
-        exit;
-
-    }
     public function taxeditAction(){
         $vm=new ViewModel();
         $p=$this->params()->fromPost();
@@ -56,16 +311,13 @@ class IndexController extends AbstractActionController
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
 
         $vm->yeardata=$tbl->getTaxList($q);
-
-
         if($p['employee_idx']!=''){
             $res=$tbl->setTaxInfo($p);
             header('Content-Type: text/html; charset=utf-8');
             if($res==true){
-                echo "<script type='text/javascript'>alert('処理しました。');location.href='/master/tax';</script>";
+                echo "<script type='text/javascript'>alert('処理しました。');location.href='/salarymaster/tax';</script>";
             }else {
-                echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');location.href='/master/tax';</script>";
-
+                echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');location.href='/salarymaster/tax';</script>";
             }
             exit;
         }
@@ -77,7 +329,21 @@ class IndexController extends AbstractActionController
         $vm->settemplate('master/tax/edit.phtml');
         return $vm;
     }
+    public function taxfixAction(){
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
 
+        $res=$tbl->setTaxStatus($q);
+        header('Content-Type: text/html; charset=utf-8');
+        if($res==true){
+            echo "<script type='text/javascript'>alert('処理しました。');location.href='/salarymaster/tax?dates=".$q['year']."';</script>";
+        }else {
+            echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');location.href='/salarymaster/tax?dates=".$q['year']."';</script>";
+        }
+        exit;
+
+    }
 
 
 

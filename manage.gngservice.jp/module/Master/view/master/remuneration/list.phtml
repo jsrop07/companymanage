@@ -1,0 +1,189 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">給与マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/salarymaster/remuneration'>標準報酬月額管理</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+.card .card-body dt {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+
+.card .card-body dd {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+</style>
+<script type='text/javascript'>
+    function yearchange(year){
+        location.href='?dates='+year;
+    }
+</script>
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);' />
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>' />
+
+<div>
+    <div style='float:left;'>
+        年度：<select class='form-control' style='display:inline-block;width:100px;' onchange='yearchange(this.value);'>
+            <?php for($i=-5;$i<=0;$i++):?>
+                <option value='<?php echo (date("Y")+$i)?>' <?php if($this->dates==(date("Y")+$i)){ echo "selected='selected'";}?>><?php echo (date("Y")+$i)?>年</option>
+            <?php endfor?>
+            <?php for($i=1;$i<=3;$i++):?>
+                <option value='<?php echo (date("Y")+$i)?>' <?php if($this->dates==(date("Y")+$i)){ echo "selected='selected'";}?>><?php echo (date("Y")+$i)?>年</option>
+            <?php endfor?>
+        </select>
+    </div>
+    <div style='float:right;margin-top:7px;'>
+        事業所整理記号 「<b><?php echo $this->remuneration_config['symbol'];?></b>」、
+        事業所番号 「<b><?php echo $this->remuneration_config['number'];?></b>」
+    </div>
+    <p class='clearfix'></p>
+</div>
+
+
+
+
+<style type='text/css'>
+    .list{
+        overflow:hidden;
+    }
+    .list .table{
+        position:relative;
+        left:-20px;
+        right:-20px;
+        width:calc(100% + 40px);
+    }
+
+    .list .table tr th{
+        background-color:#efffff;
+    }
+</style>
+<script type='text/javascript'>
+    function fixMonth(year,month){
+        if(confirm("納付を確定しますか？")){
+            location.href='/salarymaster/remunerationfix?year='+year;
+        }
+    }
+    function listsubmit(f){
+        var inputs = document.getElementsByName("checkedval[]");
+        checkedcheck = false;
+        for( var i=0;i<inputs.length;i++){
+            if(inputs[i].checked==true){
+                checkedcheck = true;
+            }
+        }
+        if(checkedcheck == false){
+            alert("改定申請書を作成する項目を選択してください。");
+            return false;
+        }
+        if(confirm("改定申請書を作成しますか？")){
+            // document.getElementById("submitbtn").setAttribute("disabled","disabled");
+            document.getElementById("newbtn").classList.add('disabled');;
+            document.getElementById('submitbtn').innerHTML=("作成中です。。。少々お待ちください。");
+            f.submit();
+        }
+    }
+    function checkall(ids){
+        var inputs = document.getElementsByName("checkedval[]");
+        for( var i=0;i<inputs.length;i++){
+            if(ids.checked==true){
+                inputs[i].checked = true;
+            }else{
+                inputs[i].checked = false;
+            }
+        }
+    }
+</script>
+
+<form method='post' id='submitlist' onsubmit='listsubmit(this);return false;'>
+<div class='list' style='margin-top:10px;'>
+    <table class=' table table-bordered' style='margin-bottom:0;'>
+        <tr>
+            <th class='text-center' rowspan='2' style=''>No</th>
+            <th class='text-center' rowspan='2' style=''><input type='checkbox' onclick='checkall(this);'/></th>
+            <th class='text-center' rowspan='2' style=''>社員番号</th>
+            <th class='text-center' rowspan='2' style=''>名前</th>
+            <th class='text-center' rowspan='2' style=''>被保険者<br/>整理番号</th>
+            <th class='text-center' colspan='2' style=''>適用年月</th>
+            <th class='text-center' colspan='2' style=''>標準報酬月額</th>
+            <th class='text-center' rowspan='2' style=''>種別</th>
+            <th class='text-center' rowspan='2' style=''>改定状況</th>
+            <th class='text-center' rowspan='2' style=''>更新日</th>
+            <th class='text-left' rowspan='2' style=''>備考</th>
+        </tr>
+        <tr>
+            <th class='text-center' style=''>開始</th>
+            <th class='text-center' style=''>終了</th>
+            <th class='text-center' style=''>健保</th>
+            <th class='text-center' style=''>厚年</th>
+        </tr>
+
+
+
+        <?php $aii=1; 
+        if(sizeof($this->data['memberinfo'])>0):
+            $abci=0;
+            foreach($this->data['memberinfo'] as $l):
+                $abci++;?>
+                <tr <?php
+                ?>>
+
+                    <td class='text-center' style='width:50px;'><?php echo $abci?></td>
+                    <td class='text-center' style='width:50px;'>
+                        <?php if($l['revision_status']=='1'):?>
+                            <input type='checkbox' name='checkedval[]' value='<?php echo $l['employee_idx']?>'/>
+                        <?php endif?>
+                    </td>
+                    <td class='text-center'><?php echo $l['employee_no']?></td>
+                    <td class='text-left'><a href='/salarymaster/remunerationedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['year']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
+                    <td class='text-center'><?php echo $l['insured_number']?></td>
+                    <td class='text-center'><?php echo date("Y.m.d",strtotime($l['apply_startdate']))?></td>
+                    <td class='text-center'><?php echo date("Y.m.d",strtotime($l['apply_enddate']))?></td>
+                    <td class='text-right'><?php echo number_format($l['health_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['pension_amount'])?></td>
+                    <td class='text-center'><?php
+                        switch($l['gubun']){
+                            case "11": echo "第一種"; break;
+                            case "12": echo "第二種"; break;
+                            case "13": echo "第三種"; break;
+                            case "21": echo "特例第一種"; break;
+                            case "22": echo "特例第二種"; break;
+                            case "23": echo "特例第三種"; break;
+                        }
+                    ?></td>
+                    <td class='text-center'><?php
+                        switch($l['revision_status']){
+                            case "1": echo "改定要"; break;
+                            case "2": echo "申請中"; break;
+                            case "3": echo "申請不要"; break;
+                            case "0": echo "改定完了"; break;
+                        }
+                    ?></td>
+                    <td class='text-center'><?php echo date("Y.m.d",strtotime($l['udate']))?></td>
+                    <td class='text-left'><?php echo $l['comment']?></td>
+
+
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;text-weight:bold;'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+</div>
+<p class='text-right' style='margin-top:15px;'>
+    <button id='submitbtn' class='btn btn-warning'>改定申請書作成</button>
+    <a id='newbtn' href='/salarymaster/remunerationedit?dates=<?php echo $this->dates?>' class='btn btn-warning'>新規登録</a>
+</p> 
+</form>
+<!-- ここまで -->
+

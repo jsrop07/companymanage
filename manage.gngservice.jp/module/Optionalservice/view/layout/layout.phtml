@@ -218,37 +218,17 @@
 					$main_uri[]="/resources/project";
 					$main_title[] = "プロジェクト情報管理";
 				}
-				if($perm->master=='y'){
-					$main_uri[]="/master";
-					$main_title[] = "マスタ管理";
-				}
 				if($perm->salarydata=='y'){
 					$main_uri[]="/resources/salarydata";
 					$main_title[] = "給与データ管理";
 				}
-
-
-				// $main_uri = [
-				// 	"/notice", 
-				// 	["/resources/employee", "/resources/koka"], 
-				// 	["/attendance", "/vacation"], 
-				// 	"/benefits", 
-				// 	["/system/consent", "/application/job", "/application/tax"], 
-				// 	"/resources/depart", 
-				// 	"/resources/project", 
-				// 	"/master"
-				// ];
-
-				// $main_title = [
-				// 	"お知らせ管理", 
-				// 	"人事・考課管理", 
-				// 	"勤怠管理", 
-				// 	"交通費・その他経費管理", 
-				// 	"各種申請管理", 
-				// 	"所属管理", 
-				// 	"プロジェクト情報管理", 
-				// 	"マスタ管理"
-				// ];
+				if($perm->master=='y'){
+					$smain_uri = [];
+					$smain_uri[]="/master";
+					$smain_uri[]="/salarymaster";
+					$main_uri[]=$smain_uri;
+					$main_title[] = "マスタ管理";
+				}
 
 
 				$active_index = count($main_uri); //point last index(system menu)
@@ -353,9 +333,10 @@
 
 				[["/resources/project"]],
 
-				[["/master/position"], ["/master/skill"], ["/master/holidays"], ["/master/holidaytype"], ["/master/paymentmanager"], ["/master/tax"]],
-
 				[["/resources/salarydata"]],
+
+				[[],["/master/position"], ["/master/skill"], ["/master/holidays"], ["/master/holidaytype"], ["/master/paymentmanager"], [],["/salarymaster/tax"],["/salarymaster/remuneration"]],
+
 				[["/system/log"], ["/system/pushlog"]],
 
 			];
@@ -368,8 +349,8 @@
 				["承認管理", "定期券承認管理", "在職証明書発行管理", "源泉徴収票発行管理"],
 				["所属管理"],
 				["プロジェクト情報管理"],
-				["役職管理", "スキル情報管理", "休日情報管理", "休暇情報管理", "承認者管理", "住民税管理"],
 				["給与データ管理"],
+				[["subtitle","社員マスタ管理"],"役職管理", "スキル情報管理", "休日情報管理", "休暇情報管理", "承認者管理", ["subtitle","給与マスタ管理"], "住民税管理", "標準報酬月額管理"],
 				["システムログ", "プッシュログ"],
 			];
 		?>
@@ -377,9 +358,13 @@
 		<?php if (count($sub_uri[$active_index]) > 1 ): ?>
 			<aside>
 				<?php foreach ($sub_uri[$active_index] as $i => $uris): ?>
-					<button class="btn_aside <?php foreach ($uris as $uri) { echo strstr($server_uri, $uri) ? "active" : ""; }?>" onclick="location.href='<?= $uris[0] ?>'">
-						<?= $sub_title[$active_index][$i] ?>
-					</button>
+					<?php if(is_array($sub_title[$active_index][$i])):?>
+						<p style='position:relative;left:-10px;font-size:0.8em;margin-top:10px;color:#55cccc;'><?php echo $sub_title[$active_index][$i][1]?></p>
+					<?php else:?>
+						<a class="btn_aside <?php foreach ($uris as $uri) { echo strstr($server_uri, $uri) ? "active" : ""; }?>" href='<?= $uris[0] ?>'>
+							<?= $sub_title[$active_index][$i] ?>
+						</a>
+					<?php endif?>
 				<?php endforeach; ?>
 			</aside>
 		<?php endif; ?>

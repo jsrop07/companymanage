@@ -25,6 +25,19 @@ return array(
                         'action' => 'index'
                     )
                 )
+            ),
+            'salarymaster' => array(
+                'type' => 'segment',
+                'options' => array(
+                    'route' => '/salarymaster[/:action]',
+                    'constraints' => array(
+                        'action'              => '[a-zA-Z][a-zA-Z0-9_-]*',
+                    ),
+                    'defaults' => array(
+                        'controller' => 'Master\Controller\Index',
+                        'action' => 'index'
+                    )
+                )
             )
         )
     ),

@@ -1,12 +1,12 @@
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
-    <li class="breadcrumb-item">マスタ管理</li>
-    <li class="breadcrumb-item active"><a href='/master/tax'>住民税管理</a></li>
+    <li class="breadcrumb-item">給与マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/salarymaster/tax'>住民税管理</a></li>
     <li class="breadcrumb-item active"><?php if($this->data['employee_idx']!=''):?>
-        <a href='/master/taxedit?employee_idx=<?php echo $this->data['employee_idx']?>'>「<?php echo $this->data['info']['employee_name_kanji_1']." ".$this->data['info']['employee_name_kanji_2']?>」修正</a>
+        <a href='/salarymaster/taxedit?employee_idx=<?php echo $this->data['employee_idx']?>'>「<?php echo $this->data['info']['employee_name_kanji_1']." ".$this->data['info']['employee_name_kanji_2']?>」修正</a>
     <?php else:?>
-        <a href='/master/taxedit'>登録</a>
+        <a href='/salarymaster/taxedit'>登録</a>
     <?php endif?>
     </li>
   </ol>
@@ -34,6 +34,20 @@
             }
         }
         calc_all();
+    }
+    function number_format(num, decimals){
+        var _decimals = decimals | 0;
+        var _shift = Math.pow(10, _decimals);
+        var _floor = Math.floor(num * _shift) / _shift;
+        var _integerPart = Math.floor(_floor);
+        var _decimalPart = (_floor.toString().split('.').length > 1) ? _floor.toString().split('.')[1] : '';
+        var _num = Math.abs(_integerPart).toString().split(/(?=(?:\d{3})+$)/).join();
+        if (_decimals > 0) {
+            var zeroStr = '';
+            for (var i = 0; i < _decimals; i ++) zeroStr += '0';
+                _num += '.' + (zeroStr + _decimalPart).slice(-_decimals);
+        }
+        return (num < 0) ? ('-' + _num) : _num;
     }
 </script>
 
@@ -145,7 +159,7 @@
 		<button class="btn btn-warning"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
 		
 			
-		<button class="btn btn-secondary" onclick="location.href='/master/tax'; return false;">戻る</button>
+		<button class="btn btn-secondary" onclick="location.href='/salarymaster/tax'; return false;">戻る</button>
   </p>
 </form>
 
@@ -227,9 +241,9 @@
             }
         }
 
-        document.getElementById("calc_all_amount").value=amount_all;
-        document.getElementById("calc_paid_amount").value=amount_paid;
-        document.getElementById("calc_paying_amount").value=(amount_all-amount_paid);
+        document.getElementById("calc_all_amount").value=number_format(amount_all);
+        document.getElementById("calc_paid_amount").value=number_format(amount_paid);
+        document.getElementById("calc_paying_amount").value=number_format(amount_all-amount_paid);
 
     }
 

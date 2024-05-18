@@ -1,0 +1,214 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">給与マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/salarymaster/remuneration'>標準報酬月額管理</a></li>
+    <li class="breadcrumb-item active"><?php if($this->data['employee_idx']!=''):?>
+        <a href='/salarymaster/remunerationedit?employee_idx=<?php echo $this->data['employee_idx']?>&dates=<?php echo $this->dates?>'>「<?php echo $this->data['employee_name_kanji_1']." ".$this->data['employee_name_kanji_2']?>」修正</a>
+    <?php else:?>
+        <a href='/salarymaster/remunerationedit'>登録</a>
+    <?php endif?>
+    </li>
+  </ol>
+</nav>
+<h1><img src="/img/ic_menu09_round_bl.svg">標準報酬月額管理</h1>
+<style type="text/css">
+	dl.emegra {
+		padding: 16px;
+		grid-template-columns: 120px 1fr;
+		line-height: 38px;
+	}
+</style>
+
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
+<script src="/js/datetimepicker.js"></script>
+
+
+<form method="post" action="" onsubmit="chk_forms(this);return false;">
+    <?php if ($this->data["employee_idx"] != ""): ?>
+        <input type="hidden" name="actions" value="edit"/>
+        <input type='hidden' name='employee_idx' value='<?php echo $this->data['employee_idx']?>'/>
+    <?php endif; ?>
+    <input type='hidden' name='year' value='<?php if($this->data['year']!=''){ echo $this->data['year']; }else{ echo $this->dates; }?>'/>
+
+	<div class="list" style="margin: 40px 0;">
+
+		<dl class="emegra">
+            <?php if($this->data['employee_idx']!=''):?>
+                <dt>社員番号</dt>
+                <dd>
+                    <input type='text' style='width:150px;' readonly='readonly' class='form-control' value='<?php echo $this->data['employee_no']?>'/>
+                </dd>
+                <dt>社員名</dt>
+                <dd>
+                    <input type='text' style='width:150px;' readonly='readonly' class='form-control' value='<?php echo $this->data['employee_name_kanji_1']." ".$this->data['employee_name_kanji_2']?>'/>
+                </dd>
+            <?php else:?>
+                <dt>社員選択</dt>
+                <dd>
+                    <select name='employee_idx' class='form-control' style='width:auto;min-width:auto;'>
+                        <?php
+                        foreach($this->employeelist as $e):
+                            ?>
+                                <option value='<?php echo $e['employee_idx']?>' <?php
+                                if($e['employee_idx']==$this->data['employee_idx']):?>selected='selected'<?php endif;
+                            ?>>「<?php echo $e['employee_no']?>」<?php echo $e['depart_first_name']?><?php if(substr($e['depart_code'],3,3)!='000'){ echo "　".$e['depart_second_name'];}?><?php if(substr($e['depart_code'],6,3)!='000'){ echo "　".$e['depart_third_name'];}?><?php  if(substr($e['depart_code'],-3,3)!='000'){ echo "　".$e['depart_forth_name'];}?>　<?php echo $e['employee_name_kanji_1']?> <?php echo $e['employee_name_kanji_2']?> </option>
+                        <?php endforeach?>
+                    </select>
+                </dd>
+            <?php endif?>
+            <dt><span style='font-size:0.9em;'>被保険者整理番号</span></dt>
+            <dd>
+                <input type='text' class='form-control' size='4' maxlength='4' style='width:auto;' name='insured_number' value='<?php echo $this->data['insured_number']?>'/>
+            </dd>
+            <dt>種別</dt>
+            <dd>
+                <select name='gubun' class='form-control' style='width:auto;min-width:auto;'>
+                    <option value='11' <?php if($this->data['gubun']=='11'){ echo "selected='selected'";}?>>第一種:男性</option>
+                    <option value='12' <?php if($this->data['gubun']=='12'){ echo "selected='selected'";}?>>第二種:女性</option>
+                    <option value='13' <?php if($this->data['gubun']=='13'){ echo "selected='selected'";}?>>第三種:坑内員</option>
+                    <option value='21' <?php if($this->data['gubun']=='21'){ echo "selected='selected'";}?>>特例第一種:男性（基金加入）</option>
+                    <option value='22' <?php if($this->data['gubun']=='22'){ echo "selected='selected'";}?>>特例第二種:女性（基金加入）</option>
+                    <option value='23' <?php if($this->data['gubun']=='23'){ echo "selected='selected'";}?>>特例第三種:坑内員（基金加入）</option>
+                </select>
+            </dd>
+            <dt>標準報酬改定給</dt>
+            <dd>
+                <input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='revised_salary' value='<?php echo $this->data['revised_salary']?>'/>円　　<span style='color:gray;'>※3ヶ月間の支給総額の返金額</span>
+            </dd>
+
+            <dt>標準報酬月額</dt>
+            <dd>
+                <div style='width:100%;border-radius:3px;border:1px solid #aaaaaa;'>
+                    <dl class="emegra">
+                        <dt>適用期間</dt>
+                        <dd><input type='text' class='form-control' readonly='readonly' name='apply_startdate' id='apply_startdate' style='width:150px;' value='<?php echo $this->data['apply_startdate']?>'/>　～　<input type='text' class='form-control' readonly='readonly' name='apply_enddate' id='apply_enddate' style='width:150px;' value='<?php echo $this->data['apply_enddate']?>'/></dd>
+                        <dt>健康保険</dt>
+                        <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='health_amount' value='<?php echo $this->data['health_amount']?>'/>円</dd>
+                        <dt>厚生年金</dt>
+                        <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='pension_amount' value='<?php echo $this->data['pension_amount']?>'/>円</dd>
+                    </dl>
+                    <div style='text-align:right;margin-right:10px;margin-bottom:10px;'>
+                        <button class='btn btn-warning' onclick='window.open("/include/remuneration.png");return false;'>保険料額表を見る</button>
+                    </div>
+                </div>
+            </dd>
+
+
+            <dt>改定状況</dt>
+            <dd>
+                <select name='revision_status' class='form-control' style='width:auto;min-width:auto;'>
+                    <option value='1' <?php if($this->data['revision_status']=='1'){ echo "checked='checked'";}?>>改定要</option>
+                    <option value='2' <?php if($this->data['revision_status']=='2'){ echo "checked='checked'";}?>>申請中</option>
+                    <option value='3' <?php if($this->data['revision_status']=='3'){ echo "checked='checked'";}?>>申請不要</option>
+                    <option value='0' <?php if($this->data['revision_status']=='0'){ echo "checked='checked'";}?>>改定完了</option>
+                </select>
+            </dd>
+            <dt>備考</dt>
+            <dd>
+                <input type='text' class='form-control' id='comment' name='comment' value='<?php echo $this->data['comment']?>'/>
+            </dd>
+
+
+            <dt>作成日</dt>
+            <dd>
+                <input type='text' class='form-control' readonly='readonly' name='wdate' style='width:200px;' value='<?php if($this->data['wdate']!=''){ echo date("Y.m.d",strtotime($this->data['wdate'])); }else{ echo date("Y-m-d"); }?>'/>
+            </dd>
+            <dt>作成者</dt>
+            <dd>
+                <input type='text' class='form-control' readonly='readonly' name='writer' style='width:200px;' value='<?php if($this->data['writer']!=''){ echo $this->data['writer']; }else{ echo $_SESSION['userInfo']['user_name']; }?>'/>
+            </dd>
+            <dt>更新日</dt>
+            <dd>
+                <input type='text' class='form-control' readonly='readonly' name='udate' style='width:200px;' value='<?php if($this->data['udate']!=''){ echo date("Y.m.d",strtotime($this->data['udate'])); }else{ echo date("Y-m-d"); }?>'/>
+            </dd>
+		</dl>
+	</div>
+
+	<p class="text-center">
+		<button class="btn btn-warning"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
+		
+			
+		<button class="btn btn-secondary" onclick="location.href='/salarymaster/remuneration'; return false;">戻る</button>
+  </p>
+</form>
+
+
+<script type='text/javascript'>
+    $(function(){
+        $('#apply_startdate').datetimepicker({
+            format:'Y-m-d',
+            step:10,
+
+            value:'<?php echo ($this->d['apply_startdate']=='')?date("Y-m-d H:",time()).(ceil(date("i",time())/10)*10).":00":$this->d['apply_startdate'];?>',
+            onShow:function( ct ){
+                this.setOptions({
+                }),
+                setTimeout(function() {
+                    $('.xdsoft_datetimepicker').css({
+    //                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
+    //                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
+                    });
+    //                $('.xdsoft_calendar').css({'display':'none'});
+                    $('.xdsoft_datetimepicker').css({
+                        'visibility' : 'visible'
+                    });
+                }, 100);
+            },
+            onClose: function () {
+                $('.xdsoft_datetimepicker').css({
+                    'visibility' : 'hidden'
+                });
+            },
+            timepicker:false
+        });
+        $('#apply_enddate').datetimepicker({
+            format:'Y-m-d',
+            step:10,
+
+            value:'<?php echo ($this->d['apply_enddate']=='')?date("Y-m-d H:",time()+60*60*24*365).(ceil(date("i",time()+60*60*24*365)/10)*10).":00":$this->d['apply_enddate'];?>',
+            onShow:function( ct ){
+                this.setOptions({
+                }),
+                setTimeout(function() {
+                    $('.xdsoft_datetimepicker').css({
+    //                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
+    //                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
+                    });
+    //                $('.xdsoft_calendar').css({'display':'none'});
+                    $('.xdsoft_datetimepicker').css({
+                        'visibility' : 'visible'
+                    });
+                }, 100);
+            },
+            onClose: function () {
+                $('.xdsoft_datetimepicker').css({
+                    'visibility' : 'hidden'
+                });
+            },
+            timepicker:false
+        });
+        $.datetimepicker.setLocale('ja');
+
+
+    });
+</script>
+<script type="text/javascript">
+
+  function chk_forms(f) {
+    if(confirm("<?php if($this->data['wdate']!=''){ echo "修正"; }else{ echo "登録"; }?>しますか？")){
+        f.submit();
+    }
+  }
+  
+  function delete_this(code) {
+    if (confirm("削除しますか？")) {
+      forms = document.getElementsByTagName("form");
+      forms[0].actions.value="delete";
+      chk_forms(forms[0]);
+    }
+  }
+
+</script>
+<!-- ここまで -->

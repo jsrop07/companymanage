@@ -1,8 +1,8 @@
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
-    <li class="breadcrumb-item">マスタ管理</li>
-    <li class="breadcrumb-item active"><a href='/master/tax'>住民税管理</a></li>
+    <li class="breadcrumb-item">給与マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/salarymaster/tax'>住民税管理</a></li>
   </ol>
 </nav>
 <style type='text/css'>
@@ -28,7 +28,7 @@
 
 <div class='' style='position:relative;height:34px;overflow:hidden;margin-top:20px;'>
     <div style='text-align:center;position:relative;;z-index:4;font-size:16pt;'>
-        <a href='/master/tax?dates=<?php echo date("Y",strtotime("1 years ago",strtotime($this->dates."-04-01 01:01:01")))?>'
+        <a href='/salarymaster/tax?dates=<?php echo date("Y",strtotime("1 years ago",strtotime($this->dates."-04-01 01:01:01")))?>'
             onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー" /></a>
         &nbsp; &nbsp;
         <?php echo date("Y年",strtotime($this->dates."-04-01"));?>～<?php echo date("Y年",strtotime($this->dates."-04-01")+60*60*24*365);?>
@@ -42,7 +42,7 @@
             <?php 
         }else{
 */
-            ?>href='/master/tax?dates=<?php echo date("Y",strtotime("+1 years",strtotime($this->dates."-04-01 01:01:01")))?>' <?php
+            ?>href='/salarymaster/tax?dates=<?php echo date("Y",strtotime("+1 years",strtotime($this->dates."-04-01 01:01:01")))?>' <?php
 //      }
         ?> onclick='showon();'><img src="/icons/chevron-right.svg" alt="" width="28" height="28" title="カレンダー" /></a>
     </div>
@@ -67,12 +67,12 @@
 <script type='text/javascript'>
     function fixMonth(year,month){
         if(confirm("納付を確定しますか？")){
-            location.href='/master/taxfix?year='+year+'&month='+month;
+            location.href='/salarymaster/taxfix?year='+year+'&month='+month;
         }
     }
 </script>
-<div class='list' style='margin-top:40px;'>
-    <table class=' table table-bordered '>
+<div class='list' style='margin-top:40px;padding-bottom:0px;'>
+    <table class=' table table-bordered' style='margin-bottom:0;'>
         <tr class='thead'>
             <th class='text-center' colspan='3' rowspan='5' style=''>社員名・項目</th>
             <th class='text-center' rowspan='2' style=''>期間</th>
@@ -112,7 +112,13 @@
             <?php for($i=0;$i<9;$i++):?>
                 <td class='text-center' style=''><?php 
                 if($this->data['yearinfo']['month_'.(4+$i)."_check"]==''){
-                    ?><button class='btn btn-block btn-success btn-sm' onclick='fixMonth("<?php echo $this->dates?>","<?php echo (4+$i)?>");return false;'>納付</button><?php
+                    ?><button class='btn btn-block <?php
+                            if((strtotime($this->dates."-".substr("0".(4+$i),-2,2)."-10"))<(time()+60*60*24*5)){
+                                echo "btn-danger";
+                            }else{
+                                echo "btn-success";
+                            }
+                        ?> btn-sm' onclick='fixMonth("<?php echo $this->dates?>","<?php echo (4+$i)?>");return false;'>納付</button><?php
                 }else{
                     echo date("y.n.j",strtotime($this->data['yearinfo']['month_'.(4+$i)."_check"]));
                 }
@@ -121,7 +127,13 @@
             <?php for($i=0;$i<3;$i++):?>
                 <td class='text-center' style=''><?php
                     if($this->data['yearinfo']['month_'.(1+$i)."_check"]==''){
-                        ?><button class='btn btn-block btn-success btn-sm' onclick='fixMonth("<?php echo $this->dates?>","<?php echo (1+$i)?>");return false;'>納付</button><?php
+                        ?><button class='btn btn-block <?php
+                            if((strtotime($this->dates."-".substr("0".(1+$i),-2,2)."-10")+60*60*24*365)<(time()+60*60*24*5)){
+                                echo "btn-danger";
+                            }else{
+                                echo "btn-success";
+                            }
+                        ?> btn-sm' onclick='fixMonth("<?php echo $this->dates?>","<?php echo (1+$i)?>");return false;'>納付</button><?php
                     }else{
                         echo date("y.n.j",strtotime($this->data['yearinfo']['month_'.(1+$i)."_check"]));
                     }
@@ -139,7 +151,7 @@
                 ?>>
 
                     <td class='text-center' style='width:50px;'><?php echo $abci?></td>
-                    <td class='text-left' colspan='3'><a href='/master/taxedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['tax_year']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
+                    <td class='text-left' colspan='3'><a href='/salarymaster/taxedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['tax_year']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
 
                     <?php for($i=0;$i<9;$i++):?>
                         <?php 
@@ -174,7 +186,7 @@
 </div>
 <p class='text-right' style='margin-top:15px;'>
         <a href='#none' onclick='alert("準備中です");return false;' class='btn btn-warning'>新規作成（年度）</a>
-        <a href='/master/taxedit?dates=<?php echo $this->dates?>' class='btn btn-warning'>新規登録（個別）</a>
+        <a href='/salarymaster/taxedit?dates=<?php echo $this->dates?>' class='btn btn-warning'>新規登録（個別）</a>
     </p> 
 <!-- ここまで -->
 

@@ -43,6 +43,78 @@ class MasterTable {
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
 
+
+    public function getRemunerationConfig(){
+        $qry=$this->sql->select("master_config")->where(array("config_key"=>'remuneration_symbol'));
+        $conrow1 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $qry=$this->sql->select("master_config")->where(array("config_key"=>'office_number'));
+        $conrow2 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $return['symbol']=$conrow1['config_value'];
+        $return['number']=$conrow2['config_value'];
+        return $return;
+    }
+    public function setRemunerationStatus($q){
+        $qry=$this->sql->update("master_remuneration_detail")->set(array("month_".$q['month']."_check"=>date("Y-m-d H:i:s")))->where(array("start_year"=>$q['year']));
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
+    public function getRemunerationList($q){
+        $qry=$this->sql->select("master_remuneration_detail")->where(array("(left(apply_startdate,4)='".$q['dates']."' or left(apply_enddate,4)='".$q['dates']."')","end_date"=>""));
+        $qry->join("employee_info_1","master_remuneration_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $ret['memberinfo'] = $res;
+
+        return $ret;
+
+    }
+    public function getRemunerationInfo($q){
+        $qry=$this->sql->select("master_remuneration_detail")
+            ->where(array(
+                "master_remuneration_detail.employee_idx"=>$q['employee_idx'],
+                "year"=>$q['dates']
+            ));
+        $qry->join("employee_info_1","master_remuneration_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+        $qry->join("employee_info_2","master_remuneration_detail.employee_idx=employee_info_2.employee_idx",array("birthday"=>"birthday"),"INNER");
+        $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        return $chk;
+    }
+
+    public function setRemunerationInfo($p){
+        $qry=$this->sql->select("master_remuneration_detail")
+            ->where(array(
+                "employee_idx"=>$p['employee_idx'],
+                "year"=>$p['year'],
+                "end_date"=>""
+            ));
+        $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $data = $p;
+        unset($data['actions']);
+
+        if($chk['employee_idx']!=''){
+            $fdata['end_date']=date("Y-m-d H:i:s");
+            $qry = $this->sql->update("master_remuneration_detail")->set($fdata)->where(array("employee_idx"=>$p['employee_idx'],"year"=>$p['year'],"end_date"=>""));
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+
+        $data['start_date']=date("Y-m-d H:i:s");
+        $data['end_date']="";
+        for($i=1;$i<=12;$i++){
+            if($data['month_'.$i]==''){
+                unset($data['month_'.$i]);
+            }
+        }
+        $qry = $this->sql->insert("master_remuneration_detail")->values($data);
+        if($this->sql->prepareStatementForSqlObject($qry)->execute()){
+            $qry=$this->sql->select("master_remuneration_detail")->where(array("year"=>$p['year'],"end_date"=>""));
+            return $this->sql->prepareStatementForSqlObject($qry)->execute();
+        }else{
+            return false;
+        }
+    }
+
+
+
+
     public function setTaxStatus($q){
         $qry=$this->sql->update("master_tax")->set(array("month_".$q['month']."_check"=>date("Y-m-d H:i:s")))->where(array("start_year"=>$q['year']));
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
