@@ -2209,7 +2209,10 @@ BS     BE
     public function getAttendanceListMember2024($params){
         $ar=[];
         $holiday=$this->getHolidayAll($params['dates']);
+        // print_r($params);
         $member_holiday=$this->getMemberHolidayMonth($params);
+        // echo "START\n";
+        // print_r($member_holiday);
 
         $qry = $this->sql->select("commute_work_record_2024")->where(array(
             "employee_idx"=>$params['employee_idx'],
@@ -2230,22 +2233,27 @@ BS     BE
 
                 $aar[$params['dates']."-".substr("0".$i,-2,2)] = $ar[str_replace("-","",$params['dates']."-".substr("0".$i,-2,2))];
 
+                foreach($holiday as $h){
+                    if(strtotime($h['holiday_date'])==strtotime($params['dates']."-".substr("0".$i,-2,2))){
+                        if($h['holiday_type']!=''){
+                            $aar[$params['dates']."-".substr("0".$i,-2,2)]['govholiday']=$h;
+                        }
+                    }
+                }
                 foreach($member_holiday as $h){
-                    if(strtotime($h['start_date'])<=strtotime($params['dates']."-".substr("0".$i,-2,2)) && strtotime($h['end_date'])>=strtotime($params['dates']."-".substr("0".$i,-2,2))){
+                    if(
+                        strtotime($h['start_date'])<=strtotime($params['dates']."-".substr("0".$i,-2,2)) && 
+                        strtotime($h['end_date'])>=strtotime($params['dates']."-".substr("0".$i,-2,2))
+                    ){
                         $aar[$params['dates']."-".substr("0".$i,-2,2)]['holiday']=$h;
                     }
                 }
-                foreach($holiday as $h){
-                    if(strtotime($h['holiday_date'])==strtotime($params['dates']."-".substr("0".$i,-2,2))){
-                        $aar[$params['dates']."-".substr("0".$i,-2,2)]['govholiday']=$h;
-                    }
-                }
-
             }
         }
-        // print_r($aar);exit;
+        // print_r($aar);
         // $aar['daily_list']=$ar;
 
+        // echo "END\n";
         return $aar;
     }
 
@@ -2269,6 +2277,7 @@ BS     BE
 
     public function getMemberHolidayMonth($params){
         $qry=$this->sql->select("commute_holiday")->where("employee_idx='".$params['employee_idx']."' and (left(start_date,6)='".str_replace("-","",$params['dates'])."' or left(end_date,6)='".str_replace("-","",$params['dates'])."')");
+        // print_r($params);
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         if(sizeof($res)>0){
@@ -2276,6 +2285,7 @@ BS     BE
                 $rr[]=$r;
             }
         }
+        // print_r($rr);
         return $rr;
     }
 
@@ -2707,10 +2717,90 @@ BS     BE
                 $r['depart_name'] = '未設定';
             }
 
+
+            $qa['employee_idx']=$r['employee_idx'];
+            $qa['dates']=$params['dates'];
+            // echo "<pre>";print_r($qa);echo "</pre>";
+            $pres = $this->getAttendanceListMember2024($qa);
+            // echo "<pre>";
+            $new_r = null;
+            foreach($pres as $date => $l){
+                // print_r($l['holiday']);
+                // echo "\n";
+
+                if($new_r['work_days']==''){
+                    $new_r['work_days']=0;
+                }
+                if($new_r['early_out']==''){
+                    $new_r['early_out']=0;
+                }
+                if($new_r['late_days']==''){
+                    $new_r['late_days']=0;
+                }
+                if($new_r['work_days_home']==''){
+                    $new_r['work_days_home']=0;
+                }
+                if($new_r['paid_vac_days']==''){
+                    $new_r['paid_vac_days']=0;
+                }
+
+                if($l['holiday']['holiday_type']=='10'){
+                    $new_r['paid_vac_days']+=1.0;
+                }
+                if($l['holiday']['holiday_type']=='11' || $l['holiday']['holiday_type']=='12'){
+                    $new_r['paid_vac_days']+=0.5;
+                }
+                if( $l['holiday']['holiday_type']!='10' && 
+                    $l['holiday']['holiday_type']!='11' && 
+                    $l['holiday']['holiday_type']!='12' && 
+                    $l['holiday']['holiday_type']!=''){
+                    $new_r['holidays']++;
+                }
+
+                if($l['start_at']!=''){
+                    $new_r['work_days']++;
+                }
+                if($l['is_early']=='y'){
+                    $new_r['early_out']++;
+                }
+                if($l['is_late']=='y'){
+                    $new_r['late_days']++;
+                }
+
+                $new_r['work_time_mins'] += $l['work_time_mins'];
+                $new_r['in_legal_overtime_mins'] += $l['in_legal_overtime_mins'];
+                $new_r['overwork_time_mins'] += $l['out_legal_overtime_mins'];
+                $new_r['night_overtime_mins'] += $l['night_overtime_mins'];
+                $new_r['holiday_overtime_mins'] += $l['holiday_overtime_mins'];
+                $new_r['legal_holiday_overtime_mins'] += $l['legal_holiday_overtime_mins'];
+                $new_r['holiday_night_overtime_mins'] += $l['holiday_night_overtime_mins'];
+                if(date("w",strtotime($date))!=6 && date("w",strtotime($date))!=0 && $l['govholiday']==''){
+                    $new_r['required_work_days']++;
+                }
+                $new_r['paid_holiday_mins']=$new_r['paid_vac_days']*8*60;
+
+                if($l['is_telework']=='y'){
+                    $new_r['work_days_home']++;
+                }
+
+                if($l['default_daily_work_mins']!='' && $l['default_daily_work_mins']!='0'){
+                    $new_r['default_daily_work_mins']=$l['default_daily_work_mins'];
+                }
+
+                $new_r['total_paid_mins'] = $new_r['work_time_mins'] + $new_r['paid_holiday_mins'];
+
+            }
+            // print_r($new_r);
+            // echo "</pre>";
+
+            if(is_array($new_r)){
+                $r = array_merge($r,$new_r);
+            }
+            unset($new_r);
+
             $ar[]=$r;
             $emp.=$r['employee_idx'].",";
         }
-
 
 
         $emp = substr($emp,0,strlen($emp)-1);
@@ -2762,6 +2852,8 @@ BS     BE
             // echo "<pre>";
             $new_r = null;
             foreach($pres as $date => $l){
+                // print_r($l['holiday']);
+                // echo "\n";
 
                 if($new_r['work_days']==''){
                     $new_r['work_days']=0;
@@ -2785,8 +2877,11 @@ BS     BE
                 if($l['holiday']['holiday_type']=='11' || $l['holiday']['holiday_type']=='12'){
                     $new_r['paid_vac_days']+=0.5;
                 }
-                if($l['holiday']['holiday_type']!='10' && $l['holiday']['holiday_type']!='11' && $l['holiday']['holiday_type']!='12' && $l['holiday']['holiday_type']!=''){
-                    $new_r['holidays']+=1;
+                if( $l['holiday']['holiday_type']!='10' && 
+                    $l['holiday']['holiday_type']!='11' && 
+                    $l['holiday']['holiday_type']!='12' && 
+                    $l['holiday']['holiday_type']!=''){
+                    $new_r['holidays']++;
                 }
 
                 if($l['start_at']!=''){

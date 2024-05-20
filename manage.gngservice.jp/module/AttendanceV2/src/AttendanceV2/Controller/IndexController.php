@@ -43,7 +43,7 @@ class IndexController extends AbstractActionController
 
 	public function indexAction(){
 
-		$this->redirect()->toUrl("/attendance/log_daily");
+		$this->redirect()->toUrl("/attendance/v2/logdaily_2024");
 
 	}
 
@@ -1406,6 +1406,15 @@ delete from commute_holiday where project_no is null;
         if($q['dates']==''){
             $q['dates']=date("Y-m");
         }
+
+        if($p['employee_idx']){
+            $qa['dates']=$q['dates'];
+            $qa['employee_idx']=$p['employee_idx'];
+            $this->kinmuhyou($qa);
+            exit;
+        }
+
+
         $atttbl->getHolidayJsonCalendar();
         $vm->dates=$q['dates'];
         if($q['sort']==''){$q['sort']='depart_asc';}
@@ -1417,6 +1426,315 @@ delete from commute_holiday where project_no is null;
         $vm->setTemplate("attendancev2/list/log_monthly_2024");
         return $vm;
     }
+
+
+    public function toviewtime($time){
+        $h = substr($time,0,2);
+        $m = substr($time,2,2);
+        $s = substr($time,-2,2);
+        if($h=='' && $m==''){
+            return "";
+        }else{
+            return $h.":".$m;
+        }
+    }
+    public function tocalctime($time){
+        $h = substr("0".(floor($time/60)),-3,3);
+        if(strlen($h)>2 && substr($h,0,1)=="0"){
+            $h=substr($h,-2,2);
+        }
+        $m = substr("0".($time - ($h*60)),-2,2);
+
+        if($h=='00' && $m=='00'){
+            return "";
+        }else{
+            return $h.":".$m;
+        }
+    }
+
+    public function kinmuhyou($qa){
+        $config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('ResourcesTable');
+        $atttbl=$this->getServiceLocator()->get('AttendanceTable2');
+
+        if($q['dates']==''){
+            $q['dates']=date("Y-m");
+        }
+        $atttbl->getHolidayJsonCalendar();
+        $q['dates'] = $qa['dates'];
+
+
+        $rand="GNG".rand(1111111,9999999);
+
+        foreach($qa['employee_idx'] as $qemp){
+
+            unset($data);
+
+            $q['employee_idx']=$qemp;
+            $attendancelist=$atttbl->getAttendanceListMember2024($q);
+            $monthlyresult=$atttbl->getAttendanceResult2024($q);
+            $employeeinfo=$tbl->getEmployeeInfo($q['employee_idx']);
+
+
+
+            $html=file_get_contents($_SERVER['DOCUMENT_ROOT'].'/../module/AttendanceV2/view/attendancev2/forms/kinmuhyou.phtml');
+
+
+            $data['kinmu_year'] = substr($q['dates'],0,4);
+            $data['kinmu_month'] = substr($q['dates'],-2,2);
+            $data['employee_idx'] = $q['employee_idx'];
+            $data['depart_name'] = $employeeinfo['depart_name'];
+            $data['position_name'] = $employeeinfo['position_name'];
+            $data['employee_name_kanji_1'] = $employeeinfo['data1']['employee_name_kanji_1'];
+            $data['employee_name_kanji_2'] = $employeeinfo['data1']['employee_name_kanji_2'];
+
+
+
+            $yobi = array("日","月","火","水","木","金","土");
+
+            $default_daily_work_mins = 8*60;
+            $data['paid_holiday']=$monthlyresult['paid_vac_days'];
+            $holidays=$monthlyresult['work_in_holiday_days'];
+            $data['need_working_day']=$monthlyresult['required_work_days'];
+            $data['need_working_day_start']=($data['need_working_day']*8);
+            $data['need_working_day_end']=($data['need_working_day']*8+(20));
+            $data['working_day']=$monthlyresult['work_days'];
+            $data['not_working_day']=$monthlyresult['absence_days'];
+            $data['early_day']=$monthlyresult['early_out'];
+            $data['late_day']=$monthlyresult['late_days'];
+            $data['telework_day']=$monthlyresult['work_days_home'];
+            $data['work_time_mins'] = $this->tocalctime($monthlyresult['work_time_mins']);
+
+            $data['in_legal_overtime_mins']=$monthlyresult['required_work_days'];
+            $data['out_legal_overtime_mins']=$this->tocalctime($monthlyresult['overwork_time_mins']);
+            $data['night_overtime_mins']=$this->tocalctime($monthlyresult['night_overwork_time_mins']);
+            $data['holiday_overtime_mins']=$this->tocalctime($monthlyresult['holiday_overtime_mins']);
+            $data['legal_holiday_overtime_mins']=$this->tocalctime($monthlyresult['legal_holiday_overtime_mins']);
+            $data['holiday_night_overtime_mins']=$this->tocalctime($monthlyresult['night_overwork_time_in_holiday_mins']);
+
+            $data['paid_holiday_mins'] = $this->tocalctime($monthlyresult['paid_holiday_mins']);
+            $data['total_paid_mins'] = $this->tocalctime($monthlyresult['total_paid_mins']);
+
+
+            $data['estimate_prj_startdate']=date("Y/m/d",strtotime($data['estimate_prj_startdate']));
+
+
+            $file = ($_SERVER['DOCUMENT_ROOT']."/member_face/".$data['employee_idx']);
+            $fileinfo=@getimagesize($file);
+            if(!$fileinfo){
+                $file = ($_SERVER['DOCUMENT_ROOT']."/img/user_profile.png");
+                $fileinfo=@getimagesize($file);
+            }
+            switch($fileinfo['mime']){
+                case "image/png": $im = @imagecreatefrompng($file); break;
+                case "image/gif": $im = @imagecreatefromgif($file); break;
+                case "image/jpg": case "image/jpeg": $im = imagecreatefromjpeg($file); break;
+            }
+            $x=150; $y=100; // my final thumb
+            $ratio_thumb=$x/$y; // ratio thumb
+
+            list($xx, $yy) = $fileinfo; // original size
+            $ratio_original=$xx/$yy; // ratio original
+
+            if ($ratio_original>=$ratio_thumb) {
+                $yo=$yy; 
+                $xo=ceil(($yo*$x)/$y);
+                $xo_ini=ceil(($xx-$xo)/2);
+                $xy_ini=0;
+            } else {
+                $xo=$xx; 
+                $yo=ceil(($xo*$y)/$x);
+                $xy_ini=ceil(($yy-$yo)/2);
+                $xo_ini=0;
+            }
+            $img = imagecreatetruecolor($x, $y);
+            imagesavealpha( $img, true );
+            $rgb = imagecolorallocatealpha( $img, 0, 0, 0, 127 );
+            imagefill( $img, 0, 0, $rgb );
+
+            imagecopyresampled($img, $im, 0, 0, $xo_ini, $xy_ini, $x, $y, $xo, $yo);
+            ob_start();
+            imagepng($img);
+            $imgx=ob_get_contents();
+            ob_end_clean();
+            $img = $imgx;
+
+// /img/user_profile.png
+
+
+            $image_data = 'data:image/png' . ';base64,' . base64_encode($img);
+            $data['faceimg']=$image_data;
+
+
+
+            $holidaywork_day=0;
+
+            $t1=explode("{{list_start}}",$html);
+            $t2=explode("{{list_end}}",$t1[1]);
+            $tx=$t2[0];
+            $txxx=''; $tot=0;
+            $i=1;
+            foreach($attendancelist as $l){
+                // print_r($l);
+                if(date("Y-m",strtotime($q['dates']."-".substr("0".$i,-2,2)))!=$q['dates']){
+                    continue;
+                }
+
+                $tnew=$tx;
+                if($l['rowspan']=='2'){
+                    $rs = "style='vertical-align:middle;' rowspan='2'";
+                }else{
+                    $rs = "";
+                }
+                $tnew=str_replace("{{list_rowspan}}",$rs,$tnew);
+
+                if($l['legal_holiday_overtime_mins']!=0){
+                    $holidaywork_day++;
+                }
+
+
+                $td_color="";
+                if(date('w', strtotime($q['dates']."-".substr("0".$i,-2,2)." 01:01:01"))==6){
+                    $td_color="<span style='color:blue;'>";
+                }
+                if(date('w', strtotime($q['dates']."-".substr("0".$i,-2,2)." 01:01:01"))==0){
+                    $td_color="<span style='color:red;'>";
+                }
+                if($l['govholiday']!=''){
+                    $td_color="<span style='color:red;'>";
+                }
+                if($l['member_holiday']!=''){
+                    $td_color="<span style='color:blue;'>";
+                }
+                $tnew=str_replace("{{td_color}}",$td_color,$tnew);
+
+                $tnew=str_replace("{{td_day}}",intval(date('d', strtotime($q['dates']."-".substr("0".$i,-2,2)." 01:01:01"))),$tnew);
+                $tnew=str_replace("{{td_yobi}}",($yobi[date('w', strtotime($q['dates']."-".substr("0".$i,-2,2)." 01:01:01"))]),$tnew);
+
+
+                $addreason = false;
+                $ads = "";
+                if($l['holiday']['holiday_type']!=''){
+                    $addreason = true;
+                    $ads="<span style='color:blue;'>";
+
+                    switch($l['holiday']['holiday_type']){
+                        case "10": $ads.="有給休暇";break;
+                        case "11": $ads.="午前半休";break;
+                        case "12": $ads.="午後半休";break;
+                        case "20": $ads.="夏休み";break;
+                        case "21": $ads.="創立記念日";break;
+                        case "30": $ads.="特別休暇（結婚）";break;
+                        case "31": $ads.="特別休暇（妻の出産）";break;
+                        case "32": $ads.="特別休暇（親族死亡）";break;
+                        case "33": $ads.="特別休暇（在留資格取得）";break;
+                        case "40": $ads.="代休";break;
+                        case "41": $ads.="振替休日";break;
+                        case "80": $ads.="休暇";break;
+                        case "81": $ads.="午前半休";break;
+                        case "82": $ads.="午後半休";break;
+                        case "90": $ads.="その他の休暇";break;
+                        default: $ads.="その他";break;
+                    }
+                    $ads.="</span>";
+                }
+                if($l['is_late']=='y'){
+                    $addreason = true;
+                    $ads.="<span style='color:red;'>遅刻</span>";
+                }
+                if($l['is_early']=='y'){
+                    $addreason = true;
+                    $ads.="<span style='color:red;'>早退</span>";
+                }
+                if($l['govholiday']!='' && $l['start_at']!=''){
+                    $addreason = true;
+                    $ads.="<span style='color:red;'>休日出勤</span>";
+                }
+                if($l['start_at']!='' && $addreason==false){
+                    $ads.="出勤";
+                }
+                $tnew=str_replace("{{ads_type}}",$ads,$tnew);
+
+                $tnew=str_replace("{{start_at}}",$this->toviewtime($l['start_at']),$tnew);
+                $tnew=str_replace("{{end_at}}",$this->toviewtime($l['end_at']),$tnew);
+                $tnew=str_replace("{{rest_time_mins}}",$this->tocalctime($l['rest_time_mins']),$tnew);
+                $tnew=str_replace("{{work_time_mins}}",$this->tocalctime($l['work_time_mins']),$tnew);
+
+                $tnew=str_replace("{{in_legal_overtime_mins}}",$this->tocalctime($l['in_legal_overtime_mins']),$tnew);
+                $tnew=str_replace("{{out_legal_overtime_mins}}",$this->tocalctime($l['out_legal_overtime_mins']),$tnew);
+                $tnew=str_replace("{{night_overtime_mins}}",$this->tocalctime($l['night_overtime_mins']),$tnew);
+                $tnew=str_replace("{{holiday_overtime_mins}}",$this->tocalctime($l['holiday_overtime_mins']),$tnew);
+                $tnew=str_replace("{{legal_holiday_overtime_mins}}",$this->tocalctime($l['legal_holiday_overtime_mins']),$tnew);
+                $tnew=str_replace("{{holiday_night_overtime_mins}}",$this->tocalctime($l['holiday_night_overtime_mins']),$tnew);
+
+                $printdata = $l['holiday']['reason']." ".$l['reason'];
+                if(mb_strlen(str_replace(" ","",$printdata),"UTF-8")>5){
+                    $tnew=str_replace("{{print_data}}",mb_substr($printdata,0,5,"UTF-8")."…",$tnew);
+                }else{
+                    $tnew=str_replace("{{print_data}}",$printdata,$tnew);
+                }
+
+                $txxx.=$tnew;
+
+                $i++;
+            }
+
+            $data['holidaywork_day']=$holidaywork_day;
+
+
+            $html=$t1[0].$txxx.$t2[1];
+
+
+            foreach($data as $k => $v){
+                $html=str_replace("{{".$k."}}",$v,$html);
+            }
+
+            // print_r($html);
+
+            $filename="【".date("Y年n月",strtotime($q['dates']."-01"))."】".$data['employee_name_kanji_1']." ".$data['employee_name_kanji_2']." 勤務表（認証番号：".$rand."）.pdf";
+            $dompdf = new Dompdf();
+            $dompdf->set_option("paperSize", "a4");
+            $dompdf->set_option('defaultMediaType', 'all');
+            $dompdf->set_option('isFontSubsettingEnabled', true);
+            $dompdf->loadHtml($html, 'UTF-8');
+            $dompdf->render();
+            if(!is_dir($_SERVER['DOCUMENT_ROOT'] . "/../data/kinmuhyou")){
+                mkdir($_SERVER['DOCUMENT_ROOT'] . "/../data/kinmuhyou");
+            }
+            if(!is_dir($_SERVER['DOCUMENT_ROOT'] . "/../data/kinmuhyou/".$q['dates'])){
+                mkdir($_SERVER['DOCUMENT_ROOT'] . "/../data/kinmuhyou/".$q['dates']);
+            }
+            $f = fopen($_SERVER['DOCUMENT_ROOT'] . "/../data/kinmuhyou/".$q['dates'].'/'.$filename ,'w+');
+            fwrite($f, $dompdf->output( array("compress" => 0)));
+            fclose($f);
+
+        }
+
+
+        $filename="【".date("Y年n月",strtotime($q['dates']."-01"))."】勤務表.zip";
+        $zip = new \ZipArchive;
+        $zip->open($_SERVER['DOCUMENT_ROOT']."/../data/kinmuhyou/".$q['dates']."/".$filename, \ZipArchive::CREATE|\ZipArchive::OVERWRITE);
+        $findfile = scandir($_SERVER['DOCUMENT_ROOT'].'/../data/kinmuhyou/'.$q['dates']."/");
+        foreach($findfile as $f){
+            if(strstr($f,$rand)){
+                // echo $f."<br/>";
+                $zip->addFile($_SERVER['DOCUMENT_ROOT'].'/../data/kinmuhyou/'.$q['dates']."/".$f,$f);
+            }
+        }
+        $zip->close();
+
+
+        $file_size = filesize($_SERVER['DOCUMENT_ROOT'].'/../data/kinmuhyou/'.$q['dates'].'/'.$filename);
+        header("Content-Type: application/stream");
+        header("Content-Length: ".$file_size);
+        header("Content-Disposition: attachment; filename=".$filename);
+        readfile($_SERVER['DOCUMENT_ROOT'].'/../data/kinmuhyou/'.$q['dates'].'/'.$filename);
+
+        Header("Location: /attendance/v2/logmonthly_2024?dates=".$q['dates']);
+        exit;
+    }
+
+
 
 
     public function logyearlyAction(){

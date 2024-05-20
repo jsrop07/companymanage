@@ -1,0 +1,170 @@
+<meta http-ｅquiv='Content-Type' content='text/html; charset=utf-8' />
+<style>
+body,div,p,span,td { font-family:ipaexm; font-size:10px;}
+.page_break p{padding:0;margin:0;}
+.clearfix{
+	clear:both;
+}
+table{width:100%;padding:0;margin:0;border-spacing: 0;}
+table tr{padding:0;margin:0;}
+table tr td,table tr th{margin:0;padding:3px;text-align: center;border-top:1px solid;border-left:1px solid;}
+table tr td:last-child,table tr th:last-child{
+	border-right:1px solid;
+}
+table tr:last-child td,table tr:last-child th{
+	border-bottom:1px solid;
+}
+.text-right{text-align:right;}
+.text-left{text-align:left;}
+.text-center{text-align:center;}
+</style>
+<body>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+</style>
+
+
+<div class='' style='position:relative;height:34px;overflow:hidden;'>
+	<div style='text-align:center;position:relative;z-index:4;font-size:14pt;'>
+		{{kinmu_year}}年{{kinmu_month}}月 
+	</div>
+</div>
+
+
+<div>
+	<div style='display:block;float:left;vertical-align: middle;'>
+		<div style='display:flex;justify-content:center;align-items:center;height:100px;width:150px;overflow:hidden;border:1px solid #aaaaaa;'>
+			<img style='flex-shrink: 1;height:100px;object-fit: cover;' src='{{faceimg}}'/>
+		</div>
+	</div>
+	<div style='float:left;margin-left:30px;margin-top:40px;padding-right:5px;padding-left:5px;padding-bottom:0;'>
+		<div style='float:left;'>
+			{{depart_name}}
+			<br/>
+			{{position_name}}
+		</div>
+		<div style='float:left;margin-left:100px;font-size:20px;'>
+			{{employee_name_kanji_1}} {{employee_name_kanji_2}}
+		</div>
+		<p class='clearfix'></p>
+	</div>
+	<div class='list' style='float:right;margin:0;padding:0;margin-top:30px;'>
+		<table class='table table-bordered' style='width:auto;padding:0;margin:0;'>
+			<tr>
+				<th style='background-color:#efefef;'>総労働時間</th>
+				<td style='font-size:1.4em;font-weight:bold;'>
+					{{total_paid_mins}}</td>
+			</tr>
+		</table>
+	</div>
+	<p class='clearfix'></p>
+</div>
+<p class='clearfix'></p>
+
+<div class='list' style='margin-top:10px;padding:0px;'>
+	<table class='table table-bordered'>
+		<tr style='background-color:#efefef;font-size:10px;'>
+			<th>要出勤日数</th>
+			<th colspan='2'>出勤日数（在宅）</th>
+			<th>欠勤日数</th>
+			<th>遅刻日数</th>
+			<th>早退日数</th>
+			<th>休日出勤</th>
+			<th>使用有給休暇</th>
+		</tr>
+		<tr style="color: #000000;font-size: 20px;font-size:10px;">
+			<td>{{need_working_day}}</td>
+			<td colspan='2'>{{working_day}}({{telework_day}})</td>
+			<td>{{not_working_day}}</td>
+			<td>{{late_day}}</td>
+			<td>{{early_day}}</td>
+			<td>{{holidaywork_day}}</td>
+			<td>{{paid_holiday}}</td>
+		</tr>
+
+		<tr style='background-color:#efefef;font-size:10px;'>
+			<th rowspan='2'>所定労働時間</th>
+			<th colspan='2' style='padding-top:4px;padding-bottom:4px;'>勤務時間</th>
+			<th rowspan='2'>法定外<br/>残業時間</th>
+			<th rowspan='2'>深夜<br/>残業時間</th>
+			<th rowspan='2'>法定外休日<br/>労働時間</th>
+			<th rowspan='2'>休日<br/>労働時間</th>
+			<th rowspan='2'>休日深夜<br/>残業時間</th>
+		</tr>
+
+		<tr style='background-color:#efefef;font-size:10px;'>
+			<th style='padding-top:4px;padding-bottom:4px;'>実質勤務時間</th>
+			<th style='padding-top:4px;padding-bottom:4px;border-right:0;–'>有給休暇分</th>
+		</tr>
+		<tr style="color: #000000;font-family: 'Noto Sans JP', sans-serif;font-size: 20px;">
+			<td>{{need_working_day_start}}h ~ {{need_working_day_end}}h</td>
+			<td>{{work_time_mins}}</td>
+			<td>{{paid_holiday_mins}}</td>
+			<td>{{out_legal_overtime_mins}}</td>
+			<td>{{night_overtime_mins}}</td>
+
+			<td>{{holiday_overtime_mins}}</td>
+			<td>{{legal_holiday_overtime_mins}}</td>
+			<td>{{holiday_night_overtime_mins}}</td>
+
+		</tr>
+
+
+		</tr>
+	</table>
+</div>
+
+
+
+<div class='list' style='margin-top:10px;'>
+	<table class='table table-bordered'>
+		<tr class='thead' style='background-color:#efefef;font-size:10px;'>
+		<!-- 修正
+		作成：丁錫圓
+		作成日：2024/02/15
+		修正前：text-center
+		修正後： -->
+			<th class='text-center' style='width:10%;'>日付</th>
+			<!-- <th class='text-left' style='max-width:;'>プロジェクト</th> -->
+			<th class='text-center' style='max-width:;'>勤怠区分</th>
+			<th class='text-center' style='max-width:;'>始業時刻</th>
+			<th class='text-center' style='max-width:;'>終業時刻</th>
+			<th class='text-center' style='max-width:;'>休憩時間</th>
+			<th class='text-center' style='max-width:;'>勤務時間</th>
+			<th class='text-center' style='max-width:;'>法定内<br/>残業時間</th>
+			<th class='text-center' style='max-width:;'>法定外<br/>残業時間</th>
+			<th class='text-center' style='max-width:;'>深夜<br/>残業時間</th>
+			<th class='text-center' style='max-width:;'>法定外休日<br/>労働時間</th>
+			<th class='text-center' style='max-width:;'>法定休日<br/>労働時間</th>
+			<th class='text-center' style='max-width:;'>休日深夜<br/>残業時間</th>
+			<th class='text-left' style='max-width:;'>備考</th>
+		</tr>
+
+		{{list_start}}
+				<tr>
+					<td class='text-center'{{list_rowspan}}>
+						{{td_color}}
+						{{td_day}}
+						（{{td_yobi}}）
+						</span>
+					</td>
+
+					<td class='text-center'>{{ads_type}}</td>
+					<td class='text-center'>{{start_at}}</td>
+					<td class='text-center'>{{end_at}}</td>
+					<td class='text-center'>{{rest_time_mins}}</td>
+					<td class='text-center'>{{work_time_mins}}</td>
+
+					<td class='text-center'>{{in_legal_overtime_mins}}</td>
+					<td class='text-center'>{{out_legal_overtime_mins}}</td>
+					<td class='text-center'>{{night_overtime_mins}}</td>
+					<td class='text-center'>{{holiday_overtime_mins}}</td>
+					<td class='text-center'>{{legal_holiday_overtime_mins}}</td>
+					<td class='text-center'>{{holiday_night_overtime_mins}}</td>
+
+					<td class='text-left'>{{print_data}}</td>
+		</tr>
+		{{list_end}}
+	</table>
+</div>
