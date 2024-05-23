@@ -1,0 +1,361 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item"> 休暇管理</li>
+    <li class="breadcrumb-item active"><a href='/vacation/top'>休暇状況</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+.card .card-body dt {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+
+.card .card-body dd {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+</style>
+
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);' />
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>' />
+
+
+<div class='' style='position:relative;height:34px;overflow:hidden;margin-top:20px;'>
+    <div style='text-align:center;position:relative;;z-index:4;font-size:16pt;'>
+        <a href='/vacation/top?dates=<?php echo date("Y",strtotime("1 years ago",strtotime($this->dates."-04-01 01:01:01")))?>'
+            onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー" /></a>
+        &nbsp; &nbsp;
+        <?php echo date("Y年",strtotime($this->dates."-04-01"));?>～<?php echo date("Y年",strtotime($this->dates."-04-01")+60*60*24*365);?>
+        <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt=""
+                width="28" height="28" title="カレンダー" id='datepickerview' /></a>
+        &nbsp; &nbsp;
+        <a <?php
+/*
+        if(date("Ym",strtotime("+1 months",strtotime($this->dates."-01 01:01:01")))>date("Ym",strtotime(date("Y-m-01 01:01:01")))){
+            ?>onclick='alert("未来の日付です。")'
+            <?php 
+        }else{
+*/
+            ?>href='/vacation/top?dates=<?php echo date("Y",strtotime("+1 years",strtotime($this->dates."-04-01 01:01:01")))?>' <?php
+//      }
+        ?> onclick='showon();'><img src="/icons/chevron-right.svg" alt="" width="28" height="28" title="カレンダー" /></a>
+    </div>
+</div>
+
+
+<style type='text/css'>
+    .list{
+        overflow:hidden;
+    }
+    .list .table{
+        position:relative;
+        left:-20px;
+        right:-20px;
+        width:calc(100% + 40px);
+    }
+
+    .list .table tr th, .theadtd{
+        background-color:#efffff;
+    }
+</style>
+
+<style type='text/css'>
+    .top_listed{
+        margin-top:20px;
+        position:relative;
+        width:100%;
+        display:flex;
+    }
+    .listed_box{
+        position:relative;
+        margin-top:2px;
+        z-index:5;
+        padding:0;
+        width:100%;
+        display:block;
+    }
+    .listed_box .case{
+        display:inline-block;
+        width: calc(12.5%);
+        padding:0;
+        margin:0;
+        position:relative;
+    }
+    .listed_box .case .inner{
+        height:50px;
+        padding:0;
+        margin:10px;
+        margin-top:0;
+        padding-left:10px;
+        padding-right:10px;
+        position:relative;
+        background-color:white;
+        border:1px solid #aaaaaa;
+        border-radius:10px;
+        cursor:pointer;
+    }
+    .listed_box .case .inner:hover{
+        background-color:#efefef;
+    }
+
+    .listed_box .case-first{
+        margin-left:0;
+    }
+    .listed_box .case-last{
+        background-color: red;
+    }
+
+    .listed_box .case .inner p{
+        display:inline-block;
+        position:absolute;
+        bottom:5px;
+        padding:0;
+        margin:0;
+    }
+    .listed_box .case .inner div{
+        display:inline-block;
+        position:absolute;
+        bottom:0px;
+        right:10px;
+        min-width:60px;
+        text-align:right;
+        background-color:transparent;
+        vertical-align: bottom;
+        border:0;
+    }
+    .listed_box .case .inner div span{
+        font-size:2em;
+    }
+    .listed_box .big{
+        width:25%;
+    }
+
+</style>
+<?php 
+$total_worker=sizeof($this->vacationlist);
+$yasumi_keigo=0;
+$yasumi_hoyuku=0;
+$yasumi_other=0;
+$other_status=0;
+?>
+<div class='top_listed' style='min-width:1282px;'>
+    <div class='listed_box'>
+        <div class='case big'>
+            <div class='inner case-first' style='margin-left:0;' onclick='location_change(" ");' id='ac_all'>
+                <p>就業中</p>
+                <div>
+                    <span><?php echo $total_worker?></span>名
+                </div>
+            </div>
+        </div><div class='case' style='float:right;'>
+            <div class='inner' onclick='location_change("is_in_legal_overtime_mins");' id='ac_in_legal_overtime_mins'>
+                <p>その他</p>
+                <div>
+                    <span><?php echo $other_status?></span>名
+                </div>
+            </div>
+        </div><div class='case' style='float:right;'>
+            <div class='inner' onclick='location_change("is_early");' id='ac_early'>
+                <p>休職（その他）</p>
+                <div>
+                    <span><?php echo $yasumi_other?></span>名
+                </div>
+            </div>
+        </div><div class='case' style='float:right;'>
+            <div class='inner' onclick='location_change("is_late");' id='ac_late'>
+                <p>休職（育児）</p>
+                <div>
+                    <span><?php echo $yasumi_hoyuku?></span>名
+                </div>
+            </div>
+        </div><div class='case' style='float:right;'>
+            <div class='inner' onclick='location_change("is_notwork");' id='ac_notwork'>
+                <p>休職（介護）</p>
+                <div>
+                    <span><?php echo $yasumi_keigo?></span>名
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<script type='text/javascript'>
+    function fixMonth(year,month){
+        if(confirm("納付を確定しますか？")){
+            location.href='/vacation/topfix?year='+year+'&month='+month;
+        }
+    }
+</script>
+<style type='text/css'>
+	h4{
+		font-weight:bold;
+		border-bottom:2px solid #aaaaaa;
+		margin-bottom:10px;
+		max-width:200px;
+		margin-top:40px;
+	}
+</style>
+<h4>休職状況</h4>
+<div class='list' style='margin-top:20px;padding-bottom:0px;'>
+    <table class=' table table-bordered' style='margin-bottom:0;'>
+        <tr class='thead'>
+            <th class='text-center' rowspan='2' style=''>No.</th>
+            <th class='text-center' rowspan='2' style=''>氏名</th>
+            <th class='text-center' rowspan='2' style=''>区分</th>
+            <th class='text-center' colspan='2' style=''>期間</th>
+            <th class='text-center' rowspan='2' style=''>事由</th>
+            <th class='text-center' rowspan='2' style=''>申請日</th>
+            <th class='text-center' rowspan='2' style=''>承認者</th>
+            <th class='text-center' rowspan='2' style=''>承認日</th>
+            <th class='text-center' rowspan='2' style=''>ステータス	</th>
+            <th class='text-center' rowspan='2' style=''>備考</th>
+        </tr>
+        <tr>
+            <th class='text-center' style=''>開始日</th>
+            <th class='text-center' style=''>終了日</th>
+        </tr>
+
+            <tr>
+                <td colspan='11' class='text-center' style='padding-top:40px;padding-bottom:40px;text-weight:bold;'>休職申請・承認機能の準備中です。（６月１週目作成予定）</td>
+            </tr>
+
+    </table>
+</div>
+
+
+<div style='position:relative;'>
+	<h4 style='float:left;'>有給状況</h4>
+	<div class='' style='position:absolute;top:40px;right:0;height:34px;overflow:hidden;'>
+		<div style='position:relative;float:left;margin-top:2px;z-index:5;'>
+			<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+				<a href='/vacation/month?dates=<?php echo $this->dates?>' class="btn btn-secondary" onclick='showon();'>月</a>
+				<a href='/vacation/year?dates=<?php echo $this->dates?>' class="btn btn-secondary" onclick='showon();'>年</a>
+				<a href='/vacation/member' class="btn btn-secondary" onclick='showon();'>人</a>
+			</div>
+		</div>
+	</div>
+</div>
+<p class='clearfix' style='padding:0;margin:0;'></p>
+
+<div class='list' style='clear:both;margin-top:10px;padding-bottom:0px;'>
+    <table class=' table table-bordered' style='margin-bottom:0;'>
+        <tr class='thead'>
+            <th class='text-center' rowspan='2' style=''>No.</th>
+            <th class='text-center' rowspan='2' style=''>氏名</th>
+            <th class='text-center' colspan='9' style=''><?php echo date("Y年",strtotime($this->dates."-04-01"));?></th>
+            <th class='text-center' colspan='3' style=''><?php echo date("Y年",strtotime($this->dates."-04-01")+60*60*24*365);?></th>
+            <th class='text-center' rowspan='2' style=''>有給日数</th>
+            <th class='text-center' rowspan='2' style=''>有給残数<br/>今年（去年）</th>
+
+        </tr>
+        <tr>
+            <?php for($i=0;$i<9;$i++):?>
+                <th class='text-center' style=''><?php echo (4+$i)?>月</th>
+            <?php endfor?>
+            <?php for($i=0;$i<3;$i++):?>
+                <th class='text-center' style=''><?php echo (1+$i)?>月</th>
+            <?php endfor?>
+        </tr>
+
+        <?php $aii=1; 
+        if(sizeof($this->vacationlist)>0):
+            $abci=0;
+            foreach($this->vacationlist as $l):
+								$uses_days=0;
+                $abci++;?>
+                <tr <?php
+                ?>>
+
+                    <td class='text-center' style='width:50px;'><?php echo $abci?></td>
+                    <td class='text-left'><a href='/vacation/memberdetail?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['top_year']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
+
+                    <?php for($i=0;$i<9;$i++):?>
+                        <?php 
+                        if($l['holiday_history']['ir_'.$this->dates."-".substr("0".(4+$i),-2,2).""]==''){
+                            ?><td class='text-center' style='<?php if(date("Ym")>$this->dates.substr("0".(4+$i),-2,2)){ echo "color:red;"; }?>'>0<?php
+                        }else{
+                            ?><td class='text-center' style=''><?php echo number_format($l['holiday_history']['ir_'.$this->dates."-".substr("0".(4+$i),-2,2).""]);
+                            $uses_days+=$l['holiday_history']['ir_'.$this->dates."-".substr("0".(4+$i),-2,2).""];
+                            $usemonth[(4+$i)]++;
+                        }
+                        ?></td>
+                    <?php endfor?>
+                    <?php for($i=0;$i<3;$i++):?>
+                        <?php
+                        if($l['holiday_history']['ir_'.($this->dates+1)."-".substr("0".(1+$i),-2,2).""]==''){
+                            ?><td class='text-center' style='<?php if(date("Ym")>($this->dates+1).substr("0".(1+$i),-2,2)){ echo "color:red;"; }?>'>0<?php
+                        }else{
+                            ?><td class='text-center' style=''><?php echo number_format($l['holiday_history']['ir_'.($this->dates+1)."-".substr("0".(1+$i),-2,2).""]);
+                            $uses_days+=$l['holiday_history']['ir_'.($this->dates+1)."-".substr("0".(1+$i),-2,2).""];
+                            $usemonth[(1+$i)]++;
+                        }
+                        ?></td>
+                    <?php endfor?>
+
+                    <td class='text-center'>
+                    	<?php echo $uses_days?>
+                    </td>
+                    <td class='text-center'>
+                    	<?php echo (($l['holidays']-$l['holidays_used'])."(".($l['holidays_prevyear']-$l['holidays_prevyear_used'])).")"?>
+                    </td>
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;text-weight:bold;'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+        <tr style='border-top:2px solid #eeeeee;'>
+        	<td class='theadtd' colspan='2' class='text-center'>有給状況</td>
+          <?php for($i=0;$i<9;$i++):?>
+              <td class='text-center' style=''><?php echo number_format($usemonth[(4+$i)]);?>/<?php echo $total_worker?></td>
+          <?php endfor?>
+          <?php for($i=0;$i<3;$i++):?>
+              <td class='text-center' style=''><?php echo number_format($usemonth[(1+$i)]);?>/<?php echo $total_worker?></td>
+          <?php endfor?>
+        </tr>
+        <tr style='border-top:2px solid #eeeeee;'>
+        	<td class='theadtd' colspan='2' class='text-center'>承認対象</td>
+          <?php for($i=0;$i<9;$i++):?>
+              <td class='text-center' style=''>
+              	<input type='checkbox' name='shouninn[]' value='<?php echo ($this->dates)."-".substr("0".(4+$i),-2,2)?>'/>
+              </td>
+          <?php endfor?>
+          <?php for($i=0;$i<3;$i++):?>
+              <td class='text-center' style=''>
+              	<input type='checkbox' name='shouninn[]' value='<?php echo ($this->dates+1)."-".substr("0".(1+$i),-2,2)?>'/>
+              </td>
+          <?php endfor?>
+        </tr>
+        <tr style='border-top:2px solid #eeeeee;'>
+        	<td class='theadtd' colspan='2' class='text-center'>承認</td>
+          <?php for($i=0;$i<9;$i++):?>
+              <td class='text-center' style=''>
+              	
+              </td>
+          <?php endfor?>
+          <?php for($i=0;$i<3;$i++):?>
+              <td class='text-center' style=''>
+              	
+              </td>
+          <?php endfor?>
+        </tr>
+
+    </table>
+</div>
+
+<p class='text-right' style='margin-top:15px;'>
+        <a href='#none' onclick='alert("準備中です");return false;' class='btn btn-warning' style='text-align:center;width:auto;'>承認</a>
+        <!-- <a href='/vacation/topedit?dates=<?php echo $this->dates?>' class='btn btn-warning'>新規登録（個別）</a> -->
+    </p> 
+<!-- ここまで -->
+

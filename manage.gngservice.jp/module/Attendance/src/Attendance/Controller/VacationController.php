@@ -24,7 +24,7 @@ class VacationController extends AbstractActionController
 
 
 	public function indexAction(){
-		$this->redirect()->toUrl("/vacation/month");
+		$this->redirect()->toUrl("/vacation/top");
 
 	}
 
@@ -54,6 +54,31 @@ class VacationController extends AbstractActionController
 		return $vm;
 
 	}
+
+
+
+    public function topAction(){
+        $this->loginCheck();
+        $config=$this->getServiceLocator()->get('config');
+        $tbl=$this->getServiceLocator()->get('VacationTable');
+
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $r=$this->params()->fromRoute();
+        $vm=new ViewModel();
+        if($q['dates']==''){
+            $q['dates']=date("Y");
+        }
+        $vm->dates=$q['dates'];
+        if($q['sort']==''){$q['sort']='depart_asc';}
+        $vm->sort=$q['sort'];
+        $vm->search_key=str_replace("'",'"',$q['search_key']);
+        $vm->vacationlist=$tbl->getAllMemberList($q);
+
+        $this->layout()->setVariables(array('config'=>$config));
+        $vm->setTemplate("attendance/vacation/top");
+        return $vm;
+    }
 
 
 

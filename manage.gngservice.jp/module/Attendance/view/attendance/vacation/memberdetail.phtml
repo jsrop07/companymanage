@@ -84,7 +84,7 @@ $yobi = array("日","月","火","水","木","金","土");
                     <?php if(strstr($l['reason_type'],"11")):?>有給休暇（午前）<?php endif?>
                     <?php if(strstr($l['reason_type'],"12")):?>有給休暇（午後）<?php endif?>
                 </td>
-                <td><?php if($l['reason']==''){ echo "<span style='color:gray'>未登録</span>";}else{ echo $l['reason']; }?>
+                <td class='text-left'><?php if($l['reason']==''){ echo "<span style='color:gray'>未登録</span>";}else{ echo $l['reason']; }?>
                 </td>
                 <td class='text-center'>
                     <?php if($l['pm']=='plus'){echo "<span style='color:red;'>+";}else if($l['pm']=='minus'){echo "<span style='color:minus;'>-";}?><?php if($l['pm']!='zero'){ echo $l['amount']; }else{ echo "-"; }?></span>

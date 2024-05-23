@@ -18,6 +18,46 @@
 		line-height: 38px;
 	}
 </style>
+<style type='text/css'>
+    .cardbox{
+        text-align:left;
+        border-radius:5px;
+        background-color:#eeffff;
+        padding:3px;
+        border:1px solid #aaaaaa;
+        margin-left:5px;
+        margin-right:5px;
+        margin-bottom:0;
+
+    }
+    .cardred{
+        background-color:#eeeeff;
+        margin-left:0;
+    }
+    .cardboxsize2{
+        margin-left:5px;
+        display:inline-block;
+        width:95px;
+        text-align: right;
+    }
+    .cardboxsize3{
+        margin-left:5px;
+        display:inline-block;
+        width:calc(100% - 38px);
+        text-align: right;
+    }
+
+    .cardboxcasesizebig{
+        width:306px;
+    }
+    .cardboxcasesizemiddle{
+        width:140px;
+    }
+    .cardboxcasesizesmall{
+        width:140px;
+    }
+</style>
+
 <?php
 function toviewtime($time){
     $h = substr($time,0,2);
@@ -132,7 +172,8 @@ function tocalctime($time){
                     }
                 ?>'/>
             </dd>
-            <dt>支給総額</dt>
+
+            <dt>支給合計</dt>
             <dd>
                 <input type='text' style='width:150px;text-align: right;' readonly='readonly' class='form-control' name='total_salary_amount' id='total_salary_amount' value='<?php
                     if($this->data['total_salary_amount']!=''){
@@ -142,490 +183,475 @@ function tocalctime($time){
                     }
                 ?>'/>
             </dd>
-<style type='text/css'>
-    .cardbox{
-        text-align:left;
-        border-radius:5px;
-        background-color:#eeffff;
-        padding:3px;
-        border:1px solid #aaaaaa;
-        margin-left:5px;
-        margin-right:5px;
-        margin-bottom:0;
+            <dt>内訳</dt>
+            <dd>
+                <div style='border:1px solid #aaaaaa;border-radius:5px;padding:10px;display:block;position:relative;padding-bottom:0;'>
+                    <dl>
+                        <dd style='align-items: center;display:flex;'>
+                            <p class='cardbox cardred'>
+                                合計
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_default_amount' id='salary_total_default_amount' value='<?php
+                                    if($this->data['salary_total_default_amount']!=''){
+                                        echo $this->data['salary_total_default_amount'];
+                                    }else{
+                                        echo "0";
+                                    }
+                                ?>'/>
+                            </p>
+                            ＝
+                            <p class='cardbox cardboxcasesizesmall'>
+                                基本給
+                                <input type='text' style='width:100%;text-align: right;' class='form-control' id='salary_base' name='salary_base' value='<?php
+                                    if($this->data['salary_base']!=''){
+                                        echo $this->data['salary_base'];
+                                    }else{
+                                        echo $this->setdata['salaryinfo']['detail']['salary_base'];
+                                    }
+                                ?>'/>
+                            </p>
+                            ＋
+                            <p class='cardbox cardboxcasesizesmall'>
+                                固定残業代
+                                <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_overtime' id='salary_overtime' value='<?php
+                                    if($this->data['salary_overtime']!=''){
+                                        echo $this->data['salary_overtime'];
+                                    }else{
+                                        echo $this->setdata['salaryinfo']['detail']['salary_overtime'];
+                                    }
+                                ?>'/>
+                            </p>
+                            <?php if($this->setdata['salaryinfo']['class_id']=='A'):?>
+                            ＋
+                            <p class='cardbox cardboxcasesizesmall'>
+                                役職手当
+                                <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_position' id='salary_position' value='<?php
+                                    if($this->data['salary_position']!=''){
+                                        echo $this->data['salary_position'];
+                                    }else{
+                                        echo $this->setdata['salaryinfo']['detail']['salary_position'];
+                                    }
+                                ?>'/>
+                            </p>
+                            <?php else:?>
+                                <input type='hidden' name='salary_position' id='salary_position' value='<?php
+                                    if($this->data['salary_position']!=''){
+                                        echo $this->data['salary_position'];
+                                    }else{
+                                        echo $this->setdata['salaryinfo']['detail']['salary_position'];
+                                    }
+                                ?>'/>
+                            <?php endif?>
+                            ＋
+                            <p class='cardbox cardboxcasesizesmall'>
+                                退職手当
+                                <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_retire' id='salary_retire' value='<?php
+                                    if($this->data['salary_retire']!=''){
+                                        echo $this->data['salary_retire'];
+                                    }else{
+                                        echo $this->setdata['salaryinfo']['detail']['salary_retire'];
+                                    }
+                                ?>'/>
+                            </p>
+                            ＋
+                            <p class='cardbox cardboxcasesizesmall'>
+                                住宅手当
+                                <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_housing' id='salary_housing' value='<?php
+                                    if($this->data['salary_housing']!=''){
+                                        echo $this->data['salary_housing'];
+                                    }else{
+                                        echo $this->setdata['salaryinfo']['detail']['salary_housing'];
+                                    }
+                                ?>'/>
+                            </p>
+                        </dd>
 
-    }
-    .cardred{
-        background-color:#eeeeff;
-        margin-left:0;
-    }
-    .cardboxsize2{
-        margin-left:5px;
-        display:inline-block;
-        width:95px;
-        text-align: right;
-    }
-    .cardboxsize3{
-        margin-left:5px;
-        display:inline-block;
-        width:calc(100% - 38px);
-        text-align: right;
-    }
-
-    .cardboxcasesizebig{
-        width:306px;
-    }
-    .cardboxcasesizemiddle{
-        width:140px;
-    }
-    .cardboxcasesizesmall{
-        width:140px;
-    }
-</style>
-
-            <dt>給与額</dt>
-            <dd style='align-items: center;display:flex;'>
-                <p class='cardbox cardred'>
-                    合計
-                    <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_default_amount' id='salary_total_default_amount' value='<?php
-                        if($this->data['salary_total_default_amount']!=''){
-                            echo $this->data['salary_total_default_amount'];
-                        }else{
-                            echo "0";
-                        }
-                    ?>'/>
-                </p>
-                ＝
-                <p class='cardbox cardboxcasesizesmall'>
-                    基本給
-                    <input type='text' style='width:100%;text-align: right;' class='form-control' id='salary_base' name='salary_base' value='<?php
-                        if($this->data['salary_base']!=''){
-                            echo $this->data['salary_base'];
-                        }else{
-                            echo $this->setdata['salaryinfo']['detail']['salary_base'];
-                        }
-                    ?>'/>
-                </p>
-                ＋
-                <p class='cardbox cardboxcasesizesmall'>
-                    固定残業代
-                    <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_overtime' id='salary_overtime' value='<?php
-                        if($this->data['salary_overtime']!=''){
-                            echo $this->data['salary_overtime'];
-                        }else{
-                            echo $this->setdata['salaryinfo']['detail']['salary_overtime'];
-                        }
-                    ?>'/>
-                </p>
-                <?php if($this->setdata['salaryinfo']['class_id']=='A'):?>
-                ＋
-                <p class='cardbox cardboxcasesizesmall'>
-                    役職手当
-                    <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_position' id='salary_position' value='<?php
-                        if($this->data['salary_position']!=''){
-                            echo $this->data['salary_position'];
-                        }else{
-                            echo $this->setdata['salaryinfo']['detail']['salary_position'];
-                        }
-                    ?>'/>
-                </p>
-                <?php else:?>
-                    <input type='hidden' name='salary_position' id='salary_position' value='<?php
-                        if($this->data['salary_position']!=''){
-                            echo $this->data['salary_position'];
-                        }else{
-                            echo $this->setdata['salaryinfo']['detail']['salary_position'];
-                        }
-                    ?>'/>
-                <?php endif?>
-                ＋
-                <p class='cardbox cardboxcasesizesmall'>
-                    退職手当
-                    <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_retire' id='salary_retire' value='<?php
-                        if($this->data['salary_retire']!=''){
-                            echo $this->data['salary_retire'];
-                        }else{
-                            echo $this->setdata['salaryinfo']['detail']['salary_retire'];
-                        }
-                    ?>'/>
-                </p>
-                ＋
-                <p class='cardbox cardboxcasesizesmall'>
-                    住宅手当
-                    <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_housing' id='salary_housing' value='<?php
-                        if($this->data['salary_housing']!=''){
-                            echo $this->data['salary_housing'];
-                        }else{
-                            echo $this->setdata['salaryinfo']['detail']['salary_housing'];
-                        }
-                    ?>'/>
-                </p>
-            </dd>
-
-            <dt>残業手当</dt>
-            <input type='hidden' id='salary_timebase' value='<?php echo $this->setdata['salaryinfo']['detail']['salary_timebase']?>'/>
-            <dd style='align-items: center;display:flex;position:relative;'>
-                <p class='cardbox cardred' style='position:absolute;top:0;'>
-                    合計
-                    <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_overtime_amount' id='salary_total_overtime_amount' value='<?php
-                        if($this->data['salary_total_overtime_amount']!=''){
-                            echo $this->data['salary_total_overtime_amount'];
-                        }else{
-                            echo "0";
-                        }
-                    ?>'/>
-                </p>
-                <p style='width:112px;'>
-                </p>
-                ＝
-                <p class='cardbox cardboxcasesizemiddle'>
-                    時外残業
-                    <br/>
-                    時間<input type='text' class='form-control cardboxsize2' name='salary_overworktime_mins' id='salary_overworktime_mins' value='<?php
-                        if($this->data['salary_overworktime_mins']!=''){
-                            echo $this->data['salary_overworktime_mins'];
-                        }else{
-                            if(tocalctime($this->data['workinfo']['overwork_time_mins'])<=(60)){
-                                echo ceil(tocalctime($this->data['workinfo']['overwork_time_mins'])*100)/100;
-                            }else{
-                                echo "60.0";
-                            }
-                        }
-                    ?>'/><br/>
-                    手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_overworktime_amount' id='salary_overworktime_amount' value='<?php
-                        if($this->data['salary_overworktime_amount']!=''){
-                            echo $this->data['salary_overworktime_amount'];
-                        }else{
-                            if(tocalctime($this->data['workinfo']['overwork_time_mins'])<(60)){
-                                echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['overwork_time_mins']))*100)/100*1.25);
-                            }else{
-                                echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*60*1.25));
-                            }
-                        }
-                    ?>'/>
-                </p>
-                ＋
-                <p class='cardbox cardboxcasesizemiddle'>
-                    60超残業
-                    <br/>
-                    時間<input type='text' class='form-control cardboxsize2' name='salary_60overtime_mins' id='salary_60overtime_mins' value='<?php
-                        if($this->data['salary_60overtime_mins']!=''){
-                            echo $this->data['salary_60overtime_mins'];
-                        }else{
-                            if(tocalctime($this->data['workinfo']['overwork_time_mins'])>60){
-                                echo ceil(tocalctime($this->data['workinfo']['overwork_time_mins']-(60*60))*100)/100;
-                            }else{
-                                echo 0;
-                            }
-                        }
-                    ?>'/><br/>
-                    手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_60overtime_amount' id='salary_60overtime_amount' value='<?php
-                        if($this->data['salary_60overtime_amount']!=''){
-                            echo $this->data['salary_60overtime_amount'];
-                        }else{
-                            if(tocalctime($this->data['workinfo']['overwork_time_mins'])<=60){
-                                echo 0;
-                            }else{
-                                echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['overwork_time_mins'])-60))*1.5);
-                            }
-                        }
-                    ?>'/>
-                </p>
-                ＋
-                <p class='cardbox cardboxcasesizemiddle'>
-                    深夜残業
-                    <br/>
-                    時間<input type='text' class='form-control cardboxsize2' name='salary_overnight_mins' id='salary_overnight_mins' value='<?php
-                        if($this->data['salary_overnight_mins']!=''){
-                            echo $this->data['salary_overnight_mins'];
-                        }else{
-                            echo ceil(tocalctime($this->data['workinfo']['night_overwork_time_mins'])*100)/100;
-                        }
-                    ?>'/><br/>
-                    手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_overnight_amount' id='salary_overnight_amount' value='<?php
-                        if($this->data['salary_overnight_amount']!=''){
-                            echo $this->data['salary_overnight_amount'];
-                        }else{
-                            echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['night_overwork_time_mins'])*100)/100)*1.5);
-                        }
-                    ?>'/>
-                </p>
-                ＋
-                <p class='cardbox cardboxcasesizemiddle'>
-                    休日労働
-                    <br/>
-                    時間<input type='text' class='form-control cardboxsize2' name='salary_holidaywork_mins' id='salary_holidaywork_mins' value='<?php
-                        if($this->data['salary_holidaywork_mins']!=''){
-                            echo $this->data['salary_holidaywork_mins'];
-                        }else{
-                            echo ceil(tocalctime($this->data['workinfo']['holiday_overtime_mins'])*100)/100;
-                        }
-                    ?>'/><br/>
-                    手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_holidaywork_amount' id='salary_holidaywork_amount' value='<?php
-                        if($this->data['salary_holidaywork_amount']!=''){
-                            echo $this->data['salary_holidaywork_amount'];
-                        }else{
-                            echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['holiday_overtime_mins'])*100)/100)*1.35);
-                        }
-                    ?>'/>
-                </p>
-                ＋
-                <p class='cardbox cardboxcasesizemiddle'>
-                    休日深夜残業
-                    <br/>
-                    時間<input type='text' class='form-control cardboxsize2' name='salary_holidaynightwork_mins' id='salary_holidaynightwork_mins' value='<?php
-                        if($this->data['salary_holidaynightwork_mins']!=''){
-                            echo $this->data['salary_holidaynightwork_mins'];
-                        }else{
-                            echo ceil(tocalctime($this->data['workinfo']['night_overwork_time_in_holiday_mins'])*100)/100;
-                        }
-                    ?>'/><br/>
-                    手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_holidaynightwork_amount' id='salary_holidaynightwork_amount' value='<?php
-                        if($this->data['salary_holidaynightwork_amount']!=''){
-                            echo $this->data['salary_holidaynightwork_amount'];
-                        }else{
-                            echo @ceil(
-                                        (
-                                            $this->setdata['salaryinfo']['detail']['salary_timebase']
-                                            *
-                                            ceil(tocalctime(
-                                                $this->data['workinfo']['night_overwork_time_in_holiday_mins']
-                                            )*100)/100
-                                        )
-                                        *
-                                        1.65
-                                    );
-                        }
-                    ?>'/>
-                </p>
-            </dd>
+                        <dt></dt>
+                        <input type='hidden' id='salary_timebase' value='<?php echo $this->setdata['salaryinfo']['detail']['salary_timebase']?>'/>
+                        <dd style='align-items: center;display:flex;position:relative;'>
+                            <p class='cardbox cardred' style='position:absolute;top:0;'>
+                                残業手当
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_overtime_amount' id='salary_total_overtime_amount' value='<?php
+                                    if($this->data['salary_total_overtime_amount']!=''){
+                                        echo $this->data['salary_total_overtime_amount'];
+                                    }else{
+                                        echo "0";
+                                    }
+                                ?>'/>
+                            </p>
+                            <p style='width:112px;'>
+                            </p>
+                            ＝
+                            <p class='cardbox cardboxcasesizemiddle'>
+                                時外残業
+                                <br/>
+                                時間<input type='text' class='form-control cardboxsize2' name='salary_overworktime_mins' id='salary_overworktime_mins' value='<?php
+                                    if($this->data['salary_overworktime_mins']!=''){
+                                        echo $this->data['salary_overworktime_mins'];
+                                    }else{
+                                        if(tocalctime($this->data['workinfo']['overwork_time_mins'])<=(60)){
+                                            echo ceil(tocalctime($this->data['workinfo']['overwork_time_mins'])*100)/100;
+                                        }else{
+                                            echo "60.0";
+                                        }
+                                    }
+                                ?>'/><br/>
+                                手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_overworktime_amount' id='salary_overworktime_amount' value='<?php
+                                    if($this->data['salary_overworktime_amount']!=''){
+                                        echo $this->data['salary_overworktime_amount'];
+                                    }else{
+                                        if(tocalctime($this->data['workinfo']['overwork_time_mins'])<(60)){
+                                            echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['overwork_time_mins']))*100)/100*1.25);
+                                        }else{
+                                            echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*60*1.25));
+                                        }
+                                    }
+                                ?>'/>
+                            </p>
+                            ＋
+                            <p class='cardbox cardboxcasesizemiddle'>
+                                60超残業
+                                <br/>
+                                時間<input type='text' class='form-control cardboxsize2' name='salary_60overtime_mins' id='salary_60overtime_mins' value='<?php
+                                    if($this->data['salary_60overtime_mins']!=''){
+                                        echo $this->data['salary_60overtime_mins'];
+                                    }else{
+                                        if(tocalctime($this->data['workinfo']['overwork_time_mins'])>60){
+                                            echo ceil(tocalctime($this->data['workinfo']['overwork_time_mins']-(60*60))*100)/100;
+                                        }else{
+                                            echo 0;
+                                        }
+                                    }
+                                ?>'/><br/>
+                                手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_60overtime_amount' id='salary_60overtime_amount' value='<?php
+                                    if($this->data['salary_60overtime_amount']!=''){
+                                        echo $this->data['salary_60overtime_amount'];
+                                    }else{
+                                        if(tocalctime($this->data['workinfo']['overwork_time_mins'])<=60){
+                                            echo 0;
+                                        }else{
+                                            echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['overwork_time_mins'])-60))*1.5);
+                                        }
+                                    }
+                                ?>'/>
+                            </p>
+                            ＋
+                            <p class='cardbox cardboxcasesizemiddle'>
+                                深夜残業
+                                <br/>
+                                時間<input type='text' class='form-control cardboxsize2' name='salary_overnight_mins' id='salary_overnight_mins' value='<?php
+                                    if($this->data['salary_overnight_mins']!=''){
+                                        echo $this->data['salary_overnight_mins'];
+                                    }else{
+                                        echo ceil(tocalctime($this->data['workinfo']['night_overwork_time_mins'])*100)/100;
+                                    }
+                                ?>'/><br/>
+                                手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_overnight_amount' id='salary_overnight_amount' value='<?php
+                                    if($this->data['salary_overnight_amount']!=''){
+                                        echo $this->data['salary_overnight_amount'];
+                                    }else{
+                                        echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['night_overwork_time_mins'])*100)/100)*1.5);
+                                    }
+                                ?>'/>
+                            </p>
+                            ＋
+                            <p class='cardbox cardboxcasesizemiddle'>
+                                休日労働
+                                <br/>
+                                時間<input type='text' class='form-control cardboxsize2' name='salary_holidaywork_mins' id='salary_holidaywork_mins' value='<?php
+                                    if($this->data['salary_holidaywork_mins']!=''){
+                                        echo $this->data['salary_holidaywork_mins'];
+                                    }else{
+                                        echo ceil(tocalctime($this->data['workinfo']['holiday_overtime_mins'])*100)/100;
+                                    }
+                                ?>'/><br/>
+                                手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_holidaywork_amount' id='salary_holidaywork_amount' value='<?php
+                                    if($this->data['salary_holidaywork_amount']!=''){
+                                        echo $this->data['salary_holidaywork_amount'];
+                                    }else{
+                                        echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['holiday_overtime_mins'])*100)/100)*1.35);
+                                    }
+                                ?>'/>
+                            </p>
+                            ＋
+                            <p class='cardbox cardboxcasesizemiddle'>
+                                休日深夜残業
+                                <br/>
+                                時間<input type='text' class='form-control cardboxsize2' name='salary_holidaynightwork_mins' id='salary_holidaynightwork_mins' value='<?php
+                                    if($this->data['salary_holidaynightwork_mins']!=''){
+                                        echo $this->data['salary_holidaynightwork_mins'];
+                                    }else{
+                                        echo ceil(tocalctime($this->data['workinfo']['night_overwork_time_in_holiday_mins'])*100)/100;
+                                    }
+                                ?>'/><br/>
+                                手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_holidaynightwork_amount' id='salary_holidaynightwork_amount' value='<?php
+                                    if($this->data['salary_holidaynightwork_amount']!=''){
+                                        echo $this->data['salary_holidaynightwork_amount'];
+                                    }else{
+                                        echo @ceil(
+                                                    (
+                                                        $this->setdata['salaryinfo']['detail']['salary_timebase']
+                                                        *
+                                                        ceil(tocalctime(
+                                                            $this->data['workinfo']['night_overwork_time_in_holiday_mins']
+                                                        )*100)/100
+                                                    )
+                                                    *
+                                                    1.65
+                                                );
+                                    }
+                                ?>'/>
+                            </p>
+                        </dd>
 
 
 
-            <?php
-            $total_price = 0;
-            $cats = [];
-                foreach($this->setdata['transportinfo'] as $r){
-                    $total_price+=$r['price'];
-                    if($r['bill_type']==0){
-                        $crows['type']="定期券（".$r['category']."）";
-                    }else{
-                        $crows['type']=$r['category'];
-                    }
-                    $crows['price']=$r['price'];
-                    $cats[]= $crows;
-                }
-            ?>
-
-            <dt>通勤手当</dt>
-            <dd style='align-items: center;display:flex;position:relative;'>
-                <p class='cardbox cardred' style=''>
-                    <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_expense_amount' id='salary_expense_amount' value='<?php
-                        if($this->data['salary_expense_amount']!=''){
-                            echo $this->data['salary_expense_amount'];
-                        }else{
-                            echo $total_price;
-                            echo "' title='";
-                            foreach($cats as $r){
-                                echo "「".$r['usedate']." ".$r['type']."」".$r['price']."\n";
-                            }
-                            echo "";
-                        }
-                    ?>'/>
-                </p>
-            </dd>
-
-            <?php
-            $total_price = 0;
-            $cats = [];
-                foreach($this->setdata['benefitinfo'] as $r){
-                    $total_price+=$r['amount'];
-                    switch($r['kubun']){
-                        case "1": $crows['type']= "食事代"; break;
-                        case "2": $crows['type']= "事務用品費"; break;
-                        case "3": $crows['type']= "その他"; break;                            
-                    }
-                    $crows['price']=$r['amount'];
-                    $crows['usedate']=$r['wdate'];
-                    $cats[]= $crows;
-                }
-            ?>
-            <dt>その他の支給</dt>
-            <dd style='align-items: center;display:flex;position:relative;'>
-                <p class='cardbox cardred' style='position:absolute;top:0;'>
-                    合計
-                    <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_other_benefit_amount' id='salary_total_other_benefit_amount' value='<?php
-                        if($this->data['salary_total_other_benefit_amount']!=''){
-                            echo $this->data['salary_total_other_benefit_amount'];
-                        }else{
-                            echo "0";
-                        }
-                    ?>'/>
-                </p>
-                <p style='width:112px;'>
-                </p>
-                ＝
-                <p class='cardbox cardboxcasesizebig'>
-                    その他１
-                    <br/>
-                    金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_1' id='salary_other_benefit_amount_1' value='<?php
-                        if($this->data['salary_other_benefit_amount_1']!=''){
-                            echo $this->data['salary_other_benefit_amount_1'];
-                        }else{
-                            echo $total_price;
-                            echo "' title='";
-                            foreach($cats as $r){
-                                echo "「".$r['usedate']." ".$r['type']."」".$r['price']."\n";
-                            }
-                            echo "0";
-                        }
-                    ?>'/><br/>
-                    内訳<input type='text' class='form-control cardboxsize3' style='text-align:left;' name='salary_other_benefit_comment_1' value='<?php
-                        if($this->data['salary_other_benefit_comment_1']!=''){
-                            echo $this->data['salary_other_benefit_comment_1'];
-                        }else{
-                            if($total_price!=''){
-                                echo "事前承認済み経費（".sizeof($cats)."件）";
-                                echo "' title='";
-                                foreach($cats as $r){
-                                    echo "「".$r['usedate']." ".$r['type']."」".$r['price']."\n";
+                        <?php
+                        $total_price = 0;
+                        $cats = [];
+                            foreach($this->setdata['transportinfo'] as $r){
+                                $total_price+=$r['price'];
+                                if($r['bill_type']==0){
+                                    $crows['type']="定期券（".$r['category']."）";
+                                }else{
+                                    $crows['type']=$r['category'];
                                 }
-                                echo "";
-                            }else{
-                                echo "";
+                                $crows['price']=$r['price'];
+                                $cats[]= $crows;
                             }
-                        }
-                    ?>'/>
-                </p>
-                ＋
-                <p class='cardbox cardboxcasesizebig'>
-                    その他２
-                    <br/>
-                    金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_2' id='salary_other_benefit_amount_2' value='<?php
-                        if($this->data['salary_other_benefit_amount_2']!=''){
-                            echo $this->data['salary_other_benefit_amount_2'];
-                        }else{
-                            echo "0";
-                        }
-                    ?>'/><br/>
-                    内訳<input type='text' class='form-control cardboxsize3' name='salary_other_benefit_comment_2' value='<?php
-                        if($this->data['salary_other_benefit_comment_2']!=''){
-                            echo $this->data['salary_other_benefit_comment_2'];
-                        }else{
-                            echo "";
-                        }
-                    ?>'/>
-                </p>
-                ＋
-                <p class='cardbox cardboxcasesizebig'>
-                    その他３
-                    <br/>
-                    金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_3' id='salary_other_benefit_amount_3' value='<?php
-                        if($this->data['salary_other_benefit_amount_3']!=''){
-                            echo $this->data['salary_other_benefit_amount_3'];
-                        }else{
-                            echo "0";
-                        }
-                    ?>'/><br/>
-                    内訳<input type='text' class='form-control cardboxsize3' name='salary_other_benefit_comment_3' value='<?php
-                        if($this->data['salary_other_benefit_comment_3']!=''){
-                            echo $this->data['salary_other_benefit_comment_3'];
-                        }else{
-                            echo "";
-                        }
-                    ?>'/>
-                </p>
+                        ?>
+
+                        <dt></dt>
+                        <dd style='align-items: center;display:flex;position:relative;'>
+                            <p class='cardbox cardred' style=''>
+                                通勤手当<br/>
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_expense_amount' id='salary_expense_amount' value='<?php
+                                    if($this->data['salary_expense_amount']!=''){
+                                        echo $this->data['salary_expense_amount'];
+                                    }else{
+                                        echo $total_price;
+                                        echo "' title='";
+                                        foreach($cats as $r){
+                                            echo "「".$r['usedate']." ".$r['type']."」".$r['price']."\n";
+                                        }
+                                        echo "";
+                                    }
+                                ?>'/>
+                            </p>
+                        </dd>
+
+                        <?php
+                        $total_price = 0;
+                        $cats = [];
+                            foreach($this->setdata['benefitinfo'] as $r){
+                                $total_price+=$r['amount'];
+                                switch($r['kubun']){
+                                    case "1": $crows['type']= "食事代"; break;
+                                    case "2": $crows['type']= "事務用品費"; break;
+                                    case "3": $crows['type']= "その他"; break;                            
+                                }
+                                $crows['price']=$r['amount'];
+                                $crows['usedate']=$r['wdate'];
+                                $cats[]= $crows;
+                            }
+                        ?>
+                        <dt></dt>
+                        <dd style='align-items: center;display:flex;position:relative;'>
+                            <p class='cardbox cardred' style='position:absolute;top:0;'>
+                                その他の支給
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_other_benefit_amount' id='salary_total_other_benefit_amount' value='<?php
+                                    if($this->data['salary_total_other_benefit_amount']!=''){
+                                        echo $this->data['salary_total_other_benefit_amount'];
+                                    }else{
+                                        echo "0";
+                                    }
+                                ?>'/>
+                            </p>
+                            <p style='width:112px;'>
+                            </p>
+                            ＝
+                            <p class='cardbox cardboxcasesizebig'>
+                                その他１
+                                <br/>
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_1' id='salary_other_benefit_amount_1' value='<?php
+                                    if($this->data['salary_other_benefit_amount_1']!=''){
+                                        echo $this->data['salary_other_benefit_amount_1'];
+                                    }else{
+                                        echo $total_price;
+                                        echo "' title='";
+                                        foreach($cats as $r){
+                                            echo "「".$r['usedate']." ".$r['type']."」".$r['price']."\n";
+                                        }
+                                        echo "0";
+                                    }
+                                ?>'/><br/>
+                                内訳<input type='text' class='form-control cardboxsize3' style='text-align:left;' name='salary_other_benefit_comment_1' value='<?php
+                                    if($this->data['salary_other_benefit_comment_1']!=''){
+                                        echo $this->data['salary_other_benefit_comment_1'];
+                                    }else{
+                                        if($total_price!=''){
+                                            echo "事前承認済み経費（".sizeof($cats)."件）";
+                                            echo "' title='";
+                                            foreach($cats as $r){
+                                                echo "「".$r['usedate']." ".$r['type']."」".$r['price']."\n";
+                                            }
+                                            echo "";
+                                        }else{
+                                            echo "";
+                                        }
+                                    }
+                                ?>'/>
+                            </p>
+                            ＋
+                            <p class='cardbox cardboxcasesizebig'>
+                                その他２
+                                <br/>
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_2' id='salary_other_benefit_amount_2' value='<?php
+                                    if($this->data['salary_other_benefit_amount_2']!=''){
+                                        echo $this->data['salary_other_benefit_amount_2'];
+                                    }else{
+                                        echo "0";
+                                    }
+                                ?>'/><br/>
+                                内訳<input type='text' class='form-control cardboxsize3' name='salary_other_benefit_comment_2' value='<?php
+                                    if($this->data['salary_other_benefit_comment_2']!=''){
+                                        echo $this->data['salary_other_benefit_comment_2'];
+                                    }else{
+                                        echo "";
+                                    }
+                                ?>'/>
+                            </p>
+                            ＋
+                            <p class='cardbox cardboxcasesizebig'>
+                                その他３
+                                <br/>
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_3' id='salary_other_benefit_amount_3' value='<?php
+                                    if($this->data['salary_other_benefit_amount_3']!=''){
+                                        echo $this->data['salary_other_benefit_amount_3'];
+                                    }else{
+                                        echo "0";
+                                    }
+                                ?>'/><br/>
+                                内訳<input type='text' class='form-control cardboxsize3' name='salary_other_benefit_comment_3' value='<?php
+                                    if($this->data['salary_other_benefit_comment_3']!=''){
+                                        echo $this->data['salary_other_benefit_comment_3'];
+                                    }else{
+                                        echo "";
+                                    }
+                                ?>'/>
+                            </p>
+                        </dd>
+                    </dl>
+                </div>
             </dd>
 
 
-
-            <dt>住民税</dt>
-            <dd style='align-items: center;display:flex;position:relative;'>
-                <p class='cardbox cardred' style=''>
-                    <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_tax_amount' id='salary_tax_amount' value='<?php
-                        if($this->data['salary_tax_amount']!=''){
-                            echo $this->data['salary_tax_amount'];
-                        }else{
-                            $taxdb = $this->setdata['taxinfo']['month_'.intval($this->month)];
-                            if($taxdb>0){
-                                echo $taxdb;
-                            }else{
-                                echo "0";
-                            }
-                        }
-                    ?>'/>
-                </p>
+            <dt>控除合計</dt>
+            <dd>
+                <input type='text' style='width:150px;text-align: right;' readonly='readonly' class='form-control' name='total_salary_amount' id='total_salary_amount' value='<?php
+                    if($this->data['total_salary_amount']!=''){
+                        echo $this->data['total_salary_amount'];
+                    }else{
+                        echo "0";
+                    }
+                ?>'/>
             </dd>
-            <dt>控除</dt>
-            <dd style='align-items: center;display:flex;position:relative;'>
-                <p class='cardbox cardred' style='position:absolute;top:0;'>
-                    合計
-                    <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_deduction_amount' id='salary_total_deduction_amount' value='<?php
-                        if($this->data['salary_total_deduction_amount']!=''){
-                            echo $this->data['salary_total_deduction_amount'];
-                        }else{
-                            echo "0";
-                        }
-                    ?>'/>
-                </p>
-                <p style='width:112px;'>
-                </p>
-                ＝
-                <p class='cardbox cardboxcasesizebig'>
-                    控除１
-                    <br/>
-                    金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_1' id='salary_deduction_amount_1' value='<?php
-                        if($this->data['salary_deduction_amount_1']!=''){
-                            echo $this->data['salary_deduction_amount_1'];
-                        }else{
-                            echo "0";
-                        }
-                    ?>'/><br/>
-                    内訳<input type='text' style='text-align:left;' class='form-control cardboxsize3' name='salary_deduction_comment_1' value='<?php
-                        if($this->data['salary_deduction_comment_1']!=''){
-                            echo $this->data['salary_deduction_comment_1'];
-                        }else{
-                            echo "";
-                        }
-                    ?>'/>
-                </p>
-                ＋
-                <p class='cardbox cardboxcasesizebig'>
-                    控除２
-                    <br/>
-                    金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_2' id='salary_deduction_amount_2' value='<?php
-                        if($this->data['salary_deduction_amount_2']!=''){
-                            echo $this->data['salary_deduction_amount_2'];
-                        }else{
-                            echo "0";
-                        }
-                    ?>'/><br/>
-                    内訳<input type='text' style='text-align:left;' class='form-control cardboxsize3' name='salary_deduction_comment_2' value='<?php
-                        if($this->data['salary_deduction_comment_2']!=''){
-                            echo $this->data['salary_deduction_comment_2'];
-                        }else{
-                            echo "";
-                        }
-                    ?>'/>
-                </p>
-                ＋
-                <p class='cardbox cardboxcasesizebig'>
-                    控除３
-                    <br/>
-                    金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_3' id='salary_deduction_amount_3' value='<?php
-                        if($this->data['salary_deduction_amount_3']!=''){
-                            echo $this->data['salary_deduction_amount_3'];
-                        }else{
-                            echo "0";
-                        }
-                    ?>'/><br/>
-                    内訳<input type='text' style='text-align:left;' class='form-control cardboxsize3' name='salary_deduction_comment_3' value='<?php
-                        if($this->data['salary_deduction_comment_3']!=''){
-                            echo $this->data['salary_deduction_comment_3'];
-                        }else{
-                            echo "";
-                        }
-                    ?>'/>
-                </p>
+            <dt>内訳</dt>
+            <dd>
+                <div style='border:1px solid #aaaaaa;border-radius:5px;padding:10px;display:block;position:relative;padding-bottom:0;'>
+                    <dl>
+
+                        <dt>住民税</dt>
+                        <dd style='align-items: center;display:flex;position:relative;'>
+                            <p class='cardbox cardred' style=''>
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_tax_amount' id='salary_tax_amount' value='<?php
+                                    if($this->data['salary_tax_amount']!=''){
+                                        echo $this->data['salary_tax_amount'];
+                                    }else{
+                                        $taxdb = $this->setdata['taxinfo']['month_'.intval($this->month)];
+                                        if($taxdb>0){
+                                            echo $taxdb;
+                                        }else{
+                                            echo "0";
+                                        }
+                                    }
+                                ?>'/>
+                            </p>
+                        </dd>
+                        <dt>その他の控除額</dt>
+                        <dd style='align-items: center;display:flex;position:relative;'>
+                            <p class='cardbox cardred' style='position:absolute;top:0;'>
+                                合計
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_deduction_amount' id='salary_total_deduction_amount' value='<?php
+                                    if($this->data['salary_total_deduction_amount']!=''){
+                                        echo $this->data['salary_total_deduction_amount'];
+                                    }else{
+                                        echo "0";
+                                    }
+                                ?>'/>
+                            </p>
+                            <p style='width:112px;'>
+                            </p>
+                            ＝
+                            <p class='cardbox cardboxcasesizebig'>
+                                控除１
+                                <br/>
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_1' id='salary_deduction_amount_1' value='<?php
+                                    if($this->data['salary_deduction_amount_1']!=''){
+                                        echo $this->data['salary_deduction_amount_1'];
+                                    }else{
+                                        echo "0";
+                                    }
+                                ?>'/><br/>
+                                内訳<input type='text' style='text-align:left;' class='form-control cardboxsize3' name='salary_deduction_comment_1' value='<?php
+                                    if($this->data['salary_deduction_comment_1']!=''){
+                                        echo $this->data['salary_deduction_comment_1'];
+                                    }else{
+                                        echo "";
+                                    }
+                                ?>'/>
+                            </p>
+                            ＋
+                            <p class='cardbox cardboxcasesizebig'>
+                                控除２
+                                <br/>
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_2' id='salary_deduction_amount_2' value='<?php
+                                    if($this->data['salary_deduction_amount_2']!=''){
+                                        echo $this->data['salary_deduction_amount_2'];
+                                    }else{
+                                        echo "0";
+                                    }
+                                ?>'/><br/>
+                                内訳<input type='text' style='text-align:left;' class='form-control cardboxsize3' name='salary_deduction_comment_2' value='<?php
+                                    if($this->data['salary_deduction_comment_2']!=''){
+                                        echo $this->data['salary_deduction_comment_2'];
+                                    }else{
+                                        echo "";
+                                    }
+                                ?>'/>
+                            </p>
+                            ＋
+                            <p class='cardbox cardboxcasesizebig'>
+                                控除３
+                                <br/>
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_3' id='salary_deduction_amount_3' value='<?php
+                                    if($this->data['salary_deduction_amount_3']!=''){
+                                        echo $this->data['salary_deduction_amount_3'];
+                                    }else{
+                                        echo "0";
+                                    }
+                                ?>'/><br/>
+                                内訳<input type='text' style='text-align:left;' class='form-control cardboxsize3' name='salary_deduction_comment_3' value='<?php
+                                    if($this->data['salary_deduction_comment_3']!=''){
+                                        echo $this->data['salary_deduction_comment_3'];
+                                    }else{
+                                        echo "";
+                                    }
+                                ?>'/>
+                            </p>
+                        </dd>
+
+                    </dl>
+                </div>
             </dd>
 
 <script type='text/javascript'>

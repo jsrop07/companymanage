@@ -6,7 +6,6 @@ use Adminsitrator\Model;
 use Zend\Mvc\MvcEvent;
 
 use AttendanceV2\Model\AttendanceTable;
-use AttendanceV2\Model\VacationTable;
 use Master\Model\MasterTable;
 
 use Zend\ModuleManager\Feature\AutoloaderProviderInterface;
@@ -51,11 +50,6 @@ class Module implements AutoloaderProviderInterface, ConfigProviderInterface
              'MasterTable' =>  function($sm){
                 $dbAdapter = $sm->get('Zend\Db\Adapter\Adapter');
                 $table = new MasterTable($dbAdapter);
-                return $table;
-             },
-             'VacationTable' =>  function($sm){
-                $dbAdapter = $sm->get('Zend\Db\Adapter\Adapter');
-                $table = new VacationTable($dbAdapter);
                 return $table;
              },
          ),

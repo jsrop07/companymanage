@@ -45,6 +45,98 @@ class VacationTable {
     }
 
 
+    public function getAllMemberList($p){
+        $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_type='1' and employee_info_1.work_status!='4'");
+        $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("holidays"=>"holidays","holidays_prevyear"=>"holidays_prevyear","holidays_used"=>"holidays_used","holidays_prevyear_used"=>"holidays_prevyear_used","holidays_summer"=>"holidays_summer","holidays_summer_used"=>"holidays_summer_used"),"LEFT");
+        // $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("depart_code"=>"depart_code"),"LEFT");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rr=[];
+        foreach($res as $r){
+            $qry=$this->sql->select("holiday_history")->where(array("employee_idx"=>$r['employee_idx'],"pm"=>'minus'));
+            $qry->where(array("wdate>='".$p['dates']."-04-01 00:00:00"."'","wdate<'".($p['dates']+1)."-04-01 00:00:00"."'"));
+            $chol=$this->sql->prepareStatementForSqlObject($qry)->execute();
+            $rem = [];
+            foreach($chol as $ch){
+                // print_r($ch);
+                $rem['ir_'.substr($ch['wdate'],0,7)]+=$ch['amount'];
+            }
+            $r['holiday_history']=$rem;
+
+            $qry=$this->sql->select("consent_info")->where(array("consent_id"=>$r['employee_idx'],"consent_status"=>"3","inside_column3 in(10,11,12)"));
+            $qry->where(array("inside_column1>='".$p['dates']."0401"."'","inside_column1<'".($p['dates']+1)."0401"."'"));
+            $chol=$this->sql->prepareStatementForSqlObject($qry)->execute();
+            $rem = [];
+            foreach($chol as $ch){
+                // print_r($ch);
+                $sd = substr($ch['inside_column1'],0,4)."-".substr($ch['inside_column1'],4,2);
+                if(!$rem['ir_'.$sd]){
+                    $rem['ir_'.$sd]=0;
+                }
+
+                switch($ch['inside_column3']){
+                    case "11": case"12":
+                        $plus = "0.5";
+                    break;
+                    case "10": default:
+                        $plus = ((strtotime($ch['inside_column2'])-strtotime($ch['inside_column1']))/60/60/24)+1;
+                    break;
+                }
+                $rem['ir_'.$sd]+=$plus;
+            }
+            $r['consent_data']=$rem;
+
+            $rr[] = $r;
+        }
+        // print_r($rr);
+
+//        echo "<pre>";print_r($r);exit;
+        $ar=$rr;
+        if($p['sort']=='name_asc'){
+            $aan=[];
+            foreach($ar as $ax){
+                $aan[]=$ax;
+            }
+            $ar=$this->sortArrayByKey($aan,'name',SORT_ASC);
+            $aax=[];
+            foreach($ar as $ax){
+                $aax[]=$ax;
+            }
+            $ar=$aax;
+        }else if($p['sort']=='name_desc'){
+            $aan=[];
+            foreach($ar as $ax){
+                $aan[]=$ax;
+            }
+            $ar=$this->sortArrayByKey($aan,'name',SORT_DESC);
+            $aax=[];
+            foreach($ar as $ax){
+                $aax[]=$ax;
+            }
+            $ar=$aax;
+        }else if($p['sort']=='depart_asc'){
+            $aan=[];
+            foreach($ar as $ax){
+                $aan[]=$ax;
+            }
+            $ar=$this->sortArrayByKey($aan,'depart_code',SORT_ASC);
+            $aax=[];
+            foreach($ar as $ax){
+                $aax[]=$ax;
+            }
+            $ar=$aax;
+        }
+        $r=$ar;
+
+
+
+        // print_r($r);
+
+
+//        exit;
+        return $r;
+
+    }
+
 
 
     public function getVacationList($p){

@@ -175,7 +175,7 @@
 			</div>
 		</header>
 		
-		<nav>
+		<nav style='overflow:hidden;overflow-x:auto;'>
 			<?php
 				$server_uri = $_SERVER["REQUEST_URI"];
 
@@ -196,6 +196,10 @@
 				if($perm->kintai=='y'){
 					$main_uri[]="/attendance";
 					$main_title[] = "勤怠管理";
+				}
+				if($perm->vacation=='y'){
+					$main_uri[]="/vacation";
+					$main_title[] = "休暇管理";
 				}
 				if($perm->benefits=='y'){
 					$main_uri[]="/benefits";
@@ -300,9 +304,12 @@
 						"/attendance/log_yearly", 
 						"/attendance/log_member"
 					], 
+				],
+
+				[
 					[
-						"/vacation"
-					]
+						
+					], 
 				],
 
 				[
@@ -344,7 +351,8 @@
 			$sub_title = [
 				["お知らせ一覧", "お知らせ登録"],
 				["社員一覧", "考課管理"],
-				["勤怠管理(202404~)", "勤怠管理β","勤怠管理(~202404)",  "休暇管理"],
+				["勤怠管理(202404~)", "勤怠管理β","勤怠管理(~202404)"],
+				[],
 				["交通費", "その他経費管理"],
 				["承認管理", "定期券承認管理", "在職証明書発行管理", "源泉徴収票発行管理"],
 				["所属管理"],
