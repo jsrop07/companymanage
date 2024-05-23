@@ -280,7 +280,7 @@ $other_status=0;
                     <?php for($i=0;$i<9;$i++):?>
                         <?php 
                         if($l['holiday_history']['ir_'.$this->dates."-".substr("0".(4+$i),-2,2).""]==''){
-                            ?><td class='text-center' style='<?php if(date("Ym")>$this->dates.substr("0".(4+$i),-2,2)){ echo "color:red;"; }?>'>0<?php
+                            ?><td class='text-center' style='<?php if(date("Ym")>=$this->dates.substr("0".(4+$i),-2,2)){ echo "color:red;"; }?>'>0<?php
                         }else{
                             ?><td class='text-center' style=''><?php echo number_format($l['holiday_history']['ir_'.$this->dates."-".substr("0".(4+$i),-2,2).""]);
                             $uses_days+=$l['holiday_history']['ir_'.$this->dates."-".substr("0".(4+$i),-2,2).""];
@@ -291,7 +291,7 @@ $other_status=0;
                     <?php for($i=0;$i<3;$i++):?>
                         <?php
                         if($l['holiday_history']['ir_'.($this->dates+1)."-".substr("0".(1+$i),-2,2).""]==''){
-                            ?><td class='text-center' style='<?php if(date("Ym")>($this->dates+1).substr("0".(1+$i),-2,2)){ echo "color:red;"; }?>'>0<?php
+                            ?><td class='text-center' style='<?php if(date("Ym")>=($this->dates+1).substr("0".(1+$i),-2,2)){ echo "color:red;"; }?>'>0<?php
                         }else{
                             ?><td class='text-center' style=''><?php echo number_format($l['holiday_history']['ir_'.($this->dates+1)."-".substr("0".(1+$i),-2,2).""]);
                             $uses_days+=$l['holiday_history']['ir_'.($this->dates+1)."-".substr("0".(1+$i),-2,2).""];
