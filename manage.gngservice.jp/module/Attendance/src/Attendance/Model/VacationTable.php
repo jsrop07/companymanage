@@ -128,7 +128,6 @@ class VacationTable {
         $r=$ar;
 
 
-
         // print_r($r);
 
 

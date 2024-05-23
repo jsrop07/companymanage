@@ -57,6 +57,7 @@ class VacationController extends AbstractActionController
 
 
 
+
     public function topAction(){
         $this->loginCheck();
         $config=$this->getServiceLocator()->get('config');
