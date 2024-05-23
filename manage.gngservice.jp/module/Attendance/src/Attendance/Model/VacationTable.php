@@ -46,7 +46,7 @@ class VacationTable {
 
 
     public function getAllMemberList($p){
-        $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_type in(1,2,3,4,5) and employee_info_1.work_status='0'");
+        $qry=$this->sql->select("employee_info_1")->where("employee_info_1.work_status!='4' and employee_info_1.record_status='0'");
         $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("holidays"=>"holidays","holidays_prevyear"=>"holidays_prevyear","holidays_used"=>"holidays_used","holidays_prevyear_used"=>"holidays_prevyear_used","holidays_summer"=>"holidays_summer","holidays_summer_used"=>"holidays_summer_used"),"LEFT");
         // $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("depart_code"=>"depart_code"),"LEFT");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
