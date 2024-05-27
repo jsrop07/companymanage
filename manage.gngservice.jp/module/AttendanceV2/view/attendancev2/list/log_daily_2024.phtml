@@ -274,7 +274,12 @@ foreach($this->attendancelist as $l){
 		<input type='text' class='form-control form-control-sm' id='search_key' style='display:inline;width:160px;' placeholder='名前、勤務先' onkeydown='check_enter(event);' value='<?php echo $this->search_key?>'/>
         <a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25"
                 title="" /></a>
-
+          絞込み
+		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sibori' onchange='change_sibori(this.value);'>
+			<option value=''>すべて</option>
+            <option value='only_employeer'>正社員のみ</option>
+			<option value='without_employeer'>個人事業主＋BP</option>
+		</select>
 
 		　並び替え
 		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort' onchange='change_sort(this.value);'>
@@ -289,6 +294,11 @@ foreach($this->attendancelist as $l){
 	</div>
 	<p class='clearfix'></p>
 </div>
+<?php if($this->sibori!=''):?>
+	<script type='text/javascript'>
+		document.getElementById("page_sibori").value='<?php echo $this->sibori?>';
+	</script>
+<?php endif?>
 <?php if($this->sort!=''):?>
 	<script type='text/javascript'>
 		document.getElementById("page_sort").value='<?php echo $this->sort?>';
@@ -499,15 +509,19 @@ $(function(){
  function change_location(val){
  	va=val.split(' ');
  	showon();
- 	location.href='/attendance/v2/log_daily_2024?dates='+va[0]+'&sort=<?php echo $this->sort?>&search_key=<?php echo $this->search_key?>';
+ 	location.href='/attendance/v2/log_daily_2024?dates='+va[0]+'&sort=<?php echo $this->sort?>&sibori=<?php echo $this->sibori?>&search_key=<?php echo $this->search_key?>';
+ }
+ function change_sibori(val){
+ 	showon();
+ 	location.href='/attendance/v2/log_daily_2024?dates=<?php echo $this->dates?>&sort=<?php echo $this->sort?>&sibori='+val+'&search_key=<?php echo $this->search_key?>';
  }
  function change_sort(val){
  	showon();
- 	location.href='/attendance/v2/log_daily_2024?dates=<?php echo $this->dates?>&sort='+val+'&search_key=<?php echo $this->search_key?>';
+ 	location.href='/attendance/v2/log_daily_2024?dates=<?php echo $this->dates?>&sort='+val+'&sibori=<?php echo $this->sibori?>&search_key=<?php echo $this->search_key?>';
  }
  function search_start(val){
  	showon();
- 	location.href='/attendance/v2/log_daily_2024?dates=<?php echo $this->dates?>&sort=<?php echo $this->sort?>&search_key='+val;
+ 	location.href='/attendance/v2/log_daily_2024?dates=<?php echo $this->dates?>&sort=<?php echo $this->sort?>&sibori=<?php echo $this->sibori?>&search_key='+val;
  }
  function check_enter(e){
 	if ( e.keyCode == 13 || ( e.keyCode === 13 && (e.shiftKey === true || e.ctrlKey === true || e.altKey === true) )) {

@@ -106,6 +106,7 @@
 			<div class='col-sm-9'>
 				<a href='#none' onclick="$('#drawmodal').modal('show');" class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
 				<?php switch($this->data['data1']['employee_type']){
+					case "6": echo "役員"; break;
 					case "1": echo "正社員"; break;
 					case "2": echo "契約社員"; break;
 					case "3": echo "アルバイト"; break;
@@ -678,6 +679,7 @@
 			<option value='2'>契約社員</option>
 			<option value='3'>アルバイト</option>
 			<option value='5'>個人事業主</option>
+			<option value='6'>役員</option>
 			<option value='4'>その他</option>
 		</select>
 		<select id='work_status' class='form-control form-control-sm' style='display:inline-block;width:163px;' onchange=''>

@@ -2383,6 +2383,17 @@ BS     BE
         $qry->join("employee_info_1","commute_work_record_2024.employee_idx=employee_info_1.employee_idx",$emp_info_array,"INNER");
         $qry->join("project_info","commute_work_record_2024.project_no=project_info.project_no",array("project_name"=>"project_name"),"INNER");
 
+        if($params['sibori']==''){
+            $qry->where("employee_info_1.employee_type in(1,2,3,4,5)");
+        }
+        if($params['sibori']=='only_employeer'){
+            $qry->where("employee_info_1.employee_type = 1");
+        }
+        if($params['sibori']=='without_employeer'){
+            $qry->where("employee_info_1.employee_type in(2,3,4,5)");
+        }
+
+
 
         if($params['search_key']!=''){
             if($employee_info_1_included!=true){
@@ -2414,6 +2425,17 @@ BS     BE
         if($emp!=''){
             $qry->where(array("employee_idx not in (".$emp.")"));
         }
+
+        if($params['sibori']==''){
+            $qry->where("employee_info_1.employee_type in(1,2,3,4,5)");
+        }
+        if($params['sibori']=='only_employeer'){
+            $qry->where("employee_info_1.employee_type = 1");
+        }
+        if($params['sibori']=='without_employeer'){
+            $qry->where("employee_info_1.employee_type in(2,3,4,5)");
+        }
+
         if($params['search_key']!=''){
             $qry->where("
                     (concat(employee_info_1.employee_name_kanji_1,employee_info_1.employee_name_kanji_2) like '%".$params['search_key']."%'
@@ -2679,6 +2701,15 @@ BS     BE
 
         $qry->join("master_position","employee_info_1.position_code=master_position.position_code",array("position_name"=>"position_name"),"LEFT");
 
+        if($params['sibori']==''){
+            $qry->where("employee_info_1.employee_type in(1,2,3,4,5)");
+        }
+        if($params['sibori']=='only_employeer'){
+            $qry->where("employee_info_1.employee_type = 1");
+        }
+        if($params['sibori']=='without_employeer'){
+            $qry->where("employee_info_1.employee_type in(2,3,4,5)");
+        }
 
         if($params['search_key']!=''){
             $qry->where("
@@ -2808,6 +2839,17 @@ BS     BE
         if($emp!=''){
             $qry->where(array("employee_idx not in (".$emp.")"));
         }
+
+        if($params['sibori']==''){
+            $qry->where("employee_info_1.employee_type in(1,2,3,4,5)");
+        }
+        if($params['sibori']=='only_employeer'){
+            $qry->where("employee_info_1.employee_type = 1");
+        }
+        if($params['sibori']=='without_employeer'){
+            $qry->where("employee_info_1.employee_type in(2,3,4,5)");
+        }
+
         if($params['search_key']!=''){
             $qry->where("
                     (concat(employee_info_1.employee_name_kanji_1,employee_info_1.employee_name_kanji_2) like '%".$params['search_key']."%'

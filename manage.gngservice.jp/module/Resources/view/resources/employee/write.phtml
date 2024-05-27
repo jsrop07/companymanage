@@ -44,6 +44,7 @@
 				<div class='col-sm-9'>
 					<?php if($this->s['employee_idx']==''):?>
 						<select name='employee_type' id='employee_type' class='form-control form-control-sm' style='width:163px;' onchange='cng_employee_type(this.value);'>
+							<option value='6'>役員</option>
 							<option value='1'>正社員</option>
 							<option value='5'>フリーランサー</option>
 							<option value='2'>契約社員</option>
@@ -52,6 +53,7 @@
 					<?php else:?>
 						<input type='hidden' name='employee_type' id='employee_type'/>
 						<?php switch($this->s['employee_type']){
+							case "6": echo "役員";break;
 							case "1": echo "正社員";break;
 							case "2": echo "契約社員";break;
 							case "3": echo "パート";break;

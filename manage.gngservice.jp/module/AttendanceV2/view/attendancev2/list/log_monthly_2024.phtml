@@ -323,6 +323,13 @@ foreach($this->attendancelist as $l){
         <a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25"
                 title="" /></a>
 
+          絞込み
+        <select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sibori' onchange='change_sibori(this.value);'>
+            <option value=''>すべて</option>
+            <option value='only_employeer'>正社員のみ</option>
+            <option value='without_employeer'>個人事業主＋BP</option>
+        </select>
+
         　並び替え
         <select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort'
             onchange='change_sort(this.value);'>
@@ -592,19 +599,25 @@ function change_location(val) {
     va2 = va[0].split('-');
     showon();
     location.href = '/attendance/v2/logmonthly_2024?dates=' + va2[0] + '-' + va2[1] +
+        '&sibori=<?php echo $this->sibori?>&sort=<?php echo $this->sort?>&search_key=<?php echo $this->search_key?>';
+}
+
+function change_sibori(val) {
+    showon();
+    location.href = '/attendance/v2/logmonthly_2024?dates=<?php echo $this->dates?>&sibori=' + val +
         '&sort=<?php echo $this->sort?>&search_key=<?php echo $this->search_key?>';
 }
 
 function change_sort(val) {
     showon();
-    location.href = '/attendance/v2/logmonthly_2024?dates=<?php echo $this->dates?>&sort=' + val +
+    location.href = '/attendance/v2/logmonthly_2024?dates=<?php echo $this->dates?>&sibori=<?php echo $this->sibori?>&sort=' + val +
         '&search_key=<?php echo $this->search_key?>';
 }
 
 function search_start(val) {
     showon();
     location.href =
-        '/attendance/v2/logmonthly_2024?dates=<?php echo $this->dates?>&sort=<?php echo $this->sort?>&search_key=' + val;
+        '/attendance/v2/logmonthly_2024?dates=<?php echo $this->dates?>&sibori=<?php echo $this->sibori?>&sort=<?php echo $this->sort?>&search_key=' + val;
 }
 
 function check_enter(e) {

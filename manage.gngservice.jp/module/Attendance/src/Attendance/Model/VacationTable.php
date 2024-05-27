@@ -49,6 +49,11 @@ class VacationTable {
         $qry=$this->sql->select("employee_info_1")->where("employee_info_1.work_status!='4' and employee_info_1.record_status='0' and employee_info_1.employee_type!='4'");
         $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("holidays"=>"holidays","holidays_prevyear"=>"holidays_prevyear","holidays_used"=>"holidays_used","holidays_prevyear_used"=>"holidays_prevyear_used","holidays_summer"=>"holidays_summer","holidays_summer_used"=>"holidays_summer_used"),"LEFT");
         // $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("depart_code"=>"depart_code"),"LEFT");
+
+
+        $qry->where("employee_info_1.employee_type in(1)");
+
+
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         foreach($res as $r){
@@ -143,6 +148,11 @@ class VacationTable {
 
         $qry=$this->sql->select("holiday_history")->where("left(wdate,7)='".$p['dates']."' and (pm='minus' or pm='zero')");
         $qry->join("employee_info_1","holiday_history.employee_idx=employee_info_1.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"LEFT");
+
+
+        $qry->where("employee_info_1.employee_type in(1)");
+
+
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         foreach($res as $r){
@@ -223,6 +233,7 @@ class VacationTable {
                 ");
         }
 
+        $qry->where("employee_info_1.employee_type in(1)");
 
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
@@ -295,6 +306,11 @@ class VacationTable {
     public function getVacationMemberList($p){
         $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_type='1' and employee_info_1.work_status!='4'");
         $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("holidays"=>"holidays","holidays_prevyear"=>"holidays_prevyear","holidays_used"=>"holidays_used","holidays_prevyear_used"=>"holidays_prevyear_used","holidays_summer"=>"holidays_summer","holidays_summer_used"=>"holidays_summer_used"),"INNER");
+
+
+        $qry->where("employee_info_1.employee_type in(1)");
+
+
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         foreach($res as $r){

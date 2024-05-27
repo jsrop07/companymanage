@@ -43,7 +43,7 @@ class IndexController extends AbstractActionController
 
 	public function indexAction(){
 
-		$this->redirect()->toUrl("/attendance/logdaily_2024");
+		$this->redirect()->toUrl("/attendance/v2/logdaily_2024");
 
 	}
 
