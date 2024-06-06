@@ -248,7 +248,7 @@ class IndexController extends AbstractActionController
         switch($_SERVER['HTTP_HOST']){
             case'managehome.gngservice.jp':$svrurl="http://userhome.gngservice.jp";break;
             case'managebeta.gngservice.jp':$svrurl="https://userbeta.gngservice.jp";break;
-            case'manage.gngservice.jp':$svrurl="https://user.gngservice.jp";break;
+            case'manage.goms.jp':$svrurl="https://user.goms.jp";break;
         }
         $params=array(
             'to'=>$userdata['username']['company_mail'],
@@ -426,7 +426,7 @@ class IndexController extends AbstractActionController
         switch($_SERVER['HTTP_HOST']){
             case'managehome.gngservice.jp':$svrurl="http://userhome.gngservice.jp";break;
             case'managebeta.gngservice.jp':$svrurl="https://userbeta.gngservice.jp";break;
-            case'manage.gngservice.jp':$svrurl="https://user.gngservice.jp";break;
+            case'manage.goms.jp':$svrurl="https://user.goms.jp";break;
         }
         $mailform=$tbl->getMailForm('billcert_osirase');
         $params=array(
