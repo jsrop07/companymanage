@@ -83,7 +83,7 @@ class MailSender extends AbstractActionController
 			'connection_class' => 'login',
 			'connection_config' => array(
 				'username' => 'biz-support@gngs.co.jp',
-				'password' => 'GngService12321!',
+				'password' => 'Rz3t4)wP',
 				'ssl'=> 'ssl',
 			),
 		));
