@@ -706,6 +706,7 @@ class AttendanceTable {
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
         $user['employee']['employee_name']=$res['employee_name_kanji_1'].$res['employee_name_kanji_2'];
+        $user['employee']['employee_name']=$res['employee_name_kana_1'].$res['employee_name_kana_2'];
         $user['employee']['employee_idx']=$res['employee_idx'];
         $user['employee']['holiday_days']=$res['holidays'];
         $user['employee']['holiday_days_prevyear']=(!$res['holidays_prevyear'])?"0":$res['holidays_prevyear'];
