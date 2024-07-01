@@ -380,13 +380,16 @@ function check_submit(f){
         <tr class='thead'>
             <th class='text-center' style='max-width:;'>No</th>
             <th class='text-left' style='max-width:;'>社員名</th>
+            <th class='text-left' style='max-width:;'>社員番号</th>
             <th>出勤日数</th>
             <th>その他の状況</th>
             <th style='padding-top:4px;padding-bottom:4px;'>実稼働時間</th>
             <th style='padding-top:4px;padding-bottom:4px;'>有給分</th>
-            <th>残業</th>
+            <th>法定内残業</th>
+            <th>法定外残業</th>
             <th>深夜残業</th>
-            <th>休日勤</th>
+            <th>法定外休日残業</th>
+            <th>休日労働</th>
             <th>休日深残</th>
             <th style='padding-top:4px;padding-bottom:4px;'>勤怠承認</th>
             <th><input type='checkbox' onclick='check_all(this);'/></th>
@@ -483,6 +486,7 @@ function check_submit(f){
                         <span style='color:#222222;font-size:0.8em;'><?php echo $l['position_name']?></span>
                     <?php endif?>
                 </a></td>
+            <td><?php echo $l['employee_no']?></td>
             <td><?php if($working_day!=''){ echo $working_day?>(<?php echo $telework_day?>)<?php }?></td>
 
             <td class='text-center'>
@@ -493,8 +497,10 @@ function check_submit(f){
 
             <td><?php echo tocalctime($work_time_mins)?></td>
             <td><?php echo tocalctime($paid_holiday_mins)?></td>
+            <td><?php echo tocalctime($in_legal_overtime_mins)?></td>
             <td><?php echo tocalctime($out_legal_overtime_mins)?></td>
             <td><?php echo tocalctime($night_overtime_mins)?></td>
+            <td><?php echo tocalctime($holiday_overtime_mins)?></td>
 
             <td><?php echo tocalctime($legal_holiday_overtime_mins)?></td>
             <td><?php echo tocalctime($holiday_night_overtime_mins)?></td>
@@ -502,7 +508,7 @@ function check_submit(f){
 
 
             <td class='text-center'style='min-width:80px;'><?php switch($l['consent_status']){
-                        case "complete": echo date("Y.m.d",strtotime($l['consented_date'])); break;
+                        case "complete": echo "承認済み"; break;
 						case "mid_complete": echo "<span style='color:green;'>最終<br/>承認待ち</span>"; break;
 						case "mid_fail": echo "<span style='color:red;'>中間<br/>承認却下</span>"; break;
 						case "last_fail": echo "<span style='color:red;'>最終<br/>承認却下</span>"; break;
