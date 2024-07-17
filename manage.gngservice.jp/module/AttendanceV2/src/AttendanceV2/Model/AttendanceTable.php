@@ -2240,10 +2240,13 @@ BS     BE
                         }
                     }
                 }
+                // echo $params['dates']."-".substr("0".$i,-2,2);
                 foreach($member_holiday as $h){
                     if(
                         strtotime($h['start_date'])<=strtotime($params['dates']."-".substr("0".$i,-2,2)) && 
-                        strtotime($h['end_date'])>=strtotime($params['dates']."-".substr("0".$i,-2,2))
+                        strtotime($h['end_date'])>=strtotime($params['dates']."-".substr("0".$i,-2,2)) &&
+                        date("w",strtotime($params['dates']."-".substr("0".$i,-2,2)))!=0 &&
+                        date("w",strtotime($params['dates']."-".substr("0".$i,-2,2)))!=6  
                     ){
                         $aar[$params['dates']."-".substr("0".$i,-2,2)]['holiday']=$h;
                     }
