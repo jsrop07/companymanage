@@ -1941,6 +1941,26 @@ class CommonTable {
                 $qry=$this->sql->update("employee_info_5")->set($data5)->where("employee_idx='".$ores['consent_id']."'");
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
 
+
+                /*20240723 在留カード・パスポート追加*/
+                if($af[15]!=''){    $data3['nationality']=$af[15];  }           //国籍（日本01、韓国02、中国03、大満04）
+                if($af[16]!=''){    $data3['visa_code']=$af[16];  }             //在留資格（/system/master [visa]から取得）
+                if($af[17]!=''){    $data3['resident_expire']=$af[17];  }       //在留期間（1~20 数字のみ）
+                if($af[18]!=''){    $data3['resident_apply']=$af[18];  }        //適用日（今日で：20180619）
+                if($af[19]!=''){    $data3['resident_card']=$af[19];  }         //在留カード番号（AA1234567EE）
+                if($af[20]!=''){    $data3['resident_card_expire']=$af[20];  }  //在留カード満了日（20250718）
+                if($af[21]!=''){    $data3['passport']=$af[21];  }              //パスポート番号（AB12345678）
+                if($af[22]!=''){    $data3['passport_expire']=$af[22];  }       //パスポート満了日（20120101）
+                if($data3!=null){
+                    $data3['record_update_date']=date("YmdHis");
+                    $qry=$this->sql->update("employee_info_4")->set($data3)->where("employee_idx='".$ores['consent_id']."'");
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+
+
+
+
+
                 if($ores['inside_column5']!=''){
                     @unlink($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ores['consent_id']);
                     file_put_contents($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ores['consent_id'],base64_decode($ores['inside_column5']));
