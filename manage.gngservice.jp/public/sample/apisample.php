@@ -1701,6 +1701,7 @@ if(isset($_SESSION['developer'])){
 			<form method='post' enctype='multipart/form-data' action='/system/master' target='visa'>
 				action : <select name='action'>
 							<option value='visa'>visa</option>
+							<option value='holiday'>holiday</option>
 						</select>
 				<br/>
 				<input type='submit' value='送信'/>

@@ -1550,6 +1550,20 @@ class CommonTable {
         }
         return $rrr;
     }
+    public function getHolidayMaster(){
+        $qry=$this->sql->select("master_holiday")
+                ->where(
+                    "holiday_date>='".date("Y-01-01",time()-60*60*24*365)."' and 
+                    holiday_date<='".date("Y-12-31",time()+60*60*24*365)."'")
+                ->order("holiday_date asc");
+        $r=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rrr=[];
+        foreach($r as $rr){
+            $rrr[]=$rr;
+        }
+        return $rrr;
+    }
+
     public function getResidentInfo($p){
         $employee_idx=$this->getuserid($p['user_id']);
         unset($data);

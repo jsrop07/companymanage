@@ -633,6 +633,16 @@ class ServiceController extends AbstractActionController
                     $vm->data=$data;
                 }
                 break;
+
+            case "holiday":
+                $data=$tbl->getHolidayMaster();
+                if($data==false){
+                    $vm->result=1;
+                }else{
+                    $vm->result=0;
+                    $vm->data=$data;
+                }
+                break;
         }
         return $vm;
     }

@@ -110,13 +110,13 @@ if($this->monthlyresult['consent_status']!='complete'){
 		foreach($this->attendancelist as $date => $l):		
 			$addreason = false;
 
-			if($l['holiday']['holiday_type']=='10'){
+			if($l['holiday']['holiday_type']=='10' && !$l['govholiday']){
 				$paid_holiday+=1.0;
 			}
-			if($l['holiday']['holiday_type']=='11' || $l['holiday']['holiday_type']=='12'){
+			if(($l['holiday']['holiday_type']=='11' || $l['holiday']['holiday_type']=='12') && !$l['govholiday']){
 				$paid_holiday+=0.5;
 			}
-			if($l['holiday']['holiday_type']!=''){
+			if($l['holiday']['holiday_type']!='' && !$l['govholiday']){
 				$holidays+=1;
 			}
 
@@ -141,7 +141,7 @@ if($this->monthlyresult['consent_status']!='complete'){
 			}
 			$holiday_night_overtime_mins += $l['holiday_night_overtime_mins'];
 
-			if(date("w",strtotime($date))!=6 && date("w",strtotime($date))!=0 && $l['govholiday']==''){
+			if(date("w",strtotime($date))!=6 && date("w",strtotime($date))!=0 && !$l['govholiday']){
 				$need_working_day++;
 			}
 
@@ -318,7 +318,7 @@ if($this->monthlyresult['consent_status']!='complete'){
 					<td class='text-center'>
 						<?php
 						$addreason = false;
-						if($l['holiday']['holiday_type']!=''):
+						if($l['holiday']['holiday_type']!='' && !$l['govholiday']):
 							$addreason = true;?><span style='color:blue;'><?php 
 							switch($l['holiday']['holiday_type']){
 								case "10": echo "有給休暇";break;
@@ -359,11 +359,13 @@ if($this->monthlyresult['consent_status']!='complete'){
 					<td class='text-center'><?php echo tocalctime($l['holiday_night_overtime_mins'])?></td>
 
 					<td class='text-left'><?php
-						$printdata = $l['holiday']['reason']." ".$l['reason'];
-						if(mb_strlen(str_replace(" ","",$printdata),"UTF-8")>5){
-							echo "<a href='#none' class='popover-dismiss' role='button' data-toggle='popover' data-trigger='focus' title='備考詳細' data-content='".$printdata."'>".mb_substr($printdata,0,5,"UTF-8")."…</a>";
-						}else{
-							echo $printdata;
+						if(!$l['govholiday']){
+							$printdata = $l['holiday']['reason']." ".$l['reason'];
+							if(mb_strlen(str_replace(" ","",$printdata),"UTF-8")>5){
+								echo "<a href='#none' class='popover-dismiss' role='button' data-toggle='popover' data-trigger='focus' title='備考詳細' data-content='".$printdata."'>".mb_substr($printdata,0,5,"UTF-8")."…</a>";
+							}else{
+								echo $printdata;
+							}
 						}
 					?></a></td>
 			<!-- ここまで -->
