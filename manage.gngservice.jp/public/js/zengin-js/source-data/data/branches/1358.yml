@@ -145,7 +145,7 @@
   roma: hannou
 '025':
   code: '025'
-  name: 千ヶ瀬
+  name: 千ケ瀬
   kana: チガセ
   hira: ちがせ
   roma: chigase
@@ -197,12 +197,6 @@
   kana: オウメヒガシ
   hira: おうめひがし
   roma: oumehigashi
-'034':
-  code: '034'
-  name: 瑞穂むさしの
-  kana: ミズホムサシノ
-  hira: みずほむさしの
-  roma: mizuhomusashino
 '035':
   code: '035'
   name: 八王子市役所前
@@ -215,3 +209,9 @@
   kana: コガネイ
   hira: こがねい
   roma: koganei
+'038':
+  code: '038'
+  name: 阿佐ヶ谷
+  kana: アサガヤ
+  hira: あさがや
+  roma: asagaya

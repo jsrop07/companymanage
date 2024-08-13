@@ -13,13 +13,6 @@
     "hira":"いわのだ",
     "roma":"iwanoda"
   },
-  "004":{
-    "code":"004",
-    "name":"常磐",
-    "kana":"トキワ",
-    "hira":"ときわ",
-    "roma":"tokiwa"
-  },
   "005":{
     "code":"005",
     "name":"鷺山",
@@ -41,33 +34,12 @@
     "hira":"くろの",
     "roma":"kurono"
   },
-  "008":{
-    "code":"008",
-    "name":"方県",
-    "kana":"カタガタ",
-    "hira":"かたがた",
-    "roma":"katagata"
-  },
-  "009":{
-    "code":"009",
-    "name":"西郷",
-    "kana":"サイゴウ",
-    "hira":"さいごう",
-    "roma":"saigou"
-  },
   "010":{
     "code":"010",
     "name":"七郷",
     "kana":"ナナサト",
     "hira":"ななさと",
     "roma":"nanasato"
-  },
-  "011":{
-    "code":"011",
-    "name":"網代",
-    "kana":"アジロ",
-    "hira":"あじろ",
-    "roma":"ajiro"
   },
   "013":{
     "code":"013",
@@ -97,13 +69,6 @@
     "hira":"みなみながもり",
     "roma":"minaminagamori"
   },
-  "020":{
-    "code":"020",
-    "name":"日野",
-    "kana":"ヒノ",
-    "hira":"ひの",
-    "roma":"hino"
-  },
   "022":{
     "code":"022",
     "name":"芥見",
@@ -131,13 +96,6 @@
     "kana":"キタナガモリ",
     "hira":"きたながもり",
     "roma":"kitanagamori"
-  },
-  "032":{
-    "code":"032",
-    "name":"長良西",
-    "kana":"ナガラニシ",
-    "hira":"ながらにし",
-    "roma":"nagaranishi"
   },
   "034":{
     "code":"034",
@@ -223,13 +181,6 @@
     "hira":"そはら",
     "roma":"sohara"
   },
-  "049":{
-    "code":"049",
-    "name":"蘇原南部",
-    "kana":"ソハラナンブ",
-    "hira":"そはらなんぶ",
-    "roma":"soharanambu"
-  },
   "051":{
     "code":"051",
     "name":"各務",
@@ -278,20 +229,6 @@
     "kana":"マサキ",
     "hira":"まさき",
     "roma":"masaki"
-  },
-  "064":{
-    "code":"064",
-    "name":"下中",
-    "kana":"シモナカ",
-    "hira":"しもなか",
-    "roma":"shimonaka"
-  },
-  "065":{
-    "code":"065",
-    "name":"桑原",
-    "kana":"クワバラ",
-    "hira":"くわばら",
-    "roma":"kuwabara"
   },
   "066":{
     "code":"066",
@@ -356,13 +293,6 @@
     "hira":"たかとみ",
     "roma":"takatomi"
   },
-  "076":{
-    "code":"076",
-    "name":"大桜",
-    "kana":"オオザクラ",
-    "hira":"おおざくら",
-    "roma":"oozakura"
-  },
   "077":{
     "code":"077",
     "name":"伊自良",
@@ -372,16 +302,9 @@
   },
   "078":{
     "code":"078",
-    "name":"美山南",
-    "kana":"ミヤマミナミ",
-    "hira":"みやまみなみ",
-    "roma":"miyamaminami"
-  },
-  "079":{
-    "code":"079",
-    "name":"美山北",
-    "kana":"ミヤマキタ",
-    "hira":"みやまきた",
-    "roma":"miyamakita"
+    "name":"美山",
+    "kana":"ミヤマ",
+    "hira":"みやま",
+    "roma":"miyama"
   }
 }

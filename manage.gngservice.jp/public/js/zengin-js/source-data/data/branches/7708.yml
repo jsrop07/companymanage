@@ -5,18 +5,12 @@
   kana: タカマツ
   hira: たかまつ
   roma: takamatsu
-'002':
-  code: '002'
-  name: 荒茅
-  kana: アラカヤ
-  hira: あらかや
-  roma: arakaya
 '003':
   code: '003'
-  name: 園
-  kana: ソノ
-  hira: その
-  roma: sono
+  name: 長浜
+  kana: ナガハマ
+  hira: ながはま
+  roma: nagahama
 '004':
   code: '004'
   name: 神西
@@ -83,24 +77,12 @@
   kana: カワト
   hira: かわと
   roma: kawato
-'022':
-  code: '022'
-  name: 今市
-  kana: イマイチ
-  hira: いまいち
-  roma: imaichi
 '028':
   code: '028'
   name: 出雲市役所
   kana: イズモシヤクシヨ
   hira: いずもしやくしよ
   roma: izumoshiyakushiyo
-'030':
-  code: '030'
-  name: 有原
-  kana: アリハラ
-  hira: ありはら
-  roma: arihara
 '041':
   code: '041'
   name: 平田中央
@@ -173,12 +155,6 @@
   kana: クニビキ
   hira: くにびき
   roma: kunibiki
-'211':
-  code: '211'
-  name: 松江
-  kana: マツエ
-  hira: まつえ
-  roma: matsue
 '212':
   code: '212'
   name: 川津
@@ -257,12 +233,6 @@
   kana: ヤツカ
   hira: やつか
   roma: yatsuka
-'310':
-  code: '310'
-  name: やすぎ
-  kana: ヤスギ
-  hira: やすぎ
-  roma: yasugi
 '313':
   code: '313'
   name: 赤江
@@ -281,12 +251,6 @@
   kana: ヤスギミナミ
   hira: やすぎみなみ
   roma: yasugiminami
-'319':
-  code: '319'
-  name: 安来市役所出張所
-  kana: ヤスギシヤクシヨ
-  hira: やすぎしやくしよ
-  roma: yasugishiyakushiyo
 '320':
   code: '320'
   name: 伯太
@@ -431,12 +395,6 @@
   kana: シユツトウ
   hira: しゆつとう
   roma: shiyutsutou
-'601':
-  code: '601'
-  name: 石見銀山
-  kana: イワミギンザン
-  hira: いわみぎんざん
-  roma: iwamiginzan
 '602':
   code: '602'
   name: 大田中央
@@ -455,18 +413,6 @@
   kana: オオダヒガシ
   hira: おおだひがし
   roma: oodahigashi
-'616':
-  code: '616'
-  name: 三瓶
-  kana: サンベ
-  hira: さんべ
-  roma: sambe
-'620':
-  code: '620'
-  name: 高山
-  kana: タカヤマ
-  hira: たかやま
-  roma: takayama
 '624':
   code: '624'
   name: 温泉津
@@ -521,18 +467,6 @@
   kana: サクラエ
   hira: さくらえ
   roma: sakurae
-'700':
-  code: '700'
-  name: 島根おおち
-  kana: シマネオオチ
-  hira: しまねおおち
-  roma: shimaneoochi
-'730':
-  code: '730'
-  name: いわみ中央
-  kana: イワミチユウオウ
-  hira: いわみちゆうおう
-  roma: iwamichiyuuou
 '731':
   code: '731'
   name: 浜田
@@ -671,12 +605,6 @@
   kana: ムイカイチ
   hira: むいかいち
   roma: muikaichi
-'833':
-  code: '833'
-  name: 西いわみ
-  kana: ニシイワミ
-  hira: にしいわみ
-  roma: nishiiwami
 '900':
   code: '900'
   name: 本店

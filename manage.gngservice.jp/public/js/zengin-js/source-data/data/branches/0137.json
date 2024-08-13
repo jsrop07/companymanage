@@ -1,7 +1,7 @@
 {
   "001":{
     "code":"001",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -85,7 +85,7 @@
   },
   "016":{
     "code":"016",
-    "name":"阿佐ヶ谷",
+    "name":"阿佐ケ谷",
     "kana":"アサガヤ",
     "hira":"あさがや",
     "roma":"asagaya"
@@ -316,7 +316,7 @@
   },
   "051":{
     "code":"051",
-    "name":"竹の塚",
+    "name":"竹ノ塚",
     "kana":"タケノヅカ",
     "hira":"たけのづか",
     "roma":"takenoduka"
@@ -428,7 +428,7 @@
   },
   "068":{
     "code":"068",
-    "name":"梶ヶ谷",
+    "name":"梶ケ谷",
     "kana":"カジガヤ",
     "hira":"かじがや",
     "roma":"kajigaya"
@@ -523,6 +523,27 @@
     "kana":"シンバシホウジン",
     "hira":"しんばしほうじん",
     "roma":"shimbashihoujin"
+  },
+  "087":{
+    "code":"087",
+    "name":"川崎法人営業部",
+    "kana":"カワサキホウジン",
+    "hira":"かわさきほうじん",
+    "roma":"kawasakihoujin"
+  },
+  "088":{
+    "code":"088",
+    "name":"藤沢",
+    "kana":"フジサワ",
+    "hira":"ふじさわ",
+    "roma":"fujisawa"
+  },
+  "089":{
+    "code":"089",
+    "name":"新綱島",
+    "kana":"シンツナシマ",
+    "hira":"しんつなしま",
+    "roma":"shintsunashima"
   },
   "100":{
     "code":"100",
@@ -946,14 +967,14 @@
   },
   "851":{
     "code":"851",
-    "name":"幡ヶ谷",
+    "name":"幡ケ谷",
     "kana":"ハタガヤ",
     "hira":"はたがや",
     "roma":"hatagaya"
   },
   "852":{
     "code":"852",
-    "name":"新百合ヶ丘",
+    "name":"新百合ケ丘",
     "kana":"シンユリガオカ",
     "hira":"しんゆりがおか",
     "roma":"shinyurigaoka"

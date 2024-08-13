@@ -1,7 +1,7 @@
 {
   "101":{
     "code":"101",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -85,7 +85,7 @@
   },
   "116":{
     "code":"116",
-    "name":"馬見ヶ崎",
+    "name":"馬見ケ崎",
     "kana":"マミガサキ",
     "hira":"まみがさき",
     "roma":"mamigasaki"
@@ -166,6 +166,20 @@
     "kana":"ヒガシアオタ",
     "hira":"ひがしあおた",
     "roma":"higashiaota"
+  },
+  "140":{
+    "code":"140",
+    "name":"山形南営業部",
+    "kana":"ヤマガタミナミ",
+    "hira":"やまがたみなみ",
+    "roma":"yamagataminami"
+  },
+  "150":{
+    "code":"150",
+    "name":"山形北営業部",
+    "kana":"ヤマガタキタ",
+    "hira":"やまがたきた",
+    "roma":"yamagatakita"
   },
   "221":{
     "code":"221",
@@ -264,6 +278,13 @@
     "kana":"カナイケ",
     "hira":"かないけ",
     "roma":"kanaike"
+  },
+  "240":{
+    "code":"240",
+    "name":"南陽",
+    "kana":"ナンヨウ",
+    "hira":"なんよう",
+    "roma":"nanyou"
   },
   "337":{
     "code":"337",

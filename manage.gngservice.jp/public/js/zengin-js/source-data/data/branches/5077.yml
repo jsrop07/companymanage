@@ -17,12 +17,6 @@
   kana: ヒガシムラヤマニシ
   hira: ひがしむらやまにし
   roma: higashimurayamanishi
-'007':
-  code: '007'
-  name: 恩多
-  kana: オンタ
-  hira: おんた
-  roma: onta
 '008':
   code: '008'
   name: 清瀬
@@ -41,18 +35,6 @@
   kana: ヒガシクルメエキマエ
   hira: ひがしくるめえきまえ
   roma: higashikurumeekimae
-'012':
-  code: '012'
-  name: 滝山
-  kana: タキヤマ
-  hira: たきやま
-  roma: takiyama
-'013':
-  code: '013'
-  name: 保谷
-  kana: ホウヤ
-  hira: ほうや
-  roma: houya
 '014':
   code: '014'
   name: 下保谷
@@ -61,16 +43,10 @@
   roma: shimohouya
 '020':
   code: '020'
-  name: 田無
-  kana: タナシ
-  hira: たなし
-  roma: tanashi
-'022':
-  code: '022'
-  name: 田無南口
-  kana: タナシミナミグチ
-  hira: たなしみなみぐち
-  roma: tanashiminamiguchi
+  name: 西東京
+  kana: ニシトウキヨウ
+  hira: にしとうきよう
+  roma: nishitoukiyou
 '030':
   code: '030'
   name: 本店

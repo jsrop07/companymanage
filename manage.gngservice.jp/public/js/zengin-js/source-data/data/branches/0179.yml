@@ -1,7 +1,7 @@
 ---
 '500':
   code: '500'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -61,7 +61,7 @@
   roma: gofukumachi
 '607':
   code: '607'
-  name: 水ヶ江
+  name: 水ケ江
   kana: ミズガエ
   hira: みずがえ
   roma: mizugae

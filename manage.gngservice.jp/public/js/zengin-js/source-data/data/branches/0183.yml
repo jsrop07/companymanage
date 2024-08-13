@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -281,12 +281,6 @@
   kana: ダイガクドオリ
   hira: だいがくどおり
   roma: daigakudoori
-'055':
-  code: '055'
-  name: 上野
-  kana: ウエノ
-  hira: うえの
-  roma: ueno
 '056':
   code: '056'
   name: 鐵鋼ビル
@@ -551,12 +545,6 @@
   kana: ワサダタウン
   hira: わさだたうん
   roma: wasadataun
-'231':
-  code: '231'
-  name: ローンプラザ
-  kana: ロ－ンプラザ
-  hira: ろ－んぷらざ
-  roma: ro-mpuraza
 '290':
   code: '290'
   name: ネット赤レンガ

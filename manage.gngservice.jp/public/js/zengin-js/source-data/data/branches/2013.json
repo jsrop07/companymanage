@@ -1,7 +1,7 @@
 {
   "001":{
     "code":"001",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -12,13 +12,6 @@
     "kana":"ヤマハナ",
     "hira":"やまはな",
     "roma":"yamahana"
-  },
-  "003":{
-    "code":"003",
-    "name":"豊平",
-    "kana":"トヨヒラ",
-    "hira":"とよひら",
-    "roma":"toyohira"
   },
   "004":{
     "code":"004",
@@ -89,13 +82,6 @@
     "kana":"ニシオカ",
     "hira":"にしおか",
     "roma":"nishioka"
-  },
-  "014":{
-    "code":"014",
-    "name":"東北通",
-    "kana":"トウホクドオリ",
-    "hira":"とうほくどおり",
-    "roma":"touhokudoori"
   },
   "015":{
     "code":"015",

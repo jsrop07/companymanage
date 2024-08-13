@@ -175,7 +175,7 @@
   roma: kinshichiyou
 '034':
   code: '034'
-  name: 松ヶ丘
+  name: 松ケ丘
   kana: マツガオカ
   hira: まつがおか
   roma: matsugaoka
@@ -199,7 +199,7 @@
   roma: narashinodai
 '038':
   code: '038'
-  name: 習志野袖ヶ浦
+  name: 習志野袖ケ浦
   kana: ナラシノソデガウラ
   hira: ならしのそでがうら
   roma: narashinosodegaura
@@ -229,7 +229,7 @@
   roma: koganehara
 '043':
   code: '043'
-  name: 鎌ヶ谷
+  name: 鎌ケ谷
   kana: カマガヤ
   hira: かまがや
   roma: kamagaya
@@ -493,7 +493,7 @@
   roma: shiyounan
 '100':
   code: '100'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -665,6 +665,24 @@
   kana: エビス
   hira: えびす
   roma: ebisu
+'142':
+  code: '142'
+  name: 池袋
+  kana: イケブクロ
+  hira: いけぶくろ
+  roma: ikebukuro
+'143':
+  code: '143'
+  name: 浜松町
+  kana: ハママツチヨウ
+  hira: はままつちよう
+  roma: hamamatsuchiyou
+'144':
+  code: '144'
+  name: 水戸
+  kana: ミト
+  hira: みと
+  roma: mito
 '201':
   code: '201'
   name: 八幡
@@ -739,7 +757,7 @@
   roma: ichiharashiyakushiyo
 '215':
   code: '215'
-  name: 袖ヶ浦
+  name: 袖ケ浦
   kana: ソデガウラ
   hira: そでがうら
   roma: sodegaura

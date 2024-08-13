@@ -13,13 +13,6 @@
     "hira":"とよなり",
     "roma":"toyonari"
   },
-  "004":{
-    "code":"004",
-    "name":"福岡",
-    "kana":"フクオカ",
-    "hira":"ふくおか",
-    "roma":"fukuoka"
-  },
   "005":{
     "code":"005",
     "name":"九十九里",
@@ -34,47 +27,26 @@
     "hira":"なるとう",
     "roma":"narutou"
   },
-  "008":{
-    "code":"008",
-    "name":"日向",
-    "kana":"ヒユウガ",
-    "hira":"ひゆうが",
-    "roma":"hiyuuga"
-  },
-  "009":{
-    "code":"009",
-    "name":"南郷",
-    "kana":"ナンゴウ",
-    "hira":"なんごう",
-    "roma":"nangou"
-  },
   "010":{
     "code":"010",
-    "name":"緑海",
-    "kana":"ミドリミ",
-    "hira":"みどりみ",
-    "roma":"midorimi"
-  },
-  "011":{
-    "code":"011",
-    "name":"鳴浜",
-    "kana":"ナルハマ",
-    "hira":"なるはま",
-    "roma":"naruhama"
+    "name":"中央",
+    "kana":"チユウオウ",
+    "hira":"ちゆうおう",
+    "roma":"chiyuuou"
   },
   "012":{
     "code":"012",
-    "name":"睦岡",
-    "kana":"ムツオカ",
-    "hira":"むつおか",
-    "roma":"mutsuoka"
+    "name":"さんぶ",
+    "kana":"サンブ",
+    "hira":"さんぶ",
+    "roma":"sambu"
   },
   "013":{
     "code":"013",
-    "name":"蓮沼",
-    "kana":"ハスヌマ",
-    "hira":"はすぬま",
-    "roma":"hasunuma"
+    "name":"やさいの里",
+    "kana":"ヤサイノサト",
+    "hira":"やさいのさと",
+    "roma":"yasainosato"
   },
   "014":{
     "code":"014",
@@ -83,33 +55,12 @@
     "hira":"まつお",
     "roma":"matsuo"
   },
-  "015":{
-    "code":"015",
-    "name":"大平",
-    "kana":"オオヒラ",
-    "hira":"おおひら",
-    "roma":"oohira"
-  },
-  "016":{
-    "code":"016",
-    "name":"豊岡",
-    "kana":"トヨオカ",
-    "hira":"とよおか",
-    "roma":"toyooka"
-  },
   "017":{
     "code":"017",
     "name":"横芝",
     "kana":"ヨコシバ",
     "hira":"よこしば",
     "roma":"yokoshiba"
-  },
-  "018":{
-    "code":"018",
-    "name":"大総",
-    "kana":"オオフサ",
-    "hira":"おおふさ",
-    "roma":"oofusa"
   },
   "020":{
     "code":"020",
@@ -132,26 +83,12 @@
     "hira":"とうがね",
     "roma":"tougane"
   },
-  "025":{
-    "code":"025",
-    "name":"公平",
-    "kana":"コウヘイ",
-    "hira":"こうへい",
-    "roma":"kouhei"
-  },
   "026":{
     "code":"026",
     "name":"大網",
     "kana":"オオアミ",
     "hira":"おおあみ",
     "roma":"ooami"
-  },
-  "028":{
-    "code":"028",
-    "name":"増穂",
-    "kana":"マスホ",
-    "hira":"ますほ",
-    "roma":"masuho"
   },
   "030":{
     "code":"030",

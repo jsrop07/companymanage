@@ -1,7 +1,7 @@
 {
   "100":{
     "code":"100",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -607,6 +607,20 @@
     "kana":"フカガワ",
     "hira":"ふかがわ",
     "roma":"fukagawa"
+  },
+  "913":{
+    "code":"913",
+    "name":"新宿",
+    "kana":"シンジユク",
+    "hira":"しんじゆく",
+    "roma":"shinjiyuku"
+  },
+  "914":{
+    "code":"914",
+    "name":"品川",
+    "kana":"シナガワ",
+    "hira":"しながわ",
+    "roma":"shinagawa"
   },
   "931":{
     "code":"931",

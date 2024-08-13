@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -49,13 +49,13 @@
   roma: iya
 '013':
   code: '013'
-  name: 玉造
+  name: 玉造出張所
   kana: タマツクリ
   hira: たまつくり
   roma: tamatsukuri
 '014':
   code: '014'
-  name: 宍道
+  name: 宍道出張所
   kana: シンジ
   hira: しんじ
   roma: shinji
@@ -73,7 +73,7 @@
   roma: uragou
 '017':
   code: '017'
-  name: 大東
+  name: 大東出張所
   kana: ダイトウ
   hira: だいとう
   roma: daitou
@@ -139,7 +139,7 @@
   roma: shimaneidaidoori
 '030':
   code: '030'
-  name: 大社
+  name: 大社出張所
   kana: タイシヤ
   hira: たいしや
   roma: taishiya
@@ -157,7 +157,7 @@
   roma: ooda
 '035':
   code: '035'
-  name: 温泉津
+  name: 温泉津出張所
   kana: ユノツ
   hira: ゆのつ
   roma: yunotsu
@@ -169,7 +169,7 @@
   roma: kawamoto
 '037':
   code: '037'
-  name: 粕淵
+  name: 粕淵出張所
   kana: カスブチ
   hira: かすぶち
   roma: kasubuchi
@@ -217,7 +217,7 @@
   roma: nagahama
 '047':
   code: '047'
-  name: 三隅
+  name: 三隅出張所
   kana: ミスミ
   hira: みすみ
   roma: misumi
@@ -271,7 +271,7 @@
   roma: totsutorinishi
 '057':
   code: '057'
-  name: 岩美
+  name: 岩美出張所
   kana: イワミ
   hira: いわみ
   roma: iwami
@@ -295,7 +295,7 @@
   roma: kawahara
 '062':
   code: '062'
-  name: 智頭
+  name: 智頭出張所
   kana: チズ
   hira: ちず
   roma: chizu
@@ -391,7 +391,7 @@
   roma: neu
 '079':
   code: '079'
-  name: 生山
+  name: 生山出張所
   kana: シヨウヤマ
   hira: しようやま
   roma: shiyouyama
@@ -451,7 +451,7 @@
   roma: tsuda
 '091':
   code: '091'
-  name: 六日市
+  name: 六日市出張所
   kana: ムイカイチ
   hira: むいかいち
   roma: muikaichi
@@ -595,7 +595,7 @@
   roma: sakuradani
 '118':
   code: '118'
-  name: 羽合
+  name: 羽合出張所
   kana: ハワイ
   hira: はわい
   roma: hawai
@@ -893,9 +893,15 @@
   kana: ダイレクト
   hira: だいれくと
   roma: dairekuto
-'719':
-  code: '719'
-  name: ごうぎん証券
-  kana: ゴウギンシヨウケン
-  hira: ごうぎんしようけん
-  roma: gouginshiyouken
+'410':
+  code: '410'
+  name: ローソン店
+  kana: ロ－ソンテン
+  hira: ろ－そんてん
+  roma: ro-sonten
+'411':
+  code: '411'
+  name: イーネット店
+  kana: イ－ネツトテン
+  hira: い－ねつとてん
+  roma: i-netsutoten

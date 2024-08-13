@@ -6,19 +6,12 @@
     "hira":"ほんてん",
     "roma":"honten"
   },
-  "605":{
-    "code":"605",
-    "name":"浅井東部",
-    "kana":"アザイトウブ",
-    "hira":"あざいとうぶ",
-    "roma":"azaitoubu"
-  },
   "606":{
     "code":"606",
-    "name":"浅井西",
-    "kana":"アザイニシ",
-    "hira":"あざいにし",
-    "roma":"azainishi"
+    "name":"浅井",
+    "kana":"アザイ",
+    "hira":"あざい",
+    "roma":"azai"
   },
   "608":{
     "code":"608",
@@ -27,33 +20,19 @@
     "hira":"とらひめ",
     "roma":"torahime"
   },
-  "609":{
-    "code":"609",
-    "name":"竹生",
-    "kana":"チクブ",
-    "hira":"ちくぶ",
-    "roma":"chikubu"
-  },
   "610":{
     "code":"610",
-    "name":"大郷",
-    "kana":"オオザト",
-    "hira":"おおざと",
-    "roma":"oozato"
+    "name":"びわ",
+    "kana":"ビワ",
+    "hira":"びわ",
+    "roma":"biwa"
   },
   "614":{
     "code":"614",
-    "name":"速水",
-    "kana":"ハヤミ",
-    "hira":"はやみ",
-    "roma":"hayami"
-  },
-  "616":{
-    "code":"616",
-    "name":"朝日",
-    "kana":"アサヒ",
-    "hira":"あさひ",
-    "roma":"asahi"
+    "name":"湖北",
+    "kana":"コホク",
+    "hira":"こほく",
+    "roma":"kohoku"
   },
   "618":{
     "code":"618",
@@ -61,13 +40,6 @@
     "kana":"タカツキ",
     "hira":"たかつき",
     "roma":"takatsuki"
-  },
-  "620":{
-    "code":"620",
-    "name":"古保利",
-    "kana":"コホリ",
-    "hira":"こほり",
-    "roma":"kohori"
   },
   "622":{
     "code":"622",

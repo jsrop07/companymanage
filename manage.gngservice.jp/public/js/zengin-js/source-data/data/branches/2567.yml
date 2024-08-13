@@ -67,7 +67,7 @@
   roma: takatsuki
 '040':
   code: '040'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -79,10 +79,10 @@
   roma: ikuno
 '042':
   code: '042'
-  name: 西成
-  kana: ニシナリ
-  hira: にしなり
-  roma: nishinari
+  name: 阿倍野
+  kana: アベノ
+  hira: あべの
+  roma: abeno
 '043':
   code: '043'
   name: 東大阪

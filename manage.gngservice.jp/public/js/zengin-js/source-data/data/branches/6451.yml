@@ -23,24 +23,12 @@
   kana: コキ
   hira: こき
   roma: koki
-'051':
-  code: '051'
-  name: 外山
-  kana: トヤマ
-  hira: とやま
-  roma: toyama
 '108':
   code: '108'
   name: 味岡
   kana: アジオカ
   hira: あじおか
   roma: ajioka
-'116':
-  code: '116'
-  name: 二重堀
-  kana: フタエボリ
-  hira: ふたえぼり
-  roma: futaebori
 '159':
   code: '159'
   name: 小牧
@@ -53,18 +41,6 @@
   kana: シノオカ
   hira: しのおか
   roma: shinooka
-'213':
-  code: '213'
-  name: 陶
-  kana: スエ
-  hira: すえ
-  roma: sue
-'230':
-  code: '230'
-  name: 大草
-  kana: オオクサ
-  hira: おおくさ
-  roma: ookusa
 '311':
   code: '311'
   name: 豊場
@@ -101,12 +77,6 @@
   kana: セキダ
   hira: せきだ
   roma: sekida
-'558':
-  code: '558'
-  name: 堀ノ内
-  kana: ホリノウチ
-  hira: ほりのうち
-  roma: horinouchi
 '566':
   code: '566'
   name: 上条
@@ -119,12 +89,6 @@
   kana: サカシタ
   hira: さかした
   roma: sakashita
-'582':
-  code: '582'
-  name: 明知
-  kana: アケチ
-  hira: あけち
-  roma: akechi
 '701':
   code: '701'
   name: 高蔵寺

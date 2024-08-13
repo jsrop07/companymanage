@@ -1,16 +1,16 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
 '002':
   code: '002'
-  name: 清川
-  kana: キヨカワ
-  hira: きよかわ
-  roma: kiyokawa
+  name: 渡辺通
+  kana: ワタナベドオリ
+  hira: わたなべどおり
+  roma: watanabedoori
 '003':
   code: '003'
   name: 西新
@@ -175,7 +175,7 @@
   roma: nanakuma
 '034':
   code: '034'
-  name: 自由ヶ丘
+  name: 自由ケ丘
   kana: ジユウガオカ
   hira: じゆうがおか
   roma: jiyuugaoka

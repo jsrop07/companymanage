@@ -104,26 +104,12 @@
     "hira":"きそがわ",
     "roma":"kisogawa"
   },
-  "201":{
-    "code":"201",
-    "name":"開明",
-    "kana":"カイメイ",
-    "hira":"かいめい",
-    "roma":"kaimei"
-  },
-  "251":{
-    "code":"251",
-    "name":"丹陽西",
-    "kana":"タンヨウニシ",
-    "hira":"たんようにし",
-    "roma":"tanyounishi"
-  },
   "316":{
     "code":"316",
-    "name":"稲沢市",
-    "kana":"イナザワシ",
-    "hira":"いなざわし",
-    "roma":"inazawashi"
+    "name":"国府宮",
+    "kana":"コウノミヤ",
+    "hira":"こうのみや",
+    "roma":"kounomiya"
   },
   "324":{
     "code":"324",
@@ -138,13 +124,6 @@
     "kana":"オリヅ",
     "hira":"おりづ",
     "roma":"oridu"
-  },
-  "341":{
-    "code":"341",
-    "name":"稲沢北部",
-    "kana":"イナザワホクブ",
-    "hira":"いなざわほくぶ",
-    "roma":"inazawahokubu"
   },
   "367":{
     "code":"367",
@@ -166,13 +145,6 @@
     "kana":"オオサト",
     "hira":"おおさと",
     "roma":"oosato"
-  },
-  "553":{
-    "code":"553",
-    "name":"大里東",
-    "kana":"オオサトヒガシ",
-    "hira":"おおさとひがし",
-    "roma":"oosatohigashi"
   },
   "561":{
     "code":"561",

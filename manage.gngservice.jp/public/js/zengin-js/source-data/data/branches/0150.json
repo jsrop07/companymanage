@@ -20,20 +20,6 @@
     "hira":"しんじゆく",
     "roma":"shinjiyuku"
   },
-  "157":{
-    "code":"157",
-    "name":"ミッドタウン",
-    "kana":"ミツドタウン",
-    "hira":"みつどたうん",
-    "roma":"mitsudotaun"
-  },
-  "158":{
-    "code":"158",
-    "name":"二子玉川",
-    "kana":"フタコタマガワ",
-    "hira":"ふたこたまがわ",
-    "roma":"futakotamagawa"
-  },
   "160":{
     "code":"160",
     "name":"大宮出張所",
@@ -41,33 +27,12 @@
     "hira":"おおみや",
     "roma":"oomiya"
   },
-  "170":{
-    "code":"170",
-    "name":"千葉出張所",
-    "kana":"チバ",
-    "hira":"ちば",
-    "roma":"chiba"
-  },
   "180":{
     "code":"180",
-    "name":"ゆうちょ専用",
-    "kana":"ユウチヨセンヨウ",
-    "hira":"ゆうちよせんよう",
-    "roma":"yuuchiyosenyou"
-  },
-  "201":{
-    "code":"201",
-    "name":"川崎",
-    "kana":"カワサキ",
-    "hira":"かわさき",
-    "roma":"kawasaki"
-  },
-  "202":{
-    "code":"202",
-    "name":"たまプラーザ",
-    "kana":"タマプラ－ザ",
-    "hira":"たまぷら－ざ",
-    "roma":"tamapura-za"
+    "name":"個人専用",
+    "kana":"コジンセンヨウ",
+    "hira":"こじんせんよう",
+    "roma":"kojinsenyou"
   },
   "208":{
     "code":"208",
@@ -195,13 +160,6 @@
     "hira":"しようなんらいふたうん",
     "roma":"shiyounanraifutaun"
   },
-  "306":{
-    "code":"306",
-    "name":"慶應義塾大学出張所",
-    "kana":"ケイオウダイガク",
-    "hira":"けいおうだいがく",
-    "roma":"keioudaigaku"
-  },
   "310":{
     "code":"310",
     "name":"茅ヶ崎",
@@ -229,13 +187,6 @@
     "kana":"ヒラツカ",
     "hira":"ひらつか",
     "roma":"hiratsuka"
-  },
-  "321":{
-    "code":"321",
-    "name":"ららぽーと湘南平塚出張所",
-    "kana":"ララポ－トシヨウナンヒラツカ",
-    "hira":"ららぽ－としようなんひらつか",
-    "roma":"rarapo-toshiyounanhiratsuka"
   },
   "330":{
     "code":"330",
@@ -349,13 +300,6 @@
     "hira":"いとう",
     "roma":"itou"
   },
-  "611":{
-    "code":"611",
-    "name":"伊東駅",
-    "kana":"イトウエキ",
-    "hira":"いとうえき",
-    "roma":"itoueki"
-  },
   "620":{
     "code":"620",
     "name":"三島セントラル",
@@ -400,7 +344,7 @@
   },
   "640":{
     "code":"640",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -433,26 +377,12 @@
     "hira":"ぬまづみなみ",
     "roma":"numaduminami"
   },
-  "647":{
-    "code":"647",
-    "name":"沼津静浦",
-    "kana":"ヌマヅシズウラ",
-    "hira":"ぬまづしずうら",
-    "roma":"numadushizuura"
-  },
   "648":{
     "code":"648",
     "name":"沼津青野",
     "kana":"ヌマヅオオノ",
     "hira":"ぬまづおおの",
     "roma":"numaduoono"
-  },
-  "651":{
-    "code":"651",
-    "name":"沼津あしたか",
-    "kana":"ヌマヅアシタカ",
-    "hira":"ぬまづあしたか",
-    "roma":"numaduashitaka"
   },
   "652":{
     "code":"652",
@@ -481,13 +411,6 @@
     "kana":"フジノミヤ",
     "hira":"ふじのみや",
     "roma":"fujinomiya"
-  },
-  "665":{
-    "code":"665",
-    "name":"富士",
-    "kana":"フジ",
-    "hira":"ふじ",
-    "roma":"fuji"
   },
   "671":{
     "code":"671",
@@ -538,26 +461,12 @@
     "hira":"ふじたかおか",
     "roma":"fujitakaoka"
   },
-  "679":{
-    "code":"679",
-    "name":"ウェルディ長泉出張所",
-    "kana":"ウエルデイナガイズミ",
-    "hira":"うえるでいながいずみ",
-    "roma":"uerudeinagaizumi"
-  },
   "681":{
     "code":"681",
     "name":"修善寺",
     "kana":"シユゼンジ",
     "hira":"しゆぜんじ",
     "roma":"shiyuzenji"
-  },
-  "682":{
-    "code":"682",
-    "name":"伊豆中央",
-    "kana":"イズチユウオウ",
-    "hira":"いずちゆうおう",
-    "roma":"izuchiyuuou"
   },
   "683":{
     "code":"683",
@@ -622,13 +531,6 @@
     "hira":"しみず",
     "roma":"shimizu"
   },
-  "702":{
-    "code":"702",
-    "name":"清水駅",
-    "kana":"シミズエキ",
-    "hira":"しみずえき",
-    "roma":"shimizueki"
-  },
   "704":{
     "code":"704",
     "name":"清水三保",
@@ -663,20 +565,6 @@
     "kana":"シズオカ",
     "hira":"しずおか",
     "roma":"shizuoka"
-  },
-  "721":{
-    "code":"721",
-    "name":"伝馬町",
-    "kana":"テンマチヨウ",
-    "hira":"てんまちよう",
-    "roma":"temmachiyou"
-  },
-  "722":{
-    "code":"722",
-    "name":"東静岡",
-    "kana":"ヒガシシズオカ",
-    "hira":"ひがししずおか",
-    "roma":"higashishizuoka"
   },
   "723":{
     "code":"723",
@@ -734,26 +622,12 @@
     "hira":"かけがわ",
     "roma":"kakegawa"
   },
-  "802":{
-    "code":"802",
-    "name":"掛川駅前出張所",
-    "kana":"カケガワエキマエ",
-    "hira":"かけがわえきまえ",
-    "roma":"kakegawaekimae"
-  },
   "810":{
     "code":"810",
     "name":"袋井",
     "kana":"フクロイ",
     "hira":"ふくろい",
     "roma":"fukuroi"
-  },
-  "820":{
-    "code":"820",
-    "name":"磐田",
-    "kana":"イワタ",
-    "hira":"いわた",
-    "roma":"iwata"
   },
   "830":{
     "code":"830",
@@ -775,13 +649,6 @@
     "kana":"ハママツキタ",
     "hira":"はままつきた",
     "roma":"hamamatsukita"
-  },
-  "840":{
-    "code":"840",
-    "name":"天竜",
-    "kana":"テンリユウ",
-    "hira":"てんりゆう",
-    "roma":"tenriyuu"
   },
   "850":{
     "code":"850",
@@ -832,13 +699,6 @@
     "hira":"さがら",
     "roma":"sagara"
   },
-  "880":{
-    "code":"880",
-    "name":"ソネット",
-    "kana":"ソネツト",
-    "hira":"そねつと",
-    "roma":"sonetsuto"
-  },
   "881":{
     "code":"881",
     "name":"ハウジングローン",
@@ -867,33 +727,12 @@
     "hira":"さつぽろ",
     "roma":"satsuporo"
   },
-  "931":{
-    "code":"931",
-    "name":"仙台",
-    "kana":"センダイ",
-    "hira":"せんだい",
-    "roma":"sendai"
-  },
-  "932":{
-    "code":"932",
-    "name":"京都",
-    "kana":"キヨウト",
-    "hira":"きようと",
-    "roma":"kiyouto"
-  },
   "935":{
     "code":"935",
     "name":"福岡",
     "kana":"フクオカ",
     "hira":"ふくおか",
     "roma":"fukuoka"
-  },
-  "938":{
-    "code":"938",
-    "name":"広島",
-    "kana":"ヒロシマ",
-    "hira":"ひろしま",
-    "roma":"hiroshima"
   },
   "940":{
     "code":"940",

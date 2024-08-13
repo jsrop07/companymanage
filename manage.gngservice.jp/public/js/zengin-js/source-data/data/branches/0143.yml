@@ -1,7 +1,7 @@
 ---
 '210':
   code: '210'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -361,10 +361,10 @@
   roma: usuda
 '385':
   code: '385'
-  name: 佐久町
-  kana: サクマチ
-  hira: さくまち
-  roma: sakumachi
+  name: 佐久穂
+  kana: サクホ
+  hira: さくほ
+  roma: sakuho
 '386':
   code: '386'
   name: 小海
@@ -679,7 +679,7 @@
   roma: miyada
 '557':
   code: '557'
-  name: 駒ヶ根
+  name: 駒ケ根
   kana: コマガネ
   hira: こまがね
   roma: komagane

@@ -1,10 +1,10 @@
 ---
 '020':
   code: '020'
-  name: 本店
-  kana: ホンテン
-  hira: ほんてん
-  roma: honten
+  name: 松阪本店営業部
+  kana: マツサカホンテン
+  hira: まつさかほんてん
+  roma: matsusakahonten
 '021':
   code: '021'
   name: 松阪市役所出張所
@@ -167,12 +167,6 @@
   kana: アカメ
   hira: あかめ
   roma: akame
-'230':
-  code: '230'
-  name: 上野
-  kana: ウエノ
-  hira: うえの
-  roma: ueno
 '240':
   code: '240'
   name: 津
@@ -217,10 +211,10 @@
   roma: hisai
 '265':
   code: '265'
-  name: 千里
-  kana: チサト
-  hira: ちさと
-  roma: chisato
+  name: 千里ヶ丘
+  kana: チサトガオカ
+  hira: ちさとがおか
+  roma: chisatogaoka
 '270':
   code: '270'
   name: 亀山
@@ -235,10 +229,10 @@
   roma: suzuka
 '285':
   code: '285'
-  name: 平田駅前
-  kana: ヒラタエキマエ
-  hira: ひらたえきまえ
-  roma: hirataekimae
+  name: 平田町
+  kana: ヒラタチヨウ
+  hira: ひらたちよう
+  roma: hiratachiyou
 '286':
   code: '286'
   name: 稲生
@@ -253,10 +247,10 @@
   roma: sumiyoshi
 '290':
   code: '290'
-  name: 白子
-  kana: シロコ
-  hira: しろこ
-  roma: shiroko
+  name: 白子本町
+  kana: シロコホンマチ
+  hira: しろこほんまち
+  roma: shirokohommachi
 '292':
   code: '292'
   name: 白子中央
@@ -287,18 +281,6 @@
   kana: チユウオウドオリ
   hira: ちゆうおうどおり
   roma: chiyuuoudoori
-'320':
-  code: '320'
-  name: 四日市
-  kana: ヨツカイチ
-  hira: よつかいち
-  roma: yotsukaichi
-'325':
-  code: '325'
-  name: 日永
-  kana: ヒナガ
-  hira: ひなが
-  roma: hinaga
 '330':
   code: '330'
   name: 西阿倉川
@@ -313,10 +295,10 @@
   roma: matsumoto
 '340':
   code: '340'
-  name: 菰野
-  kana: コモノ
-  hira: こもの
-  roma: komono
+  name: 菰野中央
+  kana: コモノチユウオウ
+  hira: こものちゆうおう
+  roma: komonochiyuuou
 '350':
   code: '350'
   name: 富田
@@ -325,10 +307,10 @@
   roma: tomida
 '355':
   code: '355'
-  name: 大矢知
-  kana: オオヤチ
-  hira: おおやち
-  roma: ooyachi
+  name: 大矢知東
+  kana: オオヤチヒガシ
+  hira: おおやちひがし
+  roma: ooyachihigashi
 '360':
   code: '360'
   name: 桑名
@@ -389,24 +371,6 @@
   kana: ハツタ
   hira: はつた
   roma: hatsuta
-'430':
-  code: '430'
-  name: 上前津
-  kana: カミマエヅ
-  hira: かみまえづ
-  roma: kamimaedu
-'435':
-  code: '435'
-  name: 喜多山
-  kana: キタヤマ
-  hira: きたやま
-  roma: kitayama
-'436':
-  code: '436'
-  name: 猪子石
-  kana: イノコイシ
-  hira: いのこいし
-  roma: inokoishi
 '440':
   code: '440'
   name: 堀田
@@ -425,24 +389,6 @@
   kana: トクシゲ
   hira: とくしげ
   roma: tokushige
-'450':
-  code: '450'
-  name: 上飯田
-  kana: カミイイダ
-  hira: かみいいだ
-  roma: kamiiida
-'455':
-  code: '455'
-  name: 天白
-  kana: テンパク
-  hira: てんぱく
-  roma: tempaku
-'460':
-  code: '460'
-  name: 中川
-  kana: ナカガワ
-  hira: なかがわ
-  roma: nakagawa
 '465':
   code: '465'
   name: 戸田
@@ -557,6 +503,60 @@
   kana: ウレシノ
   hira: うれしの
   roma: ureshino
+'755':
+  code: '755'
+  name: 上野
+  kana: ウエノ
+  hira: うえの
+  roma: ueno
+'756':
+  code: '756'
+  name: 四日市
+  kana: ヨツカイチ
+  hira: よつかいち
+  roma: yotsukaichi
+'757':
+  code: '757'
+  name: 日永西
+  kana: ヒナガニシ
+  hira: ひながにし
+  roma: hinaganishi
+'758':
+  code: '758'
+  name: 上前津
+  kana: カミマエヅ
+  hira: かみまえづ
+  roma: kamimaedu
+'759':
+  code: '759'
+  name: 喜多山
+  kana: キタヤマ
+  hira: きたやま
+  roma: kitayama
+'760':
+  code: '760'
+  name: 猪子石
+  kana: イノコイシ
+  hira: いのこいし
+  roma: inokoishi
+'761':
+  code: '761'
+  name: 上飯田
+  kana: カミイイダ
+  hira: かみいいだ
+  roma: kamiiida
+'762':
+  code: '762'
+  name: 天白
+  kana: テンパク
+  hira: てんぱく
+  roma: tempaku
+'763':
+  code: '763'
+  name: 中川
+  kana: ナカガワ
+  hira: なかがわ
+  roma: nakagawa
 '800':
   code: '800'
   name: 東京

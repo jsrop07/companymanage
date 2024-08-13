@@ -1,10 +1,10 @@
 ---
 '001':
   code: '001'
-  name: 本所
-  kana: ホンシヨ
-  hira: ほんしよ
-  roma: honshiyo
+  name: 本店
+  kana: ホンテン
+  hira: ほんてん
+  roma: honten
 '002':
   code: '002'
   name: 豊田
@@ -59,18 +59,6 @@
   kana: ナカハラ
   hira: なかはら
   roma: nakahara
-'011':
-  code: '011'
-  name: 四之宮
-  kana: シノミヤ
-  hira: しのみや
-  roma: shinomiya
-'012':
-  code: '012'
-  name: 八幡
-  kana: ヤハタ
-  hira: やはた
-  roma: yahata
 '013':
   code: '013'
   name: 神田
@@ -83,27 +71,57 @@
   kana: オオイソ
   hira: おおいそ
   roma: ooiso
-'015':
-  code: '015'
-  name: 大磯東
-  kana: オオイソヒガシ
-  hira: おおいそひがし
-  roma: ooisohigashi
 '018':
   code: '018'
   name: 二宮町
   kana: ニノミヤマチ
   hira: にのみやまち
   roma: ninomiyamachi
-'019':
-  code: '019'
-  name: 八重咲
-  kana: ヤエザキ
-  hira: やえざき
-  roma: yaezaki
 '021':
   code: '021'
   name: 平塚
   kana: ヒラツカ
   hira: ひらつか
   roma: hiratsuka
+'032':
+  code: '032'
+  name: 伊勢原
+  kana: イセハラ
+  hira: いせはら
+  roma: isehara
+'033':
+  code: '033'
+  name: 大山
+  kana: オオヤマ
+  hira: おおやま
+  roma: ooyama
+'034':
+  code: '034'
+  name: 高部屋
+  kana: タカベヤ
+  hira: たかべや
+  roma: takabeya
+'035':
+  code: '035'
+  name: 成瀬
+  kana: ナルセ
+  hira: なるせ
+  roma: naruse
+'036':
+  code: '036'
+  name: 比々多
+  kana: ヒビタ
+  hira: ひびた
+  roma: hibita
+'037':
+  code: '037'
+  name: 大田
+  kana: オオタ
+  hira: おおた
+  roma: oota
+'038':
+  code: '038'
+  name: 石田
+  kana: イシダ
+  hira: いしだ
+  roma: ishida

@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -145,19 +145,19 @@
   roma: kaidu
 '025':
   code: '025'
-  name: 今尾代理店
+  name: 今尾出張所
   kana: イマオ
   hira: いまお
   roma: imao
 '026':
   code: '026'
-  name: 南濃代理店
+  name: 南濃
   kana: ナンノウ
   hira: なんのう
   roma: nannou
 '027':
   code: '027'
-  name: 野寺代理店
+  name: 野寺
   kana: ノデラ
   hira: のでら
   roma: nodera
@@ -259,10 +259,10 @@
   roma: chiyayagasaka
 '044':
   code: '044'
-  name: 尾西
-  kana: ビサイ
-  hira: びさい
-  roma: bisai
+  name: 一宮
+  kana: イチノミヤ
+  hira: いちのみや
+  roma: ichinomiya
 '045':
   code: '045'
   name: 高辻
@@ -343,7 +343,7 @@
   roma: inazawa
 '058':
   code: '058'
-  name: ニュータウン特別出張所
+  name: ニュータウン
   kana: ニユ－タウン
   hira: にゆ－たうん
   roma: niyu-taun
@@ -493,7 +493,7 @@
   roma: motoyama
 '085':
   code: '085'
-  name: 駒野代理店
+  name: 駒野出張所
   kana: コマノ
   hira: こまの
   roma: komano
@@ -703,7 +703,7 @@
   roma: akutami
 '123':
   code: '123'
-  name: 西可児出張所
+  name: 西可児
   kana: ニシカニ
   hira: にしかに
   roma: nishikani
@@ -929,3 +929,9 @@
   kana: ケンミンフレアイカイカン
   hira: けんみんふれあいかいかん
   roma: kemminfureaikaikan
+'163':
+  code: '163'
+  name: あかいけ
+  kana: アカイケ
+  hira: あかいけ
+  roma: akaike

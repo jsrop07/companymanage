@@ -1,7 +1,7 @@
 {
   "001":{
     "code":"001",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -167,13 +167,6 @@
     "hira":"かみきた",
     "roma":"kamikita"
   },
-  "028":{
-    "code":"028",
-    "name":"中津",
-    "kana":"ナカツ",
-    "hira":"なかつ",
-    "roma":"nakatsu"
-  },
   "030":{
     "code":"030",
     "name":"森ノ宮",
@@ -194,13 +187,6 @@
     "kana":"ダイトウキタ",
     "hira":"だいとうきた",
     "roma":"daitoukita"
-  },
-  "038":{
-    "code":"038",
-    "name":"岸の里",
-    "kana":"キシノサト",
-    "hira":"きしのさと",
-    "roma":"kishinosato"
   },
   "039":{
     "code":"039",
@@ -330,10 +316,10 @@
   },
   "065":{
     "code":"065",
-    "name":"市大病院出張所",
-    "kana":"シダイビヨウイン",
-    "hira":"しだいびよういん",
-    "roma":"shidaibiyouin"
+    "name":"公立大病院出張所",
+    "kana":"コウリツダイビヨウイン",
+    "hira":"こうりつだいびよういん",
+    "roma":"kouritsudaibiyouin"
   },
   "066":{
     "code":"066",
@@ -552,13 +538,6 @@
     "hira":"とようら",
     "roma":"toyoura"
   },
-  "148":{
-    "code":"148",
-    "name":"法善寺",
-    "kana":"ホウゼンジ",
-    "hira":"ほうぜんじ",
-    "roma":"houzenji"
-  },
   "155":{
     "code":"155",
     "name":"中野",
@@ -600,6 +579,13 @@
     "kana":"ホクブイチバ",
     "hira":"ほくぶいちば",
     "roma":"hokubuichiba"
+  },
+  "201":{
+    "code":"201",
+    "name":"尼崎",
+    "kana":"アマガサキ",
+    "hira":"あまがさき",
+    "roma":"amagasaki"
   },
   "600":{
     "code":"600",

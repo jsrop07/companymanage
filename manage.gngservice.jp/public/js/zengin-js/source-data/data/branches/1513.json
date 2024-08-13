@@ -1,17 +1,10 @@
 {
   "001":{
     "code":"001",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
-  },
-  "002":{
-    "code":"002",
-    "name":"アピタ掛川出張所",
-    "kana":"アピタカケガワ",
-    "hira":"あぴたかけがわ",
-    "roma":"apitakakegawa"
   },
   "011":{
     "code":"011",
@@ -118,13 +111,6 @@
     "hira":"さくらぎ",
     "roma":"sakuragi"
   },
-  "026":{
-    "code":"026",
-    "name":"相良北",
-    "kana":"サガラキタ",
-    "hira":"さがらきた",
-    "roma":"sagarakita"
-  },
   "027":{
     "code":"027",
     "name":"駅南",
@@ -138,13 +124,6 @@
     "kana":"アサバ",
     "hira":"あさば",
     "roma":"asaba"
-  },
-  "029":{
-    "code":"029",
-    "name":"金谷扇町",
-    "kana":"カナヤオウギチヨウ",
-    "hira":"かなやおうぎちよう",
-    "roma":"kanayaougichiyou"
   },
   "030":{
     "code":"030",
@@ -251,13 +230,6 @@
     "hira":"さがら",
     "roma":"sagara"
   },
-  "112":{
-    "code":"112",
-    "name":"御前崎西",
-    "kana":"オマエザキニシ",
-    "hira":"おまえざきにし",
-    "roma":"omaezakinishi"
-  },
   "113":{
     "code":"113",
     "name":"神戸",
@@ -321,34 +293,6 @@
     "hira":"かけがわえきまえ",
     "roma":"kakegawaekimae"
   },
-  "124":{
-    "code":"124",
-    "name":"浜岡北",
-    "kana":"ハマオカキタ",
-    "hira":"はまおかきた",
-    "roma":"hamaokakita"
-  },
-  "125":{
-    "code":"125",
-    "name":"大東南",
-    "kana":"ダイトウミナミ",
-    "hira":"だいとうみなみ",
-    "roma":"daitouminami"
-  },
-  "126":{
-    "code":"126",
-    "name":"小笠東",
-    "kana":"オガサヒガシ",
-    "hira":"おがさひがし",
-    "roma":"ogasahigashi"
-  },
-  "127":{
-    "code":"127",
-    "name":"菊川駅前",
-    "kana":"キクガワエキマエ",
-    "hira":"きくがわえきまえ",
-    "roma":"kikugawaekimae"
-  },
   "128":{
     "code":"128",
     "name":"牧の原",
@@ -397,5 +341,19 @@
     "kana":"シマダキタ",
     "hira":"しまだきた",
     "roma":"shimadakita"
+  },
+  "140":{
+    "code":"140",
+    "name":"六合東",
+    "kana":"ロクゴウヒガシ",
+    "hira":"ろくごうひがし",
+    "roma":"rokugouhigashi"
+  },
+  "141":{
+    "code":"141",
+    "name":"大洲",
+    "kana":"オオス",
+    "hira":"おおす",
+    "roma":"oosu"
   }
 }

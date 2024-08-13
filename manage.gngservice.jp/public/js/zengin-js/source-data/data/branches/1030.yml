@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -113,12 +113,6 @@
   kana: タンノ
   hira: たんの
   roma: tanno
-'020':
-  code: '020'
-  name: 若葉
-  kana: ワカバ
-  hira: わかば
-  roma: wakaba
 '021':
   code: '021'
   name: 常呂
@@ -173,15 +167,9 @@
   kana: ナヨロ
   hira: なよろ
   roma: nayoro
-'031':
-  code: '031'
-  name: 南が丘
-  kana: ミナミガオカ
-  hira: みなみがおか
-  roma: minamigaoka
-'032':
-  code: '032'
-  name: 四条
-  kana: ヨジヨウ
-  hira: よじよう
-  roma: yojiyou
+'037':
+  code: '037'
+  name: 札幌
+  kana: サツポロ
+  hira: さつぽろ
+  roma: satsuporo

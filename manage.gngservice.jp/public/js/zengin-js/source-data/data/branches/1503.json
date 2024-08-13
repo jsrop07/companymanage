@@ -1,7 +1,7 @@
 {
   "011":{
     "code":"011",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -237,13 +237,6 @@
     "hira":"しのはら",
     "roma":"shinohara"
   },
-  "046":{
-    "code":"046",
-    "name":"竜洋西",
-    "kana":"リユウヨウニシ",
-    "hira":"りゆうようにし",
-    "roma":"riyuuyounishi"
-  },
   "047":{
     "code":"047",
     "name":"初生",
@@ -349,13 +342,6 @@
     "hira":"あおいにし",
     "roma":"aoinishi"
   },
-  "062":{
-    "code":"062",
-    "name":"磐田",
-    "kana":"イワタ",
-    "hira":"いわた",
-    "roma":"iwata"
-  },
   "063":{
     "code":"063",
     "name":"浜北東",
@@ -369,13 +355,6 @@
     "kana":"イチノ",
     "hira":"いちの",
     "roma":"ichino"
-  },
-  "065":{
-    "code":"065",
-    "name":"磐田南",
-    "kana":"イワタミナミ",
-    "hira":"いわたみなみ",
-    "roma":"iwataminami"
   },
   "066":{
     "code":"066",
@@ -467,20 +446,6 @@
     "kana":"カジマ",
     "hira":"かじま",
     "roma":"kajima"
-  },
-  "121":{
-    "code":"121",
-    "name":"浜松南",
-    "kana":"ハママツミナミ",
-    "hira":"はままつみなみ",
-    "roma":"hamamatsuminami"
-  },
-  "122":{
-    "code":"122",
-    "name":"浜松北",
-    "kana":"ハママツキタ",
-    "hira":"はままつきた",
-    "roma":"hamamatsukita"
   },
   "123":{
     "code":"123",
@@ -628,5 +593,12 @@
     "kana":"トウシンチヨウ",
     "hira":"とうしんちよう",
     "roma":"toushinchiyou"
+  },
+  "144":{
+    "code":"144",
+    "name":"菊川",
+    "kana":"キクガワ",
+    "hira":"きくがわ",
+    "roma":"kikugawa"
   }
 }

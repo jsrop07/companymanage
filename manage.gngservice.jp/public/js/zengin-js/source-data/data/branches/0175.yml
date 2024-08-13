@@ -19,7 +19,7 @@
   roma: furikomisenyou
 '051':
   code: '051'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -205,7 +205,7 @@
   roma: edagawa
 '204':
   code: '204'
-  name: 春野代理店
+  name: 春野出張所
   kana: ハルノ
   hira: はるの
   roma: haruno
@@ -631,7 +631,7 @@
   roma: toukiyou
 '851':
   code: '851'
-  name: 思地代理店
+  name: 思地出張所
   kana: オモイヂ
   hira: おもいぢ
   roma: omoidi
@@ -655,7 +655,7 @@
   roma: ootaguchi
 '855':
   code: '855'
-  name: 入野代理店
+  name: 入野出張所
   kana: イリノ
   hira: いりの
   roma: irino

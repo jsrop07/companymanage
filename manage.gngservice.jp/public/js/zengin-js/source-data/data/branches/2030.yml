@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -17,12 +17,6 @@
   kana: エキマエ
   hira: えきまえ
   roma: ekimae
-'005':
-  code: '005'
-  name: 旭町
-  kana: アサヒチヨウ
-  hira: あさひちよう
-  roma: asahichiyou
 '006':
   code: '006'
   name: 浪打
@@ -95,72 +89,24 @@
   kana: カミキタチヨウ
   hira: かみきたちよう
   roma: kamikitachiyou
-'021':
-  code: '021'
-  name: 百石
-  kana: モモイシ
-  hira: ももいし
-  roma: momoishi
-'022':
-  code: '022'
-  name: 小湊
-  kana: コミナト
-  hira: こみなと
-  roma: kominato
-'023':
-  code: '023'
-  name: 三厩
-  kana: ミンマヤ
-  hira: みんまや
-  roma: mimmaya
-'024':
-  code: '024'
-  name: 木造
-  kana: キヅクリ
-  hira: きづくり
-  roma: kidukuri
 '026':
   code: '026'
   name: 黒石
   kana: クロイシ
   hira: くろいし
   roma: kuroishi
-'027':
-  code: '027'
-  name: 新城
-  kana: シンジヨウ
-  hira: しんじよう
-  roma: shinjiyou
 '032':
   code: '032'
   name: むつ営業部
   kana: ムツ
   hira: むつ
   roma: mutsu
-'033':
-  code: '033'
-  name: 川内
-  kana: カワウチ
-  hira: かわうち
-  roma: kawauchi
-'036':
-  code: '036'
-  name: 大湊
-  kana: オオミナト
-  hira: おおみなと
-  roma: oominato
 '037':
   code: '037'
   name: 大畑
   kana: オオハタ
   hira: おおはた
   roma: oohata
-'038':
-  code: '038'
-  name: 東通南
-  kana: ヒガシドオリミナミ
-  hira: ひがしどおりみなみ
-  roma: higashidooriminami
 '039':
   code: '039'
   name: 六ヶ所

@@ -1,7 +1,7 @@
 {
   "001":{
     "code":"001",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -285,5 +285,12 @@
     "kana":"ニイザ",
     "hira":"にいざ",
     "roma":"niiza"
+  },
+  "060":{
+    "code":"060",
+    "name":"板橋南営業センター",
+    "kana":"イタバシミナミエイギヨウ",
+    "hira":"いたばしみなみえいぎよう",
+    "roma":"itabashiminamieigiyou"
   }
 }

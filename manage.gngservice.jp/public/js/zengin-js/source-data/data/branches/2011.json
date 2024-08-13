@@ -1,17 +1,10 @@
 {
   "001":{
     "code":"001",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
-  },
-  "002":{
-    "code":"002",
-    "name":"西",
-    "kana":"ニシ",
-    "hira":"にし",
-    "roma":"nishi"
   },
   "003":{
     "code":"003",
@@ -111,26 +104,12 @@
     "hira":"とんでん",
     "roma":"tonden"
   },
-  "024":{
-    "code":"024",
-    "name":"有明",
-    "kana":"アリアケ",
-    "hira":"ありあけ",
-    "roma":"ariake"
-  },
   "025":{
     "code":"025",
     "name":"恵庭",
     "kana":"エニワ",
     "hira":"えにわ",
     "roma":"eniwa"
-  },
-  "026":{
-    "code":"026",
-    "name":"北栄",
-    "kana":"ホクエイ",
-    "hira":"ほくえい",
-    "roma":"hokuei"
   },
   "027":{
     "code":"027",
@@ -153,13 +132,6 @@
     "hira":"とまこまい",
     "roma":"tomakomai"
   },
-  "032":{
-    "code":"032",
-    "name":"早来",
-    "kana":"ハヤキタ",
-    "hira":"はやきた",
-    "roma":"hayakita"
-  },
   "033":{
     "code":"033",
     "name":"鵡川",
@@ -180,20 +152,6 @@
     "kana":"アサヒカワ",
     "hira":"あさひかわ",
     "roma":"asahikawa"
-  },
-  "036":{
-    "code":"036",
-    "name":"四条東",
-    "kana":"ヨジヨウヒガシ",
-    "hira":"よじようひがし",
-    "roma":"yojiyouhigashi"
-  },
-  "037":{
-    "code":"037",
-    "name":"春光",
-    "kana":"シユンコウ",
-    "hira":"しゆんこう",
-    "roma":"shiyunkou"
   },
   "038":{
     "code":"038",

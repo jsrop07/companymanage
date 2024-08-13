@@ -1,7 +1,7 @@
 {
   "001":{
     "code":"001",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -110,5 +110,12 @@
     "kana":"フクヤマ",
     "hira":"ふくやま",
     "roma":"fukuyama"
+  },
+  "017":{
+    "code":"017",
+    "name":"福山南",
+    "kana":"フクヤマミナミ",
+    "hira":"ふくやまみなみ",
+    "roma":"fukuyamaminami"
   }
 }

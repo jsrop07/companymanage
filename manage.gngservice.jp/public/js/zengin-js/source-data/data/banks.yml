@@ -31,10 +31,10 @@
   roma: saitamarisona
 '0033':
   code: '0033'
-  name: ジャパンネット
-  kana: ジヤパンネツト
-  hira: じやぱんねつと
-  roma: jiyapannetsuto
+  name: ＰａｙＰａｙ
+  kana: ペイペイ
+  hira: ぺいぺい
+  roma: peipei
 '0034':
   code: '0034'
   name: セブン
@@ -61,10 +61,10 @@
   roma: sumishinesubi-ainetsuto
 '0039':
   code: '0039'
-  name: じぶん
-  kana: ジブン
-  hira: じぶん
-  roma: jibun
+  name: ａｕじぶん
+  kana: エ－ユ－ジブン
+  hira: え－ゆ－じぶん
+  roma: e-yu-jibun
 '0040':
   code: '0040'
   name: イオン
@@ -83,6 +83,18 @@
   kana: ロ－ソン
   hira: ろ－そん
   roma: ro-son
+'0043':
+  code: '0043'
+  name: みんなの
+  kana: ミンナノ
+  hira: みんなの
+  roma: minnano
+'0044':
+  code: '0044'
+  name: ＵＩ
+  kana: ユ－アイ
+  hira: ゆ－あい
+  roma: yu-ai
 '0116':
   code: '0116'
   name: 北海道
@@ -205,16 +217,10 @@
   roma: yokohama
 '0140':
   code: '0140'
-  name: 第四
-  kana: ダイシ
-  hira: だいし
-  roma: daishi
-'0141':
-  code: '0141'
-  name: 北越
-  kana: ホクエツ
-  hira: ほくえつ
-  roma: hokuetsu
+  name: 第四北越
+  kana: ダイシホクエツ
+  hira: だいしほくえつ
+  roma: daishihokuetsu
 '0142':
   code: '0142'
   name: 山梨中央
@@ -283,10 +289,10 @@
   roma: jiyuuroku
 '0154':
   code: '0154'
-  name: 三重
-  kana: ミエ
-  hira: みえ
-  roma: mie
+  name: 三十三
+  kana: サンジユウサン
+  hira: さんじゆうさん
+  roma: sanjiyuusan
 '0155':
   code: '0155'
   name: 百五
@@ -407,18 +413,12 @@
   kana: サガ
   hira: さが
   roma: saga
-'0180':
-  code: '0180'
-  name: 十八
-  kana: ジユウハチ
-  hira: じゆうはち
-  roma: jiyuuhachi
 '0181':
   code: '0181'
-  name: 親和
-  kana: シンワ
-  hira: しんわ
-  roma: shinwa
+  name: 十八親和
+  kana: ジユウハチシンワ
+  hira: じゆうはちしんわ
+  roma: jiyuuhachishinwa
 '0182':
   code: '0182'
   name: 肥後
@@ -541,22 +541,16 @@
   roma: nitsushiyoukinshintaku
 '0324':
   code: '0324'
-  name: 日本トラスティ・サービス信託
-  kana: ニホントラステイサ－ビスシン
-  hira: にほんとらすていさ－びすしん
-  roma: nihontorasuteisa-bisushin
-'0325':
-  code: '0325'
-  name: 資産管理サービス信託
-  kana: シサンカンリサ－ビスシンタク
-  hira: しさんかんりさ－びすしんたく
-  roma: shisankanrisa-bisushintaku
+  name: 日本カストディ
+  kana: ニホンカストデイ
+  hira: にほんかすとでい
+  roma: nihonkasutodei
 '0397':
   code: '0397'
-  name: 新生
-  kana: シンセイ
-  hira: しんせい
-  roma: shinsei
+  name: ＳＢＩ新生
+  kana: エスビ－アイシンセイ
+  hira: えすび－あいしんせい
+  roma: esubi-aishinsei
 '0398':
   code: '0398'
   name: あおぞら
@@ -899,18 +893,6 @@
   kana: チユウキヨウ
   hira: ちゆうきよう
   roma: chiyuukiyou
-'0546':
-  code: '0546'
-  name: 第三
-  kana: ダイサン
-  hira: だいさん
-  roma: daisan
-'0555':
-  code: '0555'
-  name: 大正
-  kana: タイシヨウ
-  hira: たいしよう
-  roma: taishiyou
 '0562':
   code: '0562'
   name: みなと
@@ -943,10 +925,10 @@
   roma: saikiyou
 '0572':
   code: '0572'
-  name: 徳島
-  kana: トクシマ
-  hira: とくしま
-  roma: tokushima
+  name: 徳島大正
+  kana: トクシマタイシヨウ
+  hira: とくしまたいしよう
+  roma: tokushimataishiyou
 '0573':
   code: '0573'
   name: 香川
@@ -1091,12 +1073,6 @@
   kana: チユウゴクケンセツ
   hira: ちゆうごくけんせつ
   roma: chiyuugokukensetsu
-'0626':
-  code: '0626'
-  name: イタウ・ウニバンコ
-  kana: イタウ．ウニバンコ
-  hira: いたう．うにばんこ
-  roma: itau.unibanko
 '0627':
   code: '0627'
   name: ビルバオ・ビスカヤ・アルヘンタリア
@@ -1903,16 +1879,10 @@
   roma: notokiyoueishinkin
 '1444':
   code: '1444'
-  name: 北陸信金
-  kana: ホクリクシンキン
-  hira: ほくりくしんきん
-  roma: hokurikushinkin
-'1445':
-  code: '1445'
-  name: 鶴来信金
-  kana: ツルギシンキン
-  hira: つるぎしんきん
-  roma: tsurugishinkin
+  name: はくさん信金
+  kana: ハクサンシンキン
+  hira: はくさんしんきん
+  roma: hakusanshinkin
 '1448':
   code: '1448'
   name: 興能信金
@@ -1957,7 +1927,7 @@
   roma: seishinshinkin
 '1503':
   code: '1503'
-  name: 浜松いわた信金
+  name: 浜松磐田信金
   kana: ハママツイワタシンキン
   hira: はままついわたしんきん
   roma: hamamatsuiwatashinkin
@@ -2393,18 +2363,12 @@
   kana: キビシンキン
   hira: きびしんきん
   roma: kibishinkin
-'1742':
-  code: '1742'
-  name: 日生信金
-  kana: ヒナセシンキン
-  hira: ひなせしんきん
-  roma: hinaseshinkin
 '1743':
   code: '1743'
-  name: 備前信金
-  kana: ビゼンシンキン
-  hira: びぜんしんきん
-  roma: bizenshinkin
+  name: 備前日生信金
+  kana: ビゼンヒナセシンキン
+  hira: びぜんひなせしんきん
+  roma: bizenhinaseshinkin
 '1750':
   code: '1750'
   name: 広島信金
@@ -2629,10 +2593,10 @@
   roma: hitashinkin
 '1980':
   code: '1980'
-  name: 宮崎都城信金
-  kana: ミヤザキシンキン
-  hira: みやざきしんきん
-  roma: miyazakishinkin
+  name: 宮崎第一信金
+  kana: ミヤザキダイイチシンキン
+  hira: みやざきだいいちしんきん
+  roma: miyazakidaiichishinkin
 '1982':
   code: '1982'
   name: 延岡信金
@@ -2645,12 +2609,6 @@
   kana: タカナベシンキン
   hira: たかなべしんきん
   roma: takanabeshinkin
-'1986':
-  code: '1986'
-  name: 南郷信金
-  kana: ナンゴウシンキン
-  hira: なんごうしんきん
-  roma: nangoushinkin
 '1990':
   code: '1990'
   name: 鹿児島信金
@@ -3059,12 +3017,6 @@
   kana: ニイガタケンシンクミ
   hira: にいがたけんしんくみ
   roma: niigatakenshinkumi
-'2354':
-  code: '2354'
-  name: 新潟鉄道信組
-  kana: ニイガタテツドウシンクミ
-  hira: にいがたてつどうしんくみ
-  roma: niigatatetsudoushinkumi
 '2356':
   code: '2356'
   name: 興栄信組
@@ -3073,28 +3025,16 @@
   roma: koueishinkumi
 '2357':
   code: '2357'
-  name: 新栄信組
-  kana: シンエイシンクミ
-  hira: しんえいしんくみ
-  roma: shineishinkumi
-'2358':
-  code: '2358'
-  name: さくらの街信組
-  kana: サクラノマチシンクミ
-  hira: さくらのまちしんくみ
-  roma: sakuranomachishinkumi
+  name: はばたき信組
+  kana: ハバタキシンクミ
+  hira: はばたきしんくみ
+  roma: habatakishinkumi
 '2360':
   code: '2360'
   name: 協栄信組
   kana: キヨウエイシンクミ
   hira: きようえいしんくみ
   roma: kiyoueishinkumi
-'2361':
-  code: '2361'
-  name: 三條信組
-  kana: サンジヨウシンクミ
-  hira: さんじようしんくみ
-  roma: sanjiyoushinkumi
 '2362':
   code: '2362'
   name: 巻信組
@@ -3109,10 +3049,10 @@
   roma: niigatadaieishinkumi
 '2365':
   code: '2365'
-  name: 塩沢信組
-  kana: シオザワシンクミ
-  hira: しおざわしんくみ
-  roma: shiozawashinkumi
+  name: ゆきぐに信組
+  kana: ユキグニシンクミ
+  hira: ゆきぐにしんくみ
+  roma: yukigunishinkumi
 '2366':
   code: '2366'
   name: 糸魚川信組
@@ -3851,12 +3791,6 @@
   kana: カゴシマケンシンレン
   hira: かごしまけんしんれん
   roma: kagoshimakenshinren
-'3056':
-  code: '3056'
-  name: 北檜山町農協
-  kana: キタヒヤマチヨウノウキヨウ
-  hira: きたひやまちようのうきよう
-  roma: kitahiyamachiyounoukiyou
 '3058':
   code: '3058'
   name: 今金町農協
@@ -3935,30 +3869,12 @@
   kana: モンベツチヨウノウキヨウ
   hira: もんべつちようのうきよう
   roma: mombetsuchiyounoukiyou
-'3124':
-  code: '3124'
-  name: 新冠町農協
-  kana: ニイカツプチヨウノウキヨウ
-  hira: にいかつぷちようのうきよう
-  roma: niikatsupuchiyounoukiyou
-'3125':
-  code: '3125'
-  name: しずない農協
-  kana: シズナイノウキヨウ
-  hira: しずないのうきよう
-  roma: shizunainoukiyou
 '3126':
   code: '3126'
   name: みついし農協
   kana: ミツイシノウキヨウ
   hira: みついしのうきよう
   roma: mitsuishinoukiyou
-'3129':
-  code: '3129'
-  name: ひだか東農協
-  kana: ヒダカヒガシノウキヨウ
-  hira: ひだかひがしのうきよう
-  roma: hidakahigashinoukiyou
 '3133':
   code: '3133'
   name: 札幌市農協
@@ -3971,12 +3887,6 @@
   kana: ドウオウノウキヨウ
   hira: どうおうのうきよう
   roma: douounoukiyou
-'3142':
-  code: '3142'
-  name: 石狩市農協
-  kana: イシカリシノウキヨウ
-  hira: いしかりしのうきよう
-  roma: ishikarishinoukiyou
 '3145':
   code: '3145'
   name: 北石狩農協
@@ -4073,30 +3983,12 @@
   kana: キタソラチノウキヨウ
   hira: きたそらちのうきよう
   roma: kitasorachinoukiyou
-'3200':
-  code: '3200'
-  name: 南るもい農協
-  kana: ミナミルモイノウキヨウ
-  hira: みなみるもいのうきよう
-  roma: minamirumoinoukiyou
-'3201':
-  code: '3201'
-  name: 苫前町農協
-  kana: トママエチヨウノウキヨウ
-  hira: とままえちようのうきよう
-  roma: tomamaechiyounoukiyou
 '3202':
   code: '3202'
-  name: オロロン農協
-  kana: オロロンノウキヨウ
-  hira: おろろんのうきよう
-  roma: ororonnoukiyou
-'3206':
-  code: '3206'
-  name: 天塩町農協
-  kana: テシオチヨウノウキヨウ
-  hira: てしおちようのうきよう
-  roma: teshiochiyounoukiyou
+  name: るもい農協
+  kana: ルモイノウキヨウ
+  hira: るもいのうきよう
+  roma: rumoinoukiyou
 '3208':
   code: '3208'
   name: 幌延町農協
@@ -4181,12 +4073,6 @@
   kana: キタハルカノウキヨウ
   hira: きたはるかのうきよう
   roma: kitaharukanoukiyou
-'3254':
-  code: '3254'
-  name: 稚内農協
-  kana: ワツカナイノウキヨウ
-  hira: わつかないのうきよう
-  roma: watsukanainoukiyou
 '3257':
   code: '3257'
   name: 北宗谷農協
@@ -4199,12 +4085,6 @@
   kana: ヒガシソウヤノウキヨウ
   hira: ひがしそうやのうきよう
   roma: higashisouyanoukiyou
-'3260':
-  code: '3260'
-  name: 中頓別町農協
-  kana: ナカトンベツチヨウノウキヨウ
-  hira: なかとんべつちようのうきよう
-  roma: nakatombetsuchiyounoukiyou
 '3261':
   code: '3261'
   name: 宗谷南農協
@@ -4319,12 +4199,6 @@
   kana: トカチイケダチヨウノウキヨウ
   hira: とかちいけだちようのうきよう
   roma: tokachiikedachiyounoukiyou
-'3285':
-  code: '3285'
-  name: 十勝高島農協
-  kana: トカチタカシマノウキヨウ
-  hira: とかちたかしまのうきよう
-  roma: tokachitakashimanoukiyou
 '3286':
   code: '3286'
   name: 豊頃町農協
@@ -4429,10 +4303,10 @@
   roma: koshimizuchiyounoukiyou
 '3329':
   code: '3329'
-  name: 斜里町農協
-  kana: シヤリチヨウノウキヨウ
-  hira: しやりちようのうきよう
-  roma: shiyarichiyounoukiyou
+  name: しれとこ斜里農協
+  kana: シレトコシヤリノウキヨウ
+  hira: しれとこしやりのうきよう
+  roma: shiretokoshiyarinoukiyou
 '3330':
   code: '3330'
   name: 清里町農協
@@ -5303,18 +5177,6 @@
   kana: カトリノウキヨウ
   hira: かとりのうきよう
   roma: katorinoukiyou
-'5002':
-  code: '5002'
-  name: 佐原農協
-  kana: サワラノウキヨウ
-  hira: さわらのうきよう
-  roma: sawaranoukiyou
-'5011':
-  code: '5011'
-  name: 多古町農協
-  kana: タコマチノウキヨウ
-  hira: たこまちのうきよう
-  roma: takomachinoukiyou
 '5016':
   code: '5016'
   name: ちばみどり農協
@@ -5441,12 +5303,6 @@
   kana: シヨウナンノウキヨウ
   hira: しようなんのうきよう
   roma: shiyounannoukiyou
-'5139':
-  code: '5139'
-  name: 伊勢原市農協
-  kana: イセハラシノウキヨウ
-  hira: いせはらしのうきよう
-  roma: iseharashinoukiyou
 '5140':
   code: '5140'
   name: 秦野市農協
@@ -5585,24 +5441,12 @@
   kana: キソノウキヨウ
   hira: きそのうきよう
   roma: kisonoukiyou
-'5447':
-  code: '5447'
-  name: 松本市農協
-  kana: マツモトシノウキヨウ
-  hira: まつもとしのうきよう
-  roma: matsumotoshinoukiyou
 '5448':
   code: '5448'
   name: 松本ハイランド農協
   kana: マツモトハイランドノウキヨウ
   hira: まつもとはいらんどのうきよう
   roma: matsumotohairandonoukiyou
-'5449':
-  code: '5449'
-  name: 塩尻市農協
-  kana: シオジリシノウキヨウ
-  hira: しおじりしのうきよう
-  roma: shiojirishinoukiyou
 '5462':
   code: '5462'
   name: 洗馬農協
@@ -5639,78 +5483,24 @@
   kana: ナガノノウキヨウ
   hira: ながののうきよう
   roma: naganonoukiyou
-'5541':
-  code: '5541'
-  name: 北蒲みなみ農協
-  kana: キタカンミナミノウキヨウ
-  hira: きたかんみなみのうきよう
-  roma: kitakamminaminoukiyou
-'5542':
-  code: '5542'
-  name: ささかみ農協
-  kana: ササカミノウキヨウ
-  hira: ささかみのうきよう
-  roma: sasakaminoukiyou
 '5554':
   code: '5554'
-  name: 北越後農協
-  kana: キタエチゴノウキヨウ
-  hira: きたえちごのうきよう
-  roma: kitaechigonoukiyou
-'5568':
-  code: '5568'
-  name: 胎内市農協
-  kana: タイナイシノウキヨウ
-  hira: たいないしのうきよう
-  roma: tainaishinoukiyou
-'5577':
-  code: '5577'
-  name: 新潟みらい農協
-  kana: ニイガタミライノウキヨウ
-  hira: にいがたみらいのうきよう
-  roma: niigatamirainoukiyou
-'5585':
-  code: '5585'
-  name: 新津さつき農協
-  kana: ニイツサツキノウキヨウ
-  hira: にいつさつきのうきよう
-  roma: niitsusatsukinoukiyou
+  name: 北新潟農協
+  kana: キタニイガタノウキヨウ
+  hira: きたにいがたのうきよう
+  roma: kitaniigatanoukiyou
 '5600':
   code: '5600'
-  name: 越後中央農協
-  kana: エチゴチユウオウノウキヨウ
-  hira: えちごちゆうおうのうきよう
-  roma: echigochiyuuounoukiyou
-'5631':
-  code: '5631'
-  name: にいがた南蒲農協
-  kana: ニイガタナンカンノウキヨウ
-  hira: にいがたなんかんのうきよう
-  roma: niigatanankannoukiyou
+  name: 新潟かがやき農協
+  kana: ニイガタカガヤキノウキヨウ
+  hira: にいがたかがやきのうきよう
+  roma: niigatakagayakinoukiyou
 '5666':
   code: '5666'
-  name: 越後ながおか農協
-  kana: エチゴナガオカノウキヨウ
-  hira: えちごながおかのうきよう
-  roma: echigonagaokanoukiyou
-'5685':
-  code: '5685'
-  name: 越後さんとう農協
-  kana: エチゴサントウノウキヨウ
-  hira: えちごさんとうのうきよう
-  roma: echigosantounoukiyou
-'5690':
-  code: '5690'
-  name: 越後おぢや農協
-  kana: エチゴオヂヤノウキヨウ
-  hira: えちごおぢやのうきよう
-  roma: echigoodiyanoukiyou
-'5693':
-  code: '5693'
-  name: 北魚沼農協
-  kana: キタウオヌマノウキヨウ
-  hira: きたうおぬまのうきよう
-  roma: kitauonumanoukiyou
+  name: えちご中越農協
+  kana: エチゴチユウエツノウキヨウ
+  hira: えちごちゆうえつのうきよう
+  roma: echigochiyuuetsunoukiyou
 '5707':
   code: '5707'
   name: みなみ魚沼農協
@@ -5719,58 +5509,22 @@
   roma: minamiuonumanoukiyou
 '5714':
   code: '5714'
-  name: 十日町農協
-  kana: トオカマチノウキヨウ
-  hira: とおかまちのうきよう
-  roma: tookamachinoukiyou
-'5719':
-  code: '5719'
-  name: 津南町農協
-  kana: ツナンマチノウキヨウ
-  hira: つなんまちのうきよう
-  roma: tsunammachinoukiyou
-'5720':
-  code: '5720'
-  name: 柏崎農協
-  kana: カシワザキノウキヨウ
-  hira: かしわざきのうきよう
-  roma: kashiwazakinoukiyou
+  name: 魚沼農協
+  kana: ウオヌマノウキヨウ
+  hira: うおぬまのうきよう
+  roma: uonumanoukiyou
 '5768':
   code: '5768'
   name: えちご上越農協
   kana: エチゴジヨウエツノウキヨウ
   hira: えちごじようえつのうきよう
   roma: echigojiyouetsunoukiyou
-'5797':
-  code: '5797'
-  name: ひすい農協
-  kana: ヒスイノウキヨウ
-  hira: ひすいのうきよう
-  roma: hisuinoukiyou
-'5815':
-  code: '5815'
-  name: かみはやし農協
-  kana: カミハヤシノウキヨウ
-  hira: かみはやしのうきよう
-  roma: kamihayashinoukiyou
-'5823':
-  code: '5823'
-  name: にいがた岩船農協
-  kana: ニイガタイワフネノウキヨウ
-  hira: にいがたいわふねのうきよう
-  roma: niigataiwafunenoukiyou
 '5832':
   code: '5832'
   name: 佐渡農協
   kana: サドノウキヨウ
   hira: さどのうきよう
   roma: sadonoukiyou
-'5847':
-  code: '5847'
-  name: 羽茂農協
-  kana: ハモチノウキヨウ
-  hira: はもちのうきよう
-  roma: hamochinoukiyou
 '5864':
   code: '5864'
   name: 新潟市農協
@@ -5819,12 +5573,6 @@
   kana: ナノハナノウキヨウ
   hira: なのはなのうきよう
   roma: nanohananoukiyou
-'5906':
-  code: '5906'
-  name: 山田村農協
-  kana: ヤマダムラノウキヨウ
-  hira: やまだむらのうきよう
-  roma: yamadamuranoukiyou
 '5911':
   code: '5911'
   name: いみず野農協
@@ -5947,22 +5695,16 @@
   roma: notowakabanoukiyou
 '6113':
   code: '6113'
-  name: おおぞら農協
-  kana: オオゾラノウキヨウ
-  hira: おおぞらのうきよう
-  roma: oozoranoukiyou
+  name: 能登農協
+  kana: ノトノウキヨウ
+  hira: のとのうきよう
+  roma: notonoukiyou
 '6121':
   code: '6121'
   name: 内浦町農協
   kana: ウチウラマチノウキヨウ
   hira: うちうらまちのうきよう
   roma: uchiuramachinoukiyou
-'6122':
-  code: '6122'
-  name: 珠洲市農協
-  kana: スズシノウキヨウ
-  hira: すずしのうきよう
-  roma: suzushinoukiyou
 '6129':
   code: '6129'
   name: ぎふ農協
@@ -6005,54 +5747,12 @@
   kana: ヒダノウキヨウ
   hira: ひだのうきよう
   roma: hidanoukiyou
-'6328':
-  code: '6328'
-  name: 伊豆太陽農協
-  kana: イズタイヨウノウキヨウ
-  hira: いずたいようのうきよう
-  roma: izutaiyounoukiyou
-'6333':
-  code: '6333'
-  name: 三島函南農協
-  kana: ミシマカンナミノウキヨウ
-  hira: みしまかんなみのうきよう
-  roma: mishimakannaminoukiyou
-'6338':
-  code: '6338'
-  name: 伊豆の国農協
-  kana: イズノクニノウキヨウ
-  hira: いずのくにのうきよう
-  roma: izunokuninoukiyou
-'6342':
-  code: '6342'
-  name: あいら伊豆農協
-  kana: アイライズノウキヨウ
-  hira: あいらいずのうきよう
-  roma: airaizunoukiyou
 '6345':
   code: '6345'
-  name: 南駿農協
-  kana: ナンスンノウキヨウ
-  hira: なんすんのうきよう
-  roma: nansunnoukiyou
-'6351':
-  code: '6351'
-  name: 御殿場農協
-  kana: ゴテンバノウキヨウ
-  hira: ごてんばのうきよう
-  roma: gotembanoukiyou
-'6355':
-  code: '6355'
-  name: 富士市農協
-  kana: フジシノウキヨウ
-  hira: ふじしのうきよう
-  roma: fujishinoukiyou
-'6357':
-  code: '6357'
-  name: 富士宮農協
-  kana: フジノミヤノウキヨウ
-  hira: ふじのみやのうきよう
-  roma: fujinomiyanoukiyou
+  name: 富士伊豆農協
+  kana: フジイズノウキヨウ
+  hira: ふじいずのうきよう
+  roma: fujiizunoukiyou
 '6363':
   code: '6363'
   name: 清水農協
@@ -6103,16 +5803,10 @@
   roma: topiahamamatsunoukiyou
 '6423':
   code: '6423'
-  name: 三ケ日町農協
+  name: 三ヶ日町農協
   kana: ミツカビチヨウノウキヨウ
   hira: みつかびちようのうきよう
   roma: mitsukabichiyounoukiyou
-'6426':
-  code: '6426'
-  name: 三方原開拓農協
-  kana: ミカタハラカイタクノウキヨウ
-  hira: みかたはらかいたくのうきよう
-  roma: mikataharakaitakunoukiyou
 '6430':
   code: '6430'
   name: なごや農協
@@ -6253,22 +5947,10 @@
   roma: tsuagenoukiyou
 '6677':
   code: '6677'
-  name: 三重中央農協
-  kana: ミエチユウオウノウキヨウ
-  hira: みえちゆうおうのうきよう
-  roma: miechiyuuounoukiyou
-'6678':
-  code: '6678'
-  name: 一志東部農協
-  kana: イチシトウブノウキヨウ
-  hira: いちしとうぶのうきよう
-  roma: ichishitoubunoukiyou
-'6690':
-  code: '6690'
-  name: 松阪農協
-  kana: マツサカノウキヨウ
-  hira: まつさかのうきよう
-  roma: matsusakanoukiyou
+  name: みえなか農協
+  kana: ミエナカノウキヨウ
+  hira: みえなかのうきよう
+  roma: mienakanoukiyou
 '6697':
   code: '6697'
   name: 多気郡農協
@@ -6289,94 +5971,22 @@
   roma: igafurusatonoukiyou
 '6785':
   code: '6785'
-  name: 福井市農協
-  kana: フクイシノウキヨウ
-  hira: ふくいしのうきよう
-  roma: fukuishinoukiyou
-'6789':
-  code: '6789'
-  name: 福井市南部農協
-  kana: フクイシナンブノウキヨウ
-  hira: ふくいしなんぶのうきよう
-  roma: fukuishinambunoukiyou
-'6805':
-  code: '6805'
-  name: 永平寺町農協
-  kana: エイヘイジチヨウノウキヨウ
-  hira: えいへいじちようのうきよう
-  roma: eiheijichiyounoukiyou
-'6810':
-  code: '6810'
-  name: 花咲ふくい農協
-  kana: ハナサキフクイノウキヨウ
-  hira: はなさきふくいのうきよう
-  roma: hanasakifukuinoukiyou
-'6823':
-  code: '6823'
-  name: 春江農協
-  kana: ハルエノウキヨウ
-  hira: はるえのうきよう
-  roma: haruenoukiyou
-'6832':
-  code: '6832'
-  name: テラル越前農協
-  kana: テラルエチゼンノウキヨウ
-  hira: てらるえちぜんのうきよう
-  roma: teraruechizennoukiyou
-'6836':
-  code: '6836'
-  name: 福井丹南農協
-  kana: フクイタンナンノウキヨウ
-  hira: ふくいたんなんのうきよう
-  roma: fukuitannannoukiyou
-'6841':
-  code: '6841'
-  name: 越前丹生農協
-  kana: エチゼンニユウノウキヨウ
-  hira: えちぜんにゆうのうきよう
-  roma: echizenniyuunoukiyou
+  name: 福井県農協
+  kana: フクイケンノウキヨウ
+  hira: ふくいけんのうきよう
+  roma: fukuikennoukiyou
 '6853':
   code: '6853'
   name: 越前たけふ農協
   kana: エチゼンタケフノウキヨウ
   hira: えちぜんたけふのうきよう
   roma: echizentakefunoukiyou
-'6860':
-  code: '6860'
-  name: 敦賀美方農協
-  kana: ツルガミカタノウキヨウ
-  hira: つるがみかたのうきよう
-  roma: tsurugamikatanoukiyou
-'6863':
-  code: '6863'
-  name: 若狭農協
-  kana: ワカサノウキヨウ
-  hira: わかさのうきよう
-  roma: wakasanoukiyou
 '6874':
   code: '6874'
-  name: レーク大津農協
-  kana: レ－クオオツノウキヨウ
-  hira: れ－くおおつのうきよう
-  roma: re-kuootsunoukiyou
-'6883':
-  code: '6883'
-  name: 草津市農協
-  kana: クサツシノウキヨウ
-  hira: くさつしのうきよう
-  roma: kusatsushinoukiyou
-'6885':
-  code: '6885'
-  name: 栗東市農協
-  kana: リツトウシノウキヨウ
-  hira: りつとうしのうきよう
-  roma: ritsutoushinoukiyou
-'6888':
-  code: '6888'
-  name: おうみ冨士農協
-  kana: オウミフジノウキヨウ
-  hira: おうみふじのうきよう
-  roma: oumifujinoukiyou
+  name: レーク滋賀農協
+  kana: レ－クシガノウキヨウ
+  hira: れ－くしがのうきよう
+  roma: re-kushiganoukiyou
 '6889':
   code: '6889'
   name: 甲賀農協
@@ -6425,30 +6035,6 @@
   kana: キタビワコノウキヨウ
   hira: きたびわこのうきよう
   roma: kitabiwakonoukiyou
-'6931':
-  code: '6931'
-  name: マキノ町農協
-  kana: マキノチヨウノウキヨウ
-  hira: まきのちようのうきよう
-  roma: makinochiyounoukiyou
-'6932':
-  code: '6932'
-  name: 今津町農協
-  kana: イマヅチヨウノウキヨウ
-  hira: いまづちようのうきよう
-  roma: imaduchiyounoukiyou
-'6933':
-  code: '6933'
-  name: 新旭町農協
-  kana: シンアサヒチヨウノウキヨウ
-  hira: しんあさひちようのうきよう
-  roma: shinasahichiyounoukiyou
-'6935':
-  code: '6935'
-  name: 西びわこ農協
-  kana: ニシビワコノウキヨウ
-  hira: にしびわこのうきよう
-  roma: nishibiwakonoukiyou
 '6941':
   code: '6941'
   name: 京都市農協
@@ -6731,108 +6317,30 @@
   kana: オカヤマシノウキヨウ
   hira: おかやましのうきよう
   roma: okayamashinoukiyou
-'7768':
-  code: '7768'
-  name: 岡山東農協
-  kana: オカヤマヒガシノウキヨウ
-  hira: おかやまひがしのうきよう
-  roma: okayamahigashinoukiyou
-'7794':
-  code: '7794'
-  name: 岡山西農協
-  kana: オカヤマニシノウキヨウ
-  hira: おかやまにしのうきよう
-  roma: okayamanishinoukiyou
-'7825':
-  code: '7825'
-  name: 倉敷かさや農協
-  kana: クラシキカサヤノウキヨウ
-  hira: くらしきかさやのうきよう
-  roma: kurashikikasayanoukiyou
 '7837':
   code: '7837'
-  name: びほく農協
-  kana: ビホクノウキヨウ
-  hira: びほくのうきよう
-  roma: bihokunoukiyou
-'7847':
-  code: '7847'
-  name: 阿新農協
-  kana: アシンノウキヨウ
-  hira: あしんのうきよう
-  roma: ashinnoukiyou
-'7859':
-  code: '7859'
-  name: 真庭農協
-  kana: マニワノウキヨウ
-  hira: まにわのうきよう
-  roma: maniwanoukiyou
-'7868':
-  code: '7868'
-  name: 津山農協
-  kana: ツヤマノウキヨウ
-  hira: つやまのうきよう
-  roma: tsuyamanoukiyou
-'7889':
-  code: '7889'
-  name: 勝英農協
-  kana: シヨウエイノウキヨウ
-  hira: しようえいのうきよう
-  roma: shiyoueinoukiyou
+  name: 晴れの国岡山農協
+  kana: ハレノクニオカヤマノウキヨウ
+  hira: はれのくにおかやまのうきよう
+  roma: harenokuniokayamanoukiyou
 '7909':
   code: '7909'
   name: 広島市農協
   kana: ヒロシマシノウキヨウ
   hira: ひろしましのうきよう
   roma: hiroshimashinoukiyou
-'7913':
-  code: '7913'
-  name: 呉農協
-  kana: クレノウキヨウ
-  hira: くれのうきよう
-  roma: kurenoukiyou
-'7916':
-  code: '7916'
-  name: 安芸農協
-  kana: アキノウキヨウ
-  hira: あきのうきよう
-  roma: akinoukiyou
-'7938':
-  code: '7938'
-  name: 佐伯中央農協
-  kana: サイキチユウオウノウキヨウ
-  hira: さいきちゆうおうのうきよう
-  roma: saikichiyuuounoukiyou
-'7981':
-  code: '7981'
-  name: 広島北部農協
-  kana: ヒロシマホクブノウキヨウ
-  hira: ひろしまほくぶのうきよう
-  roma: hiroshimahokubunoukiyou
 '7994':
   code: '7994'
-  name: 広島中央農協
-  kana: ヒロシマチユウオウノウキヨウ
-  hira: ひろしまちゆうおうのうきよう
-  roma: hiroshimachiyuuounoukiyou
-'8011':
-  code: '8011'
-  name: 芸南農協
-  kana: ゲイナンノウキヨウ
-  hira: げいなんのうきよう
-  roma: geinannoukiyou
+  name: ひろしま農協
+  kana: ヒロシマノウキヨウ
+  hira: ひろしまのうきよう
+  roma: hiroshimanoukiyou
 '8019':
   code: '8019'
   name: 広島ゆたか農協
   kana: ヒロシマユタカノウキヨウ
   hira: ひろしまゆたかのうきよう
   roma: hiroshimayutakanoukiyou
-'8027':
-  code: '8027'
-  name: 三原農協
-  kana: ミハラノウキヨウ
-  hira: みはらのうきよう
-  roma: miharanoukiyou
 '8029':
   code: '8029'
   name: 尾道市農協
@@ -6845,18 +6353,6 @@
   kana: フクヤマシノウキヨウ
   hira: ふくやましのうきよう
   roma: fukuyamashinoukiyou
-'8069':
-  code: '8069'
-  name: 三次農協
-  kana: ミヨシノウキヨウ
-  hira: みよしのうきよう
-  roma: miyoshinoukiyou
-'8076':
-  code: '8076'
-  name: 庄原農協
-  kana: シヨウバラノウキヨウ
-  hira: しようばらのうきよう
-  roma: shiyoubaranoukiyou
 '8134':
   code: '8134'
   name: 山口県農協
@@ -6875,24 +6371,12 @@
   kana: ヒガシトクシマノウキヨウ
   hira: ひがしとくしまのうきよう
   roma: higashitokushimanoukiyou
-'8242':
-  code: '8242'
-  name: 名西郡農協
-  kana: ミヨウザイグンノウキヨウ
-  hira: みようざいぐんのうきよう
-  roma: miyouzaigunnoukiyou
 '8252':
   code: '8252'
-  name: 板野郡農協
-  kana: イタノグンノウキヨウ
-  hira: いたのぐんのうきよう
-  roma: itanogunnoukiyou
-'8257':
-  code: '8257'
-  name: 徳島北農協
-  kana: トクシマキタノウキヨウ
-  hira: とくしまきたのうきよう
-  roma: tokushimakitanoukiyou
+  name: 徳島県農協
+  kana: トクシマケンノウキヨウ
+  hira: とくしまけんのうきよう
+  roma: tokushimakennoukiyou
 '8261':
   code: '8261'
   name: 大津松茂農協
@@ -6905,24 +6389,6 @@
   kana: サトウラノウキヨウ
   hira: さとうらのうきよう
   roma: satouranoukiyou
-'8268':
-  code: '8268'
-  name: 阿南農協
-  kana: アナンノウキヨウ
-  hira: あなんのうきよう
-  roma: anannoukiyou
-'8288':
-  code: '8288'
-  name: かいふ農協
-  kana: カイフノウキヨウ
-  hira: かいふのうきよう
-  roma: kaifunoukiyou
-'8296':
-  code: '8296'
-  name: 阿波町農協
-  kana: アワチヨウノウキヨウ
-  hira: あわちようのうきよう
-  roma: awachiyounoukiyou
 '8300':
   code: '8300'
   name: 市場町農協
@@ -6935,24 +6401,6 @@
   kana: アワグントウブノウキヨウ
   hira: あわぐんとうぶのうきよう
   roma: awaguntoubunoukiyou
-'8305':
-  code: '8305'
-  name: 麻植郡農協
-  kana: オエグンノウキヨウ
-  hira: おえぐんのうきよう
-  roma: oegunnoukiyou
-'8312':
-  code: '8312'
-  name: 美馬農協
-  kana: ミマノウキヨウ
-  hira: みまのうきよう
-  roma: mimanoukiyou
-'8323':
-  code: '8323'
-  name: 阿波みよし農協
-  kana: アワミヨシノウキヨウ
-  hira: あわみよしのうきよう
-  roma: awamiyoshinoukiyou
 '8332':
   code: '8332'
   name: 香川県農協
@@ -6965,18 +6413,12 @@
   kana: ウマノウキヨウ
   hira: うまのうきよう
   roma: umanoukiyou
-'8395':
-  code: '8395'
-  name: 西条市農協
-  kana: サイジヨウシノウキヨウ
-  hira: さいじようしのうきよう
-  roma: saijiyoushinoukiyou
 '8397':
   code: '8397'
-  name: 新居浜市農協
-  kana: ニイハマシノウキヨウ
-  hira: にいはましのうきよう
-  roma: niihamashinoukiyou
+  name: えひめ未来農協
+  kana: エヒメミライノウキヨウ
+  hira: えひめみらいのうきよう
+  roma: ehimemirainoukiyou
 '8398':
   code: '8398'
   name: 周桑農協
@@ -7031,12 +6473,6 @@
   kana: エヒメチユウオウノウキヨウ
   hira: えひめちゆうおうのうきよう
   roma: ehimechiyuuounoukiyou
-'8511':
-  code: '8511'
-  name: 馬路村農協
-  kana: ウマジムラノウキヨウ
-  hira: うまじむらのうきよう
-  roma: umajimuranoukiyou
 '8551':
   code: '8551'
   name: 高知市農協
@@ -7253,12 +6689,6 @@
   kana: タマナノウキヨウ
   hira: たまなのうきよう
   roma: tamananoukiyou
-'8934':
-  code: '8934'
-  name: 玉名市大浜町農協
-  kana: タマナシオオハママチノウキヨウ
-  hira: たまなしおおはままちのうきよう
-  roma: tamanashioohamamachinoukiyou
 '8941':
   code: '8941'
   name: 鹿本農協
@@ -7337,18 +6767,6 @@
   kana: オオイタケンノウキヨウ
   hira: おおいたけんのうきよう
   roma: ooitakennoukiyou
-'9137':
-  code: '9137'
-  name: 玖珠九重農協
-  kana: クスココノエノウキヨウ
-  hira: くすここのえのうきよう
-  roma: kusukokonoenoukiyou
-'9140':
-  code: '9140'
-  name: 九重町飯田農協
-  kana: ココノエマチハンダノウキヨウ
-  hira: ここのえまちはんだのうきよう
-  roma: kokonoemachihandanoukiyou
 '9145':
   code: '9145'
   name: 大分大山町農協
@@ -7357,82 +6775,10 @@
   roma: ooitaooyamamachinoukiyou
 '9169':
   code: '9169'
-  name: 宮崎中央農協
-  kana: ミヤザキチユウオウノウキヨウ
-  hira: みやざきちゆうおうのうきよう
-  roma: miyazakichiyuuounoukiyou
-'9177':
-  code: '9177'
-  name: 綾町農協
-  kana: アヤチヨウノウキヨウ
-  hira: あやちようのうきよう
-  roma: ayachiyounoukiyou
-'9178':
-  code: '9178'
-  name: はまゆう農協
-  kana: ハマユウノウキヨウ
-  hira: はまゆうのうきよう
-  roma: hamayuunoukiyou
-'9181':
-  code: '9181'
-  name: 串間市大束農協
-  kana: クシマシオオツカノウキヨウ
-  hira: くしましおおつかのうきよう
-  roma: kushimashiootsukanoukiyou
-'9184':
-  code: '9184'
-  name: 都城農協
-  kana: ミヤコノジヨウノウキヨウ
-  hira: みやこのじようのうきよう
-  roma: miyakonojiyounoukiyou
-'9193':
-  code: '9193'
-  name: こばやし農協
-  kana: コバヤシノウキヨウ
-  hira: こばやしのうきよう
-  roma: kobayashinoukiyou
-'9197':
-  code: '9197'
-  name: えびの市農協
-  kana: エビノシノウキヨウ
-  hira: えびのしのうきよう
-  roma: ebinoshinoukiyou
-'9200':
-  code: '9200'
-  name: 児湯農協
-  kana: コユノウキヨウ
-  hira: こゆのうきよう
-  roma: koyunoukiyou
-'9203':
-  code: '9203'
-  name: 尾鈴農協
-  kana: オスズノウキヨウ
-  hira: おすずのうきよう
-  roma: osuzunoukiyou
-'9205':
-  code: '9205'
-  name: 西都農協
-  kana: サイトノウキヨウ
-  hira: さいとのうきよう
-  roma: saitonoukiyou
-'9208':
-  code: '9208'
-  name: 延岡農協
-  kana: ノベオカノウキヨウ
-  hira: のべおかのうきよう
-  roma: nobeokanoukiyou
-'9213':
-  code: '9213'
-  name: 日向農協
-  kana: ヒユウガノウキヨウ
-  hira: ひゆうがのうきよう
-  roma: hiyuuganoukiyou
-'9221':
-  code: '9221'
-  name: 高千穂地区農協
-  kana: タカチホチクノウキヨウ
-  hira: たかちほちくのうきよう
-  roma: takachihochikunoukiyou
+  name: 宮崎県農協
+  kana: ミヤザキケンノウキヨウ
+  hira: みやざきけんのうきよう
+  roma: miyazakikennoukiyou
 '9229':
   code: '9229'
   name: 鹿児島みらい農協
@@ -7523,96 +6869,18 @@
   kana: ホツカイドウシンギヨレン
   hira: ほつかいどうしんぎよれん
   roma: hotsukaidoushingiyoren
-'9451':
-  code: '9451'
-  name: 青森県信漁連
-  kana: アオモリケンシンギヨレン
-  hira: あおもりけんしんぎよれん
-  roma: aomorikenshingiyoren
-'9452':
-  code: '9452'
-  name: 岩手県信漁連
-  kana: イワテケンシンギヨレン
-  hira: いわてけんしんぎよれん
-  roma: iwatekenshingiyoren
-'9453':
-  code: '9453'
-  name: 宮城県漁協
-  kana: ミヤギケンギヨキヨウ
-  hira: みやぎけんぎよきよう
-  roma: miyagikengiyokiyou
 '9456':
   code: '9456'
   name: 福島県信漁連
   kana: フクシマケンシンギヨレン
   hira: ふくしまけんしんぎよれん
   roma: fukushimakenshingiyoren
-'9457':
-  code: '9457'
-  name: 茨城県信漁連
-  kana: イバラキケンシンギヨレン
-  hira: いばらきけんしんぎよれん
-  roma: ibarakikenshingiyoren
 '9461':
   code: '9461'
-  name: 千葉県信漁連
-  kana: チバケンシンギヨレン
-  hira: ちばけんしんぎよれん
-  roma: chibakenshingiyoren
-'9462':
-  code: '9462'
-  name: 東京都信漁連
-  kana: トウキヨウトシンギヨレン
-  hira: とうきようとしんぎよれん
-  roma: toukiyoutoshingiyoren
-'9463':
-  code: '9463'
-  name: 神奈川県信漁連
-  kana: カナガワケンシンギヨレン
-  hira: かながわけんしんぎよれん
-  roma: kanagawakenshingiyoren
-'9466':
-  code: '9466'
-  name: 新潟県信漁連
-  kana: ニイガタケンシンギヨレン
-  hira: にいがたけんしんぎよれん
-  roma: niigatakenshingiyoren
-'9467':
-  code: '9467'
-  name: 富山県信漁連
-  kana: トヤマケンシンギヨレン
-  hira: とやまけんしんぎよれん
-  roma: toyamakenshingiyoren
-'9468':
-  code: '9468'
-  name: 石川県信漁連
-  kana: イシカワケンシンギヨレン
-  hira: いしかわけんしんぎよれん
-  roma: ishikawakenshingiyoren
-'9470':
-  code: '9470'
-  name: 静岡県信漁連
-  kana: シズオカケンシンギヨレン
-  hira: しずおかけんしんぎよれん
-  roma: shizuokakenshingiyoren
-'9471':
-  code: '9471'
-  name: 愛知県信漁連
-  kana: アイチケンシンギヨレン
-  hira: あいちけんしんぎよれん
-  roma: aichikenshingiyoren
-'9472':
-  code: '9472'
-  name: 三重県信漁連
-  kana: ミエケンシンギヨレン
-  hira: みえけんしんぎよれん
-  roma: miekenshingiyoren
-'9473':
-  code: '9473'
-  name: 福井県信漁連
-  kana: フクイケンシンギヨレン
-  hira: ふくいけんしんぎよれん
-  roma: fukuikenshingiyoren
+  name: 東日本信漁連
+  kana: ヒガシニホンシンギヨレン
+  hira: ひがしにほんしんぎよれん
+  roma: higashinihonshingiyoren
 '9475':
   code: '9475'
   name: 京都府信漁連
@@ -7625,18 +6893,12 @@
   kana: ナギサシンギヨレン
   hira: なぎさしんぎよれん
   roma: nagisashingiyoren
-'9480':
-  code: '9480'
-  name: 鳥取県信漁連
-  kana: トツトリケンシンギヨレン
-  hira: とつとりけんしんぎよれん
-  roma: totsutorikenshingiyoren
 '9481':
   code: '9481'
   name: ＪＦしまね漁協
-  kana: ＪＦシマネギヨキヨウ
-  hira: ＪＦしまねぎよきよう
-  roma: jfshimanegiyokiyou
+  kana: ジエイエフシマネギヨキヨウ
+  hira: じえいえふしまねぎよきよう
+  roma: jieiefushimanegiyokiyou
 '9483':
   code: '9483'
   name: 広島県信漁連
@@ -7657,64 +6919,28 @@
   roma: tokushimakenshingiyoren
 '9486':
   code: '9486'
-  name: 香川県信漁連
-  kana: カガワケンシンギヨレン
-  hira: かがわけんしんぎよれん
-  roma: kagawakenshingiyoren
+  name: 西日本信漁連
+  kana: ニシニホンシンギヨレン
+  hira: にしにほんしんぎよれん
+  roma: nishinihonshingiyoren
 '9487':
   code: '9487'
   name: 愛媛県信漁連
   kana: エヒメケンシンギヨレン
   hira: えひめけんしんぎよれん
   roma: ehimekenshingiyoren
-'9488':
-  code: '9488'
-  name: 高知県信漁連
-  kana: コウチケンシンギヨレン
-  hira: こうちけんしんぎよれん
-  roma: kouchikenshingiyoren
 '9489':
   code: '9489'
-  name: 福岡県信漁連
-  kana: フクオカケンシンギヨレン
-  hira: ふくおかけんしんぎよれん
-  roma: fukuokakenshingiyoren
-'9490':
-  code: '9490'
-  name: 佐賀県信漁連
-  kana: サガケンシンギヨレン
-  hira: さがけんしんぎよれん
-  roma: sagakenshingiyoren
-'9491':
-  code: '9491'
-  name: 長崎県信漁連
-  kana: ナガサキケンシンギヨレン
-  hira: ながさきけんしんぎよれん
-  roma: nagasakikenshingiyoren
+  name: 九州信漁連
+  kana: キユウシユウシンギヨレン
+  hira: きゆうしゆうしんぎよれん
+  roma: kiyuushiyuushingiyoren
 '9493':
   code: '9493'
   name: 大分県漁協
   kana: オオイタケンギヨキヨウ
   hira: おおいたけんぎよきよう
   roma: ooitakengiyokiyou
-'9494':
-  code: '9494'
-  name: 宮崎県信漁連
-  kana: ミヤザキケンシンギヨレン
-  hira: みやざきけんしんぎよれん
-  roma: miyazakikenshingiyoren
-'9495':
-  code: '9495'
-  name: 鹿児島県信漁連
-  kana: カゴシマケンシンギヨレン
-  hira: かごしまけんしんぎよれん
-  roma: kagoshimakenshingiyoren
-'9496':
-  code: '9496'
-  name: 沖縄県信漁連
-  kana: オキナワケンシンギヨレン
-  hira: おきなわけんしんぎよれん
-  roma: okinawakenshingiyoren
 '9900':
   code: '9900'
   name: ゆうちょ

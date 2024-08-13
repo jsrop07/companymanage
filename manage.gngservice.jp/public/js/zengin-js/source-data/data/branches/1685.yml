@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -191,12 +191,6 @@
   kana: ロツカク
   hira: ろつかく
   roma: rotsukaku
-'038':
-  code: '038'
-  name: 夢前台
-  kana: ユメサキダイ
-  hira: ゆめさきだい
-  roma: yumesakidai
 '039':
   code: '039'
   name: 本荘

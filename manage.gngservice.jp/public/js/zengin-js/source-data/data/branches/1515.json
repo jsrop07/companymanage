@@ -55,13 +55,6 @@
     "hira":"いまいずみ",
     "roma":"imaizumi"
   },
-  "009":{
-    "code":"009",
-    "name":"伝法",
-    "kana":"デンボウ",
-    "hira":"でんぼう",
-    "roma":"dembou"
-  },
   "011":{
     "code":"011",
     "name":"吉原駅南",
@@ -117,13 +110,6 @@
     "kana":"ハチマンチヨウ",
     "hira":"はちまんちよう",
     "roma":"hachimanchiyou"
-  },
-  "019":{
-    "code":"019",
-    "name":"今泉北",
-    "kana":"イマイズミキタ",
-    "hira":"いまいずみきた",
-    "roma":"imaizumikita"
   },
   "020":{
     "code":"020",

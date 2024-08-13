@@ -90,19 +90,12 @@
     "hira":"いたくらにし",
     "roma":"itakuranishi"
   },
-  "022":{
-    "code":"022",
-    "name":"富永",
-    "kana":"トミナガ",
-    "hira":"とみなが",
-    "roma":"tominaga"
-  },
   "023":{
     "code":"023",
-    "name":"永楽",
-    "kana":"エイラク",
-    "hira":"えいらく",
-    "roma":"eiraku"
+    "name":"千代田",
+    "kana":"チヨダ",
+    "hira":"ちよだ",
+    "roma":"chiyoda"
   },
   "024":{
     "code":"024",
@@ -111,25 +104,11 @@
     "hira":"おおいずみ",
     "roma":"ooizumi"
   },
-  "025":{
-    "code":"025",
-    "name":"長柄",
-    "kana":"ナガエ",
-    "hira":"ながえ",
-    "roma":"nagae"
-  },
   "026":{
     "code":"026",
-    "name":"中野",
-    "kana":"ナカノ",
-    "hira":"なかの",
-    "roma":"nakano"
-  },
-  "027":{
-    "code":"027",
-    "name":"高島",
-    "kana":"タカシマ",
-    "hira":"たかしま",
-    "roma":"takashima"
+    "name":"邑楽",
+    "kana":"オウラ",
+    "hira":"おうら",
+    "roma":"oura"
   }
 }

@@ -41,13 +41,6 @@
     "hira":"おおかわ",
     "roma":"ookawa"
   },
-  "148":{
-    "code":"148",
-    "name":"勢門",
-    "kana":"セト",
-    "hira":"せと",
-    "roma":"seto"
-  },
   "150":{
     "code":"150",
     "name":"篠栗",
@@ -55,19 +48,12 @@
     "hira":"ささぐり",
     "roma":"sasaguri"
   },
-  "151":{
-    "code":"151",
-    "name":"久原",
-    "kana":"クバラ",
-    "hira":"くばら",
-    "roma":"kubara"
-  },
   "152":{
     "code":"152",
-    "name":"山田",
-    "kana":"ヤマダ",
-    "hira":"やまだ",
-    "roma":"yamada"
+    "name":"久山",
+    "kana":"ヒサヤマ",
+    "hira":"ひさやま",
+    "roma":"hisayama"
   },
   "160":{
     "code":"160",
@@ -75,13 +61,6 @@
     "kana":"シングウ",
     "hira":"しんぐう",
     "roma":"shinguu"
-  },
-  "162":{
-    "code":"162",
-    "name":"立花",
-    "kana":"タチバナ",
-    "hira":"たちばな",
-    "roma":"tachibana"
   },
   "171":{
     "code":"171",

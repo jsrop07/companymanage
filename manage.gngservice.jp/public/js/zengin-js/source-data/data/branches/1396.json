@@ -34,13 +34,6 @@
     "hira":"あかほひがし",
     "roma":"akahohigashi"
   },
-  "006":{
-    "code":"006",
-    "name":"福岡",
-    "kana":"フクオカ",
-    "hira":"ふくおか",
-    "roma":"fukuoka"
-  },
   "007":{
     "code":"007",
     "name":"中川",
@@ -55,16 +48,9 @@
     "hira":"みなみ",
     "roma":"minami"
   },
-  "009":{
-    "code":"009",
-    "name":"アルプス",
-    "kana":"アルプス",
-    "hira":"あるぷす",
-    "roma":"arupusu"
-  },
   "051":{
     "code":"051",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -96,13 +82,6 @@
     "kana":"タカトウ",
     "hira":"たかとう",
     "roma":"takatou"
-  },
-  "056":{
-    "code":"056",
-    "name":"小野",
-    "kana":"オノ",
-    "hira":"おの",
-    "roma":"ono"
   },
   "058":{
     "code":"058",
@@ -145,12 +124,5 @@
     "kana":"イホク",
     "hira":"いほく",
     "roma":"ihoku"
-  },
-  "064":{
-    "code":"064",
-    "name":"ナイスロード",
-    "kana":"ナイスロ－ド",
-    "hira":"ないすろ－ど",
-    "roma":"naisuro-do"
   }
 }

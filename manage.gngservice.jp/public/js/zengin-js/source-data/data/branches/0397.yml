@@ -1,4 +1,22 @@
 ---
+'300':
+  code: '300'
+  name: さくら
+  kana: サクラ
+  hira: さくら
+  roma: sakura
+'350':
+  code: '350'
+  name: 法人第一
+  kana: ホウジンダイイチ
+  hira: ほうじんだいいち
+  roma: houjindaiichi
+'351':
+  code: '351'
+  name: 法人第二
+  kana: ホウジンダイニ
+  hira: ほうじんだいに
+  roma: houjindaini
 '400':
   code: '400'
   name: 本店
@@ -61,7 +79,7 @@
   roma: hiroo
 '520':
   code: '520'
-  name: 東京
+  name: トウキョウ
   kana: トウキヨウ
   hira: とうきよう
   roma: toukiyou
@@ -107,6 +125,12 @@
   kana: メグロ
   hira: めぐろ
   roma: meguro
+'600':
+  code: '600'
+  name: フジヤマ
+  kana: フジヤマ
+  hira: ふじやま
+  roma: fujiyama
 '610':
   code: '610'
   name: 札幌
@@ -115,7 +139,7 @@
   roma: satsuporo
 '630':
   code: '630'
-  name: 仙台
+  name: センダイ
   kana: センダイ
   hira: せんだい
   roma: sendai
@@ -181,7 +205,7 @@
   roma: koube
 '920':
   code: '920'
-  name: 広島
+  name: ヒロシマ
   kana: ヒロシマ
   hira: ひろしま
   roma: hiroshima

@@ -1,7 +1,7 @@
 {
   "011":{
     "code":"011",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -19,13 +19,6 @@
     "kana":"ミドリマチ",
     "hira":"みどりまち",
     "roma":"midorimachi"
-  },
-  "015":{
-    "code":"015",
-    "name":"北",
-    "kana":"キタ",
-    "hira":"きた",
-    "roma":"kita"
   },
   "016":{
     "code":"016",
@@ -83,26 +76,12 @@
     "hira":"かのういわ",
     "roma":"kanouiwa"
   },
-  "042":{
-    "code":"042",
-    "name":"山梨南",
-    "kana":"ヤマナシミナミ",
-    "hira":"やまなしみなみ",
-    "roma":"yamanashiminami"
-  },
   "051":{
     "code":"051",
     "name":"韮崎",
     "kana":"ニラサキ",
     "hira":"にらさき",
     "roma":"nirasaki"
-  },
-  "052":{
-    "code":"052",
-    "name":"藤井",
-    "kana":"フジイ",
-    "hira":"ふじい",
-    "roma":"fujii"
   },
   "061":{
     "code":"061",
@@ -125,19 +104,12 @@
     "hira":"たとみ",
     "roma":"tatomi"
   },
-  "072":{
-    "code":"072",
-    "name":"竜王",
-    "kana":"リユウオウ",
-    "hira":"りゆうおう",
-    "roma":"riyuuou"
-  },
   "073":{
     "code":"073",
-    "name":"敷島",
-    "kana":"シキシマ",
-    "hira":"しきしま",
-    "roma":"shikishima"
+    "name":"甲斐",
+    "kana":"カイ",
+    "hira":"かい",
+    "roma":"kai"
   },
   "075":{
     "code":"075",
@@ -166,13 +138,6 @@
     "kana":"シラネ",
     "hira":"しらね",
     "roma":"shirane"
-  },
-  "081":{
-    "code":"081",
-    "name":"笛吹",
-    "kana":"フエフキ",
-    "hira":"ふえふき",
-    "roma":"fuefuki"
   },
   "082":{
     "code":"082",

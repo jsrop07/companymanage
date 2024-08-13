@@ -26,9 +26,9 @@
 '007':
   code: '007'
   name: 成田
-  kana: ナリタ
-  hira: なりた
-  roma: narita
+  kana: ナルダ
+  hira: なるだ
+  roma: naruda
 '008':
   code: '008'
   name: 下府中
@@ -43,16 +43,10 @@
   roma: sakawa
 '012':
   code: '012'
-  name: 下曽我
-  kana: シモソガ
-  hira: しもそが
-  roma: shimosoga
-'013':
-  code: '013'
-  name: 曽我
-  kana: ソガ
-  hira: そが
-  roma: soga
+  name: 曽我の里
+  kana: ソガノサト
+  hira: そがのさと
+  roma: soganosato
 '015':
   code: '015'
   name: 下中
@@ -161,12 +155,6 @@
   kana: オカモト
   hira: おかもと
   roma: okamoto
-'046':
-  code: '046'
-  name: 岩原
-  kana: イワハラ
-  hira: いわはら
-  roma: iwahara
 '047':
   code: '047'
   name: 福沢

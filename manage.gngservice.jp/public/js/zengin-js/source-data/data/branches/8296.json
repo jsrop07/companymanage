@@ -1,23 +1,16 @@
 {
   "101":{
     "code":"101",
-    "name":"本所",
-    "kana":"ホンシヨ",
-    "hira":"ほんしよ",
-    "roma":"honshiyo"
+    "name":"本店",
+    "kana":"ホンテン",
+    "hira":"ほんてん",
+    "roma":"honten"
   },
-  "102":{
-    "code":"102",
-    "name":"林",
-    "kana":"ハヤシ",
-    "hira":"はやし",
-    "roma":"hayashi"
-  },
-  "104":{
-    "code":"104",
-    "name":"久勝",
-    "kana":"ヒサカツ",
-    "hira":"ひさかつ",
-    "roma":"hisakatsu"
+  "110":{
+    "code":"110",
+    "name":"市場",
+    "kana":"イチバ",
+    "hira":"いちば",
+    "roma":"ichiba"
   }
 }

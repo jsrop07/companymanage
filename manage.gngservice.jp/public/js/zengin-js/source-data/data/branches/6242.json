@@ -8,17 +8,10 @@
   },
   "002":{
     "code":"002",
-    "name":"古井",
-    "kana":"コビ",
-    "hira":"こび",
-    "roma":"kobi"
-  },
-  "003":{
-    "code":"003",
-    "name":"山之上",
-    "kana":"ヤマノウエ",
-    "hira":"やまのうえ",
-    "roma":"yamanoue"
+    "name":"みのかも東",
+    "kana":"ミノカモヒガシ",
+    "hira":"みのかもひがし",
+    "roma":"minokamohigashi"
   },
   "004":{
     "code":"004",
@@ -34,20 +27,6 @@
     "hira":"かもの",
     "roma":"kamono"
   },
-  "006":{
-    "code":"006",
-    "name":"伊深",
-    "kana":"イブカ",
-    "hira":"いぶか",
-    "roma":"ibuka"
-  },
-  "008":{
-    "code":"008",
-    "name":"下米田",
-    "kana":"シモヨネダ",
-    "hira":"しもよねだ",
-    "roma":"shimoyoneda"
-  },
   "010":{
     "code":"010",
     "name":"太田",
@@ -62,13 +41,6 @@
     "hira":"さかほぎ",
     "roma":"sakahogi"
   },
-  "016":{
-    "code":"016",
-    "name":"坂祝北",
-    "kana":"サカホギキタ",
-    "hira":"さかほぎきた",
-    "roma":"sakahogikita"
-  },
   "018":{
     "code":"018",
     "name":"富加",
@@ -78,10 +50,10 @@
   },
   "023":{
     "code":"023",
-    "name":"川辺",
-    "kana":"カワベ",
-    "hira":"かわべ",
-    "roma":"kawabe"
+    "name":"ひすい",
+    "kana":"ヒスイ",
+    "hira":"ひすい",
+    "roma":"hisui"
   },
   "027":{
     "code":"027",
@@ -103,13 +75,6 @@
     "kana":"クタミ",
     "hira":"くたみ",
     "roma":"kutami"
-  },
-  "035":{
-    "code":"035",
-    "name":"上麻生",
-    "kana":"カミアソウ",
-    "hira":"かみあそう",
-    "roma":"kamiasou"
   },
   "036":{
     "code":"036",
@@ -139,13 +104,6 @@
     "hira":"くろかわ",
     "roma":"kurokawa"
   },
-  "047":{
-    "code":"047",
-    "name":"佐見",
-    "kana":"サミ",
-    "hira":"さみ",
-    "roma":"sami"
-  },
   "050":{
     "code":"050",
     "name":"東白川",
@@ -159,13 +117,6 @@
     "kana":"セキ",
     "hira":"せき",
     "roma":"seki"
-  },
-  "062":{
-    "code":"062",
-    "name":"富野",
-    "kana":"トミノ",
-    "hira":"とみの",
-    "roma":"tomino"
   },
   "063":{
     "code":"063",
@@ -202,20 +153,6 @@
     "hira":"しもうち",
     "roma":"shimouchi"
   },
-  "071":{
-    "code":"071",
-    "name":"富岡",
-    "kana":"トミオカ",
-    "hira":"とみおか",
-    "roma":"tomioka"
-  },
-  "072":{
-    "code":"072",
-    "name":"関口出張所",
-    "kana":"セキグチ",
-    "hira":"せきぐち",
-    "roma":"sekiguchi"
-  },
   "073":{
     "code":"073",
     "name":"美濃",
@@ -229,20 +166,6 @@
     "kana":"シモマキ",
     "hira":"しもまき",
     "roma":"shimomaki"
-  },
-  "077":{
-    "code":"077",
-    "name":"美濃西",
-    "kana":"ミノニシ",
-    "hira":"みのにし",
-    "roma":"minonishi"
-  },
-  "079":{
-    "code":"079",
-    "name":"中有知",
-    "kana":"ナカウチ",
-    "hira":"なかうち",
-    "roma":"nakauchi"
   },
   "080":{
     "code":"080",
@@ -271,13 +194,6 @@
     "kana":"ホラド",
     "hira":"ほらど",
     "roma":"horado"
-  },
-  "086":{
-    "code":"086",
-    "name":"板取",
-    "kana":"イタドリ",
-    "hira":"いたどり",
-    "roma":"itadori"
   },
   "091":{
     "code":"091",
@@ -320,13 +236,6 @@
     "kana":"ヤマト",
     "hira":"やまと",
     "roma":"yamato"
-  },
-  "106":{
-    "code":"106",
-    "name":"大和南",
-    "kana":"ヤマトミナミ",
-    "hira":"やまとみなみ",
-    "roma":"yamatominami"
   },
   "108":{
     "code":"108",

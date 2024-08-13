@@ -7,7 +7,7 @@
   roma: shinagawaekihigashiguchi
 '002':
   code: '002'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -143,12 +143,6 @@
   kana: ニシカマタ
   hira: にしかまた
   roma: nishikamata
-'028':
-  code: '028'
-  name: 駒沢
-  kana: コマザワ
-  hira: こまざわ
-  roma: komazawa
 '029':
   code: '029'
   name: 大井
@@ -167,12 +161,6 @@
   kana: ヒノ
   hira: ひの
   roma: hino
-'033':
-  code: '033'
-  name: 上北台出張所
-  kana: カミキタダイ
-  hira: かみきただい
-  roma: kamikitadai
 '034':
   code: '034'
   name: 西八
@@ -239,12 +227,6 @@
   kana: アサクサ
   hira: あさくさ
   roma: asakusa
-'122':
-  code: '122'
-  name: 三ノ輪
-  kana: ミノワ
-  hira: みのわ
-  roma: minowa
 '123':
   code: '123'
   name: 花畑

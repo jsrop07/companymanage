@@ -127,16 +127,10 @@
   roma: shirahama
 '030':
   code: '030'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
-'032':
-  code: '032'
-  name: 新町
-  kana: シンマチ
-  hira: しんまち
-  roma: shimmachi
 '033':
   code: '033'
   name: 和歌浦
@@ -257,21 +251,9 @@
   kana: クマトリ
   hira: くまとり
   roma: kumatori
-'067':
-  code: '067'
-  name: 桃山
-  kana: モモヤマ
-  hira: ももやま
-  roma: momoyama
 '068':
   code: '068'
   name: 打田
   kana: ウチタ
   hira: うちた
   roma: uchita
-'073':
-  code: '073'
-  name: 清水
-  kana: シミズ
-  hira: しみず
-  roma: shimizu

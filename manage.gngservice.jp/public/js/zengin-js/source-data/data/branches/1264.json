@@ -76,18 +76,18 @@
     "hira":"あまつこみなと",
     "roma":"amatsukominato"
   },
-  "014":{
-    "code":"014",
-    "name":"富浦",
-    "kana":"トミウラ",
-    "hira":"とみうら",
-    "roma":"tomiura"
-  },
   "016":{
     "code":"016",
     "name":"市原",
     "kana":"イチハラ",
     "hira":"いちはら",
     "roma":"ichihara"
+  },
+  "017":{
+    "code":"017",
+    "name":"袖ケ浦",
+    "kana":"ソデガウラ",
+    "hira":"そでがうら",
+    "roma":"sodegaura"
   }
 }

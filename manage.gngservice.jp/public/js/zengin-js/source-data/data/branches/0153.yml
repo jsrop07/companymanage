@@ -1,7 +1,7 @@
 ---
 '100':
   code: '100'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -103,7 +103,7 @@
   roma: imazawachiyou
 '141':
   code: '141'
-  name: 柳ヶ瀬
+  name: 柳ケ瀬
   kana: ヤナガセ
   hira: やながせ
   roma: yanagase
@@ -223,7 +223,7 @@
   roma: higashikakamigahara
 '190':
   code: '190'
-  name: 尾崎特別出張所
+  name: 尾崎出張所
   kana: オザキ
   hira: おざき
   roma: ozaki
@@ -367,7 +367,7 @@
   roma: tarui
 '226':
   code: '226'
-  name: 関ヶ原
+  name: 関ケ原
   kana: セキガハラ
   hira: せきがはら
   roma: sekigahara

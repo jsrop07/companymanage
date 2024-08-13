@@ -6,26 +6,12 @@
     "hira":"ほんてん",
     "roma":"honten"
   },
-  "002":{
-    "code":"002",
-    "name":"城東",
-    "kana":"ジヨウトウ",
-    "hira":"じようとう",
-    "roma":"jiyoutou"
-  },
   "003":{
     "code":"003",
     "name":"巽",
     "kana":"タツミ",
     "hira":"たつみ",
     "roma":"tatsumi"
-  },
-  "005":{
-    "code":"005",
-    "name":"巽南",
-    "kana":"タツミミナミ",
-    "hira":"たつみみなみ",
-    "roma":"tatsumiminami"
   },
   "006":{
     "code":"006",
@@ -34,26 +20,12 @@
     "hira":"かみ",
     "roma":"kami"
   },
-  "007":{
-    "code":"007",
-    "name":"加美南",
-    "kana":"カミミナミ",
-    "hira":"かみみなみ",
-    "roma":"kamiminami"
-  },
   "008":{
     "code":"008",
     "name":"平野",
     "kana":"ヒラノ",
     "hira":"ひらの",
     "roma":"hirano"
-  },
-  "010":{
-    "code":"010",
-    "name":"瓜破",
-    "kana":"ウリワリ",
-    "hira":"うりわり",
-    "roma":"uriwari"
   },
   "011":{
     "code":"011",

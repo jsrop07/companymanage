@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -49,7 +49,7 @@
   roma: yokohama
 '009':
   code: '009'
-  name: 井土ヶ谷
+  name: 井土ケ谷
   kana: イドガヤ
   hira: いどがや
   roma: idogaya
@@ -191,6 +191,12 @@
   kana: ナガイ
   hira: ながい
   roma: nagai
+'040':
+  code: '040'
+  name: 横浜西口
+  kana: ヨコハマニシグチ
+  hira: よこはまにしぐち
+  roma: yokohamanishiguchi
 '043':
   code: '043'
   name: 藤沢営業部
@@ -263,3 +269,9 @@
   kana: アヤセ
   hira: あやせ
   roma: ayase
+'065':
+  code: '065'
+  name: 羽鳥
+  kana: ハトリ
+  hira: はとり
+  roma: hatori

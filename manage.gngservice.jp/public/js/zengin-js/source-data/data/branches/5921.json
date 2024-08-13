@@ -6,13 +6,6 @@
     "hira":"ほんてん",
     "roma":"honten"
   },
-  "602":{
-    "code":"602",
-    "name":"出町",
-    "kana":"デマチ",
-    "hira":"でまち",
-    "roma":"demachi"
-  },
   "603":{
     "code":"603",
     "name":"庄西",
@@ -33,13 +26,6 @@
     "kana":"ホクブ",
     "hira":"ほくぶ",
     "roma":"hokubu"
-  },
-  "611":{
-    "code":"611",
-    "name":"油田",
-    "kana":"アブラデン",
-    "hira":"あぶらでん",
-    "roma":"aburaden"
   },
   "615":{
     "code":"615",
@@ -62,25 +48,11 @@
     "hira":"しようがわ",
     "roma":"shiyougawa"
   },
-  "657":{
-    "code":"657",
-    "name":"井波本町",
-    "kana":"イナミホンマチ",
-    "hira":"いなみほんまち",
-    "roma":"inamihommachi"
-  },
   "665":{
     "code":"665",
     "name":"井波中央",
     "kana":"イナミチユウオウ",
     "hira":"いなみちゆうおう",
     "roma":"inamichiyuuou"
-  },
-  "671":{
-    "code":"671",
-    "name":"利賀",
-    "kana":"トガ",
-    "hira":"とが",
-    "roma":"toga"
   }
 }

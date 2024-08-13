@@ -1,7 +1,7 @@
 ---
 '031':
   code: '031'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -37,7 +37,7 @@
   roma: ootsuka
 '039':
   code: '039'
-  name: 鶴ヶ浜
+  name: 鶴ケ浜
   kana: ツルガハマ
   hira: つるがはま
   roma: tsurugahama
@@ -55,7 +55,7 @@
   roma: midorigaoka
 '043':
   code: '043'
-  name: 三ヶ根
+  name: 三ケ根
   kana: サンガネ
   hira: さんがね
   roma: sangane
@@ -65,12 +65,6 @@
   kana: ハズ
   hira: はず
   roma: hazu
-'045':
-  code: '045'
-  name: 太陽の家
-  kana: タイヨウノイエ
-  hira: たいようのいえ
-  roma: taiyounoie
 '047':
   code: '047'
   name: 御津
@@ -95,12 +89,6 @@
   kana: ハナダ
   hira: はなだ
   roma: hanada
-'053':
-  code: '053'
-  name: 旭
-  kana: アサヒ
-  hira: あさひ
-  roma: asahi
 '054':
   code: '054'
   name: 南栄
@@ -173,12 +161,6 @@
   kana: コザカイ
   hira: こざかい
   roma: kozakai
-'066':
-  code: '066'
-  name: 北田原
-  kana: キタタハラ
-  hira: きたたはら
-  roma: kitatahara
 '067':
   code: '067'
   name: 鷹丘

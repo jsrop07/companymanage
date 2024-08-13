@@ -27,20 +27,6 @@
     "hira":"たかす",
     "roma":"takasu"
   },
-  "008":{
-    "code":"008",
-    "name":"五台山",
-    "kana":"ゴダイサン",
-    "hira":"ごだいさん",
-    "roma":"godaisan"
-  },
-  "009":{
-    "code":"009",
-    "name":"布師田",
-    "kana":"ヌノシダ",
-    "hira":"ぬのしだ",
-    "roma":"nunoshida"
-  },
   "010":{
     "code":"010",
     "name":"一宮",
@@ -110,19 +96,5 @@
     "kana":"アサクラ",
     "hira":"あさくら",
     "roma":"asakura"
-  },
-  "028":{
-    "code":"028",
-    "name":"土佐山",
-    "kana":"トサヤマ",
-    "hira":"とさやま",
-    "roma":"tosayama"
-  },
-  "029":{
-    "code":"029",
-    "name":"鏡",
-    "kana":"カガミ",
-    "hira":"かがみ",
-    "roma":"kagami"
   }
 }

@@ -97,25 +97,11 @@
     "hira":"ひがしりんかん",
     "roma":"higashirinkan"
   },
-  "015":{
-    "code":"015",
-    "name":"矢部駅前",
-    "kana":"ヤベエキマエ",
-    "hira":"やべえきまえ",
-    "roma":"yabeekimae"
-  },
   "016":{
     "code":"016",
     "name":"さがみ夢大通り",
     "kana":"サガミユメオオドオリ",
     "hira":"さがみゆめおおどおり",
     "roma":"sagamiyumeoodoori"
-  },
-  "017":{
-    "code":"017",
-    "name":"原当麻駅前",
-    "kana":"ハラタイマエキマエ",
-    "hira":"はらたいまえきまえ",
-    "roma":"harataimaekimae"
   }
 }

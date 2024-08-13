@@ -29,24 +29,12 @@
   kana: サワヤカ
   hira: さわやか
   roma: sawayaka
-'171':
-  code: '171'
-  name: 本町出張所
-  kana: ホンマチ
-  hira: ほんまち
-  roma: hommachi
-'189':
-  code: '189'
-  name: 常滑南部
-  kana: トコナメナンブ
-  hira: とこなめなんぶ
-  roma: tokonamenambu
 '201':
   code: '201'
-  name: ふれあい
-  kana: フレアイ
-  hira: ふれあい
-  roma: fureai
+  name: 常滑南
+  kana: トコナメミナミ
+  hira: とこなめみなみ
+  roma: tokonameminami
 '227':
   code: '227'
   name: かじま台
@@ -95,30 +83,18 @@
   kana: イタヤマ
   hira: いたやま
   roma: itayama
-'324':
-  code: '324'
-  name: 成岩
-  kana: ナラワ
-  hira: ならわ
-  roma: narawa
 '332':
   code: '332'
-  name: 乙川
-  kana: オツカワ
-  hira: おつかわ
-  roma: otsukawa
-'341':
-  code: '341'
-  name: 半田東
-  kana: ハンダヒガシ
-  hira: はんだひがし
-  roma: handahigashi
+  name: 半田北
+  kana: ハンダキタ
+  hira: はんだきた
+  roma: handakita
 '359':
   code: '359'
-  name: あおぞら
-  kana: アオゾラ
-  hira: あおぞら
-  roma: aozora
+  name: 半田南
+  kana: ハンダミナミ
+  hira: はんだみなみ
+  roma: handaminami
 '367':
   code: '367'
   name: 東浦
@@ -137,12 +113,6 @@
   kana: ヒガシウラナンブ
   hira: ひがしうらなんぶ
   roma: higashiuranambu
-'413':
-  code: '413'
-  name: 新田
-  kana: シンデン
-  hira: しんでん
-  roma: shinden
 '421':
   code: '421'
   name: 阿久比
@@ -155,18 +125,6 @@
   kana: アグイヒガシ
   hira: あぐいひがし
   roma: aguihigashi
-'456':
-  code: '456'
-  name: 北原
-  kana: キタハラ
-  hira: きたはら
-  roma: kitahara
-'464':
-  code: '464'
-  name: 草木
-  kana: クサギ
-  hira: くさぎ
-  roma: kusagi
 '481':
   code: '481'
   name: 大府西
@@ -209,30 +167,12 @@
   kana: コウワナンブ
   hira: こうわなんぶ
   roma: kouwanambu
-'642':
-  code: '642'
-  name: 布土
-  kana: フツト
-  hira: ふつと
-  roma: futsuto
-'651':
-  code: '651'
-  name: 上野間
-  kana: カミノマ
-  hira: かみのま
-  roma: kaminoma
 '677':
   code: '677'
-  name: 奥田
-  kana: オクダ
-  hira: おくだ
-  roma: okuda
-'685':
-  code: '685'
-  name: 野間
-  kana: ノマ
-  hira: のま
-  roma: noma
+  name: 美浜西
+  kana: ミハマニシ
+  hira: みはまにし
+  roma: mihamanishi
 '707':
   code: '707'
   name: 南知多
@@ -341,15 +281,3 @@
   kana: カスヤ
   hira: かすや
   roma: kasuya
-'979':
-  code: '979'
-  name: 大興寺
-  kana: ダイコウジ
-  hira: だいこうじ
-  roma: daikouji
-'987':
-  code: '987'
-  name: 日長
-  kana: ヒナガ
-  hira: ひなが
-  roma: hinaga

@@ -6,40 +6,19 @@
     "hira":"みたか",
     "roma":"mitaka"
   },
-  "002":{
-    "code":"002",
-    "name":"三鷹駅前",
-    "kana":"ミタカエキマエ",
-    "hira":"みたかえきまえ",
-    "roma":"mitakaekimae"
-  },
   "003":{
     "code":"003",
-    "name":"牟礼",
-    "kana":"ムレ",
-    "hira":"むれ",
-    "roma":"mure"
-  },
-  "004":{
-    "code":"004",
-    "name":"中仙川",
-    "kana":"ナカセンガワ",
-    "hira":"なかせんがわ",
-    "roma":"nakasengawa"
+    "name":"東三鷹",
+    "kana":"ヒガシミタカ",
+    "hira":"ひがしみたか",
+    "roma":"higashimitaka"
   },
   "005":{
     "code":"005",
-    "name":"西野",
-    "kana":"ニシノ",
-    "hira":"にしの",
-    "roma":"nishino"
-  },
-  "006":{
-    "code":"006",
-    "name":"大沢",
-    "kana":"オオサワ",
-    "hira":"おおさわ",
-    "roma":"oosawa"
+    "name":"西三鷹",
+    "kana":"ニシミタカ",
+    "hira":"にしみたか",
+    "roma":"nishimitaka"
   },
   "007":{
     "code":"007",
@@ -54,13 +33,6 @@
     "kana":"スズキチヨウ",
     "hira":"すずきちよう",
     "roma":"suzukichiyou"
-  },
-  "010":{
-    "code":"010",
-    "name":"たかの台",
-    "kana":"タカノダイ",
-    "hira":"たかのだい",
-    "roma":"takanodai"
   },
   "011":{
     "code":"011",
@@ -83,26 +55,12 @@
     "hira":"こがねい",
     "roma":"koganei"
   },
-  "014":{
-    "code":"014",
-    "name":"小金井北",
-    "kana":"コガネイキタ",
-    "hira":"こがねいきた",
-    "roma":"koganeikita"
-  },
   "016":{
     "code":"016",
     "name":"武蔵野",
     "kana":"ムサシノ",
     "hira":"むさしの",
     "roma":"musashino"
-  },
-  "017":{
-    "code":"017",
-    "name":"境",
-    "kana":"サカイ",
-    "hira":"さかい",
-    "roma":"sakai"
   },
   "030":{
     "code":"030",

@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -17,12 +17,6 @@
   kana: ウト
   hira: うと
   roma: uto
-'007':
-  code: '007'
-  name: 天明
-  kana: テンメイ
-  hira: てんめい
-  roma: temmei
 '008':
   code: '008'
   name: 八代
@@ -89,12 +83,6 @@
   kana: オガワ
   hira: おがわ
   roma: ogawa
-'036':
-  code: '036'
-  name: 高浜
-  kana: タカハマ
-  hira: たかはま
-  roma: takahama
 '038':
   code: '038'
   name: 御領
@@ -113,3 +101,9 @@
   kana: タカチホ
   hira: たかちほ
   roma: takachiho
+'043':
+  code: '043'
+  name: 合志
+  kana: コウシ
+  hira: こうし
+  roma: koushi

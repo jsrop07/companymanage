@@ -1,31 +1,10 @@
 {
-  "001":{
-    "code":"001",
-    "name":"大井",
-    "kana":"オオイ",
-    "hira":"おおい",
-    "roma":"ooi"
-  },
   "002":{
     "code":"002",
     "name":"一志",
     "kana":"イチシ",
     "hira":"いちし",
     "roma":"ichishi"
-  },
-  "003":{
-    "code":"003",
-    "name":"川合",
-    "kana":"カワイ",
-    "hira":"かわい",
-    "roma":"kawai"
-  },
-  "004":{
-    "code":"004",
-    "name":"波瀬",
-    "kana":"ハゼ",
-    "hira":"はぜ",
-    "roma":"haze"
   },
   "008":{
     "code":"008",
@@ -34,33 +13,12 @@
     "hira":"みすぎ",
     "roma":"misugi"
   },
-  "011":{
-    "code":"011",
-    "name":"やまゆり",
-    "kana":"ヤマユリ",
-    "hira":"やまゆり",
-    "roma":"yamayuri"
-  },
-  "013":{
-    "code":"013",
-    "name":"やまびこ",
-    "kana":"ヤマビコ",
-    "hira":"やまびこ",
-    "roma":"yamabiko"
-  },
   "015":{
     "code":"015",
     "name":"白山",
     "kana":"ハクサン",
     "hira":"はくさん",
     "roma":"hakusan"
-  },
-  "016":{
-    "code":"016",
-    "name":"家城",
-    "kana":"イエキ",
-    "hira":"いえき",
-    "roma":"ieki"
   },
   "017":{
     "code":"017",
@@ -76,26 +34,96 @@
     "hira":"ひさい",
     "roma":"hisai"
   },
-  "024":{
-    "code":"024",
-    "name":"桃園",
-    "kana":"モモゾノ",
-    "hira":"ももぞの",
-    "roma":"momozono"
-  },
   "027":{
     "code":"027",
-    "name":"栗葉",
-    "kana":"リツヨウ",
-    "hira":"りつよう",
-    "roma":"ritsuyou"
+    "name":"久居西",
+    "kana":"ヒサイニシ",
+    "hira":"ひさいにし",
+    "roma":"hisainishi"
   },
-  "030":{
-    "code":"030",
-    "name":"榊原",
-    "kana":"サカキバラ",
-    "hira":"さかきばら",
-    "roma":"sakakibara"
+  "050":{
+    "code":"050",
+    "name":"嬉野",
+    "kana":"ウレシノ",
+    "hira":"うれしの",
+    "roma":"ureshino"
+  },
+  "052":{
+    "code":"052",
+    "name":"三雲",
+    "kana":"ミクモ",
+    "hira":"みくも",
+    "roma":"mikumo"
+  },
+  "053":{
+    "code":"053",
+    "name":"香良洲",
+    "kana":"カラス",
+    "hira":"からす",
+    "roma":"karasu"
+  },
+  "060":{
+    "code":"060",
+    "name":"いざわ",
+    "kana":"イザワ",
+    "hira":"いざわ",
+    "roma":"izawa"
+  },
+  "061":{
+    "code":"061",
+    "name":"くしだ",
+    "kana":"クシダ",
+    "hira":"くしだ",
+    "roma":"kushida"
+  },
+  "062":{
+    "code":"062",
+    "name":"くろべ",
+    "kana":"クロベ",
+    "hira":"くろべ",
+    "roma":"kurobe"
+  },
+  "063":{
+    "code":"063",
+    "name":"神戸",
+    "kana":"カンベ",
+    "hira":"かんべ",
+    "roma":"kambe"
+  },
+  "065":{
+    "code":"065",
+    "name":"笹川",
+    "kana":"ササガワ",
+    "hira":"ささがわ",
+    "roma":"sasagawa"
+  },
+  "067":{
+    "code":"067",
+    "name":"松江",
+    "kana":"マツエ",
+    "hira":"まつえ",
+    "roma":"matsue"
+  },
+  "070":{
+    "code":"070",
+    "name":"市",
+    "kana":"シ",
+    "hira":"し",
+    "roma":"shi"
+  },
+  "072":{
+    "code":"072",
+    "name":"粥見",
+    "kana":"カユミ",
+    "hira":"かゆみ",
+    "roma":"kayumi"
+  },
+  "074":{
+    "code":"074",
+    "name":"いいたか",
+    "kana":"イイタカ",
+    "hira":"いいたか",
+    "roma":"iitaka"
   },
   "100":{
     "code":"100",

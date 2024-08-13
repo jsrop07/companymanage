@@ -50,10 +50,10 @@
   },
   "029":{
     "code":"029",
-    "name":"立川",
-    "kana":"タチカワ",
-    "hira":"たちかわ",
-    "roma":"tachikawa"
+    "name":"吉祥寺",
+    "kana":"キチジヨウジ",
+    "hira":"きちじようじ",
+    "roma":"kichijiyouji"
   },
   "030":{
     "code":"030",
@@ -155,7 +155,7 @@
   },
   "072":{
     "code":"072",
-    "name":"自由が丘出張所",
+    "name":"自由が丘",
     "kana":"ジユウガオカ",
     "hira":"じゆうがおか",
     "roma":"jiyuugaoka"

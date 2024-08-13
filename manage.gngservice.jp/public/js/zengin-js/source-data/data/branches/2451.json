@@ -1,7 +1,7 @@
 {
   "001":{
     "code":"001",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -15,10 +15,10 @@
   },
   "003":{
     "code":"003",
-    "name":"棚尾",
-    "kana":"タナオ",
-    "hira":"たなお",
-    "roma":"tanao"
+    "name":"みなみ",
+    "kana":"ミナミ",
+    "hira":"みなみ",
+    "roma":"minami"
   },
   "004":{
     "code":"004",
@@ -62,20 +62,6 @@
     "hira":"ちりゆう",
     "roma":"chiriyuu"
   },
-  "011":{
-    "code":"011",
-    "name":"西端",
-    "kana":"ニシバタ",
-    "hira":"にしばた",
-    "roma":"nishibata"
-  },
-  "012":{
-    "code":"012",
-    "name":"大浜",
-    "kana":"オオハマ",
-    "hira":"おおはま",
-    "roma":"oohama"
-  },
   "015":{
     "code":"015",
     "name":"西尾東",
@@ -90,25 +76,11 @@
     "hira":"がまごおり",
     "roma":"gamagoori"
   },
-  "017":{
-    "code":"017",
-    "name":"三谷出張所",
-    "kana":"ミヤ",
-    "hira":"みや",
-    "roma":"miya"
-  },
   "018":{
     "code":"018",
     "name":"吉良",
     "kana":"キラ",
     "hira":"きら",
     "roma":"kira"
-  },
-  "019":{
-    "code":"019",
-    "name":"鹿島出張所",
-    "kana":"カシマ",
-    "hira":"かしま",
-    "roma":"kashima"
   }
 }

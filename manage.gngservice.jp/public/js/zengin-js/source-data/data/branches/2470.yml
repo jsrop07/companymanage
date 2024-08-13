@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -47,12 +47,6 @@
   kana: イビ
   hira: いび
   roma: ibi
-'010':
-  code: '010'
-  name: 池田
-  kana: イケダ
-  hira: いけだ
-  roma: ikeda
 '011':
   code: '011'
   name: 東栄
@@ -113,12 +107,6 @@
   kana: ホヅミ
   hira: ほづみ
   roma: hodumi
-'027':
-  code: '027'
-  name: 蘇原
-  kana: ソハラ
-  hira: そはら
-  roma: sohara
 '028':
   code: '028'
   name: 長森

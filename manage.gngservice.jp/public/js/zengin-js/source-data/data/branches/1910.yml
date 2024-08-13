@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -107,6 +107,12 @@
   kana: アイダ
   hira: あいだ
   roma: aida
+'020':
+  code: '020'
+  name: 福岡地行
+  kana: フクオカジギヨウ
+  hira: ふくおかじぎよう
+  roma: fukuokajigiyou
 '030':
   code: '030'
   name: 山内出張所

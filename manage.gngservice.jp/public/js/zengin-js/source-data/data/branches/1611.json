@@ -1,7 +1,7 @@
 {
   "001":{
     "code":"001",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -449,10 +449,10 @@
   },
   "080":{
     "code":"080",
-    "name":"大将軍",
-    "kana":"タイシヨウグン",
-    "hira":"たいしようぐん",
-    "roma":"taishiyougun"
+    "name":"白梅町",
+    "kana":"ハクバイチヨウ",
+    "hira":"はくばいちよう",
+    "roma":"hakubaichiyou"
   },
   "082":{
     "code":"082",
@@ -901,5 +901,47 @@
     "kana":"ナラ",
     "hira":"なら",
     "roma":"nara"
+  },
+  "153":{
+    "code":"153",
+    "name":"茨木",
+    "kana":"イバラキ",
+    "hira":"いばらき",
+    "roma":"ibaraki"
+  },
+  "154":{
+    "code":"154",
+    "name":"学園前",
+    "kana":"ガクエンマエ",
+    "hira":"がくえんまえ",
+    "roma":"gakuemmae"
+  },
+  "155":{
+    "code":"155",
+    "name":"寝屋川",
+    "kana":"ネヤガワ",
+    "hira":"ねやがわ",
+    "roma":"neyagawa"
+  },
+  "156":{
+    "code":"156",
+    "name":"江坂",
+    "kana":"エサカ",
+    "hira":"えさか",
+    "roma":"esaka"
+  },
+  "157":{
+    "code":"157",
+    "name":"森口",
+    "kana":"モリグチ",
+    "hira":"もりぐち",
+    "roma":"moriguchi"
+  },
+  "158":{
+    "code":"158",
+    "name":"豊中",
+    "kana":"トヨナカ",
+    "hira":"とよなか",
+    "roma":"toyonaka"
   }
 }

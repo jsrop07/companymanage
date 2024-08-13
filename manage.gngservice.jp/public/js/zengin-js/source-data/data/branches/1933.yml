@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -103,13 +103,7 @@
   roma: takematsu
 '044':
   code: '044'
-  name: 諌早
+  name: 諫早
   kana: イサハヤ
   hira: いさはや
   roma: isahaya
-'045':
-  code: '045'
-  name: 西大村
-  kana: ニシオオムラ
-  hira: にしおおむら
-  roma: nishioomura

@@ -62,33 +62,12 @@
     "hira":"おまぎ",
     "roma":"omagi"
   },
-  "010":{
-    "code":"010",
-    "name":"東浦和",
-    "kana":"ヒガシウラワ",
-    "hira":"ひがしうらわ",
-    "roma":"higashiurawa"
-  },
   "011":{
     "code":"011",
-    "name":"大門",
-    "kana":"ダイモン",
-    "hira":"だいもん",
-    "roma":"daimon"
-  },
-  "012":{
-    "code":"012",
-    "name":"土合西",
-    "kana":"ツチアイニシ",
-    "hira":"つちあいにし",
-    "roma":"tsuchiainishi"
-  },
-  "013":{
-    "code":"013",
-    "name":"野田",
-    "kana":"ノダ",
-    "hira":"のだ",
-    "roma":"noda"
+    "name":"美園",
+    "kana":"ミソノ",
+    "hira":"みその",
+    "roma":"misono"
   },
   "014":{
     "code":"014",
@@ -104,26 +83,12 @@
     "hira":"につしん",
     "roma":"nitsushin"
   },
-  "016":{
-    "code":"016",
-    "name":"大宮",
-    "kana":"オオミヤ",
-    "hira":"おおみや",
-    "roma":"oomiya"
-  },
   "017":{
     "code":"017",
     "name":"大砂土",
     "kana":"オオサト",
     "hira":"おおさと",
     "roma":"oosato"
-  },
-  "018":{
-    "code":"018",
-    "name":"東大宮",
-    "kana":"ヒガシオオミヤ",
-    "hira":"ひがしおおみや",
-    "roma":"higashioomiya"
   },
   "019":{
     "code":"019",
@@ -135,30 +100,23 @@
   "020":{
     "code":"020",
     "name":"指扇",
-    "kana":"サシオオギ",
-    "hira":"さしおおぎ",
-    "roma":"sashioogi"
+    "kana":"サシオウギ",
+    "hira":"さしおうぎ",
+    "roma":"sashiougi"
   },
   "021":{
     "code":"021",
-    "name":"馬宮",
-    "kana":"マミヤ",
-    "hira":"まみや",
-    "roma":"mamiya"
-  },
-  "022":{
-    "code":"022",
-    "name":"植水",
-    "kana":"ウエミズ",
-    "hira":"うえみず",
-    "roma":"uemizu"
+    "name":"さいたま西",
+    "kana":"サイタマニシ",
+    "hira":"さいたまにし",
+    "roma":"saitamanishi"
   },
   "023":{
     "code":"023",
-    "name":"片柳",
-    "kana":"カタヤナギ",
-    "hira":"かたやなぎ",
-    "roma":"katayanagi"
+    "name":"大宮東",
+    "kana":"オオミヤヒガシ",
+    "hira":"おおみやひがし",
+    "roma":"oomiyahigashi"
   },
   "024":{
     "code":"024",
@@ -195,26 +153,12 @@
     "hira":"とだこうえん",
     "roma":"todakouen"
   },
-  "029":{
-    "code":"029",
-    "name":"美笹",
-    "kana":"ミササ",
-    "hira":"みささ",
-    "roma":"misasa"
-  },
   "030":{
     "code":"030",
     "name":"蕨",
     "kana":"ワラビ",
     "hira":"わらび",
     "roma":"warabi"
-  },
-  "031":{
-    "code":"031",
-    "name":"南平",
-    "kana":"ナンペイ",
-    "hira":"なんぺい",
-    "roma":"nampei"
   },
   "032":{
     "code":"032",
@@ -237,20 +181,6 @@
     "hira":"はとがや",
     "roma":"hatogaya"
   },
-  "035":{
-    "code":"035",
-    "name":"鳩ヶ谷南",
-    "kana":"ハトガヤミナミ",
-    "hira":"はとがやみなみ",
-    "roma":"hatogayaminami"
-  },
-  "036":{
-    "code":"036",
-    "name":"八幡木",
-    "kana":"ハチマンギ",
-    "hira":"はちまんぎ",
-    "roma":"hachimangi"
-  },
   "037":{
     "code":"037",
     "name":"神根",
@@ -272,26 +202,12 @@
     "hira":"あんぎよう",
     "roma":"angiyou"
   },
-  "040":{
-    "code":"040",
-    "name":"北谷",
-    "kana":"キタヤ",
-    "hira":"きたや",
-    "roma":"kitaya"
-  },
   "041":{
     "code":"041",
     "name":"戸塚",
     "kana":"トヅカ",
     "hira":"とづか",
     "roma":"toduka"
-  },
-  "042":{
-    "code":"042",
-    "name":"差間",
-    "kana":"サシマ",
-    "hira":"さしま",
-    "roma":"sashima"
   },
   "043":{
     "code":"043",
@@ -363,26 +279,12 @@
     "hira":"はらいち",
     "roma":"haraichi"
   },
-  "053":{
-    "code":"053",
-    "name":"平方",
-    "kana":"ヒラカタ",
-    "hira":"ひらかた",
-    "roma":"hirakata"
-  },
   "054":{
     "code":"054",
-    "name":"大石",
-    "kana":"オオイシ",
-    "hira":"おおいし",
-    "roma":"ooishi"
-  },
-  "055":{
-    "code":"055",
-    "name":"大谷",
-    "kana":"オオヤ",
-    "hira":"おおや",
-    "roma":"ooya"
+    "name":"西上尾",
+    "kana":"ニシアゲオ",
+    "hira":"にしあげお",
+    "roma":"nishiageo"
   },
   "056":{
     "code":"056",
@@ -405,25 +307,11 @@
     "hira":"かのう",
     "roma":"kanou"
   },
-  "059":{
-    "code":"059",
-    "name":"川田谷",
-    "kana":"カワタヤ",
-    "hira":"かわたや",
-    "roma":"kawataya"
-  },
   "060":{
     "code":"060",
-    "name":"石戸",
-    "kana":"イシト",
-    "hira":"いしと",
-    "roma":"ishito"
-  },
-  "061":{
-    "code":"061",
-    "name":"中丸",
-    "kana":"ナカマル",
-    "hira":"なかまる",
-    "roma":"nakamaru"
+    "name":"北本",
+    "kana":"キタモト",
+    "hira":"きたもと",
+    "roma":"kitamoto"
   }
 }

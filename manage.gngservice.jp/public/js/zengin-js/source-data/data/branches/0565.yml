@@ -1,7 +1,7 @@
 ---
 '201':
   code: '201'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -43,7 +43,7 @@
   roma: yamashiro
 '209':
   code: '209'
-  name: 黒田
+  name: 黒田出張所
   kana: クロダ
   hira: くろだ
   roma: kuroda
@@ -91,7 +91,7 @@
   roma: izumo
 '502':
   code: '502'
-  name: 大社
+  name: 大社出張所
   kana: タイシヤ
   hira: たいしや
   roma: taishiya
@@ -197,3 +197,9 @@
   kana: トツトリエキナン
   hira: とつとりえきなん
   roma: totsutoriekinan
+'905':
+  code: '905'
+  name: スマートフォン
+  kana: スマ－トフオン
+  hira: すま－とふおん
+  roma: suma-tofuon

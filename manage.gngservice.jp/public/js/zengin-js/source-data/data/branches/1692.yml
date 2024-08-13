@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -53,12 +53,6 @@
   kana: カスミ
   hira: かすみ
   roma: kasumi
-'010':
-  code: '010'
-  name: 中山
-  kana: ナカヤマ
-  hira: なかやま
-  roma: nakayama
 '011':
   code: '011'
   name: 浜坂
@@ -107,12 +101,6 @@
   kana: ヒメジキタ
   hira: ひめじきた
   roma: himejikita
-'021':
-  code: '021'
-  name: 和田山北
-  kana: ワダヤマキタ
-  hira: わだやまきた
-  roma: wadayamakita
 '022':
   code: '022'
   name: 八鹿
@@ -143,12 +131,6 @@
   kana: セキノミヤ
   hira: せきのみや
   roma: sekinomiya
-'027':
-  code: '027'
-  name: 美方
-  kana: ミカタ
-  hira: みかた
-  roma: mikata
 '029':
   code: '029'
   name: 湯村

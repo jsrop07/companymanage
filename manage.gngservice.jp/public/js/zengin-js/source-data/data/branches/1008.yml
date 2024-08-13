@@ -53,12 +53,6 @@
   kana: シントツカワ
   hira: しんとつかわ
   roma: shintotsukawa
-'011':
-  code: '011'
-  name: 浜益
-  kana: ハママス
-  hira: はまます
-  roma: hamamasu
 '012':
   code: '012'
   name: 赤平
@@ -125,12 +119,6 @@
   kana: テイネマエダ
   hira: ていねまえだ
   roma: teinemaeda
-'025':
-  code: '025'
-  name: 二の坂
-  kana: ニノサカ
-  hira: にのさか
-  roma: ninosaka
 '026':
   code: '026'
   name: 栄町

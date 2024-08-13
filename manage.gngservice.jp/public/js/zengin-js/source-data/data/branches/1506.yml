@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -61,7 +61,7 @@
   roma: shimotogari
 '011':
   code: '011'
-  name: 湯ヶ島
+  name: 湯ケ島
   kana: ユガシマ
   hira: ゆがしま
   roma: yugashima
@@ -293,3 +293,9 @@
   kana: サクラサク
   hira: さくらさく
   roma: sakurasaku
+'061':
+  code: '061'
+  name: 御殿場
+  kana: ゴテンバ
+  hira: ごてんば
+  roma: gotemba

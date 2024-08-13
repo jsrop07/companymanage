@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -13,22 +13,16 @@
   roma: kujiyou
 '003':
   code: '003'
-  name: 岸ノ里
-  kana: キシノサト
-  hira: きしのさと
-  roma: kishinosato
+  name: 花園
+  kana: ハナゾノ
+  hira: はなぞの
+  roma: hanazono
 '004':
   code: '004'
   name: 今里
   kana: イマザト
   hira: いまざと
   roma: imazato
-'005':
-  code: '005'
-  name: 今宮戎
-  kana: イマミヤエビス
-  hira: いまみやえびす
-  roma: imamiyaebisu
 '006':
   code: '006'
   name: 都島
@@ -119,12 +113,6 @@
   kana: シジヨウナワテ
   hira: しじようなわて
   roma: shijiyounawate
-'021':
-  code: '021'
-  name: もず
-  kana: モズ
-  hira: もず
-  roma: mozu
 '022':
   code: '022'
   name: 加美
@@ -227,24 +215,12 @@
   kana: スイタ
   hira: すいた
   roma: suita
-'047':
-  code: '047'
-  name: 西
-  kana: ニシ
-  hira: にし
-  roma: nishi
 '048':
   code: '048'
   name: 上新庄
   kana: カミシンジヨウ
   hira: かみしんじよう
   roma: kamishinjiyou
-'049':
-  code: '049'
-  name: 緑橋
-  kana: ミドリバシ
-  hira: みどりばし
-  roma: midoribashi
 '050':
   code: '050'
   name: 天六
@@ -307,7 +283,7 @@
   roma: shinoda
 '061':
   code: '061'
-  name: 三国ヶ丘
+  name: 三国ケ丘
   kana: ミクニガオカ
   hira: みくにがおか
   roma: mikunigaoka

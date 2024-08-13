@@ -1,7 +1,7 @@
 ---
 '101':
   code: '101'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -175,10 +175,10 @@
   roma: kokaibashi
 '155':
   code: '155'
-  name: 清水
-  kana: シミズ
-  hira: しみず
-  roma: shimizu
+  name: 北熊本
+  kana: キタクマモト
+  hira: きたくまもと
+  roma: kitakumamoto
 '156':
   code: '156'
   name: 京町
@@ -559,10 +559,10 @@
   roma: yatsushiro
 '254':
   code: '254'
-  name: 中
-  kana: ナカ
-  hira: なか
-  roma: naka
+  name: 八代市役所
+  kana: ヤツシロシヤクシヨ
+  hira: やつしろしやくしよ
+  roma: yatsushiroshiyakushiyo
 '255':
   code: '255'
   name: 八代駅前

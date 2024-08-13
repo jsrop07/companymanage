@@ -6,33 +6,12 @@
     "hira":"おかべ",
     "roma":"okabe"
   },
-  "002":{
-    "code":"002",
-    "name":"朝比奈",
-    "kana":"アサヒナ",
-    "hira":"あさひな",
-    "roma":"asahina"
-  },
   "111":{
     "code":"111",
     "name":"立花",
     "kana":"タチバナ",
     "hira":"たちばな",
     "roma":"tachibana"
-  },
-  "112":{
-    "code":"112",
-    "name":"藤枝茶町",
-    "kana":"フジエダチヤマチ",
-    "hira":"ふじえだちやまち",
-    "roma":"fujiedachiyamachi"
-  },
-  "113":{
-    "code":"113",
-    "name":"広幡",
-    "kana":"ヒロハタ",
-    "hira":"ひろはた",
-    "roma":"hirohata"
   },
   "115":{
     "code":"115",
@@ -47,13 +26,6 @@
     "kana":"イナバ",
     "hira":"いなば",
     "roma":"inaba"
-  },
-  "117":{
-    "code":"117",
-    "name":"瀬戸谷",
-    "kana":"セトヤ",
-    "hira":"せとや",
-    "roma":"setoya"
   },
   "118":{
     "code":"118",
@@ -75,13 +47,6 @@
     "kana":"タカス",
     "hira":"たかす",
     "roma":"takasu"
-  },
-  "121":{
-    "code":"121",
-    "name":"高岡",
-    "kana":"タカオカ",
-    "hira":"たかおか",
-    "roma":"takaoka"
   },
   "230":{
     "code":"230",
@@ -118,13 +83,6 @@
     "hira":"こがわ",
     "roma":"kogawa"
   },
-  "238":{
-    "code":"238",
-    "name":"港",
-    "kana":"ミナト",
-    "hira":"みなと",
-    "roma":"minato"
-  },
   "239":{
     "code":"239",
     "name":"大富",
@@ -146,20 +104,6 @@
     "hira":"しずはま",
     "roma":"shizuhama"
   },
-  "352":{
-    "code":"352",
-    "name":"吉永",
-    "kana":"ヨシナガ",
-    "hira":"よしなが",
-    "roma":"yoshinaga"
-  },
-  "354":{
-    "code":"354",
-    "name":"相川",
-    "kana":"アイカワ",
-    "hira":"あいかわ",
-    "roma":"aikawa"
-  },
   "460":{
     "code":"460",
     "name":"島田",
@@ -174,26 +118,12 @@
     "hira":"なかみぞ",
     "roma":"nakamizo"
   },
-  "465":{
-    "code":"465",
-    "name":"大津",
-    "kana":"オオツ",
-    "hira":"おおつ",
-    "roma":"ootsu"
-  },
   "466":{
     "code":"466",
     "name":"六合",
     "kana":"ロクゴウ",
     "hira":"ろくごう",
     "roma":"rokugou"
-  },
-  "467":{
-    "code":"467",
-    "name":"東",
-    "kana":"ヒガシ",
-    "hira":"ひがし",
-    "roma":"higashi"
   },
   "469":{
     "code":"469",
@@ -209,20 +139,6 @@
     "hira":"はつくら",
     "roma":"hatsukura"
   },
-  "473":{
-    "code":"473",
-    "name":"船木",
-    "kana":"フナギ",
-    "hira":"ふなぎ",
-    "roma":"funagi"
-  },
-  "474":{
-    "code":"474",
-    "name":"湯日",
-    "kana":"ユイ",
-    "hira":"ゆい",
-    "roma":"yui"
-  },
   "581":{
     "code":"581",
     "name":"金谷",
@@ -230,26 +146,12 @@
     "hira":"かなや",
     "roma":"kanaya"
   },
-  "583":{
-    "code":"583",
-    "name":"牧之原",
-    "kana":"マキノハラ",
-    "hira":"まきのはら",
-    "roma":"makinohara"
-  },
   "584":{
     "code":"584",
     "name":"五和",
     "kana":"ゴカ",
     "hira":"ごか",
     "roma":"goka"
-  },
-  "587":{
-    "code":"587",
-    "name":"川根",
-    "kana":"カワネ",
-    "hira":"かわね",
-    "roma":"kawane"
   },
   "588":{
     "code":"588",
@@ -264,20 +166,6 @@
     "kana":"ナカカワネ",
     "hira":"なかかわね",
     "roma":"nakakawane"
-  },
-  "591":{
-    "code":"591",
-    "name":"上長尾",
-    "kana":"カミナガオ",
-    "hira":"かみながお",
-    "roma":"kaminagao"
-  },
-  "593":{
-    "code":"593",
-    "name":"徳山",
-    "kana":"トクヤマ",
-    "hira":"とくやま",
-    "roma":"tokuyama"
   },
   "595":{
     "code":"595",

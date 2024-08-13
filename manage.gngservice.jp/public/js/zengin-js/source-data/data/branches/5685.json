@@ -13,13 +13,6 @@
     "hira":"てらどまり",
     "roma":"teradomari"
   },
-  "021":{
-    "code":"021",
-    "name":"わしま",
-    "kana":"ワシマ",
-    "hira":"わしま",
-    "roma":"washima"
-  },
   "031":{
     "code":"031",
     "name":"出雲崎",
@@ -34,32 +27,11 @@
     "hira":"みしま",
     "roma":"mishima"
   },
-  "058":{
-    "code":"058",
-    "name":"与板",
-    "kana":"ヨイタ",
-    "hira":"よいた",
-    "roma":"yoita"
-  },
   "071":{
     "code":"071",
     "name":"こしじ",
     "kana":"コシジ",
     "hira":"こしじ",
     "roma":"koshiji"
-  },
-  "076":{
-    "code":"076",
-    "name":"塚山",
-    "kana":"ツカヤマ",
-    "hira":"つかやま",
-    "roma":"tsukayama"
-  },
-  "077":{
-    "code":"077",
-    "name":"岩塚",
-    "kana":"イワツカ",
-    "hira":"いわつか",
-    "roma":"iwatsuka"
   }
 }

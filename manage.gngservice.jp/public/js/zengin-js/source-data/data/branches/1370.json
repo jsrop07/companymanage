@@ -92,10 +92,10 @@
   },
   "015":{
     "code":"015",
-    "name":"真砂",
-    "kana":"マサゴ",
-    "hira":"まさご",
-    "roma":"masago"
+    "name":"新潟西",
+    "kana":"ニイガタニシ",
+    "hira":"にいがたにし",
+    "roma":"niigatanishi"
   },
   "016":{
     "code":"016",
@@ -106,7 +106,7 @@
   },
   "017":{
     "code":"017",
-    "name":"姥ヶ山",
+    "name":"姥ケ山",
     "kana":"ウバガヤマ",
     "hira":"うばがやま",
     "roma":"ubagayama"
@@ -124,20 +124,6 @@
     "kana":"カメダ",
     "hira":"かめだ",
     "roma":"kameda"
-  },
-  "020":{
-    "code":"020",
-    "name":"春日町",
-    "kana":"カスガチヨウ",
-    "hira":"かすがちよう",
-    "roma":"kasugachiyou"
-  },
-  "021":{
-    "code":"021",
-    "name":"坂井",
-    "kana":"サカイ",
-    "hira":"さかい",
-    "roma":"sakai"
   },
   "022":{
     "code":"022",

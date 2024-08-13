@@ -32,15 +32,9 @@
 '008':
   code: '008'
   name: 黒保根東
-  kana: クロホネアヅマ
-  hira: くろほねあづま
-  roma: kurohoneaduma
-'011':
-  code: '011'
-  name: 木崎
-  kana: キザキ
-  hira: きざき
-  roma: kizaki
+  kana: クロホネアズマ
+  hira: くろほねあずま
+  roma: kurohoneazuma
 '012':
   code: '012'
   name: 生品
@@ -55,13 +49,7 @@
   roma: watauchi
 '014':
   code: '014'
-  name: 尾島
-  kana: オジマ
-  hira: おじま
-  roma: ojima
-'015':
-  code: '015'
-  name: 世良田
-  kana: セラダ
-  hira: せらだ
-  roma: serada
+  name: 南
+  kana: ミナミ
+  hira: みなみ
+  roma: minami

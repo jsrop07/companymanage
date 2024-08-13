@@ -1,7 +1,7 @@
 ---
 '111':
   code: '111'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -247,7 +247,7 @@
   roma: gosengoku
 '173':
   code: '173'
-  name: 旗ヶ崎
+  name: 旗ケ崎
   kana: ハタガサキ
   hira: はたがさき
   roma: hatagasaki
@@ -361,13 +361,13 @@
   roma: totsutorisakiyuudaisen
 '802':
   code: '802'
-  name: イオン日吉津
-  kana: イオンヒエヅ
-  hira: いおんひえづ
-  roma: ionhiedu
+  name: 日吉津
+  kana: ヒエヅ
+  hira: ひえづ
+  roma: hiedu
 '804':
   code: '804'
-  name: イオン鳥取北
-  kana: イオントツトリキタ
-  hira: いおんとつとりきた
-  roma: iontotsutorikita
+  name: オオルリ
+  kana: オオルリ
+  hira: おおるり
+  roma: ooruri

@@ -20,13 +20,6 @@
     "hira":"うわごろも",
     "roma":"uwagoromo"
   },
-  "048":{
-    "code":"048",
-    "name":"根川",
-    "kana":"ネガワ",
-    "hira":"ねがわ",
-    "roma":"negawa"
-  },
   "056":{
     "code":"056",
     "name":"逢妻",
@@ -76,13 +69,6 @@
     "hira":"すえの",
     "roma":"sueno"
   },
-  "331":{
-    "code":"331",
-    "name":"和会",
-    "kana":"カズエ",
-    "hira":"かずえ",
-    "roma":"kazue"
-  },
   "340":{
     "code":"340",
     "name":"畝部",
@@ -111,33 +97,12 @@
     "hira":"よしなか",
     "roma":"yoshinaka"
   },
-  "552":{
-    "code":"552",
-    "name":"花園",
-    "kana":"ハナゾノ",
-    "hira":"はなぞの",
-    "roma":"hanazono"
-  },
-  "561":{
-    "code":"561",
-    "name":"駒場",
-    "kana":"コマバ",
-    "hira":"こまば",
-    "roma":"komaba"
-  },
   "579":{
     "code":"579",
-    "name":"堤下",
-    "kana":"ツツミシモ",
-    "hira":"つつみしも",
-    "roma":"tsutsumishimo"
-  },
-  "587":{
-    "code":"587",
-    "name":"町",
-    "kana":"マチ",
-    "hira":"まち",
-    "roma":"machi"
+    "name":"前林",
+    "kana":"マエバヤシ",
+    "hira":"まえばやし",
+    "roma":"maebayashi"
   },
   "595":{
     "code":"595",
@@ -145,13 +110,6 @@
     "kana":"オオバヤシ",
     "hira":"おおばやし",
     "roma":"oobayashi"
-  },
-  "609":{
-    "code":"609",
-    "name":"中田",
-    "kana":"ナカダ",
-    "hira":"なかだ",
-    "roma":"nakada"
   },
   "714":{
     "code":"714",
@@ -174,13 +132,6 @@
     "hira":"なかがね",
     "roma":"nakagane"
   },
-  "749":{
-    "code":"749",
-    "name":"八草",
-    "kana":"ヤクサ",
-    "hira":"やくさ",
-    "roma":"yakusa"
-  },
   "757":{
     "code":"757",
     "name":"加納",
@@ -202,26 +153,12 @@
     "hira":"みよし",
     "roma":"miyoshi"
   },
-  "838":{
-    "code":"838",
-    "name":"三好南",
-    "kana":"ミヨシミナミ",
-    "hira":"みよしみなみ",
-    "roma":"miyoshiminami"
-  },
   "846":{
     "code":"846",
     "name":"三好北",
     "kana":"ミヨシキタ",
     "hira":"みよしきた",
     "roma":"miyoshikita"
-  },
-  "854":{
-    "code":"854",
-    "name":"三好西",
-    "kana":"ミヨシニシ",
-    "hira":"みよしにし",
-    "roma":"miyoshinishi"
   },
   "862":{
     "code":"862",
@@ -243,13 +180,6 @@
     "kana":"オバラ",
     "hira":"おばら",
     "roma":"obara"
-  },
-  "919":{
-    "code":"919",
-    "name":"上仁木",
-    "kana":"カミニギ",
-    "hira":"かみにぎ",
-    "roma":"kaminigi"
   },
   "935":{
     "code":"935",

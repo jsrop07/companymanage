@@ -59,12 +59,6 @@
   kana: ヒタチ
   hira: ひたち
   roma: hitachi
-'177':
-  code: '177'
-  name: 多賀
-  kana: タガ
-  hira: たが
-  roma: taga
 '178':
   code: '178'
   name: 磯原
@@ -287,12 +281,6 @@
   kana: シユウチユウセンタ－ダイニ
   hira: しゆうちゆうせんた－だいに
   roma: shiyuuchiyuusenta-daini
-'237':
-  code: '237'
-  name: 集中センター水戸
-  kana: シユウチユウセンタ－ミト
-  hira: しゆうちゆうせんた－みと
-  roma: shiyuuchiyuusenta-mito
 '242':
   code: '242'
   name: 大宮
@@ -311,12 +299,6 @@
   kana: チチブ
   hira: ちちぶ
   roma: chichibu
-'245':
-  code: '245'
-  name: 川口出張所
-  kana: カワグチ
-  hira: かわぐち
-  roma: kawaguchi
 '246':
   code: '246'
   name: 熊谷
@@ -343,10 +325,10 @@
   roma: saitama
 '251':
   code: '251'
-  name: 春日部
-  kana: カスカベ
-  hira: かすかべ
-  roma: kasukabe
+  name: 久喜
+  kana: クキ
+  hira: くき
+  roma: kuki
 '252':
   code: '252'
   name: 本庄
@@ -365,30 +347,12 @@
   kana: コシガヤ
   hira: こしがや
   roma: koshigaya
-'255':
-  code: '255'
-  name: 羽生出張所
-  kana: ハニユウ
-  hira: はにゆう
-  roma: haniyuu
 '256':
   code: '256'
   name: 狭山
   kana: サヤマ
   hira: さやま
   roma: sayama
-'257':
-  code: '257'
-  name: 深谷
-  kana: フカヤ
-  hira: ふかや
-  roma: fukaya
-'258':
-  code: '258'
-  name: 所沢
-  kana: トコロザワ
-  hira: ところざわ
-  roma: tokorozawa
 '261':
   code: '261'
   name: 千葉
@@ -455,12 +419,6 @@
   kana: ナリタ
   hira: なりた
   roma: narita
-'274':
-  code: '274'
-  name: 八千代
-  kana: ヤチヨ
-  hira: やちよ
-  roma: yachiyo
 '275':
   code: '275'
   name: 柏
@@ -481,7 +439,7 @@
   roma: tsudanuma
 '281':
   code: '281'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -671,12 +629,6 @@
   kana: カスミガセキ
   hira: かすみがせき
   roma: kasumigaseki
-'316':
-  code: '316'
-  name: 調布出張所
-  kana: チヨウフ
-  hira: ちようふ
-  roma: chiyoufu
 '321':
   code: '321'
   name: 横浜

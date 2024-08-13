@@ -1,7 +1,7 @@
 {
   "011":{
     "code":"011",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -15,7 +15,7 @@
   },
   "014":{
     "code":"014",
-    "name":"西山",
+    "name":"西山出張所",
     "kana":"ニシヤマ",
     "hira":"にしやま",
     "roma":"nishiyama"
@@ -40,13 +40,6 @@
     "kana":"カラト",
     "hira":"からと",
     "roma":"karato"
-  },
-  "019":{
-    "code":"019",
-    "name":"後田",
-    "kana":"ウシロダ",
-    "hira":"うしろだ",
-    "roma":"ushiroda"
   },
   "020":{
     "code":"020",
@@ -76,13 +69,6 @@
     "hira":"ちようふ",
     "roma":"chiyoufu"
   },
-  "024":{
-    "code":"024",
-    "name":"汐入",
-    "kana":"シオイリ",
-    "hira":"しおいり",
-    "roma":"shioiri"
-  },
   "025":{
     "code":"025",
     "name":"一の宮",
@@ -99,7 +85,7 @@
   },
   "027":{
     "code":"027",
-    "name":"シーモール代理店",
+    "name":"シーモール出張所",
     "kana":"シ－モ－ル",
     "hira":"し－も－る",
     "roma":"shi-mo-ru"
@@ -113,7 +99,7 @@
   },
   "030":{
     "code":"030",
-    "name":"向井町代理店",
+    "name":"向井町出張所",
     "kana":"ムカイチヨウ",
     "hira":"むかいちよう",
     "roma":"mukaichiyou"
@@ -155,7 +141,7 @@
   },
   "135":{
     "code":"135",
-    "name":"長府中央営業部",
+    "name":"長府中央",
     "kana":"チヨウフチユウオウ",
     "hira":"ちようふちゆうおう",
     "roma":"chiyoufuchiyuuou"
@@ -180,13 +166,6 @@
     "kana":"キクガワ",
     "hira":"きくがわ",
     "roma":"kikugawa"
-  },
-  "150":{
-    "code":"150",
-    "name":"下関市役所出張所",
-    "kana":"シモノセキシヤクシヨ",
-    "hira":"しものせきしやくしよ",
-    "roma":"shimonosekishiyakushiyo"
   },
   "211":{
     "code":"211",
@@ -260,7 +239,7 @@
   },
   "327":{
     "code":"327",
-    "name":"嘉川",
+    "name":"嘉川出張所",
     "kana":"カガワ",
     "hira":"かがわ",
     "roma":"kagawa"
@@ -274,7 +253,7 @@
   },
   "329":{
     "code":"329",
-    "name":"秋芳",
+    "name":"秋芳出張所",
     "kana":"シユウホウ",
     "hira":"しゆうほう",
     "roma":"shiyuuhou"
@@ -285,13 +264,6 @@
     "kana":"ヤマグチ",
     "hira":"やまぐち",
     "roma":"yamaguchi"
-  },
-  "358":{
-    "code":"358",
-    "name":"山口大学前",
-    "kana":"ヤマグチダイガクマエ",
-    "hira":"やまぐちだいがくまえ",
-    "roma":"yamaguchidaigakumae"
   },
   "359":{
     "code":"359",
@@ -309,14 +281,14 @@
   },
   "452":{
     "code":"452",
-    "name":"徳佐",
+    "name":"徳佐出張所",
     "kana":"トクサ",
     "hira":"とくさ",
     "roma":"tokusa"
   },
   "453":{
     "code":"453",
-    "name":"日原",
+    "name":"日原出張所",
     "kana":"ニチハラ",
     "hira":"にちはら",
     "roma":"nichihara"
@@ -356,16 +328,9 @@
     "hira":"みなみいわくに",
     "roma":"minamiiwakuni"
   },
-  "594":{
-    "code":"594",
-    "name":"通津代理店",
-    "kana":"ツヅ",
-    "hira":"つづ",
-    "roma":"tsudu"
-  },
   "595":{
     "code":"595",
-    "name":"錦町代理店",
+    "name":"錦町出張所",
     "kana":"ニシキチヨウ",
     "hira":"にしきちよう",
     "roma":"nishikichiyou"
@@ -376,5 +341,12 @@
     "kana":"イワクニチユウオウ",
     "hira":"いわくにちゆうおう",
     "roma":"iwakunichiyuuou"
+  },
+  "600":{
+    "code":"600",
+    "name":"インターネット",
+    "kana":"インタ－ネツト",
+    "hira":"いんた－ねつと",
+    "roma":"inta-netsuto"
   }
 }

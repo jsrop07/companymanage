@@ -1,7 +1,7 @@
 ---
 '101':
   code: '101'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -307,7 +307,7 @@
   roma: nishinouchi
 '227':
   code: '227'
-  name: 希望ヶ丘
+  name: 希望ケ丘
   kana: キボウガオカ
   hira: きぼうがおか
   roma: kibougaoka
@@ -397,7 +397,7 @@
   roma: shinshirakawa
 '401':
   code: '401'
-  name: 会津
+  name: 会津営業部
   kana: アイヅ
   hira: あいづ
   roma: aidu

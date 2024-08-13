@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -167,3 +167,9 @@
   kana: クラシキ
   hira: くらしき
   roma: kurashiki
+'200':
+  code: '200'
+  name: つばさ
+  kana: ツバサ
+  hira: つばさ
+  roma: tsubasa

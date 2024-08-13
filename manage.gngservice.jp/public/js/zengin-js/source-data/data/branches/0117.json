@@ -43,7 +43,7 @@
   },
   "101":{
     "code":"101",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -64,10 +64,10 @@
   },
   "105":{
     "code":"105",
-    "name":"栄町",
-    "kana":"サカエマチ",
-    "hira":"さかえまち",
-    "roma":"sakaemachi"
+    "name":"青森東",
+    "kana":"アオモリヒガシ",
+    "hira":"あおもりひがし",
+    "roma":"aomorihigashi"
   },
   "106":{
     "code":"106",
@@ -85,10 +85,10 @@
   },
   "108":{
     "code":"108",
-    "name":"沖舘",
-    "kana":"オキダテ",
-    "hira":"おきだて",
-    "roma":"okidate"
+    "name":"篠田",
+    "kana":"シノダ",
+    "hira":"しのだ",
+    "roma":"shinoda"
   },
   "111":{
     "code":"111",
@@ -99,10 +99,10 @@
   },
   "112":{
     "code":"112",
-    "name":"石江",
-    "kana":"イシエ",
-    "hira":"いしえ",
-    "roma":"ishie"
+    "name":"青森西",
+    "kana":"アオモリニシ",
+    "hira":"あおもりにし",
+    "roma":"aomorinishi"
   },
   "114":{
     "code":"114",
@@ -113,17 +113,17 @@
   },
   "115":{
     "code":"115",
-    "name":"浪打",
-    "kana":"ナミウチ",
-    "hira":"なみうち",
-    "roma":"namiuchi"
+    "name":"浪打中央",
+    "kana":"ナミウチチユウオウ",
+    "hira":"なみうちちゆうおう",
+    "roma":"namiuchichiyuuou"
   },
   "116":{
     "code":"116",
-    "name":"浪館通",
-    "kana":"ナミダテドオリ",
-    "hira":"なみだてどおり",
-    "roma":"namidatedoori"
+    "name":"浪館",
+    "kana":"ナミダテ",
+    "hira":"なみだて",
+    "roma":"namidate"
   },
   "119":{
     "code":"119",
@@ -134,31 +134,10 @@
   },
   "120":{
     "code":"120",
-    "name":"佃",
-    "kana":"ツクダ",
-    "hira":"つくだ",
-    "roma":"tsukuda"
-  },
-  "121":{
-    "code":"121",
-    "name":"筒井",
-    "kana":"ツツイ",
-    "hira":"つつい",
-    "roma":"tsutsui"
-  },
-  "123":{
-    "code":"123",
-    "name":"新城出張所",
-    "kana":"シンジヨウ",
-    "hira":"しんじよう",
-    "roma":"shinjiyou"
-  },
-  "125":{
-    "code":"125",
-    "name":"戸山出張所",
-    "kana":"トヤマ",
-    "hira":"とやま",
-    "roma":"toyama"
+    "name":"中佃",
+    "kana":"ナカツクダ",
+    "hira":"なかつくだ",
+    "roma":"nakatsukuda"
   },
   "127":{
     "code":"127",
@@ -176,17 +155,17 @@
   },
   "129":{
     "code":"129",
-    "name":"八重田",
-    "kana":"ヤエダ",
-    "hira":"やえだ",
-    "roma":"yaeda"
+    "name":"東造道",
+    "kana":"ヒガシツクリミチ",
+    "hira":"ひがしつくりみち",
+    "roma":"higashitsukurimichi"
   },
   "131":{
     "code":"131",
-    "name":"小湊",
-    "kana":"コミナト",
-    "hira":"こみなと",
-    "roma":"kominato"
+    "name":"平内",
+    "kana":"ヒラナイ",
+    "hira":"ひらない",
+    "roma":"hiranai"
   },
   "132":{
     "code":"132",
@@ -204,10 +183,10 @@
   },
   "201":{
     "code":"201",
-    "name":"弘前",
-    "kana":"ヒロサキ",
-    "hira":"ひろさき",
-    "roma":"hirosaki"
+    "name":"親方町",
+    "kana":"オヤカタマチ",
+    "hira":"おやかたまち",
+    "roma":"oyakatamachi"
   },
   "202":{
     "code":"202",
@@ -225,10 +204,10 @@
   },
   "205":{
     "code":"205",
-    "name":"松森町",
-    "kana":"マツモリマチ",
-    "hira":"まつもりまち",
-    "roma":"matsumorimachi"
+    "name":"弘前南",
+    "kana":"ヒロサキミナミ",
+    "hira":"ひろさきみなみ",
+    "roma":"hirosakiminami"
   },
   "206":{
     "code":"206",
@@ -246,10 +225,10 @@
   },
   "208":{
     "code":"208",
-    "name":"城東",
-    "kana":"ジヨウトウ",
-    "hira":"じようとう",
-    "roma":"jiyoutou"
+    "name":"弘前東",
+    "kana":"ヒロサキヒガシ",
+    "hira":"ひろさきひがし",
+    "roma":"hirosakihigashi"
   },
   "209":{
     "code":"209",
@@ -258,40 +237,19 @@
     "hira":"とみた",
     "roma":"tomita"
   },
-  "210":{
-    "code":"210",
-    "name":"城西出張所",
-    "kana":"ジヨウセイ",
-    "hira":"じようせい",
-    "roma":"jiyousei"
-  },
   "211":{
     "code":"211",
-    "name":"堅田",
-    "kana":"カタダ",
-    "hira":"かただ",
-    "roma":"katada"
-  },
-  "212":{
-    "code":"212",
-    "name":"桔梗野",
-    "kana":"キキヨウノ",
-    "hira":"ききようの",
-    "roma":"kikiyouno"
-  },
-  "213":{
-    "code":"213",
-    "name":"亀甲町",
-    "kana":"カメノコウマチ",
-    "hira":"かめのこうまち",
-    "roma":"kamenokoumachi"
+    "name":"北大通",
+    "kana":"キタオオドオリ",
+    "hira":"きたおおどおり",
+    "roma":"kitaoodoori"
   },
   "214":{
     "code":"214",
-    "name":"松原",
-    "kana":"マツバラ",
-    "hira":"まつばら",
-    "roma":"matsubara"
+    "name":"松原東",
+    "kana":"マツバラヒガシ",
+    "hira":"まつばらひがし",
+    "roma":"matsubarahigashi"
   },
   "301":{
     "code":"301",
@@ -314,13 +272,6 @@
     "hira":"さめ",
     "roma":"same"
   },
-  "306":{
-    "code":"306",
-    "name":"下組町",
-    "kana":"シモクミチヨウ",
-    "hira":"しもくみちよう",
-    "roma":"shimokumichiyou"
-  },
   "307":{
     "code":"307",
     "name":"三日町",
@@ -330,17 +281,17 @@
   },
   "309":{
     "code":"309",
-    "name":"城下",
-    "kana":"シロシタ",
-    "hira":"しろした",
-    "roma":"shiroshita"
+    "name":"城下中央",
+    "kana":"シロシタチユウオウ",
+    "hira":"しろしたちゆうおう",
+    "roma":"shiroshitachiyuuou"
   },
   "310":{
     "code":"310",
-    "name":"白銀",
-    "kana":"シロガネ",
-    "hira":"しろがね",
-    "roma":"shirogane"
+    "name":"鮫白銀",
+    "kana":"サメシロガネ",
+    "hira":"さめしろがね",
+    "roma":"sameshirogane"
   },
   "311":{
     "code":"311",
@@ -351,10 +302,10 @@
   },
   "312":{
     "code":"312",
-    "name":"旭ヶ丘",
-    "kana":"アサヒガオカ",
-    "hira":"あさひがおか",
-    "roma":"asahigaoka"
+    "name":"旭ケ丘中央",
+    "kana":"アサヒガオカチユウオウ",
+    "hira":"あさひがおかちゆうおう",
+    "roma":"asahigaokachiyuuou"
   },
   "313":{
     "code":"313",
@@ -363,26 +314,12 @@
     "hira":"おろししじよう",
     "roma":"oroshishijiyou"
   },
-  "314":{
-    "code":"314",
-    "name":"吹上",
-    "kana":"フキアゲ",
-    "hira":"ふきあげ",
-    "roma":"fukiage"
-  },
   "316":{
     "code":"316",
     "name":"根城",
     "kana":"ネジヨウ",
     "hira":"ねじよう",
     "roma":"nejiyou"
-  },
-  "317":{
-    "code":"317",
-    "name":"岬白銀出張所",
-    "kana":"ミサキシロガネ",
-    "hira":"みさきしろがね",
-    "roma":"misakishirogane"
   },
   "319":{
     "code":"319",
@@ -393,24 +330,17 @@
   },
   "320":{
     "code":"320",
-    "name":"類家",
-    "kana":"ルイケ",
-    "hira":"るいけ",
-    "roma":"ruike"
+    "name":"南類家",
+    "kana":"ミナミルイケ",
+    "hira":"みなみるいけ",
+    "roma":"minamiruike"
   },
   "322":{
     "code":"322",
-    "name":"八戸駅前",
-    "kana":"ハチノヘエキマエ",
-    "hira":"はちのへえきまえ",
-    "roma":"hachinoheekimae"
-  },
-  "323":{
-    "code":"323",
-    "name":"八戸ニュータウン",
-    "kana":"ハチノヘニユ－タウン",
-    "hira":"はちのへにゆ－たうん",
-    "roma":"hachinoheniyu-taun"
+    "name":"八戸西",
+    "kana":"ハチノヘニシ",
+    "hira":"はちのへにし",
+    "roma":"hachinohenishi"
   },
   "401":{
     "code":"401",
@@ -435,10 +365,10 @@
   },
   "404":{
     "code":"404",
-    "name":"浪岡",
-    "kana":"ナミオカ",
-    "hira":"なみおか",
-    "roma":"namioka"
+    "name":"浪岡中央",
+    "kana":"ナミオカチユウオウ",
+    "hira":"なみおかちゆうおう",
+    "roma":"namiokachiyuuou"
   },
   "406":{
     "code":"406",
@@ -470,21 +400,21 @@
   },
   "505":{
     "code":"505",
-    "name":"金木",
-    "kana":"カナギ",
-    "hira":"かなぎ",
-    "roma":"kanagi"
+    "name":"金木中央",
+    "kana":"カナギチユウオウ",
+    "hira":"かなぎちゆうおう",
+    "roma":"kanagichiyuuou"
   },
   "506":{
     "code":"506",
-    "name":"木造",
-    "kana":"キヅクリ",
-    "hira":"きづくり",
-    "roma":"kidukuri"
+    "name":"つがる",
+    "kana":"ツガル",
+    "hira":"つがる",
+    "roma":"tsugaru"
   },
   "507":{
     "code":"507",
-    "name":"鯵ヶ沢",
+    "name":"鯵ケ沢",
     "kana":"アジガサワ",
     "hira":"あじがさわ",
     "roma":"ajigasawa"
@@ -519,10 +449,10 @@
   },
   "603":{
     "code":"603",
-    "name":"七戸",
-    "kana":"シチノヘ",
-    "hira":"しちのへ",
-    "roma":"shichinohe"
+    "name":"七戸中央",
+    "kana":"シチノヘチユウオウ",
+    "hira":"しちのへちゆうおう",
+    "roma":"shichinohechiyuuou"
   },
   "604":{
     "code":"604",
@@ -561,17 +491,10 @@
   },
   "609":{
     "code":"609",
-    "name":"六ヶ所",
-    "kana":"ロツカシヨ",
-    "hira":"ろつかしよ",
-    "roma":"rotsukashiyo"
-  },
-  "610":{
-    "code":"610",
-    "name":"十和田西出張所",
-    "kana":"トワダニシ",
-    "hira":"とわだにし",
-    "roma":"towadanishi"
+    "name":"六ケ所中央",
+    "kana":"ロツカシヨチユウオウ",
+    "hira":"ろつかしよちゆうおう",
+    "roma":"rotsukashiyochiyuuou"
   },
   "611":{
     "code":"611",
@@ -610,10 +533,10 @@
   },
   "704":{
     "code":"704",
-    "name":"大畑出張所",
-    "kana":"オオハタ",
-    "hira":"おおはた",
-    "roma":"oohata"
+    "name":"むつ大畑出張所",
+    "kana":"ムツオオハタ",
+    "hira":"むつおおはた",
+    "roma":"mutsuoohata"
   },
   "705":{
     "code":"705",
@@ -638,10 +561,10 @@
   },
   "803":{
     "code":"803",
-    "name":"剣吉",
-    "kana":"ケンヨシ",
-    "hira":"けんよし",
-    "roma":"kenyoshi"
+    "name":"南部",
+    "kana":"ナンブ",
+    "hira":"なんぶ",
+    "roma":"nambu"
   },
   "804":{
     "code":"804",
@@ -659,38 +582,31 @@
   },
   "901":{
     "code":"901",
-    "name":"大館",
-    "kana":"オオダテ",
-    "hira":"おおだて",
-    "roma":"oodate"
+    "name":"大館中央",
+    "kana":"オオダテチユウオウ",
+    "hira":"おおだてちゆうおう",
+    "roma":"oodatechiyuuou"
   },
   "903":{
     "code":"903",
-    "name":"能代",
-    "kana":"ノシロ",
-    "hira":"のしろ",
-    "roma":"noshiro"
+    "name":"能代中央",
+    "kana":"ノシロチユウオウ",
+    "hira":"のしろちゆうおう",
+    "roma":"noshirochiyuuou"
   },
   "911":{
     "code":"911",
-    "name":"函館",
-    "kana":"ハコダテ",
-    "hira":"はこだて",
-    "roma":"hakodate"
+    "name":"梁川町",
+    "kana":"ヤナガワチヨウ",
+    "hira":"やながわちよう",
+    "roma":"yanagawachiyou"
   },
   "912":{
     "code":"912",
-    "name":"札幌",
-    "kana":"サツポロ",
-    "hira":"さつぽろ",
-    "roma":"satsuporo"
-  },
-  "915":{
-    "code":"915",
-    "name":"本通",
-    "kana":"ホンドオリ",
-    "hira":"ほんどおり",
-    "roma":"hondoori"
+    "name":"札幌中央",
+    "kana":"サツポロチユウオウ",
+    "hira":"さつぽろちゆうおう",
+    "roma":"satsuporochiyuuou"
   },
   "921":{
     "code":"921",
@@ -708,17 +624,17 @@
   },
   "941":{
     "code":"941",
-    "name":"盛岡",
-    "kana":"モリオカ",
-    "hira":"もりおか",
-    "roma":"morioka"
+    "name":"盛岡中央",
+    "kana":"モリオカチユウオウ",
+    "hira":"もりおかちゆうおう",
+    "roma":"moriokachiyuuou"
   },
   "971":{
     "code":"971",
-    "name":"あおぎんネット",
-    "kana":"アオギンネツト",
-    "hira":"あおぎんねつと",
-    "roma":"aoginnetsuto"
+    "name":"あおもりネット",
+    "kana":"アオモリネツト",
+    "hira":"あおもりねつと",
+    "roma":"aomorinetsuto"
   },
   "982":{
     "code":"982",

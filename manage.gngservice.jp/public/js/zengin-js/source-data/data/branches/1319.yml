@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -287,3 +287,9 @@
   kana: ウノキ
   hira: うのき
   roma: unoki
+'100':
+  code: '100'
+  name: 法人営業センター
+  kana: ホウジンエイギヨウセンタ－
+  hira: ほうじんえいぎようせんた－
+  roma: houjineigiyousenta-

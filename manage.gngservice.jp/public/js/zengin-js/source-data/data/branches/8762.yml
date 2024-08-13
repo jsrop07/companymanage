@@ -137,12 +137,6 @@
   kana: キヤマ
   hira: きやま
   roma: kiyama
-'310':
-  code: '310'
-  name: 基山町役場内出張所
-  kana: キヤマチヨウヤクバナイ
-  hira: きやまちようやくばない
-  roma: kiyamachiyouyakubanai
 '312':
   code: '312'
   name: 上峰
@@ -161,6 +155,12 @@
   kana: ミヤキ
   hira: みやき
   roma: miyaki
+'316':
+  code: '316'
+  name: とす南出張所
+  kana: トスミナミ
+  hira: とすみなみ
+  roma: tosuminami
 '321':
   code: '321'
   name: 神埼
@@ -281,24 +281,6 @@
   kana: シロイシ
   hira: しろいし
   roma: shiroishi
-'732':
-  code: '732'
-  name: 六角
-  kana: ロツカク
-  hira: ろつかく
-  roma: rotsukaku
-'733':
-  code: '733'
-  name: 北有明
-  kana: キタアリアケ
-  hira: きたありあけ
-  roma: kitaariake
-'734':
-  code: '734'
-  name: 須古
-  kana: スコ
-  hira: すこ
-  roma: suko
 '735':
   code: '735'
   name: 福富
@@ -307,31 +289,7 @@
   roma: fukudomi
 '736':
   code: '736'
-  name: 南有明
-  kana: ミナミアリアケ
-  hira: みなみありあけ
-  roma: minamiariake
-'737':
-  code: '737'
-  name: 錦江
-  kana: ニシキエ
-  hira: にしきえ
-  roma: nishikie
-'738':
-  code: '738'
-  name: 竜王
-  kana: リユウオウ
-  hira: りゆうおう
-  roma: riyuuou
-'739':
-  code: '739'
-  name: 有明干拓
-  kana: アリアケカンタク
-  hira: ありあけかんたく
-  roma: ariakekantaku
-'740':
-  code: '740'
-  name: 秀津出張所
-  kana: ヒデツ
-  hira: ひでつ
-  roma: hidetsu
+  name: 有明
+  kana: アリアケ
+  hira: ありあけ
+  roma: ariake

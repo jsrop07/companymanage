@@ -1,24 +1,10 @@
 {
   "001":{
     "code":"001",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
-  },
-  "002":{
-    "code":"002",
-    "name":"東部",
-    "kana":"トウブ",
-    "hira":"とうぶ",
-    "roma":"toubu"
-  },
-  "003":{
-    "code":"003",
-    "name":"西部",
-    "kana":"セイブ",
-    "hira":"せいぶ",
-    "roma":"seibu"
   },
   "005":{
     "code":"005",
@@ -69,13 +55,6 @@
     "hira":"のむら",
     "roma":"nomura"
   },
-  "013":{
-    "code":"013",
-    "name":"駅前",
-    "kana":"エキマエ",
-    "hira":"えきまえ",
-    "roma":"ekimae"
-  },
   "014":{
     "code":"014",
     "name":"大島",
@@ -106,10 +85,10 @@
   },
   "019":{
     "code":"019",
-    "name":"美幸",
-    "kana":"ミユキ",
-    "hira":"みゆき",
-    "roma":"miyuki"
+    "name":"美幸町",
+    "kana":"ミユキチヨウ",
+    "hira":"みゆきちよう",
+    "roma":"miyukichiyou"
   },
   "021":{
     "code":"021",
@@ -117,13 +96,6 @@
     "kana":"トナミ",
     "hira":"となみ",
     "roma":"tonami"
-  },
-  "022":{
-    "code":"022",
-    "name":"佐野",
-    "kana":"サノ",
-    "hira":"さの",
-    "roma":"sano"
   },
   "023":{
     "code":"023",
@@ -138,34 +110,6 @@
     "kana":"トイデ",
     "hira":"といで",
     "roma":"toide"
-  },
-  "025":{
-    "code":"025",
-    "name":"江尻出張所",
-    "kana":"エジリ",
-    "hira":"えじり",
-    "roma":"ejiri"
-  },
-  "026":{
-    "code":"026",
-    "name":"長慶寺",
-    "kana":"チヨウケイジ",
-    "hira":"ちようけいじ",
-    "roma":"chiyoukeiji"
-  },
-  "027":{
-    "code":"027",
-    "name":"みずほ",
-    "kana":"ミズホ",
-    "hira":"みずほ",
-    "roma":"mizuho"
-  },
-  "028":{
-    "code":"028",
-    "name":"鐘紡町",
-    "kana":"カネボウマチ",
-    "hira":"かねぼうまち",
-    "roma":"kaneboumachi"
   },
   "029":{
     "code":"029",

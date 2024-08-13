@@ -35,18 +35,6 @@
   kana: ナカガワチユウブ
   hira: なかがわちゆうぶ
   roma: nakagawachiyuubu
-'073':
-  code: '073'
-  name: 野田
-  kana: ノダ
-  hira: のだ
-  roma: noda
-'081':
-  code: '081'
-  name: 一柳
-  kana: イチヤナギ
-  hira: いちやなぎ
-  roma: ichiyanagi
 '090':
   code: '090'
   name: 小碓
@@ -71,18 +59,6 @@
   kana: コウトウ
   hira: こうとう
   roma: koutou
-'138':
-  code: '138'
-  name: 蒲喜
-  kana: ガマキ
-  hira: がまき
-  roma: gamaki
-'162':
-  code: '162'
-  name: 南
-  kana: ミナミ
-  hira: みなみ
-  roma: minami
 '189':
   code: '189'
   name: 稲葉地
@@ -161,12 +137,6 @@
   kana: モリヤマヒガシ
   hira: もりやまひがし
   roma: moriyamahigashi
-'529':
-  code: '529'
-  name: 五反田
-  kana: ゴタンダ
-  hira: ごたんだ
-  roma: gotanda
 '553':
   code: '553'
   name: 猪高

@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -107,12 +107,6 @@
   kana: マツナガミナミ
   hira: まつながみなみ
   roma: matsunagaminami
-'026':
-  code: '026'
-  name: 浦崎
-  kana: ウラサキ
-  hira: うらさき
-  roma: urasaki
 '028':
   code: '028'
   name: 三原
@@ -137,12 +131,6 @@
   kana: インノシマ
   hira: いんのしま
   roma: innoshima
-'037':
-  code: '037'
-  name: 因島北
-  kana: インノシマキタ
-  hira: いんのしまきた
-  roma: innoshimakita
 '041':
   code: '041'
   name: 東広島

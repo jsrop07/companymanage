@@ -1,17 +1,10 @@
 {
   "001":{
     "code":"001",
-    "name":"本所",
-    "kana":"ホンシヨ",
-    "hira":"ほんしよ",
-    "roma":"honshiyo"
-  },
-  "002":{
-    "code":"002",
-    "name":"東部出張所",
-    "kana":"トウブ",
-    "hira":"とうぶ",
-    "roma":"toubu"
+    "name":"本店",
+    "kana":"ホンテン",
+    "hira":"ほんてん",
+    "roma":"honten"
   },
   "004":{
     "code":"004",
@@ -41,25 +34,11 @@
     "hira":"やまべ",
     "roma":"yamabe"
   },
-  "010":{
-    "code":"010",
-    "name":"東山",
-    "kana":"ヒガシヤマ",
-    "hira":"ひがしやま",
-    "roma":"higashiyama"
-  },
   "011":{
     "code":"011",
     "name":"南富良野",
     "kana":"ミナミフラノ",
     "hira":"みなみふらの",
     "roma":"minamifurano"
-  },
-  "012":{
-    "code":"012",
-    "name":"占冠出張所",
-    "kana":"シムカツプ",
-    "hira":"しむかつぷ",
-    "roma":"shimukatsupu"
   }
 }

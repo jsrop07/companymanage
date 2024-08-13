@@ -110,9 +110,9 @@
 '121':
   code: '121'
   name: 周防大島統括本部
-  kana: スオオオシマトウカツホンブ
-  hira: すおおおしまとうかつほんぶ
-  roma: suoooshimatoukatsuhombu
+  kana: スオウオオシマトウカツホンブ
+  hira: すおうおおしまとうかつほんぶ
+  roma: suouooshimatoukatsuhombu
 '122':
   code: '122'
   name: 久賀
@@ -155,12 +155,6 @@
   kana: イワクニ
   hira: いわくに
   roma: iwakuni
-'194':
-  code: '194'
-  name: 東
-  kana: ヒガシ
-  hira: ひがし
-  roma: higashi
 '195':
   code: '195'
   name: 川下
@@ -185,12 +179,6 @@
   kana: ヒラタ
   hira: ひらた
   roma: hirata
-'199':
-  code: '199'
-  name: 海土路
-  kana: ミドロ
-  hira: みどろ
-  roma: midoro
 '200':
   code: '200'
   name: 岩国西
@@ -257,12 +245,6 @@
   kana: イホノシヨウ
   hira: いほのしよう
   roma: ihonoshiyou
-'265':
-  code: '265'
-  name: 平郡
-  kana: ヘイグン
-  hira: へいぐん
-  roma: heigun
 '266':
   code: '266'
   name: 上関
@@ -626,9 +608,9 @@
 '681':
   code: '681'
   name: 美祢統括本部
-  kana: ミネトウカツボンブ
-  hira: みねとうかつぼんぶ
-  roma: minetoukatsubombu
+  kana: ミネトウカツホンブ
+  hira: みねとうかつほんぶ
+  roma: minetoukatsuhombu
 '682':
   code: '682'
   name: 美東

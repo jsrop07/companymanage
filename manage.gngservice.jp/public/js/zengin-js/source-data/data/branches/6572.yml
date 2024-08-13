@@ -41,30 +41,12 @@
   kana: オトガワ
   hira: おとがわ
   roma: otogawa
-'082':
-  code: '082'
-  name: 河合
-  kana: カワイ
-  hira: かわい
-  roma: kawai
 '091':
   code: '091'
   name: 山中
   kana: ヤマナカ
   hira: やまなか
   roma: yamanaka
-'104':
-  code: '104'
-  name: 本宿
-  kana: モトジユク
-  hira: もとじゆく
-  roma: motojiyuku
-'112':
-  code: '112'
-  name: 竜谷
-  kana: リユウガヤ
-  hira: りゆうがや
-  roma: riyuugaya
 '147':
   code: '147'
   name: 竜城
@@ -131,12 +113,6 @@
   kana: アイミ
   hira: あいみ
   roma: aimi
-'309':
-  code: '309'
-  name: 荻谷
-  kana: オギヤ
-  hira: おぎや
-  roma: ogiya
 '317':
   code: '317'
   name: 深溝

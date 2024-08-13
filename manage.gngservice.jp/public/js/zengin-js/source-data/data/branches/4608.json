@@ -13,13 +13,6 @@
     "hira":"とみおかにし",
     "roma":"tomiokanishi"
   },
-  "005":{
-    "code":"005",
-    "name":"かぶら",
-    "kana":"カブラ",
-    "hira":"かぶら",
-    "roma":"kabura"
-  },
   "007":{
     "code":"007",
     "name":"富岡南",
@@ -41,26 +34,12 @@
     "hira":"みようぎ",
     "roma":"miyougi"
   },
-  "016":{
-    "code":"016",
-    "name":"西牧出張所",
-    "kana":"サイモク",
-    "hira":"さいもく",
-    "roma":"saimoku"
-  },
   "017":{
     "code":"017",
     "name":"下仁田",
     "kana":"シモニタ",
     "hira":"しもにた",
     "roma":"shimonita"
-  },
-  "019":{
-    "code":"019",
-    "name":"なんもく",
-    "kana":"ナンモク",
-    "hira":"なんもく",
-    "roma":"nammoku"
   },
   "022":{
     "code":"022",

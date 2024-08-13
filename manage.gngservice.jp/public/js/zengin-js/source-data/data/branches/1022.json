@@ -20,13 +20,6 @@
     "hira":"おびら",
     "roma":"obira"
   },
-  "005":{
-    "code":"005",
-    "name":"鬼鹿",
-    "kana":"オニシカ",
-    "hira":"おにしか",
-    "roma":"onishika"
-  },
   "006":{
     "code":"006",
     "name":"古丹別",
@@ -76,13 +69,6 @@
     "hira":"しよさんべつ",
     "roma":"shiyosambetsu"
   },
-  "014":{
-    "code":"014",
-    "name":"あたご",
-    "kana":"アタゴ",
-    "hira":"あたご",
-    "roma":"atago"
-  },
   "015":{
     "code":"015",
     "name":"札幌",
@@ -111,9 +97,16 @@
     "hira":"つきさむ",
     "roma":"tsukisamu"
   },
+  "019":{
+    "code":"019",
+    "name":"札幌中央",
+    "kana":"サツポロチユウオウ",
+    "hira":"さつぽろちゆうおう",
+    "roma":"satsuporochiyuuou"
+  },
   "050":{
     "code":"050",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"

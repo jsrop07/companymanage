@@ -31,7 +31,7 @@
   roma: kamojima
 '772':
   code: '772'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -79,10 +79,10 @@
   roma: niihama
 '786':
   code: '786'
-  name: 三島
-  kana: ミシマ
-  hira: みしま
-  roma: mishima
+  name: 四国中央
+  kana: シコクチユウオウ
+  hira: しこくちゆうおう
+  roma: shikokuchiyuuou
 '787':
   code: '787'
   name: 今治

@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -242,9 +242,9 @@
 '104':
   code: '104'
   name: 倶知安
-  kana: クツチアン
-  hira: くつちあん
-  roma: kutsuchian
+  kana: クツチヤン
+  hira: くつちやん
+  roma: kutsuchiyan
 '105':
   code: '105'
   name: 喜茂別

@@ -5,12 +5,6 @@
   kana: ホンテン
   hira: ほんてん
   roma: honten
-'002':
-  code: '002'
-  name: 本山
-  kana: モトヤマ
-  hira: もとやま
-  roma: motoyama
 '004':
   code: '004'
   name: 北熊本
@@ -29,42 +23,12 @@
   kana: ケングン
   hira: けんぐん
   roma: kengun
-'007':
-  code: '007'
-  name: 出水
-  kana: イズミ
-  hira: いずみ
-  roma: izumi
-'008':
-  code: '008'
-  name: 画図
-  kana: エズ
-  hira: えず
-  roma: ezu
 '009':
   code: '009'
   name: 南部
   kana: ナンブ
   hira: なんぶ
   roma: nambu
-'010':
-  code: '010'
-  name: 御幸
-  kana: ミユキ
-  hira: みゆき
-  roma: miyuki
-'011':
-  code: '011'
-  name: 川尻
-  kana: カワシリ
-  hira: かわしり
-  roma: kawashiri
-'012':
-  code: '012'
-  name: 力合
-  kana: リキゴウ
-  hira: りきごう
-  roma: rikigou
 '013':
   code: '013'
   name: くまなん
@@ -83,24 +47,12 @@
   kana: ニシクマモト
   hira: にしくまもと
   roma: nishikumamoto
-'016':
-  code: '016'
-  name: 城山
-  kana: ジヨウザン
-  hira: じようざん
-  roma: jiyouzan
 '017':
   code: '017'
   name: 西部
   kana: セイブ
   hira: せいぶ
   roma: seibu
-'018':
-  code: '018'
-  name: 中島
-  kana: ナカシマ
-  hira: なかしま
-  roma: nakashima
 '020':
   code: '020'
   name: 湖東

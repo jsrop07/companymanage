@@ -1,7 +1,7 @@
 ---
 '101':
   code: '101'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -263,12 +263,6 @@
   kana: ワド
   hira: わど
   roma: wado
-'280':
-  code: '280'
-  name: ライフスクエア甲府
-  kana: ライフスクエアコウフ
-  hira: らいふすくえあこうふ
-  roma: raifusukueakoufu
 '301':
   code: '301'
   name: 日下部
@@ -523,7 +517,7 @@
   roma: kasei
 '514':
   code: '514'
-  name: 竜ヶ丘
+  name: 竜ケ丘
   kana: タツガオカ
   hira: たつがおか
   roma: tatsugaoka

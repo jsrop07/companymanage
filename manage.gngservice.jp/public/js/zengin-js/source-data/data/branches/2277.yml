@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -95,3 +95,9 @@
   kana: クマガヤ
   hira: くまがや
   roma: kumagaya
+'087':
+  code: '087'
+  name: みらい
+  kana: ミライ
+  hira: みらい
+  roma: mirai

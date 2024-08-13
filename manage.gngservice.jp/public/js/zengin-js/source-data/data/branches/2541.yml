@@ -17,15 +17,9 @@
   kana: サカイ
   hira: さかい
   roma: sakai
-'007':
-  code: '007'
-  name: 道明寺
-  kana: ドウミヨウジ
-  hira: どうみようじ
-  roma: doumiyouji
 '010':
   code: '010'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -65,12 +59,6 @@
   kana: キシワダ
   hira: きしわだ
   roma: kishiwada
-'022':
-  code: '022'
-  name: 高石
-  kana: タカイシ
-  hira: たかいし
-  roma: takaishi
 '023':
   code: '023'
   name: 松原

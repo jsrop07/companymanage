@@ -7,22 +7,10 @@
   roma: honten
 '004':
   code: '004'
-  name: 中央総合
-  kana: チユウオウソウゴウ
-  hira: ちゆうおうそうごう
-  roma: chiyuuousougou
-'006':
-  code: '006'
-  name: 湯沢南
-  kana: ユザワミナミ
-  hira: ゆざわみなみ
-  roma: yuzawaminami
-'011':
-  code: '011'
-  name: 雄勝中央病院出張所
-  kana: オガチチユウオウビヨウイン
-  hira: おがちちゆうおうびよういん
-  roma: ogachichiyuuoubiyouin
+  name: 湯沢北
+  kana: ユザワキタ
+  hira: ゆざわきた
+  roma: yuzawakita
 '013':
   code: '013'
   name: 湯沢
@@ -37,31 +25,19 @@
   roma: higashinaruse
 '018':
   code: '018'
-  name: 東部総合
-  kana: トウブソウゴウ
-  hira: とうぶそうごう
-  roma: toubusougou
-'021':
-  code: '021'
-  name: 皆瀬
-  kana: ミナセ
-  hira: みなせ
-  roma: minase
+  name: 稲川
+  kana: イナカワ
+  hira: いなかわ
+  roma: inakawa
 '023':
   code: '023'
-  name: 南部総合
-  kana: ナンブソウゴウ
-  hira: なんぶそうごう
-  roma: nambusougou
+  name: 雄勝
+  kana: オガチ
+  hira: おがち
+  roma: ogachi
 '028':
   code: '028'
-  name: 西部総合
-  kana: セイブソウゴウ
-  hira: せいぶそうごう
-  roma: seibusougou
-'029':
-  code: '029'
-  name: 高瀬
-  kana: タカセ
-  hira: たかせ
-  roma: takase
+  name: 羽後
+  kana: ウゴ
+  hira: うご
+  roma: ugo

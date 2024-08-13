@@ -1,7 +1,7 @@
 ---
 '001':
   code: '001'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -59,24 +59,12 @@
   kana: カミイグサ
   hira: かみいぐさ
   roma: kamiigusa
-'013':
-  code: '013'
-  name: 徳丸
-  kana: トクマル
-  hira: とくまる
-  roma: tokumaru
 '014':
   code: '014'
   name: 西新宿
   kana: ニシシンジユク
   hira: にししんじゆく
   roma: nishishinjiyuku
-'015':
-  code: '015'
-  name: 石神井台
-  kana: シヤクジイダイ
-  hira: しやくじいだい
-  roma: shiyakujiidai
 '016':
   code: '016'
   name: 沼袋
@@ -161,3 +149,15 @@
   kana: ニイザ
   hira: にいざ
   roma: niiza
+'046':
+  code: '046'
+  name: 原宿
+  kana: ハラジユク
+  hira: はらじゆく
+  roma: harajiyuku
+'050':
+  code: '050'
+  name: 八重洲口営業部
+  kana: ヤエスグチ
+  hira: やえすぐち
+  roma: yaesuguchi

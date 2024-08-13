@@ -22,10 +22,10 @@
   },
   "005":{
     "code":"005",
-    "name":"春日",
-    "kana":"カスガ",
-    "hira":"かすが",
-    "roma":"kasuga"
+    "name":"はれまち",
+    "kana":"ハレマチ",
+    "hira":"はれまち",
+    "roma":"haremachi"
   },
   "006":{
     "code":"006",
@@ -69,13 +69,6 @@
     "hira":"しようわまち",
     "roma":"shiyouwamachi"
   },
-  "013":{
-    "code":"013",
-    "name":"松代",
-    "kana":"マツダイ",
-    "hira":"まつだい",
-    "roma":"matsudai"
-  },
   "014":{
     "code":"014",
     "name":"高田中央",
@@ -90,26 +83,12 @@
     "hira":"いなだ",
     "roma":"inada"
   },
-  "016":{
-    "code":"016",
-    "name":"城北",
-    "kana":"ジヨウホク",
-    "hira":"じようほく",
-    "roma":"jiyouhoku"
-  },
   "017":{
     "code":"017",
     "name":"南",
     "kana":"ミナミ",
     "hira":"みなみ",
     "roma":"minami"
-  },
-  "019":{
-    "code":"019",
-    "name":"糸魚川",
-    "kana":"イトイガワ",
-    "hira":"いといがわ",
-    "roma":"itoigawa"
   },
   "021":{
     "code":"021",

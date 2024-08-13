@@ -20,41 +20,6 @@
     "hira":"こおりもと",
     "roma":"koorimoto"
   },
-  "013":{
-    "code":"013",
-    "name":"宇宿",
-    "kana":"ウスキ",
-    "hira":"うすき",
-    "roma":"usuki"
-  },
-  "017":{
-    "code":"017",
-    "name":"鴨池新町",
-    "kana":"カモイケシンマチ",
-    "hira":"かもいけしんまち",
-    "roma":"kamoikeshimmachi"
-  },
-  "020":{
-    "code":"020",
-    "name":"草牟田",
-    "kana":"ソウムタ",
-    "hira":"そうむた",
-    "roma":"soumuta"
-  },
-  "023":{
-    "code":"023",
-    "name":"下田",
-    "kana":"シモタ",
-    "hira":"しもた",
-    "roma":"shimota"
-  },
-  "024":{
-    "code":"024",
-    "name":"東桜島",
-    "kana":"ヒガシサクラジマ",
-    "hira":"ひがしさくらじま",
-    "roma":"higashisakurajima"
-  },
   "032":{
     "code":"032",
     "name":"田上",
@@ -76,13 +41,6 @@
     "hira":"よしの",
     "roma":"yoshino"
   },
-  "035":{
-    "code":"035",
-    "name":"広木",
-    "kana":"ヒロキ",
-    "hira":"ひろき",
-    "roma":"hiroki"
-  },
   "036":{
     "code":"036",
     "name":"下伊敷",
@@ -97,20 +55,6 @@
     "hira":"いしき",
     "roma":"ishiki"
   },
-  "039":{
-    "code":"039",
-    "name":"吉田",
-    "kana":"ヨシダ",
-    "hira":"よしだ",
-    "roma":"yoshida"
-  },
-  "040":{
-    "code":"040",
-    "name":"菖蒲谷",
-    "kana":"シヨウブダニ",
-    "hira":"しようぶだに",
-    "roma":"shiyoubudani"
-  },
   "041":{
     "code":"041",
     "name":"花野",
@@ -118,26 +62,12 @@
     "hira":"けの",
     "roma":"keno"
   },
-  "100":{
-    "code":"100",
-    "name":"かんまち",
-    "kana":"カンマチ",
-    "hira":"かんまち",
-    "roma":"kammachi"
-  },
   "101":{
     "code":"101",
     "name":"小野",
     "kana":"オノ",
     "hira":"おの",
     "roma":"ono"
-  },
-  "102":{
-    "code":"102",
-    "name":"犬迫",
-    "kana":"イヌザコ",
-    "hira":"いぬざこ",
-    "roma":"inuzako"
   },
   "103":{
     "code":"103",
@@ -188,13 +118,6 @@
     "hira":"たにやま",
     "roma":"taniyama"
   },
-  "117":{
-    "code":"117",
-    "name":"福平",
-    "kana":"フクヒラ",
-    "hira":"ふくひら",
-    "roma":"fukuhira"
-  },
   "118":{
     "code":"118",
     "name":"山田",
@@ -208,19 +131,5 @@
     "kana":"タニヤマトウブ",
     "hira":"たにやまとうぶ",
     "roma":"taniyamatoubu"
-  },
-  "203":{
-    "code":"203",
-    "name":"笹貫",
-    "kana":"ササヌキ",
-    "hira":"ささぬき",
-    "roma":"sasanuki"
-  },
-  "204":{
-    "code":"204",
-    "name":"薬師堂",
-    "kana":"ヤクシドウ",
-    "hira":"やくしどう",
-    "roma":"yakushidou"
   }
 }

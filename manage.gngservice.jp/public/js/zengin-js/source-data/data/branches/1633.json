@@ -1,7 +1,7 @@
 {
   "001":{
     "code":"001",
-    "name":"本店",
+    "name":"本店営業部",
     "kana":"ホンテン",
     "hira":"ほんてん",
     "roma":"honten"
@@ -180,5 +180,33 @@
     "kana":"ジユウソウ",
     "hira":"じゆうそう",
     "roma":"jiyuusou"
+  },
+  "028":{
+    "code":"028",
+    "name":"八尾",
+    "kana":"ヤオ",
+    "hira":"やお",
+    "roma":"yao"
+  },
+  "029":{
+    "code":"029",
+    "name":"上本町",
+    "kana":"ウエホンマチ",
+    "hira":"うえほんまち",
+    "roma":"uehommachi"
+  },
+  "030":{
+    "code":"030",
+    "name":"阪急茨木",
+    "kana":"ハンキユウイバラキ",
+    "hira":"はんきゆういばらき",
+    "roma":"hankiyuuibaraki"
+  },
+  "031":{
+    "code":"031",
+    "name":"豊中",
+    "kana":"トヨナカ",
+    "hira":"とよなか",
+    "roma":"toyonaka"
   }
 }

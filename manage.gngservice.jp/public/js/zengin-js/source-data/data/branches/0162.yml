@@ -1,7 +1,7 @@
 ---
 '010':
   code: '010'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -247,7 +247,7 @@
   roma: kitayama
 '350':
   code: '350'
-  name: 新子代理店
+  name: 新子出張所
   kana: アタラシ
   hira: あたらし
   roma: atarashi
@@ -493,7 +493,7 @@
   roma: nohara
 '610':
   code: '610'
-  name: 城戸代理店
+  name: 城戸出張所
   kana: ジヨウド
   hira: じようど
   roma: jiyoudo

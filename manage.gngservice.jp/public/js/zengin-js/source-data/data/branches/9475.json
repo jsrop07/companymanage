@@ -6,13 +6,6 @@
     "hira":"ほんしよ",
     "roma":"honshiyo"
   },
-  "060":{
-    "code":"060",
-    "name":"宮津",
-    "kana":"ミヤヅ",
-    "hira":"みやづ",
-    "roma":"miyadu"
-  },
   "070":{
     "code":"070",
     "name":"伊根",
@@ -26,12 +19,5 @@
     "kana":"タンゴ",
     "hira":"たんご",
     "roma":"tango"
-  },
-  "150":{
-    "code":"150",
-    "name":"網野",
-    "kana":"アミノ",
-    "hira":"あみの",
-    "roma":"amino"
   }
 }

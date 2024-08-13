@@ -1,7 +1,7 @@
 ---
 '100':
   code: '100'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -283,7 +283,7 @@
   roma: ina
 '171':
   code: '171'
-  name: 駒ヶ根
+  name: 駒ケ根
   kana: コマガネ
   hira: こまがね
   roma: komagane

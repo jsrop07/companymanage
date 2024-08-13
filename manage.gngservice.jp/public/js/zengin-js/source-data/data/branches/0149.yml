@@ -1,7 +1,7 @@
 ---
 '111':
   code: '111'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -931,10 +931,10 @@
   roma: sagamioono
 '522':
   code: '522'
-  name: 白楽
-  kana: ハクラク
-  hira: はくらく
-  roma: hakuraku
+  name: 新横浜
+  kana: シンヨコハマ
+  hira: しんよこはま
+  roma: shinyokohama
 '525':
   code: '525'
   name: 中山
@@ -989,6 +989,12 @@
   kana: ツナシマ
   hira: つなしま
   roma: tsunashima
+'535':
+  code: '535'
+  name: 秦野
+  kana: ハダノ
+  hira: はだの
+  roma: hadano
 '611':
   code: '611'
   name: 名古屋

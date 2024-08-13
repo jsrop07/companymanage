@@ -1,7 +1,7 @@
 ---
 '110':
   code: '110'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -193,16 +193,16 @@
   roma: namba
 '530':
   code: '530'
-  name: 静岡
-  kana: シズオカ
-  hira: しずおか
-  roma: shizuoka
+  name: 東京第五
+  kana: トウキヨウダイゴ
+  hira: とうきようだいご
+  roma: toukiyoudaigo
 '540':
   code: '540'
-  name: 浜松
-  kana: ハママツ
-  hira: はままつ
-  roma: hamamatsu
+  name: 東京第四
+  kana: トウキヨウダイヨン
+  hira: とうきようだいよん
+  roma: toukiyoudaiyon
 '550':
   code: '550'
   name: 青葉台
@@ -247,10 +247,10 @@
   roma: abeno
 '651':
   code: '651'
-  name: 和歌山
-  kana: ワカヤマ
-  hira: わかやま
-  roma: wakayama
+  name: 東京第１
+  kana: トウキヨウダイイチ
+  hira: とうきようだいいち
+  roma: toukiyoudaiichi
 '671':
   code: '671'
   name: 神戸
@@ -259,10 +259,10 @@
   roma: koube
 '676':
   code: '676'
-  name: 姫路
-  kana: ヒメジ
-  hira: ひめじ
-  roma: himeji
+  name: 東京第３
+  kana: トウキヨウダイサン
+  hira: とうきようだいさん
+  roma: toukiyoudaisan
 '677':
   code: '677'
   name: 西宮
@@ -277,10 +277,10 @@
   roma: hiroshima
 '730':
   code: '730'
-  name: 岡山
-  kana: オカヤマ
-  hira: おかやま
-  roma: okayama
+  name: 東京第２
+  kana: トウキヨウダイニ
+  hira: とうきようだいに
+  roma: toukiyoudaini
 '770':
   code: '770'
   name: 高松
@@ -295,7 +295,7 @@
   roma: fukuoka
 '830':
   code: '830'
-  name: 北九州
-  kana: キタキユウシユウ
-  hira: きたきゆうしゆう
-  roma: kitakiyuushiyuu
+  name: 東京第６
+  kana: トウキヨウダイロク
+  hira: とうきようだいろく
+  roma: toukiyoudairoku

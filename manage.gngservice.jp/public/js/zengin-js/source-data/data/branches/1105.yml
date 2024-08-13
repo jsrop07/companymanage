@@ -1,7 +1,7 @@
 ---
 '002':
   code: '002'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -13,7 +13,7 @@
   roma: minato
 '004':
   code: '004'
-  name: 鍛冶町
+  name: 鍛冶町出張所
   kana: カジチヨウ
   hira: かじちよう
   roma: kajichiyou
@@ -35,12 +35,6 @@
   kana: ニジユウサンニチマチ
   hira: にじゆうさんにちまち
   roma: nijiyuusannichimachi
-'008':
-  code: '008'
-  name: 五戸
-  kana: ゴノヘ
-  hira: ごのへ
-  roma: gonohe
 '010':
   code: '010'
   name: 八戸桔梗野
@@ -89,36 +83,12 @@
   kana: ニイダ
   hira: にいだ
   roma: niida
-'021':
-  code: '021'
-  name: 大杉平出張所
-  kana: オオスギタイ
-  hira: おおすぎたい
-  roma: oosugitai
-'022':
-  code: '022'
-  name: 大久保
-  kana: オオクボ
-  hira: おおくぼ
-  roma: ookubo
-'025':
-  code: '025'
-  name: 湊高台
-  kana: ミナトタカダイ
-  hira: みなとたかだい
-  roma: minatotakadai
 '026':
   code: '026'
   name: 南類家
   kana: ミナミルイケ
   hira: みなみるいけ
   roma: minamiruike
-'027':
-  code: '027'
-  name: 下長
-  kana: シモナガ
-  hira: しもなが
-  roma: shimonaga
 '028':
   code: '028'
   name: 十和田営業部
@@ -131,12 +101,6 @@
   kana: ミサワ
   hira: みさわ
   roma: misawa
-'031':
-  code: '031'
-  name: 野辺地
-  kana: ノヘジ
-  hira: のへじ
-  roma: noheji
 '032':
   code: '032'
   name: 六戸
@@ -173,15 +137,9 @@
   kana: フルカワ
   hira: ふるかわ
   roma: furukawa
-'043':
-  code: '043'
-  name: 筒井
-  kana: ツツイ
-  hira: つつい
-  roma: tsutsui
 '044':
   code: '044'
-  name: 浪岡
+  name: 浪岡出張所
   kana: ナミオカ
   hira: なみおか
   roma: namioka
@@ -193,28 +151,16 @@
   roma: kuroishi
 '047':
   code: '047'
-  name: 弘前
+  name: 弘前営業部
   kana: ヒロサキ
   hira: ひろさき
   roma: hirosaki
-'048':
-  code: '048'
-  name: 碇ケ関出張所
-  kana: イカリガセキ
-  hira: いかりがせき
-  roma: ikarigaseki
 '049':
   code: '049'
   name: 弘前駅前
   kana: ヒロサキエキマエ
   hira: ひろさきえきまえ
   roma: hirosakiekimae
-'052':
-  code: '052'
-  name: 油川出張所
-  kana: アブラカワ
-  hira: あぶらかわ
-  roma: aburakawa
 '053':
   code: '053'
   name: 八重田
@@ -227,18 +173,6 @@
   kana: ジヨウトウ
   hira: じようとう
   roma: jiyoutou
-'055':
-  code: '055'
-  name: 三内出張所
-  kana: サンナイ
-  hira: さんない
-  roma: sannai
-'057':
-  code: '057'
-  name: 大野
-  kana: オオノ
-  hira: おおの
-  roma: oono
 '058':
   code: '058'
   name: 金沢
@@ -265,73 +199,31 @@
   roma: shinoda
 '064':
   code: '064'
-  name: 板柳
+  name: 板柳出張所
   kana: イタヤナギ
   hira: いたやなぎ
   roma: itayanagi
-'065':
-  code: '065'
-  name: 鶴田
-  kana: ツルタ
-  hira: つるた
-  roma: tsuruta
 '066':
   code: '066'
-  name: 五所川原
-  kana: ゴシヨガワラ
-  hira: ごしよがわら
-  roma: goshiyogawara
+  name: 津軽営業部
+  kana: ツガル
+  hira: つがる
+  roma: tsugaru
 '067':
   code: '067'
   name: 金木
   kana: カナギ
   hira: かなぎ
   roma: kanagi
-'068':
-  code: '068'
-  name: 木造出張所
-  kana: キヅクリ
-  hira: きづくり
-  roma: kidukuri
-'069':
-  code: '069'
-  name: 鰺ケ沢
-  kana: アジガサワ
-  hira: あじがさわ
-  roma: ajigasawa
-'071':
-  code: '071'
-  name: 桜ヶ丘出張所
-  kana: サクラガオカ
-  hira: さくらがおか
-  roma: sakuragaoka
 '072':
   code: '072'
   name: 下北営業部
   kana: シモキタ
   hira: しもきた
   roma: shimokita
-'073':
-  code: '073'
-  name: 大畑出張所
-  kana: オオハタ
-  hira: おおはた
-  roma: oohata
-'074':
-  code: '074'
-  name: 大湊
-  kana: オオミナト
-  hira: おおみなと
-  roma: oominato
 '075':
   code: '075'
   name: 大間
   kana: オオマ
   hira: おおま
   roma: ooma
-'077':
-  code: '077'
-  name: 風間浦出張所
-  kana: カザマウラ
-  hira: かざまうら
-  roma: kazamaura

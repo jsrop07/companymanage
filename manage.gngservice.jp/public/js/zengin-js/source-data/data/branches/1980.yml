@@ -47,12 +47,6 @@
   kana: アカエ
   hira: あかえ
   roma: akae
-'011':
-  code: '011'
-  name: 池内
-  kana: イケウチ
-  hira: いけうち
-  roma: ikeuchi
 '012':
   code: '012'
   name: 生目
@@ -119,3 +113,57 @@
   kana: オキミズ
   hira: おきみず
   roma: okimizu
+'101':
+  code: '101'
+  name: 目井津
+  kana: メイツ
+  hira: めいつ
+  roma: meitsu
+'102':
+  code: '102'
+  name: 串間
+  kana: クシマ
+  hira: くしま
+  roma: kushima
+'104':
+  code: '104'
+  name: 駅前
+  kana: エキマエ
+  hira: えきまえ
+  roma: ekimae
+'107':
+  code: '107'
+  name: 田野
+  kana: タノ
+  hira: たの
+  roma: tano
+'108':
+  code: '108'
+  name: 木花
+  kana: キバナ
+  hira: きばな
+  roma: kibana
+'111':
+  code: '111'
+  name: 日南営業部
+  kana: ニチナン
+  hira: にちなん
+  roma: nichinan
+'112':
+  code: '112'
+  name: 油津
+  kana: アブラツ
+  hira: あぶらつ
+  roma: aburatsu
+'113':
+  code: '113'
+  name: 飫肥
+  kana: オビ
+  hira: おび
+  roma: obi
+'115':
+  code: '115'
+  name: 北郷
+  kana: キタゴウ
+  hira: きたごう
+  roma: kitagou

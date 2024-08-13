@@ -149,6 +149,12 @@
   kana: オオサカネツト
   hira: おおさかねつと
   roma: oosakanetsuto
+'072':
+  code: '072'
+  name: 愛知ネット
+  kana: アイチネツト
+  hira: あいちねつと
+  roma: aichinetsuto
 '101':
   code: '101'
   name: 桑名
@@ -421,7 +427,7 @@
   roma: jiyouhoku
 '501':
   code: '501'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -679,7 +685,7 @@
   roma: futamiura
 '711':
   code: '711'
-  name: 五ヶ所
+  name: 五ケ所
   kana: ゴカシヨ
   hira: ごかしよ
   roma: gokashiyo

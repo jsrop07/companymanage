@@ -1,16 +1,10 @@
 ---
 '371':
   code: '371'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
-'372':
-  code: '372'
-  name: 南松本出張所
-  kana: ミナミマツモト
-  hira: みなみまつもと
-  roma: minamimatsumoto
 '373':
   code: '373'
   name: 大町
@@ -85,7 +79,7 @@
   roma: komoro
 '386':
   code: '386'
-  name: 駒ヶ根
+  name: 駒ケ根
   kana: コマガネ
   hira: こまがね
   roma: komagane

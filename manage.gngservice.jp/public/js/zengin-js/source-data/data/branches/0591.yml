@@ -1,7 +1,7 @@
 ---
 '002':
   code: '002'
-  name: 本店
+  name: 本店営業部
   kana: ホンテン
   hira: ほんてん
   roma: honten
@@ -19,7 +19,7 @@
   roma: kita
 '005':
   code: '005'
-  name: アートセンター
+  name: アートセンター出張所
   kana: ア－トセンタ－
   hira: あ－とせんた－
   roma: a-tosenta-
@@ -31,7 +31,7 @@
   roma: daikumachi
 '007':
   code: '007'
-  name: 花ヶ島
+  name: 花ケ島
   kana: ハナガシマ
   hira: はながしま
   roma: hanagashima
@@ -79,7 +79,7 @@
   roma: miyazakiichiba
 '015':
   code: '015'
-  name: 城ヶ崎
+  name: 城ケ崎
   kana: ジヨウガサキ
   hira: じようがさき
   roma: jiyougasaki
@@ -97,7 +97,7 @@
   roma: ootsuka
 '018':
   code: '018'
-  name: 船塚
+  name: 船塚出張所
   kana: フナツカ
   hira: ふなつか
   roma: funatsuka
@@ -139,7 +139,7 @@
   roma: sadowara
 '025':
   code: '025'
-  name: 田野
+  name: 田野出張所
   kana: タノ
   hira: たの
   roma: tano
@@ -311,3 +311,9 @@
   kana: フクオカ
   hira: ふくおか
   roma: fukuoka
+'333':
+  code: '333'
+  name: たいようネット
+  kana: タイヨウネツト
+  hira: たいようねつと
+  roma: taiyounetsuto

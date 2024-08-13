@@ -13,13 +13,6 @@
     "hira":"かみなが",
     "roma":"kaminaga"
   },
-  "006":{
-    "code":"006",
-    "name":"豊崎",
-    "kana":"トヨサキ",
-    "hira":"とよさき",
-    "roma":"toyosaki"
-  },
   "007":{
     "code":"007",
     "name":"下長",
@@ -33,20 +26,6 @@
     "kana":"ハシカミ",
     "hira":"はしかみ",
     "roma":"hashikami"
-  },
-  "011":{
-    "code":"011",
-    "name":"福地",
-    "kana":"フクチ",
-    "hira":"ふくち",
-    "roma":"fukuchi"
-  },
-  "013":{
-    "code":"013",
-    "name":"南郷",
-    "kana":"ナンゴウ",
-    "hira":"なんごう",
-    "roma":"nangou"
   },
   "015":{
     "code":"015",
@@ -62,13 +41,6 @@
     "hira":"くらいし",
     "roma":"kuraishi"
   },
-  "018":{
-    "code":"018",
-    "name":"新郷",
-    "kana":"シンゴウ",
-    "hira":"しんごう",
-    "roma":"shingou"
-  },
   "019":{
     "code":"019",
     "name":"三戸",
@@ -82,19 +54,5 @@
     "kana":"ナンブ",
     "hira":"なんぶ",
     "roma":"nambu"
-  },
-  "022":{
-    "code":"022",
-    "name":"名川",
-    "kana":"ナガワ",
-    "hira":"ながわ",
-    "roma":"nagawa"
-  },
-  "023":{
-    "code":"023",
-    "name":"田子",
-    "kana":"タツコ",
-    "hira":"たつこ",
-    "roma":"tatsuko"
   }
 }
