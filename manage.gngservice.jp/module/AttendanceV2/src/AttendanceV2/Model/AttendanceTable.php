@@ -2484,15 +2484,42 @@ BS     BE
             $qry=$this->sql->select("commute_holiday")->where(array(
                 "employee_idx"=>$r['employee_idx'],
                 "start_date >='".$r['date']."' and end_date <= '".$r['date']."'"
-
             ));
             $ch_holiday = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($ch_holiday['holiday_type']==''){
+                $qry=$this->sql->select("consent_info")->where(array(
+                    "consent_id"=>$r['employee_idx'],
+                    "consent_type"=>"02",
+                    "inside_column1<='".str_replace("-","",$params['dates'])."' and inside_column2>='".str_replace("-","",$params['dates'])."'",
+                ));
+                $ch_holiday = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $ch_holiday['holiday_type']=$ch_holiday['inside_column3'];
+                $ch_holiday['reason']=$ch_holiday['inside_column4'];
+            }
             $holidays = '';
             switch($ch_holiday['holiday_type']){
                 case '10': $holidays = "1"; break;
-                case '11': $holidays = "0.5"; break;
-                case '12': $holidays = "0.5"; break;
+                case '11': case '12': $holidays = "0.5"; break;
+                case '20':
+                case '21':
+                case '30':
+                case '31':
+                case '32':
+                case '33':
+                case '40':
+                case '41':
+                case '80':
+                case '99':
+                    $holidays = 0;
+                    break;
             }
+            switch($ch_holiday['consent_status']){
+                case '1': $r['holiday_consent'] = "申請中"; break;
+                case '2': $r['holiday_consent'] = "中間承認済み"; break;
+                case '3': $r['holiday_consent'] = "承認済み"; break;
+                    break;
+            }
+            
             $r['holidays'] = $holidays;
             if($ch_holiday['reason']!=''){
                 $r['reason'] = $ch_holiday['reason'];

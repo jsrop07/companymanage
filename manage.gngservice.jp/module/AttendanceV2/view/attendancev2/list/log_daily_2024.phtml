@@ -427,9 +427,13 @@ foreach($this->attendancelist as $l){
 						<td class='text-center'><?php echo ($l['holidays'])?></td>
 
 						<td class='text-center'>
-							<input type='checkbox' <?php echo (($l['is_telework']=='')?"checked":"")?>/>欠勤
-							<input type='checkbox' <?php echo (($l['is_late']=='y')?"checked":"")?>/>遅刻
-							<input type='checkbox' <?php echo (($l['is_early']=='y')?"checked":"")?>/>早退
+							<?php if($l['holidays']!=''):?>
+								休日（<?php echo $l['holiday_consent']?>）
+							<?php else:?>
+							<input type='checkbox' onclick='return false;' <?php echo (($l['is_telework']=='')?"checked":"")?>/>欠勤
+							<input type='checkbox' onclick='return false;' <?php echo (($l['is_late']=='y')?"checked":"")?>/>遅刻
+							<input type='checkbox' onclick='return false;' <?php echo (($l['is_early']=='y')?"checked":"")?>/>早退
+							<?php endif?>
 						</td>
 
 						<td class='text-center'><?php
