@@ -2514,8 +2514,8 @@ BS     BE
                     break;
             }
             switch($ch_holiday['consent_status']){
-                case '1': $r['holiday_consent'] = "申請中"; break;
-                case '2': $r['holiday_consent'] = "中間承認済み"; break;
+                case '1': $r['holiday_consent'] = "承認待ち"; break;
+                case '2': $r['holiday_consent'] = "承認中"; break;
                 case '3': $r['holiday_consent'] = "承認済み"; break;
                     break;
             }
