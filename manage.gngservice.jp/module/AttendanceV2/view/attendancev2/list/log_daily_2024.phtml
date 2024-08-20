@@ -64,7 +64,7 @@ foreach($this->attendancelist as $l){
 	}
 
 	$total_worker++;
-	if($l['start_at']==''){
+	if($l['start_at']=='' && $l['holidays']==''){
 		$is_notwork++;
 	}
 	if($l['is_late']=='y'){
