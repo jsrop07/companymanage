@@ -2491,7 +2491,7 @@ BS     BE
                     "consent_id"=>$r['employee_idx'],
                     "consent_type"=>"02",
                     "inside_column1<='".str_replace("-","",$params['dates'])."' and inside_column2>='".str_replace("-","",$params['dates'])."'",
-                ));
+                ))->order("consent_idx desc")->limit(1);
                 $ch_holiday = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
                 $ch_holiday['holiday_type']=$ch_holiday['inside_column3'];
                 $ch_holiday['reason']=$ch_holiday['inside_column4'];
