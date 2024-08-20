@@ -2517,6 +2517,7 @@ BS     BE
                 case '1': $r['holiday_consent'] = "承認待ち"; break;
                 case '2': $r['holiday_consent'] = "承認中"; break;
                 case '3': $r['holiday_consent'] = "承認済み"; break;
+                default: $r['holiday_consent'] = "承認済み"; break;
                     break;
             }
             
