@@ -330,8 +330,8 @@ foreach($this->attendancelist as $l){
 
 			<th class='text-center' style='max-width:;'>休憩</th>
 
-			<th class='text-center' style='max-width:;'>その他の状況</th>
-			<th class='text-center' style='max-width:;'>備考</th>
+			<th class='text-center' style='min-width:160px;'>その他の状況</th>
+			<th class='text-center' style='min-width:170px;'>備考</th>
 
 
 
@@ -436,10 +436,10 @@ foreach($this->attendancelist as $l){
 							<?php endif?>
 						</td>
 
-						<td class='text-center'><?php
+						<td class='text-left'><?php
 						$printdata = $l['reason'];
-						if(mb_strlen(str_replace(" ","",$printdata),"UTF-8")>5){
-							echo "<a href='#none' class='popover-dismiss' role='button' data-toggle='popover' data-trigger='focus' title='備考詳細' data-content='".$printdata."'>".mb_substr($printdata,0,5,"UTF-8")."…</a>";
+						if(mb_strlen(str_replace(" ","",$printdata),"UTF-8")>9){
+							echo "<a href='#none' class='popover-dismiss' role='button' data-toggle='popover' data-bs-trigger='hover' title='備考詳細' data-content='".$printdata."'>".mb_substr($printdata,0,9,"UTF-8")."…</a>";
 						}else{
 							echo $printdata;
 						}
@@ -470,7 +470,7 @@ foreach($this->attendancelist as $l){
 </div>
 <script>
 $('.popover-dismiss').popover({
-  trigger: 'focus'
+  trigger: 'hover'
 })
 
 $(function(){
