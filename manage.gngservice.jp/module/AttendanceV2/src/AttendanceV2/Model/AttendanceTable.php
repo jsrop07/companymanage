@@ -2510,7 +2510,7 @@ BS     BE
                 case '41':
                 case '80':
                 case '99':
-                    $holidays = 0;
+                    $holidays = '0';
                     break;
             }
             switch($ch_holiday['consent_status']){
