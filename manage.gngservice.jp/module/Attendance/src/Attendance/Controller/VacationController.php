@@ -88,6 +88,15 @@ class VacationController extends AbstractActionController
 		$config=$this->getServiceLocator()->get('config');
         $tbl=$this->getServiceLocator()->get('VacationTable');
 
+        /*20240820 - 自分の所属ではない場合表示しない*/
+        $perm = json_decode($_SESSION['userInfo']['permission']);
+        if($perm->edit=='n' && $perm->delete=='n'){
+            header('Content-Type: text/html; charset=utf-8');
+            echo "<script type='text/javascript'>alert('権限がありません。');history.go(-1);</script>";
+            exit;
+        }
+
+
 		$p=$this->params()->fromPost();
 		$q=$this->params()->fromQuery();
 		$r=$this->params()->fromRoute();
@@ -111,6 +120,14 @@ class VacationController extends AbstractActionController
         $this->loginCheck();
         $config=$this->getServiceLocator()->get('config');
         $tbl=$this->getServiceLocator()->get('VacationTable');
+
+        /*20240820 - 自分の所属ではない場合表示しない*/
+        $perm = json_decode($_SESSION['userInfo']['permission']);
+        if($perm->edit=='n' && $perm->delete=='n'){
+            header('Content-Type: text/html; charset=utf-8');
+            echo "<script type='text/javascript'>alert('権限がありません。');history.go(-1);</script>";
+            exit;
+        }
 
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();
@@ -136,6 +153,15 @@ class VacationController extends AbstractActionController
         $this->loginCheck();
         $config=$this->getServiceLocator()->get('config');
         $tbl=$this->getServiceLocator()->get('VacationTable');
+
+        /*20240820 - 自分の所属ではない場合表示しない*/
+        $perm = json_decode($_SESSION['userInfo']['permission']);
+        if($perm->edit=='n' && $perm->delete=='n'){
+            header('Content-Type: text/html; charset=utf-8');
+            echo "<script type='text/javascript'>alert('権限がありません。');history.go(-1);</script>";
+            exit;
+        }
+
 
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();

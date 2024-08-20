@@ -73,6 +73,11 @@ $holidays_print=0;
 $holiday_work=0;
 $is_6hours=0;
 foreach($this->attendancelist as $l){
+    /*20240820 - 自分の所属ではない場合表示しない*/
+    $perm = json_decode($_SESSION['userInfo']['permission']);
+    if($perm->edit=='n' && $perm->delete=='n' && substr($l['depart_code'],0,6)!=$_SESSION['userInfo']['depart']){
+        continue;
+    }
 
     $total_worker++;
     $not_working_day=($l['absence_days']<0)?0:$l['absence_days'];
@@ -417,6 +422,12 @@ function check_submit(f){
          if(sizeof($this->attendancelist)>0):
 			$i=1;
 			foreach($this->attendancelist as $l):
+                /*20240820 - 自分の所属ではない場合表示しない*/
+                $perm = json_decode($_SESSION['userInfo']['permission']);
+                if($perm->edit=='n' && $perm->delete=='n' && substr($l['depart_code'],0,6)!=$_SESSION['userInfo']['depart']){
+                    continue;
+                }
+
                 $paid_holiday=$l['paid_vac_days'];
                 $holidays=$l['work_in_holiday_days'];
                 $need_working_day=$l['required_work_days'];
@@ -440,7 +451,7 @@ function check_submit(f){
                 if($now_departs != $l['depart_name']){
                     $now_departs = $l['depart_name'];
                     if($this->sort=='depart_asc'){
-                        ?><tr style='border-left:1px solid #aaaaaa;'><td class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;' colspan='12'><?php echo $l['depart_name']?></td></tr><?php 
+                        ?><tr style='border-left:1px solid #aaaaaa;'><td class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;' colspan='15'><?php echo $l['depart_name']?></td></tr><?php 
                     }
                 }
 

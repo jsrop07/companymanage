@@ -57,6 +57,12 @@ $night_overtime_mins=0;
 $holidays=0;
 $is_6hours=0;
 foreach($this->attendancelist as $l){
+	/*20240820 - 自分の所属ではない場合表示しない*/
+	$perm = json_decode($_SESSION['userInfo']['permission']);
+	if($perm->edit=='n' && $perm->delete=='n' && substr($l['depart_code'],0,6)!=$_SESSION['userInfo']['depart']){
+		continue;
+	}
+
 	$total_worker++;
 	if($l['start_at']==''){
 		$is_notwork++;
@@ -361,6 +367,12 @@ foreach($this->attendancelist as $l){
 		<?php if(sizeof($this->attendancelist)>0):
 			$i=1;
 			foreach($this->attendancelist as $l):
+				/*20240820 - 自分の所属ではない場合表示しない*/
+				$perm = json_decode($_SESSION['userInfo']['permission']);
+				if($perm->edit=='n' && $perm->delete=='n' && substr($l['depart_code'],0,6)!=$_SESSION['userInfo']['depart']){
+					continue;
+				}
+
                 if($now_departs != $l['depart_name']){
                     $now_departs = $l['depart_name'];
                     if($this->sort=='depart_asc'){
@@ -465,8 +477,6 @@ foreach($this->attendancelist as $l){
 </div>
 
 <div class='text-center'>
-	<?php
-	?>
 </div>
 <script>
 $('.popover-dismiss').popover({

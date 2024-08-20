@@ -1,3 +1,13 @@
+<?php
+	/*20240820 - 自分の所属ではない場合表示しない*/
+	$perm = json_decode($_SESSION['userInfo']['permission']);
+	if($perm->edit=='n' && $perm->delete=='n'){
+    header('Content-Type: text/html; charset=utf-8');
+    echo "<script type='text/javascript'>alert('権限がありません。');history.go(-1);</script>";
+    exit;
+	}
+
+?>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -63,7 +73,9 @@
 				<img class='memberImage' src='/img/user_profile.png'style='max-width: 100%; max-height: 415px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
 		<?php endif ?>
 		<div style='text-align: center; padding-top: 16px; padding-bottom: 16px; min-width: 200px;'>
-			<button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button>
+			<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+        $perm = json_decode($_SESSION['userInfo']['permission']);
+        if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button><?php } ?>
 		</div>
 	</div>
 <!-- ここまで -->
@@ -104,7 +116,11 @@
 		<div class='form-group row'>
 			<label class='col-sm-3'>社員区分</label>
 			<div class='col-sm-9'>
-				<a href='#none' onclick="$('#drawmodal').modal('show');" class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+				<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+        $perm = json_decode($_SESSION['userInfo']['permission']);
+        if($perm->edit!='n' && $perm->delete!='n'){?>
+					<a href='#none' onclick="$('#drawmodal').modal('show');" class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+				<?php } ?>
 				<?php switch($this->data['data1']['employee_type']){
 					case "6": echo "役員"; break;
 					case "1": echo "正社員"; break;
@@ -126,7 +142,11 @@
 		<div class='form-group row' style='border-bottom:0;'>
 			<label class='col-sm-3'>役職</label>
 			<div class='col-sm-9'>
-				<a href='/resources/employeewrite3step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+				<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+        $perm = json_decode($_SESSION['userInfo']['permission']);
+        if($perm->edit!='n' && $perm->delete!='n'){?>
+					<a href='/resources/employeewrite3step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+				<?php } ?>
 				<?php if($this->data['depart_name']==''):?>
 					<span style='color:#aaaaaa;'>未登録</span>
 				<?php else:?>
@@ -138,7 +158,11 @@
 		<div class='form-group row' style='border-bottom:0;'>
 			<label class='col-sm-3'>等級・ランク</label>
 			<div class='col-sm-9'>
-				<a href='/resources/employee_rankpreview?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-primary btn-sm' style='display:inline-block;float:right;'>給与辞令PDF送信</a>
+				<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+        $perm = json_decode($_SESSION['userInfo']['permission']);
+        if($perm->edit!='n' && $perm->delete!='n'){?>
+					<a href='/resources/employee_rankpreview?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-primary btn-sm' style='display:inline-block;float:right;'>給与辞令PDF送信</a>
+				<?php } ?>
 				<?php if($this->salary_info['grade_id']==''):?>
 					<span style='color:#aaaaaa;'>未登録</span>
 				<?php else:?>
@@ -287,7 +311,11 @@
 			<div class='form-group row'>
 				<label class='col-sm-3'>承認者情報</label>
 				<div class='col-sm-9'>
-					<a href='/resources/employeewrite4step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+					<?php /*20240820 - 自分の所属ではない場合表示しない*/
+	        $perm = json_decode($_SESSION['userInfo']['permission']);
+	        if($perm->edit!='n' && $perm->delete!='n'){?>
+						<a href='/resources/employeewrite4step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+					<?php } ?>
 					<?php foreach($this->data['mid_consent'] as $pj):?>
 						<a href='/resources/employeeview?idx=<?php echo $pj['employee_idx']?>' target='_blank'><?php echo $pj['name']?></a> (中間承認者) &nbsp; 
 					<?php endforeach?>
@@ -303,7 +331,11 @@
 			<div class='form-group row' style='border:0;'>
 				<label class='col-sm-3'>プロジェクト情報</label>
 				<div class='col-sm-9'>
-					<a href='/resources/employeewrite5step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+					<?php /*20240820 - 自分の所属ではない場合表示しない*/
+	        $perm = json_decode($_SESSION['userInfo']['permission']);
+	        if($perm->edit!='n' && $perm->delete!='n'){?>
+						<a href='/resources/employeewrite5step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+					<?php }?>
 					<?php foreach($this->data['project'] as $pj):?>
 						<?php echo $pj['name']?> (<?php echo $pj['start']?> ~ <?php 
 							$ftime=date("Ymd",time()+60*60*24*365*10);
@@ -645,8 +677,12 @@
 <div style='float:right;margin-top:32px;'>
 <!-- 	<a class='btn btn-warning' href='/attendance/log_member?employee_idx=<?php echo $this->data['data1']['employee_idx']?>&dates=<?php echo date("Y-m")?>'>勤怠情報見る</a> -->
 	<a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employee";return false;'>戻る</a>
-	<a class='btn btn-warning' href='#none' onclick='password_reset();return false;'>パスワードリセット</a>
-	<a class='btn btn-danger' href='/resources/employeewrite?idx=<?php echo $this->data['data1']['employee_idx']?>'>修正</a>
+	<?php /*20240820 - 自分の所属ではない場合表示しない*/
+  $perm = json_decode($_SESSION['userInfo']['permission']);
+  if($perm->edit!='n' && $perm->delete!='n'){?>
+		<a class='btn btn-warning' href='#none' onclick='password_reset();return false;'>パスワードリセット</a>
+		<a class='btn btn-danger' href='/resources/employeewrite?idx=<?php echo $this->data['data1']['employee_idx']?>'>修正</a>
+	<?php }?>
 </div>
 
 </form>

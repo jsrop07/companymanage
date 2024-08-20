@@ -1,3 +1,13 @@
+<?php
+	/*20240820 - 自分の所属ではない場合表示しない*/
+	$perm = json_decode($_SESSION['userInfo']['permission']);
+	if($perm->edit=='n' && $perm->delete=='n'){
+    header('Content-Type: text/html; charset=utf-8');
+    echo "<script type='text/javascript'>alert('権限がありません。');history.go(-1);</script>";
+    exit;
+	}
+
+?>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>

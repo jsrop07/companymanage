@@ -321,7 +321,13 @@
 											<?php foreach ($memberList[$top_idx][$seckeys[$i]] as $member): ?>
 												<div class="row" style="width: 100%; margin-top: 20px; align-items: center;">
 													<hr class="line" style="width: 30px;"/>
-													<button class="depart bottom" onclick="window.open('/resources/employeeview?idx=<?php echo $member['employee_idx']?>')" target="_blank">
+													<button class="depart bottom" <?php
+										        /*20240820 - 自分の所属ではない場合表示しない*/
+										        $perm = json_decode($_SESSION['userInfo']['permission']);
+										        if($perm->edit=='y' && $perm->delete=='y' || substr($member['depart_code'],0,6)==$_SESSION['userInfo']['depart']){
+															?>onclick="window.open('/resources/employeeview?idx=<?php echo $member['employee_idx']?>')"<?php 
+										        }
+														?> target="_blank">
 														<div style="width: 100%; display: flex; justify-content: right;">
 															<?php if (is_file($_SERVER["DOCUMENT_ROOT"] . "/member_face/" . $member["employee_idx"])): ?>
 																<img src="/member_face/<?php echo $member["employee_idx"]; ?>?t=<?php echo  date("YmdHis"); ?>" style="max-width: 80px; max-height: 100px;"/>

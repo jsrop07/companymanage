@@ -80,6 +80,11 @@
         <?php $aii=1; 
 		if(sizeof($this->employeelist)>0):
 			foreach($this->employeelist as $l):
+                /*20240820 - 自分の所属ではない場合表示しない*/
+                $perm = json_decode($_SESSION['userInfo']['permission']);
+                if($perm->edit=='n' && $perm->delete=='n' && substr($l['depart_code'],0,6)!=$_SESSION['userInfo']['depart']){
+                    continue;
+                }
 				if($this->work_status=='4'){
 					if($l['work_status']!='4'){
 						continue;
@@ -169,7 +174,13 @@
     </table>
 </div>
 <div class='text-center'>
-        <a href='/resources/employeewrite' class='btn btn-danger'>社員登録</a>
+    <?php 
+        /*20240820 - 自分の所属ではない場合表示しない*/
+        $perm = json_decode($_SESSION['userInfo']['permission']);
+        if($perm->edit!='n' && $perm->delete!='n'){
+            ?><a href='/resources/employeewrite' class='btn btn-danger'>社員登録</a><?php
+        }
+    ?>
     </div>
 
 <div class='text-center'>

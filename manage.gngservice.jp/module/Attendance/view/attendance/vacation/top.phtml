@@ -144,7 +144,7 @@ $yasumi_hoyuku=0;
 $yasumi_other=0;
 $other_status=0;
 ?>
-<div class='top_listed' style='min-width:1282px;'>
+<!-- <div class='top_listed' style='min-width:1282px;'>
     <div class='listed_box'>
         <div class='case big'>
             <div class='inner case-first' style='margin-left:0;' onclick='location_change(" ");' id='ac_all'>
@@ -184,7 +184,7 @@ $other_status=0;
         </div>
 
     </div>
-</div>
+</div> -->
 
 
 <script type='text/javascript'>
@@ -203,7 +203,7 @@ $other_status=0;
 		margin-top:40px;
 	}
 </style>
-<h4>休職状況</h4>
+<!-- <h4>休職状況</h4>
 <div class='list' style='margin-top:20px;padding-bottom:0px;'>
     <table class=' table table-bordered' style='margin-bottom:0;'>
         <tr class='thead'>
@@ -229,7 +229,7 @@ $other_status=0;
 
     </table>
 </div>
-
+ -->
 
 <div style='position:relative;'>
 	<h4 style='float:left;'>有給状況</h4>
@@ -269,7 +269,13 @@ $other_status=0;
         if(sizeof($this->vacationlist)>0):
             $abci=0;
             foreach($this->vacationlist as $l):
-								$uses_days=0;
+
+                /*20240820 - 自分の所属ではない場合表示しない*/
+                $perm = json_decode($_SESSION['userInfo']['permission']);
+                if($perm->edit=='n' && $perm->delete=='n' && substr($l['depart_code'],0,6)!=$_SESSION['userInfo']['depart']){
+                    continue;
+                }
+				$uses_days=0;
                 $abci++;?>
                 <tr <?php
                 ?>>

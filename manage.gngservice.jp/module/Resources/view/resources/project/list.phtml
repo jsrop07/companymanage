@@ -157,8 +157,13 @@
 			</tr>
 		<?php endif; ?>
 	</table>
-	<div class='text-center'>
-		<a href='/resources/projectedit' class='btn btn-danger'>新規登録</a>
+	<div class='text-center'>    <?php 
+        /*20240820 - 自分の所属ではない場合表示しない*/
+        $perm = json_decode($_SESSION['userInfo']['permission']);
+        if($perm->edit!='n' && $perm->delete!='n'){
+            ?><a href='/resources/projectedit' class='btn btn-danger'>新規登録</a><?php
+        }
+       ?>
 	</div>
 </div>
 

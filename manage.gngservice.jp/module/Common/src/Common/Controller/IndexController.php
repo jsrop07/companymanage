@@ -39,7 +39,12 @@ class IndexController extends AbstractActionController
 	{
 		$this->loginCheck();
 		$vm=new ViewModel();
-		$this->redirect()->toUrl("/system/log");
+		$perm = json_decode($_SESSION['userInfo']['permission']);
+		if($perm->edit=='n' && $perm->delete=='n'){
+			$this->redirect()->toUrl("/attendance/v2/logdaily_2024");
+		}else{
+			$this->redirect()->toUrl("/system/log");
+		}
 		return $vm;
 	}
 

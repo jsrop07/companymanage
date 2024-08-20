@@ -440,6 +440,7 @@ class DefaultTable {
                     $session->offsetSet('user_email',$ud['company_mail']);
                     $session->offsetSet('user_idx',$ud['employee_idx']);
                     $session->offsetSet('employee_idx',$ud['employee_idx']);
+                    $session->offsetSet('depart',substr($ud['depart_code'],0,6));
                     if($udpw['ldate']==''){
                         $ldate = date("Y-m-d H:i:s");
                     }else{
@@ -493,6 +494,7 @@ class DefaultTable {
         $session->offsetSet("user_idx",'');
         $session->offsetSet("user_nickname",'');
         $session->offsetSet("employee_idx",'');
+        $session->offsetSet('depart','');
 
         return true;
     }
