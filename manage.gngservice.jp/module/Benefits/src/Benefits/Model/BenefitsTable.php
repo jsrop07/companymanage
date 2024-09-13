@@ -102,14 +102,18 @@ class BenefitsTable {
                 if($chk_point['idx']!=''){
                     if($p['point_type']=='save'){
                         $qry=$this->sql->update("employee_point")->set(array(
-                            "point_total" => new Expression("point_total+".$p['point_amount']),"point_remain"=> new Expression("point_remain+".$p['point_amount'])
+                            "point_total" => new Expression("point_total+".$p['point_amount']),
+                            "point_remain"=> new Expression("point_remain+".$p['point_amount']),
+                            "updatedate"=>date("Y-m-d H:i:s"),
                         ))->where(array(
                             "employee_idx"=>$res['employee_idx'],
                         ));
                         $this->sql->prepareStatementForSqlObject($qry)->execute();
                     }else{
                         $qry=$this->sql->update("employee_point")->set(array(
-                            "point_total" => new Expression("point_remain-".$p['point_amount']),"point_use"=> new Expression("point_use+".$p['point_amount'])
+                            "point_total" => new Expression("point_remain-".$p['point_amount']),
+                            "point_use"=> new Expression("point_use+".$p['point_amount']),
+                            "updatedate"=>date("Y-m-d H:i:s"),
                         ))->where(array(
                             "employee_idx"=>$res['employee_idx'],
                         ));
@@ -121,6 +125,7 @@ class BenefitsTable {
                         "point_remain"=> $p['point_amount'],
                         "point_use" => "0",
                         "employee_idx"=>$res['employee_idx'],
+                        "updatedate"=>date("Y-m-d H:i:s"),
                     ));
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }
@@ -161,6 +166,7 @@ class BenefitsTable {
                     "point_remain"=> "0",
                     "point_use" => "0",
                     "employee_idx"=>$res['employee_idx'],
+                    "updatedate"=>date("Y-m-d H:i:s"),
                 ));
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
                 $qry=$this->sql->select("employee_point")

@@ -71,7 +71,7 @@
                     <td class='text-left'><a href='/resources/point/history?employee_idx=<?php echo $l['employee_idx']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
                     <td class='text-right'><?php echo number_format($l['point'])?></td>
                     <td class='text-right'><?php echo ($l['status'])?></td>
-                    <td class='text-center'><?php if($l['consented_date']!=''){ echo date("Y.m.d",strtotime($l['consented_date'])); }?></td>
+                    <td class='text-center'><?php if($l['updatedate']!=''){ echo date("Y.m.d",strtotime($l['updatedate'])); }?></td>
                     <td class='text-center'><input type='checkbox' name='consent[]' value='<?php echo $l['c_idx']?>'/></td>
 
 
