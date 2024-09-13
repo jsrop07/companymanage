@@ -127,7 +127,7 @@
           <?php
           $i=0;
           $menu_id=['/notice','/resources/employee',['/attendance','/vacation'],'/benefits',['/system/consent','/application/job','/application/tax'],'/resources/salarydata','/resources/depart','/resources/project','/master'];
-          $menu_name=['お知らせ管理','人事・考課管理','勤怠管理','交通費・その他経費管理','各種申請管理','給与データ管理','所属管理','プロジェクト情報管理','マスタ管理'];
+          $menu_name=['お知らせ管理','人事・考課管理','勤怠管理','交通費・その他経費管理','各種申請管理','給与データ管理','ポイント管理','所属管理','プロジェクト情報管理','マスタ管理'];
 
           foreach($menu_id as $k => $v):?>
             <li class="nav-item<?php 
@@ -214,6 +214,17 @@
 					$main_uri[] = $smain_uri;
 					$main_title[] = "各種申請管理";
 				}
+				if($perm->point=='y'){
+					$smain_uri = [];
+					$smain_uri[]="/resources/point";
+					$smain_uri[]="/resources/pointchange";
+					$smain_uri[]="/resources/point/remainlist";
+					$smain_uri[]="/resources/pointuse";
+					$smain_uri[]="/resources/point/history";
+					$main_uri[] = $smain_uri;
+					$main_title[] = "ポイント管理";
+				}
+
 				if($perm->resources=='y'){
 					$main_uri[]="/resources/depart";
 					$main_title[] = "所属管理";
@@ -349,33 +360,50 @@
 						];
 					$sub_title[] = ["承認管理", "定期券承認管理", "在職証明書発行管理", "源泉徴収票発行管理"];
 				}
+				if($perm->point=='y'){
+					$sub_uri[] = [
+							[
+								"/resources/point"
+							], 
+							[
+								"/resources/pointchange"
+							], 
+							[
+								"/resources/point/remainlist"
+							], 
+							[
+								"/resources/pointuse"
+							]
+						];
+					$sub_title[] = ["残高履歴"];
+				}
 				if($perm->resources=='y'){
 					$sub_uri[] = [
-							["/resources/depart"]
-						];
+						["/resources/depart"]
+					];
 					$sub_title[] = ["所属管理"];
 				}
 				if($perm->project=='y'){
 					$sub_uri[] = [
-							["/resources/project"]
-						];
+						["/resources/project"]
+					];
 					$sub_title[] = ["プロジェクト情報管理"];
 				}
 				if($perm->salarydata=='y'){
 					$sub_uri[] = [
-							["/resources/salarydata"]
-						];
+						["/resources/salarydata"]
+					];
 					$sub_title[] = ["給与データ管理"];
 				}
 				if($perm->master=='y'){
 					$sub_uri[] = [
-							[],["/master/position"], ["/master/skill"], ["/master/holidays"], ["/master/holidaytype"], ["/master/paymentmanager"], [],["/salarymaster/tax"],["/salarymaster/remuneration"],["/salarymaster/insurancerate"]
-						];
+						[],["/master/position"], ["/master/skill"], ["/master/holidays"], ["/master/holidaytype"], ["/master/paymentmanager"], [],["/salarymaster/tax"],["/salarymaster/remuneration"],["/salarymaster/insurancerate"]
+					];
 					$sub_title[] = [["subtitle","社員マスタ管理"],"役職管理", "スキル情報管理", "休日情報管理", "休暇情報管理", "承認者管理", ["subtitle","給与マスタ管理"], "住民税管理", "標準報酬月額管理", "保険料率管理"];
 				}
 					$sub_uri[] = [
-["/system/log"], ["/system/pushlog"]
-						];
+						["/system/log"], ["/system/pushlog"]
+					];
 
 		?>
 		

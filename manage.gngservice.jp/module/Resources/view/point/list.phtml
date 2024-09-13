@@ -1,0 +1,121 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item active"><a href='/resources/point'>ポイント管理</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+.card .card-body dt {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+
+.card .card-body dd {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+</style>
+
+
+
+
+<style type='text/css'>
+    .list{
+        overflow:hidden;
+    }
+    .list .table{
+        position:relative;
+        left:-20px;
+        right:-20px;
+        width:calc(100% + 40px);
+    }
+
+    .list .table tr th{
+        background-color:#efffff;
+    }
+</style>
+<script type='text/javascript'>
+    function fixMonth(year,month){
+        if(confirm("納付を確定しますか？")){
+            location.href='/resources/salarydatafix?year='+year+'&month='+month;
+        }
+    }
+</script>
+<form method='post' action='' id='actform'>
+
+
+
+<div class='list' style='margin-top:40px;'>
+    <table class=' table table-bordered ' style='margin-bottom:0;'>
+        <tr class='thead'>
+            <th class='text-center' style=''>No</th>
+            <th class='text-left' style=''>対象年度</th>
+            <th class='text-center' style=''>名前</th>
+            <th class='text-center' style=''>交換ポイント</th>
+            <th class='text-center' style=''>ステータス</th>
+            <th class='text-center' style=''>更新日</th>
+            <th class='text-center' style=''><input type='checkbox' onclick='checkall(this);'></th>
+        </tr>
+        <?php $aii=1; 
+        if(sizeof($this->data)>0):
+            $abci=0;
+            foreach($this->data as $l):
+                $abci++;?>
+                <tr <?php
+                ?>>
+
+                    <td class='text-center' style='width:50px;'><?php echo $abci?></td>
+                    <td class='text-center'><?php echo $l['c_year']?>年分</td>
+                    <td class='text-left'><a href='/resources/point/history?employee_idx=<?php echo $l['employee_idx']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
+                    <td class='text-right'><?php echo number_format($l['point'])?></td>
+                    <td class='text-right'><?php echo ($l['status'])?></td>
+                    <td class='text-center'><?php if($l['consented_date']!=''){ echo date("Y.m.d",strtotime($l['consented_date'])); }?></td>
+                    <td class='text-center'><input type='checkbox' name='consent[]' value='<?php echo $l['c_idx']?>'/></td>
+
+
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;text-weight:bold;'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+</div>
+</form>
+<script type='text/javascript'>
+    function checkall(ids){
+        var checks = document.getElementsByName("salary[]");
+        if(ids.checked==true){
+            for(var i=0;i<checks.length;i++){
+                checks[i].checked=true;
+            }
+        }else{
+            for(var i=0;i<checks.length;i++){
+                checks[i].checked=false;
+            }
+        }
+    }
+    function downloaddata(){
+        var checks = document.getElementsByName("salary[]");
+        checkeduser = false;
+        for(var i=0;i<checks.length;i++){
+            if(checks[i].checked==true){
+                checkeduser=true;
+            }
+        }
+        if(checkeduser == false){
+            alert("給与データをダウンロードする社員をチェックしてください。");
+            return false;
+        }
+        document.getElementById("actform").submit();
+
+    }
+</script>
+<p class='text-right' style='margin-top:15px;'>
+        <a href='#none' onclick='alert("準備中です");return false;' class='disabled btn btn-success'>承認</a>
+    </p> 
+<!-- ここまで -->

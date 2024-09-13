@@ -30,6 +30,158 @@ class ResourcesTable {
         $this->config=$config;
     }
  
+    public function setPointInfo($p){
+        $point = $this->zenkakutohankaku($p['point_amount']);
+        $idx = $p['idx'];
+        $ptype = $p['point_type'];
+        $pcomment = $p['point_comment'];
+        $ptitle = $p['point_title_insert'];
+        $data = [];
+        $data['employee_idx']=$idx;
+        $data['point_title']=$pcomment;
+        if($ptitle!=''){
+            $data['point_title'].="（".$ptitle."）";
+        }
+        $data['point_type']=$ptype;
+        $data['point_amount']=intval($point);
+        $data['wdate']=date("Y-m-d H:i:s");
+
+        $qry = $this->sql->insert("employee_point_history")->values($data);
+        $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+        $eps = [];
+        if($ptype=='save'){
+            $eps["point_total"]=new Expression("point_total+".$point);
+            $eps["point_remain"]=new Expression("point_remain+".$point);
+            $eps["point_use"]=0;
+        }else{
+            $eps["point_total"]=new Expression("point_total-".$point);
+            $eps["point_remain"]=new Expression("point_remain-".$point);
+            $eps["point_use"]=new Expression("point_use+".$point);
+        }
+
+        $qry = $this->sql->update("employee_point")->set($eps)->where(array("employee_idx"=>$idx));
+        $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+        return true;
+    }
+    public function zenkakutohankaku($str){
+        $val =  str_replace("１","1",
+                str_replace("２","2",
+                str_replace("３","3",
+                str_replace("４","4",
+                str_replace("５","5",
+                str_replace("６","6",
+                str_replace("７","7",
+                str_replace("８","8",
+                str_replace("９","9",
+                str_replace("０","0",
+                str_replace("、","",
+                str_replace(",","",
+            $str
+        ))))))))))));
+
+        return $val;
+    }
+
+
+    public function getPointRemainList($p){
+        $qry = $this->sql->select("employee_point");
+        $qry->order("point_remain desc");
+        $qry->join("employee_info_1","employee_info_1.employee_idx=employee_point.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rr = [];
+        foreach($res as $r){
+            $rr[] = $r;
+        }
+        return $rr;        
+    }
+
+
+    public function getPointHistory($p){
+        $qry = $this->sql->select("employee_point_history");
+        $qry->where(array("employee_idx"=>$p['employee_idx']));
+        if($p['search_type']!=''){
+            switch($p['search_type']){
+                case "kintai": $st = "勤怠入力"; break;
+                case "report": $st = "レポート提出"; break;
+                case "sonota": $st = "ポイント"; break;
+            }
+            $qry->where(array("point_title like '%".$st."%'"));
+        }
+        if($p['search_kubun']!=''){
+            switch($p['search_kubun']){
+                case "save": $st = "save"; break;
+                case "use": $st = "use"; break;
+            }
+            $qry->where(array("point_type = '".$st."'"));
+        }
+        $qry->order("wdate desc");
+        $paginatorAdapter = new DbSelect($qry,$this->adapter);
+        $return = new Paginator($paginatorAdapter);
+        return $return;
+    }
+
+    public function getPointHistorySummary($p){
+        $qry = $this->sql->select("employee_point_history");
+        $qry->columns(array("total_point"=>new Expression("sum(point_amount)")));
+        $qry->where(array("employee_idx"=>$p['employee_idx']));
+        $qry->where("point_title like '%勤怠入力%'");
+        $r1 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+        $qry = $this->sql->select("employee_point_history");
+        $qry->columns(array("total_point"=>new Expression("sum(point_amount)")));
+        $qry->where(array("employee_idx"=>$p['employee_idx']));
+        $qry->where("point_title like '%レポート提出%'");
+        $r2 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $qry = $this->sql->select("employee_point_history");
+        $qry->columns(array("total_point"=>new Expression("sum(point_amount)")));
+        $qry->where(array("employee_idx"=>$p['employee_idx']));
+        $qry->where("point_title like '%ポイント%'");
+        $r3 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $return['kintai']=$r1['total_point'];
+        $return['report']=$r2['total_point'];
+        $return['sonota']=$r3['total_point'];
+
+        $qry = $this->sql->select("employee_point_history");
+        $qry->columns(array("total_point"=>new Expression("sum(point_amount)")));
+        $qry->where(array("employee_idx"=>$p['employee_idx']));
+        $qry->where("point_title like '%教育参加%'");
+        $r6 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $return['workshop']=$r6['total_point'];
+
+        $qry = $this->sql->select("employee_point_history");
+        $qry->columns(array("total_point"=>new Expression("sum(point_amount)")));
+        $qry->where(array("employee_idx"=>$p['employee_idx']));
+        $qry->where("point_title like '%有給消化%'");
+        $r7 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $return['paidholiday']=$r7['total_point'];
+
+        $qry = $this->sql->select("employee_point_history");
+        $qry->columns(array("total_point"=>new Expression("sum(point_amount)")));
+        $qry->where(array("employee_idx"=>$p['employee_idx']));
+        $qry->where("point_title like '%考課点数%'");
+        $r8 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $return['koka']=$r8['total_point'];
+
+
+        $qry = $this->sql->select("employee_point_history");
+        $qry->columns(array("total_point"=>new Expression("sum(point_amount)")));
+        $qry->where(array("employee_idx"=>$p['employee_idx']));
+        $qry->where("point_type = 'save'");
+        $r4 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $qry = $this->sql->select("employee_point_history");
+        $qry->columns(array("total_point"=>new Expression("sum(point_amount)")));
+        $qry->where(array("employee_idx"=>$p['employee_idx']));
+        $qry->where("point_type = 'use'");
+        $r5 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $return['save']=$r4['total_point'];
+        $return['use']=$r5['total_point'];
+
+        return $return;
+    }
+
+
 
     public function getTransportInfo($q){
         $qry=$this->sql->select("commute_expense")->where(array(

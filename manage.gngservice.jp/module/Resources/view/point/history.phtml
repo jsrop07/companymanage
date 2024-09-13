@@ -1,0 +1,162 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item active"><a href='/resources/point'>ポイント管理</a></li>
+    <li class="breadcrumb-item active"><a href='/resources/point/remainlist'>残高履歴</a></li>
+    <li class="breadcrumb-item active"><?php echo $this->employee_info['data1']['employee_name_kanji_1']?> <?php echo $this->employee_info['data1']['employee_name_kanji_2']?></li>
+    <li class="breadcrumb-item active"><a href='/resources/point/history?employee_idx=<?php echo $this->employee_info['data1']['employee_idx']?>'>詳細</a></li>
+
+  </ol>
+</nav>
+<style type='text/css'>
+.card .card-body dt {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+
+.card .card-body dd {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+</style>
+
+
+
+
+<style type='text/css'>
+    .list{
+        overflow:hidden;
+    }
+    .list .table{
+        position:relative;
+        left:-20px;
+        right:-20px;
+        width:calc(100% + 40px);
+    }
+
+    .list .table tr th{
+        background-color:#efffff;
+    }
+</style>
+<form method='post' action='' id='actform'>
+<script type='text/javascript'>
+    function cng_type(val){
+        location.href='/resources/point/history?employee_idx=<?php echo $this->employee_info['data1']['employee_idx']?>&search_kubun=<?php echo $this->q['search_kubun']?>&search_type='+val;
+    }
+    function cng_kubun(val){
+        location.href='/resources/point/history?employee_idx=<?php echo $this->employee_info['data1']['employee_idx']?>&search_kubun='+val+'&search_type=<?php echo $this->q['search_type']?>';
+    }
+</script>
+<div style='float:left;width:200px;'>
+    <?php echo $this->employee_info['depart_name']?>
+    <br/>
+    <?php echo $this->employee_info['position_name']?>
+    <span style='font-size:1.5em;'><?php echo $this->employee_info['data1']['employee_name_kanji_1']?> <?php echo $this->employee_info['data1']['employee_name_kanji_2']?></span>
+</div>
+<div style='float:right;'>
+    区分：<select id='search_kubun' class='form-control' style='display:inline-block;width:auto;' onchange='cng_kubun(this.value);return false;'>
+        <option value=''>なし</option>
+        <option value='save'>獲得(<?php echo number_format($this->datasum['save'])?>)</option>
+        <option value='use'>控除(<?php echo number_format($this->datasum['use'])?>)</option>
+    </select>
+    種類：<select id='search_type' class='form-control' style='display:inline-block;width:auto;' onchange='cng_type(this.value);return false;'>
+        <option value=''>すべて　　(<?php echo number_format($this->datasum['kintai']+$this->datasum['report']+$this->datasum['sonota'])?>)</option>
+        <option value='kintai'>勤怠　　　(<?php echo number_format($this->datasum['kintai'])?>)</option>
+        <option value='report'>レポート　(<?php echo number_format($this->datasum['report'])?>)</option>
+        <option value='workshop'>教育参加　(<?php echo number_format($this->datasum['workshop'])?>)</option>
+        <option value='paidholiday'>有給消化　(<?php echo number_format($this->datasum['paidholiday'])?>)</option>
+        <option value='koka'>考課点数　(<?php echo number_format($this->datasum['koka'])?>)</option>
+        <option value='sonota'>その他　　(<?php echo number_format($this->datasum['sonota'])?>)</option>
+    </select>
+</div>
+<p class='clearfix'></p>
+<script type='text/javascript'>
+    $('#search_type').val("<?php echo $this->q['search_type']?>");
+    $('#search_kubun').val("<?php echo $this->q['search_kubun']?>");
+</script>
+<div class='list' style='margin-top:10px;'>
+    <table class=' table table-bordered ' style='margin-bottom:0;'>
+        <tr class='thead'>
+            <th class='text-center' style=''>No</th>
+            <th class='text-center' style=''>獲得・控除日</th>
+            <th class='text-center' style=''>区分</th>
+            <th class='text-center' style=''>内容</th>
+            <th class='text-center' style=''>ポイント</th>
+        </tr>
+        <?php $aii=1; 
+        if(sizeof($this->data)>0):
+            $abci=0;
+            foreach($this->data as $l):
+                $abci++;?>
+                <tr <?php
+                ?>>
+
+                    <td class='text-center' style='width:50px;'><?php echo $abci?></td>
+                    <td class='text-center'><?php echo date("Y.m.d",strtotime($l['wdate']))?></td>
+                    <td class='text-center'><?php switch($l['point_type']){
+                        case "save": echo "<span style='color:green;'>獲得</span>"; break;
+                        case "use": echo "<span style='color:red;'>控除</span>"; break;
+                    }?></td>
+                    <td class='text-left'><?php echo ($l['point_title'])?></td>
+                    <td class='text-right'><?php echo number_format($l['point_amount'])?></td>
+
+
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;text-weight:bold;'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+</div>
+
+</form>
+
+<script type='text/javascript'>
+    function checkall(ids){
+        var checks = document.getElementsByName("salary[]");
+        if(ids.checked==true){
+            for(var i=0;i<checks.length;i++){
+                checks[i].checked=true;
+            }
+        }else{
+            for(var i=0;i<checks.length;i++){
+                checks[i].checked=false;
+            }
+        }
+    }
+    function downloaddata(){
+        var checks = document.getElementsByName("salary[]");
+        checkeduser = false;
+        for(var i=0;i<checks.length;i++){
+            if(checks[i].checked==true){
+                checkeduser=true;
+            }
+        }
+        if(checkeduser == false){
+            alert("給与データをダウンロードする社員をチェックしてください。");
+            return false;
+        }
+        document.getElementById("actform").submit();
+
+    }
+</script>
+<p class='text-right' style='margin-top:15px;'>
+    <a href='/resources/point/write?employee_idx=<?php echo $this->employee_info['data1']['employee_idx']?>' class='btn btn-success'>新規登録</a>
+</p> 
+<div style='float:left;position:relative;margin-top:-50px;margin-left:-5px;'>
+    <?php
+    echo $this->paginationControl(
+        $this->data,
+        'sliding',
+        array('layout/pagination', 'Notice'),
+        array('url' => "/resources/point/history?employee_idx=".$this->q['employee_idx']."&search_type=".$this->q['search_type']."&search_kubun=".$this->q['search_kubun'])
+    );
+    ?>
+</div>
+
+<!-- ここまで -->

@@ -1,0 +1,197 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item active"><a href='/resources/point'>ポイント管理</a></li>
+    <li class="breadcrumb-item active"><a href='/resources/point/remainlist'>残高履歴</a></li>
+    <li class="breadcrumb-item active"><?php echo $this->employee_info['data1']['employee_name_kanji_1']?> <?php echo $this->employee_info['data1']['employee_name_kanji_2']?></li>
+    <li class="breadcrumb-item active"><a href='/resources/point/write?employee_idx=<?php echo $this->employee_info['data1']['employee_idx']?>&idx=<?php echo $this->data['idx']?>'>登録</a></li>
+
+  </ol>
+</nav>
+<style type="text/css">
+    dl.emegra {
+        padding: 16px;
+        grid-template-columns: 120px 1fr;
+        line-height: 38px;
+    }
+</style>
+<style type='text/css'>
+    .cardbox{
+        text-align:left;
+        border-radius:5px;
+        background-color:#eeffff;
+        padding:3px;
+        border:1px solid #aaaaaa;
+        margin-left:5px;
+        margin-right:5px;
+        margin-bottom:0;
+
+    }
+    .cardred{
+        background-color:#eeeeff;
+        margin-left:0;
+    }
+    .cardboxsize2{
+        margin-left:5px;
+        display:inline-block;
+        width:95px;
+        text-align: right;
+    }
+    .cardboxsize3{
+        margin-left:5px;
+        display:inline-block;
+        width:calc(100% - 38px);
+        text-align: right;
+    }
+
+    .cardboxcasesizebig{
+        width:306px;
+    }
+    .cardboxcasesizemiddle{
+        width:140px;
+    }
+    .cardboxcasesizesmall{
+        width:140px;
+    }
+</style>
+
+
+
+
+<h1><img src="/img/ic_menu09_round_bl.svg">「<?php echo $this->employee_info['data1']['employee_name_kanji_1']?> <?php echo $this->employee_info['data1']['employee_name_kanji_2']?>」　ポイント登録</h1>
+<form method='post' action='' id='actform' onsubmit='chk_form(this);return false;'>
+<input type='hidden' name='idx' value='<?php echo $this->employee_info['data1']['employee_idx']?>'/>
+<script type='text/javascript'>
+</script>
+<div class='list' style='margin-top:10px;'>
+
+        <dl class="emegra">
+            <dt>区分</dt>
+            <dd>
+                <select name='point_type' class='form-control' style='width:auto;min-width:auto;'>
+                    <option value='save'>獲得</option>
+                    <option value='use'>控除</option>
+                </select>
+            </dd>
+            <dt>分類</dt>
+            <dd>
+                <select name='point_comment' id='point_comment' onchange='cng_title();' class='form-control' style='width:auto;min-width:auto;'>
+                    <option value='勤怠入力（出勤）'>勤怠入力（出勤）</option>
+                    <option value='勤怠入力（退勤）'>勤怠入力（退勤）</option>
+                    <option value='レポート提出'>レポート提出</option>
+                    <option value='教育参加'>教育参加</option>
+                    <option value='有給消化'>有給消化</option>
+                    <option value='考課点数'>考課点数</option>
+                    <option value='その他'>その他</option>
+                </select>
+            </dd>
+            <dt>ポイント</dt>
+            <dd>
+                <input type='text' name='point_amount' class='form-control' style='width:70px;min-width:auto;display:inline-block;text-align:right;' value='0'/>ポイント
+            </dd>
+            <dt>コメント</dt>
+            <dd>
+                <input type='text' name='point_title_insert' id='point_title_insert' class='form-control' style='' value='' onkeyup='cng_title();' onchange='cng_title();' />
+            </dd>
+            <dt>プレビュー</dt>
+            <dd>
+                <span id='point_title_preview'></span>
+            </dd>
+            <script type='text/javascript'>
+                function cng_title(){
+                    val = $("#point_comment").val();
+                    pi = $('#point_title_insert').val();
+                    if(pi==''){
+                        pi = '<span style="color:#aaaaaa;">コメントが入ります</span>';
+                    }
+                    switch(val){
+                        case "勤怠入力（出勤）": 
+                            v = "勤怠入力（出勤）"; 
+                            document.getElementById("point_title_insert").setAttribute("readonly",true);
+                            break;
+                        case "勤怠入力（退勤）": 
+                            v = "勤怠入力（退勤）"; 
+                            document.getElementById("point_title_insert").setAttribute("readonly",true);
+                            break;
+                        case "レポート提出": 
+                            v = "レポート提出"+pi+"提出分"; 
+                            document.getElementById("point_title_insert").removeAttribute("readonly");
+                            break;
+                        case "教育参加": 
+                            v = "教育参加（"+pi+"）"; 
+                            document.getElementById("point_title_insert").removeAttribute("readonly");
+                            break;
+                        case "有給消化": 
+                            v = "有給消化（"+pi+"）"; 
+                            document.getElementById("point_title_insert").removeAttribute("readonly");
+                            break;
+                        case "考課点数": 
+                            v = "考課点数（"+pi+"）"; 
+                            document.getElementById("point_title_insert").removeAttribute("readonly");
+                            break;
+                        case "その他": 
+                            v = "その他（"+pi+"）"; 
+                            document.getElementById("point_title_insert").removeAttribute("readonly");
+                            break;
+                    }
+                    $('#point_title_preview').html(v);
+                }
+                function chk_form(f){
+                    if(f.point_comment.value!='勤怠入力（出勤）' && f.point_comment.value!='勤怠入力（退勤）'){
+                        if(f.point_title_insert.value==''){
+                            alert("コメントを入力してください。");
+                            f.point_title_insert.focus();
+                            return false;
+                        }
+                    }
+                    if(f.point_amount.value<=0){
+                        alert("ポイントを入力してください。");
+                        f.point_amount.focus();  
+                        return false;
+                    }
+                    f.submit();
+                }
+                cng_title();
+            </script>
+        </dl>
+    </div>
+
+    <div class='text-center' style='margin-top:10px;'>
+        <button class='btn btn-danger'>登録</button>
+        <button class='btn btn-secondary'>戻る</button>
+    </div>
+</div>
+
+</form>
+
+<script type='text/javascript'>
+    function checkall(ids){
+        var checks = document.getElementsByName("salary[]");
+        if(ids.checked==true){
+            for(var i=0;i<checks.length;i++){
+                checks[i].checked=true;
+            }
+        }else{
+            for(var i=0;i<checks.length;i++){
+                checks[i].checked=false;
+            }
+        }
+    }
+    function downloaddata(){
+        var checks = document.getElementsByName("salary[]");
+        checkeduser = false;
+        for(var i=0;i<checks.length;i++){
+            if(checks[i].checked==true){
+                checkeduser=true;
+            }
+        }
+        if(checkeduser == false){
+            alert("給与データをダウンロードする社員をチェックしてください。");
+            return false;
+        }
+        document.getElementById("actform").submit();
+
+    }
+</script>
+
+<!-- ここまで -->

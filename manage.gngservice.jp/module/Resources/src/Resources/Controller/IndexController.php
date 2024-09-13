@@ -61,6 +61,49 @@ class IndexController extends AbstractActionController
 
 
 
+	public function pointAction(){
+		$vm= new ViewModel();
+
+		$r=$this->params()->fromRoute();
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+		switch($r['subaction']){
+			case 'remainlist':
+				$vm->data = $tbl->getPointRemainList($p);
+		        $vm->settemplate('point/remainlist.phtml');
+				break;
+			case 'history':
+		        $vm->employee_idx->$q['employee_idx'];
+				$vm->data = $tbl->getPointHistory($q);
+				$vm->datasum = $tbl->getPointHistorySummary($q);
+				$vm->employee_info = $tbl->getEmployeeInfo($q['employee_idx']);
+				$vm->q = $q;
+		        $vm->data->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+		        $vm->data->setItemCountPerPage(30);
+		        $vm->settemplate('point/history.phtml');
+				break;
+			case 'write':
+		        $vm->employee_idx->$q['employee_idx'];
+				$vm->employee_info = $tbl->getEmployeeInfo($q['employee_idx']);
+				if($p['point_type']){
+					$tbl->setPointInfo($p);
+		            header('Content-Type: text/html; charset=utf-8');
+		            echo "<script type='text/javascript'>alert('追加しました。');location.href='/resources/point/history?employee_idx=".$vm->employee_info['data1']['employee_idx']."';</script>";
+		            exit;
+				}
+				$vm->q = $q;
+		        $vm->settemplate('point/write.phtml');
+				break;
+			default:
+				$vm->data = $tbl->getPointRemainList($p);
+		        $vm->settemplate('point/remainlist.phtml');
+				break;
+		}
+		return $vm;
+
+	}
+
 
 
     public function salarydataAction(){
