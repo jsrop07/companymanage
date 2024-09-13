@@ -67,7 +67,7 @@
                     <td class='text-center' style='width:50px;'><?php echo $abci?></td>
                     <td class='text-left'><a href='/resources/point/history?employee_idx=<?php echo $l['employee_idx']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
                     <td class='text-right'><?php echo number_format($l['point_remain'])?></td>
-                    <td class='text-center'><?php if($l['consented_date']!=''){ echo date("Y.m.d",strtotime($l['consented_date'])); }?></td>
+                    <td class='text-center'><?php if($l['updatedate']!=''){ echo date("Y.m.d",strtotime($l['updatedate'])); }?></td>
 
 
                 </tr>
