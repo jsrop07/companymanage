@@ -59,7 +59,7 @@ class ResourcesTable {
             $eps["point_remain"]=new Expression("point_remain-".$point);
             $eps["point_use"]=new Expression("point_use+".$point);
         }
-        $eps['updatedate']=>date("Y-m-d H:i:s");
+        $eps['updatedate']=date("Y-m-d H:i:s");
 
         $qry = $this->sql->update("employee_point")->set($eps)->where(array("employee_idx"=>$idx));
         $this->sql->prepareStatementForSqlObject($qry)->execute();
