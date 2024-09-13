@@ -61,9 +61,14 @@
             $abci=0;
             foreach($this->data as $l):
                 $abci++;?>
-                <tr <?php
-                ?>>
-
+                <?php
+                if($temp_depname!=$l['depart_name']):?>
+                    <tr style='border-left:1px solid #aaaaaa;'><td colspan='4' class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;'><?php echo $l['depart_name']?></td></tr>
+                    <?php
+                    $temp_depname = $l['depart_name'];
+                endif;
+                ?>
+                <tr>
                     <td class='text-center' style='width:50px;'><?php echo $abci?></td>
                     <td class='text-left'><a href='/resources/point/history?employee_idx=<?php echo $l['employee_idx']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
                     <td class='text-right'><?php echo number_format($l['point_remain'])?></td>

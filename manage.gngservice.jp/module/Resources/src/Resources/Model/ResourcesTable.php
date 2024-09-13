@@ -87,12 +87,44 @@ class ResourcesTable {
 
 
     public function getPointRemainList($p){
-        $qry = $this->sql->select("employee_point");
-        $qry->order("point_remain desc");
-        $qry->join("employee_info_1","employee_info_1.employee_idx=employee_point.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+        $qry = $this->sql->select("employee_info_1");
+        $qry->order("depart_code asc");
+        $qry->order("position_code asc");
+        $qry->order("hire_date asc");
+        $qry->columns(array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","depart_code"=>"depart_code"));
+        $qry->join("employee_point","employee_info_1.employee_idx=employee_point.employee_idx",array("*"),"LEFT");
+
+
+        $qry->where(array(
+            "employee_info_1.work_status"=>0,
+            "employee_info_1.employee_type"=>1,
+        ));
         $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr = [];
         foreach($res as $r){
+            $qry=$this->sql->select("master_depart")->columns(array("res"=>"depart_name"))->where(array("concat(depart_first_code)='".substr($r['depart_code'],0,3)."'"))->order(new Expression("concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code) asc"));
+            $t1 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $depart_name=$t1['res'];
+
+            $qry=$this->sql->select("master_depart")->columns(array("res"=>"depart_name"))->where(array("concat(depart_first_code,depart_second_code)='".substr($r['depart_code'],0,6)."'"))->order(new Expression("concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code) asc"));
+            $t2 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($t1['res']!=$t2['res']){
+                $depart_name.=" ".$t2['res'];
+            }
+
+            $qry=$this->sql->select("master_depart")->columns(array("res"=>"depart_name"))->where(array("concat(depart_first_code,depart_second_code,depart_third_code)='".substr($r['depart_code'],0,9)."'"))->order(new Expression("concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code) asc"));
+            $t3 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($t2['res']!=$t3['res']){
+                $depart_name.=" ".$t3['res'];
+            }
+
+            $qry=$this->sql->select("master_depart")->columns(array("res"=>"depart_name"))->where(array("concat(depart_first_code,depart_second_code,depart_third_code,depart_forth_code)='".$r['depart_code']."'"));
+            $t4 = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if($t3['res']!=$t4['res']){
+                $depart_name.=" ".$t4['res'];
+            }
+            $r['depart_name'] = $depart_name;
+
             $rr[] = $r;
         }
         return $rr;        
