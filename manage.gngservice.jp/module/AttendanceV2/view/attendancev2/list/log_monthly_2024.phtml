@@ -407,18 +407,19 @@ function check_submit(f){
             return $h.":".$m;
         }
         function tocalctime($time){
-            $h = substr("000".(floor($time/60)),-3,3);
-            $m = substr("0".($time - ($h*60)),-2,2);
+            $h = substr("0".(floor($time/60)),-3,3);
+            if(strlen($h)>2 && substr($h,0,1)=="0"){
+                $h=substr($h,-2,2);
+            }
+            $m = substr("0".ceil(substr("0".($time - ($h*60)),-4,4)),-2,2);
 
             if($h=='00' && $m=='00'){
                 return "";
             }else{
-                if(substr($h,0,1)=="0"){
-                    $h = substr($h,-2,2);
-                }
                 return $h.":".$m;
             }
         }
+
          if(sizeof($this->attendancelist)>0):
 			$i=1;
 			foreach($this->attendancelist as $l):

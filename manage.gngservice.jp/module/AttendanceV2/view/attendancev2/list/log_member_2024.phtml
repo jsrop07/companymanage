@@ -71,7 +71,7 @@ function tocalctime($time){
 	if(strlen($h)>2 && substr($h,0,1)=="0"){
 		$h=substr($h,-2,2);
 	}
-	$m = substr("0".($time - ($h*60)),-2,2);
+  $m = substr("0".ceil(substr("0".($time - ($h*60)),-4,4)),-2,2);
 
 	if($h=='00' && $m=='00'){
 		return "";
@@ -79,6 +79,7 @@ function tocalctime($time){
 		return $h.":".$m;
 	}
 }
+
 ?>
 
 
