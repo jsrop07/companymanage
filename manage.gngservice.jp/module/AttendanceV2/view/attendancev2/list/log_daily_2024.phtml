@@ -57,6 +57,10 @@ $night_overtime_mins=0;
 $holidays=0;
 $is_6hours=0;
 foreach($this->attendancelist as $l){
+	/*20240920 - テストアカウントは削除*/
+	if(strstr($l['employee_name_kana_1'],"テスト") || strstr(strtoupper($l['employee_name_kana_1']),"TEST")){
+		continue;
+	}
 	/*20240820 - 自分の所属ではない場合表示しない*/
 	$perm = json_decode($_SESSION['userInfo']['permission']);
 	if($perm->edit=='n' && $perm->delete=='n' && substr($l['depart_code'],0,6)!=$_SESSION['userInfo']['depart']){
@@ -208,7 +212,7 @@ foreach($this->attendancelist as $l){
 	    	</div>
 		</div><div class='case'>
 		    <div class='inner' style='margin-right:0;' onclick='location_change("is_holidays");' id='ac_holidays'>
-	    		<p>有給</p>
+	    		<p>休み</p>
 		    	<div>
 			    	<span><?php echo $holidays?></span>名
 		    	</div>
@@ -231,6 +235,9 @@ foreach($this->attendancelist as $l){
 		var trs = document.getElementById("workstatus_listed").getElementsByTagName("tr");
 		for(var i=0; i<trs.length;i++){
 			if(trs[i].className=='thead'){
+				continue;
+			}
+			if(trs[i].className=='depart-title'){
 				continue;
 			}
 			trs[i].style.display='none';
@@ -367,6 +374,11 @@ foreach($this->attendancelist as $l){
 		<?php if(sizeof($this->attendancelist)>0):
 			$i=1;
 			foreach($this->attendancelist as $l):
+				/*20240920 - テストアカウントは削除*/
+				if(strstr($l['employee_name_kana_1'],"テスト") || strstr(strtoupper($l['employee_name_kana_1']),"TEST")){
+					continue;
+				}
+
 				/*20240820 - 自分の所属ではない場合表示しない*/
 				$perm = json_decode($_SESSION['userInfo']['permission']);
 				if($perm->edit=='n' && $perm->delete=='n' && substr($l['depart_code'],0,6)!=$_SESSION['userInfo']['depart']){
@@ -376,13 +388,13 @@ foreach($this->attendancelist as $l){
                 if($now_departs != $l['depart_name']){
                     $now_departs = $l['depart_name'];
                     if($this->sort=='depart_asc'){
-                        ?><tr style='border-left:1px solid #aaaaaa;'><td class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;' colspan='14'><?php echo $l['depart_name']?></td></tr><?php 
+                        ?><tr class='depart-title' style='border-left:1px solid #aaaaaa;'><td class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;' colspan='14'><?php echo $l['depart_name']?></td></tr><?php 
                     }
                 }
 
 				?>
 					<tr class='<?php 
-					if($l['is_late']==''){
+					if($l['is_late']=='' && $l['holidays']==''){
 						echo "is_notwork ";
 					}
 					if($l['is_late']=='y'){
