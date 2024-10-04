@@ -190,9 +190,10 @@
 		padding: 0;
 	}
 	.depart-chart {
-		width: 1600px;
+		width: 1700px;
 		margin-bottom: 20px;
 		display: flex;
+
 		flex-direction: column;
 		align-items: center;
 		color: white;
@@ -213,13 +214,13 @@
 	}
 	div.depart.bottom-space {
 		display: grid;
-		grid-template-columns: 40px 350px;
+		grid-template-columns: 30px 30px;
 	}
 
 
 	button.depart {
 		height: 50px;
-		width: 280px;
+		width: 240px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -231,7 +232,7 @@
 		background: #264557;
 	}
 	button.depart.middle {
-		width: 350px;
+		width: 300px;
 		margin: 0 20px;
 		background: #335b74;
 	}
@@ -239,6 +240,7 @@
 		height: 120px;
 		width: 280px;
 		display: grid;
+		margin-left:-130px;
 		grid-template-columns: 100px 200px;
 		background: #CEDFDF;
 		color:black;
@@ -292,7 +294,7 @@
 				<?php if(!strstr($depart[0]["depart_name"],"テスト")):?>
 					<button class="depart top"><?php echo $depart[0]["depart_name"]; ?></button>
 						<hr class="line" style="height: 12px;"/>
-						<hr class="line" style="width: <?php echo 390 * ($maxNum - 2); ?>px;"/>
+						<hr class="line" style="width: <?php echo 340 * ($maxNum - 2); ?>px;"/>
 
 						<div class="row">
 							<?php for ($i = 1; $i < $maxNum; $i++): ?>
@@ -312,7 +314,7 @@
 									<?php if (!empty($memberList[$top_idx][$seckeys[$i]])): ?>
 										<div class="depart bottom-space" id="bottom-<?php echo $top_idx . "-" . $i; ?>">
 										<div style="width: 100%; display: flex; justify-content: right;">
-											<hr class="line" style="height: <?php echo 79 + (140 * (count($memberList[$top_idx][$seckeys[$i]]) - 1)); ?>px"/>
+											<hr class="line" style="height: <?php echo 79 + (140 * (count($memberList[$top_idx][$seckeys[$i]]) - 1)); ?>px; position:relative;margin-right:140px;"/>
 										</div>
 
 
@@ -320,8 +322,8 @@
 										<div>
 											<?php foreach ($memberList[$top_idx][$seckeys[$i]] as $member): ?>
 												<div class="row" style="width: 100%; margin-top: 20px; align-items: center;">
-													<hr class="line" style="width: 30px;"/>
-													<button class="depart bottom" <?php
+													<hr class="line" style="width: 30px;position:absolute;z-index:0;margin-left:-140px;margin-top:0px;"/>
+													<button class="depart bottom" style='z-index:3;position:relative;' <?php
 										        /*20240820 - 自分の所属ではない場合表示しない*/
 										        $perm = json_decode($_SESSION['userInfo']['permission']);
 										        if($perm->edit=='y' && $perm->delete=='y' || substr($member['depart_code'],0,6)==$_SESSION['userInfo']['depart']){
@@ -330,9 +332,9 @@
 														?> target="_blank">
 														<div style="width: 100%; display: flex; justify-content: right;">
 															<?php if (is_file($_SERVER["DOCUMENT_ROOT"] . "/member_face/" . $member["employee_idx"])): ?>
-																<img src="/member_face/<?php echo $member["employee_idx"]; ?>?t=<?php echo  date("YmdHis"); ?>" style="max-width: 80px; max-height: 100px;"/>
+																<img src="/member_face/<?php echo $member["employee_idx"]; ?>?t=<?php echo  date("YmdHis"); ?>" style="max-width: 70px; max-height: 100px;"/>
 															<?php else: ?>
-																<img src="/img/user_profile.png" style="max-width: 80px; max-height: 100px;"/>
+																<img src="/img/user_profile.png" style="max-width: 70px; max-height: 100px;"/>
 															<?php endif; ?>
 														</div>	
 
@@ -390,10 +392,10 @@
 <script type="text/javascript">
 	document.addEventListener("DOMContentLoaded", () => {
 		const main = document.body.getElementsByTagName("main");
-		main[0].style.width = "1928px"
+		main[0].style.width = "100%"
 		
 		const footer = document.body.getElementsByTagName("footer");
-		footer[0].style.width = "1928px"
+		footer[0].style.width = "100%"
 	});
 </script>
 <!-- ここまで -->
