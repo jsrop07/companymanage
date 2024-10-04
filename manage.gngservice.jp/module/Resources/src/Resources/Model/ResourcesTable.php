@@ -682,7 +682,7 @@ class ResourcesTable {
     }
 
     public function getAllDepartMemberList(){
-        $qry=$this->sql->select("employee_info_1")->where("work_status!='4' and employee_info_1.record_status='0'")->order("depart_code asc")->order("position_code asc")->order("employee_name_kana_1 asc")->order("employee_name_kana_2 asc");
+        $qry=$this->sql->select("employee_info_1")->where("work_status!='4' and employee_info_1.record_status='0'")->order("depart_code asc")->order("position_code asc")->order("employee_type asc")->order("employee_name_kana_1 asc")->order("employee_name_kana_2 asc");
         $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("tel"=>new Expression("concat(tel_1,'-',tel_2,'-',tel_3)")),"LEFT");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
