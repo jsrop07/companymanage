@@ -1637,7 +1637,9 @@ delete from commute_holiday where project_no is null;
                         case "80": $ads.="休暇";break;
                         case "81": $ads.="午前半休";break;
                         case "82": $ads.="午後半休";break;
-                        case "90": $ads.="その他の休暇";break;
+                        case "99": echo "その他の休暇";break;
+                        case "100": echo "その他の休暇";break;
+                        case "101": echo "その他の休暇";break;    
                         default: $ads.="その他";break;
                     }
                     $ads.="</span>";

@@ -1512,7 +1512,7 @@ class AttendanceTable {
             $employee_idx=$this->getuserid($p['user_id']);
             $pj_no=$this->getprojectno($p['com_id'],$employee_idx);
 
-            if($p['holiday_type']==11 || $p['holiday_type']==12){
+            if($p['holiday_type']==11 || $p['holiday_type']==12 || $p['holiday_type']==100 || $p['holiday_type']==101){
                 $p['end_date']=$p['start_date'];
             }
             $uses_days=$this->calcAttandanceHolidays($p);
@@ -1559,7 +1559,7 @@ class AttendanceTable {
                         return false;
                     }
 
-                    if($p['holiday_type']==11 || $p['holiday_type']==12){
+                    if($p['holiday_type']==11 || $p['holiday_type']==12 || $p['holiday_type']==100 || $p['holiday_type']==101){
                         $p['end_date']=$p['start_date'];
                     }
                     $uses_days=$this->calcAttandanceHolidays($p);
