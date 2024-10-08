@@ -105,7 +105,7 @@ class IndexController extends AbstractActionController
 
 	}
 
-	public function salarydatalistAction(){
+	public function salarydataAction(){
 		$vm=new ViewModel();
 		$p=$this->params()->fromPost();
 		$q=$this->params()->fromQuery();
@@ -121,7 +121,7 @@ class IndexController extends AbstractActionController
 		return $vm;
 	}
 
-    public function salarydataAction(){
+    public function salarydatadetailAction(){
         $vm=new ViewModel();
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();

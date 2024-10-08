@@ -175,7 +175,7 @@
 			</div>
 		</header>
 		
-		<nav style='overflow:hidden;overflow-x:auto;'>
+		<nav class="menubar" style='overflow:hidden;overflow-x:auto;'>
 			<?php
 				$server_uri = $_SERVER["REQUEST_URI"];
 
@@ -234,7 +234,7 @@
 					$main_title[] = "プロジェクト情報管理";
 				}
 				if($perm->salarydata=='y'){
-					$main_uri[]="/resources/salarydatalist";
+					$main_uri[]="/resources/salarydata";
 					$main_title[] = "給与データ管理";
 				}
 				if($perm->master=='y'){

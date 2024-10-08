@@ -12,6 +12,9 @@
     border-bottom: 1px dotted #aaaaaa;
 }
 
+.menubar{
+  height:47.2px;
+}
 .card .card-body dd {
     padding-bottom: 10px;
     margin-bottom: 10px;
@@ -84,7 +87,7 @@
                     <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']?>'/></td>
                 </tr>
         <?php $aii++;
-         endforeach;
+        endforeach;
         else:?>
             <tr>
                 <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;text-weight:bold;'>データがありません。</td>
@@ -93,5 +96,5 @@
     </table>
 </div>
 <p class='text-right' style='margin-top:15px;'>
-  <a href='/resources/salarydata' class='btn btn-warning'>新規作成</a>
+  <a href='/resources/salarydatadetail' class='btn btn-warning'>新規作成</a>
 </p> 
