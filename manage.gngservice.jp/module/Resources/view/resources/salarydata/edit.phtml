@@ -1,3 +1,21 @@
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // grid-template-columns와 grid-template-rows를 비활성화
+        document.body.style.gridTemplateColumns = 'none';
+        document.body.style.gridTemplateRows = 'none';
+        
+        // aside 요소의 스타일을 비활성화
+        var aside = document.querySelector('aside');
+        if (aside) {
+            aside.style.borderRight = 'none';
+            aside.style.padding = '0';
+            aside.style.gridRow = 'auto';
+            aside.style.display = 'block'; // 기본값으로 변경
+        }
+    });
+</script>
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
+<script src="/js/datetimepicker.js"></script>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -51,7 +69,7 @@
         width:306px;
     }
     .cardboxcasesizemiddle{
-        width:140px;
+        width:210px;
     }
     .cardboxcasesizesmall{
         width:140px;
@@ -281,7 +299,7 @@ function tocalctime($time){
                             <p style='width:112px;'>
                             </p>
                             ＝
-                            <p class='cardbox cardboxcasesizemiddle'>
+                            <p class='cardbox cardboxcasesizesmall'>
                                 時外残業
                                 <br/>
                                 時間<input type='text' class='form-control cardboxsize2' name='salary_overworktime_mins' id='salary_overworktime_mins' value='<?php
@@ -308,7 +326,7 @@ function tocalctime($time){
                                 ?>'/>
                             </p>
                             ＋
-                            <p class='cardbox cardboxcasesizemiddle'>
+                            <p class='cardbox cardboxcasesizesmall'>
                                 60超残業
                                 <br/>
                                 時間<input type='text' class='form-control cardboxsize2' name='salary_60overtime_mins' id='salary_60overtime_mins' value='<?php
@@ -335,7 +353,7 @@ function tocalctime($time){
                                 ?>'/>
                             </p>
                             ＋
-                            <p class='cardbox cardboxcasesizemiddle'>
+                            <p class='cardbox cardboxcasesizesmall'>
                                 深夜残業
                                 <br/>
                                 時間<input type='text' class='form-control cardboxsize2' name='salary_overnight_mins' id='salary_overnight_mins' value='<?php
@@ -354,7 +372,7 @@ function tocalctime($time){
                                 ?>'/>
                             </p>
                             ＋
-                            <p class='cardbox cardboxcasesizemiddle'>
+                            <p class='cardbox cardboxcasesizesmall'>
                                 休日労働
                                 <br/>
                                 時間<input type='text' class='form-control cardboxsize2' name='salary_holidaywork_mins' id='salary_holidaywork_mins' value='<?php
@@ -373,7 +391,7 @@ function tocalctime($time){
                                 ?>'/>
                             </p>
                             ＋
-                            <p class='cardbox cardboxcasesizemiddle'>
+                            <p class='cardbox cardboxcasesizesmall'>
                                 休日深夜残業
                                 <br/>
                                 時間<input type='text' class='form-control cardboxsize2' name='salary_holidaynightwork_mins' id='salary_holidaynightwork_mins' value='<?php
@@ -557,26 +575,159 @@ function tocalctime($time){
             </dd>
             <dt>内訳</dt>
             <dd>
-                <div style='border:1px solid #aaaaaa;border-radius:5px;padding:10px;display:block;position:relative;padding-bottom:0;'>
+                <div style='border:1px solid #aaaaaa;border-radius:5px;padding:10px;display:flex;position:relative;padding-bottom:0;'>
                     <dl>
-
-                        <dt>住民税</dt>
+                        <div style='display:flex;gap:30px;margin-left:16px;'>
+                          <dt>固定給変動</dt>
+                          <dd><input type='text' class='form-control' name='pay_date' id='pay_date' style="width:150px" value='<?php echo $this->d['pay_date']?>' /></dd>
+                        </div>
+                        <div style='display:flex;'>
+                          <div style="display:inline;">
+                            <dd>
+                              <p class='cardbox cardboxcasesizemiddle' style="background:#eeeeff">
+                              標準報酬月額
+                                <br/>
+                                <input type='text' class='form-control cardboxsize2 ' name='salary_deduction_amount_1' id='salary_deduction_amount_1'>（健保）
+                                <br>
+                                <input type='text' style='text-align:left;' class='form-control cardboxsize2' name='salary_deduction_comment_1'>（厚年）
+                              </p>
+                            </dd>
+                          </div>
+                        </div>
+                        <dt>社会保険料</dt>
                         <dd style='align-items: center;display:flex;position:relative;'>
-                            <p class='cardbox cardred' style=''>
-                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_tax_amount' id='salary_tax_amount' value='<?php
-                                    if($this->data['salary_tax_amount']!=''){
-                                        echo $this->data['salary_tax_amount'];
+                        <p class='cardbox cardred' style='position:absolute;top:0;'>
+                          合計
+                          <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_deduction_amount' id='salary_total_deduction_amount' value='<?php
+                            if($this->data['salary_total_deduction_amount']!=''){
+                                echo $this->data['salary_total_deduction_amount'];
+                            }else{
+                                echo "0";
+                            }
+                          ?>'/>
+                          </p>
+                          <p style='width:112px;'>
+                          </p>
+                          ＝
+                          <p class='cardbox cardboxcasesizemiddle'>
+                            健康保険
+                              <br/>
+                              <input type='text' class='form-control cardboxsize2 ' name='salary_deduction_amount_1' id='salary_deduction_amount_1'>（介護）
+                              <br>
+                              <input type='text' style='text-align:left;' class='form-control cardboxsize2' name='salary_deduction_comment_1'>（一般）
+                              
+                          </p>
+                          ＋
+                          <p class='cardbox cardboxcasesizesmall'>
+                            厚生年金
+                              <br/>
+                              金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_2' id='salary_deduction_amount_2' value='<?php
+                                  if($this->data['salary_deduction_amount_2']!=''){
+                                      echo $this->data['salary_deduction_amount_2'];
+                                  }else{
+                                      echo "0";
+                                  }
+                              ?>'/><br/>
+                             
+                          </p>
+                          ＋
+                          <p class='cardbox cardboxcasesizesmall'>
+                            雇用保険
+                              <br/>
+                              金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_3' id='salary_deduction_amount_3' value='<?php
+                                  if($this->data['salary_deduction_amount_3']!=''){
+                                      echo $this->data['salary_deduction_amount_3'];
+                                  }else{
+                                      echo "0";
+                                  }
+                              ?>'/>
+                          </p>
+                          <p class='cardbox cardboxcasesizesmall' style="margin-left:50px;">
+                          雇用保険（合計）
+                              <br/>
+                              金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_3' id='salary_deduction_amount_3' value='<?php
+                                  if($this->data['salary_deduction_amount_3']!=''){
+                                      echo $this->data['salary_deduction_amount_3'];
+                                  }else{
+                                      echo "0";
+                                  }
+                              ?>' readonly/>
+                          </p>
+                        </dd>
+                        <div style="display:flex; gap:20px">
+                          <div>
+                            <dd style='align-items: center;display:flex;position:relative;'>
+                            <p class='cardbox cardred ' style=''>
+                            課税対象額<br/>
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_expense_amount' id='salary_expense_amount' value='<?php
+                                    if($this->data['salary_expense_amount']!=''){
+                                        echo $this->data['salary_expense_amount'];
                                     }else{
-                                        $taxdb = $this->setdata['taxinfo']['month_'.intval($this->month)];
-                                        if($taxdb>0){
-                                            echo $taxdb;
-                                        }else{
-                                            echo "0";
+                                        echo $total_price;
+                                        echo "' title='";
+                                        foreach($cats as $r){
+                                            echo "「".$r['usedate']." ".$r['type']."」".$r['price']."\n";
                                         }
+                                        echo "";
                                     }
                                 ?>'/>
                             </p>
+                            </dd>
+                          </div>
+                          <div>
+                            <dd style='align-items: center;display:flex;position:relative;'>
+                            <p class='cardbox cardred' style=''>
+                            扶養親族等の数<br/>
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_expense_amount' id='salary_expense_amount' value='<?php
+                                    if($this->data['salary_expense_amount']!=''){
+                                        echo $this->data['salary_expense_amount'];
+                                    }else{
+                                        echo $total_price;
+                                        echo "' title='";
+                                        foreach($cats as $r){
+                                            echo "「".$r['usedate']." ".$r['type']."」".$r['price']."\n";
+                                        }
+                                        echo "";
+                                    }
+                                ?>'/>
+                            </p>
+                            </dd>
+                          </div>
+                        </div>
+                        <dd style='align-items: center;display:flex;position:relative;'>
+                        <p class='cardbox cardred' style=''>
+                          所得税<br/>
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_expense_amount' id='salary_expense_amount' value='<?php
+                                    if($this->data['salary_expense_amount']!=''){
+                                        echo $this->data['salary_expense_amount'];
+                                    }else{
+                                        echo $total_price;
+                                        echo "' title='";
+                                        foreach($cats as $r){
+                                            echo "「".$r['usedate']." ".$r['type']."」".$r['price']."\n";
+                                        }
+                                        echo "";
+                                    }
+                                ?>'/>
+                            </p></dd>
+                        <dd style='align-items: center;display:flex;position:relative;'>
+                          <p class='cardbox cardred' style=''>
+                          住民税<br/>
+                            <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_tax_amount' id='salary_tax_amount' value='<?php
+                              if($this->data['salary_tax_amount']!=''){
+                                echo $this->data['salary_tax_amount'];
+                              }else{
+                                $taxdb = $this->setdata['taxinfo']['month_'.intval($this->month)];
+                                if($taxdb>0){
+                                    echo $taxdb;
+                                }else{
+                                    echo "0";
+                                }
+                              }
+                            ?>'/>
+                          </p>
                         </dd>
+                        
                         <dt>その他の控除額</dt>
                         <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred' style='position:absolute;top:0;'>
@@ -653,7 +804,6 @@ function tocalctime($time){
                     </dl>
                 </div>
             </dd>
-
 <script type='text/javascript'>
 
     function calc_default_salary(){
@@ -977,3 +1127,93 @@ function tocalctime($time){
 
 </script>
 <!-- ここまで -->
+ 
+
+<script>
+  $(function(){
+    $('#payment_date').datetimepicker({
+        format:'Y-m-d H:i:s',
+        step:10,
+
+        value:'<?php echo ($this->d['payment_date']=='')?date("Y-m-d H:",time()).(ceil(date("i",time())/10)*10).":00":$this->d['payment_date'];?>',
+        onShow:function( ct ){
+            this.setOptions({
+                minDate:'<?php echo date("Y-m-d H:i:00")?>',
+            }),
+            setTimeout(function() {
+                $('.xdsoft_datetimepicker').css({
+//                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
+//                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
+                });
+//                $('.xdsoft_calendar').css({'display':'none'});
+                $('.xdsoft_datetimepicker').css({
+                    'visibility' : 'visible'
+                });
+            }, 100);
+        },
+        onClose: function () {
+            $('.xdsoft_datetimepicker').css({
+                'visibility' : 'hidden'
+            });
+        },
+        timepicker:true
+    });
+    $('#pay_date').datetimepicker({
+        format:'Y-m-d H:i:s',
+        step:10,
+
+        value:'<?php echo ($this->d['pay_date']=='')?date("Y-m-d H:",time()+60*60*24*365).(ceil(date("i",time()+60*60*24*365)/10)*10).":00":$this->d['pay_date'];?>',
+        onShow:function( ct ){
+            this.setOptions({
+                minDate:$('#payment_date').val()?$('#payment_date').val():false,
+            }),
+            setTimeout(function() {
+                $('.xdsoft_datetimepicker').css({
+//                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
+//                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
+                });
+//                $('.xdsoft_calendar').css({'display':'none'});
+                $('.xdsoft_datetimepicker').css({
+                    'visibility' : 'visible'
+                });
+            }, 100);
+        },
+        onClose: function () {
+            $('.xdsoft_datetimepicker').css({
+                'visibility' : 'hidden'
+            });
+        },
+        timepicker:true
+    });
+    $('#limit_date').datetimepicker({
+        format:'Y-m-d H:i:00',
+        step:10,
+
+        value:'',
+        onShow:function( ct ){
+            this.setOptions({
+            }),
+            setTimeout(function() {
+                $('.xdsoft_datetimepicker').css({
+//                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
+//                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
+                });
+//                $('.xdsoft_calendar').css({'display':'none'});
+                $('.xdsoft_datetimepicker').css({
+                    'visibility' : 'visible'
+                });
+            }, 100);
+        },
+        onClose: function () {
+            $('.xdsoft_datetimepicker').css({
+                'visibility' : 'hidden'
+            });
+        },
+        timepicker:true
+    });
+    $.datetimepicker.setLocale('ja');
+
+
+});
+
+</script>

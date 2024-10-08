@@ -1,3 +1,19 @@
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // grid-template-columns와 grid-template-rows를 비활성화
+        document.body.style.gridTemplateColumns = 'none';
+        document.body.style.gridTemplateRows = 'none';
+        
+        // aside 요소의 스타일을 비활성화
+        var aside = document.querySelector('aside');
+        if (aside) {
+            aside.style.borderRight = 'none';
+            aside.style.padding = '0';
+            aside.style.gridRow = 'auto';
+            aside.style.display = 'block'; // 기본값으로 변경
+        }
+    });
+</script>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -31,19 +47,20 @@
 		line-height: 38px;
 	}
   .salarydata-top{
+    justify-content:space-around;
     display:flex;
     gap:50px;
   }
   .total-salarydata-object{
     font-size:15px;
-    width: 100px;
+    width: 180px;
     display: flex;
     justify-content: space-between;
     border-bottom: 1px solid black;
   }
    .total-amount-paid, .total-premium, .withholding-amount{
     font-size:15px;
-    width: 200px;
+    width: 250px;
     display: flex;
     justify-content: space-between;
     border-bottom: 1px solid black;
@@ -72,14 +89,12 @@
       <a href='#none' class='btn btn-success'>給与詳細作成</a>
     </div>
     <div style="border:1px solid #aaaaaa;border-radius:5px;padding:10px;display:block;position:relative;padding-bottom:0;">
-      <div style='position:relative;height:34px;overflow:hidden;margin-top:20px;margin-left:25px;'>  
+      <div style='position:relative;height:34px;overflow:hidden;margin-top:20px;'>  
         <div class="salarydata-top" >
-          <div class="salarydata-top">
             <h6 class="total-salarydata-object" ><p style="margin:0">■ 対象</p><p style="margin:0">名</h6> 
             <h6 class="total-amount-paid" ><p style="margin:0">■ 支給総額</p><p style="margin:0;"></a>円</p></h6> 
             <h6 class="total-premium" ><p style="margin:0">■ 保険料合計 </p><p style="margin:0">円</h6> 
             <h6 class="withholding-amount"><p style="margin:0">■ 源泉徴収額</p><p style="margin:0"></a>円</p></h6> 
-          </div>
         </div>
       </div>
 
@@ -143,18 +158,18 @@
                     $abci++;?>
                     <tr <?php
                     ?>>
-                      <td class='text-center' style='width:50px;'><?php echo $abci?></td>
-                      <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']?>'/></td>
-                      <td class='text-left'><a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['year']?>&month=<?php echo $l['month']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
-                      <td class='text-center'><?php echo $l['grade_id']?><?php echo $l['class_id']?>-<?php echo $l['rank_id']?></td>
-                      <td class='text-right'><?php echo number_format($l['total_salary_amount'])?></td>
-                      <td class='text-right'><?php echo number_format($l['salary_total_default_amount'])?></td>
-                      <td class='text-right'><?php echo number_format($l['salary_total_overtime_amount'])?></td>
-                      <td class='text-right'><?php echo number_format($l['salary_expense_amount'])?></td>
-                      <td class='text-right'><?php echo number_format($l['salary_total_other_benefit_amount'])?></td>
-                      <td class='text-right'><?php echo number_format($l['salary_tax_amount'])?></td>
-                      <td class='text-right'><?php echo number_format($l['salary_total_deduction_amount'])?></td>
-                      <td class='text-center'><?php if($l['consented_date']!=''){ echo date("Y.m.d",strtotime($l['consented_date'])); }?></td>
+                    <td class='text-center' style='width:50px;'><?php echo $abci?></td>
+                    <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']?>'/></td>
+                    <td class='text-left'><a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['year']?>&month=<?php echo $l['month']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
+                    <td class='text-center'><?php echo $l['grade_id']?><?php echo $l['class_id']?>-<?php echo $l['rank_id']?></td>
+                    <td class='text-right'><?php echo number_format($l['total_salary_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_total_default_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_total_overtime_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_expense_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_total_other_benefit_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_tax_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_total_deduction_amount'])?></td>
+                    <td class='text-center'><?php if($l['consented_date']!=''){ echo date("Y.m.d",strtotime($l['consented_date'])); }?></td>
                     </tr>
             <?php $aii++;
             endforeach;
