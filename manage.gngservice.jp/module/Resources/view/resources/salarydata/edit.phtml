@@ -128,7 +128,7 @@ function tocalctime($time){
 	<div class="list" style="margin: 40px 0;">
 
 		<dl class="emegra">
-            <dt>給与月</dt>
+            <!-- <dt>給与月</dt>
             <dd>
                 <b><?php echo $this->dates?>年<?php echo $this->month?>月</b>（残業・支給・控除データ：
                 <?php 
@@ -137,9 +137,9 @@ function tocalctime($time){
                     $q['month']=substr($change1monthpast,4,2);
                 ?><?php echo $q['dates']?>年<?php echo $q['month']?>月分）
 
-            </dd>
+            </dd> -->
 
-            <dt>社員選択</dt>
+            <dt>社員名</dt>
             <dd>
                 <select name='employee_idx' class='form-control' style='width:auto;min-width:auto;' onchange='location.href="/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>&employee_idx="+this.value+"";'>
                     <option> -- 選択 -- </option>
@@ -170,7 +170,7 @@ function tocalctime($time){
                         echo $this->setdata['salaryinfo']['class_id'];
                     }
                 ?>'/>
-                <input type='text' style='width:70px;text-align:center;' readonly='readonly' class='form-control' value='<?php
+                <input type='text' style='width:70px;text-align:center;' class='form-control' value='<?php
                     if($this->data['grade_id']!=''){
                         echo $this->data['grade_id'];
                     }else{
@@ -182,7 +182,7 @@ function tocalctime($time){
                         echo $this->setdata['salaryinfo']['class_id'];
                     }
                 ?>'/>
-                <input type='text' style='margin-left:10px;text-align:center;width:70px;' readonly='readonly' class='form-control' name='rank_id' value='<?php
+                <input type='text' style='margin-left:10px;text-align:center;width:70px;' class='form-control' name='rank_id' value='<?php
                     if($this->data['rank_id']!=''){
                         echo $this->data['rank_id'];
                     }else{
@@ -193,7 +193,7 @@ function tocalctime($time){
 
             <dt>支給合計</dt>
             <dd>
-                <input type='text' style='width:150px;text-align: right;' readonly='readonly' class='form-control' name='total_salary_amount' id='total_salary_amount' value='<?php
+                <input type='text' style='width:150px;text-align: right;' class='form-control' name='total_salary_amount' id='total_salary_amount' value='<?php
                     if($this->data['total_salary_amount']!=''){
                         echo $this->data['total_salary_amount'];
                     }else{
@@ -313,7 +313,7 @@ function tocalctime($time){
                                         }
                                     }
                                 ?>'/><br/>
-                                手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_overworktime_amount' id='salary_overworktime_amount' value='<?php
+                                手当<input type='text' class='form-control cardboxsize2' name='salary_overworktime_amount' id='salary_overworktime_amount' value='<?php
                                     if($this->data['salary_overworktime_amount']!=''){
                                         echo $this->data['salary_overworktime_amount'];
                                     }else{
@@ -340,7 +340,7 @@ function tocalctime($time){
                                         }
                                     }
                                 ?>'/><br/>
-                                手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_60overtime_amount' id='salary_60overtime_amount' value='<?php
+                                手当<input type='text' class='form-control cardboxsize2' name='salary_60overtime_amount' id='salary_60overtime_amount' value='<?php
                                     if($this->data['salary_60overtime_amount']!=''){
                                         echo $this->data['salary_60overtime_amount'];
                                     }else{
@@ -363,7 +363,7 @@ function tocalctime($time){
                                         echo ceil(tocalctime($this->data['workinfo']['night_overwork_time_mins'])*100)/100;
                                     }
                                 ?>'/><br/>
-                                手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_overnight_amount' id='salary_overnight_amount' value='<?php
+                                手当<input type='text' class='form-control cardboxsize2' name='salary_overnight_amount' id='salary_overnight_amount' value='<?php
                                     if($this->data['salary_overnight_amount']!=''){
                                         echo $this->data['salary_overnight_amount'];
                                     }else{
@@ -382,7 +382,7 @@ function tocalctime($time){
                                         echo ceil(tocalctime($this->data['workinfo']['holiday_overtime_mins'])*100)/100;
                                     }
                                 ?>'/><br/>
-                                手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_holidaywork_amount' id='salary_holidaywork_amount' value='<?php
+                                手当<input type='text' class='form-control cardboxsize2' name='salary_holidaywork_amount' id='salary_holidaywork_amount' value='<?php
                                     if($this->data['salary_holidaywork_amount']!=''){
                                         echo $this->data['salary_holidaywork_amount'];
                                     }else{
@@ -401,7 +401,7 @@ function tocalctime($time){
                                         echo ceil(tocalctime($this->data['workinfo']['night_overwork_time_in_holiday_mins'])*100)/100;
                                     }
                                 ?>'/><br/>
-                                手当<input type='text' class='form-control cardboxsize2' readonly='readonly' name='salary_holidaynightwork_amount' id='salary_holidaynightwork_amount' value='<?php
+                                手当<input type='text' class='form-control cardboxsize2' name='salary_holidaynightwork_amount' id='salary_holidaynightwork_amount' value='<?php
                                     if($this->data['salary_holidaynightwork_amount']!=''){
                                         echo $this->data['salary_holidaynightwork_amount'];
                                     }else{
@@ -579,12 +579,12 @@ function tocalctime($time){
                     <dl>
                         <div style='display:flex;gap:30px;margin-left:16px;'>
                           <dt>固定給変動</dt>
-                          <dd><input type='text' class='form-control' name='pay_date' id='pay_date' style="width:150px" value='<?php echo $this->d['pay_date']?>' /></dd>
+                          <dd><input type='text' class='form-control' name='pay_date' id='pay_date' style="width:110px" value='<?php echo $this->d['pay_date']?>' /></dd>
                         </div>
                         <div style='display:flex;'>
                           <div style="display:inline;">
                             <dd>
-                              <p class='cardbox cardboxcasesizemiddle' style="background:#eeeeff">
+                              <p class='cardbox cardred' style="background:#eeeeff">
                               標準報酬月額
                                 <br/>
                                 <input type='text' class='form-control cardboxsize2 ' name='salary_deduction_amount_1' id='salary_deduction_amount_1'>（健保）
@@ -1074,20 +1074,39 @@ function tocalctime($time){
 
 
 </script>
-
-            <dt>備考</dt>
-            <dd>
-                <input type='text' class='form-control' name='comment' value='<?php echo $this->data['comment']; ?>'/>
-            </dd>
-
-
-
-            <dt>作成日</dt>
-            <dd>
-                <input type='text' class='form-control' readonly='readonly' name='wdate' style='width:200px;' value='<?php if($this->data['wdate']!=''){ echo date("Y.m.d",strtotime($this->data['wdate'])); }else{ echo date("Y-m-d"); }?>'/>
-            </dd>
-		</dl>
-	</div>
+  <dt>差引支給額</dt>
+  <dd>
+    <input type='text' class='form-control' style="width:150px;"/>
+  </dd>
+  <dt>ステータス</dt>
+  <dd>
+    <select class='form-control' name="" id="" style="width:150px;">
+      <option value="">作成中</option>
+      <option value="">完了</option>
+    </select>
+  </dd>
+  <dt>備考</dt>
+  <dd>
+    <input type='text' class='form-control' name='comment' value='<?php echo $this->data['comment']; ?>'/>
+  </dd>
+  <dt>作成日</dt>
+  <dd>
+    <input type='text' class='form-control' readonly='readonly' name='wdate' style='width:150px;' value='<?php if($this->data['wdate']!=''){ echo date("Y.m.d",strtotime($this->data['wdate'])); }else{ echo date("Y-m-d"); }?>'/>
+  </dd>
+  <dt>作成者</dt>
+  <dd>
+    <input type='text' class='form-control' readonly='readonly' style='width:150px;'/>
+  </dd>
+  <dt>明細送付</dt>
+  <dd>
+    <input type='text' class='form-control' readonly='readonly' style='width:150px;'/>
+  </dd>
+  <dt>更新日</dt>
+  <dd>
+    <input type='text' class='form-control' readonly='readonly' style='width:150px;'/>
+  </dd>
+	</dl>
+</div>
 
 	<!-- style追加  
 		作成：丁錫圓

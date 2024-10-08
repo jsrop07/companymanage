@@ -47,7 +47,8 @@
 		line-height: 38px;
 	}
   .salarydata-top{
-    justify-content:space-around;
+    padding: 0 27px;
+    justify-content:space-between;
     display:flex;
     gap:50px;
   }
@@ -98,7 +99,7 @@
         </div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; padding:0 25px;">
+      <div style="display:flex; justify-content:space-between; padding:0 28px;">
         <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
           <a href='#none' onclick='alert("準備中です");return false;' class='btn btn-warning'>給与データ承認</a>
           <a href='/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>' class='btn btn-warning'>一括作成済設定</a>
@@ -135,21 +136,20 @@
     <input type='hidden' name='year' value='<?php echo $this->dates?>'/>
     <input type='hidden' name='month' value='<?php echo $this->month?>'/>
 
-    <div class='list' style='margin:20px 0;'>
+    <div class='list' style='margin-top: 5px;margin-bottom: 20px;'>
         <table class=' table table-bordered ' style='margin-bottom:0;'>
             <tr class='thead'>
                 <th class='text-center' style=''>No</th>
                 <th class='text-center' style=''><input type='checkbox' onclick='checkall(this);'></th>
                 <th class='text-left' style=''>社員名</th>
+                <th class='text-center' style=''>社員区分</th>
                 <th class='text-center' style=''>等級＆ランク</th>
                 <th class='text-center' style=''>支給総額</th>
-                <th class='text-center' style=''>給与額</th>
-                <th class='text-center' style=''>残業手当</th>
-                <th class='text-center' style=''>通勤手当</th>
-                <th class='text-center' style=''>その他の支給</th>
-                <th class='text-center' style=''>住民税</th>
-                <th class='text-center' style=''>控除</th>
-                <th class='text-center' style=''>勤怠承認</th>
+                <th class='text-center' style=''>控除総額</th>
+                <th class='text-center' style=''>差引支給額</th>
+                <th class='text-center' style=''>ステータス</th>
+                <th class='text-center' style=''>明細送付</th>
+                <th class='text-center' style=''>備考</th>
             </tr>
             <?php $aii=1; 
             if(sizeof($this->data['memberinfo'])>0):
@@ -169,7 +169,7 @@
                     <td class='text-right'><?php echo number_format($l['salary_total_other_benefit_amount'])?></td>
                     <td class='text-right'><?php echo number_format($l['salary_tax_amount'])?></td>
                     <td class='text-right'><?php echo number_format($l['salary_total_deduction_amount'])?></td>
-                    <td class='text-center'><?php if($l['consented_date']!=''){ echo date("Y.m.d",strtotime($l['consented_date'])); }?></td>
+                    <!-- <td class='text-center'><?php if($l['consented_date']!=''){ echo date("Y.m.d",strtotime($l['consented_date'])); }?></td> -->
                     </tr>
             <?php $aii++;
             endforeach;
