@@ -161,14 +161,14 @@
                     <td class='text-center' style='width:50px;'><?php echo $abci?></td>
                     <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']?>'/></td>
                     <td class='text-left'><a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['year']?>&month=<?php echo $l['month']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
+                    <td class='text-left'>ss</td>
                     <td class='text-center'><?php echo $l['grade_id']?><?php echo $l['class_id']?>-<?php echo $l['rank_id']?></td>
                     <td class='text-right'><?php echo number_format($l['total_salary_amount'])?></td>
-                    <td class='text-right'><?php echo number_format($l['salary_total_default_amount'])?></td>
-                    <td class='text-right'><?php echo number_format($l['salary_total_overtime_amount'])?></td>
-                    <td class='text-right'><?php echo number_format($l['salary_expense_amount'])?></td>
-                    <td class='text-right'><?php echo number_format($l['salary_total_other_benefit_amount'])?></td>
-                    <td class='text-right'><?php echo number_format($l['salary_tax_amount'])?></td>
-                    <td class='text-right'><?php echo number_format($l['salary_total_deduction_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($l['total_salary_amount'])?></td>
+                    <td class='text-right'></td>
+                    <td class='text-right'></td>
+                    <td class='text-right'></td>
+                    <td class='text-right'></td>
                     <!-- <td class='text-center'><?php if($l['consented_date']!=''){ echo date("Y.m.d",strtotime($l['consented_date'])); }?></td> -->
                     </tr>
             <?php $aii++;
