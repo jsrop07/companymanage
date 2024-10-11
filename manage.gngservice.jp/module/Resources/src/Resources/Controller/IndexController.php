@@ -101,12 +101,27 @@ class IndexController extends AbstractActionController
 				break;
 		}
 		return $vm;
+		$vm->settemplate('point/remainlist.phtml');
 
 	}
 
+	public function salarydataAction(){
+		$vm=new ViewModel();
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$tbl=$this->getServiceLocator()->get('MasterTable');
+		$restbl=$this->getServiceLocator()->get('ResourcesTable');
 
+		$vm->data=$restbl->getSalaryDataList($q);
+		$param['allload']='yes';
+		$param['work_status']='0';
+		$vm->employeelist = $restbl->getEmployeeList($param);
+		
+		$vm->settemplate('resources/salarydata/newlist.phtml');		
+		return $vm;
+	}
 
-    public function salarydataAction(){
+    public function salarydatadetailAction(){
         $vm=new ViewModel();
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();
