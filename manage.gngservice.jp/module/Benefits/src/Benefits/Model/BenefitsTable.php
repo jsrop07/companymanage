@@ -304,7 +304,7 @@ class BenefitsTable {
 
     public function getCommuteList($par){
         $qry=$this->sql->select("commute_expense");
-        $qry->join("employee_info_1","employee_info_1.employee_idx=commute_expense.employee_idx",array("employee_name"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)")),"left");
+        $qry->join("employee_info_1","employee_info_1.employee_idx=commute_expense.employee_idx",array("employee_name"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)"),"employee_no"),"left");
         if($par['start_date']!=''){
             $sm=substr($par['start_date'],0,2);
             $sd=substr($par['start_date'],-2,2);
@@ -318,6 +318,11 @@ class BenefitsTable {
         $rer=[];
         foreach($res as $r){
             $rer[$r['employee_idx']]['employee_idx']=$r['employee_idx'];
+            
+            if(isset($r['employee_no'])){
+                $rer[$r['employee_idx']]['employee_no']=$r['employee_no'];
+            }
+
             if($r['employee_name']!=''){
                 $rer[$r['employee_idx']]['employee_name']=$r['employee_name'];
             }
