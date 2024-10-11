@@ -57,17 +57,26 @@ $night_overtime_mins=0;
 $holidays=0;
 $is_6hours=0;
 foreach($this->attendancelist as $l){
+
 	/*20240920 - テストアカウントは削除*/
 	if(strstr($l['employee_name_kana_1'],"テスト") || strstr(strtoupper($l['employee_name_kana_1']),"TEST")){
 		continue;
 	}
+
+	$total_worker++;
+
+
+	/*20241011 - 勤怠チェックしない人*/
+	if($l['kintai_check']=='n'){
+		continue;
+	}
+
 	/*20240820 - 自分の所属ではない場合表示しない*/
 	$perm = json_decode($_SESSION['userInfo']['permission']);
 	if($perm->edit=='n' && $perm->delete=='n' && substr($l['depart_code'],0,6)!=$_SESSION['userInfo']['depart']){
 		continue;
 	}
 
-	$total_worker++;
 	if($l['start_at']=='' && $l['holidays']==''){
 		$is_notwork++;
 	}
@@ -394,28 +403,31 @@ foreach($this->attendancelist as $l){
 
 				?>
 					<tr class='<?php 
-					if($l['is_late']=='' && $l['holidays']==''){
-						echo "is_notwork ";
-					}
-					if($l['is_late']=='y'){
-						echo "is_late ";
-					}
-					if($l['is_early']=='y'){
-						echo "is_early ";
-					}
-					if($l['is_late']==''){
-					}
-					if($l['out_legal_overtime_mins']>0){
-						echo "is_in_legal_overtime_mins ";
-					}
-					if($l['night_overtime_mins']>0){
-						echo "is_night_overtime_mins ";
-					}
-					if($l['out_legal_overtime_mins']>60*6){
-						echo "is_6hours ";
-					}
-					if($l['holidays']!=''){
-						echo "is_holidays ";
+					/*20241011 - 勤怠チェックしない人*/
+					if($l['kintai_check']!='n'){
+						if($l['is_late']=='' && $l['holidays']==''){
+							echo "is_notwork ";
+						}
+						if($l['is_late']=='y'){
+							echo "is_late ";
+						}
+						if($l['is_early']=='y'){
+							echo "is_early ";
+						}
+						if($l['is_late']==''){
+						}
+						if($l['out_legal_overtime_mins']>0){
+							echo "is_in_legal_overtime_mins ";
+						}
+						if($l['night_overtime_mins']>0){
+							echo "is_night_overtime_mins ";
+						}
+						if($l['out_legal_overtime_mins']>60*6){
+							echo "is_6hours ";
+						}
+						if($l['holidays']!=''){
+							echo "is_holidays ";
+						}
 					}
 					?>'>
 						<td class='text-center'><?php echo $i?></td>
@@ -451,12 +463,17 @@ foreach($this->attendancelist as $l){
 						<td class='text-center'><?php echo ($l['holidays'])?></td>
 
 						<td class='text-center'>
-							<?php if($l['holidays']!=''):?>
-								休日（<?php echo $l['holiday_consent']?>）
+							<?php 	/*20241011 - 勤怠チェックしない人*/
+								if($l['kintai_check']=='n'):?>
+									チェックしない
 							<?php else:?>
-							<input type='checkbox' onclick='return false;' <?php echo (($l['is_telework']=='')?"checked":"")?>/>欠勤
-							<input type='checkbox' onclick='return false;' <?php echo (($l['is_late']=='y')?"checked":"")?>/>遅刻
-							<input type='checkbox' onclick='return false;' <?php echo (($l['is_early']=='y')?"checked":"")?>/>早退
+								<?php if($l['holidays']!=''):?>
+									休日（<?php echo $l['holiday_consent']?>）
+								<?php else:?>
+								<input type='checkbox' onclick='return false;' <?php echo (($l['is_telework']=='')?"checked":"")?>/>欠勤
+								<input type='checkbox' onclick='return false;' <?php echo (($l['is_late']=='y')?"checked":"")?>/>遅刻
+								<input type='checkbox' onclick='return false;' <?php echo (($l['is_early']=='y')?"checked":"")?>/>早退
+								<?php endif?>
 							<?php endif?>
 						</td>
 

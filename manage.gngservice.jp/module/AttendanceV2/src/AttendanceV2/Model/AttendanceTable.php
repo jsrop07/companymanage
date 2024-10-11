@@ -2379,7 +2379,7 @@ BS     BE
     public function getAttendanceList2024($params){
         $dates=str_replace("-","",$params['dates']);
 
-        $emp_info_array =array("sortname"=>new Expression("concat(employee_name_kanji_1,employee_name_kanji_2)"),"employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2","depart_code"=>"depart_code","position_code"=>"position_code","employee_idx"=>"employee_idx");
+        $emp_info_array =array("sortname"=>new Expression("concat(employee_name_kanji_1,employee_name_kanji_2)"),"employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","employee_name_kana_1"=>"employee_name_kana_1","employee_name_kana_2"=>"employee_name_kana_2","depart_code"=>"depart_code","position_code"=>"position_code","employee_idx"=>"employee_idx","kintai_check"=>"kintai_check");
 
 
         $qry=$this->sql->select("commute_work_record_2024")->where("date='".$dates."'")->group("commute_work_record_2024.employee_idx");

@@ -348,6 +348,18 @@
 					<?php endif?>
 				</div>
 			</div>
+
+			<?php /*20241011追加ー勤怠管理画面から表示・非表示するため*/ ?>
+			<div class='form-group row'>
+				<label class='col-sm-3'>勤怠チェック</label>
+				<div class='col-sm-9'>
+					<?php switch($this->data['data1']['kintai_check']){
+						case "y": echo "チェックする"; break;
+						case "n": echo "チェックしない"; break;
+					}?>
+				</div>
+			</div>
+
 		</div>
 	</div>
 </div>

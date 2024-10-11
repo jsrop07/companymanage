@@ -64,6 +64,7 @@
 						<input type='hidden' name='employee_type' id='employee_type'/>
 						<?php switch($this->s['employee_type']){
 							case "6": echo "役員";break;
+							case "5": echo "個人事業主";break;
 							case "1": echo "正社員";break;
 							case "2": echo "契約社員";break;
 							case "3": echo "パート";break;
@@ -227,6 +228,17 @@
 						</select>
 					</div>
 				</div>
+				<?php /*20241011追加ー勤怠管理画面から表示・非表示するため*/ ?>
+				<div class='form-group row' style='border-bottom:0;'>
+					<label class='col-sm-3 text-right'> 勤怠チェック <span class='red'>必須</span></label>
+					<div class='col-sm-9'>
+						<select name='kintai_check' class='form-control form-control-sm' style='display:inline-block;width:190px;text-align:left;'>
+							<option style='text-align:left;' value='y'<?php if($this->s['kintai_check']=='y'){ echo " selected='selected';";}?>>勤怠チェックする</option>
+							<option style='text-align:left;' value='n'<?php if($this->s['kintai_check']=='n'){ echo " selected='selected';";}?>>勤怠チェックしない</option>
+						</select>
+					</div>
+				</div>
+
 			</div>
 
 		</div>
@@ -700,7 +712,7 @@
 	f=document.getElementById("employee_form");
 
 	function cng_employee_type(ids){
-		if(ids!='1'){
+		if(ids!='1' && ids!='5'){
 			document.getElementById("employee_1").style.display='none';
 			document.getElementById("employee_2").style.display='block';
 		}else{
@@ -879,6 +891,7 @@ function chk_employee_form(f,action=''){
 	<?php else:?>
 		chk_employee_form_1(f);
 	<?php endif?>
+
 }
 function chk_employee_form_1(f){
 	if(f.company_mail.value.length<5){
@@ -920,6 +933,7 @@ function chk_employee_form_1(f){
 	<?php endif?>
 }
 function chk_employee_form_2(f){
+
 	if(f.employee_name_kanji_1.value.length<1){
 		$('#employee_name_kanji_msgbox').html('社員名（漢字）を入力してください。');
 		$(f.employee_name_kanji_1).addClass('error_active');
@@ -993,7 +1007,7 @@ function chk_employee_form_2(f){
 		return false;
 	}
 
-	if(f.employee_type.value=='1'){
+	if(f.employee_type.value=='1' || f.employee_type.value=='5'){
 		var date = new Date(f.hire_date_y.value,f.hire_date_m.value-1,f.hire_date_d.value);
 		var month = date.getMonth() + 1;
 		if(f.hire_date_m.value!=month){
@@ -1027,29 +1041,31 @@ function chk_employee_form_2(f){
 		}
 	}
 
-	if(f.grade_id.value==''){
-		$('#grade_id_msgbox').html('等級を選択してください。');
-		$(f.grade_id).addClass('error_active');
-		f.grade_id.focus();
-		return false;
-	}
-	if(f.grade_up_date.value==''){
-		$('#grade_id_msgbox').html('等級の適用日を入力してください。');
-		$(f.grade_up_date).addClass('error_active');
-		f.grade_up_date.focus();
-		return false;
-	}
-	if(f.class_id.value==''){
-		$('#class_id_msgbox').html('区分を選択してください。');
-		$(f.class_id).addClass('error_active');
-		f.class_id.focus();
-		return false;
-	}
-	if(f.rank_id.value==''){
-		$('#rank_id_msgbox').html('ランクを選択してください。');
-		$(f.rank_id).addClass('error_active');
-		f.rank_id.focus();
-		return false;
+	if(f.employee_type.value!='5'){
+		if(f.grade_id.value==''){
+			$('#grade_id_msgbox').html('等級を選択してください。');
+			$(f.grade_id).addClass('error_active');
+			f.grade_id.focus();
+			return false;
+		}
+		if(f.grade_up_date.value==''){
+			$('#grade_id_msgbox').html('等級の適用日を入力してください。');
+			$(f.grade_up_date).addClass('error_active');
+			f.grade_up_date.focus();
+			return false;
+		}
+		if(f.class_id.value==''){
+			$('#class_id_msgbox').html('区分を選択してください。');
+			$(f.class_id).addClass('error_active');
+			f.class_id.focus();
+			return false;
+		}
+		if(f.rank_id.value==''){
+			$('#rank_id_msgbox').html('ランクを選択してください。');
+			$(f.rank_id).addClass('error_active');
+			f.rank_id.focus();
+			return false;
+		}
 	}
 
 	var date = new Date(f.birthday_y.value,f.birthday_m.value-1,f.birthday_d.value);
