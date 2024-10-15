@@ -2230,6 +2230,19 @@ class ResourcesTable {
         return $wa;
     }
 
+    // 作成者：ジョンソクウォン
+    // 作成日：2024/1015
+    public function getTotalEmployeeList(){
+        $qry=$this->sql->select("employee_salarydata_list")->order("total_idx");
+
+        $statement = $this->sql->prepareStatementForSqlObject($qry);
+        $result = $statement->execute();
+
+        $resultSet = new \Zend\Db\ResultSet\ResultSet();
+        $resultSet->initialize($result);
+        
+        return $resultSet;
+    }
 
 
 

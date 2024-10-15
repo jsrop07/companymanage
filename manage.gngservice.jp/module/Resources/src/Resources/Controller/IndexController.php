@@ -116,40 +116,58 @@ class IndexController extends AbstractActionController
 		$param['allload']='yes';
 		$param['work_status']='0';
 		$vm->employeelist = $restbl->getEmployeeList($param);
-		
+    $employee_list = $restbl->getTotalEmployeeList();
+
+		$formatted_employee_list = [];
+    foreach ($employee_list as $employeeRow) {
+      $formatted_employee_list[] = [
+        'id' => $employeeRow->total_idx,
+        'object' => $employeeRow->salary_object,
+        'title' => $employeeRow->salary_title,
+        'payment_date' => $employeeRow->payment_date,
+        'transmission_date' => $employeeRow->transmission_date,
+        'employee_idxs' => $employeeRow->employee_idxs,
+        'memo' => $employeeRow->total_memo,
+        'wdate' => $employeeRow->wdate,
+        'writer' => $employeeRow->writer,
+        'approve_date' => $employeeRow->approve_date,
+        'approver' => $employeeRow->approver,
+        'update' => $employeeRow->update,
+        'status' => $employeeRow->total_status,
+      ];
+		}
+		$vm->employee_list = $formatted_employee_list; 
 		$vm->settemplate('resources/salarydata/newlist.phtml');		
 		return $vm;
 	}
 
-    public function salarydatadetailAction(){
-        $vm=new ViewModel();
-        $p=$this->params()->fromPost();
-        $q=$this->params()->fromQuery();
-        $tbl=$this->getServiceLocator()->get('MasterTable');
-        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+	public function salarydatadetailAction(){
+		$vm=new ViewModel();
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$tbl=$this->getServiceLocator()->get('MasterTable');
+		$restbl=$this->getServiceLocator()->get('ResourcesTable');
 
-        if($q['dates']==''){
-            $q['dates']=date("Y");
-        }
-        if($q['month']==''){
-            $q['month']=date("m");
-        }
-        $vm->dates=$q['dates'];
-        $vm->month=$q['month'];
+		if($q['dates']==''){
+			$q['dates']=date("Y");
+		}
+		if($q['month']==''){
+			$q['month']=date("m");
+		}
+		$vm->dates=$q['dates'];
+		$vm->month=$q['month'];
 
-        if($p['year']!=''){
-
-        	$template = $_SERVER['DOCUMENT_ROOT'].'/include/salary_template.xlsx';
+		if($p['year']!=''){
+			$template = $_SERVER['DOCUMENT_ROOT'].'/include/salary_template.xlsx';
 
 			$reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader('Xlsx');
 			$spreadsheet = $reader->load($template);
 
 			$worksheet = $spreadsheet->getActiveSheet();
 
-
-	        $change1monthpast = date("Ym",strtotime("-1 months",strtotime($p['year']."-".substr("0".$p['month'],-2,2))."-01"));
-	        $excelyear=substr($change1monthpast,0,4);
-	        $excelmonth=substr($change1monthpast,4,2);
+			$change1monthpast = date("Ym",strtotime("-1 months",strtotime($p['year']."-".substr("0".$p['month'],-2,2))."-01"));
+			$excelyear=substr($change1monthpast,0,4);
+			$excelmonth=substr($change1monthpast,4,2);
 
 			$ic['A1'] = intval($excelmonth).'月出社日数';
 			$ic['A2'] = intval($excelmonth).'月基準時間';
@@ -163,11 +181,11 @@ class IndexController extends AbstractActionController
 				$qa['dates']=$p['year'];
 				$qa['month']=$p['month'];
 				$qa['employee_idx']=$emp;
-		        $d=$restbl->getSalaryDataInfo($qa);
+				$d=$restbl->getSalaryDataInfo($qa);
 
-		        if($d['workinfo']['required_work_days']>0){
-		        	$req_dates = $d['workinfo']['required_work_days'];
-		        }
+				if($d['workinfo']['required_work_days']>0){
+					$req_dates = $d['workinfo']['required_work_days'];
+				}
 
 				$ic['A'.($srn+$ri)] = ($ri+1);
 				$ic['B'.($srn+$ri)] = $d['employee_name_kanji_1']." ".$d['employee_name_kanji_2'];
@@ -208,8 +226,6 @@ class IndexController extends AbstractActionController
 				$ic['AF'.($srn+$ri)] = (($d['salary_deduction_amount_3']>0)?"-".$d['salary_deduction_amount_3']:"");
 				$ic['AG'.($srn+$ri)] = $d['salary_deduction_comment_3'];
 
-
-
 				$ri++;
 			}
 
@@ -237,20 +253,18 @@ class IndexController extends AbstractActionController
 			header("Content-Length: ".$file_size);
 			header("Content-Disposition: attachment; filename=".$download_name);
 			readfile($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/'.$filename);
+			exit;
 
-	        exit;
+			}
 
-        }
-
-
-
-        $vm->data=$restbl->getSalaryDataList($q);
-        $param['allload']='yes';
-        $param['work_status']='0';
-        $vm->employeelist = $restbl->getEmployeeList($param);
-        $vm->settemplate('resources/salarydata/list.phtml');
-        return $vm;
+			$vm->data=$restbl->getSalaryDataList($q);
+			$param['allload']='yes';
+			$param['work_status']='0';
+			$vm->employeelist = $restbl->getEmployeeList($param);
+			$vm->settemplate('resources/salarydata/list.phtml');
+			return $vm;
     }
+
     public function salarydataeditAction(){
         $vm=new ViewModel();
         $p=$this->params()->fromPost();
