@@ -2245,5 +2245,30 @@ class ResourcesTable {
     }
 
 
+    // public function salaryFilter($filter)
+    // {
+    //   $qry = $this->sql->select("employee_salarydata_list");
+      
+    //   $qry->order("total_idx DESC");
+  
+    //   // print_r($filter);
+    //   if (gettype($filter) == "string") {
+    //     if ($filter == "one") { $qry->where->equalTo("salary_object", "0"); }
+    //     else { $qry->where->equalTo("salary_object", $filter); }
+    //   }
+  
+    //   // Prepare and execute the query
+    //   $statement = $this->sql->prepareStatementForSqlObject($qry);
+    //   $result = $statement->execute();
+  
+    //   // Convert the result set to an array
+    //   $resultsArray = [];
+    //   foreach ($result as $row) {
+    //       $resultsArray[] = $row;
+    //   }
+  
+    //   return $resultsArray;
+    // }
+
 
 }

@@ -42,10 +42,10 @@
 <div>
   <div class='search-right'>
     <p style="margin-top:40px;">区分
-      <select class='form-control' id='cng_opens' onchange='cng_opened(this.value);' style='width:auto;display:inline-block;'>
-        <option value=''>全て</option>
-        <option value='opened' <?php if($this->cng_open=='opened'){echo "selected='selected'";}?>>給与</option>
-        <option value='closed' <?php if($this->cng_open=='closed'){echo "selected='selected'";}?>>賞与</option>
+      <select class='form-control' id='salary_object' onchange='salary_sibori();' style='width:auto;display:inline-block;'>
+        <option value="">全て</option>
+        <option value="0">給与</option>
+        <option value="1">賞与</option>
       </select>
     </p>
   </div>
@@ -67,7 +67,7 @@
             <!-- <th class='text-center' style=''><input type='checkbox' onclick='checkall(this);'></th> -->
         </tr>
         <?php $aii = 1;  
-if (sizeof($this->employee_list) > 0):  // employee_list 데이터가 있을 때
+if (sizeof($this->employee_list) > 0):
     $abci = 0;
     foreach ($this->employee_list as $l):
         $abci++; ?>
@@ -120,3 +120,26 @@ else: ?>
 <p class='text-right' style='margin-top:15px;'>
   <a href='/resources/salarydatadetail' class='btn btn-warning'>新規作成</a>
 </p> 
+
+<script>
+  window.onload = function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const agendaValue = urlParams.get('salary_object');
+    
+    if (agendaValue) {
+        document.getElementById('salary_object').value = agendaValue;
+    }
+};
+function salary_sibori() {
+  const selectBox = document.getElementById('salary_object');
+  const selectedValue = selectBox.value;
+  
+  if (selectedValue) {
+    const currentUrl = window.location.pathname; 
+    const newUrl = currentUrl + '?salary_object=' + selectedValue;
+    window.location.href = newUrl; 
+  }else {
+    window.location.href = window.location.pathname; 
+  }
+}
+</script>
