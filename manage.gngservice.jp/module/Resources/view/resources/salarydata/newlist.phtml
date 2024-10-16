@@ -114,12 +114,26 @@ else: ?>
         <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;font-weight:bold;'>データがありません。</td>
     </tr>
 <?php endif; ?>
-
 </table>
 </div>
 <p class='text-right' style='margin-top:15px;'>
-  <a href='/resources/salarydatadetail' class='btn btn-warning'>新規作成</a>
-</p> 
+    <div style="display: flex; justify-content: center; align-items: start;">
+        <div style="flex-grow: 1; text-align: center;">
+            <?php
+            echo $this->paginationControl(
+                $this->employee_list, // employee_list로 변경
+                'sliding', // 페이지네이션 스타일
+                array('layout/pagination', 'Notice'), // 레이아웃 파일
+                array('url' => "/resources/salarydata?sort=&page=") // 쿼리 스트링에 페이지 번호 포함
+            );
+            ?>
+        </div>
+        <div>
+            <a href='/resources/salarydatadetail' class='btn btn-warning'>新規作成</a>
+        </div>
+    </div>
+</p>
+
 
 <script>
   window.onload = function() {

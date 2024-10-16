@@ -21,6 +21,8 @@ use DOMPDFModule\View\Model\PdfModel;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
+use Zend\Paginator\Paginator;
+use Zend\Paginator\Adapter\ArrayAdapter;
 
 class IndexController extends AbstractActionController
 {
@@ -114,33 +116,46 @@ class IndexController extends AbstractActionController
 
 		$filter = $this->params()->fromQuery('salary_object');
 
-		$vm->data=$restbl->getSalaryDataList($q);
-		$param['allload']='yes';
-		$param['work_status']='0';
+		if ($filter !== null && $filter !== '') {
+				$employee_list = $restbl->salaryFilter($filter);
+
+		} else {
+				$employee_list = $restbl->getTotalEmployeeList();
+		}
+
+		$vm->data = $restbl->getSalaryDataList($q);
+		$param['allload'] = 'yes';
+		$param['work_status'] = '0';
 		$vm->employeelist = $restbl->getEmployeeList($param);
-    $employee_list = $restbl->getTotalEmployeeList();
 
 		$formatted_employee_list = [];
-    foreach ($employee_list as $employeeRow) {
-      $formatted_employee_list[] = [
-        'id' => $employeeRow->total_idx,
-        'object' => $employeeRow->salary_object,
-        'title' => $employeeRow->salary_title,
-        'payment_date' => $employeeRow->payment_date,
-        'transmission_date' => $employeeRow->transmission_date,
-        'employee_idxs' => $employeeRow->employee_idxs,
-        'memo' => $employeeRow->total_memo,
-        'wdate' => $employeeRow->wdate,
-        'writer' => $employeeRow->writer,
-        'approve_date' => $employeeRow->approve_date,
-        'approver' => $employeeRow->approver,
-        'update' => $employeeRow->update,
-        'status' => $employeeRow->total_status,
-      ];
+		foreach ($employee_list as $employeeRow) {
+				$formatted_employee_list[] = [
+						'id' => $employeeRow->total_idx,
+						'object' => $employeeRow->salary_object,
+						'title' => $employeeRow->salary_title,
+						'payment_date' => $employeeRow->payment_date,
+						'transmission_date' => $employeeRow->transmission_date,
+						'employee_idxs' => $employeeRow->employee_idxs,
+						'memo' => $employeeRow->total_memo,
+						'wdate' => $employeeRow->wdate,
+						'writer' => $employeeRow->writer,
+						'approve_date' => $employeeRow->approve_date,
+						'approver' => $employeeRow->approver,
+						'update' => $employeeRow->update,
+						'status' => $employeeRow->total_status,
+				];
 		}
-		$vm->employee_list = $formatted_employee_list; 
-		
-		$vm->settemplate('resources/salarydata/newlist.phtml');		
+		$vm->employee_list = $formatted_employee_list;
+
+		$paginatorAdapter = new ArrayAdapter($formatted_employee_list);
+		$vm->employee_list = new Paginator($paginatorAdapter);
+
+		$vm->employee_list->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+		$vm->employee_list->setItemCountPerPage(10);
+
+		$vm->settemplate('resources/salarydata/newlist.phtml');
+
 		return $vm;
 	}
 
@@ -265,53 +280,96 @@ class IndexController extends AbstractActionController
 			$param['work_status']='0';
 			$vm->employeelist = $restbl->getEmployeeList($param);
 			$vm->settemplate('resources/salarydata/list.phtml');
+			
 			return $vm;
     }
 
+		public function salaryregisterAction(){
+			$vm=new ViewModel();
+			$p=$this->params()->fromPost();
+			$q=$this->params()->fromQuery();
+			$tbl=$this->getServiceLocator()->get('MasterTable');
+			$restbl=$this->getServiceLocator()->get('ResourcesTable');
+			$entry = $p['salaryentry'];
+			if($entry=="salaryentry"){
+				$salary_object=$p['salary_object'];
+				$salary_title=$p['salary_title'];
+				$payment_date=$p['payment_date'];
+				$transmission_date=$p['transmission_date'];
+				$total_memo=$p['total_memo'];
+				$wdate=$p['wdate'];
+				$writer=$p['writer'];
+				$approve_date=$p['approve_date'];
+				$approver=$p['approver'];
+				$update=$p['update'];
+				// $total_status=$p['total_status'];
+				$arr= [
+					'salary_object' => $salary_object,
+					'salary_title' => $salary_title,
+					'payment_date' => $payment_date,
+					'transmission_date' => $transmission_date,
+					'total_memo' => $total_memo,
+					'wdate' => $wdate,
+					'writer' => $writer,
+					'approve_date' => $approve_date,
+					'approver' => $approver,
+					'update' => $update,
+				];
+				print_r($arr);exit;
+			echo "
+			<script>
+			self.location.href='/bp/agent/list';
+			</script>
+			";
+
+		exit;
+	}
+}
+
     public function salarydataeditAction(){
-        $vm=new ViewModel();
-        $p=$this->params()->fromPost();
-        $q=$this->params()->fromQuery();
-        $tbl=$this->getServiceLocator()->get('MasterTable');
-        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+			$vm=new ViewModel();
+			$p=$this->params()->fromPost();
+			$q=$this->params()->fromQuery();
+			$tbl=$this->getServiceLocator()->get('MasterTable');
+			$restbl=$this->getServiceLocator()->get('ResourcesTable');
 
-        $vm->yeardata=$restbl->getSalaryDataList($q);
+			$vm->yeardata=$restbl->getSalaryDataList($q);
 
 
-        if($p['employee_idx']!=''){
-            $res=$restbl->setSalaryDataInfo($p);
-            header('Content-Type: text/html; charset=utf-8');
-            if($res==true){
-                echo "<script type='text/javascript'>alert('処理しました。');location.href='/resources/salarydata?dates=".$p['year']."&month=".$p['month']."';</script>";
-            }else {
-                echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');history.go(-1);</script>";
+			if($p['employee_idx']!=''){
+					$res=$restbl->setSalaryDataInfo($p);
+					header('Content-Type: text/html; charset=utf-8');
+					if($res==true){
+							echo "<script type='text/javascript'>alert('処理しました。');location.href='/resources/salarydata?dates=".$p['year']."&month=".$p['month']."';</script>";
+					}else {
+							echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');history.go(-1);</script>";
 
-            }
-            exit;
-        }
-        $vm->dates = $this->params()->fromQuery("dates");
-        $vm->month = $this->params()->fromQuery("month");
+					}
+					exit;
+			}
+			$vm->dates = $this->params()->fromQuery("dates");
+			$vm->month = $this->params()->fromQuery("month");
 
-        $vm->data=$restbl->getSalaryDataInfo($q);
-        $setdata['employee_idx']=$this->params()->fromQuery("employee_idx");
+			$vm->data=$restbl->getSalaryDataInfo($q);
+			$setdata['employee_idx']=$this->params()->fromQuery("employee_idx");
 
-        if($vm->data['employee_idx']!=''){
-	       	$setdata['employee_idx']=$vm->data['employee_idx'];
-        }
+			if($vm->data['employee_idx']!=''){
+				$setdata['employee_idx']=$vm->data['employee_idx'];
+			}
 
-        $setdata['employeeinfo'] = $restbl->getEmployeeInfoSimple($setdata['employee_idx']);
+			$setdata['employeeinfo'] = $restbl->getEmployeeInfoSimple($setdata['employee_idx']);
 
-		if($setdata['employeeinfo']['employee_idx']!=''){
-			$setdata['salaryinfo'] = $restbl->getEmployeeSalary($setdata['employeeinfo']['employee_idx']);
-		}
+			if($setdata['employeeinfo']['employee_idx']!=''){
+				$setdata['salaryinfo'] = $restbl->getEmployeeSalary($setdata['employeeinfo']['employee_idx']);
+			}
 
-        $change1monthpast = date("Ym",strtotime("-1 months",strtotime($q['dates']."-".substr("0".$q['month'],-2,2))."-01"));
-        $q['dates']=substr($change1monthpast,0,4);
-        $q['month']=substr($change1monthpast,4,2);
+			$change1monthpast = date("Ym",strtotime("-1 months",strtotime($q['dates']."-".substr("0".$q['month'],-2,2))."-01"));
+			$q['dates']=substr($change1monthpast,0,4);
+			$q['month']=substr($change1monthpast,4,2);
 
-		$setdata['transportinfo'] = $restbl->getTransportInfo($q);
-		$setdata['benefitinfo'] = $restbl->getBenefitInfo($q);
-		$setdata['taxinfo'] = $restbl->getTaxInfo($q);
+			$setdata['transportinfo'] = $restbl->getTransportInfo($q);
+			$setdata['benefitinfo'] = $restbl->getBenefitInfo($q);
+			$setdata['taxinfo'] = $restbl->getTaxInfo($q);
 
 
         $vm->setdata = $setdata;
