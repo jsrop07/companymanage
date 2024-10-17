@@ -150,9 +150,20 @@ class IndexController extends AbstractActionController
 
 		$paginatorAdapter = new ArrayAdapter($formatted_employee_list);
 		$vm->employee_list = new Paginator($paginatorAdapter);
-
+		
 		$vm->employee_list->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
 		$vm->employee_list->setItemCountPerPage(10);
+		
+		$currentPage = $vm->employee_list->getCurrentPageNumber(); 
+		$itemsPerPage = $vm->employee_list->getItemCountPerPage();
+		$startCurrentNum = $vm->employee_list->getTotalItemCount() - (($currentPage - 1) * $itemsPerPage);
+		$totalEmployeeNum = $vm->employee_list->getTotalItemCount();
+		
+		$vm->currentPage = $currentPage;
+		$vm->itemsPerPage = $itemsPerPage;
+		$vm->startCurrentNum = $startCurrentNum;
+		$vm->totalEmployeeNum = $totalEmployeeNum;
+		
 
 		$vm->settemplate('resources/salarydata/newlist.phtml');
 
@@ -163,6 +174,8 @@ class IndexController extends AbstractActionController
 		$vm=new ViewModel();
 		$p=$this->params()->fromPost();
 		$q=$this->params()->fromQuery();
+		$salaryid=$q['id'];
+		$vm->salaryid = $salaryid;
 		$tbl=$this->getServiceLocator()->get('MasterTable');
 		$restbl=$this->getServiceLocator()->get('ResourcesTable');
 
@@ -175,107 +188,111 @@ class IndexController extends AbstractActionController
 		$vm->dates=$q['dates'];
 		$vm->month=$q['month'];
 
-		if($p['year']!=''){
-			$template = $_SERVER['DOCUMENT_ROOT'].'/include/salary_template.xlsx';
+		// if($p['year']!=''){
+		// 	$template = $_SERVER['DOCUMENT_ROOT'].'/include/salary_template.xlsx';
 
-			$reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader('Xlsx');
-			$spreadsheet = $reader->load($template);
+		// 	$reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader('Xlsx');
+		// 	$spreadsheet = $reader->load($template);
 
-			$worksheet = $spreadsheet->getActiveSheet();
+		// 	$worksheet = $spreadsheet->getActiveSheet();
 
-			$change1monthpast = date("Ym",strtotime("-1 months",strtotime($p['year']."-".substr("0".$p['month'],-2,2))."-01"));
-			$excelyear=substr($change1monthpast,0,4);
-			$excelmonth=substr($change1monthpast,4,2);
+		// 	$change1monthpast = date("Ym",strtotime("-1 months",strtotime($p['year']."-".substr("0".$p['month'],-2,2))."-01"));
+		// 	$excelyear=substr($change1monthpast,0,4);
+		// 	$excelmonth=substr($change1monthpast,4,2);
 
-			$ic['A1'] = intval($excelmonth).'月出社日数';
-			$ic['A2'] = intval($excelmonth).'月基準時間';
+		// 	$ic['A1'] = intval($excelmonth).'月出社日数';
+		// 	$ic['A2'] = intval($excelmonth).'月基準時間';
 
-			$ic['E4'] = intval($p['month']).'月分';
-			$ic['J4'] = intval($excelmonth).'月分';
+		// 	$ic['E4'] = intval($p['month']).'月分';
+		// 	$ic['J4'] = intval($excelmonth).'月分';
 
-			$srn = '7';
-			$ri=0;
-			foreach($p['salary'] as $emp){
-				$qa['dates']=$p['year'];
-				$qa['month']=$p['month'];
-				$qa['employee_idx']=$emp;
-				$d=$restbl->getSalaryDataInfo($qa);
+		// 	$srn = '7';
+		// 	$ri=0;
+		// 	foreach($p['salary'] as $emp){
+		// 		$qa['dates']=$p['year'];
+		// 		$qa['month']=$p['month'];
+		// 		$qa['employee_idx']=$emp;
+		// 		$d=$restbl->getSalaryDataInfo($qa);
 
-				if($d['workinfo']['required_work_days']>0){
-					$req_dates = $d['workinfo']['required_work_days'];
-				}
+		// 		if($d['workinfo']['required_work_days']>0){
+		// 			$req_dates = $d['workinfo']['required_work_days'];
+		// 		}
 
-				$ic['A'.($srn+$ri)] = ($ri+1);
-				$ic['B'.($srn+$ri)] = $d['employee_name_kanji_1']." ".$d['employee_name_kanji_2'];
-				$ic['C'.($srn+$ri)] = $d['grade_id'].$d['class_id'];
-				$ic['D'.($srn+$ri)] = $d['rank_id'];
-
-
-				$ic['E'.($srn+$ri)] = $d['salary_base'];
-				$ic['F'.($srn+$ri)] = $d['salary_overtime'];
-				$ic['G'.($srn+$ri)] = $d['salary_position'];
-				$ic['H'.($srn+$ri)] = $d['salary_retire'];
-				$ic['I'.($srn+$ri)] = $d['salary_housing'];
-
-				$ic['J'.($srn+$ri)] = $d['salary_overworktime_mins'];
-				$ic['K'.($srn+$ri)] = $d['salary_overworktime_amount'];
-				$ic['L'.($srn+$ri)] = $d['salary_60overtime_mins'];
-				$ic['M'.($srn+$ri)] = $d['salary_60overtime_amount'];
-				$ic['N'.($srn+$ri)] = $d['salary_overnight_mins'];
-				$ic['O'.($srn+$ri)] = $d['salary_overnight_amount'];
-				$ic['P'.($srn+$ri)] = $d['salary_holidaywork_mins'];
-				$ic['Q'.($srn+$ri)] = $d['salary_holidaywork_amount'];
-				$ic['R'.($srn+$ri)] = $d['salary_holidaynightwork_mins'];
-				$ic['S'.($srn+$ri)] = $d['salary_holidaynightwork_amount'];
-
-				$ic['T'.($srn+$ri)] = $d['salary_expense_amount'];
-				$ic['U'.($srn+$ri)] = $d['salary_other_benefit_amount_1'];
-				$ic['V'.($srn+$ri)] = $d['salary_other_benefit_comment_1'];
-				$ic['W'.($srn+$ri)] = $d['salary_other_benefit_amount_2'];
-				$ic['X'.($srn+$ri)] = $d['salary_other_benefit_comment_2'];
-				$ic['Y'.($srn+$ri)] = $d['salary_other_benefit_amount_3'];
-				$ic['Z'.($srn+$ri)] = $d['salary_other_benefit_comment_3'];
-
-				$ic['AA'.($srn+$ri)] = (($d['salary_tax_amount']>0)?"-".$d['salary_tax_amount']:"");
-				$ic['AB'.($srn+$ri)] = (($d['salary_deduction_amount_1']>0)?"-".$d['salary_deduction_amount_1']:"");
-				$ic['AC'.($srn+$ri)] = $d['salary_deduction_comment_1'];
-				$ic['AD'.($srn+$ri)] = (($d['salary_deduction_amount_2']>0)?"-".$d['salary_deduction_amount_2']:"");
-				$ic['AE'.($srn+$ri)] = $d['salary_deduction_comment_2'];
-				$ic['AF'.($srn+$ri)] = (($d['salary_deduction_amount_3']>0)?"-".$d['salary_deduction_amount_3']:"");
-				$ic['AG'.($srn+$ri)] = $d['salary_deduction_comment_3'];
-
-				$ri++;
-			}
-
-			$ic['C1'] = intval($req_dates);
-			$ic['C2'] = (intval($req_dates)*8);
+		// 		$ic['A'.($srn+$ri)] = ($ri+1);
+		// 		$ic['B'.($srn+$ri)] = $d['employee_name_kanji_1']." ".$d['employee_name_kanji_2'];
+		// 		$ic['C'.($srn+$ri)] = $d['grade_id'].$d['class_id'];
+		// 		$ic['D'.($srn+$ri)] = $d['rank_id'];
 
 
-			foreach ($ic as $cell => $content) {
-				$worksheet->getCell($cell)->setValue($content);
-			}
+		// 		$ic['E'.($srn+$ri)] = $d['salary_base'];
+		// 		$ic['F'.($srn+$ri)] = $d['salary_overtime'];
+		// 		$ic['G'.($srn+$ri)] = $d['salary_position'];
+		// 		$ic['H'.($srn+$ri)] = $d['salary_retire'];
+		// 		$ic['I'.($srn+$ri)] = $d['salary_housing'];
 
-			$writer = new Xlsx($spreadsheet);
-			if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/')){
-				mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/');
-			}
-			if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/')){
-				mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/');
-			}
-			$filename = date("YmdHis")."_".$_SESSION['userInfo']['user_email'].".xlsx";
-			$writer->save($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/'.$filename);
+		// 		$ic['J'.($srn+$ri)] = $d['salary_overworktime_mins'];
+		// 		$ic['K'.($srn+$ri)] = $d['salary_overworktime_amount'];
+		// 		$ic['L'.($srn+$ri)] = $d['salary_60overtime_mins'];
+		// 		$ic['M'.($srn+$ri)] = $d['salary_60overtime_amount'];
+		// 		$ic['N'.($srn+$ri)] = $d['salary_overnight_mins'];
+		// 		$ic['O'.($srn+$ri)] = $d['salary_overnight_amount'];
+		// 		$ic['P'.($srn+$ri)] = $d['salary_holidaywork_mins'];
+		// 		$ic['Q'.($srn+$ri)] = $d['salary_holidaywork_amount'];
+		// 		$ic['R'.($srn+$ri)] = $d['salary_holidaynightwork_mins'];
+		// 		$ic['S'.($srn+$ri)] = $d['salary_holidaynightwork_amount'];
 
-			$download_name = intval($p['month'])."月給与データ.xlsx";
-			$file_size = filesize($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/'.$filename);
-			header("Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-			header("Content-Length: ".$file_size);
-			header("Content-Disposition: attachment; filename=".$download_name);
-			readfile($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/'.$filename);
-			exit;
+		// 		$ic['T'.($srn+$ri)] = $d['salary_expense_amount'];
+		// 		$ic['U'.($srn+$ri)] = $d['salary_other_benefit_amount_1'];
+		// 		$ic['V'.($srn+$ri)] = $d['salary_other_benefit_comment_1'];
+		// 		$ic['W'.($srn+$ri)] = $d['salary_other_benefit_amount_2'];
+		// 		$ic['X'.($srn+$ri)] = $d['salary_other_benefit_comment_2'];
+		// 		$ic['Y'.($srn+$ri)] = $d['salary_other_benefit_amount_3'];
+		// 		$ic['Z'.($srn+$ri)] = $d['salary_other_benefit_comment_3'];
 
-			}
+		// 		$ic['AA'.($srn+$ri)] = (($d['salary_tax_amount']>0)?"-".$d['salary_tax_amount']:"");
+		// 		$ic['AB'.($srn+$ri)] = (($d['salary_deduction_amount_1']>0)?"-".$d['salary_deduction_amount_1']:"");
+		// 		$ic['AC'.($srn+$ri)] = $d['salary_deduction_comment_1'];
+		// 		$ic['AD'.($srn+$ri)] = (($d['salary_deduction_amount_2']>0)?"-".$d['salary_deduction_amount_2']:"");
+		// 		$ic['AE'.($srn+$ri)] = $d['salary_deduction_comment_2'];
+		// 		$ic['AF'.($srn+$ri)] = (($d['salary_deduction_amount_3']>0)?"-".$d['salary_deduction_amount_3']:"");
+		// 		$ic['AG'.($srn+$ri)] = $d['salary_deduction_comment_3'];
+
+		// 		$ri++;
+		// 	}
+
+		// 	$ic['C1'] = intval($req_dates);
+		// 	$ic['C2'] = (intval($req_dates)*8);
+
+
+		// 	foreach ($ic as $cell => $content) {
+		// 		$worksheet->getCell($cell)->setValue($content);
+		// 	}
+
+		// 	$writer = new Xlsx($spreadsheet);
+		// 	if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/')){
+		// 		mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/');
+		// 	}
+		// 	if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/')){
+		// 		mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/');
+		// 	}
+		// 	$filename = date("YmdHis")."_".$_SESSION['userInfo']['user_email'].".xlsx";
+		// 	$writer->save($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/'.$filename);
+
+		// 	$download_name = intval($p['month'])."月給与データ.xlsx";
+		// 	$file_size = filesize($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/'.$filename);
+		// 	header("Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+		// 	header("Content-Length: ".$file_size);
+		// 	header("Content-Disposition: attachment; filename=".$download_name);
+		// 	readfile($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/'.$filename);
+		// 	exit;
+
+		// 	}
 
 			$vm->data=$restbl->getSalaryDataList($q);
+			$vm->salaryidx=$restbl->ReadByIdx($salaryid);
+			$getSalaryId=$restbl->ReadByIdx($salaryid);
+			$idxExplode=explode(',',$getSalaryId['employee_idxs']);
+
 			$param['allload']='yes';
 			$param['work_status']='0';
 			$vm->employeelist = $restbl->getEmployeeList($param);
@@ -290,35 +307,27 @@ class IndexController extends AbstractActionController
 			$q=$this->params()->fromQuery();
 			$tbl=$this->getServiceLocator()->get('MasterTable');
 			$restbl=$this->getServiceLocator()->get('ResourcesTable');
-			$entry = $p['salaryentry'];
-			if($entry=="salaryentry"){
-				$salary_object=$p['salary_object'];
-				$salary_title=$p['salary_title'];
-				$payment_date=$p['payment_date'];
-				$transmission_date=$p['transmission_date'];
-				$total_memo=$p['total_memo'];
-				$wdate=$p['wdate'];
-				$writer=$p['writer'];
-				$approve_date=$p['approve_date'];
-				$approver=$p['approver'];
-				$update=$p['update'];
-				// $total_status=$p['total_status'];
+
+			if($p['salaryentry']=="salaryentry"){
 				$arr= [
-					'salary_object' => $salary_object,
-					'salary_title' => $salary_title,
-					'payment_date' => $payment_date,
-					'transmission_date' => $transmission_date,
-					'total_memo' => $total_memo,
-					'wdate' => $wdate,
-					'writer' => $writer,
-					'approve_date' => $approve_date,
-					'approver' => $approver,
-					'update' => $update,
+					'salary_object' => $p['salary_object'],
+					'employee_idxs' => $p['employee_idxs'],
+					'salary_title' => $p['salary_title'],
+					'payment_date' => $p['payment_date'],
+					'transmission_date' => $p['transmission_date'],
+					'total_memo' => $p['total_memo'],
+					'wdate' => $p['wdate'],
+					'writer' => $p['writer'],
+					'approve_date' => $p['approve_date'],
+					'approver' =>$p['approver'],
+					'update' =>$p['update'],
 				];
-				print_r($arr);exit;
+				$restbl->insertSalaryInfo($arr);
+				
+
 			echo "
 			<script>
-			self.location.href='/bp/agent/list';
+			self.location.href='/resources/salarydata';
 			</script>
 			";
 
@@ -415,9 +424,9 @@ class IndexController extends AbstractActionController
 		$salary['salary_total_yearly_view']=number_format($salary['detail']['salary_total_yearly']);
 
 		if($salary['rank_id']=='' || $salary['grade_id']=='' || $salary['class_id']==''){
-            header('Content-Type: text/html; charset=utf-8');
-            echo "<script type='text/javascript'>alert('等級・ランク情報を正しく入力してください。');history.go(-1);</script>";
-            exit;
+			header('Content-Type: text/html; charset=utf-8');
+			echo "<script type='text/javascript'>alert('等級・ランク情報を正しく入力してください。');history.go(-1);</script>";
+			exit;
 		}
 
 

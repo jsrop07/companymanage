@@ -259,7 +259,6 @@ class ResourcesTable {
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
     public function getSalaryDataList($q){
-
         $qry=$this->sql->select("employee_salarydata_detail")
             ->where(array(
                 "year"=>$q['dates'],
@@ -2252,7 +2251,6 @@ class ResourcesTable {
     
     $qry->order("total_idx DESC");
 
-    // 필터가 문자열일 때 처리
     if (is_numeric($filter)) {
         if ($filter === "0") { 
             $qry->where->equalTo("salary_object", "0");
@@ -2272,7 +2270,15 @@ class ResourcesTable {
     return $resultSet;
 }
 
-    
+  public function insertSalaryInfo($salaryValue) {
+    $salaryValue['salary_object'] = empty($salaryValue['salary_object']) ? null : $salaryValue['salary_object'];
 
+    $qry = $this->sql->insert("employee_salarydata_list")->values($salaryValue);
+    return $this->sql->prepareStatementForSqlObject($qry)->execute();
+  }
 
+  public function ReadByIdx($idx) {
+    $qry = $this->sql->select("employee_salarydata_list")->where(["total_idx" => $idx]);
+    return $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+}
 }

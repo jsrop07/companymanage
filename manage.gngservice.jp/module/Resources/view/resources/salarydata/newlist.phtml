@@ -67,49 +67,52 @@
             <!-- <th class='text-center' style=''><input type='checkbox' onclick='checkall(this);'></th> -->
         </tr>
         <?php $aii = 1;  
-if (sizeof($this->employee_list) > 0):
-    $abci = 0;
-    foreach ($this->employee_list as $l):
-        $abci++; ?>
-        <tr>
-            <td class='text-center' style='width:50px;'><?php echo $abci; ?></td>
-            <td class='text-left'>
-                <a href='/resources/salarydataedit?employee_idx=<?php echo $l['id']; ?>&dates=<?php echo $l['payment_date']; ?>&month=<?php echo date("m", strtotime($l['payment_date'])); ?>'>
-                    <?php echo $l['title']; ?>
-                </a>
-            </td>
-            <td class='text-center'>
-              <?php switch ($l['object']){
-                case 0:
-                  echo '給与';
-                  break;
-                case 1:
-                  echo '賞与';
-                  break;
-              }
-              ?>
-            </td>
-            <td class='text-right'><?php echo number_format($l['total_salary_amount']); ?></td>
-            <td class='text-right'><?php echo number_format($l['salary_total_default_amount']); ?></td>
-            <td class='text-right'><?php echo number_format($l['salary_total_overtime_amount']); ?></td>
-            <td class='text-center'><?php echo $l['payment_date']; ?></td>
-            <td class='text-center'>
-              <?php switch ($l['status']){
-                case '0':
-                  echo '<button class="btn btn-success btn-sm">承認依頼</button>';
-                  break;
-                case '1':
-                  echo '依頼中';
-                  break;
-              } ?>
-            </td>
-            <td class='text-center'><?php echo $l['transmission_date']; ?></td>
-            <td class='text-center'><?php echo $l['update']; ?></td>
-            <td class='text-left'><?php echo $l['memo']; ?></td>
-        </tr>
-    <?php $aii++;
-    endforeach;
-else: ?>  
+          if (sizeof($this->employee_list) > 0):
+            $abci = 0;
+            foreach ($this->employee_list as $l):
+              $abci++; ?>
+                <tr>
+                    <td class='text-center' style='width:50px;'><?php echo $startCurrentNum--; ?></td>
+                    <td class='text-left'>
+                      <a href='/resources/salarydatadetail?id=<?php echo $l['id']; ?>'>
+                        <?php echo $l['title']; ?>
+                      </a>
+                    </td>
+                    <td class='text-center'>
+                      <?php switch ($l['object']){
+                        case null:
+                          echo '全て';
+                          break;
+                        case 0:
+                          echo '給与';
+                          break;
+                        case 1:
+                          echo '賞与';
+                          break;
+                      }
+                      ?>
+                    </td>
+                    <td class='text-right'><?php echo number_format($l['total_salary_amount']); ?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_total_default_amount']); ?></td>
+                    <td class='text-right'><?php echo number_format($l['salary_total_overtime_amount']); ?></td>
+                    <td class='text-center'><?php echo $l['payment_date']; ?></td>
+                    <td class='text-center'>
+                      <?php switch ($l['status']){
+                        case '0':
+                          echo '<button class="btn btn-success btn-sm">承認依頼</button>';
+                          break;
+                        case '1':
+                          echo '依頼中';
+                          break;
+                      } ?>
+                    </td>
+                    <td class='text-center'><?php echo $l['transmission_date']; ?></td>
+                    <td class='text-center'><?php echo $l['update']; ?></td>
+                    <td class='text-left'><?php echo $l['memo']; ?></td>
+                </tr>
+              <?php $aii++;
+            endforeach;
+        else: ?>  
     <tr>
         <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;font-weight:bold;'>データがありません。</td>
     </tr>
@@ -121,10 +124,10 @@ else: ?>
         <div style="flex-grow: 1; text-align: center;">
             <?php
             echo $this->paginationControl(
-                $this->employee_list, // employee_list로 변경
-                'sliding', // 페이지네이션 스타일
-                array('layout/pagination', 'Notice'), // 레이아웃 파일
-                array('url' => "/resources/salarydata?sort=&page=") // 쿼리 스트링에 페이지 번호 포함
+                $this->employee_list, 
+                'sliding',
+                array('layout/pagination', 'Notice'),
+                array('url' => "/resources/salarydata?sort=&page=")
             );
             ?>
         </div>
