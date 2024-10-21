@@ -48,7 +48,6 @@
 	<table class='table  '>
 		<tr class='thead'>
 			<th class='text-center' style='width:190px;'>申請日時</th>
-			<th class='text-center' style='min-width:120px;'>申請内容</th>
 			<th class='text-center' style='min-width:170px;'>申請者</th>
 			<th class='text-center' style=''>期間</th>
 			<th class='text-center' style=''>出発⇔到着</th>
@@ -67,14 +66,6 @@
 
 				<tr style='cursor:pointer' onclick='location.href="/system/passconsent/detail?consent_idx=<?php echo $l['consent_idx']?>";'>
 					<td class='text-center'><?php echo date("Y/m/d H:i",strtotime($l['consent_date']))?></td>
-					<td class='text-center'><?php switch($l['consent_type']){
-						case "01": echo "勤怠報告(".substr($l['inside_column1'],0,4)."年".intval(substr($l['inside_column1'],-2,2))."月)"; break;
-						case "02": echo "休暇申請"; break;
-						case "03": echo "定期券"; break;
-						case "04": echo "図書購入"; break;
-						case "05": echo "社員情報修正"; break;
-						case "11": echo "勤怠報告(".substr($l['inside_column1'],0,4)."年".intval(substr($l['inside_column1'],-2,2))."月)"; break;
-					}?></td>
 					<td class='text-center'><?php echo $l['consent_name'];?></td>
 					<td class='text-center'><?php echo date("Y/m",strtotime($indata[4]));?></td>
 					<td class='text-center'><?php echo $indata[1]."⇔".$indata[3]; if($indata[2]!=''){ echo "（経由：".$indata[2]."）"; }?></td>
