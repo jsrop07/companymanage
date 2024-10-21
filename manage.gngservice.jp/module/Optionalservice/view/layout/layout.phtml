@@ -175,7 +175,7 @@
 			</div>
 		</header>
 		
-		<nav class="menubar" style='overflow:hidden;overflow-x:auto;'>
+		<nav style='overflow:hidden;overflow-x:auto;'>
 			<?php
 				$server_uri = $_SERVER["REQUEST_URI"];
 
@@ -210,6 +210,7 @@
 					$smain_uri[]="/system/consent";
 					$smain_uri[]="/application/job";
 					$smain_uri[]="/application/tax";
+					$smain_uri[]="/system/yasumiconsent";
 					$smain_uri[]="/system/passconsent";
 					$main_uri[] = $smain_uri;
 					$main_title[] = "各種申請管理";
@@ -349,6 +350,9 @@
 								"/system/consent"
 							], 
 							[
+								"/system/yasumiconsent"
+							], 
+							[
 								"/system/passconsent"
 							], 
 							[
@@ -358,7 +362,7 @@
 								"/application/tax"
 							]
 						];
-					$sub_title[] = ["承認管理", "定期券承認管理", "在職証明書発行管理", "源泉徴収票発行管理"];
+					$sub_title[] = ["承認管理", "休暇承認管理", "定期券承認管理", "在職証明書発行管理", "源泉徴収票発行管理"];
 				}
 				if($perm->point=='y'){
 					$sub_uri[] = [

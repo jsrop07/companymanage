@@ -609,6 +609,54 @@ class ServiceController extends AbstractActionController
 
 
 
+	/* system / consent */
+	public function yasumiconsentAction(){
+		$this->loginCheck();
+
+		$tbl=$this->getServiceLocator()->get('CommonTable');
+		$deftbl=$this->getServiceLocator()->get('DefaultTable');
+		$config=$this->getServiceLocator()->get('config');
+		$q=$this->params()->fromQuery();
+
+		$translate = $this->getServiceLocator()->get('viewhelpermanager')->get('translate');
+		$metaInfo=array();
+		$this->layout()->setVariables($metaInfo);
+		$this->layout()->pagename='main';
+
+		$vm=new ViewModel();
+		$vm->config=$config;
+		$vm->myinfo=$myinfo;
+		$qq=[];
+		$q['consent_type']='02';
+		foreach($q as $qk=> $qv){
+			$qv=strip_tags(stripslashes(str_replace("'","`",$qv)));
+			$qq[$qk]=$qv;
+		}
+		$vm->q=$qq;
+//		echo "<pre>";print_r($config);exit;
+		$vm->range=$config['FORM_DATA']['SYSTEM_ACCESS_RANGE'];
+
+		$vm->loglist=$tbl->getConsentlist($q);
+        $vm->loglist->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+        $vm->loglist->setItemCountPerPage(15);
+        $vm->holiday_type=$tbl->getHolidayType();
+
+
+		foreach($vm->loglist as $v){
+			$pe['start_date']=$v['inside_column1'];
+			$pe['end_date']=$v['inside_column2'];
+			$peres=$tbl->calcAttandanceHolidays($pe);
+			$vvm[] = $peres;
+		}
+		$vm->yasumidays = $vvm;
+		$vars=array('config'=>$config,'myinfo'=>$myinfo);
+		$vm->setTemplate("common/system/yasumiconsent.phtml");
+		$this->layout()->setVariables($vars);
+
+		return $vm;
+	}
+
+
 
 
 	public function masterAction(){
@@ -2015,6 +2063,53 @@ class ServiceController extends AbstractActionController
 	}
 
 
+	public function yasumiconsentdetailAction(){
+		$this->loginCheck();
+
+		$tbl=$this->getServiceLocator()->get('CommonTable');
+		$deftbl=$this->getServiceLocator()->get('DefaultTable');
+		$atttbl=$this->getServiceLocator()->get('AttendanceTable');
+		$config=$this->getServiceLocator()->get('config');
+		$q=$this->params()->fromQuery();
+
+		$translate = $this->getServiceLocator()->get('viewhelpermanager')->get('translate');
+		$metaInfo=array();
+		$this->layout()->setVariables($metaInfo);
+		$this->layout()->pagename='main';
+
+		$vm=new ViewModel();
+		$vm->config=$config;
+		$vm->myinfo=$myinfo;
+		$qq=[];
+		foreach($q as $qk=> $qv){
+			$qv=strip_tags(stripslashes(str_replace("'","`",$qv)));
+			$qq[$qk]=$qv;
+		}
+		$vm->q=$qq;
+		$vm->consent_idx=$vm->q['consent_idx'];
+		$vm->range=$config['FORM_DATA']['SYSTEM_ACCESS_RANGE'];
+		$vm->data=$tbl->getConsentinfo($vm->q['consent_idx']);
+        $vm->consenter=$tbl->getConsenterIdx($vm->q);
+        $vm->holiday_type=$tbl->getHolidayType();
+
+
+		if($vm->data['consent_type']=='03'){
+			$pe['start_date']=$vm->data['inside_column1'];
+			$pe['end_date']=$vm->data['inside_column2'];
+		    $peres=$tbl->calcAttandanceHolidays($pe);
+		    $vm->data_holiday_days=$peres;
+		}
+
+		$mastertbl=$this->getServiceLocator()->get('MasterTable');
+		$mq['idx']='1';
+		$vm->paymentconsenter = $mastertbl->getPaymentmanagerInfo($mq);
+
+		$vars=array('config'=>$config,'myinfo'=>$myinfo);
+		$vm->setTemplate("common/system/yasumiconsentdetail.phtml");
+		$this->layout()->setVariables($vars);
+
+		return $vm;
+	}
 
 
 

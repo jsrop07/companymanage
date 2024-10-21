@@ -1,0 +1,913 @@
+<!-- <?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/application.phtml';?> -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item"><a href='/application'>各種申請管理</a></li>
+    <li class="breadcrumb-item active"><a href='/system/yasumiconsent'>休暇承認管理</a></li>
+    <li class="breadcrumb-item active">休暇承認詳細</li>
+  </ol>
+</nav>
+<!-- 修正
+作成：丁錫圓
+作成日：2024/02/16
+修正前：
+<h1>承認一覧</h1>
+修正後： -->
+<h1><img src="/img/ic_menu02_round_bl.svg">休暇承認詳細</h1>
+<!-- ここまで -->
+
+
+<!-- css変更
+	作成：林
+	修正：朴夏成
+	修正日：2024/02/12
+-->
+
+<!-- 修正前： <?php /* ?>
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body .last{margin-bottom:0;padding-bottom:0;border:0;}
+	.card .card-body{padding-bottom:0;}
+</style>
+
+<input type='hidden' id='consent_idx' value='<?php echo $this->consent_idx?>'/>
+
+<div class='card' style="margin-top:40px;">
+	<div class='card-header'>承認情報</div>
+	<div class='card-body'>
+		<dl class="row">
+			<dt class="col-sm-3">申請内容</dt>
+			<dd class="col-sm-9"><?php 
+				switch($this->data['consent_type']){
+					case "01": echo "勤怠報告(".substr($this->data['inside_column1'],0,4)."年".intval(substr($this->data['inside_column1'],-2,2))."月)"; break;
+					case "02": echo "休暇申請"; break;
+					case "03": echo "定期券"; break;
+					case "04": echo "図書購入"; break;
+					case "05": echo "社員情報修正"; break;
+
+
+				}
+			?></dd>
+			<dt class="col-sm-3">申請者</dt>
+			<dd class="col-sm-9"><a href='/resources/employeeview?idx=<?php echo $this->data['consent_id']?>'><?php echo $this->data['consent_name']?></a>&nbsp;
+				<?php if($this->data['depart_name']!='' || $this->data['position_name']!=''){
+					echo "(".$this->data['depart_name'];
+					if($this->data['depart_name']!='' && $this->data['position_name']){
+						echo " ";
+					}
+					echo $this->data['position_name'].")";
+				}?></dd>
+
+			<dt class="col-sm-3">申請日時</dt>
+			<dd class="col-sm-9"><?php echo date("Y年m月d日　H時i分",strtotime($this->data['consent_date']))?></dd>
+
+			<dt class="col-sm-3">承認状態</dt>
+			<dd class="col-sm-9"><b style='color:red;'><?php echo $this->range[$this->data['consent_status']]?></b></dd>
+
+			<dt class="col-sm-3">中間承認者</dt>
+			<dd class="col-sm-9"><?php if($this->data['mid_consenter']!=''){  echo $this->data['mid_consenter']; }else{ echo "<span style='color:gray;'>未定</span>"; }?></dd>
+
+			<dt class="col-sm-3 last">最終承認者</dt>
+			<dd class="col-sm-9 last"><?php if($this->data['last_consenter']!=''){ echo $this->data['last_consenter']; }else{ echo "<span style='color:gray;'>未定</span>"; }?></dd>
+		</dl>
+	</div>
+</div>
+
+
+<div class='card' style='margin-top:20px;'>
+	<div class='card-header'>提出情報</div>
+	<div class='card-body'>
+		<?php if($this->data['consent_type']=='01'):?>
+			<dl class='row'>
+				<dt class="col-sm-3">年月</dt>
+				<dd class="col-sm-9"><?php echo substr($this->data['inside_column1'],0,4);?>年<?php echo intval(substr($this->data['inside_column1'],-2,2))?>月</dd>
+				<dt class="col-sm-3">内容</dt>
+				<dd class="col-sm-9"><a href='/attendance/log_member?employee_idx=<?php echo $this->data['consent_id']?>&dates=<?php echo substr($this->data['inside_column1'],0,4);?>-<?php echo (substr($this->data['inside_column1'],-2,2))?>' target='_blank'>内容はこちら</a></dd>
+				
+			</dl>
+		<?php endif?>
+		<?php if($this->data['consent_type']=='02'):?>
+			<dl class='row'>
+				<dt class="col-sm-3">区分</dt>
+				<dd class="col-sm-9">
+					<?php
+						foreach($this->holiday_type as $ht){
+							if(strstr($this->data['inside_column3'],$ht['holiday_code'])){ echo $ht['holiday_name']; }
+						}
+					?>
+				</dd>
+				<dt class="col-sm-3">休み日時</dt>
+				<dd class="col-sm-9"><?php echo date("Y年m月d日",strtotime($this->data['inside_column1']."000000"))?> ~ <?php echo date("Y年m月d日",strtotime($this->data['inside_column2']."000000"))?>
+					（<?php echo $this->data_holiday_days?>日間）
+				</dd>
+				<dt class="col-sm-3 last">理由</dt>
+				<dd class="col-sm-9 last"><?php echo $this->data['inside_column4']?></dd>
+			</dl>
+		<?php endif?>
+		<?php if($this->data['consent_type']=='05'):?>
+			<dl class='row'>
+				<dt class="col-sm-3">更新内容</dt>
+				<dd class="col-sm-9">
+					<?php
+						$af=explode(":A:A:",$this->data['inside_column3']);
+						if($this->data['inside_column4']!=''){
+							$of=explode(":A:A:",$this->data['inside_column4']);
+						}else{
+							$ofo=
+                $consenter['userinfo']['employee_name_kanji_1'].":A:A:".
+                $consenter['userinfo']['employee_name_kanji_2'].":A:A:".
+                $consenter['userinfo']['employee_name_kana_1'].":A:A:".
+                $consenter['userinfo']['employee_name_kana_2'].":A:A:".
+                $consenter['userinfo']['employee_name_eng_1'].":A:A:".
+                $consenter['userinfo']['employee_name_eng_2'].":A:A:".
+                $consenter['userinfo']['gender'].":A:A:".$consenter['userinfo']['birthday'].":A:A:".
+                $consenter['userinfo']['tel_1']."-".$consenter['userinfo']['tel_2']."-".$consenter['userinfo']['tel_3'].":A:A:".
+                $consenter['userinfo']['postal_code'].":A:A:".
+                $consenter['userinfo']['address_1'].":A:A:".$consenter['userinfo']['address_2'].":A:A:".
+                $consenter['userinfo']['near_station'].":A:A:".$consenter['userinfo']['married'].":A:A:";
+							$of=explode(":A:A:",$ofo);
+						}
+						$uf=$consenter['userinfo'];
+					?>
+					<table class='table  table-bordered'>
+						<tr>
+							<th>項目</th>
+							<th>変更前</th>
+							<th>変更後</th>
+						</tr>
+						<tr>
+							<th>名前（漢字）</th>
+							<td><?php echo $of[0]?> <?php echo $of[1]?></td>
+							<td><?php if($of[0]!=$af[0] || $of[1]!=$af[1]){echo "<span style='color:red;'>";}?> <?php echo $af[0];?> <?php echo $af[1];?></span></td>
+						</tr>
+						<tr>
+							<th>名前（カナ）</th>
+							<td><?php echo $of[2]?> <?php echo $of[3]?></td>
+							<td><?php if($of[2]!=$af[2] || $of[3]!=$af[3]){echo "<span style='color:red;'>";}?> <?php echo $af[2];?> <?php echo $af[3];?></span></td>
+						</tr>
+						<tr>
+							<th>名前（英語）</th>
+							<td><?php echo $of[4]?> <?php echo $of[5]?></td>
+							<td><?php if($of[4]!=$af[4] || $of[5]!=$af[5]){echo "<span style='color:red;'>";}?> <?php echo $af[4];?> <?php echo $af[5];?></span></td>
+						</tr>
+						<tr>
+							<th>性別</th>
+							<td><?php switch($of[6]){ case "1": echo "男性"; break; case "2": echo "女性"; break; }?></td>
+							<td><?php if($of[6]!=$af[6]){echo "<span style='color:red;'>";}?> <?php switch($af[6]){ case "1": echo "男性"; break; case "2": echo "女性"; break; }?></span></td>
+						</tr>
+						<tr>
+							<th>生年月日</th>
+							<td><?php echo $of[7];?></td>
+							<td><?php if($of[7]!=$af[7]){echo "<span style='color:red;'>";}?> <?php echo $af[7];?></span></td>
+						</tr>
+						<tr>
+							<th>連絡先</th>
+							<td><?php echo $of[8];?></td>
+							<td><?php if($of[8]!=$af[8]){echo "<span style='color:red;'>";}?> <?php echo $af[8];?></span></td>
+						</tr>
+						<tr>
+							<th>住所</th>
+							<td>〒<?php echo $of[9];?><br/><?php echo $of[10];?> <?php echo $of[11];?></td>
+							<td>〒<?php if($of[9]!=$af[9]){echo "<span style='color:red;'>";}?> <?php echo $af[9];?></span>
+								<br/><?php if($of[10]!=$af[10]){echo "<span style='color:red;'>";}?> <?php echo $af[10];?></span> 
+								<?php if($of[11]!=$af[11]){echo "<span style='color:red;'>";}?> <?php echo $af[11];?></span></td>
+						</tr>
+						<tr>
+							<th>最寄り駅</th>
+							<td><?php echo $of[12];?></td>
+							<td><?php if($of[12]!=$af[12]){echo "<span style='color:red;'>";}?> <?php echo $af[12];?></span></td>
+						</tr>
+						<tr>
+							<th>配偶者</th>
+							<td><?php switch($of[13]){ case "1": echo "有り"; break; case "0": echo "無し"; break; }?></td>
+							<td><?php if($of[13]!=$af[13]){echo "<span style='color:red;'>";}?> <?php switch($af[13]){ case "1": echo "有り"; break; case "0": echo "無し"; break; }?></span></td>
+						</tr>
+						<tr>
+							<th>コメント</th>
+							<td><?php echo $uf['comment'];?></td>
+							<td><?php if($uf['comment']!=$af[14]){echo "<span style='color:red;'>";}?> <?php echo $af[14];?></span></td>
+						</tr>
+						<tr>
+							<th>写真</th>
+							<td><img style='max-height:200px;' src='/member_face/<?php echo $uf['employee_idx']."_old"?>'/>&nbsp;</td>
+
+							<td><?php if($this->data['inside_column5']!=''):?><img style='max-height:200px;' src='data:image/jpg;base64,<?php echo ($this->data['inside_column5'])?>'/><?php else:?>変更無し<?php endif?></td>
+						</tr>
+					</table>
+				</dd>
+				<dt class="col-sm-3">申請日</dt>
+				<dd class="col-sm-9"><?php echo date("Y年m月d日",strtotime($this->data['inside_column1']))?>
+				</dd>
+			</dl>
+		<?php endif?>
+	</div>
+</div>
+
+<div class='card' style='margin-top:20px;'>
+	<div class='card-header'>承認履歴</div>
+	<div class='card-body' style='padding:0;'>
+		<table class='table '>
+			<tr style='background-color:#aaaaaa;color:white;'>
+				<th style='width:200px;text-align:center;'>日付</th>
+				<th style='width:200px;text-align:center;'>内容</th>
+				<th>コメント</th>
+				<th style='width:200px;text-align:center;'>登録者</th>
+			</tr>
+			<?php foreach($this->data['history'] as $h):?>
+				<tr>
+					<td style='text-align:center;'><?php echo date("Y/m/d H:i",strtotime($h['record_update_date']))?></td>
+					<td style='text-align:center;'><?php switch($h['consent_action']){
+						case "1": echo "申請"; break;
+						case "2": echo "中間承認済み"; break;
+						case "3": echo "最終承認済み"; break;
+						case "4": echo "却下"; break;
+						case "5": echo "申請取り消し"; break;
+						case "6": echo "申請変更"; break;
+						case "7": echo "承認取り消し"; break;
+					}?></td>
+					<td><?php echo $h['consent_comment']?></td>
+					<td style='text-align:center;'><?php echo $h['consenter_name']?></td>
+				</tr>
+			<?php endforeach?>
+		</table>
+	</div>
+</div>
+<?php */ ?> -->
+
+<!-- 修正後： -->
+<style type="text/css">
+	dl.emegra {
+		grid-template-columns: 120px 1fr;
+	}
+	
+	table.emegra.update > thead > tr,
+	table.emegra.update > tbody > tr {
+		grid-template-columns: 140px repeat(2, 1fr);
+		text-align: left;
+	}
+	table.emegra.approval > thead > tr,
+	table.emegra.approval > tbody > tr {
+		grid-template-columns: repeat(4, 1fr);
+		text-align: left;
+	}
+</style>
+
+
+
+<?php
+if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
+	$consent_status='2';
+}else{
+	$consent_status=$this->data['consent_status'];
+}?>
+
+<input type="hidden" id="consent_idx" value="<?php echo $this->consent_idx ?>"/>
+
+<div class="card emegra">
+	<div class="card-header"><div class="deco"></div>承認情報</div>
+
+	<div class="card-body">
+		<dl class="emegra">
+			<dt>申請内容</dt>
+			<dd>
+				<?php
+					switch ($this->data["consent_type"]) {
+						case "01": echo "勤怠報告(" . substr($this->data["inside_column1"], 0, 4) . "年" . intval(substr($this->data["inside_column1"], -2, 2)) . "月)"; break;
+						case "02": echo "休暇申請"; break;
+						case "03": echo "定期券"; break;
+						case "04": echo "図書購入"; break;
+						case "05": echo "社員情報修正"; break;
+						case "11": echo "勤怠報告(".substr($this->data['inside_column1'],0,4)."年".intval(substr($this->data['inside_column1'],-2,2))."月)"; break;
+					}
+				?>
+			</dd>
+
+			<dt>申請者</dt>
+			<dd>
+				<a href="/resources/employeeview?idx=<?php echo $this->data["consent_id"] ?>"><?php echo $this->data["consent_name"] ?></a>&nbsp;
+				<?php
+					if ($this->data["depart_name"] != "" || $this->data["position_name"] != "") {
+						echo "(" . $this->data["depart_name"];
+						if ($this->data["depart_name"] != "" && $this->data["position_name"]) { echo " "; }
+						echo $this->data["position_name"] . ")";
+					}
+				?>
+			</dd>
+
+			<dt>申請日時</dt>
+			<dd><?php echo date("Y年m月d日　H時i分", strtotime($this->data["consent_date"])) ?></dd>
+
+			<dt>承認状態</dt>
+			<dd><b style="color: red;"><?php echo $this->range[$consent_status] ?></b></dd>
+
+			<dt>中間承認者</dt>
+			<dd><?php if ($this->data["mid_consenter"] != "") {  echo $this->data["mid_consenter"]; } else { echo "<span style='color: gray;'>未定</span>"; } ?></dd>
+
+			<dt>最終承認者</dt>
+			<dd><?php if ($this->data["last_consenter"] != "") { echo $this->data["last_consenter"]; } else { echo "<span style='color: gray;'>未定</span>"; } ?></dd>
+		</dl>
+	</div>
+</div>
+
+<div class="card emegra">
+	<div class="card-header"><div class="deco"></div>提出情報</div>
+
+	<div class="card-body">
+		<?php if ($this->data["consent_type"] == "01"): ?>
+			<dl class="emegra">
+				<dt>年月</dt>
+				<dd><?php echo substr($this->data["inside_column1"], 0, 4); ?>年<?php echo intval(substr($this->data["inside_column1"], -2, 2)) ?>月</dd>
+
+				<dt>内容</dt>
+				<dd><a href="/attendance/log_member?employee_idx=<?php echo $this->data["consent_id"] ?>&dates=<?php echo substr($this->data["inside_column1"], 0, 4); ?>-<?php echo (substr($this->data["inside_column1"], -2, 2)) ?>" target="_blank">内容はこちら</a></dd>
+			</dl>
+		<?php endif; ?>
+
+		<?php if ($this->data["consent_type"] == "11"): ?>
+			<dl class="emegra">
+				<dt>年月</dt>
+				<dd><?php echo substr($this->data["inside_column1"], 0, 4); ?>年<?php echo intval(substr($this->data["inside_column1"], -2, 2)) ?>月</dd>
+
+				<dt>内容</dt>
+				<dd><a href="/attendance/log_member_2024?employee_idx=<?php echo $this->data["consent_id"] ?>&dates=<?php echo substr($this->data["inside_column1"], 0, 4); ?>-<?php echo (substr($this->data["inside_column1"], -2, 2)) ?>" target="_blank">内容はこちら</a></dd>
+			</dl>
+		<?php endif; ?>
+
+		<?php if ($this->data["consent_type"] == "02"): ?>
+			<dl class="emegra">
+				<dt>区分</dt>
+				<dd><?php foreach ($this->holiday_type as $ht) { if (strstr($this->data["inside_column3"], $ht["holiday_code"])) { echo $ht["holiday_name"]; }} ?></dd>
+
+				<dt>休み日時</dt>
+				<dd>
+					<?php echo date("Y年m月d日", strtotime($this->data["inside_column1"] . "000000")) ?> ~ <?php echo date("Y年m月d日", strtotime($this->data["inside_column2"] . "000000")) ?>
+					（<?php echo $this->data_holiday_days?>日間）
+				</dd>
+
+				<dt>理由</dt>
+				<dd><?php echo $this->data["inside_column4"] ?></dd>
+			</dl>
+		<?php endif; ?>
+		<?php $exp = explode("|",$this->data['inside_column2']);?>
+
+
+		<?php if ($this->data["consent_type"] == "03"): ?>
+			<dl class="emegra">
+				<dt>区分</dt>
+				<dd><?php switch($this->data['inside_column1']){
+					case "0": echo "定期券";break;
+					case "1": echo "交通費";break;
+				} ?></dd>
+
+				<dt>出発↔到着</dt>
+				<dd>
+					<?php echo $exp[1]." ↔ ".$exp[3];?>
+					<?php if($exp[2]!=''):?>（経由：<?php echo $exp[2]?>）<?php endif?>
+				</dd>
+				<dt>期間</dt>
+				<dd>
+					<?php echo $exp[5]?>ヶ月（<?php echo $exp[6]?>～<?php echo $exp[7]?>）
+					<?php if($exp[2]!=''):?>（経由：<?php echo $exp[2]?>）<?php endif?>
+				</dd>
+				<dt>金額</dt>
+				<dd>
+					<?php echo number_format($this->data['inside_column3'])?>円
+					　　<a href='https://www.navitime.co.jp/transfer/pass/result?orvStationName=<?php echo $exp[1]?>&dnvStationName=<?php echo $exp[3]?>' target='_blank' style='text-decoration: underline;'>NAVITIMEから確認</a>
+				</dd>
+
+				<dt>理由</dt>
+				<dd><?php echo $this->data["inside_column4"] ?></dd>
+			</dl>
+		<?php endif; ?>
+
+		<?php if ($this->data["consent_type"] == "05"): ?>
+			<dl class="emegra">
+				<dt>更新内容</dt>
+				<dd>
+					<?php
+						$af = explode(":A:A:", $this->data["inside_column3"]);
+						if ($this->data["inside_column4"] != "") {
+							$of = explode(":A:A:", $this->data["inside_column4"]);
+						} else {
+							$ofo =
+								$consenter["userinfo"]["employee_name_kanji_1"] . ":A:A:" .
+								$consenter["userinfo"]["employee_name_kanji_2"] . ":A:A:" .
+								$consenter["userinfo"]["employee_name_kana_1"] . ":A:A:" .
+								$consenter["userinfo"]["employee_name_kana_2"] . ":A:A:" .
+								$consenter["userinfo"]["employee_name_eng_1"] . ":A:A:" .
+								$consenter["userinfo"]["employee_name_eng_2"] . ":A:A:" .
+								$consenter["userinfo"]["gender"] . ":A:A:" . $consenter["userinfo"]["birthday"] . ":A:A:" .
+								$consenter["userinfo"]["tel_1"] . "-" . $consenter["userinfo"]["tel_2"] . "-" . $consenter["userinfo"]["tel_3"] . ":A:A:" .
+								$consenter["userinfo"]["postal_code"] . ":A:A:" .
+								$consenter["userinfo"]["address_1"] . ":A:A:" . $consenter["userinfo"]["address_2"] . ":A:A:" .
+								$consenter["userinfo"]["near_station"] . ":A:A:" . $consenter["userinfo"]["married"] . ":A:A:";
+							$of = explode(":A:A:", $ofo);
+						}
+						$uf = $consenter["userinfo"];
+					?>
+					<table class="emegra update">
+						<thead>
+							<tr>
+								<th>項目</th>
+								<th>変更前</th>
+								<th>変更後</th>
+							</tr>
+						</thead>
+
+						<tbody>
+							<tr>
+								<th>名前（漢字）</th>
+								<td><?php echo $of[0] ?> <?php echo $of[1] ?></td>
+								<td><?php if ($of[0] != $af[0] || $of[1] != $af[1]) {echo "<span style='color: red;'>";} ?> <?php echo $af[0]; ?> <?php echo $af[1]; ?></span></td>
+							</tr>
+							<tr>
+								<th>名前（カナ）</th>
+								<td><?php echo $of[2]?> <?php echo $of[3]?></td>
+								<td><?php if ($of[2] != $af[2] || $of[3] != $af[3]) {echo "<span style='color: red;'>";} ?> <?php echo $af[2]; ?> <?php echo $af[3]; ?></span></td>
+							</tr>
+							<tr>
+								<th>名前（英語）</th>
+								<td><?php echo $of[4] ?> <?php echo $of[5] ?></td>
+								<td><?php if ($of[4] != $af[4] || $of[5] != $af[5]) {echo "<span style='color: red;'>";} ?> <?php echo $af[4]; ?> <?php echo $af[5]; ?></span></td>
+							</tr>
+							<tr>
+								<th>性別</th>
+								<td><?php switch ($of[6]) { case "1": echo "男性"; break; case "2": echo "女性"; break; } ?></td>
+								<td><?php if ($of[6] != $af[6]) { echo "<span style='color: red;'>"; } ?> <?php switch ($af[6]) { case "1": echo "男性"; break; case "2": echo "女性"; break; } ?></span></td>
+							</tr>
+							<tr>
+								<th>生年月日</th>
+								<td><?php echo $of[7]; ?></td>
+								<td><?php if ($of[7] != $af[7]) {echo "<span style='color: red;'>"; } ?> <?php echo $af[7]; ?></span></td>
+							</tr>
+							<tr>
+								<th>連絡先</th>
+								<td><?php echo $of[8]; ?></td>
+								<td><?php if ($of[8] != $af[8]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[8]; ?></span></td>
+							</tr>
+							<tr>
+								<th>住所</th>
+								<td>〒<?php echo $of[9]; ?><br/><?php echo $of[10]; ?> <?php echo $of[11]; ?></td>
+								<td>
+									〒
+									<?php if ($of[9] != $af[9]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[9]; ?></span><br/>
+									<?php if ($of[10] != $af[10]) { echo "<span style='color:red;'>"; } ?> <?php echo $af[10]; ?></span> 
+									<?php if ($of[11] != $af[11]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[11]; ?></span>
+								</td>
+							</tr>
+							<tr>
+								<th>最寄り駅</th>
+								<td><?php echo $of[12]; ?></td>
+								<td><?php if ($of[12] != $af[12]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[12]; ?></span></td>
+							</tr>
+							<tr>
+								<th>配偶者</th>
+								<td><?php switch ($of[13]) { case "1": echo "有り"; break; case "0": echo "無し"; break; } ?></td>
+								<td><?php if ($of[13] != $af[13]) { echo "<span style='color: red;'>"; } ?> <?php switch ($af[13]) { case "1": echo "有り"; break; case "0": echo "無し"; break; } ?></span></td>
+							</tr>
+							<tr>
+								<th>コメント</th>
+								<td><?php echo $uf["comment"]; ?></td>
+								<td><?php if ($uf["comment"] != $af[14]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[14]; ?></span></td>
+							</tr>
+							<tr>
+								<th>写真</th>
+								<td><img style="max-height: 200px;" src="/member_face/<?php echo $uf["employee_idx"] . "_old" ?>"/>&nbsp;</td>
+								<td><?php if ($this->data["inside_column5"] != ""): ?><img style="max-height: 200px;" src="data:image/jpg;base64,<?php echo ($this->data["inside_column5"]) ?>"/><?php else: ?>変更無し<?php endif; ?></td>
+							</tr>
+						</tbody>
+					</table>
+				</dd>
+				
+				<dt>申請日</dt>
+				<dd><?php echo date("Y年m月d日", strtotime($this->data["inside_column1"])) ?></dd>
+			</dl>
+		<?php endif; ?>
+	</div>
+</div>
+
+<div class="card emegra">
+	<div class="card-header"><div class="deco"></div>承認履歴</div>
+
+	<div class="card-body">
+		<table class="emegra approval">
+			<thead>
+				<tr>
+					<th style="text-align: center;">日付</th>
+					<th>内容</th>
+					<th>コメント</th>
+					<th>登録者</th>
+				</tr>
+			</thead>
+
+			<tbody>
+				<?php foreach($this->data["history"] as $h): ?>
+					<tr>
+						<td style="text-align: center;"><?php echo date("Y/m/d H:i", strtotime($h["record_update_date"])) ?></td>
+						<td>
+							<?php switch ($h["consent_action"]) {
+								case "1": echo "申請"; break;
+								case "2": echo "中間承認済み"; break;
+								case "3": echo "最終承認済み"; break;
+								case "4": echo "却下"; break;
+								case "5": echo "申請取り消し"; break;
+								case "6": echo "申請変更"; break;
+								case "7": echo "承認取り消し"; break;
+							}
+							?>
+						</td>
+						<td><?php echo $h["consent_comment"] ?></td>
+						<td><?php echo $h["consenter_name"] ?></td>
+					</tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
+	</div>
+</div>
+<!-- ここまで　-->
+
+<div class='text-center' style='margin-top:20px;'>
+	<a href='/system/yasumiconsent?page=<?php echo $this->page?>' class='btn btn-secondary'>戻る</a>
+	<?php
+/*
+                "1"=>"中間承認待ち",
+                "2"=>"最終承認待ち",
+                "3"=>"承認済み",
+                "4"=>"却下",
+                "5"=>"キャンセル",
+                "6"=>"勤怠報告",
+                "7"=>"休暇申請",
+                "8"=>"定期券購入",
+                "9"=>"図書購入",
+*/
+	$im_mid_consenter=false;
+	$im_last_consenter=false;
+    foreach($this->consenter as $k => $c){
+    	if(substr($k,0,3)=='mid'){
+    		if($c['email']==$_SESSION['userInfo']['user_email']){
+    			$mid_consenter=true;
+    		}
+    	}
+    	if(substr($k,0,4)=='last'){
+    		if($c['email']==$_SESSION['userInfo']['user_email']){
+    			$last_consenter=true;
+    			if($mid_consenter==true){
+    				$mid_consenter=false;
+    			}
+    		}
+    	}
+    }
+
+
+	switch($consent_status){
+		case "1":
+		case "2":
+			if($_SESSION['userInfo']['user_idx']==$this->paymentconsenter['first_manager_employee_idx'] || $_SESSION['userInfo']['user_idx']==$this->paymentconsenter['second_manager_employee_idx'] || $last_consenter==true):
+				?>
+				<button onclick='last_consent_ok();return false;' class='btn btn-danger'>承認する</button>
+				<button onclick='last_consent_no();return false;' class='btn btn-danger'>却下する</button>
+				<?php
+			endif;
+		break;
+		case "3":
+			if($_SESSION['userInfo']['user_email']==$this->data['last_consenter_email'] || $last_consenter==true):
+				if($this->data['consent_type']!='05'):
+				?>
+				<button onclick='last_consent_cancel();return false;' class='btn btn-danger'>承認取り消し</button>
+				<?php
+				endif;
+			endif;
+		break;
+	}
+	?>
+</div>
+
+
+<div id='mid_consent_ok_modal' class="modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">承認しますか？</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      	<h4 style='font-size:11pt;'>最終承認者を選択してください。</h4>
+        <div class='btn-group btn-group-toggle' style='text-align:center;' data-toggle="buttons"><?php
+        	$j=0;
+
+        	if($this->data['consent_type']=='05'):?>
+				<label class='btn btn-secondary active' active><input name='last_consenter_selected' type='radio' value='<?php echo $this->data['last_consent_id']?>' checked='checked'/> <?php echo $this->data['last_consenter']?></label>
+        	<?php $j++; endif;
+	        for($i=1;$i<=5;$i++){
+	        	$c=$this->consenter['last_consenter_'.$i];
+	        	if($c['name']!=''){
+		        	?><label class='btn btn-secondary <?php if($j==0){ echo "active";}?>' <?php if($j==0){ echo "active";}?>><input name='last_consenter_selected' type='radio' value='<?php echo $c['idx']?>' <?php if($j==0){ echo " checked='checked'";}?>/> <?php echo $c['name']?></label><?php
+		        	$j++;
+		        }
+	        }
+
+
+        ?></div>
+      	<h4 style='font-size:11pt;margin-top:20px;'>メッセージを入力してください。</h4>
+        <textarea class='form-control' id='consent_comment' rows='3'></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+        <button type="button" class="btn btn-primary" onclick='mid_consent_ok_send();return false;'>確認</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id='mid_consent_no_modal' class="modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">却下しますか？</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      	<h4 style='font-size:11pt;'>却下の理由</h4>
+        <textarea class='form-control' id='consent_mid_no_comment' rows='3' placeholder='メッセージの入力'></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+        <button type="button" class="btn btn-primary" onclick='mid_consent_no_send();return false;'>確認</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id='last_consent_ok_modal' class="modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">承認しますか？</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+        <button type="button" class="btn btn-primary" onclick='last_consent_ok_send();return false;'>確認</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id='last_consent_no_modal' class="modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">却下しますか？</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      	<h4 style='font-size:11pt;'>却下の理由</h4>
+        <textarea class='form-control' id='consent_last_no_comment' rows='3' placeholder='メッセージの入力'></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+        <button type="button" class="btn btn-primary" onclick='last_consent_no_send();return false;'>確認</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id='last_consent_cancel_modal' class="modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">承認取り消ししますか？</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      	<h4 style='font-size:11pt;'>承認取り消しの理由</h4>
+        <textarea class='form-control' id='consent_last_cancel_comment' rows='3' placeholder='メッセージの入力'></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+        <button type="button" class="btn btn-primary" onclick='last_consent_cancel_send();return false;'>確認</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type='text/javascript'>
+function mid_consent_ok(){
+	$('#mid_consent_ok_modal').modal({
+		show: true,
+		backdrop: 'static',
+		focus: true,
+		keyboard: true
+	});
+}
+
+function mid_consent_ok_send(){
+	if($('#consent_comment').val().length==0){
+		alert("メッセージを入力してください。");
+		$('#consent_comment').focus();
+		return false;
+	}
+	var x=document.getElementsByName('last_consenter_selected');
+	var last_consenter_selected='';
+	for(var i=0;i<x.length;i++){
+		console.log(x[i].value);
+		if(x[i].checked==true){
+			last_consenter_selected=x[i].value;
+		}
+	}
+	$.ajax({
+		type: 'POST',
+		url: '/system/consentapi',
+		data: {
+			action:'setConsentMidOK',
+			consent_idx:$('#consent_idx').val(),
+			last_consenter_selected:last_consenter_selected,
+			consent_comment:$('#consent_comment').val()
+		},
+		dataType:"JSON",
+		error: function(){
+		},
+		success: function(response){
+			result=response['result'];
+			if(result=='0'){
+				alert('承認しました。');
+				location.reload();
+			}else{
+				alert('承認に失敗しました。');
+				location.reload();
+			}
+		},
+	});
+}
+
+function mid_consent_no(){
+	$('#last_consent_no_modal').modal({
+		show: true,
+		backdrop: 'static',
+		focus: true,
+		keyboard: true
+	});
+}
+
+function mid_consent_no_send(){
+	if($('#consent_mid_no_comment').val().length==0){
+		alert("メッセージを入力してください。");
+		$('#consent_mid_no_comment').focus();
+		return false;
+	}
+	$.ajax({
+		type: 'POST',
+		url: '/system/consentapi',
+		data: {
+			action:'setConsentMidNO',
+			consent_idx:$('#consent_idx').val(),
+			consent_comment:$('#consent_mid_no_comment').val()
+		},
+		dataType:"JSON",
+		error: function(){
+		},
+		success: function(response){
+			result=response['result'];
+			if(result=='0'){
+				alert('却下しました。');
+				location.reload();
+			}else{
+				alert('却下に失敗しました。');
+				location.reload();
+			}
+		},
+	});
+}
+
+
+function last_consent_ok(){
+	$('#last_consent_ok_modal').modal({
+		show: true,
+		backdrop: 'static',
+		focus: true,
+		keyboard: true
+	});
+}
+
+function last_consent_ok_send(){
+	$.ajax({
+		type: 'POST',
+		url: '/system/consentapi',
+		data: {
+			action:'setConsentLastOK',
+			consent_idx:$('#consent_idx').val(),
+		},
+		dataType:"JSON",
+		error: function(){
+		},
+		success: function(response){
+			result=response['result'];
+			if(result=='0'){
+				alert('承認しました。');
+				location.reload();
+			}else{
+				alert('承認に失敗しました。');
+				// location.reload();
+			}
+		},
+	});
+}
+
+
+function last_consent_no(){
+	$('#last_consent_no_modal').modal({
+		show: true,
+		backdrop: 'static',
+		focus: true,
+		keyboard: true
+	});
+}
+
+function last_consent_no_send(){
+	if($('#consent_last_no_comment').val().length==0){
+		alert("メッセージを入力してください。");
+		$('#consent_last_no_comment').focus();
+		return false;
+	}
+	$.ajax({
+		type: 'POST',
+		url: '/system/consentapi',
+		data: {
+			action:'setConsentLastNO',
+			consent_idx:$('#consent_idx').val(),
+			consent_comment:$('#consent_last_no_comment').val()
+		},
+		dataType:"JSON",
+		error: function(){
+		},
+		success: function(response){
+			result=response['result'];
+			if(result=='0'){
+				alert('却下しました。');
+				location.reload();
+			}else{
+				alert('却下に失敗しました。');
+				location.reload();
+			}
+		},
+	});
+}
+
+function last_consent_cancel(){
+	$('#last_consent_cancel_modal').modal({
+		show: true,
+		backdrop: 'static',
+		focus: true,
+		keyboard: true
+	});
+
+}
+
+function last_consent_cancel_send(){
+	if($('#consent_last_cancel_comment').val().length==0){
+		alert("メッセージを入力してください。");
+		$('#consent_last_cancel_comment').focus();
+		return false;
+	}
+	$.ajax({
+		type: 'POST',
+		url: '/system/consentapi',
+		data: {
+			action:'setConsentLastCANCEL',
+			consent_idx:$('#consent_idx').val(),
+			consent_comment:$('#consent_last_cancel_comment').val()
+		},
+		dataType:"JSON",
+		error: function(){
+		},
+		success: function(response){
+			result=response['result'];
+			if(result=='0'){
+				alert('承認取り消ししました。');
+				location.reload();
+			}else{
+				alert('承認取り消しに失敗しました。');
+				location.reload();
+			}
+		},
+	});
+}
+
+
+</script>
+
+
+
+<?php include $_SERVER['DOCUMENT_ROOT'].'/include/submenu/menu_closer.phtml';?>

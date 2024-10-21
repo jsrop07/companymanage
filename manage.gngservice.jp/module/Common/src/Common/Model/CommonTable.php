@@ -2614,7 +2614,7 @@ class CommonTable {
         if($q['consent_type']!=''){
             $qry->where(array("consent_type"=>$q['consent_type']));
         }else{
-            $qry->where(array("consent_type!='03'"));
+            $qry->where(array("consent_type!='03'","consent_type!='02'"));
 
         }
 
