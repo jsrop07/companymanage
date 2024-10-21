@@ -79,12 +79,15 @@
     <input type='hidden' name='year' value='<?php echo $this->dates?>'/>
     <input type='hidden' name='month' value='<?php echo $this->month?>'/>
     <input type='hidden' id="employee_idxs" name="employee_idxs" value="">
+    <input type='hidden' id="wdate" name="wdate" value="<?php echo $today?>"/>
+    <input type='hidden' id="approve_date" name="approve_date" value="<?php echo $today?>"/>
+    <input type='hidden' id="total_idx" name="total_idx" value="<?php echo $salaryidx['total_idx']?>">
     <input type='hidden' name="salaryentry" value="salaryentry" />
     
     <dl class="emegra">
     <dt>区分</dt>
     <dd>
-      <select class="form-control" style="width:150px" name="salary_object" value="<?php echo $salaryidx?>">
+      <select class="form-control" style="width:150px" name="salary_type" value="<?php echo $salaryidx?>">
         <option value="">全て</option>
         <option value="0">給与</option>
         <option value="1">賞与</option>
@@ -277,7 +280,7 @@
     <dl class="emegra">
     <dt>区分</dt>
     <dd>
-        <select class="form-control" style="width:150px" name="salary_object">
+        <select class="form-control" style="width:150px" name="salary_type">
         <option value="">全て</option>
         <option value="0">給与</option>
         <option value="1">賞与</option>

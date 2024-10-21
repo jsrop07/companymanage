@@ -2232,7 +2232,7 @@ class ResourcesTable {
     // 作成者：ジョンソクウォン
     // 作成日：2024/10/15
     public function getTotalEmployeeList(){
-        $qry=$this->sql->select("employee_salarydata_list");
+        $qry=$this->sql->select("employee_salarypayment_list");
         $qry->order("total_idx DESC");
 
         $statement = $this->sql->prepareStatementForSqlObject($qry);
@@ -2247,15 +2247,15 @@ class ResourcesTable {
 
     public function salaryFilter($filter)
 {
-    $qry = $this->sql->select("employee_salarydata_list");
+    $qry = $this->sql->select("employee_salarypayment_list");
     
     $qry->order("total_idx DESC");
 
     if (is_numeric($filter)) {
         if ($filter === "0") { 
-            $qry->where->equalTo("salary_object", "0");
+            $qry->where->equalTo("salary_type", "0");
         } else {
-            $qry->where->equalTo("salary_object", $filter);
+            $qry->where->equalTo("salary_type", $filter);
         }
     }
 
@@ -2271,14 +2271,22 @@ class ResourcesTable {
 }
 
   public function insertSalaryInfo($salaryValue) {
-    $salaryValue['salary_object'] = empty($salaryValue['salary_object']) ? null : $salaryValue['salary_object'];
+    $salaryValue['salary_type'] = empty($salaryValue['salary_type']) ? null : $salaryValue['salary_type'];
 
-    $qry = $this->sql->insert("employee_salarydata_list")->values($salaryValue);
-    return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    if (empty($salaryValue['total_idx'])) {
+      $qry = $this->sql->insert("employee_salarypayment_list")->values($salaryValue);
+      return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    } else {
+      $qry = $this->sql->update("employee_salarypayment_list")
+                      ->set($salaryValue)
+                      ->where(['total_idx' => $salaryValue['total_idx']]); 
+      return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
   }
 
+
   public function ReadByIdx($idx) {
-    $qry = $this->sql->select("employee_salarydata_list")->where(["total_idx" => $idx]);
+    $qry = $this->sql->select("employee_salarypayment_list")->where(["total_idx" => $idx]);
     return $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-}
+  }
 }

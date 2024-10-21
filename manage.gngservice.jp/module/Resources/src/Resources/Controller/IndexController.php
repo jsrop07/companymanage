@@ -114,7 +114,7 @@ class IndexController extends AbstractActionController
 		$tbl=$this->getServiceLocator()->get('MasterTable');
 		$restbl=$this->getServiceLocator()->get('ResourcesTable');
 
-		$filter = $this->params()->fromQuery('salary_object');
+		$filter = $this->params()->fromQuery('salary_type');
 
 		if ($filter !== null && $filter !== '') {
 				$employee_list = $restbl->salaryFilter($filter);
@@ -132,7 +132,7 @@ class IndexController extends AbstractActionController
 		foreach ($employee_list as $employeeRow) {
 				$formatted_employee_list[] = [
 						'id' => $employeeRow->total_idx,
-						'object' => $employeeRow->salary_object,
+						'object' => $employeeRow->salary_type,
 						'title' => $employeeRow->salary_title,
 						'payment_date' => $employeeRow->payment_date,
 						'transmission_date' => $employeeRow->transmission_date,
@@ -305,12 +305,14 @@ class IndexController extends AbstractActionController
 			$vm=new ViewModel();
 			$p=$this->params()->fromPost();
 			$q=$this->params()->fromQuery();
+			$salaryid=$p['total_idx'];
 			$tbl=$this->getServiceLocator()->get('MasterTable');
 			$restbl=$this->getServiceLocator()->get('ResourcesTable');
 
 			if($p['salaryentry']=="salaryentry"){
 				$arr= [
-					'salary_object' => $p['salary_object'],
+					'total_idx' => $salaryid,
+					'salary_type' => $p['salary_type'],
 					'employee_idxs' => $p['employee_idxs'],
 					'salary_title' => $p['salary_title'],
 					'payment_date' => $p['payment_date'],
@@ -322,6 +324,7 @@ class IndexController extends AbstractActionController
 					'approver' =>$p['approver'],
 					'update' =>$p['update'],
 				];
+
 				$restbl->insertSalaryInfo($arr);
 				
 
@@ -518,12 +521,12 @@ class IndexController extends AbstractActionController
 		$color = imagecolorat( $im, $width-1, 1);
 
 		for( $x = 0; $x < $width; $x++ ) {
-		    for( $y = 0; $y < $height; $y++ ) {
-		        $c = imagecolorat( $im, $x, $y );
-		        if($color!=$c){         
-		            imagesetpixel( $newPicture, $x, $y,    $c);             
-		        }           
-		    }
+			for( $y = 0; $y < $height; $y++ ) {
+				$c = imagecolorat( $im, $x, $y );
+				if($color!=$c){         
+					imagesetpixel( $newPicture, $x, $y,    $c);             
+				}           
+			}
 		}
 
 		ob_start();

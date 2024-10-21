@@ -42,7 +42,7 @@
 <div>
   <div class='search-right'>
     <p style="margin-top:40px;">区分
-      <select class='form-control' id='salary_object' onchange='salary_sibori();' style='width:auto;display:inline-block;'>
+      <select class='form-control' id='salary_type' onchange='salary_sibori();' style='width:auto;display:inline-block;'>
         <option value="">全て</option>
         <option value="0">給与</option>
         <option value="1">賞与</option>
@@ -141,19 +141,19 @@
 <script>
   window.onload = function() {
     const urlParams = new URLSearchParams(window.location.search);
-    const agendaValue = urlParams.get('salary_object');
+    const agendaValue = urlParams.get('salary_type');
     
     if (agendaValue) {
-        document.getElementById('salary_object').value = agendaValue;
+        document.getElementById('salary_type').value = agendaValue;
     }
 };
 function salary_sibori() {
-  const selectBox = document.getElementById('salary_object');
+  const selectBox = document.getElementById('salary_type');
   const selectedValue = selectBox.value;
   
   if (selectedValue) {
     const currentUrl = window.location.pathname; 
-    const newUrl = currentUrl + '?salary_object=' + selectedValue;
+    const newUrl = currentUrl + '?salary_type=' + selectedValue;
     window.location.href = newUrl; 
   }else {
     window.location.href = window.location.pathname; 
