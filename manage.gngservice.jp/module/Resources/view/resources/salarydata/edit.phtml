@@ -124,6 +124,7 @@ function tocalctime($time){
     <?php endif; ?>
     <input type='hidden' name='year' value='<?php if($this->data['year']!=''){ echo $this->data['year']; }else{ echo $this->dates; }?>'/>
     <input type='hidden' name='month' value='<?php if($this->data['month']!=''){ echo $this->data['month']; }else{ echo $this->month; }?>'/>
+    <input type='hidden' id='salary_health_insurance_percent' value='<?php echo isset($this->insureData['rate']) ? $this->insureData['rate'] : ''; ?>'/>
 
 	<div class="list" style="margin: 40px 0;">
 
@@ -565,7 +566,7 @@ function tocalctime($time){
 
             <dt>控除合計</dt>
             <dd>
-                <input type='text' style='width:150px;text-align: right;' readonly='readonly' class='form-control' name='total_salary_amount' id='total_salary_amount' value='<?php
+                <input type='text' style='width:150px;text-align: right;' class='form-control' name='total_salary_amount' id='total_salary_amount' value='<?php
                     if($this->data['total_salary_amount']!=''){
                         echo $this->data['total_salary_amount'];
                     }else{
@@ -585,11 +586,11 @@ function tocalctime($time){
                           <div style="display:inline;">
                             <dd>
                               <p class='cardbox cardred' style="background:#eeeeff">
-                              標準報酬月額
+                              額標準報酬月
                                 <br/>
-                                <input type='text' class='form-control cardboxsize2 ' name='salary_deduction_amount_1' id='salary_deduction_amount_1'>（健保）
+                                <input type='text' class='form-control cardboxsize2' name='remunerationHealth' id='remunerationHealth' value="<?php echo isset($this->healthData['memberinfo'][0]['health_amount']) ? $this->healthData['memberinfo'][0]['health_amount'] : ''; ?>" readonly>（健保）
                                 <br>
-                                <input type='text' style='text-align:left;' class='form-control cardboxsize2' name='salary_deduction_comment_1'>（厚年）
+                                <input type='text' class='form-control cardboxsize2' name='remunerationPension' id='remunerationPension' value="<?php echo isset($this->healthData['memberinfo'][0]['pension_amount']) ? $this->healthData['memberinfo'][0]['pension_amount'] : ''; ?>" readonly>（厚年）
                               </p>
                             </dd>
                           </div>
@@ -598,13 +599,7 @@ function tocalctime($time){
                         <dd style='align-items: center;display:flex;position:relative;'>
                         <p class='cardbox cardred' style='position:absolute;top:0;'>
                           合計
-                          <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_social_insurance' id='salary_total_social_insurance' value='<?php
-                            if($this->data['salary_total_social_insurance']!=''){
-                                echo $this->data['salary_total_social_insurance'];
-                            }else{
-                                echo "0";
-                            }
-                          ?>'/>
+                          <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_social_insurance' id='salary_total_social_insurance' value=''/>
                           </p>
                           <p style='width:112px;'>
                           </p>
@@ -612,9 +607,9 @@ function tocalctime($time){
                           <p class='cardbox cardboxcasesizemiddle'>
                             健康保険
                               <br/>
-                              <input type='text' class='form-control cardboxsize2 ' name='salart_health_insurance_nursing' id='salart_health_insurance_nursing'>（介護）
+                              <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_nursing' id='salary_health_insurance_nursing' >（介護）
                               <br>
-                              <input type='text' class='form-control cardboxsize2' name='salart_health_insurance_normal' id='salart_health_insurance_normal'>（一般）
+                              <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_normal' id='salary_health_insurance_normal' value="" />
                               
                           </p>
                           ＋
@@ -670,7 +665,7 @@ function tocalctime($time){
                                         }
                                         echo "";
                                     }
-                                ?>'/>
+                                ?>' readonly/>
                             </p>
                             </dd>
                           </div>
@@ -689,7 +684,7 @@ function tocalctime($time){
                                         }
                                         echo "";
                                     }
-                                ?>'/>
+                                ?>' readonly/>
                             </p>
                             </dd>
                           </div>
@@ -1235,5 +1230,63 @@ function tocalctime($time){
 
 
 });
+window.onload = function() {
+  document.getElementById('salary_health_insurance_normal').value = healthNormal();
+  document.getElementById('salary_employment_insurance').value = employmentInsurance();
+  document.getElementById('salary_employment_insurance_amount').value = employmentInsuranceTotal();
+  document.getElementById('salary_total_social_insurance').value = socialInsuranceTotal();
+  document.getElementById('salary_welfare_pension').value = salaryWelfarePension();
+  document.getElementById('salary_certificate_income').value = salaryCertificateIncome();
+};
 
+const remunerationHealth = document.getElementById("remunerationHealth").value;
+const percent = document.getElementById("salary_health_insurance_percent").value;
+const total_salary_amount = document.getElementById("total_salary_amount").value;
+const remunerationPension = document.getElementById("remunerationPension").value;
+
+// 健康保険
+function healthNormal() {
+  return (remunerationHealth * (percent * 0.01) / 2).toFixed(0);
+}
+
+// 雇用保険
+function employmentInsurance() {
+  return (total_salary_amount * (0.6 * 0.01)).toFixed(0);
+}
+
+// 雇用保険（合計）
+function employmentInsuranceTotal() {
+  return (total_salary_amount * (1.55 * 0.01)).toFixed(0);
+}
+
+// 厚生年金
+function salaryWelfarePension() {
+  let salary_welfare_pension;
+  if (total_salary_amount < 93000) {
+    salary_welfare_pension = ((88000 * (18.3 * 0.01)) / 2).toFixed(0);
+  } else if (total_salary_amount > 635000) {
+    salary_welfare_pension = ((650000 * (18.3 * 0.01)) / 2).toFixed(0);
+  } else {
+    salary_welfare_pension = ((remunerationPension * (18.3 * 0.01)) / 2).toFixed(0);
+  }
+  document.getElementById('salary_welfare_pension').value = salary_welfare_pension;
+  return salary_welfare_pension;
+}
+
+// 社会保険料（合計）
+function socialInsuranceTotal() {
+  salaryWelfarePension();
+
+  const salary_health_insurance_normal = parseFloat(document.getElementById('salary_health_insurance_normal').value);
+  const salary_employment_insurance = parseFloat(document.getElementById('salary_employment_insurance').value);
+  const salary_welfare_pension = parseFloat(document.getElementById('salary_welfare_pension').value);
+
+  return salary_health_insurance_normal + salary_employment_insurance + salary_welfare_pension;
+}
+
+// 課税対象額
+function salaryCertificateIncome() {
+  const salary_certificate_income = total_salary_amount - salary_total_social_insurance.value
+  return salary_certificate_income
+}
 </script>

@@ -382,19 +382,26 @@ class IndexController extends AbstractActionController
 			$setdata['transportinfo'] = $restbl->getTransportInfo($q);
 			$setdata['benefitinfo'] = $restbl->getBenefitInfo($q);
 			$setdata['taxinfo'] = $restbl->getTaxInfo($q);
+			$vm->healthData = $restbl->getRemunerationList($q);
+			$insuranceFirst= [
+				'level_1' => '01',
+				'level_2' => '0101',
+				'location' => '01'
+		];
+		
+			$vm->insureData = $restbl->getInsurancerateInfo($insuranceFirst);
 
+			$vm->setdata = $setdata;
 
-        $vm->setdata = $setdata;
-
-        $param['allload']='yes';
-        $param['work_status']='0';
-        $vm->employeelist = $restbl->getEmployeeList($param);
-        $vm->settemplate('resources/salarydata/edit.phtml');
-        return $vm;
+			$param['allload']='yes';
+			$param['work_status']='0';
+			$vm->employeelist = $restbl->getEmployeeList($param); 
+			$vm->settemplate('resources/salarydata/edit.phtml');
+			return $vm;
     }
 
 
-
+	
 
 
 	public function rankpreviewpdfAction(){

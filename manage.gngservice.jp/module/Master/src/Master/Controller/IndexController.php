@@ -65,7 +65,8 @@ class IndexController extends AbstractActionController
             exit;
         }
         $vm->location = $this->params()->fromQuery("location");
-        $vm->data=$tbl->getInsurancerateInfo($q);
+        $data=$tbl->getInsurancerateInfo($q);
+        
         $param['allload']='yes';
         $param['work_status']='0';
         $vm->employeelist = $restbl->getEmployeeList($param);
@@ -424,6 +425,7 @@ class IndexController extends AbstractActionController
             }
             exit;
         }
+        // print_r($vm);exit;
         $vm->dates = $this->params()->fromQuery("dates");
         $vm->data=$tbl->getTaxInfo($q);
         $param['allload']='yes';

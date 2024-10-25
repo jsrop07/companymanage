@@ -2289,4 +2289,30 @@ class ResourcesTable {
     $qry = $this->sql->select("employee_salarypayment_list")->where(["total_idx" => $idx]);
     return $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
   }
+
+  public function getRemunerationList($q){
+    $qry=$this->sql->select("master_remuneration_detail")->where(array("(left(apply_startdate,4)='".$q['dates']."' or left(apply_enddate,4)='".$q['dates']."')","end_date"=>"","master_remuneration_detail.employee_idx" => $q["employee_idx"]));
+    $qry->join("employee_info_1","master_remuneration_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+
+    $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+    $resultArray = [];
+    foreach($res as $row){
+      $resultArray[] = $row;
+    }
+    $ret['memberinfo'] = $resultArray;
+    return $ret;
+
+  }
+
+  public function getInsurancerateInfo($q){
+    $qry=$this->sql->select("master_insurance_rate")
+        ->where(array(
+            "location"=>$q['location'],
+            "level_1"=>$q['level_1'],
+            "level_2"=>$q['level_2'],
+            "end_date"=>""
+        ));
+    $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+    return $chk;
+  }
 }
