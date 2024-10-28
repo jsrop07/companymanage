@@ -177,7 +177,20 @@
                       <td class='text-center' style='width:50px;'><?php echo $abci ?></td>
                       <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx'] ?>' onclick='checkElement(this);'/></td>
                       <td class='text-left'><a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx'] ?>&dates=<?php echo $l['year'] ?>&month=<?php echo $l['month'] ?>'><?php echo $l['employee_name_kanji_1'] ?> <?php echo $l['employee_name_kanji_2'] ?></a></td>
-                      <td class='text-left'>ss</td>
+                      <td class='text-left'> 
+                        <?php   
+                          switch ($l['salary_type']){
+                            case 0:
+                              echo '正社員';
+                              break;
+                            case 1:
+                              echo '契約';
+                              break;
+                            case 2:
+                              echo 'パート';
+                              break;}
+                          ?>
+                      </td>
                       <td class='text-center'><?php echo $l['grade_id'] ?><?php echo $l['class_id'] ?>-<?php echo $l['rank_id'] ?></td>
                       <td class='text-right'><?php echo number_format($l['total_salary_amount']) ?></td>
                       <td class='text-right'><?php echo number_format($l['total_salary_amount']) ?></td>

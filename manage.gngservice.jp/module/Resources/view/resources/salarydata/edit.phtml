@@ -1,19 +1,4 @@
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-        // grid-template-columns와 grid-template-rows를 비활성화
-        document.body.style.gridTemplateColumns = 'none';
-        document.body.style.gridTemplateRows = 'none';
-        
-        // aside 요소의 스타일을 비활성화
-        var aside = document.querySelector('aside');
-        if (aside) {
-            aside.style.borderRight = 'none';
-            aside.style.padding = '0';
-            aside.style.gridRow = 'auto';
-            aside.style.display = 'block'; // 기본값으로 변경
-        }
-    });
-</script>
+
 <link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
 <script src="/js/datetimepicker.js"></script>
 <nav aria-label="breadcrumb">
@@ -566,9 +551,9 @@ function tocalctime($time){
 
             <dt>控除合計</dt>
             <dd>
-                <input type='text' style='width:150px;text-align: right;' class='form-control' name='total_salary_amount' id='total_salary_amount' value='<?php
-                    if($this->data['total_salary_amount']!=''){
-                        echo $this->data['total_salary_amount'];
+                <input type='text' style='width:150px;text-align: right;' class='form-control' name='total_salary_deduction_amount' id='total_salary_deduction_amount' value='<?php
+                    if($this->data['total_salary_deduction_amount']!=''){
+                        echo $this->data['total_salary_deduction_amount'];
                     }else{
                         echo "0";
                     }
@@ -637,7 +622,7 @@ function tocalctime($time){
                                   }
                               ?>'/>
                           </p>
-                          <p class='cardbox cardboxcasesizesmall' style="margin-left:50px;">
+                          <!-- <p class='cardbox cardboxcasesizesmall' style="margin-left:50px;">
                           雇用保険（合計）
                               <br/>
                               金額<input type='text' class='form-control cardboxsize2' name='salary_employment_insurance_amount' id='salary_employment_insurance_amount' value='<?php
@@ -647,7 +632,7 @@ function tocalctime($time){
                                       echo "0";
                                   }
                               ?>' readonly/>
-                          </p>
+                          </p> -->
                         </dd>
                         <div style="display:flex; gap:20px">
                           <div>
@@ -727,9 +712,9 @@ function tocalctime($time){
                         <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred' style='position:absolute;top:0;'>
                                 合計
-                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_deduction_amount' id='salary_total_deduction_amount' value='<?php
-                                    if($this->data['salary_total_deduction_amount']!=''){
-                                        echo $this->data['salary_total_deduction_amount'];
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_deduction_other' id='salary_total_deduction_other' value='<?php
+                                    if($this->data['salary_total_deduction_other']!=''){
+                                        echo $this->data['salary_total_deduction_other'];
                                     }else{
                                         echo "0";
                                     }
@@ -860,9 +845,22 @@ function tocalctime($time){
         if(isNaN(amount)){
             amount = "ERROR";
         }
-        document.getElementById("salary_total_deduction_amount").value=amount;
-        calc_total();
+        document.getElementById("salary_total_deduction_other").value=amount;
+        deduction_calc_total();
     }
+
+    function social_insurance_calc(){
+        amount = 
+        parseInt(document.getElementById("salary_health_insurance_normal").value) +
+        parseInt(document.getElementById("salary_welfare_pension").value) +
+        parseInt(document.getElementById("salary_employment_insurance").value);
+        if(isNaN(amount)){
+            amount = "ERROR";
+        }
+        document.getElementById("salary_total_social_insurance").value=amount;
+        deduction_calc_total();
+    }
+
 
     document.getElementById("salary_base").onkeydown = function(event) {
       // Only allow if the e.key value is a number or if it's 'Backspace'
@@ -1038,13 +1036,39 @@ function tocalctime($time){
     };
 
 
+    //控除合計関連自動計算
+    document.getElementById("salary_health_insurance_normal").onkeydown = function(event) {
+      // Only allow if the e.key value is a number or if it's 'Backspace'
+      if(isNaN(event.key) && event.key !== 'Backspace' && event.key !== 'Tab' && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') { event.preventDefault(); } social_insurance_calc();
+    };
+    document.getElementById("salary_health_insurance_normal").onkeyup = function(event) {
+      if(isNaN(event.key) && event.key !== 'Backspace' && event.key !== 'Tab' && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') { event.preventDefault(); } social_insurance_calc();
+    };
+
+    document.getElementById("salary_welfare_pension").onkeydown = function(event) {
+      // Only allow if the e.key value is a number or if it's 'Backspace'
+      if(isNaN(event.key) && event.key !== 'Backspace' && event.key !== 'Tab' && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') { event.preventDefault(); } social_insurance_calc();
+    };
+    document.getElementById("salary_welfare_pension").onkeyup = function(event) {
+      if(isNaN(event.key) && event.key !== 'Backspace' && event.key !== 'Tab' && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') { event.preventDefault(); } social_insurance_calc();
+    };
+    
+    document.getElementById("salary_employment_insurance").onkeydown = function(event) {
+      // Only allow if the e.key value is a number or if it's 'Backspace'
+      if(isNaN(event.key) && event.key !== 'Backspace' && event.key !== 'Tab' && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') { event.preventDefault(); } social_insurance_calc();
+    };
+    document.getElementById("salary_employment_insurance").onkeyup = function(event) {
+      if(isNaN(event.key) && event.key !== 'Backspace' && event.key !== 'Tab' && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') { event.preventDefault(); } social_insurance_calc();
+    };
+
+
     function calc_total(){
         amount =    parseInt(document.getElementById("salary_total_default_amount").value) +
                     parseInt(document.getElementById("salary_total_overtime_amount").value) +
                     parseInt(document.getElementById("salary_expense_amount").value) +
                     parseInt(document.getElementById("salary_total_other_benefit_amount").value);
         // deduction = parseInt(document.getElementById("salary_tax_amount").value) +
-        //             parseInt(document.getElementById("salary_total_deduction_amount").value);
+        //             parseInt(document.getElementById("salary_total_deduction_other").value);
 
         // amount = amount - deduction;
         amount = amount;
@@ -1061,12 +1085,38 @@ function tocalctime($time){
     document.getElementById("salary_expense_amount").onchange = function(event) { calc_total(); };
     document.getElementById("salary_total_other_benefit_amount").onchange = function(event) { calc_total(); };
     document.getElementById("salary_tax_amount").onchange = function(event) { calc_total(); };
-    // document.getElementById("salary_total_deduction_amount").onchange = function(event) { calc_total(); };
+    // document.getElementById("salary_total_deduction_other").onchange = function(event) { calc_total(); };
 
     calc_default_salary();
     calc_overwork_salary();
     calc_benefit_salary();
     calc_deduction_salary();
+
+    function deduction_calc_total(){
+      console.log(salary_total_deduction_other.value)
+        amount =    parseInt(document.getElementById("salary_total_social_insurance").value) +
+                    parseInt(document.getElementById("salary_tax_income").value) +
+                    parseInt(document.getElementById("salary_tax_amount").value) +
+                    parseInt(document.getElementById("salary_total_deduction_other").value);
+        // deduction = parseInt(document.getElementById("salary_tax_amount").value) +
+        //             parseInt(document.getElementById("salary_total_deduction_other").value);
+
+        // amount = amount - deduction;
+        amount = amount;
+        if(isNaN(amount)){
+            amount = "ERROR";
+        }
+
+        document.getElementById("total_salary_deduction_amount").value = (amount);
+    }
+
+    document.getElementById("salary_total_social_insurance").onchange = function(event) { deduction_calc_total(); };
+    document.getElementById("salary_tax_income").onchange = function(event) { deduction_calc_total(); };
+    document.getElementById("salary_tax_amount").onchange = function(event) { deduction_calc_total(); };
+    document.getElementById("salary_total_deduction_other").onchange = function(event) { deduction_calc_total(); };
+
+
+    social_insurance_calc();
 
 
 </script>
@@ -1145,12 +1195,12 @@ function tocalctime($time){
  
 
 <script>
-  $(function(){
-    $('#payment_date').datetimepicker({
+$(function(){
+    $('#pay_date').datetimepicker({
         format:'Y-m-d H:i:s',
         step:10,
 
-        value:'<?php echo ($this->d['payment_date']=='')?date("Y-m-d H:",time()).(ceil(date("i",time())/10)*10).":00":$this->d['payment_date'];?>',
+        value:'<?php echo ($this->d['pay_date']=='')?date("Y-m-d H:",time()).(ceil(date("i",time())/10)*10).":00":$this->d['pay_date'];?>',
         onShow:function( ct ){
             this.setOptions({
                 minDate:'<?php echo date("Y-m-d H:i:00")?>',
@@ -1173,14 +1223,14 @@ function tocalctime($time){
         },
         timepicker:true
     });
-    $('#pay_date').datetimepicker({
+    $('#validate_date').datetimepicker({
         format:'Y-m-d H:i:s',
         step:10,
 
-        value:'<?php echo ($this->d['pay_date']=='')?date("Y-m-d H:",time()+60*60*24*365).(ceil(date("i",time()+60*60*24*365)/10)*10).":00":$this->d['pay_date'];?>',
+        value:'<?php echo ($this->d['validate_date']=='')?date("Y-m-d H:",time()+60*60*24*365).(ceil(date("i",time()+60*60*24*365)/10)*10).":00":$this->d['validate_date'];?>',
         onShow:function( ct ){
             this.setOptions({
-                minDate:$('#payment_date').val()?$('#payment_date').val():false,
+                minDate:$('#pay_date').val()?$('#pay_date').val():false,
             }),
             setTimeout(function() {
                 $('.xdsoft_datetimepicker').css({
@@ -1233,10 +1283,12 @@ function tocalctime($time){
 window.onload = function() {
   document.getElementById('salary_health_insurance_normal').value = healthNormal();
   document.getElementById('salary_employment_insurance').value = employmentInsurance();
-  document.getElementById('salary_employment_insurance_amount').value = employmentInsuranceTotal();
+  // document.getElementById('salary_employment_insurance_amount').value = employmentInsuranceTotal();
   document.getElementById('salary_total_social_insurance').value = socialInsuranceTotal();
   document.getElementById('salary_welfare_pension').value = salaryWelfarePension();
   document.getElementById('salary_certificate_income').value = salaryCertificateIncome();
+  document.getElementById('total_salary_deduction_amount').value = totalSalaryDeductionAmount();
+  document.getElementById('salary_paid_deduction_amount').value = paidDeductionAmount();
 };
 
 const remunerationHealth = document.getElementById("remunerationHealth").value;
@@ -1255,9 +1307,9 @@ function employmentInsurance() {
 }
 
 // 雇用保険（合計）
-function employmentInsuranceTotal() {
-  return (total_salary_amount * (1.55 * 0.01)).toFixed(0);
-}
+// function employmentInsuranceTotal() {
+//   return (total_salary_amount * (1.55 * 0.01)).toFixed(0);
+// }
 
 // 厚生年金
 function salaryWelfarePension() {
@@ -1286,7 +1338,23 @@ function socialInsuranceTotal() {
 
 // 課税対象額
 function salaryCertificateIncome() {
-  const salary_certificate_income = total_salary_amount - salary_total_social_insurance.value
-  return salary_certificate_income
+  const salary_certificate_income = parseFloat(total_salary_amount) - parseFloat(salary_total_social_insurance.value)
+  console.log(salary_certificate_income) 
+  return salary_certificate_income.toLocaleString();
 }
+
+function totalSalaryDeductionAmount(){
+  const totalDeductionCalc = parseFloat(salary_total_social_insurance.value)  + parseFloat(salary_tax_income.value)  + parseFloat(salary_tax_amount.value) + parseFloat(salary_total_deduction_other.value) 
+
+  return totalDeductionCalc
+}
+
+function paidDeductionAmount(){
+  const paidDeductionCalc = total_salary_amount - total_salary_deduction_amount.value
+
+  return paidDeductionCalc
+}
+
+
+
 </script>

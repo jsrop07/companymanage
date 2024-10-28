@@ -290,6 +290,8 @@ class IndexController extends AbstractActionController
 
 			$vm->data=$restbl->getSalaryDataList($q);
 			$vm->salaryidx=$restbl->ReadByIdx($salaryid);
+			// print_r($salaryid);exit;
+			
 			$getSalaryId=$restbl->ReadByIdx($salaryid);
 			$idxExplode=explode(',',$getSalaryId['employee_idxs']);
 
