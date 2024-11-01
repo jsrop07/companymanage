@@ -1,4 +1,3 @@
-
 <link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
 <script src="/js/datetimepicker.js"></script>
 <nav aria-label="breadcrumb">
@@ -196,7 +195,7 @@ function tocalctime($time){
                                 合計
                                 <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_default_amount' id='salary_total_default_amount' value='<?php
                                     if($this->data['salary_total_default_amount']!=''){
-                                        echo $this->data['salary_total_default_amount'];
+                                        echo ($this->data['salary_total_default_amount']);
                                     }else{
                                         echo "0";
                                     }
@@ -207,7 +206,7 @@ function tocalctime($time){
                                 基本給
                                 <input type='text' style='width:100%;text-align: right;' class='form-control' id='salary_base' name='salary_base' value='<?php
                                     if($this->data['salary_base']!=''){
-                                        echo $this->data['salary_base'];
+                                        echo ($this->data['salary_base']);
                                     }else{
                                         echo $this->setdata['salaryinfo']['detail']['salary_base'];
                                     }
@@ -218,7 +217,7 @@ function tocalctime($time){
                                 固定残業代
                                 <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_overtime' id='salary_overtime' value='<?php
                                     if($this->data['salary_overtime']!=''){
-                                        echo $this->data['salary_overtime'];
+                                        echo ($this->data['salary_overtime']);
                                     }else{
                                         echo $this->setdata['salaryinfo']['detail']['salary_overtime'];
                                     }
@@ -230,7 +229,7 @@ function tocalctime($time){
                                 役職手当
                                 <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_position' id='salary_position' value='<?php
                                     if($this->data['salary_position']!=''){
-                                        echo $this->data['salary_position'];
+                                        echo ($this->data['salary_position']);
                                     }else{
                                         echo $this->setdata['salaryinfo']['detail']['salary_position'];
                                     }
@@ -239,7 +238,7 @@ function tocalctime($time){
                             <?php else:?>
                                 <input type='hidden' name='salary_position' id='salary_position' value='<?php
                                     if($this->data['salary_position']!=''){
-                                        echo $this->data['salary_position'];
+                                        echo ($this->data['salary_position']);
                                     }else{
                                         echo $this->setdata['salaryinfo']['detail']['salary_position'];
                                     }
@@ -250,7 +249,7 @@ function tocalctime($time){
                                 退職手当
                                 <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_retire' id='salary_retire' value='<?php
                                     if($this->data['salary_retire']!=''){
-                                        echo $this->data['salary_retire'];
+                                        echo ($this->data['salary_retire']);
                                     }else{
                                         echo $this->setdata['salaryinfo']['detail']['salary_retire'];
                                     }
@@ -261,7 +260,7 @@ function tocalctime($time){
                                 住宅手当
                                 <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_housing' id='salary_housing' value='<?php
                                     if($this->data['salary_housing']!=''){
-                                        echo $this->data['salary_housing'];
+                                        echo ($this->data['salary_housing']);
                                     }else{
                                         echo $this->setdata['salaryinfo']['detail']['salary_housing'];
                                     }
@@ -276,7 +275,7 @@ function tocalctime($time){
                                 残業手当
                                 <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_overtime_amount' id='salary_total_overtime_amount' value='<?php
                                     if($this->data['salary_total_overtime_amount']!=''){
-                                        echo $this->data['salary_total_overtime_amount'];
+                                        echo ($this->data['salary_total_overtime_amount']);
                                     }else{
                                         echo "0";
                                     }
@@ -301,7 +300,7 @@ function tocalctime($time){
                                 ?>'/><br/>
                                 手当<input type='text' class='form-control cardboxsize2' name='salary_overworktime_amount' id='salary_overworktime_amount' value='<?php
                                     if($this->data['salary_overworktime_amount']!=''){
-                                        echo $this->data['salary_overworktime_amount'];
+                                        echo ($this->data['salary_overworktime_amount']);
                                     }else{
                                         if(tocalctime($this->data['workinfo']['overwork_time_mins'])<(60)){
                                             echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['overwork_time_mins']))*100)/100*1.25);
@@ -328,7 +327,7 @@ function tocalctime($time){
                                 ?>'/><br/>
                                 手当<input type='text' class='form-control cardboxsize2' name='salary_60overtime_amount' id='salary_60overtime_amount' value='<?php
                                     if($this->data['salary_60overtime_amount']!=''){
-                                        echo $this->data['salary_60overtime_amount'];
+                                        echo ($this->data['salary_60overtime_amount']);
                                     }else{
                                         if(tocalctime($this->data['workinfo']['overwork_time_mins'])<=60){
                                             echo 0;
@@ -344,14 +343,14 @@ function tocalctime($time){
                                 <br/>
                                 時間<input type='text' class='form-control cardboxsize2' name='salary_overnight_mins' id='salary_overnight_mins' value='<?php
                                     if($this->data['salary_overnight_mins']!=''){
-                                        echo $this->data['salary_overnight_mins'];
+                                        echo ($this->data['salary_overnight_mins']);
                                     }else{
                                         echo ceil(tocalctime($this->data['workinfo']['night_overwork_time_mins'])*100)/100;
                                     }
                                 ?>'/><br/>
                                 手当<input type='text' class='form-control cardboxsize2' name='salary_overnight_amount' id='salary_overnight_amount' value='<?php
                                     if($this->data['salary_overnight_amount']!=''){
-                                        echo $this->data['salary_overnight_amount'];
+                                        echo ($this->data['salary_overnight_amount']);
                                     }else{
                                         echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['night_overwork_time_mins'])*100)/100)*1.5);
                                     }
@@ -370,7 +369,7 @@ function tocalctime($time){
                                 ?>'/><br/>
                                 手当<input type='text' class='form-control cardboxsize2' name='salary_holidaywork_amount' id='salary_holidaywork_amount' value='<?php
                                     if($this->data['salary_holidaywork_amount']!=''){
-                                        echo $this->data['salary_holidaywork_amount'];
+                                        echo ($this->data['salary_holidaywork_amount']);
                                     }else{
                                         echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['holiday_overtime_mins'])*100)/100)*1.35);
                                     }
@@ -389,7 +388,7 @@ function tocalctime($time){
                                 ?>'/><br/>
                                 手当<input type='text' class='form-control cardboxsize2' name='salary_holidaynightwork_amount' id='salary_holidaynightwork_amount' value='<?php
                                     if($this->data['salary_holidaynightwork_amount']!=''){
-                                        echo $this->data['salary_holidaynightwork_amount'];
+                                        echo ($this->data['salary_holidaynightwork_amount']);
                                     }else{
                                         echo @ceil(
                                                     (
@@ -430,7 +429,7 @@ function tocalctime($time){
                                 通勤手当<br/>
                                 <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_expense_amount' id='salary_expense_amount' value='<?php
                                     if($this->data['salary_expense_amount']!=''){
-                                        echo $this->data['salary_expense_amount'];
+                                        echo ($this->data['salary_expense_amount']);
                                     }else{
                                         echo $total_price;
                                         echo "' title='";
@@ -464,7 +463,7 @@ function tocalctime($time){
                                 その他の支給
                                 <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_other_benefit_amount' id='salary_total_other_benefit_amount' value='<?php
                                     if($this->data['salary_total_other_benefit_amount']!=''){
-                                        echo $this->data['salary_total_other_benefit_amount'];
+                                        echo ($this->data['salary_total_other_benefit_amount']);
                                     }else{
                                         echo "0";
                                     }
@@ -478,7 +477,7 @@ function tocalctime($time){
                                 <br/>
                                 金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_1' id='salary_other_benefit_amount_1' value='<?php
                                     if($this->data['salary_other_benefit_amount_1']!=''){
-                                        echo $this->data['salary_other_benefit_amount_1'];
+                                        echo ($this->data['salary_other_benefit_amount_1']);
                                     }else{
                                         echo $total_price;
                                         echo "' title='";
@@ -511,7 +510,7 @@ function tocalctime($time){
                                 <br/>
                                 金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_2' id='salary_other_benefit_amount_2' value='<?php
                                     if($this->data['salary_other_benefit_amount_2']!=''){
-                                        echo $this->data['salary_other_benefit_amount_2'];
+                                        echo ($this->data['salary_other_benefit_amount_2']);
                                     }else{
                                         echo "0";
                                     }
@@ -530,7 +529,7 @@ function tocalctime($time){
                                 <br/>
                                 金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_3' id='salary_other_benefit_amount_3' value='<?php
                                     if($this->data['salary_other_benefit_amount_3']!=''){
-                                        echo $this->data['salary_other_benefit_amount_3'];
+                                        echo ($this->data['salary_other_benefit_amount_3']);
                                     }else{
                                         echo "0";
                                     }
@@ -592,7 +591,7 @@ function tocalctime($time){
                           <p class='cardbox cardboxcasesizemiddle'>
                             健康保険
                               <br/>
-                              <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_nursing' id='salary_health_insurance_nursing' >（介護）
+                              <input type='text' class='form-control cardboxsize2' id='salary_health_insurance_nursing'  value="0">（介護）
                               <br>
                               <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_normal' id='salary_health_insurance_normal' value="" />
                               
@@ -658,7 +657,7 @@ function tocalctime($time){
                             <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred' style=''>
                             扶養親族等の数<br/>
-                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_family_count' id='salary_family_count' value='<?php
+                                <input type='text' style='width:100px;text-align: right;' class='form-control'  id='salary_family_count' value='<?php
                                     if($this->data['salary_family_count']!=''){
                                         echo $this->data['salary_family_count'];
                                     }else{
@@ -784,82 +783,130 @@ function tocalctime($time){
                     </dl>
                 </div>
             </dd>
+            <dt>差引支給額</dt>
+            <dd>
+                <input type='text' class='form-control' style="width:150px;" name="salary_paid_deduction_amount" id="salary_paid_deduction_amount"/>
+            </dd>
+            <dt>ステータス</dt>
+            <dd>
+                <select class='form-control' name="salary_status" id="salary_status" style="width:150px;">
+                  <option value="0"<?php echo $this->data['salary_status'] ? 'selected' : ''; ?> >作成中</option>
+                  <option value="1">完了</option> 
+                </select>
+            </dd>
+            <dt>備考</dt>
+            <dd>
+                <input type='text' class='form-control' name='comment' value='<?php echo $this->data['comment']; ?>'/>
+            </dd>
+            <dt>作成日</dt>
+            <dd>
+                <input type='text' class='form-control' readonly='readonly' name='wdate' style='width:150px;' value='<?php if($this->data['wdate']!=''){ echo date("Y.m.d",strtotime($this->data['wdate'])); }else{ echo date("Y-m-d"); }?>'/>
+            </dd>
+            <dt>作成者</dt>
+            <dd>
+                <input type='text' class='form-control' readonly='readonly' name='writer' style='width:150px;'/>
+            </dd>
+            <dt>明細送付</dt>
+            <dd>
+                <input type='text' class='form-control' readonly='readonly'  style='width:150px;'/>
+            </dd>
+            <dt>更新日</dt>
+            <dd>
+                <input type='text' class='form-control' readonly='readonly'  style='width:150px;'/>
+            </dd>
+                </dl>
+            </div>
+
+	<!-- style追加  
+		作成：丁錫圓
+		作成日：2024/02/07
+	-->
+
+	<p class="text-center">
+        <?php if($this->setdata['employee_idx']!=''):?>
+    		<button class="btn btn-warning"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
+        <?php endif?>
+		
+			
+		<button class="btn btn-secondary" onclick="location.href='/resources/salarydata?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>'; return false;">戻る</button>
+  </p>
+</form>
+
 <script type='text/javascript'>
 
-    function calc_default_salary(){
-        amount = 
+function calc_default_salary() {
+    let amount = 
         parseInt(document.getElementById("salary_base").value) +
         parseInt(document.getElementById("salary_overtime").value) +
         parseInt(document.getElementById("salary_position").value) +
         parseInt(document.getElementById("salary_retire").value) +
         parseInt(document.getElementById("salary_housing").value);
-        if(isNaN(amount)){
-            amount = "ERROR";
-        }
-        document.getElementById("salary_total_default_amount").value=amount;
-        calc_total();
+
+    if (isNaN(amount)) {
+        amount = "ERROR";
     }
-    function calc_overwork_salary(){
-        timebase = parseInt(document.getElementById("salary_timebase").value);
-        salary_overworktime = document.getElementById("salary_overworktime_mins").value * timebase * 1.25;
-        document.getElementById("salary_overworktime_amount").value = Math.ceil(salary_overworktime);
-        salary_overworktime = document.getElementById("salary_60overtime_mins").value * timebase * 1.5;
-        document.getElementById("salary_60overtime_amount").value = Math.ceil(salary_overworktime);
-        salary_overworktime = document.getElementById("salary_overnight_mins").value * timebase * 1.5;
-        document.getElementById("salary_overnight_amount").value = Math.ceil(salary_overworktime);
-        salary_overworktime = document.getElementById("salary_holidaywork_mins").value * timebase * 1.35;
-        document.getElementById("salary_holidaywork_amount").value = Math.ceil(salary_overworktime);
-        salary_overworktime = document.getElementById("salary_holidaynightwork_mins").value * timebase * 1.65;
-        document.getElementById("salary_holidaynightwork_amount").value = Math.ceil(salary_overworktime);
 
+    document.getElementById("salary_total_default_amount").value = amount;
+    calc_total();
+}
 
+function calc_overwork_salary() {
+    const timebase = parseInt(document.getElementById("salary_timebase").value);
 
-        amount = 
+    let salary_overworktime = document.getElementById("salary_overworktime_mins").value.replace(/,/g, '') * timebase * 1.25;
+    document.getElementById("salary_overworktime_amount").value = Math.ceil(salary_overworktime);
+
+    salary_overworktime = document.getElementById("salary_60overtime_mins").value.replace(/,/g, '') * timebase * 1.5;
+    document.getElementById("salary_60overtime_amount").value = Math.ceil(salary_overworktime);
+
+    salary_overworktime = document.getElementById("salary_overnight_mins").value.replace(/,/g, '') * timebase * 1.5;
+    document.getElementById("salary_overnight_amount").value = Math.ceil(salary_overworktime);
+
+    salary_overworktime = document.getElementById("salary_holidaywork_mins").value.replace(/,/g, '') * timebase * 1.35;
+    document.getElementById("salary_holidaywork_amount").value = Math.ceil(salary_overworktime);
+
+    salary_overworktime = document.getElementById("salary_holidaynightwork_mins").value.replace(/,/g, '') * timebase * 1.65;
+    document.getElementById("salary_holidaynightwork_amount").value = Math.ceil(salary_overworktime);
+
+    const amount = 
         parseInt(document.getElementById("salary_overworktime_amount").value) +
         parseInt(document.getElementById("salary_60overtime_amount").value) +
         parseInt(document.getElementById("salary_overnight_amount").value) +
         parseInt(document.getElementById("salary_holidaywork_amount").value) +
         parseInt(document.getElementById("salary_holidaynightwork_amount").value);
-        if(isNaN(amount)){
-            amount = "ERROR";
-        }
-        document.getElementById("salary_total_overtime_amount").value=amount;
-        calc_total();
-    }
-    function calc_benefit_salary(){
-        amount = 
+
+    document.getElementById("salary_total_overtime_amount").value = isNaN(amount) ? "ERROR" : amount;
+    calc_total();
+}
+
+function calc_benefit_salary() {
+    const amount = 
         parseInt(document.getElementById("salary_other_benefit_amount_1").value) +
         parseInt(document.getElementById("salary_other_benefit_amount_2").value) +
         parseInt(document.getElementById("salary_other_benefit_amount_3").value);
-        if(isNaN(amount)){
-            amount = "ERROR";
-        }
-        document.getElementById("salary_total_other_benefit_amount").value=amount;
-        calc_total();
-    }
-    function calc_deduction_salary(){
-        amount = 
+
+    document.getElementById("salary_total_other_benefit_amount").value = isNaN(amount) ? "ERROR" : amount;
+    calc_total();
+}
+function calc_deduction_salary() {
+    const amount = 
         parseInt(document.getElementById("salary_deduction_amount_1").value) +
         parseInt(document.getElementById("salary_deduction_amount_2").value) +
         parseInt(document.getElementById("salary_deduction_amount_3").value);
-        if(isNaN(amount)){
-            amount = "ERROR";
-        }
-        document.getElementById("salary_total_deduction_other").value=amount;
-        deduction_calc_total();
-    }
 
-    function social_insurance_calc(){
-        amount = 
+    document.getElementById("salary_total_deduction_other").value = isNaN(amount) ? "ERROR" : amount;
+    deduction_calc_total();
+}
+
+function social_insurance_calc() {
+    const amount = 
         parseInt(document.getElementById("salary_health_insurance_normal").value) +
         parseInt(document.getElementById("salary_welfare_pension").value) +
-        parseInt(document.getElementById("salary_employment_insurance").value);
-        if(isNaN(amount)){
-            amount = "ERROR";
-        }
-        document.getElementById("salary_total_social_insurance").value=amount;
-        deduction_calc_total();
-    }
+        parseInt(document.getElementById("salary_employment_insurance").value)
+
+    document.getElementById("salary_total_social_insurance").value = isNaN(amount) ? "ERROR" : amount;
+    deduction_calc_total();
+}
 
 
     document.getElementById("salary_base").onkeydown = function(event) {
@@ -1062,22 +1109,18 @@ function tocalctime($time){
     };
 
 
-    function calc_total(){
-        amount =    parseInt(document.getElementById("salary_total_default_amount").value) +
-                    parseInt(document.getElementById("salary_total_overtime_amount").value) +
-                    parseInt(document.getElementById("salary_expense_amount").value) +
-                    parseInt(document.getElementById("salary_total_other_benefit_amount").value);
-        // deduction = parseInt(document.getElementById("salary_tax_amount").value) +
-        //             parseInt(document.getElementById("salary_total_deduction_other").value);
+function calc_total() {
+  var amount = 
+        parseInt(document.getElementById("salary_total_default_amount").value) +
+        parseInt(document.getElementById("salary_total_overtime_amount").value) +
+        parseInt(document.getElementById("salary_expense_amount").value) +
+        parseInt(document.getElementById("salary_total_other_benefit_amount").value);
 
-        // amount = amount - deduction;
-        amount = amount;
-        if(isNaN(amount)){
-            amount = "ERROR";
-        }
+    amount = isNaN(amount) ? "ERROR" : amount;
+    document.getElementById("total_salary_amount").value = amount;
 
-        document.getElementById("total_salary_amount").value = (amount);
-    }
+    update_paid_deduction_amount();
+}
 
 
     document.getElementById("salary_total_default_amount").onchange = function(event) { calc_total(); };
@@ -1092,22 +1135,25 @@ function tocalctime($time){
     calc_benefit_salary();
     calc_deduction_salary();
 
-    function deduction_calc_total(){
-      console.log(salary_total_deduction_other.value)
-        amount =    parseInt(document.getElementById("salary_total_social_insurance").value) +
-                    parseInt(document.getElementById("salary_tax_income").value) +
-                    parseInt(document.getElementById("salary_tax_amount").value) +
-                    parseInt(document.getElementById("salary_total_deduction_other").value);
-        // deduction = parseInt(document.getElementById("salary_tax_amount").value) +
-        //             parseInt(document.getElementById("salary_total_deduction_other").value);
+    function deduction_calc_total() {
+    var amount = 
+        parseInt(document.getElementById("salary_total_social_insurance").value) +
+        parseInt(document.getElementById("salary_tax_income").value) +
+        parseInt(document.getElementById("salary_tax_amount").value) +
+        parseInt(document.getElementById("salary_total_deduction_other").value);
 
-        // amount = amount - deduction;
-        amount = amount;
-        if(isNaN(amount)){
-            amount = "ERROR";
-        }
+    amount = isNaN(amount) ? "ERROR" : amount;
+    document.getElementById("total_salary_deduction_amount").value = amount;
 
-        document.getElementById("total_salary_deduction_amount").value = (amount);
+    update_paid_deduction_amount();
+  }
+
+    function update_paid_deduction_amount() {
+      const totalAmount = parseInt(document.getElementById("total_salary_amount").value) || 0;
+      const deductionAmount = parseInt(document.getElementById("total_salary_deduction_amount").value) || 0;
+      const paidDeductionAmount = totalAmount - deductionAmount;
+
+      document.getElementById("salary_paid_deduction_amount").value = isNaN(paidDeductionAmount) ? "ERROR" : paidDeductionAmount;
     }
 
     document.getElementById("salary_total_social_insurance").onchange = function(event) { deduction_calc_total(); };
@@ -1117,61 +1163,9 @@ function tocalctime($time){
 
 
     social_insurance_calc();
+    calc_total();
+    deduction_calc_total();
 
-
-</script>
-  <dt>差引支給額</dt>
-  <dd>
-    <input type='text' class='form-control' style="width:150px;" name="salary_paid_deduction_amount" id="salary_paid_deduction_amount"/>
-  </dd>
-  <dt>ステータス</dt>
-  <dd>
-    <select class='form-control' name="salary_status" id="salary_status" style="width:150px;">
-      <option value="0">作成中</option>
-      <option value="1">完了</option>
-    </select>
-  </dd>
-  <dt>備考</dt>
-  <dd>
-    <input type='text' class='form-control' name='comment' value='<?php echo $this->data['comment']; ?>'/>
-  </dd>
-  <dt>作成日</dt>
-  <dd>
-    <input type='text' class='form-control' readonly='readonly' name='wdate' style='width:150px;' value='<?php if($this->data['wdate']!=''){ echo date("Y.m.d",strtotime($this->data['wdate'])); }else{ echo date("Y-m-d"); }?>'/>
-  </dd>
-  <dt>作成者</dt>
-  <dd>
-    <input type='text' class='form-control' readonly='readonly' name='writer' style='width:150px;'/>
-  </dd>
-  <dt>明細送付</dt>
-  <dd>
-    <input type='text' class='form-control' readonly='readonly' name="sending_statement" style='width:150px;'/>
-  </dd>
-  <dt>更新日</dt>
-  <dd>
-    <input type='text' class='form-control' readonly='readonly' name='update' style='width:150px;'/>
-  </dd>
-	</dl>
-</div>
-
-	<!-- style追加  
-		作成：丁錫圓
-		作成日：2024/02/07
-	-->
-
-	<p class="text-center">
-        <?php if($this->setdata['employee_idx']!=''):?>
-    		<button class="btn btn-warning"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
-        <?php endif?>
-		
-			
-		<button class="btn btn-secondary" onclick="location.href='/resources/salarydata?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>'; return false;">戻る</button>
-  </p>
-</form>
-
-
-
-<script type="text/javascript">
   function chk_forms(f) {
     if(document.getElementById("total_salary_amount").value=='ERROR'){
         alert("ERROR項目を正しく修正してください。");
@@ -1339,8 +1333,8 @@ function socialInsuranceTotal() {
 // 課税対象額
 function salaryCertificateIncome() {
   const salary_certificate_income = parseFloat(total_salary_amount) - parseFloat(salary_total_social_insurance.value)
-  console.log(salary_certificate_income) 
-  return salary_certificate_income.toLocaleString();
+
+  return salary_certificate_income;
 }
 
 function totalSalaryDeductionAmount(){
@@ -1355,6 +1349,19 @@ function paidDeductionAmount(){
   return paidDeductionCalc
 }
 
+// 값이 변동될 때 호출되는 함수
+function updateSalaryCertificateIncome() {
+    const socialInsurance = parseInt(document.getElementById("salary_total_social_insurance").value.replace(/,/g, '')) || 0;
+    const totalSalary = parseInt(document.getElementById("total_salary_amount").value.replace(/,/g, '')) || 0;
+
+    // 두 값을 계산하여 salary_certificate_income에 할당
+    const certificateIncome = totalSalary - socialInsurance; // 예시 계산, 필요에 따라 수정 가능
+    document.getElementById("salary_certificate_income").value = certificateIncome.toLocaleString(); // 콤마 추가
+}
+
+// 이벤트 리스너 설정
+document.getElementById("salary_total_social_insurance").addEventListener("input", updateSalaryCertificateIncome);
+document.getElementById("total_salary_amount").addEventListener("input", updateSalaryCertificateIncome);
 
 
 </script>

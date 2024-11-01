@@ -289,15 +289,22 @@ class IndexController extends AbstractActionController
 		// 	}
 
 			$vm->data=$restbl->getSalaryDataList($q);
-			$vm->salaryidx=$restbl->ReadByIdx($salaryid);
-			// print_r($salaryid);exit;
 			
-			$getSalaryId=$restbl->ReadByIdx($salaryid);
+			$vm->salaryidx=$restbl->ReadByIdx($salaryid);
+			// $vm->getEmployeeSalary=$restbl->getEmployeeSalary();
 			$idxExplode=explode(',',$getSalaryId['employee_idxs']);
 
 			$param['allload']='yes';
 			$param['work_status']='0';
 			$vm->employeelist = $restbl->getEmployeeList($param);
+			$employeelist = $restbl->getEmployeeList($param);
+			$employeeIdxList = array_column($employeelist, 'employee_idx');
+			$salaryDataList = [];
+			foreach ($employeeIdxList as $employee_idx) {
+					$salaryDataList[] = $restbl->getEmployeeSalary($employee_idx);
+			}
+
+			$vm->getEmployeeSalary = $salaryDataList;
 			$vm->settemplate('resources/salarydata/list.phtml');
 			
 			return $vm;
@@ -326,7 +333,6 @@ class IndexController extends AbstractActionController
 					'approver' =>$p['approver'],
 					'update' =>$p['update'],
 				];
-
 				$restbl->insertSalaryInfo($arr);
 				
 

@@ -73,216 +73,6 @@
 </style>
 <h1><img src="/img/ic_menu09_round_bl.svg">給与データ登録</h1>
 
-<?php if($salaryid != ''):?>
-<div class="list" style="margin: 40px 0;">
-<form method='post' action='salaryregister' id='actform' style="padding:0px 30px;">
-    <input type='hidden' name='year' value='<?php echo $this->dates?>'/>
-    <input type='hidden' name='month' value='<?php echo $this->month?>'/>
-    <input type='hidden' id="employee_idxs" name="employee_idxs" value="">
-    <input type='hidden' id="wdate" name="wdate" value="<?php echo $today?>"/>
-    <input type='hidden' id="approve_date" name="approve_date" value="<?php echo $today?>"/>
-    <input type='hidden' id="total_idx" name="total_idx" value="<?php echo $salaryidx['total_idx']?>">
-    <input type='hidden' name="salaryentry" value="salaryentry" />
-    
-    <dl class="emegra">
-    <dt>区分</dt>
-    <dd>
-      <select class="form-control" style="width:150px" name="salary_type" value="<?php echo $salaryidx?>">
-        <option value="">全て</option>
-        <option value="0">給与</option>
-        <option value="1">賞与</option>
-      </select>
-    </dd>
-    <dt>タイトル</dt>
-    <dd><input type="text" class="form-control" style="width:500px" name="salary_title" value="<?php echo $salaryidx['salary_title']?>"></dd>
-    <dt>支給日</dt>
-    <dd><input type='text' class='form-control' name='payment_date' id='payment_date' style="width:150px" value='<?php echo $salaryidx['payment_date']?>'/></dd>
-    <dt>明細送信日</dt>
-    <dd><input type='text' class='form-control' name='transmission_date' id='transmission_date' style="width:150px" value='<?php echo $salaryidx['transmission_date']?>'/></dd>
-    <dt >給与詳細</dt>
-    <dd style="display:inline;">
-        <div class='text-right' style='margin-bottom:15px; display:flex; justify-content: flex-end; gap:15px;'>          
-        <a href='#none' class='btn btn-success'>給与詳細作成</a>
-        </div>
-        <div style="border:1px solid #aaaaaa;border-radius:5px;padding:10px;display:block;position:relative;padding-bottom:0;">
-        <div style='position:relative;height:34px;overflow:hidden;margin-top:20px;'>  
-            <div class="salarydata-top" >
-                <h6 class="total-salarydata-object" ><p style="margin:0">■ 対象</p><p style="margin:0">名</h6> 
-                <h6 class="total-amount-paid" ><p style="margin:0">■ 支給総額</p><p style="margin:0;"></a>円</p></h6> 
-                <h6 class="total-premium" ><p style="margin:0">■ 保険料合計 </p><p style="margin:0">円</h6> 
-                <h6 class="withholding-amount"><p style="margin:0">■ 源泉徴収額</p><p style="margin:0"></a>円</p></h6> 
-            </div>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; padding:0 28px;">
-            <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
-            <a href='#none' onclick='alert("準備中です");return false;' class='btn btn-warning'>給与データ承認</a>
-            <a href='/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>' class='btn btn-warning'>一括作成済設定</a>
-            </p> 
-            <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
-            <a href='#none' onclick='downloaddata();return false;' class='btn btn-success'>PDFダウンロード</a>
-            <a href='#none' onclick='alert("準備中です");return false;' class='btn btn-success'>給与明細書作成</a>
-            </p>
-        </div>
-
-        <style type='text/css'>
-            .list{
-                overflow:hidden;
-            }
-            .list .table{
-                position:relative;
-                left:-20px;
-                right:-20px;
-                width:calc(100% + 40px);
-            }
-
-            .list .table tr th{
-                background-color:#efffff;
-            }
-        </style>
-        <script type='text/javascript'>
-            function fixMonth(year,month){
-                if(confirm("納付を確定しますか？")){
-                    location.href='/resources/salarydatafix?year='+year+'&month='+month;
-                }
-            }
-        </script>
-
-
-        <div class='list' style='margin-top: 5px;margin-bottom: 20px;'>
-          <table class=' table table-bordered ' style='margin-bottom:0;'>
-            <tr class='thead'>
-              <th class='text-center' style=''>No</th>
-              <th class='text-center' style=''><input type='checkbox' onclick='checkall(this);'></th>
-              <th class='text-left' style=''>社員名</th>
-              <th class='text-center' style=''>社員区分</th>
-              <th class='text-center' style=''>等級＆ランク</th>
-              <th class='text-center' style=''>支給総額</th>
-              <th class='text-center' style=''>控除総額</th>
-              <th class='text-center' style=''>差引支給額</th>
-              <th class='text-center' style=''>ステータス</th>
-              <th class='text-center' style=''>明細送付</th>
-              <th class='text-center' style=''>備考</th>
-            </tr>
-            <?php $aii=1; 
-              if (sizeof($this->data['memberinfo']) > 0):
-                $abci = 0;
-                $idxExplode = explode(',', $salaryidx['employee_idxs']);
-                $found = false;
-                foreach ($this->data['memberinfo'] as $l):
-                  if (in_array($l['employee_idx'], $idxExplode)) {
-                    $found = true; 
-                    $abci++; ?>
-                    <tr>
-                      <td class='text-center' style='width:50px;'><?php echo $abci ?></td>
-                      <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx'] ?>' onclick='checkElement(this);'/></td>
-                      <td class='text-left'><a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx'] ?>&dates=<?php echo $l['year'] ?>&month=<?php echo $l['month'] ?>'><?php echo $l['employee_name_kanji_1'] ?> <?php echo $l['employee_name_kanji_2'] ?></a></td>
-                      <td class='text-left'> 
-                        <?php   
-                          switch ($l['salary_type']){
-                            case 0:
-                              echo '正社員';
-                              break;
-                            case 1:
-                              echo '契約';
-                              break;
-                            case 2:
-                              echo 'パート';
-                              break;}
-                          ?>
-                      </td>
-                      <td class='text-center'><?php echo $l['grade_id'] ?><?php echo $l['class_id'] ?>-<?php echo $l['rank_id'] ?></td>
-                      <td class='text-right'><?php echo number_format($l['total_salary_amount']) ?></td>
-                      <td class='text-right'><?php echo number_format($l['total_salary_amount']) ?></td>
-                      <td class='text-right'></td>
-                      <td class='text-right'></td>
-                      <td class='text-right'></td>
-                      <td class='text-right'></td>
-                    </tr>
-                  <?php }
-                endforeach;
-                if (!$found): ?>
-                  <tr>
-                    <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;font-weight:bold;'>データがありません。</td>
-                  </tr>
-                <?php endif; 
-              else: ?>
-                <tr>
-                  <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;font-weight:bold;'>データがありません。</td>
-                </tr>
-              <?php endif; ?>
-            </table>
-        </div>
-        <script type='text/javascript'>
-            function checkall(ids){
-              var checks = document.getElementsByName("salary[]");
-              var checkedIdxs=[];
-                if(ids.checked==true){
-                  for(var i=0;i<checks.length;i++){
-                    checks[i].checked=true;
-                    if (checks[i].checked) {
-                      checkedIdxs.push(checks[i].value);
-                    } 
-                  }
-                  document.getElementById("employee_idxs").value = checkedIdxs.join(',');
-                }else{
-                  for(var i=0;i<checks.length;i++){
-                    checks[i].checked=false;
-                  }
-                }
-            }
-            function checkElement(element){
-              var checks = document.getElementsByName("salary[]");
-              var checkedIdxs=[];
-              for (var i = 0; i < checks.length; i++) {
-                if (checks[i].checked) {
-                  checkedIdxs.push(checks[i].value);
-              } 
-            }
-            document.getElementById("employee_idxs").value = checkedIdxs.join(',');
-            }
-            
-
-            // function downloaddata(){
-            //     var checks = document.getElementsByName("salary[]");
-            //     checkeduser = false;
-            //     for(var i=0;i<checks.length;i++){
-            //         if(checks[i].checked==true){
-            //             checkeduser=true;
-            //         }
-            //     }
-            //     if(checkeduser == false){
-            //         alert("給与データをダウンロードする社員をチェックしてください。");
-            //         return false;
-            //     }
-            //     document.getElementById("actform").submit();
-
-            // }
-        </script>
-      </div>
-    </dd>
-
-    <dt>備考</dt>
-    <dd><input type="text" class="form-control" style="width:500px" name="total_memo" value="<?php echo $salaryidx['total_memo']?>"></dd>
-    <dt>作成日</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="wdate" name="wdate" value='<?php echo $salaryidx['wdate']?>'/></dd>
-    <dt>作成者</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' name="writer" value="<?php echo $_SESSION["userInfo"]["user_name"]; ?>"/></dd>
-    <dt>承認日</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="approve_date" name="approve_date" value='<?php echo $salaryidx['wdate']?>'/></dd>
-    <dt>承認者</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' name="approver"/></dd>
-    <dt>更新日</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="update" name="update" value='<?php echo $today ?>'/></dd>
-    </dl>
-    </div>
-    </form>
-
-    <p class="text-center">
-      <button class="btn btn-warning" id="submitId" onclick="validationCheck()">登録</button>		
-      <button class="btn btn-secondary" onclick="location.href='/resources/salarydata'">戻る</button>
-    </p>
-    <?php else: ?>
     <div class="list" style="margin: 40px 0;">
     <form method='post' action='salaryregister' id='actform' style="padding:0px 30px;">
     <input type='hidden' name='year' value='<?php echo $this->dates?>'/>
@@ -292,18 +82,22 @@
     
     <dl class="emegra">
     <dt>区分</dt>
+    <?php
+        $salary_type = isset($salaryidx['salary_type']) ? intval($salaryidx['salary_type']) : null;
+    ?>
     <dd>
         <select class="form-control" style="width:150px" name="salary_type">
-        <option value="">全て</option>
-        <option value="0">給与</option>
-        <option value="1">賞与</option>
+        <option value="" <?= is_null($salary_type) ? '' : 'hidden'; ?>></option>
+                <option value="0" <?= $salary_type === 0 ? 'selected' : ''; ?>>給与</option>
+            <option value="1" <?= $salary_type === 1 ? 'selected' : ''; ?>>賞与</option>
+            <option value="2" <?= $salary_type === 2 ? 'selected' : ''; ?>>その他</option>
         </select>
     </dd>
     <dt>タイトル</dt>
     <dd><input type="text" class="form-control" style="width:500px" name="salary_title" value=""></dd>
     <dt>支給日</dt>
     <dd><input type='text' class='form-control' name='payment_date' id='payment_date' style="width:150px" value='<?php echo $this->d['payment_date']?>'/></dd>
-    <dt>明細送信日</dt>
+    <dt>明細遡及日</dt>
     <dd><input type='text' class='form-control' name='transmission_date' id='transmission_date' style="width:150px" value='<?php echo $this->d['transmission_date']?>'/></dd>
     <dt >給与詳細</dt>
     <dd style="display:inline;">
@@ -322,12 +116,13 @@
 
         <div style="display:flex; justify-content:space-between; padding:0 28px;">
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
-            <a href='#none' onclick='alert("準備中です");return false;' class='btn btn-warning'>給与データ承認</a>
+            <a href='#none' class='btn btn-warning disabled' id="salaryOk" onclick="return false;">給与データ承認</a>
             <a href='/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>' class='btn btn-warning'>一括作成済設定</a>
             </p> 
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
-            <a href='#none' onclick='downloaddata();return false;' class='btn btn-success'>PDFダウンロード</a>
-            <a href='#none' onclick='alert("準備中です");return false;' class='btn btn-success'>給与明細書作成</a>
+            <!-- <a href='#none' onclick='downloaddata();return false;' class='btn btn-success'>PDFダウンロード</a> -->
+            <a href='#none' onclick='alert(`準備中です`);return false;' class='btn btn-success'>PDFダウンロード</a>
+            <a href='#none' onclick='showSalaryDetails(); return false;' class='btn btn-success'>給与明細書作成</a>
             </p>
         </div>
 
@@ -345,6 +140,15 @@
             .list .table tr th{
                 background-color:#efffff;
             }
+            .btn.disabled {
+                pointer-events: none; 
+                color: gray; 
+                opacity: 0.5; 
+            }
+            .checkbox.disabled {
+            pointer-events: none; /* 클릭 이벤트 비활성화 */
+            opacity: 0.5; /* 투명도 낮추기 (선택적) */
+            }
         </style>
         <script type='text/javascript'>
             function fixMonth(year,month){
@@ -355,79 +159,123 @@
         </script>
 
 
-        <div class='list' style='margin-top: 5px;margin-bottom: 20px;'>
-          <table class=' table table-bordered ' style='margin-bottom:0;'>
+<div class='list' style='margin-top: 5px; margin-bottom: 20px;'>
+    <table class='table table-bordered' style='margin-bottom:0;'>
+        <thead>
             <tr class='thead'>
-              <th class='text-center' style=''>No</th>
-              <th class='text-center' style=''><input type='checkbox' onclick='checkall(this);'></th>
-              <th class='text-left' style=''>社員名</th>
-              <th class='text-center' style=''>社員区分</th>
-              <th class='text-center' style=''>等級＆ランク</th>
-              <th class='text-center' style=''>支給総額</th>
-              <th class='text-center' style=''>控除総額</th>
-              <th class='text-center' style=''>差引支給額</th>
-              <th class='text-center' style=''>ステータス</th>
-              <th class='text-center' style=''>明細送付</th>
-              <th class='text-center' style=''>備考</th>
+            <th class='text-center'>No</th>
+            <th class='text-center'><input type='checkbox' onclick='checkAll(this);'></th>
+            <th class='text-left'>社員名</th>
+            <th class='text-center'>社員区分</th>
+            <th class='text-center'>等級＆ランク</th>
+            <th class='text-center'>支給総額</th>
+            <th class='text-center'>控除総額</th>
+            <th class='text-center'>差引支給額</th>
+            <th class='text-center'>ステータス</th>
+            <th class='text-center'>明細送付</th>
+            <th class='text-center'>備考</th>
             </tr>
-              <?php $aii=1; 
-                if(sizeof($this->data['memberinfo'])>0):
-                  $abci=0;
-                  foreach($this->data['memberinfo'] as $l):
-                    $abci++;?>
-                    <td class='text-center' style='width:50px;'><?php echo $abci?></td>
-                    <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']?>' onclick='checkElement(this);'/></td>
-                    <td class='text-left'><a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['year']?>&month=<?php echo $l['month']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
-                    <td class='text-left'>ss</td>
-                    <td class='text-center'><?php echo $l['grade_id']?><?php echo $l['class_id']?>-<?php echo $l['rank_id']?></td>
-                    <td class='text-right'><?php echo number_format($l['total_salary_amount'])?></td>
-                    <td class='text-right'><?php echo number_format($l['total_salary_amount'])?></td>
-                    <td class='text-right'></td>
-                    <td class='text-right'></td>
-                    <td class='text-right'></td>
-                    <td class='text-right'></td>
-                    <!-- <td class='text-center'><?php if($l['consented_date']!=''){ echo date("Y.m.d",strtotime($l['consented_date'])); }?></td> -->
-                    </tr>
-              <?php $aii++;
-                endforeach;
-                else:?>
+        </thead>
+        <tbody id="selectedEmployeesTable" >
+            <tr>
+                <td colspan='11' class='text-center' style='padding-top:40px; padding-bottom:40px; font-weight:bold;'>給与明細書作成をクリックしてください。</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<script>
+    function showSalaryDetails() {
+        const employeeList = <?php echo json_encode($this->employeelist); ?>;
+        const salaryData = <?php echo json_encode($this->getEmployeeSalary); ?>;
+        const year = <?php echo json_encode($this->dates); ?>;
+        const month = <?php echo json_encode($this->month); ?>;
+
+        const selectedTable = document.getElementById("selectedEmployeesTable");
+        selectedTable.innerHTML = ""; // 기존 내용을 지움
+
+        if (employeeList.length > 0) {
+            employeeList.forEach((employee, index) => {
+                const getES = salaryData[index] || {};
+                const employeeLink = `/resources/salarydataedit?employee_idx=${employee['employee_idx']}&dates=${year}&month=${month}`;
+
+                selectedTable.innerHTML += `
                     <tr>
-                        <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;text-weight:bold;'>データがありません。</td>
-                    </tr>
-                <?php endif; ?>
-            </table>
-        </div>
-        <script type='text/javascript'>
-            function checkall(ids){
-              var checks = document.getElementsByName("salary[]");
-              var checkedIdxs=[];
-                if(ids.checked==true){
-                  for(var i=0;i<checks.length;i++){
-                    checks[i].checked=true;
-                    if (checks[i].checked) {
-                      checkedIdxs.push(checks[i].value);
-                    } 
-                  }
-                  document.getElementById("employee_idxs").value = checkedIdxs.join(',');
-                }else{
-                  for(var i=0;i<checks.length;i++){
-                    checks[i].checked=false;
-                  }
-                }
-            }
-            function checkElement(element){
-              var checks = document.getElementsByName("salary[]");
-              var checkedIdxs=[];
-              for (var i = 0; i < checks.length; i++) {
-                if (checks[i].checked) {
-                  checkedIdxs.push(checks[i].value);
-              } 
-            }
-            document.getElementById("employee_idxs").value = checkedIdxs.join(',');
-            }
-        </script>
-      </div>
-    </dd>
+                        <td class='text-center'>${index + 1}</td>
+                        <td class='text-center'><input type='checkbox' name='salary[]' value='${employee['employee_idx']}' onchange='toggleApprovalButton(this);'></td>
+                        <td class='text-left'><a href='${employeeLink}'>${employee['employee_name_kanji_1']} ${employee['employee_name_kanji_2']}</a></td>
+                        <td class='text-center'>${getEmployeeType(employee['employee_type'])}</td>
+                        <td class='text-center'>${getES['grade_id'] || ''} ${getES['class_id'] || ''} - ${getES['rank_id'] || ''}</td>
+                        <td class='text-right'>${numberWithCommas(getES['total_salary_amount'] || 0)}</td>
+                        <td class='text-right'>${numberWithCommas(getES['total_salary_amount'] || 0)}</td>
+                        <td class='text-right'>${numberWithCommas(getES['total_salary_amount'] || 0)}</td>
+                        <td class='text-right'>${numberWithCommas(getES['total_salary_amount'] || 0)}</td>
+                        <td class='text-right'>${numberWithCommas(getES['total_salary_amount'] || 0)}</td>
+                        <td class='text-right'>${numberWithCommas(getES['total_salary_amount'] || 0)}</td>
+                    </tr>`;
+            });
+        } else {
+            selectedTable.innerHTML = `
+                <tr>
+                    <td colspan='11' class='text-center' style='padding-top:40px;padding-bottom:40px;font-weight:bold;'>データがありません。</td>
+                </tr>`;
+        }
+    }
+
+    function getEmployeeType(type) {
+        switch (type) {
+            case '1': return '正社員';
+            case '2': return '契約社員';
+            case '3': return 'アルバイト';
+            case '4': return 'その他';
+            case '5': return '役員';
+            case '6': return '個人事業主';
+            default: 
+            return '';
+        }
+    }
+
+    function numberWithCommas(x) {
+        return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    function checkAll(masterCheckbox) {
+    var checks = document.getElementsByName("salary[]");
+    for (var i = 0; i < checks.length; i++) {
+        checks[i].checked = masterCheckbox.checked; // 마스터 체크박스 상태에 맞게 설정
+    }
+}
+
+function submitSelected() {
+    const checks = document.getElementsByName("salary[]");
+    const checkedIdxs = [];
+
+    // 체크된 체크박스의 값을 가져옴
+    for (var i = 0; i < checks.length; i++) {
+        if (checks[i].checked) {
+            checkedIdxs.push(checks[i].value);
+        }
+    }
+
+    // 체크된 값이 없다면 경고 메시지 표시
+    if (checkedIdxs.length === 0) {
+        alert("少なくとも1つの項目を選択してください。");
+        return;
+    }
+
+    // 체크된 값들을 숨겨진 input에 저장
+    document.getElementById("employee_idxs").value = checkedIdxs.join(',');
+
+    // 폼 제출 (폼 ID에 따라 수정)
+    // 예: document.forms['yourFormId'].submit();
+    console.log("선택된 직원 인덱스: " + document.getElementById("employee_idxs").value);
+    
+    // 실제로 폼을 제출하려면 주석 해제
+    validationCheck()
+}
+
+</script>
 
     <dt>備考</dt>
     <dd><input type="text" class="form-control" style="width:500px" name="total_memo"></dd>
@@ -449,203 +297,141 @@
       <button class="btn btn-warning" id="submitId" onclick="validationCheck()">登録</button>		
       <button class="btn btn-secondary" onclick="location.href='/resources/salarydata'">戻る</button>
     </p>
-      <?php endif; ?>
 <!-- ここまで -->
-
 <script>
-$(function(){
+  $(function(){
     $('#payment_date').datetimepicker({
-        format:'Y-m-d H:i:s',
-        step:10,
+      format: 'Y-m-d',
+      step: 10,
+      value: '<?php echo date("Y-m-d"); ?>',  // 현재 시간으로 표시
+      onShow: function(ct) {
+          setTimeout(function() {
+              $('.xdsoft_datetimepicker').css({
+                  'visibility': 'visible'
+              });
+              // 현재 시간의 강조 표시를 제거
+              $('.xdsoft_timepicker .xdsoft_current').removeClass('xdsoft_current');
+          }, 100);
+      },
+      onClose: function() {
+          $('.xdsoft_datetimepicker').css({
+              'visibility': 'hidden'
+          });
+      },
+      timepicker: true
+  });
 
-        value:'<?php echo ($this->d['payment_date']=='')?date("Y-m-d H:",time()).(ceil(date("i",time())/10)*10).":00":$this->d['payment_date'];?>',
-        onShow:function( ct ){
-            this.setOptions({
-                minDate:'<?php echo date("Y-m-d H:i:00")?>',
-            }),
-            setTimeout(function() {
-                $('.xdsoft_datetimepicker').css({
-//                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
-//                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
-                });
-//                $('.xdsoft_calendar').css({'display':'none'});
-                $('.xdsoft_datetimepicker').css({
-                    'visibility' : 'visible'
-                });
-            }, 100);
-        },
-        onClose: function () {
-            $('.xdsoft_datetimepicker').css({
-                'visibility' : 'hidden'
-            });
-        },
-        timepicker:true
-    });
-    $('#validate_date').datetimepicker({
-        format:'Y-m-d H:i:s',
-        step:10,
+  $('#transmission_date').datetimepicker({
+      format: 'Y-m-d',
+      step: 10,
+      value: '<?php echo date("Y-m-d"); ?>',  // 현재 시간으로 표시
+      onShow: function(ct) {
+          setTimeout(function() {
+              $('.xdsoft_datetimepicker').css({
+                  'visibility': 'visible'
+              });
+              // 현재 시간의 강조 표시를 제거
+              $('.xdsoft_timepicker .xdsoft_current').removeClass('xdsoft_current');
+          }, 100);
+      },
+      onClose: function() {
+          $('.xdsoft_datetimepicker').css({
+              'visibility': 'hidden'
+          });
+      },
+      timepicker: true
+  });
 
-        value:'<?php echo ($this->d['validate_date']=='')?date("Y-m-d H:",time()+60*60*24*365).(ceil(date("i",time()+60*60*24*365)/10)*10).":00":$this->d['validate_date'];?>',
-        onShow:function( ct ){
-            this.setOptions({
-                minDate:$('#payment_date').val()?$('#payment_date').val():false,
-            }),
-            setTimeout(function() {
-                $('.xdsoft_datetimepicker').css({
-//                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
-//                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
-                });
-//                $('.xdsoft_calendar').css({'display':'none'});
-                $('.xdsoft_datetimepicker').css({
-                    'visibility' : 'visible'
-                });
-            }, 100);
-        },
-        onClose: function () {
-            $('.xdsoft_datetimepicker').css({
-                'visibility' : 'hidden'
-            });
-        },
-        timepicker:true
-    });
-    $('#limit_date').datetimepicker({
-        format:'Y-m-d H:i:00',
-        step:10,
-
-        value:'',
-        onShow:function( ct ){
-            this.setOptions({
-            }),
-            setTimeout(function() {
-                $('.xdsoft_datetimepicker').css({
-//                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
-//                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
-                });
-//                $('.xdsoft_calendar').css({'display':'none'});
-                $('.xdsoft_datetimepicker').css({
-                    'visibility' : 'visible'
-                });
-            }, 100);
-        },
-        onClose: function () {
-            $('.xdsoft_datetimepicker').css({
-                'visibility' : 'hidden'
-            });
-        },
-        timepicker:true
-    });
-    $.datetimepicker.setLocale('ja');
-
-
+  $.datetimepicker.setLocale('ja');
 });
 
-$(function(){
-    $('#transmission_date').datetimepicker({
-        format:'Y-m-d H:i:s',
-        step:10,
-
-        value:'<?php echo ($this->d['transmission_date']=='')?date("Y-m-d H:",time()).(ceil(date("i",time())/10)*10).":00":$this->d['transmission_date'];?>',
-        onShow:function( ct ){
-            this.setOptions({
-                minDate:'<?php echo date("Y-m-d H:i:00")?>',
-            }),
-            setTimeout(function() {
-                $('.xdsoft_datetimepicker').css({
-//                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
-//                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
-                });
-//                $('.xdsoft_calendar').css({'display':'none'});
-                $('.xdsoft_datetimepicker').css({
-                    'visibility' : 'visible'
-                });
-            }, 100);
-        },
-        onClose: function () {
-            $('.xdsoft_datetimepicker').css({
-                'visibility' : 'hidden'
-            });
-        },
-        timepicker:true
-    });
-    $('#validate_date').datetimepicker({
-        format:'Y-m-d H:i:s',
-        step:10,
-
-        value:'<?php echo ($this->d['validate_date']=='')?date("Y-m-d H:",time()+60*60*24*365).(ceil(date("i",time()+60*60*24*365)/10)*10).":00":$this->d['validate_date'];?>',
-        onShow:function( ct ){
-            this.setOptions({
-                minDate:$('#transmission_date').val()?$('#transmission_date').val():false,
-            }),
-            setTimeout(function() {
-                $('.xdsoft_datetimepicker').css({
-//                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
-//                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
-                });
-//                $('.xdsoft_calendar').css({'display':'none'});
-                $('.xdsoft_datetimepicker').css({
-                    'visibility' : 'visible'
-                });
-            }, 100);
-        },
-        onClose: function () {
-            $('.xdsoft_datetimepicker').css({
-                'visibility' : 'hidden'
-            });
-        },
-        timepicker:true
-    });
-    $('#limit_date').datetimepicker({
-        format:'Y-m-d H:i:00',
-        step:10,
-
-        value:'',
-        onShow:function( ct ){
-            this.setOptions({
-            }),
-            setTimeout(function() {
-                $('.xdsoft_datetimepicker').css({
-//                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
-//                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
-                });
-//                $('.xdsoft_calendar').css({'display':'none'});
-                $('.xdsoft_datetimepicker').css({
-                    'visibility' : 'visible'
-                });
-            }, 100);
-        },
-        onClose: function () {
-            $('.xdsoft_datetimepicker').css({
-                'visibility' : 'hidden'
-            });
-        },
-        timepicker:true
-    });
-    $.datetimepicker.setLocale('ja');
-
-
-});
 </script>
 <script>
 function validationCheck(event) {
   var form = document.getElementById('actform');
+  const checks = document.getElementsByName("salary[]");
+  const checkedIdxs = [];
 
+  // 체크된 체크박스의 값을 가져옴
+  for (var i = 0; i < checks.length; i++) {
+    if (checks[i].checked) {
+      checkedIdxs.push(checks[i].value);
+    }
+  }
+
+  
+  if(form.salary_type.value === ""){
+    alert("区分を選択してください。");
+    setTimeout(function () {
+        form.salary_type.focus();
+    }, 100);
+    event.perventDefault();
+    return false;
+  }
+
+  // 제목이 비어있는지 확인
   if (form.salary_title.value === "") {
     alert("タイトルを入力してください。");
-    
     setTimeout(function() {
-      form.salary_title.focus();
-    }, 100);      
+    form.salary_title.focus();
+    }, 100);
+    event.preventDefault(); 
+    return false;
+  }
+
+  // 체크된 항목이 없는지 확인
+  if (checkedIdxs.length === 0) {
+    alert("少なくとも1人の社員を選択してください。");
 
     event.preventDefault(); 
     return false;
   }
 
-  submitForm();
+  // 체크된 값들을 숨겨진 input에 저장
+  document.getElementById("employee_idxs").value = checkedIdxs.join(',');
+
+  // 폼 제출을 위해 확인 메시지 표시
+  submitForm(event);
 }
 
-function submitForm() {
+function submitForm(event) {
   if (confirm("登録しますか？")) {
     document.getElementById('actform').submit(); 
   }
 }
+
+function toggleApprovalButton() {
+            const approvalButton = document.getElementById('salaryOk');
+            const checkboxes = document.getElementsByName('salary[]');
+            const allCheckbox = document.getElementById('checkAll');
+
+            // 체크박스 중 하나라도 체크되어 있는지 확인
+            const isAnyChecked = Array.from(checkboxes).some(cb => cb.checked);
+
+            if (isAnyChecked) {
+                approvalButton.classList.remove('disabled'); // 승인 버튼 비활성화 해제
+                approvalButton.onclick = function() { 
+                    // 클릭 시 실제 동작
+                    alert("準備中です"); // 예시 동작
+                };
+
+                allCheckbox.classList.remove('disabled'); // 체크박스 비활성화 해제
+            } else {
+                approvalButton.classList.add('disabled'); // 승인 버튼 비활성화
+                approvalButton.onclick = function() { 
+                    // 클릭 시 아무 동작도 하지 않음
+                    alert("チェックしてください。."); // 예외 메시지
+                };
+
+                allCheckbox.classList.add('disabled'); // 체크박스 비활성화
+            }
+        }
+
+        function checkAll(selectAllCheckbox) {
+            const checkboxes = document.getElementsByName('salary[]');
+            for (let checkbox of checkboxes) {
+                checkbox.checked = selectAllCheckbox.checked; // 모든 체크박스의 상태를 동일하게 설정
+            }
+            toggleApprovalButton(); // 체크박스 상태에 따라 승인 버튼 활성화/비활성화
+        }
 </script>

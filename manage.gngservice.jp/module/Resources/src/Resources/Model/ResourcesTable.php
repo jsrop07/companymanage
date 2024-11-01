@@ -2271,7 +2271,7 @@ class ResourcesTable {
 }
 
   public function insertSalaryInfo($salaryValue) {
-    $salaryValue['salary_type'] = empty($salaryValue['salary_type']) ? null : $salaryValue['salary_type'];
+    // $salaryValue['salary_type'] = empty($salaryValue['salary_type']) ? null : $salaryValue['salary_type'];
 
     if (empty($salaryValue['total_idx'])) {
       $qry = $this->sql->insert("employee_salarypayment_list")->values($salaryValue);
