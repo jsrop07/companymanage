@@ -265,7 +265,7 @@ class ResourcesTable {
                 "month"=>$q['month'],
                 "end_date"=>"",
             ));        
-        $qry->join("employee_info_1","employee_salarydata_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+        $qry->join("employee_info_1","employee_salarydata_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2", "employee_type" => "employee_type"),"INNER");
 
         $qry->join("commute_work_record_monthly",
             new Expression(
@@ -2270,19 +2270,32 @@ class ResourcesTable {
     return $resultSet;
 }
 
-  public function insertSalaryInfo($salaryValue) {
-    // $salaryValue['salary_type'] = empty($salaryValue['salary_type']) ? null : $salaryValue['salary_type'];
-
+public function setSalaryPaymentInfo($salaryValue) {
     if (empty($salaryValue['total_idx'])) {
-      $qry = $this->sql->insert("employee_salarypayment_list")->values($salaryValue);
-      return $this->sql->prepareStatementForSqlObject($qry)->execute();
+        // total_idx가 없는 경우 INSERT 호출
+        return $this->insertSalaryInfo($salaryValue);
     } else {
-      $qry = $this->sql->update("employee_salarypayment_list")
-                      ->set($salaryValue)
-                      ->where(['total_idx' => $salaryValue['total_idx']]); 
-      return $this->sql->prepareStatementForSqlObject($qry)->execute();
+        // total_idx가 있는 경우 UPDATE 호출
+        return $this->updateSalaryInfo($salaryValue);
     }
-  }
+}
+
+// INSERT 메서드
+public function insertSalaryInfo($salaryValue) {
+    // total_idx 필드를 제거하여 AUTO_INCREMENT를 사용
+    unset($salaryValue['total_idx']);
+    $qry = $this->sql->insert("employee_salarypayment_list")->values($salaryValue);
+    return $this->sql->prepareStatementForSqlObject($qry)->execute();
+}
+
+// UPDATE 메서드
+public function updateSalaryInfo($salaryValue) {
+    $qry = $this->sql->update("employee_salarypayment_list")
+                     ->set($salaryValue)
+                     ->where(['total_idx' => $salaryValue['total_idx']]);
+    return $this->sql->prepareStatementForSqlObject($qry)->execute();
+}
+
 
 
   public function ReadByIdx($idx) {

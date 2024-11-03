@@ -174,6 +174,7 @@ class IndexController extends AbstractActionController
 		$vm=new ViewModel();
 		$p=$this->params()->fromPost();
 		$q=$this->params()->fromQuery();
+
 		$salaryid=$q['id'];
 		$vm->salaryid = $salaryid;
 		$tbl=$this->getServiceLocator()->get('MasterTable');
@@ -187,7 +188,7 @@ class IndexController extends AbstractActionController
 		}
 		$vm->dates=$q['dates'];
 		$vm->month=$q['month'];
-
+		$vm->routeId=$q['id'];
 		// if($p['year']!=''){
 		// 	$template = $_SERVER['DOCUMENT_ROOT'].'/include/salary_template.xlsx';
 
@@ -289,7 +290,6 @@ class IndexController extends AbstractActionController
 		// 	}
 
 			$vm->data=$restbl->getSalaryDataList($q);
-			
 			$vm->salaryidx=$restbl->ReadByIdx($salaryid);
 			// $vm->getEmployeeSalary=$restbl->getEmployeeSalary();
 			$idxExplode=explode(',',$getSalaryId['employee_idxs']);
@@ -310,17 +310,16 @@ class IndexController extends AbstractActionController
 			return $vm;
     }
 
-		public function salaryregisterAction(){
-			$vm=new ViewModel();
-			$p=$this->params()->fromPost();
-			$q=$this->params()->fromQuery();
-			$salaryid=$p['total_idx'];
-			$tbl=$this->getServiceLocator()->get('MasterTable');
-			$restbl=$this->getServiceLocator()->get('ResourcesTable');
+		public function salaryregisterAction() {
+			$vm = new ViewModel();
+			$p = $this->params()->fromPost();
+			$q = $this->params()->fromQuery();
+			$tbl = $this->getServiceLocator()->get('MasterTable');
+			$restbl = $this->getServiceLocator()->get('ResourcesTable');
 
-			if($p['salaryentry']=="salaryentry"){
-				$arr= [
-					'total_idx' => $salaryid,
+			// 기본 데이터 준비
+			$arr = [
+					// 'total_idx'는 여기서 제거하여 자동 증가가 적용되도록 한다
 					'salary_type' => $p['salary_type'],
 					'employee_idxs' => $p['employee_idxs'],
 					'salary_title' => $p['salary_title'],
@@ -330,21 +329,34 @@ class IndexController extends AbstractActionController
 					'wdate' => $p['wdate'],
 					'writer' => $p['writer'],
 					'approve_date' => $p['approve_date'],
-					'approver' =>$p['approver'],
-					'update' =>$p['update'],
-				];
-				$restbl->insertSalaryInfo($arr);
-				
+					'approve_date' => date("Y-m-d H:i:s"),
+					'update' => date("Y-m-d H:i:s"),
+			];
+			if (empty($p['routeId']) && $p['salaryentry'] == "salaryentry") {
+					// Insert 쿼리 실행
+					$restbl->insertSalaryInfo($arr);
+	
+					echo "
+					<script>
+					self.location.href='/resources/salarydata';
+					</script>
+					";
+					exit;
+			} elseif (!empty($p['routeId']) && $p['salaryentry'] == "salaryentry") {
 
-			echo "
-			<script>
-			self.location.href='/resources/salarydata';
-			</script>
-			";
+				$arr['total_idx'] = $p['routeId'];
 
-		exit;
+					$restbl->updateSalaryInfo($arr);
+					echo "
+					<script>
+					self.location.href='/resources/salarydata';
+					</script>
+					";
+					exit;
+			}
 	}
-}
+	
+	
 
     public function salarydataeditAction(){
 			$vm=new ViewModel();
