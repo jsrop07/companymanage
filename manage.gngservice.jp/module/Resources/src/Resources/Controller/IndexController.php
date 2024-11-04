@@ -367,7 +367,6 @@ class IndexController extends AbstractActionController
 
 			$vm->yeardata=$restbl->getSalaryDataList($q);
 
-
 			if($p['employee_idx']!=''){
 					$res=$restbl->setSalaryDataInfo($p);
 					header('Content-Type: text/html; charset=utf-8');
@@ -381,7 +380,6 @@ class IndexController extends AbstractActionController
 			}
 			$vm->dates = $this->params()->fromQuery("dates");
 			$vm->month = $this->params()->fromQuery("month");
-
 			$vm->data=$restbl->getSalaryDataInfo($q);
 			$setdata['employee_idx']=$this->params()->fromQuery("employee_idx");
 
@@ -400,6 +398,7 @@ class IndexController extends AbstractActionController
 			$q['month']=substr($change1monthpast,4,2);
 
 			$setdata['transportinfo'] = $restbl->getTransportInfo($q);
+			// print_r($q['transportinfo']);exit;
 			$setdata['benefitinfo'] = $restbl->getBenefitInfo($q);
 			$setdata['taxinfo'] = $restbl->getTaxInfo($q);
 			$vm->healthData = $restbl->getRemunerationList($q);

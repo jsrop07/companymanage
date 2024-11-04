@@ -146,12 +146,12 @@
                 background-color:#efffff;
             }
             .btn.disabled {
-                pointer-events: none; 
+                /* pointer-events: none;  */
                 color: gray; 
                 opacity: 0.5; 
             }
             .checkbox.disabled {
-            pointer-events: none; /* 클릭 이벤트 비활성화 */
+            /* pointer-events: none; 클릭 이벤트 비활성화 */
             opacity: 0.5; /* 투명도 낮추기 (선택적) */
             }
         </style>
@@ -195,8 +195,8 @@
                 <td class='text-center'><?php echo $aii++; ?></td>
                 <td class='text-center'>  <input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']; ?>' onchange='toggleApprovalButton(this);' <?php echo in_array($l['employee_idx'], $idxExplode) ? 'checked' : ''; ?>></td>
                 <td class='text-left'>
-                        <a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo json_encode($this->dates); ?>&month=<?php echo json_encode($this->month); ?>'>
-                            <?php echo $l['employee_name_kanji_1'] . ' ' . $l['employee_name_kanji_2']; ?>
+                <a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo (int)$this->dates; ?>&month=<?php echo (int)$this->month; ?>'>
+                <?php echo $l['employee_name_kanji_1'] . ' ' . $l['employee_name_kanji_2']; ?>
                         </a>
                     </td>
                     <td class='text-center'>
@@ -436,6 +436,11 @@ function submitForm(event) {
     document.getElementById('actform').submit(); 
   }
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+        toggleApprovalButton(); // 페이지 로드 시 체크박스 상태에 따라 승인 버튼 상태 설정
+    });
+
 
 function toggleApprovalButton() {
             const approvalButton = document.getElementById('salaryOk');

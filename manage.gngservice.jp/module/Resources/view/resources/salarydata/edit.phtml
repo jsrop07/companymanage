@@ -137,7 +137,25 @@ function tocalctime($time){
                     <?php endforeach?>
                 </select>
             </dd>
+            <script>
+                document.addEventListener("DOMContentLoaded", function() {
+                    // employee_idx 값 확인
+                    var employeeIdxValue = "<?php echo $this->setdata['employee_idx']; ?>";
 
+                    // employee_idx 값이 있을 경우
+                    if (employeeIdxValue) {
+                        // 특정 요소에 mousedown 이벤트 리스너 추가
+                        document.addEventListener("mousedown", disableEvent); 
+                        // 추가로 필요한 배경 색상 변경 (옵션)
+                        document.querySelector("select[name='employee_idx']").style.background = "#E2E2E2";
+                    }
+
+                    function disableEvent(event) {
+                        // 이벤트 비활성화 로직
+                        event.preventDefault();
+                    }
+                });
+            </script>   
 
             <dt>等級＆ランク</dt>
             <dd>
@@ -421,6 +439,7 @@ function tocalctime($time){
                                 $crows['price']=$r['price'];
                                 $cats[]= $crows;
                             }
+                            // print_r($setdata);
                         ?>
 
                         <dt></dt>
@@ -428,7 +447,7 @@ function tocalctime($time){
                             <p class='cardbox cardred' style=''>
                                 通勤手当<br/>
                                 <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_expense_amount' id='salary_expense_amount' value='<?php
-                                    if($this->data['salary_expense_amount']!=''){
+                                    if($this->data['salary_expense_amount']!=''){ 
                                         echo ($this->data['salary_expense_amount']);
                                     }else{
                                         echo $total_price;
