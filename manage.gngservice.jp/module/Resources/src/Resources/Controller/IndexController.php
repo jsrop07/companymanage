@@ -131,23 +131,25 @@ class IndexController extends AbstractActionController
 		$formatted_employee_list = [];
 		foreach ($employee_list as $employeeRow) {
 				$formatted_employee_list[] = [
-						'id' => $employeeRow->total_idx,
-						'object' => $employeeRow->salary_type,
-						'title' => $employeeRow->salary_title,
-						'payment_date' => $employeeRow->payment_date,
-						'transmission_date' => $employeeRow->transmission_date,
-						'employee_idxs' => $employeeRow->employee_idxs,
-						'memo' => $employeeRow->total_memo,
-						'wdate' => $employeeRow->wdate,
-						'writer' => $employeeRow->writer,
-						'approve_date' => $employeeRow->approve_date,
-						'approver' => $employeeRow->approver,
-						'update' => $employeeRow->update,
-						'status' => $employeeRow->total_status,
+                    'id' => $employeeRow->total_idx,
+                    'object' => $employeeRow->salary_type,
+                    'title' => $employeeRow->salary_title,
+                    'payment_date' => $employeeRow->payment_date,
+                    'transmission_date' => $employeeRow->transmission_date,
+                    'employee_idxs' => $employeeRow->employee_idxs,
+                    'memo' => $employeeRow->total_memo,
+                    'wdate' => $employeeRow->wdate,
+                    'writer' => $employeeRow->writer,
+                    'approve_date' => $employeeRow->approve_date,
+                    'approver' => $employeeRow->approver,
+                    'update' => $employeeRow->update,
+                    'status' => $employeeRow->total_status,
+                    'total_count_amount' => $employeeRow->total_count_amount,
+                    'total_count_insurance' => $employeeRow->total_count_insurance,
+                    'total_count_taxIncome' => $employeeRow->total_count_taxIncome,
 				];
 		}
 		$vm->employee_list = $formatted_employee_list;
-
 		$paginatorAdapter = new ArrayAdapter($formatted_employee_list);
 		$vm->employee_list = new Paginator($paginatorAdapter);
 		
@@ -289,11 +291,10 @@ class IndexController extends AbstractActionController
 
 		// 	}
 
-			$vm->data=$restbl->getSalaryDataList($q);
-			$vm->salaryidx=$restbl->ReadByIdx($salaryid);
-			// $vm->getEmployeeSalary=$restbl->getEmployeeSalary();
+            $salaryData = $restbl->getSalaryDataList($q);
+            $vm->data = $salaryData;
+        	$vm->salaryidx=$restbl->ReadByIdx($salaryid);
 			$idxExplode=explode(',',$getSalaryId['employee_idxs']);
-
 			$param['allload']='yes';
 			$param['work_status']='0';
 			$vm->employeelist = $restbl->getEmployeeList($param);
@@ -301,10 +302,12 @@ class IndexController extends AbstractActionController
 			$employeeIdxList = array_column($employeelist, 'employee_idx');
 			$salaryDataList = [];
 			foreach ($employeeIdxList as $employee_idx) {
-					$salaryDataList[] = $restbl->getEmployeeSalary($employee_idx);
+                $salaryDataList[] = $restbl->getEmployeeSalary($employee_idx);
 			}
-
 			$vm->getEmployeeSalary = $salaryDataList;
+            
+
+
 			$vm->settemplate('resources/salarydata/list.phtml');
 			
 			return $vm;
@@ -319,7 +322,6 @@ class IndexController extends AbstractActionController
 
 			// 기본 데이터 준비
 			$arr = [
-					// 'total_idx'는 여기서 제거하여 자동 증가가 적용되도록 한다
 					'salary_type' => $p['salary_type'],
 					'employee_idxs' => $p['employee_idxs'],
 					'salary_title' => $p['salary_title'],
@@ -331,7 +333,10 @@ class IndexController extends AbstractActionController
 					'approve_date' => $p['approve_date'],
 					'approve_date' => date("Y-m-d H:i:s"),
 					'update' => date("Y-m-d H:i:s"),
-			];
+					'total_count_amount' => $p['total_count_amount'],
+					'total_count_insurance' => $p['total_count_insurance'],
+					'total_count_taxIncome' => $p['total_count_taxIncome'],
+				];
 			if (empty($p['routeId']) && $p['salaryentry'] == "salaryentry") {
 					// Insert 쿼리 실행
 					$restbl->insertSalaryInfo($arr);
@@ -345,6 +350,7 @@ class IndexController extends AbstractActionController
 			} elseif (!empty($p['routeId']) && $p['salaryentry'] == "salaryentry") {
 
 				$arr['total_idx'] = $p['routeId'];
+
 
 					$restbl->updateSalaryInfo($arr);
 					echo "
@@ -398,7 +404,6 @@ class IndexController extends AbstractActionController
 			$q['month']=substr($change1monthpast,4,2);
 
 			$setdata['transportinfo'] = $restbl->getTransportInfo($q);
-			// print_r($q['transportinfo']);exit;
 			$setdata['benefitinfo'] = $restbl->getBenefitInfo($q);
 			$setdata['taxinfo'] = $restbl->getTaxInfo($q);
 			$vm->healthData = $restbl->getRemunerationList($q);

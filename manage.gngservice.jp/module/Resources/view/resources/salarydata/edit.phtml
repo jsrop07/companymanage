@@ -139,23 +139,29 @@ function tocalctime($time){
             </dd>
             <script>
                 document.addEventListener("DOMContentLoaded", function() {
-                    // employee_idx 값 확인
+                    // Check the value of employee_idx
                     var employeeIdxValue = "<?php echo $this->setdata['employee_idx']; ?>";
 
-                    // employee_idx 값이 있을 경우
+                    // If employee_idx has a value, disable interaction on the select element
                     if (employeeIdxValue) {
-                        // 특정 요소에 mousedown 이벤트 리스너 추가
-                        document.addEventListener("mousedown", disableEvent); 
-                        // 추가로 필요한 배경 색상 변경 (옵션)
-                        document.querySelector("select[name='employee_idx']").style.background = "#E2E2E2";
+                        var selectElement = document.querySelector("select[name='employee_idx']");
+                        
+                        if (selectElement) {
+                            // Add mousedown event listener to the specific select element
+                            selectElement.addEventListener("mousedown", disableEvent);
+                            
+                            // Optional: change background color to indicate it’s disabled
+                            selectElement.style.background = "#E2E2E2";
+                        }
                     }
 
                     function disableEvent(event) {
-                        // 이벤트 비활성화 로직
+                        // Prevent default event to disable interaction
                         event.preventDefault();
                     }
                 });
-            </script>   
+            </script>
+
 
             <dt>等級＆ランク</dt>
             <dd>
@@ -423,9 +429,6 @@ function tocalctime($time){
                                 ?>'/>
                             </p>
                         </dd>
-
-
-
                         <?php
                         $total_price = 0;
                         $cats = [];
@@ -439,9 +442,8 @@ function tocalctime($time){
                                 $crows['price']=$r['price'];
                                 $cats[]= $crows;
                             }
-                            // print_r($setdata);
+                            // print_r($cats);
                         ?>
-
                         <dt></dt>
                         <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred' style=''>
@@ -460,7 +462,6 @@ function tocalctime($time){
                                 ?>'/>
                             </p>
                         </dd>
-
                         <?php
                         $total_price = 0;
                         $cats = [];
@@ -687,7 +688,7 @@ function tocalctime($time){
                                         }
                                         echo "";
                                     }
-                                ?>' readonly/>
+                                ?>'/>
                             </p>
                             </dd>
                           </div>

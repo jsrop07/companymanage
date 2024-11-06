@@ -218,14 +218,17 @@ class ResourcesTable {
 
     public function getTransportInfo($q){
         $qry=$this->sql->select("commute_expense")->where(array(
-            "employee_idx"=>$q['employee_idx'],
+            "employee_idx"=>(int)$q['employee_idx'],
             new Expression("left(use_date,6)='".$q['dates'].$q['month']."'")
         ));
+
         $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+
         $rr = [];
         foreach($res as $r){
             $rr[] = $r;
         }
+
         return $rr;
     }
 
@@ -258,39 +261,38 @@ class ResourcesTable {
         $qry=$this->sql->update("master_tax")->set(array("month_".$q['month']."_check"=>date("Y-m-d H:i:s")))->where(array("start_year"=>$q['year']));
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
-    public function getSalaryDataList($q){
-        $qry=$this->sql->select("employee_salarydata_detail")
+    public function getSalaryDataList($q)
+    {
+        // SQL 쿼리 작성
+        $qry = $this->sql->select("employee_salarydata_detail")
             ->where(array(
-                "year"=>$q['dates'],
-                "month"=>$q['month'],
-                "end_date"=>"",
-            ));        
-        $qry->join("employee_info_1","employee_salarydata_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2", "employee_type" => "employee_type"),"INNER");
-
+                "year" => $q['dates'],
+                "month" => $q['month'],
+                "end_date" => "",
+            ));
+    
+        $qry->join("employee_info_1", "employee_salarydata_detail.employee_idx=employee_info_1.employee_idx", 
+            array(
+                "employee_no" => "employee_no",
+                "employee_name_kanji_1" => "employee_name_kanji_1",
+                "employee_name_kanji_2" => "employee_name_kanji_2", 
+                "employee_type" => "employee_type"
+            ), "INNER");
+    
         $qry->join("commute_work_record_monthly",
             new Expression(
-                "employee_salarydata_detail.employee_idx=commute_work_record_monthly.employee_idx and commute_work_record_monthly.reg_date=
-                        replace(
-                            replace(
-                                DATE_SUB(
-                                    concat(
-                                        employee_salarydata_detail.year,
-                                        '-',
-                                        employee_salarydata_detail.month,
-                                        '-21'
-                                    ), 
-                                    INTERVAL 1 MONTH
-                                ),'-21','')
-                            ,'-',''
-                        )"),
-            array("consented_date"=>"consented_date"),"LEFT");
-
-        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
-        $ret['memberinfo'] = $res;
-
+                "employee_salarydata_detail.employee_idx=commute_work_record_monthly.employee_idx AND commute_work_record_monthly.reg_date=
+                    REPLACE(REPLACE(DATE_SUB(CONCAT(employee_salarydata_detail.year, '-', employee_salarydata_detail.month, '-21'), INTERVAL 1 MONTH), '-21', ''), '-', '')"
+            ),
+            array("consented_date" => "consented_date"), "LEFT");
+    
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+    
+        // 결과 데이터를 반환
+        $ret['memberinfo'] = iterator_to_array($res);  // 배열로 변환
         return $ret;
-
     }
+    
     public function getSalaryDataInfo($qa){
         $qa['month']=substr("0".$qa['month'],-2,2);
         $q['dates']=$qa['dates'];

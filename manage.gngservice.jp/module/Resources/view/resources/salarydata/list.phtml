@@ -72,7 +72,6 @@
   }
 </style>
 <h1><img src="/img/ic_menu09_round_bl.svg">給与データ登録</h1>
-
     <div class="list" style="margin: 40px 0;">
     <form method='post' action='salaryregister' id='actform' style="padding:0px 30px;">
     <input type='hidden' name='year' value='<?php echo $this->dates?>'/>
@@ -80,6 +79,11 @@
     <input type='hidden' id="employee_idxs" name="employee_idxs" value="">
     <input type='hidden' id="routeId" name="routeId" value="<?php echo $this->routeId?>">
     <input type='hidden' name="salaryentry" value="salaryentry" />
+
+    <input type='hidden' id="hiddenCA" name='total_count_amount' value=''/>
+    <input type='hidden' id="hiddenCI" name='total_count_insurance' value=''/>
+    <input type='hidden' id="hiddenCT" name='total_count_taxIncome' value=''/>
+
     
     <dl class="emegra">
     <dt>区分</dt>
@@ -107,15 +111,15 @@
     <dt >給与詳細</dt>
     <dd style="display:inline;">
         <div class='text-right' style='margin-bottom:15px; display:flex; justify-content: flex-end; gap:15px;'>          
-        <a href='#none' class='btn btn-success'>給与詳細作成</a>
+        <a href='#none' onclick='showSalaryDetails(); return false;' class='btn btn-success'>給与詳細作成</a>
         </div>
         <div style="border:1px solid #aaaaaa;border-radius:5px;padding:10px;display:block;position:relative;padding-bottom:0;">
         <div style='position:relative;height:34px;overflow:hidden;margin-top:20px;'>  
             <div class="salarydata-top" >
-                <h6 class="total-salarydata-object" ><p style="margin:0">■ 対象</p><p style="margin:0">名</h6> 
-                <h6 class="total-amount-paid" ><p style="margin:0">■ 支給総額</p><p style="margin:0;"></a>円</p></h6> 
-                <h6 class="total-premium" ><p style="margin:0">■ 保険料合計 </p><p style="margin:0">円</h6> 
-                <h6 class="withholding-amount"><p style="margin:0">■ 源泉徴収額</p><p style="margin:0"></a>円</p></h6> 
+                <h6 class="total-salarydata-object" ><p style="margin:0">■ 対象</p><p style="margin:0" id="totalCountSalary"></p></h6> 
+                <h6 class="total-amount-paid" ><p style="margin:0">■ 支給総額</p><p style="margin:0;" id="totalCountAmount"></p></h6> 
+                <h6 class="total-premium" ><p style="margin:0">■ 保険料合計 </p><p style="margin:0" id="totalCountInsurance"></p></h6> 
+                <h6 class="withholding-amount"><p style="margin:0">■ 源泉徴収額</p><p style="margin:0" id="totalCountTaxIncome"></p></h6> 
             </div>
         </div>
 
@@ -127,7 +131,7 @@
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
             <!-- <a href='#none' onclick='downloaddata();return false;' class='btn btn-success'>PDFダウンロード</a> -->
             <a href='#none' onclick='alert(`準備中です`);return false;' class='btn btn-success'>PDFダウンロード</a>
-            <a href='#none' onclick='showSalaryDetails(); return false;' class='btn btn-success'>給与明細書作成</a>
+            <a href='#none' onclick='alert(`準備中です`); return false;' class='btn btn-success'>給与明細書作成</a>
             </p>
         </div>
 
@@ -164,117 +168,138 @@
         </script>
 
 
-<div class='list' style='margin-top: 5px; margin-bottom: 20px;'>
-    <table class='table table-bordered' style='margin-bottom:0;'>
-        <thead>
-            <tr class='thead'>
-            <th class='text-center'>No</th>
-            <th class='text-center'><input type='checkbox' onclick='checkAll(this);'></th>
-            <th class='text-left'>社員名</th>
-            <th class='text-center'>社員区分</th>
-            <th class='text-center'>等級＆ランク</th>
-            <th class='text-center'>支給総額</th>
-            <th class='text-center'>控除総額</th>
-            <th class='text-center'>差引支給額</th>
-            <th class='text-center'>ステータス</th>
-            <th class='text-center'>明細送付</th>
-            <th class='text-center'>備考</th>
-            </tr>
-        </thead>
-        <tbody id="selectedEmployeesTable">
-    <?php 
-    $aii = 1;  
-    
-    if (sizeof($this->data['memberinfo']) > 0):
-        $abci = 0;
-        $idxExplode = explode(',', $salaryidx['employee_idxs']);
-        foreach ($this->data['memberinfo'] as $l):
-            if (in_array($l['employee_idx'], $idxExplode)):    
-                $abci++; ?>
-                <tr>
-                <td class='text-center'><?php echo $aii++; ?></td>
-                <td class='text-center'>  <input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']; ?>' onchange='toggleApprovalButton(this);' <?php echo in_array($l['employee_idx'], $idxExplode) ? 'checked' : ''; ?>></td>
-                <td class='text-left'>
-                <a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo (int)$this->dates; ?>&month=<?php echo (int)$this->month; ?>'>
-                <?php echo $l['employee_name_kanji_1'] . ' ' . $l['employee_name_kanji_2']; ?>
-                        </a>
-                    </td>
-                    <td class='text-center'>
-                        <?php switch ($l['employee_type']){
-                            case '1': 
-                                echo '正社員';
-                                break;
-                            case '2': 
-                                echo '契約社員';
-                                break;
-                            case '3': 
-                                echo 'アルバイト';
-                                break;
-                            case '4': 
-                                echo 'その他';
-                                break;
-                            case '5': 
-                                echo '役員';
-                                break;
-                            case '6': 
-                                echo '個人事業主';
-                                break;
-                        }
-                        ?>
-                    </td>
-                    <td class='text-center'><?php echo $l['grade_id']; echo $l['class_id'];?> - <?php echo $l['rank_id']; ?></td>
-                    <td class='text-right'><?php echo number_format($l['total_salary_amount']); ?></td>
-                    <td class='text-right'><?php echo number_format($l['total_salary_amount']); ?></td>
-                    <td class='text-right'><?php echo number_format($l['total_salary_amount']); ?></td>
-                    <td class='text-right'>
-                        <?php switch ($l['salary_status']){
-                            case 0:
-                                echo '作成中';
-                                break;
-                            case 1:
-                                echo '完了';
-                                break;
-                        }
-                        ?>
-                    </td>
-                    <td class='text-right'></td>
-                    <td class='text-left'><?php echo $l['comment']; ?></td>
-                </tr>
-            <?php 
-            endif;
-        endforeach; 
-    endif; 
-    ?>
+        <div class='list' style='margin-top: 5px; margin-bottom: 20px;'>
+            <table class='table table-bordered' style='margin-bottom:0;'>
+                <thead>
+                    <!-- <tr class='thead'> -->
+                    <th class='text-center'>No</th>
+                    <th class='text-center'><input type='checkbox' onclick='checkAll(this);'></th>
+                    <th class='text-left'>社員名</th>
+                    <th class='text-center'>社員区分</th>
+                    <th class='text-center'>等級＆ランク</th>
+                    <th class='text-center'>支給総額</th>
+                    <th class='text-center'>控除総額</th>
+                    <th class='text-center'>差引支給額</th>
+                    <th class='text-center'>ステータス</th>
+                    <th class='text-center'>明細送付</th>
+                    <th class='text-center'>備考</th>
+                    </tr>
+                </thead>
+                <tbody id="selectedEmployeesTable">
+                <?php 
+                $aii = 1;  
+                if (sizeof($this->data['memberinfo']) > 0):
+                    $abci = 0;
+                    $idxExplode = explode(',', $salaryidx['employee_idxs']);
+                    foreach ($this->data['memberinfo'] as $l):
+                        if (in_array($l['employee_idx'], $idxExplode)):    
+                            $abci++;
+                            ?>
+                            <tr>
+                                <td class='text-center'><?php echo $aii++; ?></td>
+                                <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']; ?>' onchange='toggleApprovalButton(this);' <?php echo in_array($l['employee_idx'], $idxExplode) ? 'checked' : ''; ?>></td>
+                                <td class='text-left'>
+                                    <a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo (int)$this->dates; ?>&month=<?php echo (int)$this->month; ?>'>
+                                        <?php echo $l['employee_name_kanji_1'] . ' ' . $l['employee_name_kanji_2']; ?>
+                                    </a>
+                                </td>
+                                <td class='text-center'>
+                                    <?php switch ($l['employee_type']){
+                                        case '1': 
+                                            echo '正社員';
+                                            break;
+                                        case '2': 
+                                            echo '契約社員';
+                                            break;
+                                        case '3': 
+                                            echo 'アルバイト';
+                                            break;
+                                        case '4': 
+                                            echo 'その他';
+                                            break;
+                                        case '5': 
+                                            echo '役員';
+                                            break;
+                                        case '6': 
+                                            echo '個人事業主';
+                                            break;
+                                    }
+                                    ?>
+                                </td>
+                                <td class='text-center'><?php echo $l['grade_id']; echo $l['class_id'];?> - <?php echo $l['rank_id']; ?></td>
+                                <td class='text-right salary-amount'><?php echo number_format($l['total_salary_amount']); ?></td>
+                                <td class='text-right salary_deduction_amount'><?php echo number_format($l['total_salary_deduction_amount']); ?></td>
+                                <td class='text-right paid_deduction_amount'><?php echo number_format($l['salary_paid_deduction_amount']); ?></td>
+                                <td class='text-center'>
+                                    <?php switch ($l['salary_status']){
+                                        case 0:
+                                            echo '作成中';
+                                            break;
+                                        case 1:
+                                            echo '完了';
+                                            break;
+                                    }
+                                    ?>
+                                </td>
+                                <td class='text-right'></td>
+                                <td class='text-left'><?php echo $l['comment']; ?></td>
+                                <td class="hidden salary-insurance" style="display:none" data-insurance="<?php echo $l['salary_total_social_insurance']; ?>"></td>
+                                <td class="hidden salary-taxincome" style="display:none" data-tax-income="<?php echo $l['salary_tax_income']; ?>"></td>
+                            </tr>
+                        <?php 
+                        endif;
+                    endforeach; 
+                endif; 
+                ?>
 
-    <?php if ($abci === 0): ?>
-        <tr>
-            <td colspan='11' class='text-center' style='padding-top:40px; padding-bottom:40px; font-weight:bold;'>
-                給与明細書作成をクリックしてください。
-            </td>
-        </tr>
-    <?php endif; ?>
-</tbody>
+                <?php if ($abci === 0): ?>
+                    <tr>
+                        <td colspan='11' class='text-center' style='padding-top:40px; padding-bottom:40px; font-weight:bold;'>
+                            給与明細書作成をクリックしてください。
+                        </td>
+                    </tr>
+                <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+        
+    <dt>備考</dt>
+    <dd><input type="text" class="form-control" style="width:500px" name="total_memo" value="<?php echo $this->salaryidx['total_memo'] ?>"></dd>
+    <dt>作成日</dt>
+    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="wdate" name="wdate" value='<?php echo isset($this->salaryidx['wdate']) ? $this->salaryidx['wdate'] : $today; ?>'/></dd>
+    <dt>作成者</dt>
+    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' name="writer" value="<?php echo isset($this->salaryidx['writer']) ? $this->salaryidx['writer'] : $_SESSION["userInfo"]["user_name"]; ?>"/></dd>
+    <dt>承認日</dt>
+    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="approve_date" name="approve_date" value='<?php echo isset($this->salaryidx['approve_date']) ? $this->salaryidx['approve_date'] : $today; ?>'/></dd>
+    <dt>承認者</dt>
+    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' name="approver"/></dd>
+    <dt>更新日</dt>
+    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="update" name="update" value='<?php echo isset($this->salaryidx['update']) ? $this->salaryidx['update'] : $today; ?>'/></dd>
+    </dl>
+    </div>
+    </form>
+    <p class="text-center">
+      <button class="btn btn-warning" id="submitId" onclick="validationCheck()">登録</button>		
+      <button class="btn btn-secondary" onclick="location.href='/resources/salarydata'">戻る</button>
+    </p>
 
-    </table>
-</div>
+
 
 <script>
     function showSalaryDetails() {
-    const employeeList = <?php echo json_encode($this->employeelist); ?>;
-    const salaryData = <?php echo json_encode($this->getEmployeeSalary); ?>;
+    const memberInfo = <?php echo json_encode($this->data['memberinfo']); ?>;
     const year = <?php echo json_encode($this->dates); ?>;
     const month = <?php echo json_encode($this->month); ?>;
 
     // 이미 체크된 직원 인덱스를 가져옵니다.
-    const checkedEmployees = Array.from(document.querySelectorAll("input[name='salary[]']:checked"))
-        .map(checkbox => checkbox.value);
+    const checkedEmployees = Array.from(document.querySelectorAll("input[name='salary[]']:checked")).map(checkbox => checkbox.value);
 
     const selectedTable = document.getElementById("selectedEmployeesTable");
     selectedTable.innerHTML = ""; // 기존 내용을 지움
 
-    if (employeeList.length > 0) {
-        employeeList.forEach((employee, index) => {
-            const getES = salaryData[index] || {};
+    // memberInfo가 배열이고 비어 있지 않은지 확인
+    if (Array.isArray(memberInfo) && memberInfo.length > 0) {
+        memberInfo.forEach((employee, index) => {
             const employeeLink = `/resources/salarydataedit?employee_idx=${employee['employee_idx']}&dates=${year}&month=${month}`;
             
             // 체크박스의 checked 속성을 설정합니다.
@@ -284,17 +309,33 @@
                 <tr>
                     <td class='text-center'>${index + 1}</td>
                     <td class='text-center'>
-                        <input type='checkbox' name='salary[]' value='${employee['employee_idx']}' onchange='toggleApprovalButton(this);' ${isChecked ? 'checked' : ''}>
+                        <input type='checkbox' id="newCheck" name='salary[]' value='${employee['employee_idx']}' onchange='toggleApprovalButton(this);' ${isChecked ? 'checked' : ''}>
                     </td>
-                    <td class='text-left'><a href='${employeeLink}'>${employee['employee_name_kanji_1']} ${employee['employee_name_kanji_2']}</a></td>
+                    <td class='text-left'>
+                        <a href='${employeeLink}'>${employee['employee_name_kanji_1']} ${employee['employee_name_kanji_2']}</a>
+                    </td>
                     <td class='text-center'>${getEmployeeType(employee['employee_type'])}</td>
-                    <td class='text-center'>${getES['grade_id'] || ''} ${getES['class_id'] || ''} - ${getES['rank_id'] || ''}</td>
-                    <td class='text-right'>${numberWithCommas(getES['total_salary_amount'] || 0)}</td>
-                    <td class='text-right'>${numberWithCommas(getES['total_salary_amount'] || 0)}</td>
-                    <td class='text-right'>${numberWithCommas(getES['total_salary_amount'] || 0)}</td>
-                    <td class='text-right'>${numberWithCommas(getES['total_salary_amount'] || 0)}</td>
-                    <td class='text-right'>${numberWithCommas(getES['total_salary_amount'] || 0)}</td>
-                    <td class='text-right'>${numberWithCommas(getES['total_salary_amount'] || 0)}</td>
+                    <td class='text-center'>
+                        ${employee['grade_id'] ? employee['grade_id'] : ''}${employee['class_id'] ? employee['class_id'] : ''} - ${employee['rank_id'] ? employee['rank_id'] : ''}
+                    </td>
+                    <td class='text-right salary-amount'>
+                        ${numberWithCommas(employee['total_salary_amount'] || 0)}
+                    </td>
+                    <td class='text-right salary_deduction_amount'>
+                        ${numberWithCommas(employee['total_salary_deduction_amount'] || 0)}
+                    </td>
+                    <td class='text-right paid_deduction_amount'>
+                        ${numberWithCommas(employee['salary_paid_deduction_amount'] || 0)}
+                    </td>
+                    <td class='text-center'>
+                        ${getSalaryStatus(employee['salary_status'])}
+                    </td>
+                    <td class='text-right'></td>
+                    <td class="text-left">
+                        ${employee['comment'] || ''}
+                    </td>
+                    <td class="hidden salary-insurance" style="display:none" data-insurance="${employee['salary_total_social_insurance']}"></td>
+                    <td class="hidden salary-taxincome" style="display:none" data-tax-income="${employee['salary_tax_income']}"></td>
                 </tr>`;
         });
     } else {
@@ -303,8 +344,8 @@
                 <td colspan='11' class='text-center' style='padding-top:40px;padding-bottom:40px;font-weight:bold;'>データがありません。</td>
             </tr>`;
     }
+}
 
-    }
 
     function getEmployeeType(type) {
         switch (type) {
@@ -319,16 +360,23 @@
         }
     }
 
+    function getSalaryStatus(status) {
+        switch (status) {
+            case '0': return '作成中';
+            case '1': return '完了';
+        }
+    }
+
     function numberWithCommas(x) {
         return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     }
 
     function checkAll(masterCheckbox) {
-    var checks = document.getElementsByName("salary[]");
-    for (var i = 0; i < checks.length; i++) {
-        checks[i].checked = masterCheckbox.checked; // 마스터 체크박스 상태에 맞게 설정
+        var checks = document.getElementsByName("salary[]");
+        for (var i = 0; i < checks.length; i++) {
+            checks[i].checked = masterCheckbox.checked; // 마스터 체크박스 상태에 맞게 설정
+        }
     }
-}
 
 function submitSelected() {
     const checks = document.getElementsByName("salary[]");
@@ -360,29 +408,6 @@ function submitSelected() {
 
 </script>
 
-    <dt>備考</dt>
-    <dd><input type="text" class="form-control" style="width:500px" name="total_memo" value="<?php echo $this->salaryidx['total_memo'] ?>"></dd>
-    <dt>作成日</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="wdate" name="wdate" value='<?php echo isset($this->salaryidx['wdate']) ? $this->salaryidx['wdate'] : $today; ?>'/></dd>
-    <dt>作成者</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' name="writer" value="<?php echo isset($this->salaryidx['writer']) ? $this->salaryidx['writer'] : $_SESSION["userInfo"]["user_name"]; ?>"/></dd>
-    <dt>承認日</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="approve_date" name="approve_date" value='<?php echo isset($this->salaryidx['approve_date']) ? $this->salaryidx['approve_date'] : $today; ?>'/></dd>
-    <dt>承認者</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' name="approver"/></dd>
-    <dt>更新日</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="update" name="update" value='<?php echo isset($this->salaryidx['update']) ? $this->salaryidx['update'] : $today; ?>'/></dd>
-    </dl>
-    </div>
-    </form>
-    <p class="text-center">
-      <button class="btn btn-warning" id="submitId" onclick="validationCheck()">登録</button>		
-      <button class="btn btn-secondary" onclick="location.href='/resources/salarydata'">戻る</button>
-    </p>
-<!-- ここまで -->
-<script>
-</script>
-
 <script>
 function validationCheck(event) {
   var form = document.getElementById('actform');
@@ -410,7 +435,7 @@ function validationCheck(event) {
   if (form.salary_title.value === "") {
     alert("タイトルを入力してください。");
     setTimeout(function() {
-    form.salary_title.focus();
+        form.salary_title.focus();
     }, 100);
     event.preventDefault(); 
     return false;
@@ -438,42 +463,171 @@ function submitForm(event) {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-        toggleApprovalButton(); // 페이지 로드 시 체크박스 상태에 따라 승인 버튼 상태 설정
-    });
+    toggleApprovalButton(); // 페이지 로드 시 체크박스 상태에 따라 승인 버튼 상태 설정
+});
 
 
 function toggleApprovalButton() {
-            const approvalButton = document.getElementById('salaryOk');
-            const checkboxes = document.getElementsByName('salary[]');
-            const allCheckbox = document.getElementById('checkAll');
+    const approvalButton = document.getElementById('salaryOk');
+    const checkboxes = document.getElementsByName('salary[]');
+    const allCheckbox = document.getElementById('checkAll');
+    let totalAmount = 0; // 총 합산 금액을 저장할 변수
+    let totalInsurance = 0;
+    let totalTaxIncome = 0;
 
-            // 체크박스 중 하나라도 체크되어 있는지 확인
-            const isAnyChecked = Array.from(checkboxes).some(cb => cb.checked);
+    var count = 0;
+    const isAnyChecked = Array.from(checkboxes).some(cb => cb.checked);
 
-            if (isAnyChecked) {
-                approvalButton.classList.remove('disabled'); // 승인 버튼 비활성화 해제
-                approvalButton.onclick = function() { 
-                    // 클릭 시 실제 동작
-                    alert("準備中です"); // 예시 동작
-                };
+    if (isAnyChecked) {
+        approvalButton.classList.remove('disabled'); // 승인 버튼 비활성화 해제
+        approvalButton.onclick = function() { 
+            // 클릭 시 실제 동작
+            alert("準備中です"); // 예시 동작
+        };
 
-                allCheckbox.classList.remove('disabled'); // 체크박스 비활성화 해제
-            } else {
-                approvalButton.classList.add('disabled'); // 승인 버튼 비활성화
-                approvalButton.onclick = function() { 
-                    // 클릭 시 아무 동작도 하지 않음
-                    alert("チェックしてください。."); // 예외 메시지
-                };
+        // allCheckbox.classList.remove('disabled'); // 체크박스 비활성화 해제
+    } else {
+        approvalButton.classList.add('disabled'); // 승인 버튼 비활성화
+        approvalButton.onclick = function() { 
+            // 클릭 시 아무 동작도 하지 않음
+            alert("チェックしてください。"); // 예외 메시지
+        };
 
-                allCheckbox.classList.add('disabled'); // 체크박스 비활성화
+        // allCheckbox.classList.add('disabled'); // 체크박스 비활성화
+    }
+
+    // 체크된 체크박스에 해당하는 td 값들 출력
+    Array.from(checkboxes).forEach(cb => {
+        if (cb.checked) {
+            const row = cb.closest('tr');
+            const salaryAmount = row.querySelector('.salary-amount');
+            const salaryCount = 0;
+
+            if (salaryAmount) {
+                // 숫자 값으로 변환하여 합산
+                const amountValue = parseFloat(salaryAmount.textContent.replace(/,/g, '')) || 0;
+                totalAmount += amountValue;
+                count++;
+            }
+            
+            const salaryInsurance = row.querySelector('.salary-insurance');
+            if (salaryInsurance) {
+                const insuranceValue = parseFloat(salaryInsurance.getAttribute('data-insurance')) || 0;
+                totalInsurance += insuranceValue;
+                console.log(totalInsurance);
+
+            }
+
+            const salaryTaxIncome = row.querySelector('.salary-taxincome');
+            if (salaryTaxIncome) {
+                const taxIncomeValue = parseFloat(salaryTaxIncome.getAttribute('data-tax-income')) || 0;
+                totalTaxIncome += taxIncomeValue;
+                console.log(totalTaxIncome);
+                
             }
         }
+    });
 
-        function checkAll(selectAllCheckbox) {
-            const checkboxes = document.getElementsByName('salary[]');
-            for (let checkbox of checkboxes) {
-                checkbox.checked = selectAllCheckbox.checked; // 모든 체크박스의 상태를 동일하게 설정
-            }
-            toggleApprovalButton(); // 체크박스 상태에 따라 승인 버튼 활성화/비활성화
+    document.getElementById('totalCountSalary').textContent = count.toLocaleString()+ "名";
+    document.getElementById('totalCountAmount').textContent = totalAmount.toLocaleString() + "円";
+    document.getElementById('totalCountInsurance').textContent = totalInsurance.toLocaleString() + "円";
+    document.getElementById('totalCountTaxIncome').textContent = totalTaxIncome.toLocaleString() + "円";
+
+    document.getElementById('hiddenCA').value = totalAmount;
+    document.getElementById('hiddenCI').value = totalInsurance;
+    document.getElementById('hiddenCT').value = totalTaxIncome;
+}
+
+
+    function checkAll(selectAllCheckbox) {
+        const checkboxes = document.getElementsByName('salary[]');
+        for (let checkbox of checkboxes) {
+            checkbox.checked = selectAllCheckbox.checked; // 모든 체크박스의 상태를 동일하게 설정
         }
+        toggleApprovalButton(); // 체크박스 상태에 따라 승인 버튼 활성화/비활성화
+    }
+
+    window.addEventListener('load', function() {
+    var checks = document.querySelectorAll('input[name="salary[]"]');
+    var checkCount = 0;
+
+    var salaryAmounts = document.querySelectorAll('.salary-amount');
+    var totalAmount = 0;
+
+    var salaryInsurance = document.querySelectorAll('[data-insurance]');
+    var totalInsurance = 0;
+
+    var salaryTaxIncomes = document.querySelectorAll('[data-tax-income]');
+    var totalTaxIncome = 0;
+
+    for (var i = 0; i < checks.length; i++) {
+        if (checks[i].checked) {
+            checkCount++;
+        }
+    }
+    document.getElementById("totalCountSalary").textContent = checkCount + "名";
+    
+    salaryAmounts.forEach(function(cell) {
+        var amount = parseInt(cell.textContent.replace(/,/g, '').trim(), 10);
+        totalAmount += isNaN(amount) ? 0 : amount;
+        });
+    document.getElementById("totalCountAmount").textContent = new Intl.NumberFormat().format(totalAmount) + "円";
+
+    salaryInsurance.forEach(function(cell) {
+        var insurance = parseInt(cell.getAttribute('data-insurance'), 10);
+        totalInsurance += isNaN(insurance) ? 0 : insurance;
+        });
+    document.getElementById("totalCountInsurance").textContent = new Intl.NumberFormat().format(totalInsurance) + "円";
+
+    salaryTaxIncomes.forEach(function(cell) {
+        var taxIncome = parseInt(cell.getAttribute('data-tax-income'), 10);
+        totalTaxIncome += isNaN(taxIncome) ? 0 : taxIncome;
+    });
+    document.getElementById("totalCountTaxIncome").textContent = new Intl.NumberFormat().format(totalTaxIncome) + "円";
+
+    document.getElementById('hiddenCA').value = totalAmount;
+    document.getElementById('hiddenCI').value = totalInsurance;
+    document.getElementById('hiddenCT').value = totalTaxIncome;
+
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const rowsPerPage = 5;  // 페이지당 표시할 항목 수
+    const tableRows = Array.from(document.querySelectorAll("#selectedEmployeesTable tr"));
+    const totalRows = tableRows.length;
+    const pageCount = Math.ceil(totalRows / rowsPerPage);
+    let currentPage = 1;
+
+    function displayPage(page) {
+        const start = (page - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+        
+        tableRows.forEach((row, index) => {
+            row.style.display = (index >= start && index < end) ? "table-row" : "none";
+        });
+    }
+
+    function setupPagination() {
+        const paginationContainer = document.getElementById("paginationControls");
+        paginationContainer.innerHTML = "";  // 초기화
+        
+        for (let i = 1; i <= pageCount; i++) {
+            const pageLink = document.createElement("a");
+            pageLink.href = "#";
+            pageLink.innerText = i;
+            pageLink.className = "page-link";
+            pageLink.onclick = function () {
+                currentPage = i;
+                displayPage(currentPage);
+                return false;
+            };
+            paginationContainer.appendChild(pageLink);
+        }
+    }
+
+    displayPage(currentPage);  // 첫 번째 페이지 표시
+    setupPagination();         // 페이지네이션 UI 설정
+});
+
 </script>
