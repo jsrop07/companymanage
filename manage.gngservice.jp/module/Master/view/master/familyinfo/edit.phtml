@@ -1,0 +1,281 @@
+<?php
+  $today = date("Y-m-d H:i:s");
+?>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/master/position'>扶養親族管理</a></li>
+    <li class="breadcrumb-item active"><?php if($this->data['position_code']!=''):?>
+        <a href='/master/positionedit?position_code=<?php echo $this->data['position_code']?>'>「<?php echo $this->data['position_name']?>」修正</a>
+    <?php else:?>
+        <a href='/master/positionedit'>登録</a>
+    <?php endif?>
+    </li>
+  </ol>
+</nav>
+<h1><img src="/img/ic_menu09_round_bl.svg">扶養親族登録</h1>
+<style type="text/css">
+	dl.emegra {
+		padding: 16px;
+		grid-template-columns: 120px 1fr;
+		line-height: 38px;
+	}
+</style>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- jQuery UI -->
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+
+<form method="post" action="familyinforegister">
+<?php if ($this->employeeid != ""):?>
+        <input type="hidden" name="actions" value="edit"/>
+    <?php endif; ?>
+<input type="hidden" name="employee_name" id="employee_name" value="<?php echo $familyName?>">
+<input type="hidden" name="employee_no" id="employee_no" value="<?php echo $familyNo?>">
+
+	<div class="list" style="margin: 40px 0;">
+		<dl class="emegra" id="child-info">
+            <dt>社員名</dt>
+            <dd>
+            <select name="employee_idx" class="form-control" style="width:auto;min-width:auto;" onchange="updateEmployeeName(this); redirectToEditPage(this);">
+            <option value=""> -- 選択 -- </option>
+            <?php 
+            $selectedId = isset($_GET['id']) ? $_GET['id'] : null;
+            foreach ($this->salaryData['memberinfo'] as $e): ?>
+                <option value="<?php echo $e['employee_idx']; ?>" 
+                    data-kanji1="<?php echo $e['employee_name_kanji_1']; ?>"
+                    data-kanji2="<?php echo $e['employee_name_kanji_2']; ?>"
+                    data-employee_no="<?php echo $e['employee_no']; ?>"
+                    <?php if ($e['employee_idx'] == $selectedId): ?>selected="selected"<?php endif; ?>>
+                    「<?php echo $e['employee_no']; ?>」<?php echo $e['employee_name_kanji_1']; ?> <?php echo $e['employee_name_kanji_2']; ?>
+                </option>
+            <?php endforeach; ?>
+            </select>
+            </dd>
+
+            <dt>配偶者所得</dt>
+            <dd><input type="text" name="spouse_income" class="form-control" style="width:150px;text-align:end" id="spouse_income" value="<?php echo number_format($familyInfoData['0']['spouse_income']);?>"/>円</dd>
+
+			<dt>第一子</dt>
+            <dd><input type="text" name="first_child" class="form-control datepicker" style="width:150px;" 
+                value="<?php echo !empty($familyInfoData['0']['first_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['first_child'])) : ''; ?>"/>
+            </dd>
+
+            <dt>第二子</dt>
+            <dd><input type="text" name="second_child" class="form-control datepicker" style="width:150px" 
+                value="<?php echo !empty($familyInfoData['0']['second_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['second_child'])) : ''; ?>"/>
+            </dd>
+
+            <dt>第三子</dt>
+            <dd><input type="text" name="third_child" class="form-control datepicker" style="width:150px" 
+                value="<?php echo !empty($familyInfoData['0']['third_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['third_child'])) : ''; ?>"/>
+            </dd>
+
+            <dt>第四子</dt>
+            <dd><input type="text" name="fourth_child" class="form-control datepicker" style="width:150px" 
+                value="<?php echo !empty($familyInfoData['0']['fourth_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['fourth_child'])) : ''; ?>"/>
+            </dd>
+
+            <?php $fifthChildValue = !empty($familyInfoData['0']['fifth_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['fifth_child'])) : ''; ?>
+            <dt style="<?php echo empty($fifthChildValue) ? 'display: none;' : ''; ?>">第五子</dt>
+            <dd style="<?php echo empty($fifthChildValue) ? 'display: none;' : ''; ?>">
+                <input type="text" name="fifth_child" class="form-control datepicker" style="width:150px" value="<?php echo $fifthChildValue; ?>" />
+            </dd>
+
+            <?php $sixthChildValue = !empty($familyInfoData['0']['sixth_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['sixth_child'])) : ''; ?>
+            <dt style="<?php echo empty($sixthChildValue) ? 'display: none;' : ''; ?>">第六子</dt>
+            <dd style="<?php echo empty($sixthChildValue) ? 'display: none;' : ''; ?>">
+                <input type="text" name="sixth_child" class="form-control datepicker" style="width:150px" value="<?php echo $sixthChildValue; ?>" />
+            </dd>
+
+
+            <dt>追加</dt>
+            <dd><button onclick='addChild(); return false;' id="addChildBtn" class='btn btn-success'>扶養家族追加</button></dd>
+
+            <dt>作成日</dt>
+            <dd><input type="text" name="wdate" class="form-control" style="width:200px" value="<?php echo !empty($familyInfoData['0']['wdate']) ? $familyInfoData['0']['wdate'] : $today; ?>" readonly/></dd>
+
+            <dt>変更日</dt>
+            <dd><input type="text" name="update" class="form-control" style="width:200px" value="<?php echo !empty($familyInfoData['0']['update']) ? $familyInfoData['0']['update'] : $today; ?>" readonly/></dd>
+		</dl>
+	</div>
+
+	<p class="text-center">
+		<button class="btn btn-warning"><?php if ($this->data["position_code"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
+		
+		<?php if($this->data["position_code"] != ""): ?>
+			<button onclick="delete_this('<?php echo $this->data['position_code'] ?>'); return false;" class="btn btn-danger">削除</button>
+		<?php endif; ?>
+			
+		<button class="btn btn-secondary" onclick="location.href='/master/position'; return false;">戻る</button>
+  </p>
+</form>
+
+
+
+<script type="text/javascript">
+  function chk_forms(f) {
+    if (f.position_code.value.length < 1){
+      alert("職位コードを入力してください。");
+      f.position_code.focus();
+      return false;
+    }
+    
+    if (f.position_name.value.length < 1) {
+      alert("職位名を入力してください。");
+      f.position_name.focus();
+      return false;
+    }
+    
+    f.submit();
+  }
+  
+  function delete_this(code) {
+    if (confirm("削除したら回復できません。よろしいですか？")) {
+      forms = document.getElementsByTagName("form");
+      forms[1].actions.value="delete";
+      chk_forms(forms[1]);
+    }
+  }
+
+  $.datepicker.setDefaults({
+  dateFormat: 'yy-mm-dd',
+  prevText: '前月',
+  nextText: '翌月',
+  monthNames: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+  monthNamesShort: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+  dayNames: ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'],
+  dayNamesShort: ['日', '月', '火', '水', '木', '金', '土'],
+  dayNamesMin: ['日', '月', '火', '水', '木', '金', '土'],
+  showMonthAfterYear: true,
+  yearSuffix: '年',
+  changeMonth: true,  // 월 선택 드롭다운 활성화
+  changeYear: true,   // 년도 선택 드롭다운 활성화
+  yearRange: "-50:c" 
+});
+
+$(function () {
+  $('.datepicker').datepicker();
+});
+
+$(document).ready(function() {
+  // 숫자에 콤마 추가 함수
+  function addCommas(n) {
+    return n.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  // 금액 입력 시 콤마 추가
+  $('#spouse_income').on('input', function() {
+    var inputVal = $(this).val().replace(/,/g, ''); // 기존의 콤마 제거
+    $(this).val(addCommas(inputVal)); // 콤마를 추가한 값을 다시 입력 필드에 설정
+  });
+});
+
+    let childCount = 4; // 이미 있는 자녀 수 (第四子까지)
+    const maxChildCount = 6; // 최대 자녀 수
+
+    function addChild() {
+        if (childCount >= maxChildCount) {
+            alert("これ以上の追加はウィンハル市の管理人にお問い合わせください。");
+            document.getElementById('addChildBtn').disabled = true;
+            return;
+        }
+
+        childCount++;
+
+        // 새로운 자녀 항목 추가
+        const dl = document.getElementById('child-info');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+
+        dt.textContent = `第${numToKanji(childCount)}子`;
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.name = `${numberToOrdinal(childCount)}_child`;
+        input.className = 'form-control datepicker';
+        input.style.width = '150px';
+
+        dd.appendChild(input);
+
+        dl.appendChild(dt);
+        dl.appendChild(dd);
+        const referenceNode = dl.querySelector('dt:nth-last-of-type(4)'); // '作成日' dt 요소를 찾기 위해 사용
+        dl.insertBefore(dt, referenceNode);
+        dl.insertBefore(dd, referenceNode);
+        $(input).datepicker();
+    }
+
+    // 숫자를 한자로 변환하는 함수 (1 → 一, 2 → 二, ...)
+    function numToKanji(num) {
+        const chineseNumbers = ['一', '二', '三', '四', '五', '六'];
+        return chineseNumbers[num - 1];
+    }
+    function numberToOrdinal(num) {
+        const ordinals = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+        return ordinals[num - 1];
+    }
+
+function updateEmployeeName(selectElement) {
+    const selectedOption = selectElement.options[selectElement.selectedIndex];
+    
+    if (selectedOption.value !== "") {
+        const namePart1 = selectedOption.getAttribute('data-kanji1') || '';
+        const namePart2 = selectedOption.getAttribute('data-kanji2') || '';
+        const fullName = namePart1 + ' ' + namePart2;
+        
+        const employeeNo = selectedOption.getAttribute('data-employee_no') || '';
+        
+        document.getElementById('employee_name').value = fullName;
+        document.getElementById('employee_no').value = employeeNo;
+    } else {
+        document.getElementById('employee_name').value = '';
+        document.getElementById('employee_no').value = '';
+    }
+}
+
+function redirectToEditPage(selectElement) {
+    const selectedOption = selectElement.options[selectElement.selectedIndex];
+    if (selectedOption.value !== "") {
+        const employeeIdx = selectedOption.value;
+        const employeeNo = selectedOption.getAttribute('data-employee_no') || '';
+        const namePart1 = selectedOption.getAttribute('data-kanji1') || '';
+        const namePart2 = selectedOption.getAttribute('data-kanji2') || '';
+        const fullName = encodeURIComponent(namePart1 + namePart2);
+
+        // URL에 사원번호와 이름을 포함하여 이동
+        location.href = `/master/familyinfoedit?id=${employeeIdx}&no=${employeeNo}&name=${fullName}`;
+    }
+
+
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    // Check the value of employee_idx
+    var employeeIdxValue = "<?php echo $selectedId; ?>";
+
+    // If employee_idx has a value, disable interaction on the select element
+    if (employeeIdxValue) {
+        var selectElement = document.querySelector("select[name='employee_idx']");
+        
+        if (selectElement) {
+            // Add mousedown event listener to the specific select element
+            selectElement.addEventListener("mousedown", disableEvent);
+            
+            // Optional: change background color to indicate it’s disabled
+            selectElement.style.background = "#E2E2E2";
+        }
+    }
+
+    function disableEvent(event) {
+        // Prevent default event to disable interaction
+        event.preventDefault();
+    }
+});
+</script>
+<!-- jQuery -->
+
+<!-- ここまで -->

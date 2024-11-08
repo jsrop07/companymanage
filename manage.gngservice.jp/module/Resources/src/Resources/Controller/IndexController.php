@@ -291,9 +291,9 @@ class IndexController extends AbstractActionController
 
 		// 	}
 
-            $salaryData = $restbl->getSalaryDataList($q);
-            $vm->data = $salaryData;
-        	$vm->salaryidx=$restbl->ReadByIdx($salaryid);
+			$salaryData = $restbl->getSalaryDataList($q);
+			$vm->data = $salaryData;
+			$vm->salaryidx=$restbl->ReadByIdx($salaryid);
 			$idxExplode=explode(',',$getSalaryId['employee_idxs']);
 			$param['allload']='yes';
 			$param['work_status']='0';
@@ -374,7 +374,8 @@ class IndexController extends AbstractActionController
 			$vm->yeardata=$restbl->getSalaryDataList($q);
 
 			if($p['employee_idx']!=''){
-					$res=$restbl->setSalaryDataInfo($p);
+				$res=$restbl->setSalaryDataInfo($p);
+
 					header('Content-Type: text/html; charset=utf-8');
 					if($res==true){
 							echo "<script type='text/javascript'>alert('処理しました。');location.href='/resources/salarydata?dates=".$p['year']."&month=".$p['month']."';</script>";
@@ -392,8 +393,8 @@ class IndexController extends AbstractActionController
 			if($vm->data['employee_idx']!=''){
 				$setdata['employee_idx']=$vm->data['employee_idx'];
 			}
-
 			$setdata['employeeinfo'] = $restbl->getEmployeeInfoSimple($setdata['employee_idx']);
+			$vm->getEmployee=$restbl->getEmployeeInfo($q['employee_idx']);
 
 			if($setdata['employeeinfo']['employee_idx']!=''){
 				$setdata['salaryinfo'] = $restbl->getEmployeeSalary($setdata['employeeinfo']['employee_idx']);
@@ -411,12 +412,15 @@ class IndexController extends AbstractActionController
 				'level_1' => '01',
 				'level_2' => '0101',
 				'location' => '01'
-		];
-		
+			];
+			$insuranceSecond= [
+				'level_1' => '01',
+				'level_2' => '0102',
+				'location' => '01'
+			];
 			$vm->insureData = $restbl->getInsurancerateInfo($insuranceFirst);
-
+			$vm->insureNursingData = $restbl->getInsurancerateInfo($insuranceSecond);
 			$vm->setdata = $setdata;
-
 			$param['allload']='yes';
 			$param['work_status']='0';
 			$vm->employeelist = $restbl->getEmployeeList($param); 

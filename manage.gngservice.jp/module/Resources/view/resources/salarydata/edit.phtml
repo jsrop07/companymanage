@@ -1,3 +1,6 @@
+<?php
+$birthday = $getEmployee['data2']['birthday'];
+?>
 <link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
 <script src="/js/datetimepicker.js"></script>
 <nav aria-label="breadcrumb">
@@ -109,7 +112,7 @@ function tocalctime($time){
     <input type='hidden' name='year' value='<?php if($this->data['year']!=''){ echo $this->data['year']; }else{ echo $this->dates; }?>'/>
     <input type='hidden' name='month' value='<?php if($this->data['month']!=''){ echo $this->data['month']; }else{ echo $this->month; }?>'/>
     <input type='hidden' id='salary_health_insurance_percent' value='<?php echo isset($this->insureData['rate']) ? $this->insureData['rate'] : ''; ?>'/>
-
+    <p id="age" hidden></p>
 	<div class="list" style="margin: 40px 0;">
 
 		<dl class="emegra">
@@ -1309,11 +1312,45 @@ const remunerationHealth = document.getElementById("remunerationHealth").value;
 const percent = document.getElementById("salary_health_insurance_percent").value;
 const total_salary_amount = document.getElementById("total_salary_amount").value;
 const remunerationPension = document.getElementById("remunerationPension").value;
+const age = parseInt(document.getElementById("age").value);  // 나이
+
 
 // 健康保険
 function healthNormal() {
-  return (remunerationHealth * (percent * 0.01) / 2).toFixed(0);
-}
+    const birthday = "<?php echo $birthday; ?>"; 
+
+    const birthDate = new Date(
+        birthday.substring(0, 4), // 연도 (첫 4자리)
+        birthday.substring(4, 6) - 1, // 월 (0부터 시작하므로 1을 빼야 함)
+        birthday.substring(6, 8) // 일 (마지막 2자리)
+    );
+
+    // 오늘 날짜 구하기
+    const today = new Date();
+
+    // 나이 계산
+    let age = today.getFullYear() - birthDate.getFullYear(); // 기본적으로 연도 차이로 나이 계산
+    const monthDifference = today.getMonth() - birthDate.getMonth(); // 월 차이 계산
+
+    // 생일이 지나지 않았다면 나이 1살 빼기
+    if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+    if (age >= 40) {
+        // 간병보험료 계산
+        const careInsurance = (remunerationHealth * 1.60) / 100 / 2;
+        // 일반 건강보험료 계산
+        const generalInsurance = (remunerationHealth * 9.98) / 100 / 2;
+        return (careInsurance + generalInsurance).toFixed(0);  // 총액 반환
+    } else {
+        // 40세 미만인 경우
+        // 간병보험료는 0
+        const careInsurance = 0;
+        // 일반 건강보험료 계산
+        const generalInsurance = (remunerationHealth * 11.58) / 100 / 2;
+        return generalInsurance.toFixed(0);  // 일반 보험료만 반환
+    }
+    }
 
 // 雇用保険
 function employmentInsurance() {
@@ -1385,3 +1422,31 @@ document.getElementById("total_salary_amount").addEventListener("input", updateS
 
 
 </script>
+
+<script>
+        // PHP에서 넘어온 생년월일
+        const birthday = "<?php echo $birthday; ?>"; // 예: "19800805"
+
+        // 생년월일을 Date 객체로 변환
+        const birthDate = new Date(
+            birthday.substring(0, 4), // 연도 (첫 4자리)
+            birthday.substring(4, 6) - 1, // 월 (0부터 시작하므로 1을 빼야 함)
+            birthday.substring(6, 8) // 일 (마지막 2자리)
+        );
+
+        // 오늘 날짜 구하기
+        const today = new Date();
+
+        // 나이 계산
+        let age = today.getFullYear() - birthDate.getFullYear(); // 기본적으로 연도 차이로 나이 계산
+        const monthDifference = today.getMonth() - birthDate.getMonth(); // 월 차이 계산
+
+        // 생일이 지나지 않았다면 나이 1살 빼기
+        if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+
+        // 계산된 나이를 HTML에 출력
+        document.getElementById("age").textContent = "나이: " + age;
+        console.log(age); // 콘솔에서 나이 확인
+    </script>

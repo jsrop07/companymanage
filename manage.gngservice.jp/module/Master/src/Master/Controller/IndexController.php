@@ -706,7 +706,88 @@ class IndexController extends AbstractActionController
         $vm->settemplate('master/visa/edit.phtml');
         return $vm;
     }
+    
+    public function familyinfoAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $vm->familyData = $tbl->getFamilyList();
+        if($q['dates']==''){
+			$q['dates']=date("Y");
+		}
+		if($q['month']==''){
+			$q['month']=date("m");
+		}
+		$vm->dates=$q['dates'];
+		$vm->month=$q['month'];
+        $vm->settemplate('master/familyinfo/list.phtml');
+        return $vm;
+    }
 
+    public function familyinfoeditAction(){
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $vm->employeeid=$q['id'];
+        if($q['dates']==''){
+			$q['dates']=date("Y");
+		}
+		if($q['month']==''){
+			$q['month']=date("m");
+		}
+        $vm->familyNo=$q['no'];
+        $vm->familyName=$q['name'];
+        $vm->dates=$q['dates'];
+		$vm->month=$q['month'];
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $vm->familyInfoData = $tbl->getfamilyInfo($q);
+        $vm->salaryData = $restbl->getSalaryDataList($q);
 
+        $vm->settemplate('master/familyinfo/edit.phtml');
+        return $vm;
+    }
+
+    public function familyinforegisterAction(){
+        $vm = new ViewModel();
+        $p = $this->params()->fromPost();
+        $q = $this->params()->fromQuery();
+        $tbl = $this->getServiceLocator()->get('MasterTable');
+        $restbl = $this->getServiceLocator()->get('ResourcesTable');
+        $arr = [
+            'employee_idx' => $p['employee_idx'],
+            'employee_no' => $p['employee_no'],
+            'employee_name' => $p['employee_name'],
+            'spouse_income' => (int) str_replace(',', '', $p['spouse_income']),
+            'first_child' => !empty($p['first_child']) ? $p['first_child'] : NULL,
+            'second_child' => !empty($p['second_child']) ? $p['second_child'] : NULL,
+            'third_child' => !empty($p['third_child']) ? $p['third_child'] : NULL,
+            'fourth_child' => !empty($p['fourth_child']) ? $p['fourth_child'] : NULL,
+            'fifth_child' => !empty($p['fifth_child']) ? $p['fifth_child'] : NULL,
+            'sixth_child' => !empty($p['sixth_child']) ? $p['sixth_child'] : NULL,
+            'wdate' => $p['wdate'],
+            'update' =>  date("Y-m-d H:i:s"),
+        ];
+        try {
+            $tbl->insertFamilyInfo($arr);
+        } catch (\Exception $e) {
+            if (strpos($e->getMessage(), 'Duplicate entry') !== false) {
+                unset($arr['employee_no']);
+                unset($arr['wdate']); 
+                unset($arr['employee_name']);
+                $tbl->updateFamilyInfo($arr);
+            } else {
+                throw $e;
+            }
+        }
+        echo "
+        <script>
+            self.location.href='/master/familyinfo';
+        </script>
+        ";
+        exit;
+    }
 
 }

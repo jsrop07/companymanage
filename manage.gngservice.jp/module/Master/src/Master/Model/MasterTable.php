@@ -857,4 +857,38 @@ class MasterTable {
         return $res;
     }
 
+
+    // INSERT 메서드
+    public function insertFamilyInfo($salaryValue) {
+        $qry = $this->sql->insert("employee_info_familyinfo")->values($salaryValue);
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
+
+    // UPDATE 메서드
+    public function updateFamilyInfo($salaryValue) {
+        $qry = $this->sql->update("employee_info_familyinfo")
+                        ->set($salaryValue)
+                        ->where(['employee_idx' => $salaryValue['employee_idx']]);
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
+
+    public function getFamilyList(){
+        $qry = $this->sql->select("employee_info_familyinfo");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rets=[];
+        foreach($res as $r){
+            $rets[]=$r;
+        }
+        return $rets;
+    }
+
+    public function getfamilyInfo($q){
+        $qry=$this->sql->select("employee_info_familyinfo")->where("employee_idx='".$q['id']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rets=[];
+        foreach($res as $r){
+            $rets[]=$r;
+        }
+        return $rets;
+    }
 }
