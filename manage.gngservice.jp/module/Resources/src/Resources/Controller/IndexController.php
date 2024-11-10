@@ -372,8 +372,12 @@ class IndexController extends AbstractActionController
 			$restbl=$this->getServiceLocator()->get('ResourcesTable');
 
 			$vm->yeardata=$restbl->getSalaryDataList($q);
-
-			if($p['employee_idx']!=''){
+			if ($p['employee_idx'] != '') {
+        // 숫자에서 콤마 제거하는 함수 정의
+				$p = array_map(function($value) {
+					return is_string($value) ? str_replace(',', '', $value) : $value;
+			}, $p);
+        // 배열 내 모든 값에서 콤마 제거
 				$res=$restbl->setSalaryDataInfo($p);
 
 					header('Content-Type: text/html; charset=utf-8');
@@ -389,7 +393,6 @@ class IndexController extends AbstractActionController
 			$vm->month = $this->params()->fromQuery("month");
 			$vm->data=$restbl->getSalaryDataInfo($q);
 			$setdata['employee_idx']=$this->params()->fromQuery("employee_idx");
-
 			if($vm->data['employee_idx']!=''){
 				$setdata['employee_idx']=$vm->data['employee_idx'];
 			}
@@ -424,6 +427,7 @@ class IndexController extends AbstractActionController
 			$param['allload']='yes';
 			$param['work_status']='0';
 			$vm->employeelist = $restbl->getEmployeeList($param); 
+
 			$vm->settemplate('resources/salarydata/edit.phtml');
 			return $vm;
     }

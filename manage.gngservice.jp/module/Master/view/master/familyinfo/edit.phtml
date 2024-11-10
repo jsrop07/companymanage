@@ -59,7 +59,7 @@
             <dt>配偶者所得</dt>
             <dd><input type="text" name="spouse_income" class="form-control" style="width:150px;text-align:end" id="spouse_income" value="<?php echo number_format($familyInfoData['0']['spouse_income']);?>"/>円</dd>
 
-			<dt>第一子</dt>
+			      <dt>第一子</dt>
             <dd><input type="text" name="first_child" class="form-control datepicker" style="width:150px;" 
                 value="<?php echo !empty($familyInfoData['0']['first_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['first_child'])) : ''; ?>"/>
             </dd>

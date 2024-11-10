@@ -38,8 +38,8 @@
 }
 
 </style>
-
-
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
 <link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
 <script src="/js/datetimepicker.js"></script>
 <input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);' />
@@ -102,11 +102,11 @@
     <dd><input type="text" class="form-control" style="width:500px" name="salary_title" value="<?php echo $this->salaryidx['salary_title'] ?>"></dd>
     <dt>支給日</dt>
     <dd>
-        <input type='text' class='form-control' name='payment_date' id='payment_date' style="width:150px" value='<?php echo isset($this->salaryidx['payment_date']) ? date("Y-m-d", strtotime($this->salaryidx['payment_date'])) : date("Y-m-d"); ?>'/>
+        <input type='text' class='form-control datepicker' name='payment_date' id='payment_date' style="width:150px" value='<?php echo isset($this->salaryidx['payment_date']) ? date("Y-m-d", strtotime($this->salaryidx['payment_date'])) : date("Y-m-d"); ?>'/>
     </dd>    
     <dt>明細遡及日</dt>
     <dd>
-        <input type='text' class='form-control' name='transmission_date' id='transmission_date' style="width:150px" value='<?php echo isset($this->salaryidx['transmission_date']) ? date("Y-m-d", strtotime($this->salaryidx['transmission_date'])) : date("Y-m-d"); ?>'/>
+        <input type='text' class='form-control datepicker' name='transmission_date' id='transmission_date' style="width:150px" value='<?php echo isset($this->salaryidx['transmission_date']) ? date("Y-m-d", strtotime($this->salaryidx['transmission_date'])) : date("Y-m-d"); ?>'/>
     </dd>
     <dt >給与詳細</dt>
     <dd style="display:inline;">
@@ -174,7 +174,7 @@
                     <!-- <tr class='thead'> -->
                     <th class='text-center'>No</th>
                     <th class='text-center'><input type='checkbox' onclick='checkAll(this);'></th>
-                    <th class='text-left'>社員名</th>
+                    <th class='text-center'>社員名</th>
                     <th class='text-center'>社員区分</th>
                     <th class='text-center'>等級＆ランク</th>
                     <th class='text-center'>支給総額</th>
@@ -198,7 +198,7 @@
                             <tr>
                                 <td class='text-center'><?php echo $aii++; ?></td>
                                 <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']; ?>' onchange='toggleApprovalButton(this);' <?php echo in_array($l['employee_idx'], $idxExplode) ? 'checked' : ''; ?>></td>
-                                <td class='text-left'>
+                                <td class='text-center' style="width:144px;">
                                     <a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo (int)$this->dates; ?>&month=<?php echo (int)$this->month; ?>'>
                                         <?php echo $l['employee_name_kanji_1'] . ' ' . $l['employee_name_kanji_2']; ?>
                                     </a>
@@ -314,7 +314,7 @@
                     <td class='text-center'>
                         <input type='checkbox' id="newCheck" name='salary[]' value='${employee['employee_idx']}' onchange='toggleApprovalButton(this);' ${isChecked ? 'checked' : ''}>
                     </td>
-                    <td class='text-left'>
+                    <td class='text-center'>
                         <a href='${employeeLink}'>${employee['employee_name_kanji_1']} ${employee['employee_name_kanji_2']}</a>
                     </td>
                     <td class='text-center'>${getEmployeeType(employee['employee_type'])}</td>
@@ -375,7 +375,6 @@ function setupPaginations() {
         const currentPage = parseInt(document.querySelector(".page-item.active a").innerText);
         if (currentPage > 1) {
             displayPages(currentPage - 1);
-            setupPaginations();
         }
     };
     prevItem.appendChild(prevLink);
@@ -392,13 +391,7 @@ function setupPaginations() {
         pageLink.onclick = function (event) {
             event.preventDefault();
             displayPages(i);
-            setupPaginations();
         };
-
-        // 현재 페이지 활성화
-        if (i === 1 && !document.querySelector(".page-item.active")) {
-            pageItem.classList.add("active");
-        }
 
         pageItem.appendChild(pageLink);
         ul.appendChild(pageItem);
@@ -416,7 +409,6 @@ function setupPaginations() {
         const currentPage = parseInt(document.querySelector(".page-item.active a").innerText);
         if (currentPage < pageCount) {
             displayPages(currentPage + 1);
-            setupPaginations();
         }
     };
     nextItem.appendChild(nextLink);
@@ -617,7 +609,6 @@ function toggleApprovalButton() {
             if (salaryInsurance) {
                 const insuranceValue = parseFloat(salaryInsurance.getAttribute('data-insurance')) || 0;
                 totalInsurance += insuranceValue;
-                console.log(totalInsurance);
 
             }
 
@@ -625,7 +616,6 @@ function toggleApprovalButton() {
             if (salaryTaxIncome) {
                 const taxIncomeValue = parseFloat(salaryTaxIncome.getAttribute('data-tax-income')) || 0;
                 totalTaxIncome += taxIncomeValue;
-                console.log(totalTaxIncome);
                 
             }
         }
@@ -781,4 +771,23 @@ document.addEventListener("DOMContentLoaded", function () {
     setupPagination();
 });
 
+
+$.datepicker.setDefaults({
+  dateFormat: 'yy-mm-dd',
+  prevText: '前月',
+  nextText: '翌月',
+  monthNames: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+  monthNamesShort: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+  dayNames: ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'],
+  dayNamesShort: ['日', '月', '火', '水', '木', '金', '土'],
+  dayNamesMin: ['日', '月', '火', '水', '木', '金', '土'],
+  showMonthAfterYear: true,
+  yearSuffix: '年',
+  changeMonth: true,  // 월 선택 드롭다운 활성화
+  changeYear: true,   // 년도 선택 드롭다운 활성화
+});
+
+$(function () {
+  $('.datepicker').datepicker();
+});
 </script>
