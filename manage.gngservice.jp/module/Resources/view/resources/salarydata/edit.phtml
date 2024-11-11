@@ -13,6 +13,7 @@
   </ol>
 </nav>
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
 <h1><img src="/img/ic_menu09_round_bl.svg">給与データ登録</h1>
 <style type="text/css">
@@ -408,6 +409,7 @@ function tocalctime($time){
                         </dd>
                         <?php
                         $total_price = 0;
+                        $consent = $consentdata['0']['inside_column3'];
                         $cats = [];
                             foreach($this->setdata['transportinfo'] as $r){
                                 $total_price+=$r['price'];
@@ -419,25 +421,39 @@ function tocalctime($time){
                                 $crows['price']=$r['price'];
                                 $cats[]= $crows;
                             }
-                            // print_r($cats);
                         ?>
                         <dt></dt>
                         <dd style='align-items: center;display:flex;position:relative;'>
-                            <p class='cardbox cardred' style=''>
-                                通勤手当<br/>
-                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_expense_amount' id='salary_expense_amount' value='<?php
-                                    if($this->data['salary_expense_amount']!=''){ 
-                                        echo ($this->data['salary_expense_amount']);
-                                    }else{
-                                        echo $total_price;
-                                        echo "' title='";
-                                        foreach($cats as $r){
-                                            echo "「".$r['usedate']." ".$r['type']."」".$r['price']."\n";
-                                        }
-                                        echo "";
+                        <input type="hidden" id="consentId" value='<?php echo $consentdata['0']['inside_column3']?>'>
+                        <input type="hidden" id="catsprice" value='<?php echo $cats['0']['price']?>'>
+                        <p class='cardbox cardred' style=''>
+                        通勤手当<br/>
+
+                        <input type='text'
+                            style='width:100px; text-align: right;'
+                            class='form-control'
+                            name='salary_expense_amount'
+                            id='salary_expense_amount'
+                            value='<?php
+                                if ($this->data['salary_expense_amount'] != '') {
+                                    echo ($this->data['salary_expense_amount']);
+                                } else {
+                                    echo $total_price;
+                                    echo "' title='";
+                                    foreach ($cats as $r) {
+                                        echo "「" . $r['usedate'] . " " . $r['type'] . "」" . $r['price'] . "\n";
                                     }
-                                ?>'/>
-                            </p>
+                                    echo "";
+                                }
+                            ?>'
+                            data-bs-toggle="popover"
+                            data-bs-trigger="hover focus"
+                            data-bs-placement="top"
+                            data-bs-html="true"
+                            data-bs-content="
+                                <strong>定期券:</strong> <?php echo $consentdata['0']['inside_column3']; ?>円 / <strong>交通費:</strong> <?php echo $cats['0']['price']; ?>円"
+                            />
+                        </p>
                         </dd>
                         <?php
                         $total_price = 0;
@@ -590,8 +606,7 @@ function tocalctime($time){
                               <br/>
                               <input type='text' class='form-control cardboxsize2' id='salary_health_insurance_nursing'  value="0">（介護）
                               <br>
-                              <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_normal' id='salary_health_insurance_normal' value="" />
-                              
+                              <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_normal' id='salary_health_insurance_normal' value="<?php echo isset($this->healthData['memberinfo'][0]['health_amount']) ? $this->healthData['memberinfo'][0]['health_amount'] : '';?>"/>（一般）
                           </p>
                           ＋
                           <p class='cardbox cardboxcasesizesmall'>
@@ -599,7 +614,7 @@ function tocalctime($time){
                               <br/>
                               金額<input type='text' class='form-control cardboxsize2' name='salary_welfare_pension' id='salary_welfare_pension' value='<?php
                                   if($this->data['salary_welfare_pension']!=''){
-                                      echo $this->data['salary_welfare_pension'];
+                                      echo $this->healthData['memberinfo'][0]['pension_amount'];
                                   }else{
                                       echo "0";
                                   }
@@ -703,7 +718,7 @@ function tocalctime($time){
                             ?>'/>
                           </p>
                         </dd>
-                        
+
                         <dt>その他の控除額</dt>
                         <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred' style='position:absolute;top:0;'>
@@ -814,11 +829,6 @@ function tocalctime($time){
                 </dl>
             </div>
 
-	<!-- style追加  
-		作成：丁錫圓
-		作成日：2024/02/07
-	-->
-
 	<p class="text-center">
         <?php if($this->setdata['employee_idx']!=''):?>
     		<button class="btn btn-warning" onclick="return confirmAction()"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
@@ -831,12 +841,10 @@ function tocalctime($time){
 <script>
     const form = document.getElementById("editform");
 
-    // 천 단위 콤마 제거 후 숫자로 변환
     function removeCommasAndParse(value) {
         return parseInt(value.replace(/,/g, '')) || 0;
     }
 
-    // 숫자에 천 단위 콤마 추가
     function formatNumberWithCommas(number) {
         return Number(number).toLocaleString();
     }
@@ -851,7 +859,6 @@ function tocalctime($time){
     function calc_default_salary() {
         let amount = 0;
 
-        // 각 입력 필드 값을 가져와서 포맷 후 다시 입력 필드에 반영
         const salary_base = removeCommasAndParse(document.getElementById("salary_base").value);
         document.getElementById("salary_base").value = formatNumberWithCommas(salary_base);
         amount += salary_base;
@@ -872,7 +879,6 @@ function tocalctime($time){
         document.getElementById("salary_housing").value = formatNumberWithCommas(salary_housing);
         amount += salary_housing;
 
-        // 최종 합계 계산 및 포맷
         document.getElementById("salary_total_default_amount").value = formatNumberWithCommas(amount);
         calc_total();
     }
@@ -880,7 +886,7 @@ function tocalctime($time){
 
     function calc_overwork_salary() {
         const timebase = parseInt(document.getElementById("salary_timebase").value);
-        // 각 입력값에 대해 콤마를 제거하고 계산, 결과는 천 단위 콤마 추가
+
         let salary_overworktime = removeCommasAndParse(document.getElementById("salary_overworktime_mins").value) * timebase * 1.25;
         document.getElementById("salary_overworktime_amount").value = formatNumberWithCommas(Math.ceil(salary_overworktime));
 
@@ -915,15 +921,12 @@ function tocalctime($time){
 
         const totalAmount = amount1 + amount2 + amount3;
 
-        // 각 입력 값에 콤마 추가
         document.getElementById("salary_other_benefit_amount_1").value = formatNumberWithCommas(amount1);
         document.getElementById("salary_other_benefit_amount_2").value = formatNumberWithCommas(amount2);
         document.getElementById("salary_other_benefit_amount_3").value = formatNumberWithCommas(amount3);
 
-        // 총합 계산된 값을 콤마 형식으로 표시
         document.getElementById("salary_total_other_benefit_amount").value = isNaN(totalAmount) ? "ERROR" : formatNumberWithCommas(totalAmount);
 
-        // 총액 계산 함수 호출 (필요시 구현)
         calc_total();
     }
 
@@ -934,32 +937,31 @@ function tocalctime($time){
 
         const totalSocialAmount = socialAmount1 + socialAmount2 + socialAmount3;
 
-        // 각 입력 값에 콤마 추가
         document.getElementById("salary_health_insurance_normal").value = formatNumberWithCommas(socialAmount1);
         document.getElementById("salary_welfare_pension").value = formatNumberWithCommas(socialAmount2);
         document.getElementById("salary_employment_insurance").value = formatNumberWithCommas(socialAmount3);
 
-        // 총합 계산된 값을 콤마 형식으로 표시
         document.getElementById("salary_total_social_insurance").value = isNaN(totalSocialAmount) ? "ERROR" : formatNumberWithCommas(totalSocialAmount);
 
-        // 총액 계산 함수 호출 (필요시 구현)
         deduction_calc_total();
     }
     
     function calc_employment_insurance() {
-        let employment = document.getElementById("salary_employment_insurance").value;
-        if (employment === "0" || employment === "") {
-            let salaryAmount = removeCommasAndParse(form.total_salary_amount.value);
-            let calculatedAmount = salaryAmount * (0.6 * 0.01);  // 0.6% 계산
-            
-            calculatedAmount = Math.floor(calculatedAmount / 50) * 50;  // 50으로 나누어 내림
-            
-            employment = calculatedAmount.toFixed(0);  // 소수점 없애기
-            document.getElementById("salary_employment_insurance").value = formatNumberWithCommas(employment);
-        } else {
-            employment = removeCommasAndParse(employment); // 최종 값 재설정
-        }
+    let employment = document.getElementById("salary_employment_insurance").value;
+    if (employment === "0" || employment === "") {
+        let salaryAmount = removeCommasAndParse(form.total_salary_amount.value);
+        let calculatedAmount = salaryAmount * (0.6 * 0.01);
+
+        // 소수점 첫째 자리에서 반올림
+        calculatedAmount = Math.round(calculatedAmount);
+
+        employment = calculatedAmount.toString();
+        document.getElementById("salary_employment_insurance").value = formatNumberWithCommas(employment);
+    } else {
+        employment = removeCommasAndParse(employment);
     }
+}
+
 
     function calc_welfare_pension(){
         let welfare = document.getElementById("salary_welfare_pension").value;
@@ -980,35 +982,34 @@ function tocalctime($time){
 
     }
 
-    function calc_health_insurance_normal() {
-    let health = document.getElementById("salary_health_insurance_normal").value;
-    const percent = form.salary_health_insurance_percent.value; // 보험료 백분율 (일반보험의 경우)
-    const age = getAgeFromBirthday(); // 나이 계산 함수 호출
-    let salaryAmount = removeCommasAndParse(form.total_salary_amount.value); // 지급 합계
+//     function calc_health_insurance_normal() {
+//     let health = document.getElementById("salary_health_insurance_normal").value;
+//     const percent = form.salary_health_insurance_percent.value; // 보험료 백분율 (일반보험의 경우)
+//     const age = getAgeFromBirthday(); // 나이 계산 함수 호출
+//     let salaryAmount = removeCommasAndParse(form.total_salary_amount.value); // 지급 합계
+//     // 표준보수월액 계산
+//     let standardSalary = salaryAmount;
 
-    // 표준보수월액 계산
-    let standardSalary = salaryAmount;
+//     if (salaryAmount >= 1355000) {
+//         standardSalary = 1390000; // 지급 합계가 1,355,000엔 이상일 경우 1,390,000엔으로 고정
+//     }
+//     // 40세 이상 64세 미만일 경우
+//     if (age >= 40 && age < 65) {
+//         // 간병 보험료 계산
+//         let careInsurance = (removeCommasAndParse(form.remunerationHealth.value) * 1.60 / 100) / 2;
+//         // 일반 보험료 계산
+//         let normalInsurance = (removeCommasAndParse(form.remunerationHealth.value) * 9.98 / 100) / 2;
 
-    if (salaryAmount >= 1355000) {
-        standardSalary = 1390000; // 지급 합계가 1,355,000엔 이상일 경우 1,390,000엔으로 고정
-    }
-    // 40세 이상 64세 미만일 경우
-    if (age >= 40 && age < 65) {
-        // 간병 보험료 계산
-        let careInsurance = (removeCommasAndParse(form.remunerationHealth.value) * 1.60 / 100) / 2;
-        // 일반 보험료 계산
-        let normalInsurance = (removeCommasAndParse(form.remunerationHealth.value) * 9.98 / 100) / 2;
-
-        // 결과값을 입력란에 설정
-        health = (careInsurance + normalInsurance).toFixed(0);
-    } else if (age < 40) {
-        // 40세 미만일 경우 간병 보험료는 0, 일반 보험료 계산
-        let normalInsurance = (removeCommasAndParse(form.remunerationHealth.value) * 11.58 / 100) / 2;
-        health = normalInsurance.toFixed(0);
-    }
-    // 결과값을 입력란에 설정
-    document.getElementById("salary_health_insurance_normal").value = formatNumberWithCommas(health);
-}
+//         // 결과값을 입력란에 설정
+//         health = (careInsurance + normalInsurance).toFixed(0);
+//     } else if (age < 40) {
+//         // 40세 미만일 경우 간병 보험료는 0, 일반 보험료 계산
+//         let normalInsurance = (removeCommasAndParse(form.remunerationHealth.value) * 11.58 / 100) / 2;
+//         health = normalInsurance.toFixed(0);
+//     }
+//     // 결과값을 입력란에 설정
+//     document.getElementById("salary_health_insurance_normal").value = formatNumberWithCommas(health);
+// }
 
     // 나이 계산 함수 (생년월일을 기준으로)
     function getAgeFromBirthday() {
@@ -1039,6 +1040,29 @@ function tocalctime($time){
         document.getElementById("salary_certificate_income").value = formatNumberWithCommas(salary_certificate_income);    
     }
 
+    function calc_expense_amount() {
+        let salary_expense_amount = document.getElementById("salary_expense_amount").value;
+        let consent_amount = document.getElementById("consentId").value;
+        let cats_price = document.getElementById("catsprice").value;
+
+        // consent_amount와 cats_price가 유효한 숫자인지 확인하고, 없으면 0으로 처리
+        let consentAmountParsed = isNaN(consent_amount) ? 0 : parseInt(consent_amount);
+        let catsPriceParsed = isNaN(cats_price) ? 0 : parseInt(cats_price);
+
+        if (salary_expense_amount === "0" || salary_expense_amount === "") {
+            // 값들이 없으면 0을 설정
+            let totalAmount = consentAmountParsed + catsPriceParsed;
+            salary_expense_amount = formatNumberWithCommas(totalAmount > 0 ? totalAmount : 0);
+            
+            document.getElementById("salary_expense_amount").value = salary_expense_amount;
+        } else {
+            salary_expense_amount = removeCommasAndParse(salary_expense_amount);
+        }
+
+        calc_total();
+    }
+
+
     function calc_deduction_salary() {
     const deductionamount1 = removeCommasAndParse(document.getElementById("salary_deduction_amount_1").value);
     const deductionamount2 = removeCommasAndParse(document.getElementById("salary_deduction_amount_2").value);
@@ -1058,8 +1082,8 @@ function tocalctime($time){
 
 <script>
     function calc_total() {
-        const salary_expense_amount = removeCommasAndParse(document.getElementById("salary_expense_amount").value);
-        document.getElementById("salary_expense_amount").value = formatNumberWithCommas(salary_expense_amount);
+        // const salary_expense_amount = removeCommasAndParse(document.getElementById("salary_expense_amount").value);
+        // document.getElementById("salary_expense_amount").value = formatNumberWithCommas(salary_expense_amount);
 
         var amount = 
             removeCommasAndParse(document.getElementById("salary_total_default_amount").value) +
@@ -1304,9 +1328,10 @@ document.getElementById("salary_total_deduction_other").onchange = function(even
     calc_benefit_salary();
     calc_welfare_pension();
     calc_employment_insurance();
-    calc_health_insurance_normal();
+    // calc_health_insurance_normal();
     calc_social_insurance();
     calc_certificate_income();
+    calc_expense_amount();
     deduction_calc_total();
     calc_deduction_salary();
 </script>
@@ -1337,23 +1362,6 @@ document.getElementById("salary_total_deduction_other").onchange = function(even
     });
 </script>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <script>
   $.datepicker.setDefaults({
   dateFormat: 'yy-mm-dd',
@@ -1366,8 +1374,8 @@ document.getElementById("salary_total_deduction_other").onchange = function(even
   dayNamesMin: ['日', '月', '火', '水', '木', '金', '土'],
   showMonthAfterYear: true,
   yearSuffix: '年',
-  changeMonth: true,  // 월 선택 드롭다운 활성화
-  changeYear: true,   // 년도 선택 드롭다운 활성화
+  changeMonth: true,
+  changeYear: true,
 });
 
 $(function () {
@@ -1379,16 +1387,15 @@ $(function () {
       function validateForm() {
         var payDate = document.getElementById('pay_date').value;
 
-        // 값이 비어 있는지 체크
+     
         if (payDate === "") {
-            alert("支払日を入力してください。");
-            return false; // 폼 제출을 막습니다.
+            alert("固定給変動を入力してください。");
+            return false; 
         }
 
-        return true; // 폼을 제출할 수 있습니다.
+        return true;
     }
 
-    // 예시: 폼 제출 버튼에 validateForm() 호출
     document.querySelector('form').onsubmit = function() {
         return validateForm();
     };
@@ -1396,6 +1403,16 @@ $(function () {
         var actionMessage = "<?php echo ($this->data['employee_idx'] != "") ? '修正' : '登録'; ?>";
         var confirmMessage = actionMessage + "しますか？";
         
-        return confirm(confirmMessage); // 사용자가 확인을 클릭하면 true, 취소하면 false
+        return confirm(confirmMessage);
     }
+</script>
+
+<script>
+    // 페이지 로드 후 Popover 초기화
+    document.addEventListener('DOMContentLoaded', function () {
+        const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+        const popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl);
+        });
+    });
 </script>

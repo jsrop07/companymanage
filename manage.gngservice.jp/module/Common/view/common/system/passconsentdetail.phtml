@@ -260,7 +260,9 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 	$consent_status='2';
 }else{
 	$consent_status=$this->data['consent_status'];
-}?>
+}
+// print_r($this->data);
+?>
 
 <input type="hidden" id="consent_idx" value="<?php echo $this->consent_idx ?>"/>
 

@@ -370,6 +370,8 @@ class IndexController extends AbstractActionController
 			$q=$this->params()->fromQuery();
 			$tbl=$this->getServiceLocator()->get('MasterTable');
 			$restbl=$this->getServiceLocator()->get('ResourcesTable');
+			$cmtbl=$this->getServiceLocator()->get('CommonTable');
+
 
 			$vm->yeardata=$restbl->getSalaryDataList($q);
 			if ($p['employee_idx'] != '') {
@@ -403,9 +405,9 @@ class IndexController extends AbstractActionController
 				$setdata['salaryinfo'] = $restbl->getEmployeeSalary($setdata['employeeinfo']['employee_idx']);
 			}
 
-			$change1monthpast = date("Ym",strtotime("-1 months",strtotime($q['dates']."-".substr("0".$q['month'],-2,2))."-01"));
-			$q['dates']=substr($change1monthpast,0,4);
-			$q['month']=substr($change1monthpast,4,2);
+			// $change1monthpast = date("Ym",strtotime("-1 months",strtotime($q['dates']."-".substr("0".$q['month'],-2,2))."-01"));
+			// $q['dates']=substr($change1monthpast,0,4);
+			// $q['month']=substr($change1monthpast,4,2);
 
 			$setdata['transportinfo'] = $restbl->getTransportInfo($q);
 			$setdata['benefitinfo'] = $restbl->getBenefitInfo($q);
@@ -426,8 +428,8 @@ class IndexController extends AbstractActionController
 			$vm->setdata = $setdata;
 			$param['allload']='yes';
 			$param['work_status']='0';
-			$vm->employeelist = $restbl->getEmployeeList($param); 
-
+			$vm->employeelist = $restbl->getEmployeeList($param);
+			$vm->consentdata = $restbl->getConsentinfo($q);
 			$vm->settemplate('resources/salarydata/edit.phtml');
 			return $vm;
     }

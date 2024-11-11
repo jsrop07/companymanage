@@ -1995,9 +1995,8 @@ class ServiceController extends AbstractActionController
 		$vm->consent_idx=$vm->q['consent_idx'];
 		$vm->range=$config['FORM_DATA']['SYSTEM_ACCESS_RANGE'];
 		$vm->data=$tbl->getConsentinfo($vm->q['consent_idx']);
-        $vm->consenter=$tbl->getConsenterIdx($vm->q);
-        $vm->holiday_type=$tbl->getHolidayType();
-
+		$vm->consenter=$tbl->getConsenterIdx($vm->q);
+		$vm->holiday_type=$tbl->getHolidayType();
 
 		if($vm->data['consent_type']=='02'){
 			$pe['start_date']=$vm->data['inside_column1'];

@@ -2330,4 +2330,34 @@ public function updateSalaryInfo($salaryValue) {
     $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
     return $chk;
   }
+
+  public function getConsentinfo($q) {
+    // 날짜 문자열 생성 (예: '2024-11-01')
+    $targetDate = $q['dates'] . '-' . str_pad($q['month'], 2, '0', STR_PAD_LEFT) . '-01';
+
+    // 쿼리 작성 (조건 없이 모든 결과 가져오기)
+    $qry = $this->sql->select("consent_info")
+        ->where(array(
+            "consent_id" => $q['employee_idx'],
+            "consent_type" => 3,
+        ));
+
+    // 쿼리 실행 및 여러 결과 반환
+    $results = $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+    // 결과를 배열로 변환
+    $data = [];
+    foreach ($results as $row) {
+        $data[] = $row;
+    }
+
+    // PHP에서 추가 필터링
+    $filteredData = array_filter($data, function($item) use ($targetDate) {
+        return strpos($item['inside_column2'], $targetDate) !== false;
+    });
+
+    return array_values($filteredData); // 필터링된 결과 반환
+}
+
+
 }

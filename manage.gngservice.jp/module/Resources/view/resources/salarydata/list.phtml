@@ -92,7 +92,6 @@
     ?>
     <dd>
         <select class="form-control" style="width:150px" name="salary_type">
-            <option value="" <?= is_null($salary_type) ? '' : 'hidden'; ?>></option>
             <option value="0" <?= $salary_type === 0 ? 'selected' : ''; ?>>給与</option>
             <option value="1" <?= $salary_type === 1 ? 'selected' : ''; ?>>賞与</option>
             <option value="2" <?= $salary_type === 2 ? 'selected' : ''; ?>>その他</option>
@@ -353,7 +352,7 @@
 }
 function setupPaginations() {
     const tableRows = Array.from(document.querySelectorAll("#selectedEmployeesTable tr"));
-    const rowsPerPage = 5; // 페이지당 표시할 항목 수
+    const rowsPerPage = 10; // 페이지당 표시할 항목 수
     const totalRows = tableRows.length;
     const pageCount = Math.ceil(totalRows / rowsPerPage);
     const paginationContainer = document.getElementById("paginationControls");
@@ -419,7 +418,7 @@ function setupPaginations() {
 
 function displayPages(page) {
     const tableRows = Array.from(document.querySelectorAll("#selectedEmployeesTable tr"));
-    const rowsPerPage = 5; // 페이지당 표시할 항목 수
+    const rowsPerPage = 10; // 페이지당 표시할 항목 수
     const start = (page - 1) * rowsPerPage;
     const end = start + rowsPerPage;
 
@@ -686,7 +685,7 @@ function toggleApprovalButton() {
 
 
 document.addEventListener("DOMContentLoaded", function () {
-    const rowsPerPage = 2; // 페이지당 표시할 항목 수
+    const rowsPerPage =10; // 페이지당 표시할 항목 수
     const tableRows = Array.from(document.querySelectorAll("#selectedEmployeesTable tr"));
     const totalRows = tableRows.length;
     const pageCount = Math.ceil(totalRows / rowsPerPage);

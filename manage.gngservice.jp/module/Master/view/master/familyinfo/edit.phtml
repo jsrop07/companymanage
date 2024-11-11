@@ -1,5 +1,5 @@
 <?php
-  $today = date("Y-m-d H:i:s");
+  $today = date("Y年m月d日 H:i:s");
 ?>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
@@ -60,34 +60,38 @@
             <dd><input type="text" name="spouse_income" class="form-control" style="width:150px;text-align:end" id="spouse_income" value="<?php echo number_format($familyInfoData['0']['spouse_income']);?>"/>円</dd>
 
 			      <dt>第一子</dt>
-            <dd><input type="text" name="first_child" class="form-control datepicker" style="width:150px;" 
-                value="<?php echo !empty($familyInfoData['0']['first_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['first_child'])) : ''; ?>"/>
+            <dd style="gap:10px"><input type="text" name="first_name" class="form-control" style="width:210px;" placeholder="名前を入力してください。">
+              <input type="text" name="first_child" class="form-control datepicker" style="width:150px;"placeholder="生年月日を入力してください。"
+                value="<?php echo !empty($familyInfoData['0']['first_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['first_child'])) : ''; ?>"/>
             </dd>
 
             <dt>第二子</dt>
-            <dd><input type="text" name="second_child" class="form-control datepicker" style="width:150px" 
-                value="<?php echo !empty($familyInfoData['0']['second_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['second_child'])) : ''; ?>"/>
+            <dd style="gap:10px"><input type="text" name="second_name" class="form-control" style="width:210px;" placeholder="名前を入力してください。">
+              <input type="text" name="second_child" class="form-control datepicker" style="width:150px" placeholder="生年月日を入力してください。"
+                value="<?php echo !empty($familyInfoData['0']['second_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['second_child'])) : ''; ?>"/>
             </dd>
 
             <dt>第三子</dt>
-            <dd><input type="text" name="third_child" class="form-control datepicker" style="width:150px" 
-                value="<?php echo !empty($familyInfoData['0']['third_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['third_child'])) : ''; ?>"/>
+            <dd style="gap:10px"><input type="text" name="third_name" class="form-control" style="width:210px;;" placeholder="名前を入力してください。">
+              <input type="text" name="third_child" class="form-control datepicker" style="width:150px" placeholder="生年月日を入力してください。"
+                value="<?php echo !empty($familyInfoData['0']['third_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['third_child'])) : ''; ?>"/>
             </dd>
 
             <dt>第四子</dt>
-            <dd><input type="text" name="fourth_child" class="form-control datepicker" style="width:150px" 
-                value="<?php echo !empty($familyInfoData['0']['fourth_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['fourth_child'])) : ''; ?>"/>
+            <dd style="gap:10px"><input type="text" name="fourth_name" class="form-control" style="width:210px;;" placeholder="名前を入力してください。">
+            <input type="text" name="fourth_child" class="form-control datepicker" style="width:150px" placeholder="生年月日を入力してください。"
+                value="<?php echo !empty($familyInfoData['0']['fourth_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['fourth_child'])) : ''; ?>"/>
             </dd>
 
-            <?php $fifthChildValue = !empty($familyInfoData['0']['fifth_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['fifth_child'])) : ''; ?>
+            <?php $fifthChildValue = !empty($familyInfoData['0']['fifth_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['fifth_child'])) : ''; ?>
             <dt style="<?php echo empty($fifthChildValue) ? 'display: none;' : ''; ?>">第五子</dt>
-            <dd style="<?php echo empty($fifthChildValue) ? 'display: none;' : ''; ?>">
+            <dd style="gap:10px; <?php echo empty($fifthChildValue) ? 'display: none;' : ''; ?>"><input type="text" name="fifth_name" class="form-control" style="width:210px;;" placeholder="名前を入力してください。">
                 <input type="text" name="fifth_child" class="form-control datepicker" style="width:150px" value="<?php echo $fifthChildValue; ?>" />
             </dd>
 
-            <?php $sixthChildValue = !empty($familyInfoData['0']['sixth_child']) ? date('Y-m-d', strtotime($familyInfoData['0']['sixth_child'])) : ''; ?>
+            <?php $sixthChildValue = !empty($familyInfoData['0']['sixth_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['sixth_child'])) : ''; ?>
             <dt style="<?php echo empty($sixthChildValue) ? 'display: none;' : ''; ?>">第六子</dt>
-            <dd style="<?php echo empty($sixthChildValue) ? 'display: none;' : ''; ?>">
+            <dd style="gap:10px; <?php echo empty($sixthChildValue) ? 'display: none;' : ''; ?>"><input type="text" name="sixth_name" class="form-control" style="width:210px;;" placeholder="名前を入力してください。">
                 <input type="text" name="sixth_child" class="form-control datepicker" style="width:150px" value="<?php echo $sixthChildValue; ?>" />
             </dd>
 
@@ -142,7 +146,7 @@
   }
 
   $.datepicker.setDefaults({
-  dateFormat: 'yy-mm-dd',
+  dateFormat: 'yy年mm月dd日',
   prevText: '前月',
   nextText: '翌月',
   monthNames: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
