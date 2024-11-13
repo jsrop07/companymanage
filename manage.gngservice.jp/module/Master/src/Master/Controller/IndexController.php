@@ -10,6 +10,8 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 
+use Zend\Paginator\Paginator;
+use Zend\Paginator\Adapter\ArrayAdapter;
 class IndexController extends AbstractActionController
 {
 
@@ -707,24 +709,53 @@ class IndexController extends AbstractActionController
         return $vm;
     }
     
-    public function familyinfoAction(){
-        $vm=new ViewModel();
-        $p=$this->params()->fromPost();
-        $q=$this->params()->fromQuery();
-        $tbl=$this->getServiceLocator()->get('MasterTable');
-        $restbl=$this->getServiceLocator()->get('ResourcesTable');
-        $vm->familyData = $tbl->getFamilyList();
-        if($q['dates']==''){
-			$q['dates']=date("Y");
-		}
-		if($q['month']==''){
-			$q['month']=date("m");
-		}
-		$vm->dates=$q['dates'];
-		$vm->month=$q['month'];
-        $vm->settemplate('master/familyinfo/list.phtml');
-        return $vm;
-    }
+    public function familyinfoAction()
+{
+    $vm = new ViewModel();
+    
+    $p = $this->params()->fromPost();
+    $q = $this->params()->fromQuery();
+    
+    $serviceManager = $this->getServiceLocator();
+    $tbl = $serviceManager->get('MasterTable');
+    $restbl = $serviceManager->get('ResourcesTable');
+    
+    // 가족 목록 데이터 가져오기
+    $familyData = $tbl->getFamilyList();
+    $vm->familyData = $familyData;
+
+    // 기본 연도와 월 설정
+    $currentYear = date("Y");
+    $currentMonth = date("m");
+    $vm->dates = $q['dates'] ?? $currentYear;
+    $vm->month = $q['month'] ?? $currentMonth;
+    
+    // 페이지 번호 가져오기 (기본값: 1)
+    $currentPage = (int) $q['page'] ?? 1;
+    
+    // Paginator 생성
+    $paginatorAdapter = new ArrayAdapter($familyData);
+    $vm->family_list = new Paginator($paginatorAdapter);
+    
+    $vm->family_list->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+    $vm->family_list->setItemCountPerPage(10);
+    
+    $currentPage = $vm->family_list->getCurrentPageNumber(); 
+    $itemsPerPage = $vm->family_list->getItemCountPerPage();
+    $startCurrentNum = $vm->family_list->getTotalItemCount() - (($currentPage - 1) * $itemsPerPage);
+    $totalFamilyNum = $vm->family_list->getTotalItemCount();
+    
+    $vm->currentPage = $currentPage;
+    $vm->itemsPerPage = $itemsPerPage;
+    $vm->startCurrentNum = $startCurrentNum;
+    $vm->totalFamilyNum = $totalFamilyNum;
+    
+    // 템플릿 설정
+    $vm->setTemplate('master/familyinfo/list.phtml');
+    return $vm;
+}
+
+    
 
     public function familyinfoeditAction(){
         $vm=new ViewModel();
@@ -760,16 +791,76 @@ class IndexController extends AbstractActionController
             'employee_idx' => $p['employee_idx'],
             'employee_no' => $p['employee_no'],
             'employee_name' => $p['employee_name'],
+            'spouse_name' => $p['spouse_name'],
             'spouse_income' => (int) str_replace(',', '', $p['spouse_income']),
-            'first_child' => !empty($p['first_child']) ? $p['first_child'] : NULL,
-            'second_child' => !empty($p['second_child']) ? $p['second_child'] : NULL,
-            'third_child' => !empty($p['third_child']) ? $p['third_child'] : NULL,
-            'fourth_child' => !empty($p['fourth_child']) ? $p['fourth_child'] : NULL,
-            'fifth_child' => !empty($p['fifth_child']) ? $p['fifth_child'] : NULL,
-            'sixth_child' => !empty($p['sixth_child']) ? $p['sixth_child'] : NULL,
+
+            'first_gender' => !empty($p['first_gender']) ? $p['first_gender'] : 0,
+            'second_gender' => !empty($p['second_gender']) ? $p['second_gender'] : 0,
+            'third_gender' => !empty($p['third_gender']) ? $p['third_gender'] : 0,
+            'fourth_gender' => !empty($p['fourth_gender']) ? $p['fourth_gender'] : 0,
+            'fifth_gender' => !empty($p['fifth_gender']) ? $p['fifth_gender'] : 0,
+            'sixth_gender' => !empty($p['sixth_gender']) ? $p['sixth_gender'] : 0,
+            'seventh_gender' => !empty($p['seventh_gender']) ? $p['seventh_gender'] : 0,
+            'eighth_gender' => !empty($p['eighth_gender']) ? $p['eighth_gender'] : 0,
+            'ninth_gender' => !empty($p['ninth_gender']) ? $p['ninth_gender'] : 0,
+            'tenth_gender' => !empty($p['tenth_gender']) ? $p['tenth_gender'] : 0,
+            'eleventh_gender' => !empty($p['eleventh_gender']) ? $p['eleventh_gender'] : 0,
+            'twelfth_gender' => !empty($p['twelfth_gender']) ? $p['twelfth_gender'] : 0,
+            'thirteenth_gender' => !empty($p['thirteenth_gender']) ? $p['thirteenth_gender'] : 0,
+            'fourteenth_gender' => !empty($p['fourteenth_gender']) ? $p['fourteenth_gender'] : 0,
+            'fifteenth_gender' => !empty($p['fifteenth_gender']) ? $p['fifteenth_gender'] : 0,
+            'sixteenth_gender' => !empty($p['sixteenth_gender']) ? $p['sixteenth_gender'] : 0,
+            'seventeenth_gender' => !empty($p['seventeenth_gender']) ? $p['seventeenth_gender'] : 0,
+            'eighteenth_gender' => !empty($p['eighteenth_gender']) ? $p['eighteenth_gender'] : 0,
+            'nineteenth_gender' => !empty($p['nineteenth_gender']) ? $p['nineteenth_gender'] : 0,
+            'twentieth_gender' => !empty($p['twentieth_gender']) ? $p['twentieth_gender'] : 0,
+
+            'first_name' => !empty($p['first_name']) ? $p['first_name'] : NULL,
+            'second_name' => !empty($p['second_name']) ? $p['second_name'] : NULL,
+            'third_name' => !empty($p['third_name']) ? $p['third_name'] : NULL,
+            'fourth_name' => !empty($p['fourth_name']) ? $p['fourth_name'] : NULL,
+            'fifth_name' => !empty($p['fifth_name']) ? $p['fifth_name'] : NULL,
+            'sixth_name' => !empty($p['sixth_name']) ? $p['sixth_name'] : NULL,
+            'seventh_name' => !empty($p['seventh_name']) ? $p['seventh_name'] : NULL,
+            'eighth_name' => !empty($p['eighth_name']) ? $p['eighth_name'] : NULL,
+            'ninth_name' => !empty($p['ninth_name']) ? $p['ninth_name'] : NULL,
+            'tenth_name' => !empty($p['tenth_name']) ? $p['tenth_name'] : NULL,
+            'eleventh_name' => !empty($p['eleventh_name']) ? $p['eleventh_name'] : NULL,
+            'twelfth_name' => !empty($p['twelfth_name']) ? $p['twelfth_name'] : NULL,
+            'thirteenth_name' => !empty($p['thirteenth_name']) ? $p['thirteenth_name'] : NULL,
+            'fourteenth_name' => !empty($p['fourteenth_name']) ? $p['fourteenth_name'] : NULL,
+            'fifteenth_name' => !empty($p['fifteenth_name']) ? $p['fifteenth_name'] : NULL,
+            'sixteenth_name' => !empty($p['sixteenth_name']) ? $p['sixteenth_name'] : NULL,
+            'seventeenth_name' => !empty($p['seventeenth_name']) ? $p['seventeenth_name'] : NULL,
+            'eighteenth_name' => !empty($p['eighteenth_name']) ? $p['eighteenth_name'] : NULL,
+            'nineteenth_name' => !empty($p['nineteenth_name']) ? $p['nineteenth_name'] : NULL,
+            'twentieth_name' => !empty($p['twentieth_name']) ? $p['twentieth_name'] : NULL,
+
+            'first_child' => !empty($p['first_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['first_child']))) : NULL,
+            'second_child' => !empty($p['second_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['second_child']))) : NULL,
+            'third_child' => !empty($p['third_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['third_child']))) : NULL,
+            'fourth_child' => !empty($p['fourth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['fourth_child']))) : NULL,
+            'fifth_child' => !empty($p['fifth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['fifth_child']))) : NULL,
+            'sixth_child' => !empty($p['sixth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['sixth_child']))) : NULL,
+            'seventh_child' => !empty($p['seventh_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['seventh_child']))) : NULL,
+            'eighth_child' => !empty($p['eighth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['eighth_child']))) : NULL,
+            'ninth_child' => !empty($p['ninth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['ninth_child']))) : NULL,
+            'tenth_child' => !empty($p['tenth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['tenth_child']))) : NULL,
+            'eleventh_child' => !empty($p['eleventh_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['eleventh_child']))) : NULL,
+            'twelfth_child' => !empty($p['twelfth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['twelfth_child']))) : NULL,
+            'thirteenth_child' => !empty($p['thirteenth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['thirteenth_child']))) : NULL,
+            'fourteenth_child' => !empty($p['fourteenth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['fourteenth_child']))) : NULL,
+            'fifteenth_child' => !empty($p['fifteenth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['fifteenth_child']))) : NULL,
+            'sixteenth_child' => !empty($p['sixteenth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['sixteenth_child']))) : NULL,
+            'seventeenth_child' => !empty($p['seventeenth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['seventeenth_child']))) : NULL,
+            'eighteenth_child' => !empty($p['eighteenth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['eighteenth_child']))) : NULL,
+            'nineteenth_child' => !empty($p['nineteenth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['nineteenth_child']))) : NULL,
+            'twentieth_child' => !empty($p['twentieth_child']) ? date('Y-m-d', strtotime(str_replace(['年', '月', '日'], ['-', '-', ''], $p['twentieth_child']))) : NULL,
+
             'wdate' => $p['wdate'],
-            'update' =>  date("Y-m-d H:i:s"),
+            'update' => date("Y-m-d H:i:s"),
         ];
+
         try {
             $tbl->insertFamilyInfo($arr);
         } catch (\Exception $e) {

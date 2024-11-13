@@ -117,10 +117,9 @@ class IndexController extends AbstractActionController
 		$filter = $this->params()->fromQuery('salary_type');
 
 		if ($filter !== null && $filter !== '') {
-				$employee_list = $restbl->salaryFilter($filter);
-
+            $employee_list = $restbl->salaryFilter($filter);
 		} else {
-				$employee_list = $restbl->getTotalEmployeeList();
+            $employee_list = $restbl->getTotalEmployeeList();
 		}
 
 		$vm->data = $restbl->getSalaryDataList($q);
@@ -130,29 +129,29 @@ class IndexController extends AbstractActionController
 
 		$formatted_employee_list = [];
 		foreach ($employee_list as $employeeRow) {
-				$formatted_employee_list[] = [
-                    'id' => $employeeRow->total_idx,
-                    'object' => $employeeRow->salary_type,
-                    'title' => $employeeRow->salary_title,
-                    'payment_date' => $employeeRow->payment_date,
-                    'transmission_date' => $employeeRow->transmission_date,
-                    'employee_idxs' => $employeeRow->employee_idxs,
-                    'memo' => $employeeRow->total_memo,
-                    'wdate' => $employeeRow->wdate,
-                    'writer' => $employeeRow->writer,
-                    'approve_date' => $employeeRow->approve_date,
-                    'approver' => $employeeRow->approver,
-                    'update' => $employeeRow->update,
-                    'status' => $employeeRow->total_status,
-                    'total_count_amount' => $employeeRow->total_count_amount,
-                    'total_count_insurance' => $employeeRow->total_count_insurance,
-                    'total_count_taxIncome' => $employeeRow->total_count_taxIncome,
-				];
+            $formatted_employee_list[] = [
+                'id' => $employeeRow->total_idx,
+                'object' => $employeeRow->salary_type,
+                'title' => $employeeRow->salary_title,
+                'payment_date' => $employeeRow->payment_date,
+                'transmission_date' => $employeeRow->transmission_date,
+                'employee_idxs' => $employeeRow->employee_idxs,
+                'memo' => $employeeRow->total_memo,
+                'wdate' => $employeeRow->wdate,
+                'writer' => $employeeRow->writer,
+                'approve_date' => $employeeRow->approve_date,
+                'approver' => $employeeRow->approver,
+                'update' => $employeeRow->update,
+                'status' => $employeeRow->total_status,
+                'total_count_amount' => $employeeRow->total_count_amount,
+                'total_count_insurance' => $employeeRow->total_count_insurance,
+                'total_count_taxIncome' => $employeeRow->total_count_taxIncome,
+            ];
 		}
+
 		$vm->employee_list = $formatted_employee_list;
 		$paginatorAdapter = new ArrayAdapter($formatted_employee_list);
 		$vm->employee_list = new Paginator($paginatorAdapter);
-		
 		$vm->employee_list->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
 		$vm->employee_list->setItemCountPerPage(10);
 		
@@ -166,7 +165,6 @@ class IndexController extends AbstractActionController
 		$vm->startCurrentNum = $startCurrentNum;
 		$vm->totalEmployeeNum = $totalEmployeeNum;
 		
-
 		$vm->settemplate('resources/salarydata/newlist.phtml');
 
 		return $vm;
@@ -426,6 +424,7 @@ class IndexController extends AbstractActionController
 			$vm->insureData = $restbl->getInsurancerateInfo($insuranceFirst);
 			$vm->insureNursingData = $restbl->getInsurancerateInfo($insuranceSecond);
 			$vm->setdata = $setdata;
+			$vm->managername = $_SESSION['userInfo']['user_name'];
 			$param['allload']='yes';
 			$param['work_status']='0';
 			$vm->employeelist = $restbl->getEmployeeList($param);

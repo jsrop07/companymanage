@@ -664,8 +664,8 @@ function tocalctime($time){
                                 ?>' readonly/>
                             </p>
                             </dd>
-                          </div>
-                          <div>
+                        </div>
+                        <div>
                             <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred' style=''>
                             扶養親族等の数<br/>
@@ -802,8 +802,8 @@ function tocalctime($time){
             <dt>ステータス</dt>
             <dd>
                 <select class='form-control' name="salary_status" id="salary_status" style="width:150px;">
-                  <option value="0"<?php echo $this->data['salary_status'] ? 'selected' : ''; ?> >作成中</option>
-                  <option value="1">完了</option> 
+                    <option value="0"<?php echo $this->data['salary_status'] ? 'selected' : ''; ?>>作成中</option>
+                    <option value="1"<?php echo $this->data['salary_status'] ? 'selected' : ''; ?>>完了</option> 
                 </select>
             </dd>
             <dt>備考</dt>
@@ -816,7 +816,7 @@ function tocalctime($time){
             </dd>
             <dt>作成者</dt>
             <dd>
-                <input type='text' class='form-control' readonly='readonly' name='writer' style='width:150px;'/>
+                <input type='text' class='form-control' readonly='readonly' name='writer' style='width:150px;' value='<?php echo $managername?>'/>
             </dd>
             <dt>明細送付</dt>
             <dd>
@@ -826,17 +826,17 @@ function tocalctime($time){
             <dd>
                 <input type='text' class='form-control' readonly='readonly'  style='width:150px;'/>
             </dd>
-                </dl>
-            </div>
+        </dl>
+    </div>
 
 	<p class="text-center">
         <?php if($this->setdata['employee_idx']!=''):?>
-    		<button class="btn btn-warning" onclick="return confirmAction()"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
+    		<button class="btn btn-warning" id="entryBtn" onclick="return confirmAction()"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
         <?php endif?>
 		
 			
-		<button class="btn btn-secondary" onclick="location.href='/resources/salarydata?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>'; return false;">戻る</button>
-  </p>
+        <button class="btn btn-secondary" onclick="window.history.back(); return false;">戻る</button>
+    </p>
 </form>
 <script>
     const form = document.getElementById("editform");
@@ -1359,6 +1359,12 @@ document.getElementById("salary_total_deduction_other").onchange = function(even
             // Prevent default event to disable interaction
             event.preventDefault();
         }
+
+        const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+        const popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl);
+        });
+        
     });
 </script>
 
@@ -1386,8 +1392,7 @@ $(function () {
 <script>
       function validateForm() {
         var payDate = document.getElementById('pay_date').value;
-
-     
+    
         if (payDate === "") {
             alert("固定給変動を入力してください。");
             return false; 
@@ -1408,11 +1413,61 @@ $(function () {
 </script>
 
 <script>
-    // 페이지 로드 후 Popover 초기화
-    document.addEventListener('DOMContentLoaded', function () {
-        const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
-        const popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
-            return new bootstrap.Popover(popoverTriggerEl);
-        });
-    });
+    window.onload = function() {
+        // 'salary_status' select box에서 선택된 값을 가져옴
+        var salaryStatus = document.getElementById("salary_status").value;
+
+        // 'employee_idx' 값 가져오기 (필요 시)
+        var employeeIdxValue = "<?php echo $this->setdata['employee_idx']; ?>";
+
+        // 'entryBtn' 버튼 요소 가져오기
+        var entryButton = document.getElementById("entryBtn");
+
+        // 'salary_status' 값이 1 (즉, '完了') 이면 전체 input, select, button 요소 비활성화
+        if (salaryStatus == "1") {
+            disableAllInputsSelectsAndButton();
+        }
+
+        // 'salary_status' 값 변경 시 이벤트 리스너 추가
+        // document.getElementById("salary_status").addEventListener("change", function() {
+        //     if (this.value == "1") {
+        //         disableAllInputsSelectsAndButton();
+        //     } else {
+        //         enableAllInputsSelectsAndButton();
+        //     }
+        // });
+
+        // 모든 input, select 및 버튼 비활성화하는 함수
+        function disableAllInputsSelectsAndButton() {
+            var inputs = document.querySelectorAll("input, select");
+            inputs.forEach(function(element) {
+                element.disabled = true;
+                element.style.background = "#E2E2E2"; // 비활성화 색상 변경
+            });
+            
+            // 버튼 비활성화
+            if (entryButton) {
+                entryButton.disabled = true;
+                entryButton.classList.add('disabled'); // 비활성화된 스타일 추가 (Bootstrap)
+                entryButton.style.cursor = 'not-allowed';
+            }
+        }
+
+        // 모든 input, select 및 버튼 활성화하는 함수 (필요한 경우)
+        function enableAllInputsSelectsAndButton() {
+            var inputs = document.querySelectorAll("input, select");
+            inputs.forEach(function(element) {
+                element.disabled = false;
+                element.style.background = ""; // 기본 색상으로 복원
+            });
+            
+            // 버튼 활성화
+            if (entryButton) {
+                entryButton.disabled = false;
+                entryButton.classList.remove('disabled');
+                entryButton.style.cursor = '';
+            }
+        }
+    };
 </script>
+

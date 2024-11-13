@@ -109,14 +109,35 @@
             <th class='text-center' style='width:150px;'>更新日</th>
         </tr>
 
-        <?php if (!empty($this->familyData)):?> 
-            <?php foreach ($this->familyData as $index => $family):?>
+        <?php if (!empty($this->family_list)):?> 
+            <?php foreach ($this->family_list as $index => $family):?>
                 <?php
                     $familyMemberCount = 0;
-                    $children = ['first_child', 'second_child', 'third_child', 'fourth_child', 'fifth_child', 'sixth_child'];
-                    foreach ($children as $child) {
-                        if (!empty($family[$child])) {
-                            $familyMemberCount++;
+                    $children = [
+                        'first_child', 
+                        'second_child', 
+                        'third_child', 
+                        'fourth_child', 
+                        'fifth_child', 
+                        'sixth_child', 
+                        'seventh_child', 
+                        'eighth_child', 
+                        'ninth_child', 
+                        'tenth_child', 
+                        'eleventh_child', 
+                        'twelfth_child', 
+                        'thirteenth_child', 
+                        'fourteenth_child', 
+                        'fifteenth_child', 
+                        'sixteenth_child', 
+                        'seventeenth_child', 
+                        'eighteenth_child', 
+                        'nineteenth_child', 
+                        'twentieth_child'
+                    ];
+                        foreach ($children as $child) {
+                            if (!empty($family[$child])) {
+                                $familyMemberCount++;
                         }
                     }
                 ?>
@@ -139,8 +160,25 @@
         <?php endif; ?>
     </table>
 </div>
+<p class='text-right' style='margin-top:15px;'>
+    <div style="display: flex; justify-content: center; align-items: start;">
+        <div style="flex-grow: 1; text-align: center;">
+            <?php
+            echo $this->paginationControl(
+                $this->family_list, 
+                'sliding',
+                array('layout/pagination', 'Notice'),
+                array(
+                    'url' => "/master/familyinfo?dates=" . $this->escapeHtml($this->dates) . "&month=" . $this->escapeHtml($this->month) . "&page="
+                )
+            );
+            ?>
+        </div>
+        <div class='text-center'>
+            <a href='/master/familyinfoedit?' class='btn btn-warning'>新規追加</a>
+        </div> 
+    </div>
+</p>
 
-<p class='text-center'>
-    <a href='/master/familyinfoedit?=<?php echo $this->holiday_year?>' class='btn btn-warning'>新規追加</a>
-</p> 
+
 <!-- ここまで -->

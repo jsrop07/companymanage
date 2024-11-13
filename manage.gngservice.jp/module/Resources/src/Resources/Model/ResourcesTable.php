@@ -847,6 +847,12 @@ class ResourcesTable {
             $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='')");
         }
 
+        // if ($params['work_status'] != '4') {
+        //     $qry->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != '')) AND employee_info_1.work_status != 4");
+        // } else {
+        //     $qry->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != ''))");
+        // }
+
         $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender"),"INNER");
 
         $qry->join(["md1" =>"master_depart"],new Expression("employee_info_1.depart_code=concat(md1.depart_first_code,md1.depart_second_code,md1.depart_third_code,md1.depart_forth_code)"),array("depart_name"=>"depart_name"),"LEFT");
@@ -864,6 +870,16 @@ class ResourcesTable {
         $qry->join("project_info",new Expression("project_history.project_no=project_info.project_no"),array("project_name"=>"project_name","start_date"=>"start_date","end_date"=>"end_date"),"LEFT");
 
         $qry->join("employee_info_app",new Expression("employee_info_1.employee_idx=employee_info_app.employee_idx"),array("holidays"=>"holidays","holidays_used"=>"holidays_used","holidays_prevyear"=>"holidays_prevyear","holidays_prevyear_used"=>"holidays_prevyear_used","holidays_summer"=>"holidays_summer","holidays_summer_used"=>"holidays_summer_used"),"LEFT");
+
+        // $qry->join("employee_salarydata_detail", new Expression("employee_info_1.employee_idx = employee_salarydata_detail.employee_idx"), array(
+        //     "total_salary_amount" => "total_salary_amount",
+        //     "total_salary_deduction_amount" => "total_salary_deduction_amount",
+        //     "salary_expense_amount" => "salary_expense_amount",
+        //     "salary_total_social_insurance" => "salary_total_social_insurance",
+        //     "salary_tax_income" => "salary_tax_income",
+        //     "salary_paid_deduction_amount" => "salary_paid_deduction_amount",
+        //     // "salary_expense_amount" => "salary_expense_amount",
+        // ), "LEFT");
 
         $qry->group("employee_info_1.employee_idx");
 
@@ -894,7 +910,6 @@ class ResourcesTable {
 
 
     public function getEmployeeInfo($idx){
-
         $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$idx."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         if($res['employee_idx']!=''){
