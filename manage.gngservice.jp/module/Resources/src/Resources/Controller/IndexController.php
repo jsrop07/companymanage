@@ -127,15 +127,18 @@ class IndexController extends AbstractActionController
 		$param['work_status'] = '0';
 		$vm->employeelist = $restbl->getEmployeeList($param);
 
-		$formatted_employee_list = [];
-		foreach ($employee_list as $employeeRow) {
+        $formatted_employee_list = [];
+        foreach ($employee_list as $employeeRow) {
+            // employee_idxs 값을 쉼표로 구분하여 배열로 변환
+            $employee_idxs_array = explode(',', $employeeRow->employee_idxs);
+        
             $formatted_employee_list[] = [
                 'id' => $employeeRow->total_idx,
                 'object' => $employeeRow->salary_type,
                 'title' => $employeeRow->salary_title,
                 'payment_date' => $employeeRow->payment_date,
                 'transmission_date' => $employeeRow->transmission_date,
-                'employee_idxs' => $employeeRow->employee_idxs,
+                'employee_idxs' => $employee_idxs_array, // 배열로 저장
                 'memo' => $employeeRow->total_memo,
                 'wdate' => $employeeRow->wdate,
                 'writer' => $employeeRow->writer,
@@ -147,8 +150,30 @@ class IndexController extends AbstractActionController
                 'total_count_insurance' => $employeeRow->total_count_insurance,
                 'total_count_taxIncome' => $employeeRow->total_count_taxIncome,
             ];
-		}
+        }
+        
+        // 출력 테스트 (예시)
+        // foreach ($formatted_employee_list as $employee) {
+        //     echo "ID: " . $employee['id'] . "\n";
+        //     echo "Title: " . $employee['title'] . "\n";
+        //     echo "Employee Indexes: \n";
+        //     foreach ($employee['employee_idxs'] as $idx) {
+        //         echo "- " . $idx . "\n";
+        //     }
+        //     echo "--------------\n";
+        // }
+        
 
+
+        // $matched_employee_list=[];
+        // foreach ($vm->employeelist as $employeeSalary){
+        //     $matched_employee_list[] = [
+        //         'id' => $employeeSalary
+        //     ];
+        // }
+
+
+        
 		$vm->employee_list = $formatted_employee_list;
 		$paginatorAdapter = new ArrayAdapter($formatted_employee_list);
 		$vm->employee_list = new Paginator($paginatorAdapter);
@@ -164,7 +189,13 @@ class IndexController extends AbstractActionController
 		$vm->itemsPerPage = $itemsPerPage;
 		$vm->startCurrentNum = $startCurrentNum;
 		$vm->totalEmployeeNum = $totalEmployeeNum;
-		
+
+        // print_r($vm->employeelist);
+        // print_r("<br>");
+        // print_r("<br>");
+        // print_r("<br>");
+        // print_r($formatExplode);exit;
+        
 		$vm->settemplate('resources/salarydata/newlist.phtml');
 
 		return $vm;
@@ -289,26 +320,24 @@ class IndexController extends AbstractActionController
 
 		// 	}
 
-			$salaryData = $restbl->getSalaryDataList($q);
-			$vm->data = $salaryData;
-			$vm->salaryidx=$restbl->ReadByIdx($salaryid);
-			$idxExplode=explode(',',$getSalaryId['employee_idxs']);
-			$param['allload']='yes';
-			$param['work_status']='0';
-			$vm->employeelist = $restbl->getEmployeeList($param);
-			$employeelist = $restbl->getEmployeeList($param);
-			$employeeIdxList = array_column($employeelist, 'employee_idx');
-			$salaryDataList = [];
-			foreach ($employeeIdxList as $employee_idx) {
-                $salaryDataList[] = $restbl->getEmployeeSalary($employee_idx);
-			}
-			$vm->getEmployeeSalary = $salaryDataList;
-            
+        $salaryData = $restbl->getSalaryDataList($q);
+        $vm->data = $salaryData;
+        $vm->salaryidx=$restbl->ReadByIdx($salaryid);
+        $idxExplode=explode(',',$getSalaryId['employee_idxs']);
+        $param['allload']='yes';
+        $param['work_status']='0';
+        $vm->employeelist = $restbl->getEmployeeList($param);
+        $employeelist = $restbl->getEmployeeList($param);
+        $employeeIdxList = array_column($employeelist, 'employee_idx');
+        $salaryDataList = [];
+        foreach ($employeeIdxList as $employee_idx) {
+            $salaryDataList[] = $restbl->getEmployeeSalary($employee_idx);
+        }
+        $vm->getEmployeeSalary = $salaryDataList;
 
-
-			$vm->settemplate('resources/salarydata/list.phtml');
-			
-			return $vm;
+        $vm->settemplate('resources/salarydata/list.phtml');
+        
+        return $vm;
     }
 
 		public function salaryregisterAction() {
@@ -363,77 +392,98 @@ class IndexController extends AbstractActionController
 	
 
     public function salarydataeditAction(){
-			$vm=new ViewModel();
-			$p=$this->params()->fromPost();
-			$q=$this->params()->fromQuery();
-			$tbl=$this->getServiceLocator()->get('MasterTable');
-			$restbl=$this->getServiceLocator()->get('ResourcesTable');
-			$cmtbl=$this->getServiceLocator()->get('CommonTable');
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
+        $cmtbl=$this->getServiceLocator()->get('CommonTable');
 
+        $vm->yeardata=$restbl->getSalaryDataList($q);
+        if ($p['employee_idx'] != '') {
+            $p = array_map(function($value) {
+                return is_string($value) ? str_replace(',', '', $value) : $value;
+        		}, $p);
+            $res=$restbl->setSalaryDataInfo($p);
 
-			$vm->yeardata=$restbl->getSalaryDataList($q);
-			if ($p['employee_idx'] != '') {
-        // 숫자에서 콤마 제거하는 함수 정의
-				$p = array_map(function($value) {
-					return is_string($value) ? str_replace(',', '', $value) : $value;
-			}, $p);
-        // 배열 내 모든 값에서 콤마 제거
-				$res=$restbl->setSalaryDataInfo($p);
+            header('Content-Type: text/html; charset=utf-8');
+            if($res==true){
+                    echo "<script type='text/javascript'>alert('処理しました。');location.href='/resources/salarydata?dates=".$p['year']."&month=".$p['month']."';</script>";
+            }else {
+                    echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');history.go(-1);</script>";
 
-					header('Content-Type: text/html; charset=utf-8');
-					if($res==true){
-							echo "<script type='text/javascript'>alert('処理しました。');location.href='/resources/salarydata?dates=".$p['year']."&month=".$p['month']."';</script>";
-					}else {
-							echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');history.go(-1);</script>";
+            }
+            exit;
+        }
+        $vm->dates = $this->params()->fromQuery("dates");
+        $vm->month = $this->params()->fromQuery("month");
+        $vm->data=$restbl->getSalaryDataInfo($q);
+        $setdata['employee_idx']=$this->params()->fromQuery("employee_idx");
+        if($vm->data['employee_idx']!=''){
+            $setdata['employee_idx']=$vm->data['employee_idx'];
+        }
+        $setdata['employeeinfo'] = $restbl->getEmployeeInfoSimple($setdata['employee_idx']);
+        $vm->getEmployee=$restbl->getEmployeeInfo($q['employee_idx']);
 
-					}
-					exit;
-			}
-			$vm->dates = $this->params()->fromQuery("dates");
-			$vm->month = $this->params()->fromQuery("month");
-			$vm->data=$restbl->getSalaryDataInfo($q);
-			$setdata['employee_idx']=$this->params()->fromQuery("employee_idx");
-			if($vm->data['employee_idx']!=''){
-				$setdata['employee_idx']=$vm->data['employee_idx'];
-			}
-			$setdata['employeeinfo'] = $restbl->getEmployeeInfoSimple($setdata['employee_idx']);
-			$vm->getEmployee=$restbl->getEmployeeInfo($q['employee_idx']);
+        if($setdata['employeeinfo']['employee_idx']!=''){
+            $setdata['salaryinfo'] = $restbl->getEmployeeSalary($setdata['employeeinfo']['employee_idx']);
+        }
 
-			if($setdata['employeeinfo']['employee_idx']!=''){
-				$setdata['salaryinfo'] = $restbl->getEmployeeSalary($setdata['employeeinfo']['employee_idx']);
-			}
+        // $change1monthpast = date("Ym",strtotime("-1 months",strtotime($q['dates']."-".substr("0".$q['month'],-2,2))."-01"));
+        // $q['dates']=substr($change1monthpast,0,4);
+        // $q['month']=substr($change1monthpast,4,2);
 
-			// $change1monthpast = date("Ym",strtotime("-1 months",strtotime($q['dates']."-".substr("0".$q['month'],-2,2))."-01"));
-			// $q['dates']=substr($change1monthpast,0,4);
-			// $q['month']=substr($change1monthpast,4,2);
+        $setdata['transportinfo'] = $restbl->getTransportInfo($q);
+        $setdata['benefitinfo'] = $restbl->getBenefitInfo($q);
+        $setdata['taxinfo'] = $restbl->getTaxInfo($q);
+        $vm->healthData = $restbl->getRemunerationList($q);
+        $insuranceFirst= [
+            'level_1' => '01',
+            'level_2' => '0101',
+            'location' => '01'
+        ];
+        $insuranceSecond= [
+            'level_1' => '01',
+            'level_2' => '0102',
+            'location' => '01'
+        ];
+        $vm->insureData = $restbl->getInsurancerateInfo($insuranceFirst);
+        $vm->insureNursingData = $restbl->getInsurancerateInfo($insuranceSecond);
+        $vm->setdata = $setdata;
+        $vm->getIdx = $setdata['employee_idx'];
+        $vm->managername = $_SESSION['userInfo']['user_name'];
+        $param['allload']='yes';
+        $param['work_status']='0';
 
-			$setdata['transportinfo'] = $restbl->getTransportInfo($q);
-			$setdata['benefitinfo'] = $restbl->getBenefitInfo($q);
-			$setdata['taxinfo'] = $restbl->getTaxInfo($q);
-			$vm->healthData = $restbl->getRemunerationList($q);
-			$insuranceFirst= [
-				'level_1' => '01',
-				'level_2' => '0101',
-				'location' => '01'
-			];
-			$insuranceSecond= [
-				'level_1' => '01',
-				'level_2' => '0102',
-				'location' => '01'
-			];
-			$vm->insureData = $restbl->getInsurancerateInfo($insuranceFirst);
-			$vm->insureNursingData = $restbl->getInsurancerateInfo($insuranceSecond);
-			$vm->setdata = $setdata;
-			$vm->managername = $_SESSION['userInfo']['user_name'];
-			$param['allload']='yes';
-			$param['work_status']='0';
-			$vm->employeelist = $restbl->getEmployeeList($param);
-			$vm->consentdata = $restbl->getConsentinfo($q);
-			$vm->settemplate('resources/salarydata/edit.phtml');
-			return $vm;
+        print_r($params);exit;
+        
+        $vm->employeelist = $restbl->getEmployeeList($param);
+        $vm->consentdata = $restbl->getConsentinfo($q);
+        $vm->settemplate('resources/salarydata/edit.phtml');
+        return $vm;
     }
 
-
+		public function getPaydateAction()
+		{
+				// 1. 출력 버퍼 청소
+				ob_clean(); 
+		
+				// 2. JSON 응답 헤더 설정
+				header('Content-Type: application/json; charset=utf-8');
+		
+				// 3. POST 데이터 가져오기
+				$p = $this->params()->fromPost();
+				
+				// 4. 서비스 호출
+				$restbl = $this->getServiceLocator()->get('ResourcesTable');
+				$vm = new \stdClass(); // 빈 객체 생성하여 Warning 방지
+				$vm->healthData = $restbl->getRemunerationInfo($p);
+				
+				// 5. JSON 출력
+				echo json_encode($vm->healthData);
+				exit; // 스크립트 종료
+		}
+		
 	
 
 

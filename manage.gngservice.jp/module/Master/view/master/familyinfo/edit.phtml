@@ -62,8 +62,14 @@
                 <input type="text" name="spouse_income" class="form-control" style="width:210px;text-align:end" id="spouse_income" value="<?php echo number_format($familyInfoData['0']['spouse_income']);?>"/>円
             </dd>
 
-            <dt>第一子</dt>
+            <dt>扶養家族1</dt>
             <dd style="gap:10px">
+                <select name="first_relationships" id="" class="form-control" style="width:150px;">
+                    <option value="0" <?php echo $familyInfoData['0']['first_relationships'] === '0' ? 'selected' : ''; ?>>子</option>
+                    <option value="1" <?php echo $familyInfoData['0']['first_relationships'] === '1' ? 'selected' : ''; ?>>父</option>
+                    <option value="2" <?php echo $familyInfoData['0']['first_relationships'] === '2' ? 'selected' : ''; ?>>母</option>
+                    <option value="3" <?php echo $familyInfoData['0']['first_relationships'] === '3' ? 'selected' : ''; ?>>兄弟姉妹</option>
+                </select>
                 <select name="first_gender" id="" class="form-control" style="width:100px;">
                     <option value="0" <?php echo $familyInfoData['0']['first_gender'] === '0' ? 'selected' : ''; ?>>男</option>
                     <option value="1" <?php echo $familyInfoData['0']['first_gender'] === '1' ? 'selected' : ''; ?>>女</option>
@@ -73,53 +79,81 @@
                 value="<?php echo !empty($familyInfoData['0']['first_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['first_child'])) : ''; ?>"/>
             </dd>
 
-            <dt>第二子</dt>
+            <dt>扶養家族2</dt>
             <dd style="gap:10px">
-                <select name="second_gender" id="" class="form-control" style="width:100px;">
-                    <option value="0" <?php echo $familyInfoData['0']['second_gender'] === '0' ? 'selected' : ''; ?>>男</option>
-                    <option value="1" <?php echo $familyInfoData['0']['second_gender'] === '1' ? 'selected' : ''; ?>>女</option>
+                <select name="second_relationships" id="" class="form-control" style="width:150px;">
+                    <option value="0" <?php echo $familyInfoData['0']['second_relationships'] === '0' ? 'selected' : ''; ?>>子</option>
+                    <option value="1" <?php echo $familyInfoData['0']['second_relationships'] === '1' ? 'selected' : ''; ?>>父</option>
+                    <option value="2" <?php echo $familyInfoData['0']['second_relationships'] === '2' ? 'selected' : ''; ?>>母</option>
+                    <option value="3" <?php echo $familyInfoData['0']['second_relationships'] === '3' ? 'selected' : ''; ?>>兄弟姉妹</option>
                 </select>
+                <select name="first_gender" id="" class="form-control" style="width:100px;">
+                    <option value="0" <?php echo $familyInfoData['0']['first_gender'] === '0' ? 'selected' : ''; ?>>男</option>
+                    <option value="1" <?php echo $familyInfoData['0']['first_gender'] === '1' ? 'selected' : ''; ?>>女</option>
+                </select>    
                 <input type="text" name="second_name" class="form-control" style="width:210px;" placeholder="名前を入力してください。" value="<?php echo $familyInfoData['0']['second_name']?>">
                 <input type="text" name="second_child" class="form-control datepicker" style="width:210px" placeholder="生年月日を入力してください。"
                 value="<?php echo !empty($familyInfoData['0']['second_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['second_child'])) : ''; ?>"/>
             </dd>
 
-            <dt>第三子</dt>
+            <dt>扶養家族3</dt>
             <dd style="gap:10px">
-                <select name="third_gender" id="" class="form-control" style="width:100px;">
-                    <option value="0" <?php echo $familyInfoData['0']['third_gender'] === '0' ? 'selected' : ''; ?>>男</option>
-                    <option value="1" <?php echo $familyInfoData['0']['third_gender'] === '1' ? 'selected' : ''; ?>>女</option>
+                <select name="third_relationships" id="" class="form-control" style="width:150px;">
+                    <option value="0" <?php echo $familyInfoData['0']['third_relationships'] === '0' ? 'selected' : ''; ?>>子</option>
+                    <option value="1" <?php echo $familyInfoData['0']['third_relationships'] === '1' ? 'selected' : ''; ?>>父</option>
+                    <option value="2" <?php echo $familyInfoData['0']['third_relationships'] === '2' ? 'selected' : ''; ?>>母</option>
+                    <option value="3" <?php echo $familyInfoData['0']['third_relationships'] === '3' ? 'selected' : ''; ?>>兄弟姉妹</option>
                 </select>
+                <select name="first_gender" id="" class="form-control" style="width:100px;">
+                    <option value="0" <?php echo $familyInfoData['0']['first_gender'] === '0' ? 'selected' : ''; ?>>男</option>
+                    <option value="1" <?php echo $familyInfoData['0']['first_gender'] === '1' ? 'selected' : ''; ?>>女</option>
+                </select>    
                 <input type="text" name="third_name" class="form-control" style="width:210px;;" placeholder="名前を入力してください。" value="<?php echo $familyInfoData['0']['third_name']?>">
                 <input type="text" name="third_child" class="form-control datepicker" style="width:210px" placeholder="生年月日を入力してください。"
                 value="<?php echo !empty($familyInfoData['0']['third_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['third_child'])) : ''; ?>"/>
             </dd>
 
-            <dt>第四子</dt>
+            <dt>扶養家族4</dt>
             <dd style="gap:10px">
-                <select name="fourth_gender" id="" class="form-control" style="width:100px;">
-                    <option value="0" <?php echo $familyInfoData['0']['fourth_gender'] === '0' ? 'selected' : ''; ?>>男</option>
-                    <option value="1" <?php echo $familyInfoData['0']['fourth_gender'] === '1' ? 'selected' : ''; ?>>女</option>
+                <select name="fourth_relationships" id="" class="form-control" style="width:150px;">
+                    <option value="0" <?php echo $familyInfoData['0']['fourth_relationships'] === '0' ? 'selected' : ''; ?>>子</option>
+                    <option value="1" <?php echo $familyInfoData['0']['fourth_relationships'] === '1' ? 'selected' : ''; ?>>父</option>
+                    <option value="2" <?php echo $familyInfoData['0']['fourth_relationships'] === '2' ? 'selected' : ''; ?>>母</option>
+                    <option value="3" <?php echo $familyInfoData['0']['fourth_relationships'] === '3' ? 'selected' : ''; ?>>兄弟姉妹</option>
                 </select>
+                <select name="first_gender" id="" class="form-control" style="width:100px;">
+                    <option value="0" <?php echo $familyInfoData['0']['first_gender'] === '0' ? 'selected' : ''; ?>>男</option>
+                    <option value="1" <?php echo $familyInfoData['0']['first_gender'] === '1' ? 'selected' : ''; ?>>女</option>
+                </select>    
                 <input type="text" name="fourth_name" class="form-control" style="width:210px;;" placeholder="名前を入力してください。"  value="<?php echo $familyInfoData['0']['fourth_name']?>">
                 <input type="text" name="fourth_child" class="form-control datepicker" style="width:210px" placeholder="生年月日を入力してください。"
                 value="<?php echo !empty($familyInfoData['0']['fourth_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['fourth_child'])) : ''; ?>"/>
             </dd>
 
             <?php
-                $kanji = ['第五子', '第六子', '第七子', '第八子', '第九子', '第十子', '第十一子', '第十二子', '第十三子', '第十四子', '第十五子', '第十六子', '第十七子', '第十八子', '第十九子', '第二十子'];
+                $kanji ='扶養家族';
                 $childKey = ['fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth'];
+                $f = 5;
 
                 for ($i = 0; $i < 16; $i++) {
+                    $relationshipsValue = !empty($familyInfoData[0][$childKey[$i] . '_relationships']) ? $familyInfoData[0][$childKey[$i] . '_relationships'] : '';
                     $nameValue = !empty($familyInfoData[0][$childKey[$i] . '_name']) ? $familyInfoData[0][$childKey[$i] . '_name'] : '';
                     $childValue = !empty($familyInfoData[0][$childKey[$i] . '_child']) ? date('Y年m月d日', strtotime($familyInfoData[0][$childKey[$i] . '_child'])) : '';
                     $genderValue = isset($familyInfoData[0][$childKey[$i] . '_gender']) ? $familyInfoData[0][$childKey[$i] . '_gender'] : '';
 
                     $displayStyle = ($nameValue && $childValue && $genderValue !== '') ? 'flex' : 'none';
                     ?>
-                    <dt style="display: <?php echo $displayStyle; ?>; text-align: right;"><?php echo $kanji[$i]; ?></dt>
-                    
+                    <dt style="display: <?php echo $displayStyle; ?>; text-align: right;">
+                        <?php echo $kanji . $f++; ?>
+                    </dt>
                     <dd style="gap: 10px; display: <?php echo $displayStyle; ?>; align-items: center; flex-wrap: nowrap;">
+                        <select name="<?php echo $childKey[$i]; ?>_relationships" class="form-control" style="width:150px;">
+                            <option value="0" <?php echo $relationshipsValue === '0' ? 'selected' : ''; ?>>子</option>
+                            <option value="1" <?php echo $relationshipsValue === '1' ? 'selected' : ''; ?>>父</option>
+                            <option value="2" <?php echo $relationshipsValue === '2' ? 'selected' : ''; ?>>母</option>
+                            <option value="3" <?php echo $relationshipsValue === '3' ? 'selected' : ''; ?>>兄弟姉妹</option>
+                        </select>
+
                         <select name="<?php echo $childKey[$i]; ?>_gender" class="form-control" style="width:100px;">
                             <option value="0" <?php echo $genderValue === '0' ? 'selected' : ''; ?>>男</option>
                             <option value="1" <?php echo $genderValue === '1' ? 'selected' : ''; ?>>女</option>

@@ -113,7 +113,7 @@ function tocalctime($time){
     <input type='hidden' name='month' value='<?php if($this->data['month']!=''){ echo $this->data['month']; }else{ echo $this->month; }?>'/>
     <input type='hidden' id='salary_health_insurance_percent' value='<?php echo isset($this->insureData['rate']) ? $this->insureData['rate'] : ''; ?>'/>
     <input type='hidden' id='salary_birth' value='<?php echo isset($getEmployee['data2']['birthday']) ? $getEmployee['data2']['birthday'] : ''; ?>'/>
-    
+    <input type='hidden' id='getidx' value='<?php echo $getIdx ?>'/>
 	<div class="list" style="margin: 40px 0;">
 
 		<dl class="emegra">
@@ -616,7 +616,7 @@ function tocalctime($time){
                                   if($this->data['salary_welfare_pension']!=''){
                                       echo $this->healthData['memberinfo'][0]['pension_amount'];
                                   }else{
-                                      echo "0";
+                                      echo null;
                                   }
                               ?>'/><br/>
                              
@@ -966,7 +966,7 @@ function tocalctime($time){
     function calc_welfare_pension(){
         let welfare = document.getElementById("salary_welfare_pension").value;
         let salaryAmount = removeCommasAndParse(form.total_salary_amount.value);
-        if (welfare === "0" || welfare === "") {
+        if (welfare === "0") {
             if (salaryAmount < 93000) {
                 welfare = ((88000 * (18.3 * 0.01)) / 2).toFixed(0);
             } else if (salaryAmount > 635000) {
@@ -976,9 +976,9 @@ function tocalctime($time){
             }
         // 복지 연금 값 설정
         document.getElementById('salary_welfare_pension').value = formatNumberWithCommas(welfare);
-    } else {
-        welfare = removeCommasAndParse(welfare); // 최종 값 재설정
-    }
+        } else {
+            welfare = removeCommasAndParse(welfare); // 최종 값 재설정
+        }
 
     }
 
@@ -1100,21 +1100,21 @@ function tocalctime($time){
 
     function deduction_calc_total() {
         const salary_tax_income = removeCommasAndParse(document.getElementById("salary_tax_income").value);
-        document.getElementById("salary_tax_income").value = formatNumberWithCommas(salary_tax_income);
+            document.getElementById("salary_tax_income").value = formatNumberWithCommas(salary_tax_income);
         const salary_tax_amount = removeCommasAndParse(document.getElementById("salary_tax_amount").value);
-        document.getElementById("salary_tax_amount").value = formatNumberWithCommas(salary_tax_amount);
+            document.getElementById("salary_tax_amount").value = formatNumberWithCommas(salary_tax_amount);
         
-    var amount = 
-        removeCommasAndParse(document.getElementById("salary_total_social_insurance").value) +
-        removeCommasAndParse(document.getElementById("salary_tax_income").value) +
-        removeCommasAndParse(document.getElementById("salary_tax_amount").value) +
-        removeCommasAndParse(document.getElementById("salary_total_deduction_other").value);
+        var amount = 
+            removeCommasAndParse(document.getElementById("salary_total_social_insurance").value) +
+            removeCommasAndParse(document.getElementById("salary_tax_income").value) +
+            removeCommasAndParse(document.getElementById("salary_tax_amount").value) +
+            removeCommasAndParse(document.getElementById("salary_total_deduction_other").value);
 
-    amount = isNaN(amount) ? "ERROR" : amount;
-    document.getElementById("total_salary_deduction_amount").value = formatNumberWithCommas(amount);
+        amount = isNaN(amount) ? "ERROR" : amount;
+        document.getElementById("total_salary_deduction_amount").value = formatNumberWithCommas(amount);
 
-    update_paid_deduction_amount();
-}
+        update_paid_deduction_amount();
+    }
 
 function update_paid_deduction_amount() {
     const totalAmount = removeCommasAndParse(document.getElementById("total_salary_amount").value);
@@ -1328,7 +1328,6 @@ document.getElementById("salary_total_deduction_other").onchange = function(even
     calc_benefit_salary();
     calc_welfare_pension();
     calc_employment_insurance();
-    // calc_health_insurance_normal();
     calc_social_insurance();
     calc_certificate_income();
     calc_expense_amount();
@@ -1390,9 +1389,9 @@ $(function () {
 </script>
 
 <script>
-      function validateForm() {
+    function validateForm() {
         var payDate = document.getElementById('pay_date').value;
-    
+
         if (payDate === "") {
             alert("固定給変動を入力してください。");
             return false; 
@@ -1414,16 +1413,12 @@ $(function () {
 
 <script>
     window.onload = function() {
-        // 'salary_status' select box에서 선택된 값을 가져옴
         var salaryStatus = document.getElementById("salary_status").value;
 
-        // 'employee_idx' 값 가져오기 (필요 시)
         var employeeIdxValue = "<?php echo $this->setdata['employee_idx']; ?>";
 
-        // 'entryBtn' 버튼 요소 가져오기
         var entryButton = document.getElementById("entryBtn");
 
-        // 'salary_status' 값이 1 (즉, '完了') 이면 전체 input, select, button 요소 비활성화
         if (salaryStatus == "1") {
             disableAllInputsSelectsAndButton();
         }
@@ -1442,26 +1437,23 @@ $(function () {
             var inputs = document.querySelectorAll("input, select");
             inputs.forEach(function(element) {
                 element.disabled = true;
-                element.style.background = "#E2E2E2"; // 비활성화 색상 변경
+                element.style.background = "#E2E2E2";
             });
             
-            // 버튼 비활성화
             if (entryButton) {
                 entryButton.disabled = true;
-                entryButton.classList.add('disabled'); // 비활성화된 스타일 추가 (Bootstrap)
+                entryButton.classList.add('disabled');
                 entryButton.style.cursor = 'not-allowed';
             }
         }
 
-        // 모든 input, select 및 버튼 활성화하는 함수 (필요한 경우)
         function enableAllInputsSelectsAndButton() {
             var inputs = document.querySelectorAll("input, select");
             inputs.forEach(function(element) {
                 element.disabled = false;
-                element.style.background = ""; // 기본 색상으로 복원
+                element.style.background = "";
             });
             
-            // 버튼 활성화
             if (entryButton) {
                 entryButton.disabled = false;
                 entryButton.classList.remove('disabled');
@@ -1471,3 +1463,67 @@ $(function () {
     };
 </script>
 
+
+<script>
+$(document).ready(function() {
+    $("#pay_date").on('change', function() {
+        let payElement = $(this).val();
+        let getIdx = document.getElementById('getidx').value;
+
+        // FormData 객체 생성
+        const postForm = new FormData();
+        postForm.append("paydate", payElement);
+        postForm.append("getidx", getIdx);
+
+        // 비동기 요청
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "getPaydate", true);
+        xhr.send(postForm);
+
+        xhr.onload = () => {
+            if (xhr.status === 200) {
+                try {
+                    // JSON 데이터 파싱
+                    const response = JSON.parse(xhr.responseText);
+                    const memberInfo = response.memberinfo[0];
+
+                    // health_amount와 pension_amount 추출
+                    const healthAmount = memberInfo.health_amount;
+                    const pensionAmount = memberInfo.pension_amount;
+
+                    // 값 출력 (필드에 넣기 전에 숫자 포맷팅)
+                    document.getElementById("remunerationHealth").value = formatNumberWithCommas(healthAmount);
+                    document.getElementById("remunerationPension").value = formatNumberWithCommas(pensionAmount);
+                    document.getElementById("salary_health_insurance_normal").value = formatNumberWithCommas(healthAmount);
+                    document.getElementById("salary_welfare_pension").value = formatNumberWithCommas(pensionAmount);
+
+                    const inputBox = document.getElementById("salary_welfare_pension");
+                    inputBox.focus(); // 입력박스로 포커스 이동
+                    const enterKeyEvent = new KeyboardEvent('keydown', {
+                        bubbles: true,
+                        cancelable: true,
+                        key: 'Enter',
+                        code: 'Enter',
+                        keyCode: 13
+                    });
+                    inputBox.dispatchEvent(enterKeyEvent);
+                } catch (error) {
+                    console.error("JSON 파싱 오류:", error);
+                    console.error("서버 응답:", xhr.responseText);
+                }
+            }
+        };
+    });
+});
+
+// 숫자 포맷팅 함수 (콤마 추가)
+function formatNumberWithCommas(number) {
+    return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+// 콤마 제거 후 숫자로 변환
+function removeCommasAndParse(value) {
+    return parseInt(value.replace(/,/g, ''), 10);
+}
+
+</script>

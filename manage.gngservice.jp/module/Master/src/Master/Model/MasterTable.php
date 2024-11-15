@@ -858,13 +858,11 @@ class MasterTable {
     }
 
 
-    // INSERT 메서드
     public function insertFamilyInfo($salaryValue) {
         $qry = $this->sql->insert("employee_info_familyinfo")->values($salaryValue);
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
 
-    // UPDATE 메서드
     public function updateFamilyInfo($salaryValue) {
         $qry = $this->sql->update("employee_info_familyinfo")
                         ->set($salaryValue)

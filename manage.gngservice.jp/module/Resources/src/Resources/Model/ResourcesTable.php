@@ -841,17 +841,17 @@ class ResourcesTable {
         ));
         $qry->order("employee_info_1.depart_code asc")->order("employee_info_1.position_code asc")->order("employee_info_1.hire_date asc")->order("employee_name_kanji_1 asc")->order("employee_name_kanji_2 asc")->order("employee_info_1.employee_no asc");
 
-        if($params['work_status']!='4'){
-            $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='') and work_status!=4");
-        }else{
-            $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='')");
-        }
-
-        // if ($params['work_status'] != '4') {
-        //     $qry->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != '')) AND employee_info_1.work_status != 4");
-        // } else {
-        //     $qry->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != ''))");
+        // if($params['work_status']!='4'){
+        //     $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='') and work_status!=4");
+        // }else{
+        //     $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='')");
         // }
+
+        if ($params['work_status'] != '4') {
+            $qry->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != '')) AND employee_info_1.work_status != 4");
+        } else {
+            $qry->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != ''))");
+        }
 
         $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender"),"INNER");
 
@@ -871,15 +871,15 @@ class ResourcesTable {
 
         $qry->join("employee_info_app",new Expression("employee_info_1.employee_idx=employee_info_app.employee_idx"),array("holidays"=>"holidays","holidays_used"=>"holidays_used","holidays_prevyear"=>"holidays_prevyear","holidays_prevyear_used"=>"holidays_prevyear_used","holidays_summer"=>"holidays_summer","holidays_summer_used"=>"holidays_summer_used"),"LEFT");
 
-        // $qry->join("employee_salarydata_detail", new Expression("employee_info_1.employee_idx = employee_salarydata_detail.employee_idx"), array(
-        //     "total_salary_amount" => "total_salary_amount",
-        //     "total_salary_deduction_amount" => "total_salary_deduction_amount",
-        //     "salary_expense_amount" => "salary_expense_amount",
-        //     "salary_total_social_insurance" => "salary_total_social_insurance",
-        //     "salary_tax_income" => "salary_tax_income",
-        //     "salary_paid_deduction_amount" => "salary_paid_deduction_amount",
-        //     // "salary_expense_amount" => "salary_expense_amount",
-        // ), "LEFT");
+        $qry->join("employee_salarydata_detail", new Expression("employee_info_1.employee_idx = employee_salarydata_detail.employee_idx"), array(
+            "total_salary_amount" => "total_salary_amount",
+            "total_salary_deduction_amount" => "total_salary_deduction_amount",
+            "salary_expense_amount" => "salary_expense_amount",
+            "salary_total_social_insurance" => "salary_total_social_insurance",
+            "salary_tax_income" => "salary_tax_income",
+            "salary_paid_deduction_amount" => "salary_paid_deduction_amount",
+            // "salary_expense_amount" => "salary_expense_amount",
+        ), "LEFT");
 
         $qry->group("employee_info_1.employee_idx");
 
@@ -2308,8 +2308,8 @@ public function insertSalaryInfo($salaryValue) {
 // UPDATE 메서드
 public function updateSalaryInfo($salaryValue) {
     $qry = $this->sql->update("employee_salarypayment_list")
-                     ->set($salaryValue)
-                     ->where(['total_idx' => $salaryValue['total_idx']]);
+                    ->set($salaryValue)
+                    ->where(['total_idx' => $salaryValue['total_idx']]);
     return $this->sql->prepareStatementForSqlObject($qry)->execute();
 }
 
@@ -2334,6 +2334,32 @@ public function updateSalaryInfo($salaryValue) {
 
   }
 
+  public function getRemunerationInfo($p) {
+    $paydate = isset($p['paydate']) ? $p['paydate'] : null;
+    $employee_idx = isset($p['getidx']) ? $p['getidx'] : null;
+    if (!$paydate || !$employee_idx) {
+        return ['error' => 'Invalid input data'];
+    }
+    
+    $qry = $this->sql->select("master_remuneration_detail")
+        ->where([
+            "master_remuneration_detail.employee_idx" => $employee_idx,
+            // paydate가 apply_startdate와 apply_enddate 사이에 있는지 확인
+            new \Zend\Db\Sql\Predicate\Expression(
+                "'$paydate' BETWEEN apply_startdate AND apply_enddate"
+            )
+        ]);
+
+    $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+    $resultArray = [];
+    foreach ($res as $row) {
+        $resultArray[] = $row;
+    }
+
+    $ret['memberinfo'] = $resultArray;
+    return $ret;
+}
+
   public function getInsurancerateInfo($q){
     $qry=$this->sql->select("master_insurance_rate")
         ->where(array(
@@ -2344,34 +2370,28 @@ public function updateSalaryInfo($salaryValue) {
         ));
     $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
     return $chk;
-  }
-
-  public function getConsentinfo($q) {
-    // 날짜 문자열 생성 (예: '2024-11-01')
+    }
+    public function getConsentinfo($q) {
     $targetDate = $q['dates'] . '-' . str_pad($q['month'], 2, '0', STR_PAD_LEFT) . '-01';
 
-    // 쿼리 작성 (조건 없이 모든 결과 가져오기)
     $qry = $this->sql->select("consent_info")
         ->where(array(
             "consent_id" => $q['employee_idx'],
             "consent_type" => 3,
         ));
 
-    // 쿼리 실행 및 여러 결과 반환
     $results = $this->sql->prepareStatementForSqlObject($qry)->execute();
 
-    // 결과를 배열로 변환
     $data = [];
     foreach ($results as $row) {
         $data[] = $row;
     }
 
-    // PHP에서 추가 필터링
     $filteredData = array_filter($data, function($item) use ($targetDate) {
         return strpos($item['inside_column2'], $targetDate) !== false;
     });
 
-    return array_values($filteredData); // 필터링된 결과 반환
+    return array_values($filteredData);
 }
 
 
