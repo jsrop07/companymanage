@@ -1,3 +1,4 @@
+<?php $today = date("Y-m-d H:i:s"); ?>
 <link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
 <script src="/js/datetimepicker.js"></script>
 <nav aria-label="breadcrumb">
@@ -131,7 +132,7 @@ function tocalctime($time){
             <dt>社員名</dt>
             <dd>
                 <select name='employee_idx' class='form-control' style='width:auto;min-width:auto;' onchange='location.href="/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>&employee_idx="+this.value+"";'>
-                    <option> -- 選択 -- </option>
+                    <option hidden> -- 選択 -- </option>
                     <?php
                     foreach($this->employeelist as $e):
                         ?>
@@ -438,12 +439,12 @@ function tocalctime($time){
                                 if ($this->data['salary_expense_amount'] != '') {
                                     echo ($this->data['salary_expense_amount']);
                                 } else {
-                                    echo $total_price;
-                                    echo "' title='";
-                                    foreach ($cats as $r) {
-                                        echo "「" . $r['usedate'] . " " . $r['type'] . "」" . $r['price'] . "\n";
-                                    }
-                                    echo "";
+                                    // echo $total_price;
+                                    // echo "' title='";
+                                    // foreach ($cats as $r) {
+                                    //     echo "「" . $r['usedate'] . " " . $r['type'] . "」" . $r['price'] . "\n";
+                                    // }
+                                    // echo "";
                                 }
                             ?>'
                             data-bs-toggle="popover"
@@ -489,17 +490,17 @@ function tocalctime($time){
                                 その他１
                                 <br/>
                                 金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_1' id='salary_other_benefit_amount_1' value='<?php
-                                    if($this->data['salary_other_benefit_amount_1']!=''){
-                                        echo ($this->data['salary_other_benefit_amount_1']);
-                                    }else{
+                                    // 값이 빈 문자열('')이거나 0인 경우
+                                   
                                         echo $total_price;
                                         echo "' title='";
-                                        foreach($cats as $r){
+                                        foreach ($cats as $r) {
                                             echo "「".$r['usedate']." ".$r['type']."」".$r['price']."\n";
                                         }
-                                        echo "0";
-                                    }
-                                ?>'/><br/>
+                                        // echo "0";
+                                    
+                                ?>'/>
+                                <br/>
                                 内訳<input type='text' class='form-control cardboxsize3' style='text-align:left;' name='salary_other_benefit_comment_1' value='<?php
                                     if($this->data['salary_other_benefit_comment_1']!=''){
                                         echo $this->data['salary_other_benefit_comment_1'];
@@ -576,77 +577,78 @@ function tocalctime($time){
                 <div style='border:1px solid #aaaaaa;border-radius:5px;padding:10px;display:flex;position:relative;padding-bottom:0;'>
                     <dl>
                         <div style='display:flex;gap:30px;'>
-                          <dt>固定給変動</dt>
-                          <dd><input type='text' class='form-control datepicker' name='pay_date' id='pay_date' style="width:110px" value='<?php echo $this->data['pay_date']?>' /></dd>
+                            <dt>固定給変動</dt>
+                            <dd><input type='text' class='form-control datepicker' name='pay_date' id='pay_date' style="width:110px" value='<?php echo $this->data['pay_date']?>' /></dd>
+                            <dd id="paydate_info" style="color:red" hidden>固定給変動を選択してください。</dd>
                         </div>
                         <div style='display:flex;'>
-                          <div style="display:inline;">
+                            <div style="display:inline;">
                             <dd>
-                              <p class='cardbox cardred' style="background:#eeeeff">
-                              額標準報酬月
+                                <p class='cardbox cardred' style="background:#eeeeff">
+                                額標準報酬月
                                 <br/>
                                 <input type='text' class='form-control cardboxsize2' name='remunerationHealth' id='remunerationHealth' value="<?php echo isset($this->healthData['memberinfo'][0]['health_amount']) ? $this->healthData['memberinfo'][0]['health_amount'] : ''; ?>" readonly>（健保）
                                 <br>
                                 <input type='text' class='form-control cardboxsize2' name='remunerationPension' id='remunerationPension' value="<?php echo isset($this->healthData['memberinfo'][0]['pension_amount']) ? $this->healthData['memberinfo'][0]['pension_amount'] : ''; ?>" readonly>（厚年）
-                              </p>
+                                </p>
                             </dd>
-                          </div>
+                            </div>
                         </div>
                         <dt>社会保険料</dt>
                         <dd style='align-items: center;display:flex;position:relative;'>
                         <p class='cardbox cardred' style='position:absolute;top:0;'>
-                          合計
-                          <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_social_insurance' id='salary_total_social_insurance' value=''/>
-                          </p>
-                          <p style='width:112px;'>
-                          </p>
-                          ＝
-                          <p class='cardbox cardboxcasesizemiddle'>
+                            合計
+                            <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_social_insurance' id='salary_total_social_insurance' value=''/>
+                            </p>
+                            <p style='width:112px;'>
+                            </p>
+                            ＝
+                            <p class='cardbox cardboxcasesizemiddle'>
                             健康保険
-                              <br/>
-                              <input type='text' class='form-control cardboxsize2' id='salary_health_insurance_nursing'  value="0">（介護）
-                              <br>
-                              <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_normal' id='salary_health_insurance_normal' value="<?php echo isset($this->healthData['memberinfo'][0]['health_amount']) ? $this->healthData['memberinfo'][0]['health_amount'] : '';?>"/>（一般）
-                          </p>
-                          ＋
-                          <p class='cardbox cardboxcasesizesmall'>
+                                <br/>
+                                <input type='text' class='form-control cardboxsize2' id='salary_health_insurance_nursing'  value="0">（介護）
+                                <br>
+                                <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_normal' id='salary_health_insurance_normal' value="<?php echo isset($this->healthData['memberinfo'][0]['health_amount']) ? $this->healthData['memberinfo'][0]['health_amount'] : '';?>"/>（一般）
+                            </p>
+                            ＋
+                            <p class='cardbox cardboxcasesizesmall'>
                             厚生年金
-                              <br/>
-                              金額<input type='text' class='form-control cardboxsize2' name='salary_welfare_pension' id='salary_welfare_pension' value='<?php
-                                  if($this->data['salary_welfare_pension']!=''){
-                                      echo $this->healthData['memberinfo'][0]['pension_amount'];
-                                  }else{
-                                      echo null;
-                                  }
-                              ?>'/><br/>
-                             
-                          </p>
-                          ＋
-                          <p class='cardbox cardboxcasesizesmall'>
+                                <br/>
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_welfare_pension' id='salary_welfare_pension' value='<?php
+                                    if($this->data['salary_welfare_pension']!=''){
+                                        echo $this->healthData['memberinfo'][0]['pension_amount'];
+                                    }else{
+                                        echo null;
+                                    }
+                                ?>'/><br/>
+                                
+                            </p>
+                            ＋
+                            <p class='cardbox cardboxcasesizesmall'>
                             雇用保険
-                              <br/>
-                              金額<input type='text' class='form-control cardboxsize2' name='salary_employment_insurance' id='salary_employment_insurance' value='<?php
-                                  if($this->data['salary_employment_insurance']!=''){
-                                      echo $this->data['salary_employment_insurance'];
-                                  }else{
-                                      echo "0";
-                                  }
-                              ?>'/>
-                          </p>
-                          <!-- <p class='cardbox cardboxcasesizesmall' style="margin-left:50px;">
-                          雇用保険（合計）
-                              <br/>
-                              金額<input type='text' class='form-control cardboxsize2' name='salary_employment_insurance_amount' id='salary_employment_insurance_amount' value='<?php
-                                  if($this->data['salary_employment_insurance_amount']!=''){
-                                      echo $this->data['salary_employment_insurance_amount'];
-                                  }else{
-                                      echo "0";
-                                  }
-                              ?>' readonly/>
-                          </p> -->
+                                <br/>
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_employment_insurance' id='salary_employment_insurance' value='<?php
+                                    if($this->data['salary_employment_insurance']!=''){
+                                        echo $this->data['salary_employment_insurance'];
+                                    }else{
+                                        echo "0";
+                                    }
+                                ?>'/>
+                            </p>
+                            <!-- <p class='cardbox cardboxcasesizesmall' style="margin-left:50px;">
+                            雇用保険（合計）
+                                <br/>
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_employment_insurance_amount' id='salary_employment_insurance_amount' value='<?php
+                                    if($this->data['salary_employment_insurance_amount']!=''){
+                                        echo $this->data['salary_employment_insurance_amount'];
+                                    }else{
+                                        echo "0";
+                                    }
+                                ?>' readonly/>
+                            </p> -->
                         </dd>
                         <div style="display:flex; gap:20px">
-                          <div>
+                            <div>
                             <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred ' style=''>
                             課税対象額<br/>
@@ -669,25 +671,14 @@ function tocalctime($time){
                             <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred' style=''>
                             扶養親族等の数<br/>
-                                <input type='text' style='width:100px;text-align: right;' class='form-control'  id='salary_family_count' value='<?php
-                                    if($this->data['salary_family_count']!=''){
-                                        echo $this->data['salary_family_count'];
-                                    }else{
-                                        echo $total_price;
-                                        echo "' title='";
-                                        foreach($cats as $r){
-                                            echo "「".$r['usedate']." ".$r['type']."」".$r['price']."\n";
-                                        }
-                                        echo "";
-                                    }
-                                ?>'/>
+                                <input type='text' style='width:100px;text-align: right;' class='form-control'  id='salary_family_count' value='<?php echo $familyCount ?>'/>
                             </p>
                             </dd>
-                          </div>
+                            </div>
                         </div>
                         <dd style='align-items: center;display:flex;position:relative;'>
                         <p class='cardbox cardred' style=''>
-                          所得税<br/>
+                            所得税<br/>
                                 <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_tax_income' id='salary_tax_income' value='<?php
                                     if($this->data['salary_tax_income']!=''){
                                         echo $this->data['salary_tax_income'];
@@ -702,21 +693,21 @@ function tocalctime($time){
                                 ?>'/>
                             </p></dd>
                         <dd style='align-items: center;display:flex;position:relative;'>
-                          <p class='cardbox cardred' style=''>
-                          住民税<br/>
+                            <p class='cardbox cardred' style=''>
+                            住民税<br/>
                             <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_tax_amount' id='salary_tax_amount' value='<?php
-                              if($this->data['salary_tax_amount']!=''){
+                                if($this->data['salary_tax_amount']!=''){
                                 echo $this->data['salary_tax_amount'];
-                              }else{
+                                }else{
                                 $taxdb = $this->setdata['taxinfo']['month_'.intval($this->month)];
                                 if($taxdb>0){
                                     echo $taxdb;
                                 }else{
                                     echo "0";
                                 }
-                              }
+                                }
                             ?>'/>
-                          </p>
+                            </p>
                         </dd>
 
                         <dt>その他の控除額</dt>
@@ -804,6 +795,7 @@ function tocalctime($time){
                 <select class='form-control' name="salary_status" id="salary_status" style="width:150px;">
                     <option value="0"<?php echo $this->data['salary_status'] ? 'selected' : ''; ?>>作成中</option>
                     <option value="1"<?php echo $this->data['salary_status'] ? 'selected' : ''; ?>>完了</option> 
+                    <option value="2"<?php echo $this->data['salary_status'] ? 'selected' : ''; ?>>承認</option> 
                 </select>
             </dd>
             <dt>備考</dt>
@@ -824,7 +816,7 @@ function tocalctime($time){
             </dd>
             <dt>更新日</dt>
             <dd>
-                <input type='text' class='form-control' readonly='readonly'  style='width:150px;'/>
+                <input type='text' class='form-control' readonly='readonly' name='update'  style='width:150px;' value='<?php echo $today ?>'/>
             </dd>
         </dl>
     </div>
@@ -1363,8 +1355,27 @@ document.getElementById("salary_total_deduction_other").onchange = function(even
         const popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
             return new bootstrap.Popover(popoverTriggerEl);
         });
-        
-    });
+
+        const payDateInput = document.getElementById("pay_date");
+    
+    // pay_date 값이 비어 있는지 확인
+    if (!payDateInput.value) {
+        // 각 입력 필드 초기화
+        document.getElementById("remunerationHealth").value = 0;
+        document.getElementById("remunerationPension").value = 0;
+        document.getElementById("salary_total_social_insurance").value = 0;
+        document.getElementById("salary_health_insurance_nursing").value = 0;
+        document.getElementById("salary_health_insurance_normal").value = 0;
+        document.getElementById("salary_welfare_pension").value = 0;
+    }
+    })
+    var payDate = document.getElementById('pay_date').value;
+    if (payDate == '') {
+        var paydateInfo = document.getElementById("paydate_info");
+        paydateInfo.hidden = false; // hidden 속성 제거
+    }
+
+
 </script>
 
 <script>
@@ -1412,55 +1423,107 @@ $(function () {
 </script>
 
 <script>
-    window.onload = function() {
-        var salaryStatus = document.getElementById("salary_status").value;
+window.onload = function () {
+    var salaryStatus = document.getElementById("salary_status").value;
 
-        var employeeIdxValue = "<?php echo $this->setdata['employee_idx']; ?>";
+    var entryButton = document.getElementById("entryBtn");
+    var employeeIdxValue = "<?php echo $this->setdata['employee_idx']; ?>";
 
-        var entryButton = document.getElementById("entryBtn");
+    // 초기 상태 설정
+    if (salaryStatus === "1") {
+        styleInputsAndButtonsAsDisabled();
+    }
+    else if(salaryStatus === "2"){
+        allDisabled()
+    }
 
-        if (salaryStatus == "1") {
-            disableAllInputsSelectsAndButton();
+    // 특정 select 요소의 클릭을 비활성화처럼 보이게 처리
+    if (employeeIdxValue) {
+        var selectElement = document.querySelector("select[name='employee_idx']");
+
+        if (selectElement) {
+            selectElement.addEventListener("mousedown", disableEvent);
+
+            // 스타일 적용 (비활성화된 것처럼 보이게)
+            selectElement.style.background = "#E2E2E2";
+            selectElement.style.cursor = "not-allowed";
         }
+    }
 
-        // 'salary_status' 값 변경 시 이벤트 리스너 추가
-        // document.getElementById("salary_status").addEventListener("change", function() {
-        //     if (this.value == "1") {
-        //         disableAllInputsSelectsAndButton();
-        //     } else {
-        //         enableAllInputsSelectsAndButton();
-        //     }
-        // });
-
-        // 모든 input, select 및 버튼 비활성화하는 함수
-        function disableAllInputsSelectsAndButton() {
-            var inputs = document.querySelectorAll("input, select");
-            inputs.forEach(function(element) {
-                element.disabled = true;
-                element.style.background = "#E2E2E2";
-            });
-            
-            if (entryButton) {
-                entryButton.disabled = true;
-                entryButton.classList.add('disabled');
-                entryButton.style.cursor = 'not-allowed';
+    // 모든 input, select, 버튼을 스타일로 비활성화처럼 보이게 처리
+    function styleInputsAndButtonsAsDisabled() {
+        var inputs = document.querySelectorAll("input, select");
+        inputs.forEach(function (element) {
+            // 특정 요소는 제외
+            if (element.id === "salary_status" || element.name === "employee_idx") {
+                return;
             }
-        }
 
-        function enableAllInputsSelectsAndButton() {
-            var inputs = document.querySelectorAll("input, select");
-            inputs.forEach(function(element) {
-                element.disabled = false;
-                element.style.background = "";
-            });
-            
-            if (entryButton) {
-                entryButton.disabled = false;
-                entryButton.classList.remove('disabled');
-                entryButton.style.cursor = '';
-            }
+            // 스타일로 비활성화된 것처럼 처리
+            element.style.pointerEvents = "none"; // 클릭 방지
+            element.style.background = "#E2E2E2";
+            element.style.color = "#A0A0A0"; // 텍스트 색상 연하게
+        });
+
+        if (entryButton) {
+            entryButton.style.pointerEvents = "none";
+            entryButton.classList.add("disabled");
+            entryButton.style.cursor = "not-allowed";
         }
-    };
+    }
+
+    // 모든 input, select, 버튼의 스타일을 활성화
+    function styleInputsAndButtonsAsEnabled() {
+        var inputs = document.querySelectorAll("input, select");
+        inputs.forEach(function (element) {
+            element.style.pointerEvents = "";
+            element.style.background = "";
+            element.style.color = ""; // 기본 텍스트 색상 복원
+        });
+
+        if (entryButton) {
+            entryButton.style.pointerEvents = "";
+            entryButton.classList.remove("disabled");
+            entryButton.style.cursor = "";
+        }
+    }
+
+    // salary_status 값 변경 시 처리
+    document.getElementById("salary_status").addEventListener("change", function () {
+        var selectedValue = this.value;
+        if (selectedValue === "0") {
+            styleInputsAndButtonsAsEnabled();
+        } else if (selectedValue === "1") {
+            var inputs = document.querySelectorAll("input, select");
+            inputs.forEach(function (element) {
+            element.style.pointerEvents = "";
+            element.style.background = "";
+            element.style.color = ""; // 기본 텍스트 색상 복원
+        });
+        }
+    });
+    
+    function allDisabled() {
+        var inputs = document.querySelectorAll("input, select");
+        inputs.forEach(function (element) {
+            element.style.pointerEvents = "none"; // 클릭 방지
+            element.style.background = "#E2E2E2";
+            element.style.color = "#A0A0A0"; // 텍스트 색상 연하게
+        });
+
+        if (entryButton) {
+            entryButton.style.pointerEvents = "none";
+            entryButton.classList.add("disabled");
+            entryButton.style.cursor = "not-allowed";
+        }
+    }
+
+    // 특정 select 요소 클릭 방지
+    function disableEvent(event) {
+        event.preventDefault(); // 기본 동작 차단
+    }
+};
+
 </script>
 
 
@@ -1496,9 +1559,8 @@ $(document).ready(function() {
                     document.getElementById("remunerationPension").value = formatNumberWithCommas(pensionAmount);
                     document.getElementById("salary_health_insurance_normal").value = formatNumberWithCommas(healthAmount);
                     document.getElementById("salary_welfare_pension").value = formatNumberWithCommas(pensionAmount);
-
                     const inputBox = document.getElementById("salary_welfare_pension");
-                    inputBox.focus(); // 입력박스로 포커스 이동
+                    // inputBox.focus(); // 입력박스로 포커스 이동
                     const enterKeyEvent = new KeyboardEvent('keydown', {
                         bubbles: true,
                         cancelable: true,
@@ -1508,8 +1570,8 @@ $(document).ready(function() {
                     });
                     inputBox.dispatchEvent(enterKeyEvent);
                 } catch (error) {
-                    console.error("JSON 파싱 오류:", error);
-                    console.error("서버 응답:", xhr.responseText);
+                    console.error("json pasing error:", error);
+                    console.error("Server response:", xhr.responseText);
                 }
             }
         };

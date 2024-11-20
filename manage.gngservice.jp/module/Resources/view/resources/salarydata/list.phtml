@@ -130,9 +130,30 @@
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
                 <!-- <a href='#none' onclick='downloaddata();return false;' class='btn btn-success'>PDFダウンロード</a> -->
                 <a href='#none' onclick='alert(`準備中です`);return false;' class='btn btn-success'>PDFダウンロード</a>
-                <a href='#none' onclick='alert(`準備中です`); return false;' class='btn btn-success' name="salary_write">給与明細書作成</a>
+                <a href='' class='btn btn-success disabled' id="salary_write" name="salary_write">給与明細書作成</a>
             </p>
         </div>
+
+        <!-- 給与明細書作成のmodal -->
+        <div id="salaryModal" class="modal fade" tabindex = "-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog modal-xl" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">給与明細書</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div id="modal-body" class="modal-body">
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick='return false();'>閉じる</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
         <style type='text/css'>
             .list{
@@ -198,7 +219,7 @@
                                 <td class='text-center'><?php echo $aii++; ?></td>
                                 <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']; ?>' onchange='toggleApprovalButton(this);' <?php echo in_array($l['employee_idx'], $idxExplode) ? 'checked' : ''; ?>></td>
                                 <td class='text-center' style="width:144px;">
-                                    <a href='/resources/salarydataedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo (int)$this->dates; ?>&month=<?php echo (int)$this->month; ?>'>
+                                    <a href='/resources/salarydataedit?id=<?php echo $this->routeId; ?>&employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo (int)$this->dates; ?>&month=<?php echo (int)$this->month; ?>'>
                                         <?php echo $l['employee_name_kanji_1'] . ' ' . $l['employee_name_kanji_2']; ?>
                                     </a>
                                 </td>
@@ -229,14 +250,22 @@
                                 <td class='text-right salary-amount'><?php echo number_format($l['total_salary_amount']); ?></td>
                                 <td class='text-right salary_deduction_amount'><?php echo number_format($l['total_salary_deduction_amount']); ?></td>
                                 <td class='text-right paid_deduction_amount'><?php echo number_format($l['salary_paid_deduction_amount']); ?></td>
-                                <td class='text-center statusClass' id="statusId" data-salary-status="<?php echo isset($l['salary_status']) ? $l['salary_status'] : ''; ?>">
-                                <?php switch ($l['salary_status']){
-                                        case 0:
-                                            echo '作成中';
-                                            break;
-                                        case 1:
-                                            echo '完了';
-                                            break;
+                                <td class="text-center statusClass" 
+                                    id="statusId-<?php echo $l['employee_idx']; ?>" 
+                                    name="status" 
+                                    data-id="<?php echo $l['employee_idx']; ?>" 
+                                    data-salary-status="<?php echo isset($l['salary_status']) ? $l['salary_status'] : ''; ?>">
+                                    <?php 
+                                        switch ($l['salary_status']) {
+                                            case 0:
+                                                echo '作成中';
+                                                break;
+                                            case 1:
+                                                echo '完了';
+                                                break;
+                                            case 2:
+                                                echo '承認';
+                                                break;
                                         }
                                     ?>
                                 </td>
@@ -254,7 +283,7 @@
                 <?php if ($abci === 0): ?>
                     <tr>
                         <td colspan='11' class='text-center' style='padding-top:40px; padding-bottom:40px; font-weight:bold;'>
-                            給与明細書作成をクリックしてください。
+                            給与詳細作成をクリックしてください。
                         </td>
                     </tr>
                 <?php endif; ?>
@@ -435,8 +464,8 @@ function displayPages(page) {
 
 // 페이지네이션 초기 설정
 document.addEventListener("DOMContentLoaded", function () {
-    displayPages(1); // 처음 페이지 설정
-    setupPaginations(); // 페이지네이션 생성
+    displayPages(1);
+    setupPaginations();
 });
 
 
@@ -458,6 +487,7 @@ document.addEventListener("DOMContentLoaded", function () {
         switch (status) {
             case '0': return '作成中';
             case '1': return '完了';
+            case '2': return '承認';
         }
     }
 
@@ -468,10 +498,10 @@ document.addEventListener("DOMContentLoaded", function () {
     function checkAll(masterCheckbox) {
         var checks = document.getElementsByName("salary[]");
         for (var i = 0; i < checks.length; i++) {
-            checks[i].checked = masterCheckbox.checked; // 마스터 체크박스 상태에 맞게 설정
+            checks[i].checked = masterCheckbox.checked;
         }
     }
-
+    
 function submitSelected() {
     const checks = document.getElementsByName("salary[]");
     const checkedIdxs = [];
@@ -565,54 +595,89 @@ function toggleApprovalButton() {
     const approvalButton = document.getElementById('salaryOk');
     const checkboxes = document.getElementsByName('salary[]');
     const allCheckbox = document.getElementById('checkAll');
+    const statementButton = document.getElementById('salary_write');
     let totalAmount = 0;
     let totalInsurance = 0;
     let totalTaxIncome = 0;
     let count = 0;
 
-    // 체크된 체크박스 중 하나라도 data-salary-status가 1이 아닌 경우 버튼 비활성화
     let hasDisapprovedStatus = false;
     let hasApprovedStatus = false;
+    let hasStatementApprovedStatus = false;
 
     Array.from(checkboxes).forEach(cb => {
         if (cb.checked) {
             const row = cb.closest('tr');
             const tdElement = row.querySelector('.text-center.statusClass');
-            
             if (tdElement) {
                 const salaryStatus = tdElement.getAttribute('data-salary-status');
 
-                // 상태 체크
                 if (salaryStatus == 1) {
                     hasApprovedStatus = true;
-                } else {
+                } else if(salaryStatus == 2){
+                    hasStatementApprovedStatus = true;
+                }else {
                     hasDisapprovedStatus = true;
                 }
             }
         }
     });
 
-    // 체크된 체크박스가 있고, 모두 status가 1이어야 버튼 활성화
     const isAnyChecked = Array.from(checkboxes).some(cb => cb.checked);
-
     if (isAnyChecked && hasApprovedStatus && !hasDisapprovedStatus) {
-        approvalButton.classList.remove('disabled'); // 승인 버튼 활성화
+        approvalButton.classList.remove('disabled');
+
         approvalButton.onclick = function() {
-            alert("準備中です"); // 실제 동작
+            if(confirm("承認しますか？")){
+                const checkedIdx = [];
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].checked) {
+                        checkedIdx.push(checkboxes[i].value);
+                    }
+                }
+                approveFunction(checkedIdx)
+            }
         };
-    } else {
-        approvalButton.classList.add('disabled'); // 승인 버튼 비활성화
+    } else if (isAnyChecked && hasStatementApprovedStatus && !hasDisapprovedStatus) {
+            statementButton.classList.remove('disabled');
+            const checkedStatementIdx = [];
+            
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+                    const row = checkboxes[i].closest('tr'); // 체크박스의 부모 행 가져오기
+                    const tdElement = row.querySelector('.text-center.statusClass'); // 상태 클래스 검색
+                    
+                    if (tdElement) {
+                        const salaryStatus = tdElement.getAttribute('data-salary-status');
+                        if (salaryStatus == 2) {
+                            // salaryStatus가 2인 경우에만 배열에 추가
+                            checkedStatementIdx.push(checkboxes[i].value); 
+                        }
+                    }
+                }
+            }
+            
+            if (checkedStatementIdx.length > 0) {
+                pdfmodalFunction(checkedStatementIdx);
+            } else {
+                alert("選択された項目のステータスが条件に合いません。");
+            }
+        }
+
+    else {
+        approvalButton.classList.add('disabled');
+        statementButton.classList.add('disabled');
+
         approvalButton.onclick = function() {
-            alert("チェックしてください。"); // 예외 메시지
+            alert("チェックしてください。");
         };
     }
-
-    // 체크된 체크박스에 해당하는 td 값들 출력
+    
     Array.from(checkboxes).forEach(cb => {
         if (cb.checked) {
             const row = cb.closest('tr');
             const salaryAmount = row.querySelector('.salary-amount');
-
+            
             if (salaryAmount) {
                 const amountValue = parseFloat(salaryAmount.textContent.replace(/,/g, '')) || 0;
                 totalAmount += amountValue;
@@ -633,7 +698,6 @@ function toggleApprovalButton() {
         }
     });
 
-    // 결과 업데이트
     document.getElementById('totalCountSalary').textContent = count.toLocaleString() + "名";
     document.getElementById('totalCountAmount').textContent = totalAmount.toLocaleString() + "円";
     document.getElementById('totalCountInsurance').textContent = totalInsurance.toLocaleString() + "円";
@@ -644,15 +708,12 @@ function toggleApprovalButton() {
     document.getElementById('hiddenCT').value = totalTaxIncome;
 }
 
-
-
-
     function checkAll(selectAllCheckbox) {
         const checkboxes = document.getElementsByName('salary[]');
         for (let checkbox of checkboxes) {
-            checkbox.checked = selectAllCheckbox.checked; // 모든 체크박스의 상태를 동일하게 설정
+            checkbox.checked = selectAllCheckbox.checked;
         }
-        toggleApprovalButton(); // 체크박스 상태에 따라 승인 버튼 활성화/비활성화
+        toggleApprovalButton();
     }
 
     window.addEventListener('load', function() {
@@ -805,4 +866,66 @@ $.datepicker.setDefaults({
 $(function () {
   $('.datepicker').datepicker();
 });
+
+function approveFunction(checkedIdx) {
+
+    let completedRequests = 0;
+    const totalRequests = checkedIdx.length;
+    checkedIdx.forEach(idx => {
+        const xhr = new XMLHttpRequest();
+        const postData = new FormData();
+        
+        postData.append('id', idx);  
+
+        xhr.open("POST", "changeStatus", true);
+
+        xhr.onload = () => {
+            if (xhr.status === 200) {
+                const result = JSON.parse(xhr.responseText);
+                if (result === "success") {
+                    const statusElement = document.querySelector(`.statusClass[data-id="${idx}"]`);
+                    if (statusElement) {
+                        statusElement.textContent = '承認';
+                        statusElement.setAttribute('data-salary-status', '2'); 
+                    }
+                }
+
+            } else {
+                console.error("サーバエラー:", xhr.status);
+            }
+            completedRequests++;
+            if (completedRequests === totalRequests) {
+                alert("承認が完了しました。");
+            }
+        };
+
+        xhr.onerror = () => {
+            console.error("ネットワークエラー");
+        };
+
+        xhr.send(postData);
+    });
+}
+
+
+function pdfmodalFunction(checkedStatementIdx) {
+    document.getElementById("salary_write").addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const modalBody = document.getElementById("modal-body");
+        modalBody.innerHTML = "";
+        if (checkedStatementIdx.length > 0) {
+            const list = document.createElement("ul");
+            checkedStatementIdx.forEach(idx => {
+                const listItem = document.createElement("li");
+                listItem.textContent = `選択された給与明細ID: ${idx}`;
+                list.appendChild(listItem);
+            });
+            modalBody.appendChild(list);
+        } else {
+            modalBody.textContent = "選択された項目がありません。";
+        }
+        $("#salaryModal").modal("show");
+    });
+}
 </script>

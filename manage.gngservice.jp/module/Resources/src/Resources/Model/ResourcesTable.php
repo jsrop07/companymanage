@@ -2394,5 +2394,97 @@ public function updateSalaryInfo($salaryValue) {
     return array_values($filteredData);
 }
 
+public function getReceiptInfo($q)
+{
+    $month = str_pad($q['month'], 2, '0', STR_PAD_LEFT);
+
+    $qry = $this->sql->select("receipt_data")
+        ->columns([
+            "employee_idx" => "employee_idx",
+            "wdate" => "wdate",
+            "amount" => "amount",
+            "comment" => "comment",
+        ])
+        ->where([
+            "employee_idx" => $q['employee_idx'],
+        ]);
+
+    $qry->where->expression("DATE_FORMAT(wdate, '%Y-%m') = ?", "{$q['dates']}-$month");
+
+    $statement = $this->sql->prepareStatementForSqlObject($qry);
+
+    $result = $statement->execute();
+
+    $resultsArray = [];
+    foreach ($result as $row) {
+        $resultsArray[] = $row;
+    }
+
+    return $resultsArray;
+}
+    public function getFamilyCount($q)
+    {
+        $qry = $this->sql->select("employee_info_familyinfo")
+            ->columns([
+                // "employee_idx" => "employee_idx",
+                "first_name" => "first_name",
+                "second_name" => "second_name",
+                "third_name" => "third_name",
+                "fourth_name" => "fourth_name",
+                "fifth_name" => "fifth_name",
+                "sixth_name" => "sixth_name",
+                "seventh_name" => "seventh_name",
+                "eighth_name" => "eighth_name",
+                "ninth_name" => "ninth_name",
+                "tenth_name" => "tenth_name",
+                "eleventh_name" => "eleventh_name",
+                "twelfth_name" => "twelfth_name",
+                "thirteenth_child" => "thirteenth_child",
+                "fourteenth_name" => "fourteenth_name",
+                "fifteenth_name" => "fifteenth_name",
+                "sixteenth_name" => "sixteenth_name",
+                "seventeenth_name" => "seventeenth_name",
+                "eighteenth_name" => "eighteenth_name",
+                "nineteenth_name" => "nineteenth_name",
+                "twentieth_name" => "twentieth_name",
+            ])
+            ->where([
+                "employee_idx" => $q['employee_idx'],
+            ]);
+        $statement = $this->sql->prepareStatementForSqlObject($qry);
+    
+        $result = $statement->execute();
+    
+        $resultsArray = [];
+        foreach ($result as $row) {
+            $resultsArray[] = $row;
+        }
+    
+        return $resultsArray;
+    }
+
+    public function changeStatus($p){
+        $qry = $this->sql->update("employee_salarydata_detail")
+        ->set([
+            "salary_status" => 2,
+        ])
+        ->where([
+            "employee_idx" => $p['id'],
+        ]);
+        $statement = $this->sql->prepareStatementForSqlObject($qry);
+        try {
+            $result = $statement->execute();
+            if ($result->getAffectedRows() > 0) {
+                // 성공적으로 업데이트된 경우 처리
+                return "success";
+            } else {
+                // 업데이트가 실패한 경우 처리
+                return "x";
+            }
+        } catch (\Exception $e) {
+            // 예외 처리
+            return ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+        }
+    }
 
 }

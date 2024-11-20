@@ -319,7 +319,8 @@ class IndexController extends AbstractActionController
 		// 	exit;
 
 		// 	}
-
+				
+		
         $salaryData = $restbl->getSalaryDataList($q);
         $vm->data = $salaryData;
         $vm->salaryidx=$restbl->ReadByIdx($salaryid);
@@ -340,13 +341,22 @@ class IndexController extends AbstractActionController
         return $vm;
     }
 
+		public function changeStatusAction(){
+			$p = $this->params()->fromPost();
+			$restbl = $this->getServiceLocator()->get('ResourcesTable');
+			$vm = new \stdClass(); // 빈 객체 생성하여 Warning 방지
+			$change = $restbl->changeStatus($p);
+			// 5. JSON 출력
+			echo json_encode($change);
+			exit; // 스크립트 종료
+		}
+
 		public function salaryregisterAction() {
 			$vm = new ViewModel();
 			$p = $this->params()->fromPost();
 			$q = $this->params()->fromQuery();
 			$tbl = $this->getServiceLocator()->get('MasterTable');
 			$restbl = $this->getServiceLocator()->get('ResourcesTable');
-
 			// 기본 데이터 준비
 			$arr = [
 					'salary_type' => $p['salary_type'],
@@ -398,7 +408,7 @@ class IndexController extends AbstractActionController
         $tbl=$this->getServiceLocator()->get('MasterTable');
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
         $cmtbl=$this->getServiceLocator()->get('CommonTable');
-
+				// $bftbl=$this->getServiceLocator()->get('BenefitsTable');
         $vm->yeardata=$restbl->getSalaryDataList($q);
         if ($p['employee_idx'] != '') {
             $p = array_map(function($value) {
@@ -407,16 +417,21 @@ class IndexController extends AbstractActionController
             $res=$restbl->setSalaryDataInfo($p);
 
             header('Content-Type: text/html; charset=utf-8');
-            if($res==true){
-                    echo "<script type='text/javascript'>alert('処理しました。');location.href='/resources/salarydata?dates=".$p['year']."&month=".$p['month']."';</script>";
-            }else {
-                    echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');history.go(-1);</script>";
-
-            }
-            exit;
+						if ($res == true) {
+							if (isset($q['id']) && !empty($q['id'])) {
+									echo "<script type='text/javascript'>alert('処理しました。');location.href='/resources/salarydatadetail?id=" . $q['id'] . "';</script>";
+							} else {
+								echo "<script type='text/javascript'>alert('処理しました。');location.href='/resources/salarydata?dates=".$p['year']."&month=".$p['month']."';</script>";
+							}
+					} else {
+							echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');history.go(-1);</script>";
+					}
+					exit;
+					
         }
         $vm->dates = $this->params()->fromQuery("dates");
         $vm->month = $this->params()->fromQuery("month");
+        $vm->id = $this->params()->fromQuery("id");
         $vm->data=$restbl->getSalaryDataInfo($q);
         $setdata['employee_idx']=$this->params()->fromQuery("employee_idx");
         if($vm->data['employee_idx']!=''){
@@ -436,7 +451,10 @@ class IndexController extends AbstractActionController
         $setdata['transportinfo'] = $restbl->getTransportInfo($q);
         $setdata['benefitinfo'] = $restbl->getBenefitInfo($q);
         $setdata['taxinfo'] = $restbl->getTaxInfo($q);
+
+				$vm->sonota = $restbl->getReceiptInfo($q);
         $vm->healthData = $restbl->getRemunerationList($q);
+
         $insuranceFirst= [
             'level_1' => '01',
             'level_2' => '0101',
@@ -454,11 +472,12 @@ class IndexController extends AbstractActionController
         $vm->managername = $_SESSION['userInfo']['user_name'];
         $param['allload']='yes';
         $param['work_status']='0';
-
-        print_r($params);exit;
-        
         $vm->employeelist = $restbl->getEmployeeList($param);
         $vm->consentdata = $restbl->getConsentinfo($q);
+
+				$familyData = $restbl->getFamilyCount($q);
+				$vm->familyCount = isset($familyData[0]) ? count(array_filter($familyData[0], fn($value) => !empty($value))): 0;
+
         $vm->settemplate('resources/salarydata/edit.phtml');
         return $vm;
     }
