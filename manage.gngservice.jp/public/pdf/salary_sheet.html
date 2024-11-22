@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>給与明細書</title>
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"> -->
+
+    <style>    
+        /* body { font-family: Arial, sans-serif; } */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #000; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        html {
+            font-family: ipaexm;
+            font-size:12px
+        }
+    </style>
+</head>
+<body>
+    <div style="margin-left:40px; border: 0.5px solid #90EE90; border-radius: 5px; width: 270px; height: 120px; padding: 50px 20px;">
+        <div style="display: flex; margin-bottom: 5px;">
+            <div style="width: 100px;">部　　課</div>
+            <div style="margin-left:105px;">001</div>
+        </div>
+        <div style="display: flex; margin-bottom: 5px;">
+            <div style="width: 100px;">社員番号</div>
+            <div style="margin-left:70px">{{employee_no}}</div>
+        </div>
+        <div style="display: flex;margin: 10px 0;">
+            <div style="margin-left:50px;font-size:18px;font-weight:bold">{{employee_name_kanji_1}}{{employee_name_kanji_2}} 様</div>
+        </div>
+        <div style="display: flex;margin-top: 5px;">
+            <div style="font-size:12px;">{{salary_info}}</div>
+        </div>
+    </div>
+
+
+    <div style="margin-top:100px;">
+    <div style="border-top: 1px dashed #90EE90; margin-top: 5px; height: 10px;"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="flex: 1; text-align: left;">株式会社　ジエンジサービス</div>
+            <div style="flex: 1; text-align: center; font-size:20px; font-weight:bold; line-height: 1;">給与支払明細書</div>
+            <div style="flex: 1; text-align: right;">{{salary_infoshort}}</div>
+        </div>
+        <div style="margin-top:-45px; padding:0;">
+            <table class=""style="width: 100%; border-collapse: collapse; border-radius:8px; text-align: center;font-size:10px;">
+                <!-- 테이블 스타일 -->
+                <thead>
+                    <tr>
+                        <th rowspan="7" style="border: 1px solid black; padding: 10px; background-color: #f0f0f0;">支　給</th>
+                        <th style="border: 1px solid black; width: 70px; height: 10px;">基本給</th>
+                        <th style="border: 1px solid black; width: 70px; height: 10px;">残業手当</th>
+                        <th style="border: 1px solid black; width: 70px; height: 10px;">固定残業代</th>
+                        <th style="border: 1px solid black; width: 70px; height: 10px;">住宅手当</th>
+                        <th style="border: 1px solid black; width: 70px; height: 10px;">　　　</th>
+                        <th style="border: 1px solid black; width: 70px; height: 10px;">退職手当</th>
+                        <th style="border: 1px solid black; width: 70px; height: 10px;">　　　</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border: 1px solid black;">asd</td>
+                        <td style="border: 1px solid black;">asd</td>
+                        <td style="border: 1px solid black;">asd</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                        <td style="border: 1px solid black;">숫자</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <table style="margin: 0; padding: 0; border-radius: 8px;">
+                <tr>
+                    <th>Total Salary</th>
+                    <td>{{total_salary_amount}}</td>
+                </tr>
+                <tr>
+                    <th>Base Salary</th>
+                    <td>{{salary_base}}</td>
+                </tr>
+                <tr>
+                    <th>Overtime Salary</th>
+                    <td>{{overtime_salary}}</td>
+                </tr>
+                <tr>
+                    <th>Total Deductions</th>
+                    <td>{{deductions}}</td>
+                </tr>
+                <tr>
+                    <th>Net Salary</th>
+                    <td>{{net_salary}}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

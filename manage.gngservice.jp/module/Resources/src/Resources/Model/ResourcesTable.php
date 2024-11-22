@@ -270,7 +270,6 @@ class ResourcesTable {
                 "month" => $q['month'],
                 "end_date" => "",
             ));
-    
         $qry->join("employee_info_1", "employee_salarydata_detail.employee_idx=employee_info_1.employee_idx", 
             array(
                 "employee_no" => "employee_no",
@@ -285,11 +284,9 @@ class ResourcesTable {
                     REPLACE(REPLACE(DATE_SUB(CONCAT(employee_salarydata_detail.year, '-', employee_salarydata_detail.month, '-21'), INTERVAL 1 MONTH), '-21', ''), '-', '')"
             ),
             array("consented_date" => "consented_date"), "LEFT");
-    
         $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
-    
-        // 결과 데이터를 반환
-        $ret['memberinfo'] = iterator_to_array($res);  // 배열로 변환
+        
+        $ret['memberinfo'] = iterator_to_array($res);
         return $ret;
     }
     
@@ -2486,5 +2483,46 @@ public function getReceiptInfo($q)
             return ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
         }
     }
+    
+    public function getSalaryDataForPdfInfo($qa) {
+        // 입력된 값에서 checkedStatementIdx 값을 가져옴
+        $checkedStatementIdxs = $qa['checkedStatementIdx'];  // 예: [121, 126, 128]
+        $results = [];  // 결과를 저장할 배열
+        
+        // 각 checkedStatementIdx에 대해 반복
+        foreach ($checkedStatementIdxs as $employee_idx) {
+            $qa['employee_idx'] = $employee_idx;  // 각 employee_idx를 qa 배열에 설정
+            $qa['month'] = substr("0" . $qa['month'], -2, 2);  // 두 자리 월로 포맷팅
+            $q['dates'] = $qa['dates'];
+            $q['month'] = $qa['month'];
+            $q['employee_idx'] = $qa['employee_idx'];
+    
+            // 이전 달 계산
+            $change1monthpast = date("Ym", strtotime("-1 months", strtotime($q['dates'] . "-" . $q['month'] . "-01")));
+            $q['dates'] = substr($change1monthpast, 0, 4);  // 연도
+            $q['month'] = substr($change1monthpast, 4, 2);  // 월
+    
+            // SQL 쿼리 준비
+            $qry = $this->sql->select("employee_salarydata_detail")
+                ->where(array(
+                    "employee_salarydata_detail.employee_idx" => $q['employee_idx'],
+                    "year" => $qa['dates'],
+                    "month" => $qa['month'],
+                    "end_date" => "",
+                ));
+            $qry->join("employee_info_1", "employee_salarydata_detail.employee_idx = employee_info_1.employee_idx", 
+                        array("employee_no" => "employee_no", "employee_name_kanji_1" => "employee_name_kanji_1", "employee_name_kanji_2" => "employee_name_kanji_2"), 
+                        "INNER");
+    
+            // 쿼리 실행 및 결과 가져오기
+            $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+    
+            // 결과가 있으면 출퇴근 기록도 가져오기
+                
+                $results[] = $chk;  // 결과 배열에 추가
 
+        }
+
+        return $results;  // 모든 결과 반환
+    }
 }

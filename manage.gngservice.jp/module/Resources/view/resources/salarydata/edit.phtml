@@ -34,7 +34,6 @@
         margin-left:5px;
         margin-right:5px;
         margin-bottom:0;
-
     }
     .cardred{
         background-color:#eeeeff;
@@ -91,7 +90,6 @@ function tocalctime($time){
 ?>
 <script type='text/javascript'>
     function copyunder(month){
-
         for(var i=(parseInt(month)+1);i<=12;i++){
             if(document.getElementById("month_"+i).getAttribute("readonly")!="readonly"){
                 document.getElementById("month_"+i).value=document.getElementById("month_"+month).value;
@@ -429,7 +427,6 @@ function tocalctime($time){
                         <input type="hidden" id="catsprice" value='<?php echo $cats['0']['price']?>'>
                         <p class='cardbox cardred' style=''>
                         通勤手当<br/>
-
                         <input type='text'
                             style='width:100px; text-align: right;'
                             class='form-control'
@@ -439,12 +436,12 @@ function tocalctime($time){
                                 if ($this->data['salary_expense_amount'] != '') {
                                     echo ($this->data['salary_expense_amount']);
                                 } else {
-                                    // echo $total_price;
-                                    // echo "' title='";
+                                    echo $total_price;
+                                    echo "' title='";
                                     // foreach ($cats as $r) {
                                     //     echo "「" . $r['usedate'] . " " . $r['type'] . "」" . $r['price'] . "\n";
                                     // }
-                                    // echo "";
+                                    echo "";
                                 }
                             ?>'
                             data-bs-toggle="popover"
@@ -793,9 +790,9 @@ function tocalctime($time){
             <dt>ステータス</dt>
             <dd>
                 <select class='form-control' name="salary_status" id="salary_status" style="width:150px;">
-                    <option value="0"<?php echo $this->data['salary_status'] ? 'selected' : ''; ?>>作成中</option>
-                    <option value="1"<?php echo $this->data['salary_status'] ? 'selected' : ''; ?>>完了</option> 
-                    <option value="2"<?php echo $this->data['salary_status'] ? 'selected' : ''; ?>>承認</option> 
+                    <option value="0"<?php echo $this->data['salary_status'] == 0 ? 'selected' : ''; ?>>作成中</option>
+                    <option value="1"<?php echo $this->data['salary_status'] == 1 ? 'selected' : ''; ?>>完了</option> 
+                    <option value="2"<?php echo $this->data['salary_status'] == 2 ? 'selected' : ''; ?>>承認</option> 
                 </select>
             </dd>
             <dt>備考</dt>
@@ -1374,8 +1371,6 @@ document.getElementById("salary_total_deduction_other").onchange = function(even
         var paydateInfo = document.getElementById("paydate_info");
         paydateInfo.hidden = false; // hidden 속성 제거
     }
-
-
 </script>
 
 <script>
@@ -1425,7 +1420,7 @@ $(function () {
 <script>
 window.onload = function () {
     var salaryStatus = document.getElementById("salary_status").value;
-
+    console.log(salary_status)
     var entryButton = document.getElementById("entryBtn");
     var employeeIdxValue = "<?php echo $this->setdata['employee_idx']; ?>";
 
@@ -1491,7 +1486,7 @@ window.onload = function () {
     // salary_status 값 변경 시 처리
     document.getElementById("salary_status").addEventListener("change", function () {
         var selectedValue = this.value;
-        if (selectedValue === "0") {
+        if (selectedValue === "0") { 
             styleInputsAndButtonsAsEnabled();
         } else if (selectedValue === "1") {
             var inputs = document.querySelectorAll("input, select");
@@ -1569,6 +1564,9 @@ $(document).ready(function() {
                         keyCode: 13
                     });
                     inputBox.dispatchEvent(enterKeyEvent);
+                    var payDate = document.getElementById('pay_date').value;
+                    paydateInfo.hidden = true; // hidden 속성 제거
+
                 } catch (error) {
                     console.error("json pasing error:", error);
                     console.error("Server response:", xhr.responseText);

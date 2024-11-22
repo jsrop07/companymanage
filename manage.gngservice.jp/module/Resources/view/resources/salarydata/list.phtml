@@ -25,6 +25,9 @@
   </ol>
 </nav>
 <style type='text/css'>
+html {
+    font-family: ipaexm;
+}
 .card .card-body dt {
     padding-bottom: 10px;
     margin-bottom: 10px;
@@ -70,6 +73,10 @@
     justify-content: space-between;
     border-bottom: 1px solid black;
   }
+  .btn.disabled, .btn:disabled {
+    color: white !important;
+}
+
 </style>
 <h1><img src="/img/ic_menu09_round_bl.svg">給与データ登録</h1>
     <div class="list" style="margin: 40px 0;">
@@ -79,12 +86,11 @@
     <input type='hidden' id="employee_idxs" name="employee_idxs" value="">
     <input type='hidden' id="routeId" name="routeId" value="<?php echo $this->routeId?>">
     <input type='hidden' name="salaryentry" value="salaryentry" />
-
+    
     <input type='hidden' id="hiddenCA" name='total_count_amount' value=''/>
     <input type='hidden' id="hiddenCI" name='total_count_insurance' value=''/>
     <input type='hidden' id="hiddenCT" name='total_count_taxIncome' value=''/>
 
-    
     <dl class="emegra">
     <dt>区分</dt>
     <?php
@@ -153,8 +159,7 @@
                 </div>
             </div>
         </div>
-
-
+        
         <style type='text/css'>
             .list{
                 overflow:hidden;
@@ -342,7 +347,7 @@
                     <td class='text-center'>
                         <input type='checkbox' id="newCheck" name='salary[]' value='${employee['employee_idx']}' onchange='toggleApprovalButton(this);' ${isChecked ? 'checked' : ''}>
                     </td>
-                    <td class='text-center'>
+                    <td class='text-center '>
                         <a href='${employeeLink}'>${employee['employee_name_kanji_1']} ${employee['employee_name_kanji_2']}</a>
                     </td>
                     <td class='text-center'>${getEmployeeType(employee['employee_type'])}</td>
@@ -358,7 +363,7 @@
                     <td class='text-right paid_deduction_amount'>
                         ${numberWithCommas(employee['salary_paid_deduction_amount'] || 0)}
                     </td>
-                    <td class='text-center'>
+                    <td class='text-center statusClass' data-salary-status="${employee['salary_status']}">
                         ${getSalaryStatus(employee['salary_status'])}
                     </td>
                     <td class='text-right'></td>
@@ -459,7 +464,7 @@ function displayPages(page) {
     // 현재 페이지 활성화
     const pageItems = document.querySelectorAll(".pagination .page-item");
     pageItems.forEach((item) => item.classList.remove("active"));
-    pageItems[page].classList.add("active");
+    // pageItems[page].classList.add("active");
 }
 
 // 페이지네이션 초기 설정
@@ -607,6 +612,7 @@ function toggleApprovalButton() {
 
     Array.from(checkboxes).forEach(cb => {
         if (cb.checked) {
+
             const row = cb.closest('tr');
             const tdElement = row.querySelector('.text-center.statusClass');
             if (tdElement) {
@@ -911,21 +917,69 @@ function approveFunction(checkedIdx) {
 function pdfmodalFunction(checkedStatementIdx) {
     document.getElementById("salary_write").addEventListener("click", function (event) {
         event.preventDefault();
-
         const modalBody = document.getElementById("modal-body");
-        modalBody.innerHTML = "";
+        modalBody.innerHTML = ""; // 모달 내용 초기화
+
         if (checkedStatementIdx.length > 0) {
-            const list = document.createElement("ul");
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", "downloadPdf", true);
+
+            const postData = new FormData();
             checkedStatementIdx.forEach(idx => {
-                const listItem = document.createElement("li");
-                listItem.textContent = `選択された給与明細ID: ${idx}`;
-                list.appendChild(listItem);
+                postData.append("checkedStatementIdx[]", idx);
             });
-            modalBody.appendChild(list);
+
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    try {
+                        const responseData = JSON.parse(xhr.responseText);
+
+                        if (Array.isArray(responseData)) {
+                            // 여러 명의 데이터를 처리
+                            responseData.forEach(item => {
+                                if (item.employee_name && item.pdf_url) {
+                                    const container = document.createElement("div");
+                                    container.style.display = "flex";
+                                    container.style.gap = "10px";
+
+                                    const employeeName = document.createElement("span");
+                                    employeeName.textContent = "名前: " + item.employee_name;
+                                    container.appendChild(employeeName);
+
+                                    const downloadLink = document.createElement("a");
+                                    downloadLink.href = item.pdf_url;
+                                    downloadLink.textContent = "PDF ダウンロード";
+                                    downloadLink.target = "_blank";
+                                    downloadLink.download = "";
+
+                                    container.appendChild(downloadLink);
+
+                                    modalBody.appendChild(container);
+                                }
+                            });
+                        } else {
+                            modalBody.textContent = "서버 응답 데이터가 올바르지 않습니다.";
+                        }
+                    } catch (e) {
+                        console.error("JSON 파싱 오류:", e);
+                        modalBody.textContent = "서버 응답이 잘못된 형식입니다. 응답 데이터: " + xhr.responseText;
+                    }
+                } else {
+                    modalBody.textContent = "서버와의 연결에 실패했습니다.";
+                }
+
+                $("#salaryModal").modal("show");
+            };
+            xhr.send(postData);
         } else {
             modalBody.textContent = "選択された項目がありません。";
+            $("#salaryModal").modal("show");
         }
-        $("#salaryModal").modal("show");
+    });
+
+    $('#salaryModal').on('hidden.bs.modal', function () {
+        document.getElementById("modal-body").innerHTML = "";
     });
 }
+
 </script>
