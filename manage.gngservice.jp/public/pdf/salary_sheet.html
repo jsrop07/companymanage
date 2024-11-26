@@ -3,17 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <title>給与明細書</title>
-    <!-- <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"> -->
-
     <style>    
         /* body { font-family: Arial, sans-serif; } */
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #000; padding: 10px; text-align: left; }
-        th { background-color: #f2f2f2; }
         html {
             font-family: ipaexm;
             font-size:12px
         }
+
     </style>
 </head>
 <body>
@@ -33,110 +29,287 @@
             <div style="font-size:12px;">{{salary_info}}</div>
         </div>
     </div>
+    <style>
+        table .title_td {
+            width: 90px;
+            height:5px !important;
+            font-size: 12px;
+            padding:1;
+            margin: 0;
+            background-color: #CEF2D3;
+            border: 1px solid #90EE90;
+            text-align: center;
+            vertical-align: middle; 
+        }
+
+        table .data_td {
+            height: 30px;
+            border: 1px solid #90EE90;
+            text-align: right;
+            vertical-align: bottom;
+        }
+        
 
 
-    <div style="margin-top:100px;">
+        table .title_td2 {
+            width:30px;
+            height:5px !important;
+            font-size: 10px;
+            margin: 0!important;
+            padding: 0!important;
+            background-color: #CEF2D3;
+            border: 1px solid #90EE90;
+            text-align: center;
+            vertical-align: middle; 
+        }
+
+        table .data_td2 {
+            height: 8px;
+            font-size:10px;
+            padding: 0!important;
+            margin: 0!important;
+            border: 1px solid #90EE90;
+            text-align: center;
+            vertical-align: top;
+        }
+
+    </style>
+
+    <div style="margin-top:100px;padding:8px">
     <div style="border-top: 1px dashed #90EE90; margin-top: 5px; height: 10px;"></div>
         <div style="display: flex; justify-content: space-between; align-items: center;">
-            <div style="flex: 1; text-align: left;">株式会社　ジエンジサービス</div>
-            <div style="flex: 1; text-align: center; font-size:20px; font-weight:bold; line-height: 1;">給与支払明細書</div>
-            <div style="flex: 1; text-align: right;">{{salary_infoshort}}</div>
+            <div style="float: left;">株式会社　ジエンジサービス</div>
+            <div style="float: right; text-align: right;">{{salary_infoshort}}</div>
+            <div style="text-align: center; font-size:18px; font-weight:bold; line-height: 1;">給 与 支 払 明 細 書</div>
+            <p style="clear:both; padding:0; margin:0; font-size:1px;"></p>
         </div>
-        <div style="margin-top:-45px; padding:0;">
-            <table class=""style="width: 100%; border-collapse: collapse; border-radius:8px; text-align: center;font-size:10px;">
-                <!-- 테이블 스타일 -->
-                <thead>
-                    <tr>
-                        <th rowspan="7" style="border: 1px solid black; padding: 10px; background-color: #f0f0f0;">支　給</th>
-                        <th style="border: 1px solid black; width: 70px; height: 10px;">基本給</th>
-                        <th style="border: 1px solid black; width: 70px; height: 10px;">残業手当</th>
-                        <th style="border: 1px solid black; width: 70px; height: 10px;">固定残業代</th>
-                        <th style="border: 1px solid black; width: 70px; height: 10px;">住宅手当</th>
-                        <th style="border: 1px solid black; width: 70px; height: 10px;">　　　</th>
-                        <th style="border: 1px solid black; width: 70px; height: 10px;">退職手当</th>
-                        <th style="border: 1px solid black; width: 70px; height: 10px;">　　　</th>
+            <table cellpadding="1" cellspacing="1" style="margin-top:10px;width: 100%;border:1px solid #90EE90;border-collapse: collapse;">
+                <thead style="background-color: #90EE90;">
+                    <tr >
+                        <th rowspan="6" style="width:15px; background-color: #CEF2D3; text-align: center; font-size:16px; font-weight:bold; line-height:2;">
+                            <span style="display: inline-block; text-align: center;">支</span><br>
+                            <span style="display: inline-block; text-align: center;">給</span>
+                        </th>
+                        <th class="title_td"> 基 本 給</td>
+                        <th class="title_td"> 残 業 手 当</td>
+                        <th class="title_td"> 固 定 残 業 代</td>
+                        <th class="title_td"> 住 宅 手 当</td>
+                        <th class="title_td"> 　　　</td>
+                        <th class="title_td"> 退 職 手 当</td>
+                        <th class="title_td"> 　　　</td>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td style="border: 1px solid black;">asd</td>
-                        <td style="border: 1px solid black;">asd</td>
-                        <td style="border: 1px solid black;">asd</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
+                        <td class="data_td">{{salary_base}}</td>
+                        <td class="data_td">{{salary_total_overtime_amount}}</td>
+                        <td class="data_td">{{salary_overtime}}</td>
+                        <td class="data_td">{{salary_housing}}</td>
+                        <td class="data_td"></td>
+                        <td class="data_td">{{salary_retire}}</td>
+                        <td class="data_td"></td>
                     </tr>
                     <tr>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
+                        <td class="title_td"></td>
+                        <td class="title_td"></td>
+                        <td class="title_td"></td>
+                        <td class="title_td"></td>
+                        <td class="title_td"></td>
+                        <td class="title_td"></td>
+                        <td class="title_td"> 時 間 外 手 当</td>
                     </tr>
                     <tr>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td">{{salary_retire}}</td>
                     </tr>
                     <tr>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
+                        <td class="title_td">回 数 手 当</td>
+                        <td class="title_td">通勤手当(課税分)</td>
+                        <td class="title_td">給 与 控 除 額</td>
+                        <td class="title_td">課 税 支 給 額</td>
+                        <td class="title_td">非課税通勤手当</td>
+                        <td class="title_td">非  課  税</td>
+                        <td class="title_td">支 給 合 計</td>
                     </tr>
                     <tr>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                    </tr>
-                    <tr>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
-                        <td style="border: 1px solid black;">숫자</td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td">{{total_salary}}</td>
+                        <td class="data_td">{{salary_expense_amount}}</td>
+                        <td class="data_td"></td>
+                        <td class="data_td">{{total_salary_amount}}</td>
                     </tr>
                 </tbody>
             </table>
-            
-            <table style="margin: 0; padding: 0; border-radius: 8px;">
-                <tr>
-                    <th>Total Salary</th>
-                    <td>{{total_salary_amount}}</td>
-                </tr>
-                <tr>
-                    <th>Base Salary</th>
-                    <td>{{salary_base}}</td>
-                </tr>
-                <tr>
-                    <th>Overtime Salary</th>
-                    <td>{{overtime_salary}}</td>
-                </tr>
-                <tr>
-                    <th>Total Deductions</th>
-                    <td>{{deductions}}</td>
-                </tr>
-                <tr>
-                    <th>Net Salary</th>
-                    <td>{{net_salary}}</td>
-                </tr>
+        
+            <table cellpadding="1" cellspacing="1" style="margin-top:10px;width: 100%;border:1px solid #90EE90;border-collapse: collapse;">
+                <thead style="background-color: #90EE90;">
+                    <tr style="padding:0; margin:0;">
+                        <th rowspan="6" style="width:15px; background-color: #CEF2D3; text-align: center; font-size:16px; font-weight:bold; line-height:2;">
+                            <span style="display: inline-block; text-align: center;">控</span><br>
+                            <span style="display: inline-block; text-align: center;">除</span>
+                        </th>
+                        <th class="title_td"> 健 康 保 険</td>
+                        <th class="title_td"> 厚 生 年 金</td>
+                        <th class="title_td"> 雇 用 保 険</td>
+                        <th class="title_td"> 社会保険料合計</td>
+                        <th class="title_td"> 課 税 対 象 額</td>
+                        <th class="title_td"> 所 得 税</td>
+                        <th class="title_td"> 住 民 税</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="data_td">{{salary_health_insurance_normal}}</td>
+                        <td class="data_td">{{salary_welfare_pension}}</td>
+                        <td class="data_td">{{salary_employment_insurance}}</td>
+                        <td class="data_td">{{salary_total_social_insurance}}</td>
+                        <td class="data_td">{{salary_total_social_insurance}}</td>
+                        <td class="data_td">{{salary_tax_income}}</td>
+                        <td class="data_td">{{salary_tax_amount}}</td>
+                    </tr>
+                    <tr>
+                        <td class="title_td">寮 費</td>
+                        <td class="title_td"></td>
+                        <td class="title_td"></td>
+                        <td class="title_td"></td>
+                        <td class="title_td"></td>
+                        <td class="title_td"></td>
+                        <td class="title_td"></td>
+                    </tr>
+                    <tr>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                    </tr>
+                    <tr>
+                        <td class="title_td"> </td>
+                        <td class="title_td"></td>
+                        <td class="title_td"></td>
+                        <td class="title_td">控 除 合 計</td>
+                        <td class="title_td">端 数 調 整</td>
+                        <td class="title_td">端数預け金計</td>
+                        <td class="title_td">差 引 支 給 額</td>
+                    </tr>
+                    <tr>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td">{{total_salary_deduction_amount}}</td>
+                        <td class="data_td"></td>
+                        <td class="data_td"></td>
+                        <td class="data_td">{{salary_paid_deduction_amount}}</td>
+                    </tr>
+                </tbody>
             </table>
+
+
+
+            <table cellpadding="1" cellspacing="1" style="margin-top:10px;width: 97%;border:1px solid #90EE90;border-collapse: collapse;">
+                <thead style="background-color:#90EE90;">
+                    <tr>
+                        <th rowspan="3" style="width:18px;background-color:#CEF2D3; text-align:center; font-size:10px; font-weight:bold; line-height:1.5; height: 60px !important;">
+                            <span style="display:inline-block;line-height:2;">勤 務</span><br>
+                            <span style="display:inline-block;line-height:2;">状 況</span>
+                        </th>
+                        <th class="title_td2">平日出勤</th>
+                        <th class="title_td2">休日出勤</th>
+                        <th class="title_td2">遅 刻</th>
+                        <th class="title_td2">早 退</th>
+                        <th class="title_td2">有 休</th>
+                        <th class="title_td2">代 休</th>
+                        <th class="title_td2">公 休</th>    
+                        <th class="title_td2">他の休日</th>
+                        <th class="title_td2">生理休暇</th>
+                        <th class="title_td2">休職日数</th>
+                        <th class="title_td2">欠 勤</th>
+                        <th class="title_td2" rowspan="2" style="max-width:20px !important;background-color:#CEF2D3; text-align:center; font-size:10px; font-weight:bold;">
+                            <span style="display:inline-block;text-align:center;margin-left: 10px;">有　休</span><br>
+                            <span style="display:inline-block;text-align:center;margin-left: 10px;">残日数</span>
+                        </th>
+                        <th class="title_td2">当年分</th>
+                        <th class="title_td2">前年分</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+
+                    </tr>
+                    <tr>
+                        <td class="title_td2">要出勤</td>
+                        <td class="title_td2">所定労働</td>
+                        <td class="title_td2">出勤</td>
+                        <td class="title_td2">給与控除</td>
+                        <td class="title_td2" colspan="4">時 間 外 手 当 の 内 訳  </td>
+                        <td class="title_td2" colspan="5">回  数  手  当  の  内  訳</td>
+                        <td class="title_td2">税額表</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" style="width:18px; background-color:#CEF2D3; text-align:center; font-size:10px; font-weight:bold; line-height:2;height: 60px !important;">
+                            <span style="display:inline-block;line-height:0.5;">日 数</span><br>
+                            <span style="display:inline-block;line-height:1.5;">時 間</span>
+                        </td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2">法定内</td>
+                        <td class="data_td2">平日</td>
+                        <td class="data_td2">平日深夜</td>
+                        <td class="data_td2">休日</td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2">月額表<br>甲欄</td>
+                    </tr>
+                    <tr>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2">休日深夜</td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2">６０ｈ超</td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2"></td>
+                        <td class="data_td2">
+                            <div class="data_td2" style="height: 14px;background-color:#CEF2D3;border:none">扶養等</div>
+                            <div>{{familycount}}人</div>
+                        </td>
+                    </tr>
+            </tbody>
+        </table>
+        <div style="margin-top: 10px;border: 1px solid #90EE90; width:100%; height: 150px; border-radius: 6px;">
+           <p style="margin-top: 126.5px;margin-left:20px;font-size:10px;">（注）この「給与支払明細書」は、大切に保管しておいてください。</p>
         </div>
     </div>
 </body>

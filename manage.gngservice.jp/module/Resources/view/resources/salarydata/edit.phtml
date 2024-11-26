@@ -940,7 +940,6 @@ function tocalctime($time){
     if (employment === "0" || employment === "") {
         let salaryAmount = removeCommasAndParse(form.total_salary_amount.value);
         let calculatedAmount = salaryAmount * (0.6 * 0.01);
-
         // 소수점 첫째 자리에서 반올림
         calculatedAmount = Math.round(calculatedAmount);
 
@@ -1023,8 +1022,7 @@ function tocalctime($time){
 
 
     function calc_certificate_income(){
-        let salaryAmount = removeCommasAndParse(form.total_salary_amount.value); // 지급 합계
-
+        let salaryAmount = removeCommasAndParse(form.total_salary_amount.value);
         const salary_certificate_income = salaryAmount - removeCommasAndParse(form.salary_total_social_insurance.value)
         document.getElementById("salary_certificate_income").value = formatNumberWithCommas(salary_certificate_income);    
     }
@@ -1034,12 +1032,10 @@ function tocalctime($time){
         let consent_amount = document.getElementById("consentId").value;
         let cats_price = document.getElementById("catsprice").value;
 
-        // consent_amount와 cats_price가 유효한 숫자인지 확인하고, 없으면 0으로 처리
         let consentAmountParsed = isNaN(consent_amount) ? 0 : parseInt(consent_amount);
         let catsPriceParsed = isNaN(cats_price) ? 0 : parseInt(cats_price);
 
         if (salary_expense_amount === "0" || salary_expense_amount === "") {
-            // 값들이 없으면 0을 설정
             let totalAmount = consentAmountParsed + catsPriceParsed;
             salary_expense_amount = formatNumberWithCommas(totalAmount > 0 ? totalAmount : 0);
             
@@ -1083,7 +1079,7 @@ function tocalctime($time){
             
         amount = isNaN(amount) ? "ERROR" : amount;
         document.getElementById("total_salary_amount").value = formatNumberWithCommas(amount);
-
+        updateSalaryInsurance();
         update_paid_deduction_amount();
     }
 
@@ -1105,19 +1101,31 @@ function tocalctime($time){
         update_paid_deduction_amount();
     }
 
-function update_paid_deduction_amount() {
-    const totalAmount = removeCommasAndParse(document.getElementById("total_salary_amount").value);
-    const deductionAmount = removeCommasAndParse(document.getElementById("total_salary_deduction_amount").value);
-    const paidDeductionAmount = totalAmount - deductionAmount;
+    function updateSalaryInsurance() {
+    let salaryAmount = removeCommasAndParse(document.getElementById("total_salary_amount").value);
+    if (!isNaN(salaryAmount) && salaryAmount > 0) {
+        // 보험액을 다시 계산
+        let calculatedAmount = salaryAmount * (0.6 * 0.01);
+        calculatedAmount = Math.round(calculatedAmount);  // 소수점 첫째 자리에서 반올림
 
-    document.getElementById("salary_paid_deduction_amount").value = formatNumberWithCommas(paidDeductionAmount);
-}
+        // 계산된 값으로 salary_employment_insurance 업데이트
+        document.getElementById("salary_employment_insurance").value = formatNumberWithCommas(calculatedAmount.toString());
+        }
+    }
 
-document.getElementById("salary_total_social_insurance").onchange = function(event) { deduction_calc_total(); };
-document.getElementById("salary_tax_income").onchange = function(event) { deduction_calc_total(); };
-document.getElementById("salary_tax_amount").onchange = function(event) { deduction_calc_total(); };
-document.getElementById("salary_total_deduction_other").onchange = function(event) { deduction_calc_total(); };
-</script>
+    function update_paid_deduction_amount() {
+        const totalAmount = removeCommasAndParse(document.getElementById("total_salary_amount").value);
+        const deductionAmount = removeCommasAndParse(document.getElementById("total_salary_deduction_amount").value);
+        const paidDeductionAmount = totalAmount - deductionAmount;
+
+        document.getElementById("salary_paid_deduction_amount").value = formatNumberWithCommas(paidDeductionAmount);
+    }
+
+    document.getElementById("salary_total_social_insurance").onchange = function(event) { deduction_calc_total(); };
+    document.getElementById("salary_tax_income").onchange = function(event) { deduction_calc_total(); };
+    document.getElementById("salary_tax_amount").onchange = function(event) { deduction_calc_total(); };
+    document.getElementById("salary_total_deduction_other").onchange = function(event) { deduction_calc_total(); };
+    </script>
 
 <script>
     document.getElementById("salary_base").onkeydown = function(event) {
@@ -1420,7 +1428,6 @@ $(function () {
 <script>
 window.onload = function () {
     var salaryStatus = document.getElementById("salary_status").value;
-    console.log(salary_status)
     var entryButton = document.getElementById("entryBtn");
     var employeeIdxValue = "<?php echo $this->setdata['employee_idx']; ?>";
 

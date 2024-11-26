@@ -362,14 +362,16 @@ class IndexController extends AbstractActionController
 				if (empty($p['month'])) {
 						$p['month'] = date("m");
 				}
-		
+						
+				$familyData = $restbl->getPdfFamilyCount($p);
+				$familyCount = isset($familyData[0]) ? count(array_filter($familyData[0], fn($value) => !empty($value))): 0;
+
 				// 급여 데이터 가져오기
 				$salaryData = $restbl->getSalaryDataForPdfInfo($p);
 		
 				if (empty($salaryData)) {
 						return json_encode(["error" => "No data available."]);
 				}
-		
 				// 급여 데이터 배열 처리
 				$result = [];
 
@@ -383,18 +385,27 @@ class IndexController extends AbstractActionController
 						$reiwaYear = $salary['year'] - 2018;  // 2024년은 令和 6年
 
 						// 급여 지급 월 계산 (10월 급여는 11월 1일 지급)
-						$salaryMonth = ($salary['month'] == 11) ? 10 : $salary['month'] - 1; // 11월이면 10월 급여
-						
+						$salaryMonth = $salary['month'] - 1;
+						if ($salaryMonth == 0) {
+								$salaryMonth = 12; // 1월의 저번 달은 12월
+								$reiwaYear--; // 작년으로 연도 감소
+						}						
 						// 급여 관련 텍스트
-						$salaryText = "令和 {$reiwaYear}年{$salaryMonth}月分給与（令和 {$reiwaYear}年{$salary['month']}月1日支給）";
-						$salaryTextShort = "（令和 {$reiwaYear}年{$salary['month']}月1日支給）";
+						$salaryText = "令和  {$reiwaYear}年{$salaryMonth}月分給与（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
+						$salaryTextShort = "（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
+
+						$totalSalary = $salary['salary_base'] + 
+						$salary['salary_overtime'] + 
+						$salary['salary_retire'] + 
+						$salary['salary_housing'] + 
+						$salary['salary_total_overtime_amount'];
 
 
 						$dir_route = $_SERVER['DOCUMENT_ROOT'] . "/pdf/";
 						$filename = "給与明細書_" . $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'] . ".pdf";
 						$html = file_get_contents($htmlTemplatePath);
-						// 데이터 동적 치환
 						$html = str_replace("{{year}}", $salary['year'], $html);
+						$html = str_replace("{{familycount}}", $familyCount, $html);
 						$html = str_replace("{{month}}", $salary['month'], $html);
 						$html = str_replace("{{salary_info}}", $salaryText, $html);
 						$html = str_replace("{{salary_infoshort}}", $salaryTextShort, $html);
@@ -411,6 +422,7 @@ class IndexController extends AbstractActionController
 						$html = str_replace("{{salary_retire}}", number_format($salary['salary_retire']), $html);
 						$html = str_replace("{{salary_housing}}", number_format($salary['salary_housing']), $html);
 						$html = str_replace("{{salary_total_overtime_amount}}", number_format($salary['salary_total_overtime_amount']), $html);
+						$html = str_replace("{{total_salary}}", number_format($totalSalary), $html);
 						$html = str_replace("{{salary_expense_amount}}", number_format($salary['salary_expense_amount']), $html);
 						$html = str_replace("{{salary_total_other_benefit_amount}}", number_format($salary['salary_total_other_benefit_amount']), $html);
 						$html = str_replace("{{salary_other_benefit_comment_1}}", $salary['salary_other_benefit_comment_1'], $html);
@@ -467,7 +479,7 @@ class IndexController extends AbstractActionController
 		
 						// PDF 파일 URL 생성
 						$pdf_url = "/pdf/" . $filename;
-		
+
 						// 결과 배열에 추가
 						$result[] = [
 								// "employee_id"
@@ -479,6 +491,41 @@ class IndexController extends AbstractActionController
 				echo json_encode($result);
 				exit;
 		}
+
+		// $contents_data = $dompdf->output();
+
+
+		// 				// PDF 파일 저장
+		// 				file_put_contents($dir_route . $filename, $contents_data);
+		
+		// 				// PDF 파일 URL 생성
+		// 				$pdf_url = "/pdf/" . $filename;
+		
+		// 				// 결과 배열에 추가
+		// 				$result[] = [
+		// 						// "employee_id"
+		// 						"employee_name" => $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'],
+		// 						"pdf_url" => $pdf_url
+		// 				];
+
+		// 				header('Pragma: public');
+		// 				header('Expires: 0');
+		// 				header('Content-Type: application/pdf');
+		// 				header('Content-Description: File Transfer');
+		// 						header("Content-Disposition: inline; filename*=UTF-8''" . rawurlencode($pdf_url));
+		// 				header('Content-Transfer-Encoding: binary');
+		// 				header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
+		// 				header('Content-Length: ' . strlen($contents_data));
+		// 				ob_clean();
+		// 				flush();
+		// 				echo $contents_data;
+
+
+		// 		}
+		// 		echo json_encode($result);
+		// 		exit;
+		// }
+		
 		
 		
 
@@ -608,7 +655,6 @@ class IndexController extends AbstractActionController
 
 				$familyData = $restbl->getFamilyCount($q);
 				$vm->familyCount = isset($familyData[0]) ? count(array_filter($familyData[0], fn($value) => !empty($value))): 0;
-
         $vm->settemplate('resources/salarydata/edit.phtml');
         return $vm;
     }

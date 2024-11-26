@@ -2460,6 +2460,94 @@ public function getReceiptInfo($q)
         return $resultsArray;
     }
 
+    public function getPdfFamilyCount($q)
+    {
+
+        $resultsArray = [];
+    
+        // `checkedStatementIdx`가 배열인지 확인
+        if (is_array($q['checkedStatementIdx'])) {
+            // 배열인 경우 각각의 값을 처리
+            foreach ($q['checkedStatementIdx'] as $employeeIdx) {
+                $qry = $this->sql->select("employee_info_familyinfo")
+                    ->columns([
+                        "first_name" => "first_name",
+                        "second_name" => "second_name",
+                        "third_name" => "third_name",
+                        "fourth_name" => "fourth_name",
+                        "fifth_name" => "fifth_name",
+                        "sixth_name" => "sixth_name",
+                        "seventh_name" => "seventh_name",
+                        "eighth_name" => "eighth_name",
+                        "ninth_name" => "ninth_name",
+                        "tenth_name" => "tenth_name",
+                        "eleventh_name" => "eleventh_name",
+                        "twelfth_name" => "twelfth_name",
+                        "thirteenth_child" => "thirteenth_child",
+                        "fourteenth_name" => "fourteenth_name",
+                        "fifteenth_name" => "fifteenth_name",
+                        "sixteenth_name" => "sixteenth_name",
+                        "seventeenth_name" => "seventeenth_name",
+                        "eighteenth_name" => "eighteenth_name",
+                        "nineteenth_name" => "nineteenth_name",
+                        "twentieth_name" => "twentieth_name",
+                    ])
+                    ->where([
+                        "employee_idx" => $employeeIdx, // 개별 값으로 WHERE 조건 추가
+                    ]);
+    
+                $statement = $this->sql->prepareStatementForSqlObject($qry);
+                $result = $statement->execute();
+    
+                // 결과를 배열에 병합
+                foreach ($result as $row) {
+                    $resultsArray[] = $row;
+                }
+            }
+        } else {
+            // 단일 값인 경우
+            $qry = $this->sql->select("employee_info_familyinfo")
+                ->columns([
+                    "first_name" => "first_name",
+                    "second_name" => "second_name",
+                    "third_name" => "third_name",
+                    "fourth_name" => "fourth_name",
+                    "fifth_name" => "fifth_name",
+                    "sixth_name" => "sixth_name",
+                    "seventh_name" => "seventh_name",
+                    "eighth_name" => "eighth_name",
+                    "ninth_name" => "ninth_name",
+                    "tenth_name" => "tenth_name",
+                    "eleventh_name" => "eleventh_name",
+                    "twelfth_name" => "twelfth_name",
+                    "thirteenth_child" => "thirteenth_child",
+                    "fourteenth_name" => "fourteenth_name",
+                    "fifteenth_name" => "fifteenth_name",
+                    "sixteenth_name" => "sixteenth_name",
+                    "seventeenth_name" => "seventeenth_name",
+                    "eighteenth_name" => "eighteenth_name",
+                    "nineteenth_name" => "nineteenth_name",
+                    "twentieth_name" => "twentieth_name",
+                ])
+                ->where([
+                    "employee_idx" => $q['checkedStatementIdx'], // 단일 값 처리
+                ]);
+    
+            $statement = $this->sql->prepareStatementForSqlObject($qry);
+            $result = $statement->execute();
+    
+            // 결과를 배열에 병합
+            foreach ($result as $row) {
+                $resultsArray[] = $row;
+            }
+        }
+    
+        // 결과 배열 반환
+        return $resultsArray;
+    }
+    
+
+
     public function changeStatus($p){
         $qry = $this->sql->update("employee_salarydata_detail")
         ->set([
