@@ -154,6 +154,7 @@ html {
 
                     </div>
                     <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" id="mailsend" name="mailsend">メール配信</button>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick='return false();'>閉じる</button>
                     </div>
                 </div>
@@ -347,7 +348,7 @@ html {
                     <td class='text-center'>
                         <input type='checkbox' id="newCheck" name='salary[]' value='${employee['employee_idx']}' onchange='toggleApprovalButton(this);' ${isChecked ? 'checked' : ''}>
                     </td>
-                    <td class='text-center '>
+                    <td class='text-center' style="width:144px;">
                         <a href='${employeeLink}'>${employee['employee_name_kanji_1']} ${employee['employee_name_kanji_2']}</a>
                     </td>
                     <td class='text-center'>${getEmployeeType(employee['employee_type'])}</td>
@@ -616,7 +617,6 @@ function toggleApprovalButton() {
             const tdElement = row.querySelector('.text-center.statusClass');
             if (tdElement) {
                 const salaryStatus = tdElement.getAttribute('data-salary-status');
-
                 if (salaryStatus == 1) {
                     hasApprovedStatus = true;
                 } else if (salaryStatus == 2) {
@@ -630,7 +630,7 @@ function toggleApprovalButton() {
 
     const isAnyChecked = Array.from(checkboxes).some(cb => cb.checked);
 
-    if (isAnyChecked && hasApprovedStatus && !hasDisapprovedStatus) {
+    if (isAnyChecked && hasApprovedStatus && !hasDisapprovedStatus && !hasStatementApprovedStatus) {
         approvalButton.classList.remove('disabled');
 
         approvalButton.onclick = function() {
@@ -644,6 +644,9 @@ function toggleApprovalButton() {
                 approveFunction(checkedIdx)
             }
         };
+    }else if(isAnyChecked && hasApprovedStatus && !hasDisapprovedStatus){
+        approvalButton.classList.add('disabled');
+
     } else if (isAnyChecked && hasStatementApprovedStatus && !hasDisapprovedStatus) {
             statementButton.classList.remove('disabled');
             const checkedStatementIdx = [];
@@ -664,7 +667,7 @@ function toggleApprovalButton() {
             }
             
             if (checkedStatementIdx.length > 0) {
-                pdfmodalFunction(checkedStatementIdx);
+                // pdfmodalFunction(checkedStatementIdx);
     } else {
         approvalButton.classList.add('disabled');
     }
@@ -871,7 +874,6 @@ $(function () {
 });
 
 function approveFunction(checkedIdx) {
-
     let completedRequests = 0;
     const totalRequests = checkedIdx.length;
     checkedIdx.forEach(idx => {
@@ -913,51 +915,144 @@ function approveFunction(checkedIdx) {
 
 document.getElementById("salary_write").addEventListener("click", function (event) {
     event.preventDefault();
-
-    const checkboxes = document.getElementsByName('salary[]');
-    const checkedStatementIdx = [];
-
-    checkboxes.forEach(checkbox => {
-        if (checkbox.checked) {
-            const row = checkbox.closest('tr');
-            const tdElement = row.querySelector('.text-center.statusClass');
-            if (tdElement) {
-                const salaryStatus = tdElement.getAttribute('data-salary-status');
-                if (salaryStatus == 2) {
-                    checkedStatementIdx.push(checkbox.value);
-                }
-            }
-        }
-    });
-
+    const checkedStatementIdx = getCheckedStatementIndices();
     if (checkedStatementIdx.length > 0) {
         pdfmodalFunction(checkedStatementIdx);
     } else {
-        alert("選択された項目のステータスが条件に合いません。");
+        alert("承認が完了したものだけを選択してください");
     }
 });
 
+document.getElementById("pdfAllDownload").addEventListener("click", function (event) {
+    event.preventDefault(); // 기본 동작 방지
+    if(confirm("PDFをダウンロードしますか？")){
+    // 체크된 항목 가져오기
+    const checkedStatementIdx = getCheckedStatementIndices();
+
+    if (checkedStatementIdx.length > 0) {
+        // 비동기 통신으로 서버 요청 및 PDF 다운로드 처리
+        fetchPdfDownloadUrls(checkedStatementIdx)
+            .then(downloadUrls => {
+                if (downloadUrls.length > 0) {
+                    bulkDownload(downloadUrls); // URL 리스트를 사용해 파일 일괄 다운로드
+                } else {
+                    alert("ダウンロード可能なファイルがありません。");
+                }
+            })
+            .catch(error => {
+                console.error("エラー:", error);
+                alert("サーバーとの通信中にエラーが発生しました。");
+            });
+    } else {
+        alert("承認が完了したものだけを選択してください");
+    }
+}
+});
 
 function getCheckedStatementIndices() {
-    const checkboxes = document.querySelectorAll("input[type='checkbox']");
-    const checkedStatementIdx = [];
-
-    checkboxes.forEach(checkbox => {
-        if (checkbox.checked) {
+    return Array.from(document.querySelectorAll("input[name='salary[]']:checked"))
+        .filter(checkbox => {
             const row = checkbox.closest("tr");
             const tdElement = row.querySelector(".text-center.statusClass");
-
-            if (tdElement) {
-                const salaryStatus = tdElement.getAttribute("data-salary-status");
-                if (salaryStatus == 2) {
-                    checkedStatementIdx.push(checkbox.value);
-                }
-            }
-        }
-    });
-
-    return checkedStatementIdx;
+            return tdElement && tdElement.getAttribute("data-salary-status") == 2;
+        })
+        .map(checkbox => checkbox.value);
 }
+
+// function pdfmodalFunction(checkedStatementIdx) {
+//     const modalBody = document.getElementById("modal-body");
+//     modalBody.innerHTML = ""; // 초기화
+
+//     fetch("downloadPdf", {
+//         method: "POST",
+//         body: new URLSearchParams(checkedStatementIdx.map(idx => ["checkedStatementIdx[]", idx]))
+//     })
+//         .then(response => response.json())
+//         .then(responseData => {
+//             if (Array.isArray(responseData)) {
+//                 const downloadUrls = responseData.map(item => {
+//                     if (item.employee_name && item.pdf_url) {
+//                         const container = document.createElement("div");
+//                         container.style.display = "flex";
+//                         container.style.gap = "10px";
+
+//                         const employeeName = document.createElement("span");
+//                         employeeName.textContent = "名前: " + item.employee_name;
+//                         container.appendChild(employeeName);
+
+//                         const downloadLink = document.createElement("a");
+//                         downloadLink.href = item.pdf_url;
+//                         downloadLink.textContent = "PDF ダウンロード";
+//                         downloadLink.target = "_blank";
+//                         container.appendChild(downloadLink);
+
+//                         modalBody.appendChild(container);
+
+//                         return item.pdf_url;
+//                     }
+//                 });
+
+//                 document.getElementById("pdfAllDownload").onclick = function (event) {
+//                     event.preventDefault();
+//                     bulkDownload(downloadUrls);
+//                 };
+//             } else {
+//                 modalBody.textContent = "サーバー応答データが正しくありません。";
+//             }
+//         })
+//         .catch(error => {
+//             console.error("Fetch error:", error);
+//             modalBody.textContent = "サーバーとの接続に失敗しました。";
+//         })
+//         .finally(() => {
+//             $("#salaryModal").modal("show");
+//         });
+// }
+
+// function bulkDownload(downloadUrls) {
+//     downloadUrls.forEach(url => {
+//         const link = document.createElement("a");
+//         link.href = url;
+//         link.download = "";
+//         link.target = "_blank";
+//         link.click();
+//     });
+// }
+
+// $('#salaryModal').on('hidden.bs.modal', function () {
+//     document.getElementById("modal-body").innerHTML = "";
+// });
+
+
+
+// document.getElementById("salary_write").addEventListener("click", function (event) {
+//     event.preventDefault(); 
+
+//     const checkboxes = document.getElementsByName('salary[]');
+//     const checkedStatementIdx = [];
+
+//     checkboxes.forEach(checkbox => {
+//         if (checkbox.checked) {
+//             const row = checkbox.closest('tr');
+//             const tdElement = row.querySelector('.text-center.statusClass');
+//             if (tdElement) {
+//                 const salaryStatus = tdElement.getAttribute('data-salary-status');
+//                 if (salaryStatus == 2) {
+//                     checkedStatementIdx.push(checkbox.value);
+//                 }
+//             }
+//         }
+//     });
+
+//     if (checkedStatementIdx.length > 0) {
+//         // PDF 모달을 열기 전에 필요한 데이터를 준비하고 모달을 표시
+//         pdfmodalFunction(checkedStatementIdx);
+//     } else {
+//         alert("選択された項目のステータスが条件に合いません。");
+//     }
+// });
+
+
 
 function pdfmodalFunction(checkedStatementIdx) {
     const modalBody = document.getElementById("modal-body");
@@ -968,15 +1063,13 @@ function pdfmodalFunction(checkedStatementIdx) {
 
     const postData = new FormData();
     checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
-
     xhr.onload = function () {
         if (xhr.status === 200) {
             try {
                 const responseData = JSON.parse(xhr.responseText);
 
                 if (Array.isArray(responseData)) {
-                    const downloadUrls = []; // PDF URL 저장 배열
-
+                    const downloadUrls = [];
                     responseData.forEach(item => {
                         if (item.employee_name && item.pdf_url) {
                             downloadUrls.push(item.pdf_url);
@@ -994,20 +1087,13 @@ function pdfmodalFunction(checkedStatementIdx) {
                             downloadLink.textContent = "PDF ダウンロード";
                             downloadLink.target = "_blank";
                             downloadLink.download = "";
+                            sendPdf(checkedStatementIdx)
 
                             container.appendChild(downloadLink);
 
                             modalBody.appendChild(container);
                         }
                     });
-
-                    // PDF 일괄 다운로드 이벤트 설정
-                    const bulkDownloadButton = document.getElementById("pdfAllDownload");
-                    bulkDownloadButton.onclick = function (event) {
-                        event.preventDefault(); // 기본 동작 방지
-                        bulkDownload(downloadUrls);
-                    };
-
                 } else {
                     modalBody.textContent = "サーバー応答データが正しくありません。";
                 }
@@ -1018,26 +1104,62 @@ function pdfmodalFunction(checkedStatementIdx) {
         } else {
             modalBody.textContent = "サーバーとの接続に失敗しました。";
         }
+
+        // 모달을 버튼 클릭시만 표시
         $("#salaryModal").modal("show");
     };
     xhr.send(postData);
 }
 
-// 일괄 다운로드 함수
+
+function fetchPdfDownloadUrls(checkedStatementIdx) {
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "downloadPdf", true);
+
+        const postData = new FormData();
+        checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                try {
+                    const responseData = JSON.parse(xhr.responseText);
+                    const downloadUrls = Array.isArray(responseData)
+                        ? responseData.map(item => item.pdf_url).filter(url => url)
+                        : [];
+                    resolve(downloadUrls);
+                } catch (e) {
+                    console.error("JSON parsing error:", e);
+                    reject("サーバーの応答データが無効です。");
+                }
+            } else {
+                reject("サーバーとの接続に失敗しました。");
+            }
+        };
+        
+        xhr.onerror = function () {
+            reject("サーバーとの通信中にエラーが発生しました。");
+        };
+
+        xhr.send(postData);
+    });
+}
+
 function bulkDownload(downloadUrls) {
     downloadUrls.forEach(url => {
         const link = document.createElement("a");
         link.href = url;
-        link.download = ""; // 서버에서 다운로드 이름 지정
+        link.download = "";
         link.target = "_blank";
         link.click();
     });
 }
 
-// 모달 숨김 시 내용 초기화
 $('#salaryModal').on('hidden.bs.modal', function () {
     document.getElementById("modal-body").innerHTML = "";
 });
 
-
+function sendPdf(checkedStatementIdx){
+    
+}
 </script>
