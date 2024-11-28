@@ -549,6 +549,7 @@ class IndexController extends AbstractActionController
     if (empty($p['month'])) {
         $p['month'] = date("m");
     }
+    $previousMonth = date("m", strtotime("-1 month"));
 
     // 데이터 가져오기
     $restbl = $this->getServiceLocator()->get('ResourcesTable');
@@ -561,7 +562,6 @@ class IndexController extends AbstractActionController
             $employeeMails[] = $row['company_mail'];
         }
     }
-
     // 배열 길이 확인
     if (count($employeeMails) !== count($p['pdfUrls'])) {
         return new JsonModel([
@@ -578,7 +578,8 @@ class IndexController extends AbstractActionController
     $param['managerEmail'] = $param['config']['smtp']['connection_config']['username'];
     $param['password'] = $param['config']['db']['password'];
     $param['smtp_password'] = $param['config']['smtp']['connection_config']['password'];
-    $param['title'] = "【11月分】給与明細｜株式会社ジエンジサービス";
+    $param['title'] = "【{{month}}月分】給与明細｜株式会社ジエンジサービス";
+    $param["title"] = str_replace("{{month}}", $previousMonth, $param["title"]);
 
     $successCount = 0;
     $failCount = 0;
@@ -586,10 +587,19 @@ class IndexController extends AbstractActionController
 
     // 이메일 및 PDF 전송
     foreach ($employeeMails as $key => $email) {
+        $employeeName = isset($getIdx[$key]['employee_name_kanji_1']) ? $getIdx[$key]['employee_name_kanji_1'] : '';
+        $employeeName .= isset($getIdx[$key]['employee_name_kanji_2']) ? $getIdx[$key]['employee_name_kanji_2'] : '';
+        $employeeName = !empty($employeeName) ? $employeeName : '社員名なし';
+        
         $param['email'] = $email;
-        $param['content'] = "給与明細が添付されています。";
+        $param['content'] = "{{employee_name}}様\n\n"
+                          . "お疲れ様です。\n"
+                          . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
+                          . "株式会社ジエンジサービス\n"
+                          . "代表取締役　宋　齊鎬\n";
         $param['attachment'] = $p['pdfUrls'][$key]; // PDF URL 추가
 
+        $param["content"] = str_replace("{{employee_name}}", $employeeName, $param["content"]);
         try {
             // PDF 첨부 및 메일 발송
             $mail->mailsender($param); // 첨부 파일 메서드 호출
