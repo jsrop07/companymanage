@@ -1196,7 +1196,7 @@ function sendPdfListener() {
     if(confirm("給与明細書を転送しますか？")){
         // OK 버튼을 누르면 submitLoading 모달을 띄운다
         $('#submitLoading').modal('show');
-        document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 診断依頼中。。。<br>少々お待ちください。</span>";
+        document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与明細書転送中。。。<br>少々お待ちください。</span>";
 
         const xhr = new XMLHttpRequest();
         xhr.open("POST", "pdfmailsend", true);
@@ -1217,7 +1217,7 @@ function sendPdfListener() {
                 console.log("メール送信に失敗しました。");
             }
         };
-
+        
         xhr.send(postData);
     }
 }
