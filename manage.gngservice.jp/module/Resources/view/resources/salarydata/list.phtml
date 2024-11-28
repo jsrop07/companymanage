@@ -323,6 +323,17 @@ html {
 
 
 
+    <div class="modal" tabindex="-1" role="dialog" id="submitLoading">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <h3 style="text-align:center;" id="processing" style="margin-top: -200px;"></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
 <script>
     function showSalaryDetails() {
     const memberInfo = <?php echo json_encode($this->data['memberinfo']); ?>;
@@ -1052,6 +1063,13 @@ function getCheckedStatementIndices() {
 //     }
 // });
 
+// 버튼 참조
+const mailsendButton = document.getElementById("mailsend");
+
+// 이벤트 리스너 함수 (참조 고정)
+function sendPdfListener(event) {
+    sendPdf(event.target.checkedStatementIdx);
+}
 
 
 function pdfmodalFunction(checkedStatementIdx) {
@@ -1062,18 +1080,18 @@ function pdfmodalFunction(checkedStatementIdx) {
     xhr.open("POST", "downloadPdf", true);
 
     const postData = new FormData();
+    const pdfUrls = [];
+
     checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
+
     xhr.onload = function () {
         if (xhr.status === 200) {
             try {
                 const responseData = JSON.parse(xhr.responseText);
 
                 if (Array.isArray(responseData)) {
-                    const downloadUrls = [];
                     responseData.forEach(item => {
                         if (item.employee_name && item.pdf_url) {
-                            downloadUrls.push(item.pdf_url);
-
                             const container = document.createElement("div");
                             container.style.display = "flex";
                             container.style.gap = "10px";
@@ -1087,13 +1105,24 @@ function pdfmodalFunction(checkedStatementIdx) {
                             downloadLink.textContent = "PDF ダウンロード";
                             downloadLink.target = "_blank";
                             downloadLink.download = "";
-                            sendPdf(checkedStatementIdx)
-
                             container.appendChild(downloadLink);
 
                             modalBody.appendChild(container);
+
+                            // PDF URL 추가
+                            pdfUrls.push(item.pdf_url);
                         }
                     });
+
+                    // 기존 리스너 제거
+                    mailsendButton.removeEventListener("click", sendPdfListener);
+
+                    // 버튼에 최신 데이터 전달
+                    mailsendButton.checkedStatementIdx = checkedStatementIdx;
+                    mailsendButton.pdfUrls = pdfUrls; // PDF URL 추가
+
+                    // 새로운 리스너 추가
+                    mailsendButton.addEventListener("click", sendPdfListener);
                 } else {
                     modalBody.textContent = "サーバー応答データが正しくありません。";
                 }
@@ -1105,9 +1134,10 @@ function pdfmodalFunction(checkedStatementIdx) {
             modalBody.textContent = "サーバーとの接続に失敗しました。";
         }
 
-        // 모달을 버튼 클릭시만 표시
+        // 모달 표시
         $("#salaryModal").modal("show");
     };
+
     xhr.send(postData);
 }
 
@@ -1159,7 +1189,37 @@ $('#salaryModal').on('hidden.bs.modal', function () {
     document.getElementById("modal-body").innerHTML = "";
 });
 
-function sendPdf(checkedStatementIdx){
-    
+function sendPdfListener() {
+    const checkedStatementIdx = this.checkedStatementIdx || [];
+    const pdfUrls = this.pdfUrls || [];
+
+    if(confirm("給与明細書を転送しますか？")){
+        // OK 버튼을 누르면 submitLoading 모달을 띄운다
+        $('#submitLoading').modal('show');
+        document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与明細書転送中。。。<br>少々お待ちください。</span>";
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "pdfmailsend", true);
+
+        const postData = new FormData();
+        checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
+        pdfUrls.forEach(url => postData.append("pdfUrls[]", url));
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                const responseData = JSON.parse(xhr.responseText);
+                if (responseData.status === "OK") {
+                    alert("メールを正常に送信しました。")
+                    location.reload();
+                }
+                console.log(responseData);
+            } else {
+                console.log("メール送信に失敗しました。");
+            }
+        };
+        
+        xhr.send(postData);
+    }
 }
+
 </script>
