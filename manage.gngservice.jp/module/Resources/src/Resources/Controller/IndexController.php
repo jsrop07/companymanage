@@ -22,6 +22,8 @@ use DOMPDFModule\View\Model\PdfModel;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
+use Resources\Model\MailRequest;
+
 use Zend\Paginator\Paginator;
 use Zend\Paginator\Adapter\ArrayAdapter;
 
@@ -354,7 +356,7 @@ class IndexController extends AbstractActionController
 		{
 				$p = $this->params()->fromPost();
 				$restbl = $this->getServiceLocator()->get('ResourcesTable');
-				
+
 				// 기본 날짜 값 설정
 				if (empty($p['dates'])) {
 						$p['dates'] = date("Y");
@@ -384,12 +386,13 @@ class IndexController extends AbstractActionController
 
 						$reiwaYear = $salary['year'] - 2018;  // 2024년은 令和 6年
 
-						// 급여 지급 월 계산 (10월 급여는 11월 1일 지급)
 						$salaryMonth = $salary['month'] - 1;
 						if ($salaryMonth == 0) {
-								$salaryMonth = 12; // 1월의 저번 달은 12월
-								$reiwaYear--; // 작년으로 연도 감소
+								$salaryMonth = 12;
+								$reiwaYear--;
 						}						
+						$today = date('Ymd');  
+
 						// 급여 관련 텍스트
 						$salaryText = "令和  {$reiwaYear}年{$salaryMonth}月分給与（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
 						$salaryTextShort = "（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
@@ -400,9 +403,8 @@ class IndexController extends AbstractActionController
 						$salary['salary_housing'] + 
 						$salary['salary_total_overtime_amount'];
 
-
 						$dir_route = $_SERVER['DOCUMENT_ROOT'] . "/pdf/";
-						$filename = "給与明細書_" . $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'] . ".pdf";
+						$filename = "給与明細書_" . $today . "_" . $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'] . ".pdf";
 						$html = file_get_contents($htmlTemplatePath);
 						$html = str_replace("{{year}}", $salary['year'], $html);
 						$html = str_replace("{{familycount}}", $familyCount, $html);
@@ -464,7 +466,6 @@ class IndexController extends AbstractActionController
 						$html = str_replace("{{employee_no}}", $salary['employee_no'], $html);
 						$html = str_replace("{{employee_name_kanji_1}}", $salary['employee_name_kanji_1'], $html);
 						$html = str_replace("{{employee_name_kanji_2}}", $salary['employee_name_kanji_2'], $html);
-						// Dompdf 초기화
 						$options = new Options();
 						$dompdf = new Dompdf();
 						$dompdf->set_option("paperSize", "a4");
@@ -474,13 +475,10 @@ class IndexController extends AbstractActionController
 						$dompdf->loadHtml($html, 'UTF-8');
 						$dompdf->render();
 		
-						// PDF 파일 저장
 						file_put_contents($dir_route . $filename, $dompdf->output());
 		
-						// PDF 파일 URL 생성
 						$pdf_url = "/pdf/" . $filename;
 
-						// 결과 배열에 추가
 						$result[] = [
 								// "employee_id"
 								"employee_name" => $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'],
@@ -527,7 +525,93 @@ class IndexController extends AbstractActionController
 		// }
 		
 		
-		
+		public function getConfig(){
+			if(isset($_SERVER['DOCUMENT_ROOT']) && $_SERVER['DOCUMENT_ROOT']!=''){
+					$droot = $_SERVER['DOCUMENT_ROOT'];
+			}else{
+					$droot = "abc";
+			}
+			if(is_file($droot.'/../config/autoload/local.php')){
+				$config = require $droot.'/../config/autoload/global.php';
+			}else{
+					$config = require $droot.'/../config/autoload/global.php';
+			}
+			return $config;
+	}
+
+
+	public function pdfmailsendAction()
+{
+    $p = $this->params()->fromPost();
+    if (empty($p['dates'])) {
+        $p['dates'] = date("Y");
+    }
+    if (empty($p['month'])) {
+        $p['month'] = date("m");
+    }
+
+    // 데이터 가져오기
+    $restbl = $this->getServiceLocator()->get('ResourcesTable');
+    $getIdx = $restbl->getSalaryDataForPdfInfo($p);
+
+    // 이메일 및 PDF URL 매핑
+    $employeeMails = [];
+    foreach ($getIdx as $row) {
+        if (isset($row['company_mail'])) {
+            $employeeMails[] = $row['company_mail'];
+        }
+    }
+
+    // 배열 길이 확인
+    if (count($employeeMails) !== count($p['pdfUrls'])) {
+        return new JsonModel([
+            'status' => 'ERROR',
+            'message' => 'メールアドレスとPDF URLの数が一致しません。',
+        ]);
+    }
+
+    // 관리자 정보 및 메일 설정
+    $managerInfo = $_SESSION['userInfo'];
+
+    $mail = new MailRequest();
+    $param['config'] = $this->getConfig();
+    $param['managerEmail'] = $param['config']['smtp']['connection_config']['username'];
+    $param['password'] = $param['config']['db']['password'];
+    $param['smtp_password'] = $param['config']['smtp']['connection_config']['password'];
+    $param['title'] = "【11月分】給与明細｜株式会社ジエンジサービス";
+
+    $successCount = 0;
+    $failCount = 0;
+    $errors = [];
+
+    // 이메일 및 PDF 전송
+    foreach ($employeeMails as $key => $email) {
+        $param['email'] = $email;
+        $param['content'] = "給与明細が添付されています。";
+        $param['attachment'] = $p['pdfUrls'][$key]; // PDF URL 추가
+
+        try {
+            // PDF 첨부 및 메일 발송
+            $mail->mailsender($param); // 첨부 파일 메서드 호출
+            $successCount++;
+        } catch (\Exception $e) {
+            $failCount++;
+            $errors[] = [
+                'email' => $email,
+                'error' => $e->getMessage(),
+            ];
+        }
+    }
+
+    return new JsonModel([
+        'status' => $failCount === 0 ? 'OK' : 'PARTIAL_FAIL',
+        'successCount' => $successCount,
+        'failCount' => $failCount,
+        'errors' => $errors,
+    ]);
+}
+
+	
 
 		public function salaryregisterAction() {
 			$vm = new ViewModel();
@@ -553,9 +637,8 @@ class IndexController extends AbstractActionController
 					'total_count_taxIncome' => $p['total_count_taxIncome'],
 				];
 			if (empty($p['routeId']) && $p['salaryentry'] == "salaryentry") {
-					// Insert 쿼리 실행
 					$restbl->insertSalaryInfo($arr);
-	
+				
 					echo "
 					<script>
 					self.location.href='/resources/salarydata';

@@ -2599,7 +2599,7 @@ public function getReceiptInfo($q)
                     "end_date" => "",
                 ));
             $qry->join("employee_info_1", "employee_salarydata_detail.employee_idx = employee_info_1.employee_idx", 
-                        array("employee_no" => "employee_no", "employee_name_kanji_1" => "employee_name_kanji_1", "employee_name_kanji_2" => "employee_name_kanji_2"), 
+                        array("employee_no" => "employee_no", "employee_name_kanji_1" => "employee_name_kanji_1", "employee_name_kanji_2" => "employee_name_kanji_2", "company_mail" => "company_mail"), 
                         "INNER");
     
             // 쿼리 실행 및 결과 가져오기
@@ -2613,4 +2613,36 @@ public function getReceiptInfo($q)
 
         return $results;  // 모든 결과 반환
     }
+
+    public function getEmployeeMail($p)
+    {
+        // $p에서 'checkedStatementIdx' 배열을 가져옵니다.
+        $checkedStatementIdx = $p['checkedStatementIdx'];
+    
+        // Sql 객체 생성
+        $sql = $this->sql;
+    
+        // 'employee_info_1' 테이블에서 employee_idx가 checkedStatementIdx 배열에 포함된 데이터 조회
+        $qry = $sql->select("employee_info_1");
+    
+        // 'employee_idx'가 checkedStatementIdx 배열에 포함된 값들을 찾도록 조건 추가
+        $qry->where(['employee_idx IN' => $checkedStatementIdx]);
+    
+        // Adapter 객체를 통해 쿼리 실행
+        $adapter = $this->getAdapter();  // Adapter는 데이터베이스 연결을 처리하는 객체입니다.
+        $sqlString = $sql->buildSqlString($qry); // SQL 쿼리 문자열 생성
+        $resultSet = $adapter->query($sqlString, \Zend\Db\Adapter\Platform\PlatformInterface::QUERY_MODE_EXECUTE);
+    
+        // 결과에서 company_mail만 추출
+        $employeeMails = [];
+        foreach ($resultSet as $row) {
+            $employeeMails[] = $row['company_mail'];
+        }
+    
+        // 디버깅을 위한 출력
+        print_r($employeeMails); exit;
+    
+        return $employeeMails;
+    }
+    
 }
