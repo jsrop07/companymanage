@@ -723,7 +723,7 @@ function tocalctime($time){
                             </p>
                             ＝
                             <p class='cardbox cardboxcasesizebig'>
-                                控除１
+                                寮費
                                 <br/>
                                 金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_1' id='salary_deduction_amount_1' value='<?php
                                     if($this->data['salary_deduction_amount_1']!=''){
@@ -1020,13 +1020,14 @@ function tocalctime($time){
         return age;
     }
 
-
     function calc_certificate_income(){
         let salaryAmount = removeCommasAndParse(form.total_salary_amount.value);
-        const salary_certificate_income = salaryAmount - removeCommasAndParse(form.salary_total_social_insurance.value)
+        let salary_total_default_amount = removeCommasAndParse(form.salary_total_default_amount.value);
+        let salary_total_overtime_amount = removeCommasAndParse(form.salary_total_overtime_amount.value);
+        const salary_certificate_income = salary_total_default_amount + salary_total_overtime_amount - removeCommasAndParse(form.salary_total_social_insurance.value)
         document.getElementById("salary_certificate_income").value = formatNumberWithCommas(salary_certificate_income);    
     }
-
+    
     function calc_expense_amount() {
         let salary_expense_amount = document.getElementById("salary_expense_amount").value;
         let consent_amount = document.getElementById("consentId").value;

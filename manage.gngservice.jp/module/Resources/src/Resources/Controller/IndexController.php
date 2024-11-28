@@ -367,24 +367,20 @@ class IndexController extends AbstractActionController
 						
 				$familyData = $restbl->getPdfFamilyCount($p);
 				$familyCount = isset($familyData[0]) ? count(array_filter($familyData[0], fn($value) => !empty($value))): 0;
-
 				// 급여 데이터 가져오기
 				$salaryData = $restbl->getSalaryDataForPdfInfo($p);
-		
+                
 				if (empty($salaryData)) {
 						return json_encode(["error" => "No data available."]);
 				}
 				// 급여 데이터 배열 처리
-				$result = [];
-
+				$result = [];   
 				foreach ($salaryData as $salary) {
 						$htmlTemplatePath = $_SERVER['DOCUMENT_ROOT'] . "/pdf/salary_sheet.html";
 						if (!file_exists($htmlTemplatePath)) {
 								return json_encode(["error" => "HTML template not found"]);
 						}
-
-
-						$reiwaYear = $salary['year'] - 2018;  // 2024년은 令和 6年
+						$reiwaYear = $salary['year'] - 2018;
 
 						$salaryMonth = $salary['month'] - 1;
 						if ($salaryMonth == 0) {
@@ -397,12 +393,8 @@ class IndexController extends AbstractActionController
 						$salaryText = "令和  {$reiwaYear}年{$salaryMonth}月分給与（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
 						$salaryTextShort = "（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
 
-						$totalSalary = $salary['salary_base'] + 
-						$salary['salary_overtime'] + 
-						$salary['salary_retire'] + 
-						$salary['salary_housing'] + 
-						$salary['salary_total_overtime_amount'];
-
+						$totalSalary = $salary['salary_base'] + $salary['salary_overtime'] + $salary['salary_retire'] + $salary['salary_housing'] + $salary['salary_total_overtime_amount'];
+                        $totalSalaryNocommute = $salary['salary_total_default_amount']+$salary['salary_total_overtime_amount'];
 						$dir_route = $_SERVER['DOCUMENT_ROOT'] . "/pdf/";
 						$filename = "給与明細書_" . $today . "_" . $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'] . ".pdf";
 						$html = file_get_contents($htmlTemplatePath);
@@ -418,6 +410,7 @@ class IndexController extends AbstractActionController
 						$html = str_replace("{{total_salary_amount}}", number_format($salary['total_salary_amount']), $html);
 						$html = str_replace("{{salary_total_default_amount}}", number_format($salary['salary_total_default_amount']), $html);
 						$html = str_replace("{{total_salary_deduction_amount}}", number_format($salary['total_salary_deduction_amount']), $html);
+						$html = str_replace("{{totalSalaryNocommute}}", number_format($salary['totalSalaryNocommute']), $html);
 						$html = str_replace("{{salary_base}}", number_format($salary['salary_base']), $html);
 						$html = str_replace("{{salary_overtime}}", number_format($salary['salary_overtime']), $html);
 						$html = str_replace("{{salary_position}}", number_format($salary['salary_position']), $html);
@@ -474,15 +467,13 @@ class IndexController extends AbstractActionController
 						$dompdf->setPaper('a4', 'portrait');
 						$dompdf->loadHtml($html, 'UTF-8');
 						$dompdf->render();
-		
 						file_put_contents($dir_route . $filename, $dompdf->output());
-		
 						$pdf_url = "/pdf/" . $filename;
 
 						$result[] = [
-								// "employee_id"
-								"employee_name" => $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'],
-								"pdf_url" => $pdf_url
+                            // "employee_id"
+                            "employee_name" => $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'],
+                            "pdf_url" => $pdf_url
 						];
 
 				}
@@ -685,6 +676,7 @@ class IndexController extends AbstractActionController
             $p = array_map(function($value) {
                 return is_string($value) ? str_replace(',', '', $value) : $value;
         		}, $p);
+
             $res=$restbl->setSalaryDataInfo($p);
 
             header('Content-Type: text/html; charset=utf-8');
@@ -746,8 +738,8 @@ class IndexController extends AbstractActionController
         $vm->employeelist = $restbl->getEmployeeList($param);
         $vm->consentdata = $restbl->getConsentinfo($q);
 
-				$familyData = $restbl->getFamilyCount($q);
-				$vm->familyCount = isset($familyData[0]) ? count(array_filter($familyData[0], fn($value) => !empty($value))): 0;
+        $familyData = $restbl->getFamilyCount($q);
+        $vm->familyCount = isset($familyData[0]) ? count(array_filter($familyData[0], fn($value) => !empty($value))): 0;
         $vm->settemplate('resources/salarydata/edit.phtml');
         return $vm;
     }
@@ -811,7 +803,6 @@ class IndexController extends AbstractActionController
 			exit;
 		}
 
-
 		$image=$this->transparentImage($_SERVER['DOCUMENT_ROOT'].'/include/gng_hanko.png');
 		$fileinfo=getimagesize($_SERVER['DOCUMENT_ROOT'].'/include/gng_hanko.png');
 		$image_data = 'data:'.$fileinfo['mime'] . ';base64,' . base64_encode($image);
@@ -828,11 +819,8 @@ class IndexController extends AbstractActionController
 		}
 		$html = str_replace("{{corp_name}}",$config['corp']['name'],$html);
 
-
-
-
 		$filename="「".$salary['grade_up_date']."」".$data['depart_name']." ".$data['data1']['employee_name_kanji_1'].$data['data1']['employee_name_kanji_2']." ".$data['position_name']." 給与辞令.pdf";
-
+        
 		if(!is_dir($_SERVER['DOCUMENT_ROOT'] . "/../data/rank")){
 			mkdir($_SERVER['DOCUMENT_ROOT'] . "/../data/rank");
 		}
@@ -878,8 +866,6 @@ class IndexController extends AbstractActionController
 		ob_clean();
 		flush();
 		echo $contentsChange;
-
-
 	}
 
 	private function transparentImage($file) {
