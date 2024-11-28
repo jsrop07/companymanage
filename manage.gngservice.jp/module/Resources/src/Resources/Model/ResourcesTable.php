@@ -2462,10 +2462,8 @@ public function getReceiptInfo($q)
 
     public function getPdfFamilyCount($q)
     {
-
         $resultsArray = [];
     
-        // `checkedStatementIdx`가 배열인지 확인
         if (is_array($q['checkedStatementIdx'])) {
             // 배열인 경우 각각의 값을 처리
             foreach ($q['checkedStatementIdx'] as $employeeIdx) {
@@ -2530,12 +2528,12 @@ public function getReceiptInfo($q)
                     "twentieth_name" => "twentieth_name",
                 ])
                 ->where([
-                    "employee_idx" => $q['checkedStatementIdx'], // 단일 값 처리
+                    "employee_idx" => $q['checkedStatementIdx'],
                 ]);
-    
+                
             $statement = $this->sql->prepareStatementForSqlObject($qry);
             $result = $statement->execute();
-    
+
             // 결과를 배열에 병합
             foreach ($result as $row) {
                 $resultsArray[] = $row;

@@ -364,10 +364,11 @@ class IndexController extends AbstractActionController
 				if (empty($p['month'])) {
 						$p['month'] = date("m");
 				}
-						
+				
 				$familyData = $restbl->getPdfFamilyCount($p);
 				$familyCount = isset($familyData[0]) ? count(array_filter($familyData[0], fn($value) => !empty($value))): 0;
-				// 급여 데이터 가져오기
+                
+                // 급여 데이터 가져오기
 				$salaryData = $restbl->getSalaryDataForPdfInfo($p);
                 
 				if (empty($salaryData)) {
