@@ -356,46 +356,46 @@ class IndexController extends AbstractActionController
 		{
 				$p = $this->params()->fromPost();
 				$restbl = $this->getServiceLocator()->get('ResourcesTable');
-
-				// 기본 날짜 값 설정
+                
 				if (empty($p['dates'])) {
 						$p['dates'] = date("Y");
 				}
 				if (empty($p['month'])) {
 						$p['month'] = date("m");
 				}
-				
 				$familyData = $restbl->getPdfFamilyCount($p);
-				$familyCount = isset($familyData[0]) ? count(array_filter($familyData[0], fn($value) => !empty($value))): 0;
-                
-                // 급여 데이터 가져오기
-				$salaryData = $restbl->getSalaryDataForPdfInfo($p);
+				
+                $salaryData = $restbl->getSalaryDataForPdfInfo($p);
                 
 				if (empty($salaryData)) {
 						return json_encode(["error" => "No data available."]);
 				}
-				// 급여 데이터 배열 처리
-				$result = [];   
-				foreach ($salaryData as $salary) {
-						$htmlTemplatePath = $_SERVER['DOCUMENT_ROOT'] . "/pdf/salary_sheet.html";
+                
+                $result = [];   
+                foreach ($salaryData as $index => $salary) {
+                    $htmlTemplatePath = $_SERVER['DOCUMENT_ROOT'] . "/pdf/salary_sheet.html";
 						if (!file_exists($htmlTemplatePath)) {
 								return json_encode(["error" => "HTML template not found"]);
 						}
+                        $familyCount = 0;
+                        if (isset($familyData[$index])) {
+                            $familyCount = count(array_filter($familyData[$index], fn($value) => !empty($value)));
+                        }
 						$reiwaYear = $salary['year'] - 2018;
-
+                        
 						$salaryMonth = $salary['month'] - 1;
 						if ($salaryMonth == 0) {
 								$salaryMonth = 12;
 								$reiwaYear--;
-						}						
-						$today = date('Ymd');  
-
-						// 급여 관련 텍스트
+						}
+						$today = date('Ymd');
+						// 급여 관련 텍스트 
 						$salaryText = "令和  {$reiwaYear}年{$salaryMonth}月分給与（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
 						$salaryTextShort = "（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
 
 						$totalSalary = $salary['salary_base'] + $salary['salary_overtime'] + $salary['salary_retire'] + $salary['salary_housing'] + $salary['salary_total_overtime_amount'];
                         $totalSalaryNocommute = $salary['salary_total_default_amount']+$salary['salary_total_overtime_amount'];
+                        
 						$dir_route = $_SERVER['DOCUMENT_ROOT'] . "/pdf/";
 						$filename = "給与明細書_" . $today . "_" . $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'] . ".pdf";
 						$html = file_get_contents($htmlTemplatePath);
@@ -470,13 +470,12 @@ class IndexController extends AbstractActionController
 						$dompdf->render();
 						file_put_contents($dir_route . $filename, $dompdf->output());
 						$pdf_url = "/pdf/" . $filename;
-
+                        
 						$result[] = [
                             // "employee_id"
                             "employee_name" => $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'],
                             "pdf_url" => $pdf_url
-						];
-
+                    ];
 				}
 				echo json_encode($result);
 				exit;
@@ -671,12 +670,13 @@ class IndexController extends AbstractActionController
         $tbl=$this->getServiceLocator()->get('MasterTable');
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
         $cmtbl=$this->getServiceLocator()->get('CommonTable');
-				// $bftbl=$this->getServiceLocator()->get('BenefitsTable');
+        $vm->routeId = $q['id'];
+
         $vm->yeardata=$restbl->getSalaryDataList($q);
         if ($p['employee_idx'] != '') {
             $p = array_map(function($value) {
                 return is_string($value) ? str_replace(',', '', $value) : $value;
-        		}, $p);
+            }, $p);
 
             $res=$restbl->setSalaryDataInfo($p);
 
@@ -693,6 +693,8 @@ class IndexController extends AbstractActionController
 					exit;
 					
         }
+        // print_r($routeId);exit;
+
         $vm->dates = $this->params()->fromQuery("dates");
         $vm->month = $this->params()->fromQuery("month");
         $vm->id = $this->params()->fromQuery("id");

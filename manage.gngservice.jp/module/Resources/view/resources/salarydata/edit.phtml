@@ -129,7 +129,7 @@ function tocalctime($time){
 
             <dt>社員名</dt>
             <dd>
-                <select name='employee_idx' class='form-control' style='width:auto;min-width:auto;' onchange='location.href="/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>&employee_idx="+this.value+"";'>
+                <select name='employee_idx' class='form-control' style='width:auto;min-width:auto;' onchange='location.href="/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>&id=<?php echo $this->routeId?>&employee_idx="+this.value+"";'>
                     <option hidden> -- 選択 -- </option>
                     <?php
                     foreach($this->employeelist as $e):
@@ -820,11 +820,9 @@ function tocalctime($time){
 
 	<p class="text-center">
         <?php if($this->setdata['employee_idx']!=''):?>
-    		<button class="btn btn-warning" id="entryBtn" onclick="return confirmAction()"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
+            <button class="btn btn-warning" id="entryBtn" onclick="return confirmAction()"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
         <?php endif?>
-		
-			
-        <button class="btn btn-secondary" onclick="window.history.back(); return false;">戻る</button>
+            <button class="btn btn-secondary" onclick="window.location.href='/resources/salarydatadetail?id=<?php echo $this->routeId?>'; return false;">戻る</button>
     </p>
 </form>
 <script>
@@ -833,7 +831,7 @@ function tocalctime($time){
     function removeCommasAndParse(value) {
         return parseInt(value.replace(/,/g, '')) || 0;
     }
-
+    
     function formatNumberWithCommas(number) {
         return Number(number).toLocaleString();
     }

@@ -131,7 +131,7 @@ html {
         <div style="display:flex; justify-content:space-between; padding:0 28px;">
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
                 <a href='#none' class='btn btn-warning disabled' id="salaryOk" name="salaryOk" onclick="return false;">給与データ承認</a>
-                <a href='/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>' class='btn btn-warning'>一括作成済設定</a>
+                <a href='/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>&id=<?php echo $this->routeId ?>' class='btn btn-warning'>一括作成済設定</a>
             </p> 
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
                 <!-- <a href='#none' onclick='downloaddata();return false;' class='btn btn-success'>PDFダウンロード</a> -->
