@@ -761,13 +761,9 @@ class IndexController extends AbstractActionController
         $vm=new ViewModel();
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();
-        $vm->employeeid=$q['id'];
-        if($q['dates']==''){
-			$q['dates']=date("Y");
-		}
-		if($q['month']==''){
-			$q['month']=date("m");
-		}
+        $vm->employeeid=$q['employee_idx'];
+        $q['allload']='yes';
+        $q['work_status']='0';
         $vm->familyNo=$q['no'];
         $vm->familyName=$q['name'];
         $vm->dates=$q['dates'];
@@ -775,7 +771,7 @@ class IndexController extends AbstractActionController
         $tbl=$this->getServiceLocator()->get('MasterTable');
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
         $vm->familyInfoData = $tbl->getfamilyInfo($q);
-        $vm->salaryData = $restbl->getSalaryDataList($q);
+        $vm->salaryData = $restbl->getEmployeeList($q);
 
         $vm->settemplate('master/familyinfo/edit.phtml');
         return $vm;
@@ -787,6 +783,7 @@ class IndexController extends AbstractActionController
         $q = $this->params()->fromQuery();
         $tbl = $this->getServiceLocator()->get('MasterTable');
         $restbl = $this->getServiceLocator()->get('ResourcesTable');
+
         $arr = [
             'employee_idx' => $p['employee_idx'],
             'employee_no' => $p['employee_no'],
@@ -794,47 +791,47 @@ class IndexController extends AbstractActionController
             'spouse_name' => $p['spouse_name'],
             'spouse_income' => (int) str_replace(',', '', $p['spouse_income']),
 
-            'first_relationships' => !empty($p['first_relationships']) ? $p['first_relationships'] : 0,
-            'second_relationships' => !empty($p['second_relationships']) ? $p['second_relationships'] : 0,
-            'third_relationships' => !empty($p['third_relationships']) ? $p['third_relationships'] : 0,
-            'fourth_relationships' => !empty($p['fourth_relationships']) ? $p['fourth_relationships'] : 0,
-            'fifth_relationships' => !empty($p['fifth_relationships']) ? $p['fifth_relationships'] : 0,
-            'sixth_relationships' => !empty($p['sixth_relationships']) ? $p['sixth_relationships'] : 0,
-            'seventh_relationships' => !empty($p['seventh_relationships']) ? $p['seventh_relationships'] : 0,
-            'eighth_relationships' => !empty($p['eighth_relationships']) ? $p['eighth_relationships'] : 0,
-            'ninth_relationships' => !empty($p['ninth_relationships']) ? $p['ninth_relationships'] : 0,
-            'tenth_relationships' => !empty($p['tenth_relationships']) ? $p['tenth_relationships'] : 0,
-            'eleventh_relationships' => !empty($p['eleventh_relationships']) ? $p['eleventh_relationships'] : 0,
-            'twelfth_relationships' => !empty($p['twelfth_relationships']) ? $p['twelfth_relationships'] : 0,
-            'thirteenth_relationships' => !empty($p['thirteenth_relationships']) ? $p['thirteenth_relationships'] : 0,
-            'fourteenth_relationships' => !empty($p['fourteenth_relationships']) ? $p['fourteenth_relationships'] : 0,
-            'fifteenth_relationships' => !empty($p['fifteenth_relationships']) ? $p['fifteenth_relationships'] : 0,
-            'sixteenth_relationships' => !empty($p['sixteenth_relationships']) ? $p['sixteenth_relationships'] : 0,
-            'seventeenth_relationships' => !empty($p['seventeenth_relationships']) ? $p['seventeenth_relationships'] : 0,
-            'eighteenth_relationships' => !empty($p['eighteenth_relationships']) ? $p['eighteenth_relationships'] : 0,
-            'nineteenth_relationships' => !empty($p['nineteenth_relationships']) ? $p['nineteenth_relationships'] : 0,
-            'twentieth_relationships' => !empty($p['twentieth_relationships']) ? $p['twentieth_relationships'] : 0,
+            'first_relationships' => !empty($p['first_relationships']) ? $p['first_relationships'] : NULL,
+            'second_relationships' => !empty($p['second_relationships']) ? $p['second_relationships'] : NULL,
+            'third_relationships' => !empty($p['third_relationships']) ? $p['third_relationships'] : NULL,
+            'fourth_relationships' => !empty($p['fourth_relationships']) ? $p['fourth_relationships'] : NULL,
+            'fifth_relationships' => !empty($p['fifth_relationships']) ? $p['fifth_relationships'] : NULL,
+            'sixth_relationships' => !empty($p['sixth_relationships']) ? $p['sixth_relationships'] : NULL,
+            'seventh_relationships' => !empty($p['seventh_relationships']) ? $p['seventh_relationships'] : NULL,
+            'eighth_relationships' => !empty($p['eighth_relationships']) ? $p['eighth_relationships'] : NULL,
+            'ninth_relationships' => !empty($p['ninth_relationships']) ? $p['ninth_relationships'] : NULL,
+            'tenth_relationships' => !empty($p['tenth_relationships']) ? $p['tenth_relationships'] : NULL,
+            'eleventh_relationships' => !empty($p['eleventh_relationships']) ? $p['eleventh_relationships'] : NULL,
+            'twelfth_relationships' => !empty($p['twelfth_relationships']) ? $p['twelfth_relationships'] : NULL,
+            'thirteenth_relationships' => !empty($p['thirteenth_relationships']) ? $p['thirteenth_relationships'] : NULL,
+            'fourteenth_relationships' => !empty($p['fourteenth_relationships']) ? $p['fourteenth_relationships'] : NULL,
+            'fifteenth_relationships' => !empty($p['fifteenth_relationships']) ? $p['fifteenth_relationships'] : NULL,
+            'sixteenth_relationships' => !empty($p['sixteenth_relationships']) ? $p['sixteenth_relationships'] : NULL,
+            'seventeenth_relationships' => !empty($p['seventeenth_relationships']) ? $p['seventeenth_relationships'] : NULL,
+            'eighteenth_relationships' => !empty($p['eighteenth_relationships']) ? $p['eighteenth_relationships'] : NULL,
+            'nineteenth_relationships' => !empty($p['nineteenth_relationships']) ? $p['nineteenth_relationships'] : NULL,
+            'twentieth_relationships' => !empty($p['twentieth_relationships']) ? $p['twentieth_relationships'] : NULL,
 
-            'first_gender' => !empty($p['first_gender']) ? $p['first_gender'] : 0,
-            'second_gender' => !empty($p['second_gender']) ? $p['second_gender'] : 0,
-            'third_gender' => !empty($p['third_gender']) ? $p['third_gender'] : 0,
-            'fourth_gender' => !empty($p['fourth_gender']) ? $p['fourth_gender'] : 0,
-            'fifth_gender' => !empty($p['fifth_gender']) ? $p['fifth_gender'] : 0,
-            'sixth_gender' => !empty($p['sixth_gender']) ? $p['sixth_gender'] : 0,
-            'seventh_gender' => !empty($p['seventh_gender']) ? $p['seventh_gender'] : 0,
-            'eighth_gender' => !empty($p['eighth_gender']) ? $p['eighth_gender'] : 0,
-            'ninth_gender' => !empty($p['ninth_gender']) ? $p['ninth_gender'] : 0,
-            'tenth_gender' => !empty($p['tenth_gender']) ? $p['tenth_gender'] : 0,
-            'eleventh_gender' => !empty($p['eleventh_gender']) ? $p['eleventh_gender'] : 0,
-            'twelfth_gender' => !empty($p['twelfth_gender']) ? $p['twelfth_gender'] : 0,
-            'thirteenth_gender' => !empty($p['thirteenth_gender']) ? $p['thirteenth_gender'] : 0,
-            'fourteenth_gender' => !empty($p['fourteenth_gender']) ? $p['fourteenth_gender'] : 0,
-            'fifteenth_gender' => !empty($p['fifteenth_gender']) ? $p['fifteenth_gender'] : 0,
-            'sixteenth_gender' => !empty($p['sixteenth_gender']) ? $p['sixteenth_gender'] : 0,
-            'seventeenth_gender' => !empty($p['seventeenth_gender']) ? $p['seventeenth_gender'] : 0,
-            'eighteenth_gender' => !empty($p['eighteenth_gender']) ? $p['eighteenth_gender'] : 0,
-            'nineteenth_gender' => !empty($p['nineteenth_gender']) ? $p['nineteenth_gender'] : 0,
-            'twentieth_gender' => !empty($p['twentieth_gender']) ? $p['twentieth_gender'] : 0,
+            'first_gender' => !empty($p['first_gender']) ? $p['first_gender'] : NULL,
+            'second_gender' => !empty($p['second_gender']) ? $p['second_gender'] : NULL,
+            'third_gender' => !empty($p['third_gender']) ? $p['third_gender'] : NULL,
+            'fourth_gender' => !empty($p['fourth_gender']) ? $p['fourth_gender'] : NULL,
+            'fifth_gender' => !empty($p['fifth_gender']) ? $p['fifth_gender'] : NULL,
+            'sixth_gender' => !empty($p['sixth_gender']) ? $p['sixth_gender'] : NULL,
+            'seventh_gender' => !empty($p['seventh_gender']) ? $p['seventh_gender'] : NULL,
+            'eighth_gender' => !empty($p['eighth_gender']) ? $p['eighth_gender'] : NULL,
+            'ninth_gender' => !empty($p['ninth_gender']) ? $p['ninth_gender'] : NULL,
+            'tenth_gender' => !empty($p['tenth_gender']) ? $p['tenth_gender'] : NULL,
+            'eleventh_gender' => !empty($p['eleventh_gender']) ? $p['eleventh_gender'] : NULL,
+            'twelfth_gender' => !empty($p['twelfth_gender']) ? $p['twelfth_gender'] : NULL,
+            'thirteenth_gender' => !empty($p['thirteenth_gender']) ? $p['thirteenth_gender'] : NULL,
+            'fourteenth_gender' => !empty($p['fourteenth_gender']) ? $p['fourteenth_gender'] : NULL,
+            'fifteenth_gender' => !empty($p['fifteenth_gender']) ? $p['fifteenth_gender'] : NULL,
+            'sixteenth_gender' => !empty($p['sixteenth_gender']) ? $p['sixteenth_gender'] : NULL,
+            'seventeenth_gender' => !empty($p['seventeenth_gender']) ? $p['seventeenth_gender'] : NULL,
+            'eighteenth_gender' => !empty($p['eighteenth_gender']) ? $p['eighteenth_gender'] : NULL,
+            'nineteenth_gender' => !empty($p['nineteenth_gender']) ? $p['nineteenth_gender'] : NULL,
+            'twentieth_gender' => !empty($p['twentieth_gender']) ? $p['twentieth_gender'] : NULL,
 
             'first_name' => !empty($p['first_name']) ? $p['first_name'] : NULL,
             'second_name' => !empty($p['second_name']) ? $p['second_name'] : NULL,
@@ -881,7 +878,11 @@ class IndexController extends AbstractActionController
             'wdate' => $p['wdate'],
             'update' => date("Y-m-d H:i:s"),
         ];
-
+        // print_r($p);
+        // print_r("<br>");
+        // print_r("<br>");
+        // print_r("<br>");
+        // print_r($arr);exit;
         try {
             $tbl->insertFamilyInfo($arr);
         } catch (\Exception $e) {
@@ -896,6 +897,7 @@ class IndexController extends AbstractActionController
         }
         echo "
         <script>
+            alert('処理しました。');
             self.location.href='/master/familyinfo';
         </script>
         ";

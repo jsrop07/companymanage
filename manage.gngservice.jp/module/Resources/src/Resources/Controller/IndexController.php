@@ -451,7 +451,7 @@ class IndexController extends AbstractActionController
 						$html = str_replace("{{salary_certificate_income}}", number_format($salary['salary_certificate_income']), $html);
 						$html = str_replace("{{salary_tax_income}}", number_format($salary['salary_tax_income']), $html);
 						$html = str_replace("{{salary_total_deduction_other}}", number_format($salary['salary_total_deduction_other']), $html);
-						$html = str_replace("{{salary_paid_deduction_amount}}", number_format($salary['salary_paid_deduction_amount']), $html);
+						$html = str_replace("{{salary_paid_deduction_amount}}", number_format($salary['salary_paid_deduction_amount']), $html); 
 						$html = str_replace("{{salary_status}}", $salary['salary_status'], $html);
 						$html = str_replace("{{writer}}", $salary['writer'], $html);
 						$html = str_replace("{{sending_statement_date}}", $salary['sending_statement_date'], $html);
@@ -533,6 +533,7 @@ class IndexController extends AbstractActionController
 
 	public function pdfmailsendAction()
 {
+		set_time_limit(0);
     $p = $this->params()->fromPost();
     if (empty($p['dates'])) {
         $p['dates'] = date("Y");
@@ -560,7 +561,7 @@ class IndexController extends AbstractActionController
             'message' => 'メールアドレスとPDF URLの数が一致しません。',
         ]);
     }
-
+    
     // 관리자 정보 및 메일 설정
     $managerInfo = $_SESSION['userInfo'];
 
@@ -575,7 +576,7 @@ class IndexController extends AbstractActionController
     $successCount = 0;
     $failCount = 0;
     $errors = [];
-
+		
     // 이메일 및 PDF 전송
     foreach ($employeeMails as $key => $email) {
         $employeeName = isset($getIdx[$key]['employee_name_kanji_1']) ? $getIdx[$key]['employee_name_kanji_1'] : '';
@@ -584,15 +585,16 @@ class IndexController extends AbstractActionController
         
         $param['email'] = $email;
         $param['content'] = "{{employee_name}}様\n\n"
-                          . "お疲れ様です。\n"
-                          . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
-                          . "株式会社ジエンジサービス\n"
-                          . "代表取締役　宋　齊鎬\n";
+                            . "お疲れ様です。\n"
+                            . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
+                            . "株式会社ジエンジサービス\n"
+                            . "代表取締役　宋　齊鎬\n";
         $param['attachment'] = $p['pdfUrls'][$key]; // PDF URL 추가
 
         $param["content"] = str_replace("{{employee_name}}", $employeeName, $param["content"]);
+				
         try {
-            // PDF 첨부 및 메일 발송
+            
             $mail->mailsender($param); // 첨부 파일 메서드 호출
             $successCount++;
         } catch (\Exception $e) {

@@ -881,7 +881,8 @@ class MasterTable {
     }
 
     public function getfamilyInfo($q){
-        $qry=$this->sql->select("employee_info_familyinfo")->where("employee_idx='".$q['id']."'");
+
+        $qry=$this->sql->select("employee_info_familyinfo")->where("employee_idx='".$q['employee_idx']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rets=[];
         foreach($res as $r){
