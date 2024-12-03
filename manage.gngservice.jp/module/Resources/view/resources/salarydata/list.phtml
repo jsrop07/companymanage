@@ -275,7 +275,7 @@ html {
                                         }
                                     ?>
                                 </td>
-                                <td class='text-right'></td>
+                                <td class='text-center'><?php echo $l['sending_statement_date']?></td>
                                 <td class='text-left'><?php echo $l['comment']; ?></td>
                                 <td class="hidden salary-insurance" style="display:none" data-insurance="<?php echo $l['salary_total_social_insurance']; ?>"></td>
                                 <td class="hidden salary-taxincome" style="display:none" data-tax-income="<?php echo $l['salary_tax_income']; ?>"></td>
@@ -378,7 +378,7 @@ html {
                     <td class="text-center statusClass" data-id="${employee['employee_idx']}" data-salary-status="${employee['salary_status']}">
                         ${getSalaryStatus(employee['salary_status'])}
                     </td>
-                    <td class='text-right'></td>
+                    <td class='text-center'>${employee['sending_statement_date']|| ''}</td>
                     <td class="text-left">
                         ${employee['comment'] || ''}
                     </td>
@@ -887,6 +887,8 @@ $(function () {
 function approveFunction(checkedIdx) {
     let completedRequests = 0;
     const totalRequests = checkedIdx.length;
+    const statementButton = document.getElementById('salary_write');
+
     checkedIdx.forEach(idx => {
         const xhr = new XMLHttpRequest();
         const postData = new FormData();
@@ -903,6 +905,7 @@ function approveFunction(checkedIdx) {
                     if (statusElement) {
                         statusElement.textContent = '承認';
                         statusElement.setAttribute('data-salary-status', '2'); 
+                        statementButton.classList.remove('disabled');
                     }
                 }
             } else {
@@ -1208,7 +1211,8 @@ function sendPdfListener() {
             if (xhr.status === 200) {
                 const responseData = JSON.parse(xhr.responseText);
                 if (responseData.status === "OK") {
-                    alert("メールを正常に送信しました。")
+                    alert("転送メール : \n" + (responseData.successEmails ? responseData.successEmails.join("\n") : "なし") + "\n\n失敗メール : \n" + (responseData.failEmails ? responseData.failEmails.join("\n") : "なし"));
+                    $('#submitLoading').modal('hide');
                     location.reload();
                 }
                 console.log(responseData);

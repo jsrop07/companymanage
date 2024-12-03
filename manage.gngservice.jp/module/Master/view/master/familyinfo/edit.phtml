@@ -84,8 +84,8 @@
                     <option value="2" <?php echo $familyInfoData['0']['first_gender'] === '2' ? 'selected' : ''; ?>>女</option>
                 </select>    
                 <input type="text" name="first_name" class="form-control" style="width:210px;" placeholder="名前を入力してください。" value="<?php echo $familyInfoData['0']['first_name']?>">
-                <input type="text" name="first_child" class="form-control datepicker" style="width:210px;" placeholder="生年月日を入力してください。"
-                value="<?php echo !empty($familyInfoData['0']['first_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['first_child'])) : ''; ?>"/>
+                <input type="text" name="first_child" class="form-control datepicker" style="width:210px;" placeholder="生年月日を入力してください。" value="<?php echo !empty($familyInfoData['0']['first_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['first_child'])) : ''; ?>"/>
+                <!-- <button class="btn btn-warning" id="deleteFamily">削除</button> -->
             </dd>
 
             <dt>扶養家族2</dt>
@@ -211,30 +211,6 @@
 
 
 <script type="text/javascript">
-    function chk_forms(f) {
-        if (f.position_code.value.length < 1){
-        alert("職位コードを入力してください。");
-        f.position_code.focus();
-        return false;
-        }
-        
-        if (f.position_name.value.length < 1) {
-        alert("職位名を入力してください。");
-        f.position_name.focus();
-        return false;
-        }
-        
-        f.submit();
-    }
-    
-    function delete_this(code) {
-        if (confirm("削除したら回復できません。よろしいですか？")) {
-        forms = document.getElementsByTagName("form");
-        forms[1].actions.value="delete";
-        chk_forms(forms[1]);
-        }
-    }
-
     $.datepicker.setDefaults({
     dateFormat: 'yy年mm月dd日',
     prevText: '前月',
@@ -344,11 +320,13 @@
             event.preventDefault();
         }
     });
-
+    
     function confirmAction() {
-        var confirmMessage = "登録しますか？";
+        if(confirm("登録しますか？")){
+            form.submit()
+        }
+        event.preventDefault();
         
-        return confirm(confirmMessage);
     }
 
     function updateHiddenFields() {
@@ -427,7 +405,17 @@
         ];
         return ordinals[num - 1];
     }
-
+    // document.getElementById('deleteFamily').addEventListener('click', function(e) {
+    //     e.preventDefault(); // 버튼 클릭 시 기본 동작 방지
+    //     var formElements = this.closest('dd').querySelectorAll('input, select'); // 해당 dd 내의 모든 입력 요소
+    //     formElements.forEach(function(element) {
+    //         if (element.tagName === 'SELECT') {
+    //             element.selectedIndex = 0; // select 박스 초기화
+    //         } else {
+    //             element.value = ''; // input 필드 비우기
+    //         }
+    //     });
+    // });
 
 </script>
 <!-- ここまで -->

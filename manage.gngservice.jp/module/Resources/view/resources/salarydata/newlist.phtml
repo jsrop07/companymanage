@@ -72,11 +72,11 @@
           if (sizeof($this->employee_list) > 0):
             $abci = 0;
             foreach ($this->employee_list as $l):
-;              $abci++; ?>
+              $abci++; ?>
                 <tr>
                     <td class='text-center' style='width:50px;'><?php echo $startCurrentNum--; ?></td>
                     <td class='text-left'>
-                      <a href='/resources/salarydatadetail?id=<?php echo $l['id']; ?>'>
+                      <a href='/resources/salarydatadetail?id=<?php echo $l['id']; ?>&year=<?php echo $l['year'] ?>&month=<?php echo $l['month'] ?>'>
                         <?php echo $l['title']; ?>
                       </a>
                     </td>

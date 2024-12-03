@@ -152,6 +152,8 @@ class IndexController extends AbstractActionController
                 'total_count_amount' => $employeeRow->total_count_amount,
                 'total_count_insurance' => $employeeRow->total_count_insurance,
                 'total_count_taxIncome' => $employeeRow->total_count_taxIncome,
+								'year' => $employeeRow->year,
+								'month' => $employeeRow->month,
             ];
         }
         
@@ -531,90 +533,111 @@ class IndexController extends AbstractActionController
 	}
 
 
-	public function pdfmailsendAction()
-{
-		set_time_limit(0);
-    $p = $this->params()->fromPost();
-    if (empty($p['dates'])) {
-        $p['dates'] = date("Y");
-    }
-    if (empty($p['month'])) {
-        $p['month'] = date("m");
-    }
-    $previousMonth = date("m", strtotime("-1 month"));
+		public function pdfmailsendAction()
+	{
+			set_time_limit(0);
+			$p = $this->params()->fromPost();
+			if (empty($p['dates'])) {
+					$p['dates'] = date("Y");
+			}
+			if (empty($p['month'])) {
+					$p['month'] = date("m");
+			}
+			$previousMonth = date("m", strtotime("-1 month"));
 
-    // 데이터 가져오기
-    $restbl = $this->getServiceLocator()->get('ResourcesTable');
-    $getIdx = $restbl->getSalaryDataForPdfInfo($p);
+			// 데이터 가져오기
+			$restbl = $this->getServiceLocator()->get('ResourcesTable');
+			$getIdx = $restbl->getSalaryDataForPdfInfo($p);
 
-    // 이메일 및 PDF URL 매핑
-    $employeeMails = [];
-    foreach ($getIdx as $row) {
-        if (isset($row['company_mail'])) {
-            $employeeMails[] = $row['company_mail'];
-        }
-    }
-    // 배열 길이 확인
-    if (count($employeeMails) !== count($p['pdfUrls'])) {
-        return new JsonModel([
-            'status' => 'ERROR',
-            'message' => 'メールアドレスとPDF URLの数が一致しません。',
-        ]);
-    }
-    
-    // 관리자 정보 및 메일 설정
-    $managerInfo = $_SESSION['userInfo'];
+			// 이메일 및 PDF URL 매핑
+			$employeeMails = [];
+			foreach ($getIdx as $row) {
+					if (isset($row['company_mail'])) {
+							$employeeMails[] = $row['company_mail'];
+					}
+			}
+			// 배열 길이 확인
+			if (count($employeeMails) !== count($p['pdfUrls'])) {
+					return new JsonModel([
+							'status' => 'ERROR',
+							'message' => 'メールアドレスとPDF URLの数が一致しません。',
+					]);
+			}
+			
+			// 관리자 정보 및 메일 설정
+			$managerInfo = $_SESSION['userInfo'];
 
-    $mail = new MailRequest();
-    $param['config'] = $this->getConfig();
-    $param['managerEmail'] = $param['config']['smtp']['connection_config']['username'];
-    $param['password'] = $param['config']['db']['password'];
-    $param['smtp_password'] = $param['config']['smtp']['connection_config']['password'];
-    $param['title'] = "【{{month}}月分】給与明細｜株式会社ジエンジサービス";
-    $param["title"] = str_replace("{{month}}", $previousMonth, $param["title"]);
+			$mail = new MailRequest();
+			$param['config'] = $this->getConfig();
+			$param['managerEmail'] = $param['config']['smtp']['connection_config']['username'];
+			$param['password'] = $param['config']['db']['password'];
+			$param['smtp_password'] = $param['config']['smtp']['connection_config']['password'];
+			$param['title'] = "【{{month}}月分】給与明細｜株式会社ジエンジサービス";
+			$param["title"] = str_replace("{{month}}", $previousMonth, $param["title"]);
 
-    $successCount = 0;
-    $failCount = 0;
-    $errors = [];
-		
-    // 이메일 및 PDF 전송
-    foreach ($employeeMails as $key => $email) {
-        $employeeName = isset($getIdx[$key]['employee_name_kanji_1']) ? $getIdx[$key]['employee_name_kanji_1'] : '';
-        $employeeName .= isset($getIdx[$key]['employee_name_kanji_2']) ? $getIdx[$key]['employee_name_kanji_2'] : '';
-        $employeeName = !empty($employeeName) ? $employeeName : '社員名なし';
-        
-        $param['email'] = $email;
-        $param['content'] = "{{employee_name}}様\n\n"
-                            . "お疲れ様です。\n"
-                            . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
-                            . "株式会社ジエンジサービス\n"
-                            . "代表取締役　宋　齊鎬\n";
-        $param['attachment'] = $p['pdfUrls'][$key]; // PDF URL 추가
+			$successCount = 0;
+			$failCount = 0;
+			$errors = [];
+			$successIdx = []; // employee_idx를 저장할 배열
 
-        $param["content"] = str_replace("{{employee_name}}", $employeeName, $param["content"]);
-				
-        try {
-            
-            $mail->mailsender($param); // 첨부 파일 메서드 호출
-            $successCount++;
-        } catch (\Exception $e) {
-            $failCount++;
-            $errors[] = [
-                'email' => $email,
-                'error' => $e->getMessage(),
-            ];
-        }
-    }
+			// 이메일 및 PDF 전송
+			foreach ($employeeMails as $key => $email) {
+					$employeeName = isset($getIdx[$key]['employee_name_kanji_1']) ? $getIdx[$key]['employee_name_kanji_1'] : '';
+					$employeeName .= isset($getIdx[$key]['employee_name_kanji_2']) ? $getIdx[$key]['employee_name_kanji_2'] : '';
+					$employeeName = !empty($employeeName) ? $employeeName : '社員名なし';
+					
+					$param['email'] = $email;
+					$param['content'] = "{{employee_name}}様\n\n"
+															. "お疲れ様です。\n"
+															. "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
+															. "株式会社ジエンジサービス\n"
+															. "代表取締役　宋　齊鎬\n";
+					$param['attachment'] = $p['pdfUrls'][$key]; // PDF URL 추가
 
-    return new JsonModel([
-        'status' => $failCount === 0 ? 'OK' : 'PARTIAL_FAIL',
-        'successCount' => $successCount,
-        'failCount' => $failCount,
-        'errors' => $errors,
-    ]);
-}
+					$param["content"] = str_replace("{{employee_name}}", $employeeName, $param["content"]);
+					
+					try {
+							$mail->mailsender($param); // 첨부 파일 메서드 호출
+							$successCount++;
+							$successEmails[] = $email; // 성공한 이메일 추가
+							$successIdx[] = $getIdx[$key]['employee_idx'];
+					} catch (\Exception $e) {
+							$failCount++;
+							$failEmails[] = $email; // 실패한 이메일 추가
+							$errors[] = [
+									'email' => $email,
+									
+									'error' => $e->getMessage(),
+							];
+					}
+			}
+			$this-> updateStatementDate($successIdx);
 
-	
+			return new JsonModel([
+					'status' => $failCount === 0 ? 'OK' : 'PARTIAL_FAIL',
+					'successIdx' => $successIdx,
+					'successCount' => $successCount,
+					'failCount' => $failCount,
+					'successEmails' => $successEmails,
+					'failEmails' => $failEmails,
+					'errors' => $errors,
+			]);
+	}
+
+		public function updateStatementDate($successIdx){
+			$p['statement'] = $successIdx;
+			if (empty($p['dates'])) {
+				$p['dates'] = date("Y");
+		}
+		if (empty($p['month'])) {
+				$p['month'] = date("m");
+		}
+			foreach ($successIdx as $idx) {
+				$restbl = $this->getServiceLocator()->get('ResourcesTable');
+				$updateStatement = $restbl->updateStatement($p);
+				// print_r($updateStatement);exit;
+			}
+		}
 
 		public function salaryregisterAction() {
 			$vm = new ViewModel();
@@ -622,8 +645,10 @@ class IndexController extends AbstractActionController
 			$q = $this->params()->fromQuery();
 			$tbl = $this->getServiceLocator()->get('MasterTable');
 			$restbl = $this->getServiceLocator()->get('ResourcesTable');
-			// 기본 데이터 준비
+
 			$arr = [
+					'year' => $p['year'],
+					'month' => $p['month'],
 					'salary_type' => $p['salary_type'],
 					'employee_idxs' => $p['employee_idxs'],
 					'salary_title' => $p['salary_title'],
@@ -639,6 +664,7 @@ class IndexController extends AbstractActionController
 					'total_count_insurance' => $p['total_count_insurance'],
 					'total_count_taxIncome' => $p['total_count_taxIncome'],
 				];
+
 			if (empty($p['routeId']) && $p['salaryentry'] == "salaryentry") {
 					$restbl->insertSalaryInfo($arr);
 				
