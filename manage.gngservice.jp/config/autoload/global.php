@@ -18,6 +18,10 @@ return array(
         'api-server' => array(
             'wareki' => 'http://api.goms.jp/api/wareki',
         ),
+        
+        'salaryurl'=> array(
+            'salaryurl' => 'http://localhost/resources/salarydatadetail',
+        ),
         'smtp' => array(
             'name'              => 'gngs.co.jp',
             'host'              => 'smtp.mail.us-east-1.awsapps.com',

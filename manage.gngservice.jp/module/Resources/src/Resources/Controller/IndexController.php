@@ -124,24 +124,36 @@ class IndexController extends AbstractActionController
 		} else {
             $employee_list = $restbl->getTotalEmployeeList();
 		}
-
 		$vm->data = $restbl->getSalaryDataList($q);
 		$param['allload'] = 'yes';
 		$param['work_status'] = '0';
 		$vm->employeelist = $restbl->getEmployeeList($param);
+        $employee_calc = $restbl->getSalaryDataWithTotalAmounts(); // 합산된 급여 데이터를 가져옵니다
 
         $formatted_employee_list = [];
-        foreach ($employee_list as $employeeRow) {
-            // employee_idxs 값을 쉼표로 구분하여 배열로 변환
-            $employee_idxs_array = explode(',', $employeeRow->employee_idxs);
         
+        foreach ($employee_list as $employeeRow) {
+            // employee_idxs를 배열로 변환
+            $employee_idxs_array = explode(',', $employeeRow->employee_idxs);
+            // 합산된 급여 데이터에서 해당하는 항목 찾기
+            $matching_calc = null;
+            foreach ($employee_calc as $calc) {
+                if ($calc['total_idx'] == $employeeRow->total_idx && 
+                    $calc['month'] == $employeeRow->month && 
+                    $calc['year'] == $employeeRow->year) {
+                    $matching_calc = $calc;
+                    break;
+                }
+            }
+        
+            // 합산된 급여 데이터가 존재할 경우, 이를 리스트에 추가
             $formatted_employee_list[] = [
                 'id' => $employeeRow->total_idx,
                 'object' => $employeeRow->salary_type,
                 'title' => $employeeRow->salary_title,
                 'payment_date' => $employeeRow->payment_date,
-                'transmission_date' => $employeeRow->transmission_date,
-                'employee_idxs' => $employee_idxs_array, // 배열로 저장
+                'transmission_date' => $matching_calc['sending_statement_date'],
+                'employee_idxs' => $employee_idxs_array,
                 'memo' => $employeeRow->total_memo,
                 'wdate' => $employeeRow->wdate,
                 'writer' => $employeeRow->writer,
@@ -149,37 +161,16 @@ class IndexController extends AbstractActionController
                 'approver' => $employeeRow->approver,
                 'update' => $employeeRow->update,
                 'status' => $employeeRow->total_status,
-                'total_count_amount' => $employeeRow->total_count_amount,
-                'total_count_insurance' => $employeeRow->total_count_insurance,
-                'total_count_taxIncome' => $employeeRow->total_count_taxIncome,
-								'year' => $employeeRow->year,
-								'month' => $employeeRow->month,
+                'total_count_amount' => $matching_calc['total_salary_amount_sum'],
+                'total_count_insurance' => $matching_calc['salary_total_social_insurance_sum'],
+                'total_count_taxIncome' => $matching_calc['salary_tax_income_sum'],
+                'year' => $employeeRow->year,
+                'month' => $employeeRow->month,
             ];
         }
         
-        // 출력 테스트 (예시)
-        // foreach ($formatted_employee_list as $employee) {
-        //     echo "ID: " . $employee['id'] . "\n";
-        //     echo "Title: " . $employee['title'] . "\n";
-        //     echo "Employee Indexes: \n";
-        //     foreach ($employee['employee_idxs'] as $idx) {
-        //         echo "- " . $idx . "\n";
-        //     }
-        //     echo "--------------\n";
-        // }
-        
-
-
-        // $matched_employee_list=[];
-        // foreach ($vm->employeelist as $employeeSalary){
-        //     $matched_employee_list[] = [
-        //         'id' => $employeeSalary
-        //     ];
-        // }
-
-
-        
 		$vm->employee_list = $formatted_employee_list;
+
 		$paginatorAdapter = new ArrayAdapter($formatted_employee_list);
 		$vm->employee_list = new Paginator($paginatorAdapter);
 		$vm->employee_list->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
@@ -206,6 +197,73 @@ class IndexController extends AbstractActionController
 		return $vm;
 	}
 
+    public function sendMailConfirmAction()
+	{
+			set_time_limit(0);
+			$p = $this->params()->fromPost();
+			$tbl = $this->getServiceLocator()->get('MasterTable');
+			$restbl = $this->getServiceLocator()->get('ResourcesTable');
+
+            $id = $p['id'];
+            $year = $p['dates'];
+            $month = $p['month'];
+
+            $changeIraiStatus = $restbl->changeIraiStatus($id);
+
+            $five = ['idx' => 5]; // 배열 형식으로 설정
+            $salaryManager = $tbl->getPaymentmanagerInfo($five);
+            $firstManager = $salaryManager['first_manager_employee_idx'];
+            $secondManger = $salaryManager['second_manager_employee_idx'];
+            $currentManagerIdx = $_SESSION['userInfo']['user_idx'];
+            
+            $confirmManagerMail = $tbl->confirmManagerIdx($firstManager);
+
+            $firstManagerMail = $confirmManagerMail['company_mail'];
+
+            // 관리자 정보 및 메일 설정
+			$managerInfo = $_SESSION['userInfo'];
+			$mail = new MailRequest();
+			$param['config'] = $this->getConfig();
+
+            $salaryurl = $param['config']['salaryurl'];
+
+			$param['managerEmail'] = $param['config']['smtp']['connection_config']['username'];
+			$param['password'] = $param['config']['db']['password'];
+			$param['smtp_password'] = $param['config']['smtp']['connection_config']['password'];
+			$param['title'] = "給与データ承認について";
+			// $param["title"] = str_replace("{{month}}", $id, $param["title"]);
+
+			$failCount = 0;
+			$errors = [];
+
+            $param['email'] = $firstManagerMail;
+            $param['content'] = "給与承認者様\n\n"
+                            . "お疲れ様です。\n"
+                            . "給与データの承認状況をご確認ください。\n\n"
+                            . "ページ：{{salaryurl}}?id={{id}}&year={{year}}&month={{month}}";
+
+            $param["content"] = str_replace("{{salaryurl}}", $salaryurl['salaryurl'], $param["content"]);
+            $param["content"] = str_replace("{{id}}", $id, $param["content"]);
+            $param["content"] = str_replace("{{year}}", $year, $param["content"]);
+            $param["content"] = str_replace("{{month}}", $month, $param["content"]);
+            
+            try {
+                    $mail->mailsender($param); 
+                    $successCount++;
+            } catch (\Exception $e) {
+                    $failCount++;
+                    $errors[] = [
+                            'error' => $e->getMessage(),
+                    ];
+            }
+			return new JsonModel([
+					'status' => $failCount === 0 ? 'OK' : 'PARTIAL_FAIL',
+					'failCount' => $failCount,
+					'errors' => $errors,
+			]);
+	}
+
+
 	public function salarydatadetailAction(){
 		$vm=new ViewModel();
 		$p=$this->params()->fromPost();
@@ -225,105 +283,12 @@ class IndexController extends AbstractActionController
 		$vm->dates=$q['dates'];
 		$vm->month=$q['month'];
 		$vm->routeId=$q['id'];
-		// if($p['year']!=''){
-		// 	$template = $_SERVER['DOCUMENT_ROOT'].'/include/salary_template.xlsx';
-
-		// 	$reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader('Xlsx');
-		// 	$spreadsheet = $reader->load($template);
-
-		// 	$worksheet = $spreadsheet->getActiveSheet();
-
-		// 	$change1monthpast = date("Ym",strtotime("-1 months",strtotime($p['year']."-".substr("0".$p['month'],-2,2))."-01"));
-		// 	$excelyear=substr($change1monthpast,0,4);
-		// 	$excelmonth=substr($change1monthpast,4,2);
-
-		// 	$ic['A1'] = intval($excelmonth).'月出社日数';
-		// 	$ic['A2'] = intval($excelmonth).'月基準時間';
-
-		// 	$ic['E4'] = intval($p['month']).'月分';
-		// 	$ic['J4'] = intval($excelmonth).'月分';
-
-		// 	$srn = '7';
-		// 	$ri=0;
-		// 	foreach($p['salary'] as $emp){
-		// 		$qa['dates']=$p['year'];
-		// 		$qa['month']=$p['month'];
-		// 		$qa['employee_idx']=$emp;
-		// 		$d=$restbl->getSalaryDataInfo($qa);
-
-		// 		if($d['workinfo']['required_work_days']>0){
-		// 			$req_dates = $d['workinfo']['required_work_days'];
-		// 		}
-
-		// 		$ic['A'.($srn+$ri)] = ($ri+1);
-		// 		$ic['B'.($srn+$ri)] = $d['employee_name_kanji_1']." ".$d['employee_name_kanji_2'];
-		// 		$ic['C'.($srn+$ri)] = $d['grade_id'].$d['class_id'];
-		// 		$ic['D'.($srn+$ri)] = $d['rank_id'];
-
-
-		// 		$ic['E'.($srn+$ri)] = $d['salary_base'];
-		// 		$ic['F'.($srn+$ri)] = $d['salary_overtime'];
-		// 		$ic['G'.($srn+$ri)] = $d['salary_position'];
-		// 		$ic['H'.($srn+$ri)] = $d['salary_retire'];
-		// 		$ic['I'.($srn+$ri)] = $d['salary_housing'];
-
-		// 		$ic['J'.($srn+$ri)] = $d['salary_overworktime_mins'];
-		// 		$ic['K'.($srn+$ri)] = $d['salary_overworktime_amount'];
-		// 		$ic['L'.($srn+$ri)] = $d['salary_60overtime_mins'];
-		// 		$ic['M'.($srn+$ri)] = $d['salary_60overtime_amount'];
-		// 		$ic['N'.($srn+$ri)] = $d['salary_overnight_mins'];
-		// 		$ic['O'.($srn+$ri)] = $d['salary_overnight_amount'];
-		// 		$ic['P'.($srn+$ri)] = $d['salary_holidaywork_mins'];
-		// 		$ic['Q'.($srn+$ri)] = $d['salary_holidaywork_amount'];
-		// 		$ic['R'.($srn+$ri)] = $d['salary_holidaynightwork_mins'];
-		// 		$ic['S'.($srn+$ri)] = $d['salary_holidaynightwork_amount'];
-
-		// 		$ic['T'.($srn+$ri)] = $d['salary_expense_amount'];
-		// 		$ic['U'.($srn+$ri)] = $d['salary_other_benefit_amount_1'];
-		// 		$ic['V'.($srn+$ri)] = $d['salary_other_benefit_comment_1'];
-		// 		$ic['W'.($srn+$ri)] = $d['salary_other_benefit_amount_2'];
-		// 		$ic['X'.($srn+$ri)] = $d['salary_other_benefit_comment_2'];
-		// 		$ic['Y'.($srn+$ri)] = $d['salary_other_benefit_amount_3'];
-		// 		$ic['Z'.($srn+$ri)] = $d['salary_other_benefit_comment_3'];
-
-		// 		$ic['AA'.($srn+$ri)] = (($d['salary_tax_amount']>0)?"-".$d['salary_tax_amount']:"");
-		// 		$ic['AB'.($srn+$ri)] = (($d['salary_deduction_amount_1']>0)?"-".$d['salary_deduction_amount_1']:"");
-		// 		$ic['AC'.($srn+$ri)] = $d['salary_deduction_comment_1'];
-		// 		$ic['AD'.($srn+$ri)] = (($d['salary_deduction_amount_2']>0)?"-".$d['salary_deduction_amount_2']:"");
-		// 		$ic['AE'.($srn+$ri)] = $d['salary_deduction_comment_2'];
-		// 		$ic['AF'.($srn+$ri)] = (($d['salary_deduction_amount_3']>0)?"-".$d['salary_deduction_amount_3']:"");
-		// 		$ic['AG'.($srn+$ri)] = $d['salary_deduction_comment_3'];
-
-		// 		$ri++;
-		// 	}
-
-		// 	$ic['C1'] = intval($req_dates);
-		// 	$ic['C2'] = (intval($req_dates)*8);
-
-
-		// 	foreach ($ic as $cell => $content) {
-		// 		$worksheet->getCell($cell)->setValue($content);
-		// 	}
-
-		// 	$writer = new Xlsx($spreadsheet);
-		// 	if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/')){
-		// 		mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/');
-		// 	}
-		// 	if(!is_dir($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/')){
-		// 		mkdir($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/');
-		// 	}
-		// 	$filename = date("YmdHis")."_".$_SESSION['userInfo']['user_email'].".xlsx";
-		// 	$writer->save($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/'.$filename);
-
-		// 	$download_name = intval($p['month'])."月給与データ.xlsx";
-		// 	$file_size = filesize($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/'.$filename);
-		// 	header("Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-		// 	header("Content-Length: ".$file_size);
-		// 	header("Content-Disposition: attachment; filename=".$download_name);
-		// 	readfile($_SERVER['DOCUMENT_ROOT'].'/../data/salary_temp/'.$filename);
-		// 	exit;
-
-		// 	}
+        
+        $five = ['idx' => 5]; // 배열 형식으로 설정
+        $salaryManager = $tbl->getPaymentmanagerInfo($five);
+        $vm->firstManager = $salaryManager['first_manager_employee_idx'];
+        $vm->secondManger = $salaryManager['second_manager_employee_idx'];
+        $vm->currentManagerIdx = $_SESSION['userInfo']['user_idx'];
         
         $salaryData = $restbl->getSalaryDataList($q);
         $vm->data = $salaryData;
@@ -356,131 +321,129 @@ class IndexController extends AbstractActionController
 
 		public function downloadPdfAction()
 		{
-				$p = $this->params()->fromPost();
-				$restbl = $this->getServiceLocator()->get('ResourcesTable');
-                
-				if (empty($p['dates'])) {
-						$p['dates'] = date("Y");
-				}
-				if (empty($p['month'])) {
-						$p['month'] = date("m");
-				}
-				$familyData = $restbl->getPdfFamilyCount($p);
-				
-                $salaryData = $restbl->getSalaryDataForPdfInfo($p);
-                
-				if (empty($salaryData)) {
-						return json_encode(["error" => "No data available."]);
-				}
-                
-                $result = [];   
-                foreach ($salaryData as $index => $salary) {
+            $p = $this->params()->fromPost();
+            $restbl = $this->getServiceLocator()->get('ResourcesTable');
+            if (empty($p['dates'])) {
+                    $p['dates'] = date("Y");
+            }
+            if (empty($p['month'])) {
+                    $p['month'] = date("m");
+            }
+            $familyData = $restbl->getPdfFamilyCount($p);
+            
+            $salaryData = $restbl->getSalaryDataForPdfInfo($p);
+            if (empty($salaryData)) {
+                    return json_encode(["error" => "No data available."]);
+            }
+            
+            $result = [];   
+            foreach ($salaryData as $index => $salary) {
                     $htmlTemplatePath = $_SERVER['DOCUMENT_ROOT'] . "/pdf/salary_sheet.html";
-						if (!file_exists($htmlTemplatePath)) {
-								return json_encode(["error" => "HTML template not found"]);
-						}
-                        $familyCount = 0;
-                        if (isset($familyData[$index])) {
-                            $familyCount = count(array_filter($familyData[$index], fn($value) => !empty($value)));
-                        }
-						$reiwaYear = $salary['year'] - 2018;
-                        
-						$salaryMonth = $salary['month'] - 1;
-						if ($salaryMonth == 0) {
-								$salaryMonth = 12;
-								$reiwaYear--;
-						}
-						$today = date('Ymd');
-						// 급여 관련 텍스트 
-						$salaryText = "令和  {$reiwaYear}年{$salaryMonth}月分給与（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
-						$salaryTextShort = "（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
+            if (!file_exists($htmlTemplatePath)) {
+                    return json_encode(["error" => "HTML template not found"]);
+            }
+            $familyCount = 0;
+            if (isset($familyData[$index])) {
+                $familyCount = count(array_filter($familyData[$index], fn($value) => !empty($value)));
+            }
+            $reiwaYear = $salary['year'] - 2018;
+            
+            $salaryMonth = $salary['month'] - 1;
+            if ($salaryMonth == 0) {
+                    $salaryMonth = 12;
+                    $reiwaYear--;
+            }
+            $today = date('Ymd');
+            // 급여 관련 텍스트 
+            $salaryText = "令和  {$reiwaYear}年{$salaryMonth}月分給与（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
+            $salaryTextShort = "（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
 
-						$totalSalary = $salary['salary_base'] + $salary['salary_overtime'] + $salary['salary_retire'] + $salary['salary_housing'] + $salary['salary_total_overtime_amount'];
-                        $totalSalaryNocommute = $salary['salary_total_default_amount']+$salary['salary_total_overtime_amount'];
-                        
-						$dir_route = $_SERVER['DOCUMENT_ROOT'] . "/pdf/";
-						$filename = "給与明細書_" . $today . "_" . $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'] . ".pdf";
-						$html = file_get_contents($htmlTemplatePath);
-						$html = str_replace("{{year}}", $salary['year'], $html);
-						$html = str_replace("{{familycount}}", $familyCount, $html);
-						$html = str_replace("{{month}}", $salary['month'], $html);
-						$html = str_replace("{{salary_info}}", $salaryText, $html);
-						$html = str_replace("{{salary_infoshort}}", $salaryTextShort, $html);
-						$html = str_replace("{{employee_idx}}", $salary['employee_idx'], $html);
-						$html = str_replace("{{grade_id}}", $salary['grade_id'], $html);
-						$html = str_replace("{{class_id}}", $salary['class_id'], $html);
-						$html = str_replace("{{rank_id}}", $salary['rank_id'], $html);
-						$html = str_replace("{{total_salary_amount}}", number_format($salary['total_salary_amount']), $html);
-						$html = str_replace("{{salary_total_default_amount}}", number_format($salary['salary_total_default_amount']), $html);
-						$html = str_replace("{{total_salary_deduction_amount}}", number_format($salary['total_salary_deduction_amount']), $html);
-						$html = str_replace("{{totalSalaryNocommute}}", number_format($salary['totalSalaryNocommute']), $html);
-						$html = str_replace("{{salary_base}}", number_format($salary['salary_base']), $html);
-						$html = str_replace("{{salary_overtime}}", number_format($salary['salary_overtime']), $html);
-						$html = str_replace("{{salary_position}}", number_format($salary['salary_position']), $html);
-						$html = str_replace("{{salary_retire}}", number_format($salary['salary_retire']), $html);
-						$html = str_replace("{{salary_housing}}", number_format($salary['salary_housing']), $html);
-						$html = str_replace("{{salary_total_overtime_amount}}", number_format($salary['salary_total_overtime_amount']), $html);
-						$html = str_replace("{{total_salary}}", number_format($totalSalary), $html);
-						$html = str_replace("{{salary_expense_amount}}", number_format($salary['salary_expense_amount']), $html);
-						$html = str_replace("{{salary_total_other_benefit_amount}}", number_format($salary['salary_total_other_benefit_amount']), $html);
-						$html = str_replace("{{salary_other_benefit_comment_1}}", $salary['salary_other_benefit_comment_1'], $html);
-						$html = str_replace("{{salary_other_benefit_amount_1}}", number_format($salary['salary_other_benefit_amount_1']), $html);
-						$html = str_replace("{{salary_other_benefit_comment_2}}", $salary['salary_other_benefit_comment_2'], $html);
-						$html = str_replace("{{salary_other_benefit_amount_2}}", number_format($salary['salary_other_benefit_amount_2']), $html);
-						$html = str_replace("{{salary_other_benefit_comment_3}}", $salary['salary_other_benefit_comment_3'], $html);
-						$html = str_replace("{{salary_other_benefit_amount_3}}", number_format($salary['salary_other_benefit_amount_3']), $html);
-						$html = str_replace("{{salary_tax_amount}}", number_format($salary['salary_tax_amount']), $html);
-						$html = str_replace("{{salary_deduction_comment_1}}", $salary['salary_deduction_comment_1'], $html);
-						$html = str_replace("{{salary_deduction_amount_1}}", number_format($salary['salary_deduction_amount_1']), $html);
-						$html = str_replace("{{salary_deduction_comment_2}}", $salary['salary_deduction_comment_2'], $html);
-						$html = str_replace("{{salary_deduction_amount_2}}", number_format($salary['salary_deduction_amount_2']), $html);
-						$html = str_replace("{{salary_deduction_comment_3}}", $salary['salary_deduction_comment_3'], $html);
-						$html = str_replace("{{salary_deduction_amount_3}}", number_format($salary['salary_deduction_amount_3']), $html);
-						$html = str_replace("{{comment}}", $salary['comment'], $html);
-						$html = str_replace("{{wdate}}", $salary['wdate'], $html);
-						$html = str_replace("{{edate}}", $salary['edate'], $html);
-						$html = str_replace("{{pay_date}}", $salary['pay_date'], $html);
-						$html = str_replace("{{start_date}}", $salary['start_date'], $html);
-						$html = str_replace("{{end_date}}", $salary['end_date'], $html);
-						$html = str_replace("{{employee_type}}", $salary['employee_type'], $html);
-						$html = str_replace("{{remunerationHealth}}", number_format($salary['remunerationHealth']), $html);
-						$html = str_replace("{{remunerationPension}}", number_format($salary['remunerationPension']), $html);
-						$html = str_replace("{{salary_total_social_insurance}}", number_format($salary['salary_total_social_insurance']), $html);
-						$html = str_replace("{{salary_health_insurance_nursing}}", number_format($salary['salary_health_insurance_nursing']), $html);
-						$html = str_replace("{{salary_health_insurance_normal}}", number_format($salary['salary_health_insurance_normal']), $html);
-						$html = str_replace("{{salary_welfare_pension}}", number_format($salary['salary_welfare_pension']), $html);
-						$html = str_replace("{{salary_employment_insurance}}", number_format($salary['salary_employment_insurance']), $html);
-						$html = str_replace("{{salary_certificate_income}}", number_format($salary['salary_certificate_income']), $html);
-						$html = str_replace("{{salary_tax_income}}", number_format($salary['salary_tax_income']), $html);
-						$html = str_replace("{{salary_total_deduction_other}}", number_format($salary['salary_total_deduction_other']), $html);
-						$html = str_replace("{{salary_paid_deduction_amount}}", number_format($salary['salary_paid_deduction_amount']), $html); 
-						$html = str_replace("{{salary_status}}", $salary['salary_status'], $html);
-						$html = str_replace("{{writer}}", $salary['writer'], $html);
-						$html = str_replace("{{sending_statement_date}}", $salary['sending_statement_date'], $html);
-						$html = str_replace("{{update}}", $salary['update'], $html);
-						$html = str_replace("{{salary_approve}}", $salary['salary_approve'], $html);
-						$html = str_replace("{{employee_no}}", $salary['employee_no'], $html);
-						$html = str_replace("{{employee_name_kanji_1}}", $salary['employee_name_kanji_1'], $html);
-						$html = str_replace("{{employee_name_kanji_2}}", $salary['employee_name_kanji_2'], $html);
-						$options = new Options();
-						$dompdf = new Dompdf();
-						$dompdf->set_option("paperSize", "a4");
-						$dompdf->set_option('defaultMediaType', 'all');
-						$dompdf->set_option('isFontSubsettingEnabled', true);
-						$dompdf->setPaper('a4', 'portrait');
-						$dompdf->loadHtml($html, 'UTF-8');
-						$dompdf->render();
-						file_put_contents($dir_route . $filename, $dompdf->output());
-						$pdf_url = "/pdf/" . $filename;
-                        
-						$result[] = [
-                            // "employee_id"
-                            "employee_name" => $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'],
-                            "pdf_url" => $pdf_url
-                    ];
-				}
-				echo json_encode($result);
-				exit;
+            $totalSalary = $salary['salary_base'] + $salary['salary_overtime'] + $salary['salary_retire'] + $salary['salary_housing'] + $salary['salary_total_overtime_amount'];
+            $totalSalaryNocommute = $salary['salary_total_default_amount']+$salary['salary_total_overtime_amount'];
+            
+            $dir_route = $_SERVER['DOCUMENT_ROOT'] . "/pdf/";
+            $filename = "給与明細書_" . $today . "_" . $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'] . ".pdf";
+            $html = file_get_contents($htmlTemplatePath);
+            $html = str_replace("{{year}}", $salary['year'], $html);
+            $html = str_replace("{{familycount}}", $familyCount, $html);
+            $html = str_replace("{{month}}", $salary['month'], $html);
+            $html = str_replace("{{salary_info}}", $salaryText, $html);
+            $html = str_replace("{{salary_infoshort}}", $salaryTextShort, $html);
+            $html = str_replace("{{employee_idx}}", $salary['employee_idx'], $html);
+            $html = str_replace("{{grade_id}}", $salary['grade_id'], $html);
+            $html = str_replace("{{class_id}}", $salary['class_id'], $html);
+            $html = str_replace("{{rank_id}}", $salary['rank_id'], $html);
+            $html = str_replace("{{total_salary_amount}}", number_format($salary['total_salary_amount']), $html);
+            $html = str_replace("{{salary_total_default_amount}}", number_format($salary['salary_total_default_amount']), $html);
+            $html = str_replace("{{total_salary_deduction_amount}}", number_format($salary['total_salary_deduction_amount']), $html);
+            $html = str_replace("{{totalSalaryNocommute}}", number_format($salary['totalSalaryNocommute']), $html);
+            $html = str_replace("{{salary_base}}", number_format($salary['salary_base']), $html);
+            $html = str_replace("{{salary_overtime}}", number_format($salary['salary_overtime']), $html);
+            $html = str_replace("{{salary_position}}", number_format($salary['salary_position']), $html);
+            $html = str_replace("{{salary_retire}}", number_format($salary['salary_retire']), $html);
+            $html = str_replace("{{salary_housing}}", number_format($salary['salary_housing']), $html);
+            $html = str_replace("{{salary_total_overtime_amount}}", number_format($salary['salary_total_overtime_amount']), $html);
+            $html = str_replace("{{total_salary}}", number_format($totalSalary), $html);
+            $html = str_replace("{{salary_expense_amount}}", number_format($salary['salary_expense_amount']), $html);
+            $html = str_replace("{{salary_total_other_benefit_amount}}", number_format($salary['salary_total_other_benefit_amount']), $html);
+            $html = str_replace("{{salary_other_benefit_comment_1}}", $salary['salary_other_benefit_comment_1'], $html);
+            $html = str_replace("{{salary_other_benefit_amount_1}}", number_format($salary['salary_other_benefit_amount_1']), $html);
+            $html = str_replace("{{salary_other_benefit_comment_2}}", $salary['salary_other_benefit_comment_2'], $html);
+            $html = str_replace("{{salary_other_benefit_amount_2}}", number_format($salary['salary_other_benefit_amount_2']), $html);
+            $html = str_replace("{{salary_other_benefit_comment_3}}", $salary['salary_other_benefit_comment_3'], $html);
+            $html = str_replace("{{salary_other_benefit_amount_3}}", number_format($salary['salary_other_benefit_amount_3']), $html);
+            $html = str_replace("{{salary_tax_amount}}", number_format($salary['salary_tax_amount']), $html);
+            $html = str_replace("{{salary_deduction_comment_1}}", $salary['salary_deduction_comment_1'], $html);
+            $html = str_replace("{{salary_deduction_amount_1}}", number_format($salary['salary_deduction_amount_1']), $html);
+            $html = str_replace("{{salary_deduction_comment_2}}", $salary['salary_deduction_comment_2'], $html);
+            $html = str_replace("{{salary_deduction_amount_2}}", number_format($salary['salary_deduction_amount_2']), $html);
+            $html = str_replace("{{salary_deduction_comment_3}}", $salary['salary_deduction_comment_3'], $html);
+            $html = str_replace("{{salary_deduction_amount_3}}", number_format($salary['salary_deduction_amount_3']), $html);
+            $html = str_replace("{{comment}}", $salary['comment'], $html);
+            $html = str_replace("{{wdate}}", $salary['wdate'], $html);
+            $html = str_replace("{{edate}}", $salary['edate'], $html);
+            $html = str_replace("{{pay_date}}", $salary['pay_date'], $html);
+            $html = str_replace("{{start_date}}", $salary['start_date'], $html);
+            $html = str_replace("{{end_date}}", $salary['end_date'], $html);
+            $html = str_replace("{{employee_type}}", $salary['employee_type'], $html);
+            $html = str_replace("{{remunerationHealth}}", number_format($salary['remunerationHealth']), $html);
+            $html = str_replace("{{remunerationPension}}", number_format($salary['remunerationPension']), $html);
+            $html = str_replace("{{salary_total_social_insurance}}", number_format($salary['salary_total_social_insurance']), $html);
+            $html = str_replace("{{salary_health_insurance_nursing}}", number_format($salary['salary_health_insurance_nursing']), $html);
+            $html = str_replace("{{salary_health_insurance_normal}}", number_format($salary['salary_health_insurance_normal']), $html);
+            $html = str_replace("{{salary_welfare_pension}}", number_format($salary['salary_welfare_pension']), $html);
+            $html = str_replace("{{salary_employment_insurance}}", number_format($salary['salary_employment_insurance']), $html);
+            $html = str_replace("{{salary_certificate_income}}", number_format($salary['salary_certificate_income']), $html);
+            $html = str_replace("{{salary_tax_income}}", number_format($salary['salary_tax_income']), $html);
+            $html = str_replace("{{salary_total_deduction_other}}", number_format($salary['salary_total_deduction_other']), $html);
+            $html = str_replace("{{salary_paid_deduction_amount}}", number_format($salary['salary_paid_deduction_amount']), $html); 
+            $html = str_replace("{{salary_status}}", $salary['salary_status'], $html);
+            $html = str_replace("{{writer}}", $salary['writer'], $html);
+            $html = str_replace("{{sending_statement_date}}", $salary['sending_statement_date'], $html);
+            $html = str_replace("{{update}}", $salary['update'], $html);
+            $html = str_replace("{{salary_approve}}", $salary['salary_approve'], $html);
+            $html = str_replace("{{employee_no}}", $salary['employee_no'], $html);
+            $html = str_replace("{{employee_name_kanji_1}}", $salary['employee_name_kanji_1'], $html);
+            $html = str_replace("{{employee_name_kanji_2}}", $salary['employee_name_kanji_2'], $html);
+            $options = new Options();
+            $dompdf = new Dompdf();
+            $dompdf->set_option("paperSize", "a4");
+            $dompdf->set_option('defaultMediaType', 'all');
+            $dompdf->set_option('isFontSubsettingEnabled', true);
+            $dompdf->setPaper('a4', 'portrait');
+            $dompdf->loadHtml($html, 'UTF-8');
+            $dompdf->render();
+            file_put_contents($dir_route . $filename, $dompdf->output());
+            $pdf_url = "/pdf/" . $filename;
+            
+            $result[] = [
+                // "employee_id"
+                "employee_name" => $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'],
+                "pdf_url" => $pdf_url
+        ];
+        }
+        echo json_encode($result);
+        exit;
 		}
 
 		// $contents_data = $dompdf->output();
@@ -541,9 +504,13 @@ class IndexController extends AbstractActionController
 					$p['dates'] = date("Y");
 			}
 			if (empty($p['month'])) {
-					$p['month'] = date("m");
+				$p['month'] = date("m"); // 현재 월을 기본값으로 설정
 			}
-			$previousMonth = date("m", strtotime("-1 month"));
+			
+			// 이전 달 계산
+			$previousMonth = date("m", strtotime("-1 month", strtotime($p['dates'] . '-' . sprintf('%02d', $p['month']) . '-01')));
+		
+			
 
 			// 데이터 가져오기
 			$restbl = $this->getServiceLocator()->get('ResourcesTable');
@@ -588,10 +555,10 @@ class IndexController extends AbstractActionController
 					
 					$param['email'] = $email;
 					$param['content'] = "{{employee_name}}様\n\n"
-															. "お疲れ様です。\n"
-															. "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
-															. "株式会社ジエンジサービス\n"
-															. "代表取締役　宋　齊鎬\n";
+														. "お疲れ様です。\n"
+														. "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
+														. "株式会社ジエンジサービス\n"
+														. "代表取締役　宋　齊鎬\n";
 					$param['attachment'] = $p['pdfUrls'][$key]; // PDF URL 추가
 
 					$param["content"] = str_replace("{{employee_name}}", $employeeName, $param["content"]);
@@ -670,6 +637,7 @@ class IndexController extends AbstractActionController
 				
 					echo "
 					<script>
+                    alert('登録しました。');
 					self.location.href='/resources/salarydata';
 					</script>
 					";
@@ -682,6 +650,7 @@ class IndexController extends AbstractActionController
 					$restbl->updateSalaryInfo($arr);
 					echo "
 					<script>
+                    alert('修正しました。');
 					self.location.href='/resources/salarydata';
 					</script>
 					";

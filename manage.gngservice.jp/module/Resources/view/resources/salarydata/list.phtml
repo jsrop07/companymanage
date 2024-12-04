@@ -81,8 +81,12 @@ html {
 <h1><img src="/img/ic_menu09_round_bl.svg">給与データ登録</h1>
     <div class="list" style="margin: 40px 0;">
     <form method='post' action='salaryregister' id='actform' style="padding:0px 30px;">
-    <input type='hidden' name='year' value='<?php echo $this->dates?>'/>
-    <input type='hidden' name='month' value='<?php echo $this->month?>'/>
+    <input type='hidden' name='firstManager' id="firstManager" value='<?php echo $this->firstManager?>'/>
+    <input type='hidden' name='secondManger' id="secondManger" value='<?php echo $this->secondManger?>'/>
+    <input type='hidden' name='currentManagerIdx' id="currentManagerIdx" value='<?php echo $this->currentManagerIdx?>'/>
+
+    <input type='hidden' name='year' id='year' value='<?php echo $this->dates?>'/>
+    <input type='hidden' name='month' id='month' value='<?php echo $this->month?>'/>
     <input type='hidden' id="employee_idxs" name="employee_idxs" value="">
     <input type='hidden' id="routeId" name="routeId" value="<?php echo $this->routeId?>">
     <input type='hidden' name="salaryentry" value="salaryentry" />
@@ -613,6 +617,11 @@ function toggleApprovalButton() {
     const checkboxes = document.getElementsByName('salary[]');
     const allCheckbox = document.getElementById('checkAll');
     const statementButton = document.getElementById('salary_write');
+
+    const firstManager = document.getElementById('firstManager').value;
+    const secondManger = document.getElementById('secondManger').value;
+    const currentManagerIdx = document.getElementById('currentManagerIdx').value;
+
     let totalAmount = 0;
     let totalInsurance = 0;
     let totalTaxIncome = 0;
@@ -628,8 +637,9 @@ function toggleApprovalButton() {
             const tdElement = row.querySelector('.text-center.statusClass');
             if (tdElement) {
                 const salaryStatus = tdElement.getAttribute('data-salary-status');
-                if (salaryStatus == 1) {
+                if (salaryStatus == 1 && (currentManagerIdx == firstManager || currentManagerIdx == secondManger)) {
                     hasApprovedStatus = true;
+
                 } else if (salaryStatus == 2) {
                     hasStatementApprovedStatus = true;
                 } else {
@@ -643,7 +653,7 @@ function toggleApprovalButton() {
 
     if (isAnyChecked && hasApprovedStatus && !hasDisapprovedStatus && !hasStatementApprovedStatus) {
         approvalButton.classList.remove('disabled');
-
+        
         approvalButton.onclick = function() {
             if(confirm("承認しますか？")){
                 const checkedIdx = [];
@@ -888,12 +898,13 @@ function approveFunction(checkedIdx) {
     let completedRequests = 0;
     const totalRequests = checkedIdx.length;
     const statementButton = document.getElementById('salary_write');
-
+    const routeId = document.getElementById('routeId').value;
     checkedIdx.forEach(idx => {
         const xhr = new XMLHttpRequest();
         const postData = new FormData();
         
         postData.append('id', idx);  
+        postData.append('routeId', routeId);  
 
         xhr.open("POST", "changeStatus", true);
 
@@ -1084,6 +1095,13 @@ function pdfmodalFunction(checkedStatementIdx) {
     const postData = new FormData();
     const pdfUrls = [];
 
+    // Year 및 Month 추가
+    var year = document.getElementById("year")?.value || "";
+    var month = document.getElementById("month")?.value || "";
+
+    postData.append("dates", year); // year 추가
+    postData.append("month", month); // month 추가
+    // checkedStatementIdx 추가
     checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
 
     xhr.onload = function () {
@@ -1144,12 +1162,17 @@ function pdfmodalFunction(checkedStatementIdx) {
 }
 
 
+
 function fetchPdfDownloadUrls(checkedStatementIdx) {
     return new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open("POST", "downloadPdf", true);
 
         const postData = new FormData();
+        var year = document.getElementById('year').value;
+        var month = document.getElementById('month').value;
+        postData.append("dates", year); // year 추가
+        postData.append("month", month); // month 추가
         checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
 
         xhr.onload = function () {
@@ -1194,8 +1217,10 @@ $('#salaryModal').on('hidden.bs.modal', function () {
 function sendPdfListener() {
     const checkedStatementIdx = this.checkedStatementIdx || [];
     const pdfUrls = this.pdfUrls || [];
+    var year = document.getElementById('year').value;
+    var month = document.getElementById('month').value;
 
-    if(confirm("給与明細書を転送しますか？")){
+    if (confirm("給与明細書を転送しますか？")) {
         // OK 버튼을 누르면 submitLoading 모달을 띄운다
         $('#submitLoading').modal('show');
         document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与明細書転送中。。。<br>少々お待ちください。</span>";
@@ -1206,6 +1231,8 @@ function sendPdfListener() {
         const postData = new FormData();
         checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
         pdfUrls.forEach(url => postData.append("pdfUrls[]", url));
+        postData.append("dates", year); // year 추가
+        postData.append("month", month); // month 추가
 
         xhr.onload = function () {
             if (xhr.status === 200) {
@@ -1220,9 +1247,10 @@ function sendPdfListener() {
                 console.log("メール送信に失敗しました。");
             }
         };
-        
+
         xhr.send(postData);
     }
 }
+
 
 </script>

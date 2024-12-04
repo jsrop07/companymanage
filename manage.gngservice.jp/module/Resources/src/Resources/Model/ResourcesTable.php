@@ -2259,6 +2259,82 @@ class ResourcesTable {
     }
 
 
+    public function getSalaryDataWithTotalAmounts()
+    {
+        // employee_salarypayment_list 데이터를 가져옴
+        $qry = $this->sql->select("employee_salarypayment_list");
+        $qry->order("total_idx DESC");
+    
+        $statement = $this->sql->prepareStatementForSqlObject($qry);
+        $result = $statement->execute();
+    
+        $resultsArray = [];
+        foreach ($result as $row) {
+            $resultsArray[] = $row;
+        }
+    
+        // 결과 저장 배열
+        $finalResult = [];
+    
+        foreach ($resultsArray as $row) {
+            // employee_idxs를 배열로 변환
+            $employeeIdxs = explode(',', $row['employee_idxs']);
+    
+            // month와 year 값을 가져옴
+            $month = $row['month'];
+            $year = $row['year'];
+    
+            // 합계를 저장할 변수 초기화
+            $totalSalaryAmountSum = 0;
+            $socialInsuranceSum = 0;
+            $taxIncomeSum = 0;
+    
+            foreach ($employeeIdxs as $employeeIdx) {
+                // employee_salarydata_detail에서 필요한 값들 가져옴
+                $detailQry = $this->sql->select("employee_salarydata_detail");
+                $detailQry->columns([
+                    'total_salary_amount',
+                    'salary_total_social_insurance',
+                    'salary_tax_income',
+                    'sending_statement_date',
+                ]);
+                $detailQry->where([
+                    'employee_idx' => $employeeIdx,
+                    'month' => $month,
+                    'year' => $year,
+                ]);
+    
+                $detailStatement = $this->sql->prepareStatementForSqlObject($detailQry);
+                $detailResult = $detailStatement->execute()->current();
+    
+                if ($detailResult) {
+                    $totalSalaryAmountSum += $detailResult['total_salary_amount'];
+                    $socialInsuranceSum += $detailResult['salary_total_social_insurance'];
+                    $taxIncomeSum += $detailResult['salary_tax_income'];
+                    $sending_statement_dateS = $detailResult['sending_statement_date'];
+                }
+            }
+    
+            // 최종 결과에 합산된 값 추가
+            $finalResult[] = [
+                'total_idx' => $row['total_idx'],
+                'month' => $month,
+                'year' => $year,
+                'total_salary_amount_sum' => $totalSalaryAmountSum,
+                'salary_total_social_insurance_sum' => $socialInsuranceSum,
+                'salary_tax_income_sum' => $taxIncomeSum,
+                'sending_statement_date' => $sending_statement_dateS
+            ];
+        }
+
+        // 최종 결과 반환
+        return $finalResult;
+    }
+    
+
+    
+
+
     public function salaryFilter($filter)
 {
     $qry = $this->sql->select("employee_salarypayment_list");
@@ -2546,29 +2622,45 @@ public function getReceiptInfo($q)
     
 
 
-    public function changeStatus($p){
-        $qry = $this->sql->update("employee_salarydata_detail")
+    public function changeStatus($p)
+{
+    // 첫 번째 업데이트: employee_salarydata_detail
+    $qry = $this->sql->update("employee_salarydata_detail")
         ->set([
             "salary_status" => 2,
         ])
         ->where([
             "employee_idx" => $p['id'],
         ]);
-        $statement = $this->sql->prepareStatementForSqlObject($qry);
-        try {
-            $result = $statement->execute();
-            if ($result->getAffectedRows() > 0) {
-                // 성공적으로 업데이트된 경우 처리
-                return "success";
-            } else {
-                // 업데이트가 실패한 경우 처리
-                return "x";
-            }
-        } catch (\Exception $e) {
-            // 예외 처리
-            return ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+
+    $statement = $this->sql->prepareStatementForSqlObject($qry);
+
+    try {
+        $result = $statement->execute();
+
+        if ($result->getAffectedRows() > 0) {
+            // 두 번째 업데이트: employee_salarypayment_list
+            $updatePaymentList = $this->sql->update("employee_salarypayment_list")
+                ->set(["total_status" => 2])
+                ->where(["total_idx" => $p['routeId']]);
+
+            $statementUpdatePaymentList = $this->sql->prepareStatementForSqlObject($updatePaymentList);
+            $statementUpdatePaymentList->execute();
+
+            return "success";
+        } else {
+            // 첫 번째 업데이트 실패
+            return "x";
         }
+    } catch (\Exception $e) {
+        // 예외 처리
+        return [
+            'success' => false,
+            'message' => 'Error: ' . $e->getMessage()
+        ];
     }
+}
+
     
     public function getSalaryDataForPdfInfo($qa) {
         // 입력된 값에서 checkedStatementIdx 값을 가져옴
@@ -2594,12 +2686,12 @@ public function getReceiptInfo($q)
                     "employee_salarydata_detail.employee_idx" => $q['employee_idx'],
                     "year" => $qa['dates'],
                     "month" => $qa['month'],
-                    "end_date" => "",
+                    "end_date" => "",   
                 ));
             $qry->join("employee_info_1", "employee_salarydata_detail.employee_idx = employee_info_1.employee_idx", 
                         array("employee_no" => "employee_no", "employee_name_kanji_1" => "employee_name_kanji_1", "employee_name_kanji_2" => "employee_name_kanji_2", "company_mail" => "company_mail"), 
                         "INNER");
-    
+                
             // 쿼리 실행 및 결과 가져오기
             $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
     
@@ -2674,4 +2766,9 @@ public function getReceiptInfo($q)
         }
     }
     
+
+    public function changeIraiStatus($id){
+        $qry=$this->sql->update("employee_salarypayment_list")->set(["total_status" => 1])->where(["total_idx" => $id]);
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    }
 }

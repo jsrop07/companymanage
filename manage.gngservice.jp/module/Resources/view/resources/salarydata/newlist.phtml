@@ -100,15 +100,21 @@
                     <td class='text-right'><?php echo number_format($l['total_count_amount']); ?></td>
                     <td class='text-right'><?php echo number_format($l['total_count_insurance']); ?></td>
                     <td class='text-right'><?php echo number_format($l['total_count_taxIncome']); ?></td>
-                    <td class='text-center'><?php echo $l['payment_date']; ?></td>
+                    <td class='text-center'><?php echo date('Y-m-d', strtotime($l['payment_date'])); ?></td>
                     <td class='text-center'>
                       <?php switch ($l['status']){
-                        case '0':
-                          echo '<button class="btn btn-success btn-sm">承認依頼</button>';
+                        case '':
+                          echo '<button class="btn btn-success btn-sm" id="mailConfirm" 
+                          data-id="' . $l['id'] . '" 
+                          data-year="' . $l['year'] . '" 
+                          data-month="' . $l['month'] . '">承認依頼</button>';
                           break;
                         case '1':
                           echo '依頼中';
                           break;
+                        case '2':
+                        echo '承認';
+                        break;
                       } ?>
                     </td>
                     <td class='text-center'><?php echo $l['transmission_date']; ?></td>
@@ -143,6 +149,16 @@
 </p>
 
 
+<div class="modal" tabindex="-1" role="dialog" id="submitLoading">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <h3 style="text-align:center;" id="processing" style="margin-top: -200px;"></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
 <script>
   window.onload = function() {
     const urlParams = new URLSearchParams(window.location.search);
@@ -164,4 +180,45 @@ function salary_sibori() {
     window.location.href = window.location.pathname; 
   }
 }
+
+function mailConfirm(button) {
+    if(confirm("依頼しますか？")){
+        const id = button.getAttribute('data-id');       // data-id 값 가져오기
+        const year = button.getAttribute('data-year');   // data-year 값 가져오기
+        const month = button.getAttribute('data-month'); // data-month 값 가져오기
+        $('#submitLoading').modal('show');
+        document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与明細書転送中。。。<br>少々お待ちください。</span>";
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "sendMailConfirm", true);
+
+        const postData = new FormData();
+        postData.append("id", id); // year 추가
+        postData.append("dates", year); // year 추가
+        postData.append("month", month); // month 추가
+
+        xhr.onload = function () {
+                if (xhr.status === 200) {
+                    const responseData = JSON.parse(xhr.responseText);
+                    if (responseData.status === "OK") {
+                        alert("依頼転送が完了しました！");
+                        $('#submitLoading').modal('hide');
+                        location.reload();
+                    }
+                    console.log(responseData);
+                } else {
+                    console.log("メール送信に失敗しました。");
+                }
+            };
+
+            xhr.send(postData);
+    }
+}
+// 이벤트 위임 방식으로 버튼 클릭 이벤트 추가
+document.addEventListener('click', function (event) {
+    if (event.target && event.target.id === 'mailConfirm') {
+        mailConfirm(event.target);
+    }
+});
+
+
 </script>

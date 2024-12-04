@@ -343,13 +343,23 @@ class MasterTable {
         return $rets;
     }
     public function getPaymentmanagerInfo($q){
-        $qry=$this->sql->select("master_paymentmanager")->where(array(
-            "idx"=>$q['idx']
-        ));
+        $qry=$this->sql->select("master_paymentmanager")->where(array("idx"=>$q['idx']));
+        
+        // $qry->join("employee_info_1")
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
         return $r;
     }
+
+    public function confirmManagerIdx($q){
+
+        $qry=$this->sql->select("employee_info_1")->where(array("employee_idx"=>$q));
+        
+        // $qry->join("employee_info_1")
+        $r=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        return $r;
+    }
+
     public function getNowPaymentmanagerInfo($q){
         $qry=$this->sql->select("master_paymentmanager")->where(array("idx"=>$q['idx']));
         $qry->join("employee_info_1","master_paymentmanager.first_manager_employee_idx=employee_info_1.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","company_mail"=>"company_mail"),"INNER");
