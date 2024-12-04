@@ -1240,7 +1240,9 @@ function sendPdfListener() {
                 if (responseData.status === "OK") {
                     alert("転送メール : \n" + (responseData.successEmails ? responseData.successEmails.join("\n") : "なし") + "\n\n失敗メール : \n" + (responseData.failEmails ? responseData.failEmails.join("\n") : "なし"));
                     $('#submitLoading').modal('hide');
-                    location.reload();
+                    $("#salaryModal").modal("hide");
+
+                    // location.reload();
                 }
                 console.log(responseData);
             } else {

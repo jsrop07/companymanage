@@ -822,7 +822,7 @@ function tocalctime($time){
         <?php if($this->setdata['employee_idx']!=''):?>
             <button class="btn btn-warning" id="entryBtn" onclick="return confirmAction()"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
         <?php endif?>
-            <button class="btn btn-secondary" onclick="window.location.href='/resources/salarydatadetail?id=<?php echo $this->routeId?>'; return false;">戻る</button>
+            <button class="btn btn-secondary" onclick="window.location.href='/resources/salarydatadetail?id=<?php echo $this->routeId?>&year=<?php echo $this->dates?>&month=<?php echo $this->month?>'; return false;">戻る</button>
     </p>
 </form>
 <script>

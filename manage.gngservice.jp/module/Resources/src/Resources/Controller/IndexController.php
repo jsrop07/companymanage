@@ -510,8 +510,6 @@ class IndexController extends AbstractActionController
 			// 이전 달 계산
 			$previousMonth = date("m", strtotime("-1 month", strtotime($p['dates'] . '-' . sprintf('%02d', $p['month']) . '-01')));
 		
-			
-
 			// 데이터 가져오기
 			$restbl = $this->getServiceLocator()->get('ResourcesTable');
 			$getIdx = $restbl->getSalaryDataForPdfInfo($p);
@@ -578,7 +576,7 @@ class IndexController extends AbstractActionController
 							];
 					}
 			}
-			$this-> updateStatementDate($successIdx);
+			$this-> updateStatementDate($successIdx,$p['dates'],$p['month']);
 
 			return new JsonModel([
 					'status' => $failCount === 0 ? 'OK' : 'PARTIAL_FAIL',
@@ -591,8 +589,10 @@ class IndexController extends AbstractActionController
 			]);
 	}
 
-		public function updateStatementDate($successIdx){
-			$p['statement'] = $successIdx;
+		public function updateStatementDate($successIdx, $dates, $month) {
+		$p['statement'] = $successIdx;
+		$p['dates']=$dates;
+		$p['month']=$month;
 			if (empty($p['dates'])) {
 				$p['dates'] = date("Y");
 		}
