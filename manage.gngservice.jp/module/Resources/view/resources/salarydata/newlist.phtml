@@ -1,4 +1,7 @@
-
+<?php
+  $year=date("Y");
+  $month=date("m");
+  ?>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -76,7 +79,7 @@
                 <tr>
                     <td class='text-center' style='width:50px;'><?php echo $startCurrentNum--; ?></td>
                     <td class='text-left'>
-                      <a href='/resources/salarydatadetail?id=<?php echo $l['id']; ?>&year=<?php echo $l['year'] ?>&month=<?php echo $l['month'] ?>'>
+                      <a href='/resources/salarydatadetail?id=<?php echo $l['id']; ?>&dates=<?php echo $l['year'] ?>&month=<?php echo $l['month'] ?>'>
                         <?php echo $l['title']; ?>
                       </a>
                     </td>
@@ -104,17 +107,20 @@
                     <td class='text-center'>
                       <?php switch ($l['status']){
                         case '':
+                          echo '作成中';
+                          break;
+                        case '1':
                           echo '<button class="btn btn-success btn-sm" id="mailConfirm" 
                           data-id="' . $l['id'] . '" 
                           data-year="' . $l['year'] . '" 
                           data-month="' . $l['month'] . '">承認依頼</button>';
                           break;
-                        case '1':
-                          echo '依頼中';
-                          break;
                         case '2':
-                        echo '承認';
-                        break;
+                          echo '承認中';
+                          break;
+                        case '3':
+                          echo '承認済';
+                          break;
                       } ?>
                     </td>
                     <td class='text-center'><?php echo $l['transmission_date']; ?></td>

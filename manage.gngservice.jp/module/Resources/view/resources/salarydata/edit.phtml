@@ -139,6 +139,8 @@ function tocalctime($time){
                         ?>>「<?php echo $e['employee_no']?>」<?php echo $e['depart_first_name']?><?php if(substr($e['depart_code'],3,3)!='000'){ echo "　".$e['depart_second_name'];}?><?php if(substr($e['depart_code'],6,3)!='000'){ echo "　".$e['depart_third_name'];}?><?php  if(substr($e['depart_code'],-3,3)!='000'){ echo "　".$e['depart_forth_name'];}?>　<?php echo $e['employee_name_kanji_1']?> <?php echo $e['employee_name_kanji_2']?> </option>
                     <?php endforeach?>
                 </select>
+                <input type="month" class='form-control' id="monthPicker"  min="2020-01" max="2040-12" style="width:150px;margin-left:20px;">
+
             </dd>
             <dt>等級＆ランク</dt>
             <dd>
@@ -450,7 +452,7 @@ function tocalctime($time){
                             data-bs-html="true"
                             data-bs-content="
                                 <strong>定期券:</strong> <?php echo $consentdata['0']['inside_column3']; ?>円 / <strong>交通費:</strong> <?php echo $cats['0']['price']; ?>円"
-                            />
+                            />  
                         </p>
                         </dd>
                         <?php
@@ -568,28 +570,33 @@ function tocalctime($time){
                         echo "0";
                     }
                 ?>'/>
-            </dd>
+            </dd> 
             <dt>内訳</dt>
             <dd>
                 <div style='border:1px solid #aaaaaa;border-radius:5px;padding:10px;display:flex;position:relative;padding-bottom:0;'>
                     <dl>
                         <div style='display:flex;gap:30px;'>
-                            <dt>固定給変動</dt>
-                            <dd><input type='text' class='form-control datepicker' name='pay_date' id='pay_date' style="width:110px" value='<?php echo $this->data['pay_date']?>' /></dd>
-                            <dd id="paydate_info" style="color:red" hidden>固定給変動を選択してください。</dd>
+                            <dt>適用期間</dt>
+                            <dd>
+                                <div style="display:flex;">
+                                    <input type='text' class='form-control datepicker' name='apply_startdate' id='apply_startdate' style="width:110px" value='<?php echo $this->data['apply_startdate']?>' />　~　<input type='text' class='form-control datepicker' name='apply_enddate' id='apply_enddate' style="width:110px" value='<?php echo $this->data['apply_enddate']?>'  />
+                                </div>
+                            </dd>
+                            <dd id="paydate_info" style="color:red" hidden>マスター管理へ標準報酬月額を確認してください。</dd>
                         </div>
+
                         <div style='display:flex;'>
-                            <div style="display:inline;">
+                            <!-- <div style="display:inline;">
                             <dd>
                                 <p class='cardbox cardred' style="background:#eeeeff">
-                                額標準報酬月
+                                標準報酬月額
                                 <br/>
                                 <input type='text' class='form-control cardboxsize2' name='remunerationHealth' id='remunerationHealth' value="<?php echo isset($this->healthData['memberinfo'][0]['health_amount']) ? $this->healthData['memberinfo'][0]['health_amount'] : ''; ?>" readonly>（健保）
                                 <br>
                                 <input type='text' class='form-control cardboxsize2' name='remunerationPension' id='remunerationPension' value="<?php echo isset($this->healthData['memberinfo'][0]['pension_amount']) ? $this->healthData['memberinfo'][0]['pension_amount'] : ''; ?>" readonly>（厚年）
                                 </p>
                             </dd>
-                            </div>
+                            </div> -->
                         </div>
                         <dt>社会保険料</dt>
                         <dd style='align-items: center;display:flex;position:relative;'>
@@ -723,7 +730,7 @@ function tocalctime($time){
                             </p>
                             ＝
                             <p class='cardbox cardboxcasesizebig'>
-                                寮費
+                                控除１
                                 <br/>
                                 金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_1' id='salary_deduction_amount_1' value='<?php
                                     if($this->data['salary_deduction_amount_1']!=''){
@@ -789,11 +796,16 @@ function tocalctime($time){
             </dd>
             <dt>ステータス</dt>
             <dd>
+                <?php if($this->data['salary_status'] == 2): ?>
+                    <input type="hidden" name="salary_status" id="salary_status" value="2">
+                    <span>承認済</span>
+                    <button  type="button"class="btn btn-success" style="margin-left:20px;" onclick="handleReturnToDraft();return false;">作成中へ戻る</button>
+                <?php else:?>
                 <select class='form-control' name="salary_status" id="salary_status" style="width:150px;">
                     <option value="0"<?php echo $this->data['salary_status'] == 0 ? 'selected' : ''; ?>>作成中</option>
-                    <option value="1"<?php echo $this->data['salary_status'] == 1 ? 'selected' : ''; ?>>完了</option> 
-                    <option value="2"<?php echo $this->data['salary_status'] == 2 ? 'selected' : ''; ?>>承認</option> 
+                    <option value="1"<?php echo $this->data['salary_status'] == 1 ? 'selected' : ''; ?>>作成完了</option> 
                 </select>
+                <?php endif; ?>
             </dd>
             <dt>備考</dt>
             <dd>
@@ -818,14 +830,24 @@ function tocalctime($time){
         </dl>
     </div>
 
-	<p class="text-center">
-        <?php if($this->setdata['employee_idx']!=''):?>
-            <button class="btn btn-warning" id="entryBtn" onclick="return confirmAction()"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
-        <?php endif?>
-            <button class="btn btn-secondary" onclick="window.location.href='/resources/salarydatadetail?id=<?php echo $this->routeId?>&year=<?php echo $this->dates?>&month=<?php echo $this->month?>'; return false;">戻る</button>
-    </p>
+    <div style="display: flex;justify-content: space-between;">
+        <button type="button"class="btn btn-success" onclick="goBack(); return false;" style="text-align:end;">次の社員</button>
+        <div>
+            <button class="btn btn-secondary" onclick="goBack(); return false;">戻る</button>
+            <?php if($this->setdata['employee_idx']!=''):?>
+                <button class="btn btn-warning" id="entryBtn" onclick="return confirmAction()"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>作成完了<?php endif; ?></button>
+            <?php endif?>
+        </div>
+        <button type="button"class="btn btn-success" onclick="goBack(); return false;" style="text-align:end;">次の社員</button>
+        </div>
 </form>
 <script>
+
+function disableEvent(event) {
+        event.preventDefault(); // Prevent the default event
+        event.stopPropagation(); // Stop the event from bubbling
+    }
+    
     const form = document.getElementById("editform");
 
     function removeCommasAndParse(value) {
@@ -835,11 +857,11 @@ function tocalctime($time){
     function formatNumberWithCommas(number) {
         return Number(number).toLocaleString();
     }
-    const remuneration_health = removeCommasAndParse(document.getElementById("remunerationHealth").value);
-    document.getElementById("remunerationHealth").value = formatNumberWithCommas(remuneration_health);
+    // const remuneration_health = removeCommasAndParse(document.getElementById("remunerationHealth").value);
+    // document.getElementById("remunerationHealth").value = formatNumberWithCommas(remuneration_health);
     
-    const remuneration_pension = removeCommasAndParse(document.getElementById("remunerationPension").value);
-    document.getElementById("remunerationPension").value = formatNumberWithCommas(remuneration_pension);
+    // const remuneration_pension = removeCommasAndParse(document.getElementById("remunerationPension").value);
+    // document.getElementById("remunerationPension").value = formatNumberWithCommas(remuneration_pension);
 </script>
 
 <script>
@@ -933,7 +955,8 @@ function tocalctime($time){
         deduction_calc_total();
     }
     
-    function calc_employment_insurance() {
+    function calc_employment_insurance() {      
+
     let employment = document.getElementById("salary_employment_insurance").value;
     if (employment === "0" || employment === "") {
         let salaryAmount = removeCommasAndParse(form.total_salary_amount.value);
@@ -958,7 +981,7 @@ function tocalctime($time){
             } else if (salaryAmount > 635000) {
                 welfare = ((650000 * (18.3 * 0.01)) / 2).toFixed(0);
             } else {
-                welfare = ((removeCommasAndParse(form.remunerationPension.value) * (18.3 * 0.01)) / 2).toFixed(0);
+                // welfare = ((removeCommasAndParse(form.remunerationPension.value) * (18.3 * 0.01)) / 2).toFixed(0);
             }
         // 복지 연금 값 설정
         document.getElementById('salary_welfare_pension').value = formatNumberWithCommas(welfare);
@@ -999,6 +1022,7 @@ function tocalctime($time){
 
     // 나이 계산 함수 (생년월일을 기준으로)
     function getAgeFromBirthday() {
+
         const birthString = document.getElementById('salary_birth').value; // 생일 가져오기
         const birthYear = birthString.slice(0, 4);
         const birthMonth = birthString.slice(4, 6);
@@ -1019,6 +1043,7 @@ function tocalctime($time){
     }
 
     function calc_certificate_income(){
+
         let salaryAmount = removeCommasAndParse(form.total_salary_amount.value);
         let salary_total_default_amount = removeCommasAndParse(form.salary_total_default_amount.value);
         let salary_total_overtime_amount = removeCommasAndParse(form.salary_total_overtime_amount.value);
@@ -1026,23 +1051,18 @@ function tocalctime($time){
         document.getElementById("salary_certificate_income").value = formatNumberWithCommas(salary_certificate_income);    
     }
     
-    function calc_expense_amount() {
+    function calc_expense_amount() { 
         let salary_expense_amount = document.getElementById("salary_expense_amount").value;
         let consent_amount = document.getElementById("consentId").value;
         let cats_price = document.getElementById("catsprice").value;
 
-        let consentAmountParsed = isNaN(consent_amount) ? 0 : parseInt(consent_amount);
-        let catsPriceParsed = isNaN(cats_price) ? 0 : parseInt(cats_price);
+        let consentAmountParsed = isNaN(consent_amount) ? 0 : parseInt(consent_amount) || 0;
+        let catsPriceParsed = isNaN(cats_price) ? 0 : parseInt(cats_price) || 0;
 
-        if (salary_expense_amount === "0" || salary_expense_amount === "") {
-            let totalAmount = consentAmountParsed + catsPriceParsed;
-            salary_expense_amount = formatNumberWithCommas(totalAmount > 0 ? totalAmount : 0);
-            
-            document.getElementById("salary_expense_amount").value = salary_expense_amount;
-        } else {
-            salary_expense_amount = removeCommasAndParse(salary_expense_amount);
-        }
-
+        let totalAmount = consentAmountParsed + catsPriceParsed;
+        salary_expense_amount = formatNumberWithCommas(totalAmount > 0 ? totalAmount : 0);
+        document.getElementById("salary_expense_amount").value = salary_expense_amount;
+        
         calc_total();
     }
 
@@ -1103,12 +1123,19 @@ function tocalctime($time){
     function updateSalaryInsurance() {
     let salaryAmount = removeCommasAndParse(document.getElementById("total_salary_amount").value);
     if (!isNaN(salaryAmount) && salaryAmount > 0) {
-        // 보험액을 다시 계산
         let calculatedAmount = salaryAmount * (0.6 * 0.01);
-        calculatedAmount = Math.round(calculatedAmount);  // 소수점 첫째 자리에서 반올림
+        calculatedAmount = Math.round(calculatedAmount);
 
-        // 계산된 값으로 salary_employment_insurance 업데이트
         document.getElementById("salary_employment_insurance").value = formatNumberWithCommas(calculatedAmount.toString());
+        const inputBox = document.getElementById("salary_employment_insurance");
+        const enterKeyEvent = new KeyboardEvent('keydown', {
+                        bubbles: true,
+                        cancelable: true,
+                        key: 'Enter',
+                        code: 'Enter',
+                        keyCode: 13
+                    });
+                    inputBox.dispatchEvent(enterKeyEvent);
         }
     }
 
@@ -1333,50 +1360,114 @@ function tocalctime($time){
 
 
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        // Check the value of employee_idx
-        var employeeIdxValue = "<?php echo $this->setdata['employee_idx']; ?>";
+document.addEventListener("DOMContentLoaded", function() {
+    // Check the value of employee_idx
+    var employeeIdxValue = "<?php echo $this->setdata['employee_idx']; ?>";
+    var monthPickerDis = document.getElementById('monthPicker');
 
-        // If employee_idx has a value, disable interaction on the select element
-        if (employeeIdxValue) {
-            var selectElement = document.querySelector("select[name='employee_idx']");
-            
-            if (selectElement) {
-                // Add mousedown event listener to the specific select element
-                selectElement.addEventListener("mousedown", disableEvent);
-                
-                // Optional: change background color to indicate it’s disabled
-                selectElement.style.background = "#E2E2E2";
+    // If employee_idx has a value, disable interaction on the monthPicker element
+    if (employeeIdxValue && monthPickerDis) {
+        // Disable mousedown, focus, and keyboard interactions
+        monthPickerDis.addEventListener("mousedown", disableEvent);
+        monthPickerDis.addEventListener("focus", disableEvent);
+        monthPickerDis.addEventListener("keydown", disableEvent);
+
+        // Optional: visually indicate that the input is disabled
+        monthPickerDis.style.background = "#E2E2E2";
+        monthPickerDis.style.pointerEvents = "none"; // Prevents pointer interaction
+    }
+    const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+    const popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+        return new bootstrap.Popover(popoverTriggerEl);
+    });
+
+
+    $(document).ready(function () {
+    const getIdx = document.getElementById("getidx").value;
+
+    // FormData 객체 생성
+    const postForm = new FormData();
+    postForm.append("getidx", getIdx);
+    postForm.append("year", year);
+    postForm.append("month", month);
+
+    // 비동기 요청
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "getPaydate", true);
+    xhr.send(postForm);
+
+    xhr.onload = () => {
+        if (xhr.status === 200) {
+            try {
+                const response = JSON.parse(xhr.responseText);
+                const memberInfo = response.memberinfo && response.memberinfo.length > 0 ? response.memberinfo[0] : null;
+
+                const applyStartDate = document.getElementById("apply_startdate");
+                const applyEndDate = document.getElementById("apply_enddate");
+                if (memberInfo) {
+                    populateFields(memberInfo);
+                    disableInputs([applyStartDate, applyEndDate]);
+                } else {
+                    displayError();
+                    disableInputs([applyStartDate, applyEndDate]);
+                }
+            } catch (error) {
+                console.error("JSON parsing error:", error);
+                console.error("Server response:", xhr.responseText);
+                displayError();
             }
         }
+    };
+    });
+    
+})
 
-        function disableEvent(event) {
-            // Prevent default event to disable interaction
-            event.preventDefault();
-        }
+    function populateFields(memberInfo) {
+        const healthAmount = memberInfo.health_amount;
+        const pensionAmount = memberInfo.pension_amount;
 
-        const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
-        const popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
-            return new bootstrap.Popover(popoverTriggerEl);
+        document.getElementById("salary_health_insurance_normal").value = formatNumberWithCommas(healthAmount);
+        document.getElementById("salary_welfare_pension").value = formatNumberWithCommas(pensionAmount);
+        document.getElementById("apply_startdate").value = memberInfo.apply_startdate;
+        document.getElementById("apply_enddate").value = memberInfo.apply_enddate;
+    }
+
+    function displayError() {
+        const fields = [
+            "total_salary_deduction_amount",
+            "salary_certificate_income",
+            "salary_total_social_insurance",
+            "salary_health_insurance_nursing",
+            "salary_health_insurance_normal",
+            "salary_welfare_pension",
+            "salary_employment_insurance",
+            "salary_paid_deduction_amount",
+            "salary_tax_income",
+            "salary_tax_amount",
+            "salary_total_deduction_other",
+            "salary_deduction_amount_1",
+            "salary_deduction_amount_2",
+            "salary_deduction_amount_3",
+        ];
+
+        fields.forEach((fieldId) => {
+            document.getElementById(fieldId).value = "ERROR";
         });
 
-        const payDateInput = document.getElementById("pay_date");
-    
-    // pay_date 값이 비어 있는지 확인
-    if (!payDateInput.value) {
-        // 각 입력 필드 초기화
-        document.getElementById("remunerationHealth").value = 0;
-        document.getElementById("remunerationPension").value = 0;
-        document.getElementById("salary_total_social_insurance").value = 0;
-        document.getElementById("salary_health_insurance_nursing").value = 0;
-        document.getElementById("salary_health_insurance_normal").value = 0;
-        document.getElementById("salary_welfare_pension").value = 0;
+        document.getElementById("paydate_info").hidden = false; // hidden 속성 제거
     }
-    })
-    var payDate = document.getElementById('pay_date').value;
-    if (payDate == '') {
-        var paydateInfo = document.getElementById("paydate_info");
-        paydateInfo.hidden = false; // hidden 속성 제거
+
+    /**
+     * 입력 필드를 비활성화하고 스타일 적용
+     */
+    function disableInputs(inputs) {
+        inputs.forEach((input) => {
+            input.addEventListener("mousedown", disableEvent);
+            input.addEventListener("focus", disableEvent);
+            input.addEventListener("keydown", disableEvent);
+            input.style.background = "#E2E2E2";
+            input.style.pointerEvents = "none";
+        });
     }
 </script>
 
@@ -1402,21 +1493,28 @@ $(function () {
 </script>
 
 <script>
-    function validateForm() {
-        var payDate = document.getElementById('pay_date').value;
+    // function validateForm() {
+    //     var apply_startdate = document.getElementById('apply_startdate').value;
 
-        if (payDate === "") {
-            alert("固定給変動を入力してください。");
+    //     if (apply_startdate === "") {
+    //         alert("適用期間を入力してください。");
+    //         return false; 
+    //     }
+
+    //     return true;
+    // }
+
+    // document.querySelector('form').onsubmit = function() {
+    //     return validateForm();
+    // };
+
+    function confirmAction() {
+        var apply_startdate = document.getElementById('apply_startdate').value;
+
+        if (apply_startdate === "") {
+            alert("適用期間を入力してください。");
             return false; 
         }
-
-        return true;
-    }
-
-    document.querySelector('form').onsubmit = function() {
-        return validateForm();
-    };
-    function confirmAction() {
         var actionMessage = "<?php echo ($this->data['employee_idx'] != "") ? '修正' : '登録'; ?>";
         var confirmMessage = actionMessage + "しますか？";
         
@@ -1473,21 +1571,6 @@ window.onload = function () {
         }
     }
 
-    // 모든 input, select, 버튼의 스타일을 활성화
-    function styleInputsAndButtonsAsEnabled() {
-        var inputs = document.querySelectorAll("input, select");
-        inputs.forEach(function (element) {
-            element.style.pointerEvents = "";
-            element.style.background = "";
-            element.style.color = ""; // 기본 텍스트 색상 복원
-        });
-
-        if (entryButton) {
-            entryButton.style.pointerEvents = "";
-            entryButton.classList.remove("disabled");
-            entryButton.style.cursor = "";
-        }
-    }
 
     // salary_status 값 변경 시 처리
     document.getElementById("salary_status").addEventListener("change", function () {
@@ -1518,69 +1601,58 @@ window.onload = function () {
             entryButton.style.cursor = "not-allowed";
         }
     }
-
-    // 특정 select 요소 클릭 방지
-    function disableEvent(event) {
-        event.preventDefault(); // 기본 동작 차단
-    }
 };
 
 </script>
 
 
 <script>
-$(document).ready(function() {
-    $("#pay_date").on('change', function() {
-        let payElement = $(this).val();
-        let getIdx = document.getElementById('getidx').value;
 
-        // FormData 객체 생성
-        const postForm = new FormData();
-        postForm.append("paydate", payElement);
-        postForm.append("getidx", getIdx);
+function handleReturnToDraft() {
+    // 숨겨진 input 필드 값을 업데이트
+    document.getElementById("salary_status").value = "0";
 
-        // 비동기 요청
-        const xhr = new XMLHttpRequest();
-        xhr.open("POST", "getPaydate", true);
-        xhr.send(postForm);
+    // Select 박스 값 변경
+    const selectBox = document.createElement("select");
+    selectBox.className = "form-control";
+    selectBox.name = "salary_status";
+    selectBox.id = "salary_status";
+    selectBox.style.width = "150px";
 
-        xhr.onload = () => {
-            if (xhr.status === 200) {
-                try {
-                    // JSON 데이터 파싱
-                    const response = JSON.parse(xhr.responseText);
-                    const memberInfo = response.memberinfo[0];
+    // 옵션 생성
+    const option1 = new Option("作成中", "0", true, true);
+    const option2 = new Option("作成完了", "1");
 
-                    // health_amount와 pension_amount 추출
-                    const healthAmount = memberInfo.health_amount;
-                    const pensionAmount = memberInfo.pension_amount;
+    // 옵션 추가
+    selectBox.add(option1);
+    selectBox.add(option2);
 
-                    // 값 출력 (필드에 넣기 전에 숫자 포맷팅)
-                    document.getElementById("remunerationHealth").value = formatNumberWithCommas(healthAmount);
-                    document.getElementById("remunerationPension").value = formatNumberWithCommas(pensionAmount);
-                    document.getElementById("salary_health_insurance_normal").value = formatNumberWithCommas(healthAmount);
-                    document.getElementById("salary_welfare_pension").value = formatNumberWithCommas(pensionAmount);
-                    const inputBox = document.getElementById("salary_welfare_pension");
-                    // inputBox.focus(); // 입력박스로 포커스 이동
-                    const enterKeyEvent = new KeyboardEvent('keydown', {
-                        bubbles: true,
-                        cancelable: true,
-                        key: 'Enter',
-                        code: 'Enter',
-                        keyCode: 13
-                    });
-                    inputBox.dispatchEvent(enterKeyEvent);
-                    var payDate = document.getElementById('pay_date').value;
-                    paydateInfo.hidden = true; // hidden 속성 제거
+    // 기존 DOM 교체
+    const parent = document.querySelector("span").parentNode;
+    parent.innerHTML = ""; // 기존 내용 제거
+    parent.appendChild(selectBox);
 
-                } catch (error) {
-                    console.error("json pasing error:", error);
-                    console.error("Server response:", xhr.responseText);
-                }
-            }
-        };
-    });
-});
+    // 스타일 활성화 함수 호출
+    styleInputsAndButtonsAsEnabled();
+}
+
+function styleInputsAndButtonsAsEnabled() {
+    var entryButton = document.getElementById("entryBtn");
+
+        var inputs = document.querySelectorAll("input, select");
+        inputs.forEach(function (element) {
+            element.style.pointerEvents = "";
+            element.style.background = "";
+            element.style.color = ""; // 기본 텍스트 색상 복원
+        });
+
+        if (entryButton) {
+            entryButton.style.pointerEvents = "";
+            entryButton.classList.remove("disabled");
+            entryButton.style.cursor = "";
+        }
+    }
+
 
 // 숫자 포맷팅 함수 (콤마 추가)
 function formatNumberWithCommas(number) {
@@ -1592,4 +1664,51 @@ function removeCommasAndParse(value) {
     return parseInt(value.replace(/,/g, ''), 10);
 }
 
+
+function getQueryParam(param) {
+    const params = new URLSearchParams(window.location.search);
+    return params.get(param);
+}
+
+// URL에서 `dates`와 `month` 추출
+const year = getQueryParam('dates');
+const month = getQueryParam('month');
+
+// input 초기 값 설정
+if (year && month) {
+    const monthPicker = document.getElementById('monthPicker');
+    monthPicker.value = `${year}-${month.padStart(2, '0')}`; // 값 설정
+}
+
+// 값 변경 시 URL 업데이트
+document.getElementById('monthPicker').addEventListener('change', (event) => {
+    const fullDate = event.target.value; // 선택된 값 (형식: YYYY-MM)
+    const [year, month] = fullDate.split('-'); // 년도와 월 분리
+    
+    const baseUrl = `${window.location.origin}/resources/salarydataedit`;
+    const params = new URLSearchParams(window.location.search);
+    params.set('dates', year);
+    params.set('month', month);
+
+    const updatedUrl = `${baseUrl}?${params.toString()}`;
+    window.location.href = updatedUrl; // URL로 이동
+});
+
+function goBack() {
+    // PHP에서 넘어온 값 (예시: PHP 변수들)
+    var routeId = '<?php echo $this->routeId; ?>';
+    var dates = '<?php echo $this->dates; ?>';
+    var month = '<?php echo $this->month; ?>';
+
+    // 기본 URL
+    var url = '/resources/salarydatadetail?dates=' + dates + '&month=' + month + '&check=ok';
+
+    // 'id'가 있을 경우에만 추가
+    if (routeId) {
+        url = '/resources/salarydatadetail?id=' + routeId + '&dates=' + dates + '&month=' + month + '&check=ok';
+    }
+
+    // 페이지 이동
+    window.location.href = url;
+}
 </script>

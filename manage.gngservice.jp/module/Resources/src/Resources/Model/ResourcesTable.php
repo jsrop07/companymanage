@@ -256,11 +256,11 @@ class ResourcesTable {
         return $res;
     }
 
-
     public function setSalaryDataStatus($q){
         $qry=$this->sql->update("master_tax")->set(array("month_".$q['month']."_check"=>date("Y-m-d H:i:s")))->where(array("start_year"=>$q['year']));
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
+
     public function getSalaryDataList($q)
     {
         // SQL 쿼리 작성
@@ -345,12 +345,7 @@ class ResourcesTable {
         $data['end_date']="";
         $qry = $this->sql->insert("employee_salarydata_detail")->values($data);
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
-
     }
-
-
-
-
 
     public function getFakeData(){
         $qry=$this->sql->select("project_info")->where("project_no='".$p['project_no']."'");
@@ -867,17 +862,49 @@ class ResourcesTable {
         $qry->join("project_info",new Expression("project_history.project_no=project_info.project_no"),array("project_name"=>"project_name","start_date"=>"start_date","end_date"=>"end_date"),"LEFT");
 
         $qry->join("employee_info_app",new Expression("employee_info_1.employee_idx=employee_info_app.employee_idx"),array("holidays"=>"holidays","holidays_used"=>"holidays_used","holidays_prevyear"=>"holidays_prevyear","holidays_prevyear_used"=>"holidays_prevyear_used","holidays_summer"=>"holidays_summer","holidays_summer_used"=>"holidays_summer_used"),"LEFT");
-
-        $qry->join("employee_salarydata_detail", new Expression("employee_info_1.employee_idx = employee_salarydata_detail.employee_idx"), array(
-            "total_salary_amount" => "total_salary_amount",
-            "total_salary_deduction_amount" => "total_salary_deduction_amount",
-            "salary_expense_amount" => "salary_expense_amount",
-            "salary_total_social_insurance" => "salary_total_social_insurance",
-            "salary_tax_income" => "salary_tax_income",
-            "salary_paid_deduction_amount" => "salary_paid_deduction_amount",
-            // "salary_expense_amount" => "salary_expense_amount",
-        ), "LEFT");
-
+        
+        $qry->join("employee_salary_info","employee_info_1.employee_idx=employee_salary_info.employee_idx",array("grade_id" => "grade_id","class_id" => "class_id","rank_id" => "rank_id"),"LEFT");
+        $qry->join(
+            'master_salary_masterdata', 
+            new Expression(
+                'employee_salary_info.grade_id = master_salary_masterdata.grade_id AND ' . 
+                'employee_salary_info.class_id = master_salary_masterdata.class_id AND ' . 
+                'employee_salary_info.rank_id = master_salary_masterdata.rank_id'
+            ),
+            array(
+                'salary_base' => 'salary_base', // master_salary_masterdata 테이블에서 grade_id 컬럼
+                'salary_timebase' => 'salary_timebase', // master_salary_masterdata 테이블에서 class_id 컬럼
+                'master_rank_id' => 'rank_id',   // master_salary_masterdata 테이블에서 rank_id 컬럼
+                'salary_end_date' => 'salary_end_date', // master_salary_masterdata에서 salary_end_date 컬럼
+            ),
+            'LEFT' // LEFT JOIN
+        )
+        ->where([
+            'employee_salary_info.salary_end_date' => null, // employee_salary_info에서 salary_end_date가 null인 조건
+            'master_salary_masterdata.salary_end_date' => null, // master_salary_masterdata에서 salary_end_date가 null인 조건
+        ]);
+        
+        $qry->join(
+            "employee_salarydata_detail",
+            new Expression(
+                "employee_info_1.employee_idx = employee_salarydata_detail.employee_idx 
+                 AND employee_salarydata_detail.year = ? 
+                 AND employee_salarydata_detail.month = ?",
+                [(int)$params['dates'], (int)$params['month']]
+            ),
+            array(
+                "total_salary_amount" => "total_salary_amount",
+                "total_salary_deduction_amount" => "total_salary_deduction_amount",
+                "salary_expense_amount" => "salary_expense_amount",
+                "salary_total_social_insurance" => "salary_total_social_insurance",
+                "salary_tax_income" => "salary_tax_income",
+                "salary_paid_deduction_amount" => "salary_paid_deduction_amount",
+                "salary_status" => "salary_status",
+                "sending_statement_date" => "sending_statement_date",
+            ),
+            "LEFT"
+        );
+        
         $qry->group("employee_info_1.employee_idx");
 
         if($params['allload']=='yes'){
@@ -2408,20 +2435,23 @@ public function updateSalaryInfo($salaryValue) {
   }
 
   public function getRemunerationInfo($p) {
-    $paydate = isset($p['paydate']) ? $p['paydate'] : null;
+    $year = isset($p['year']) ? $p['year'] : null;
+    $month = isset($p['month']) ? $p['month'] : null;
     $employee_idx = isset($p['getidx']) ? $p['getidx'] : null;
-    if (!$paydate || !$employee_idx) {
+    if (!$year || !$month || !$employee_idx) {
         return ['error' => 'Invalid input data'];
     }
     
+    $paydateStart = "{$year}-{$month}-01"; // 해당 월의 시작일
+    $paydateEnd = date('Y-m-t', strtotime($paydateStart)); // 해당 월의 마지막 날
+
     $qry = $this->sql->select("master_remuneration_detail")
-        ->where([
-            "master_remuneration_detail.employee_idx" => $employee_idx,
-            // paydate가 apply_startdate와 apply_enddate 사이에 있는지 확인
-            new \Zend\Db\Sql\Predicate\Expression(
-                "'$paydate' BETWEEN apply_startdate AND apply_enddate"
-            )
-        ]);
+    ->where([
+        "master_remuneration_detail.employee_idx" => $employee_idx,
+        new \Zend\Db\Sql\Predicate\Expression(
+            "'$paydateStart' <= apply_enddate AND '$paydateEnd' >= apply_startdate"
+        ),"end_date"=>""
+    ]);
 
     $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
     $resultArray = [];
@@ -2433,39 +2463,39 @@ public function updateSalaryInfo($salaryValue) {
     return $ret;
 }
 
-  public function getInsurancerateInfo($q){
-    $qry=$this->sql->select("master_insurance_rate")
-        ->where(array(
-            "location"=>$q['location'],
-            "level_1"=>$q['level_1'],
-            "level_2"=>$q['level_2'],
-            "end_date"=>""
-        ));
-    $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-    return $chk;
+    public function getInsurancerateInfo($q){
+        $qry=$this->sql->select("master_insurance_rate")
+            ->where(array(
+                "location"=>$q['location'],
+                "level_1"=>$q['level_1'],
+                "level_2"=>$q['level_2'],
+                "end_date"=>""
+            ));
+        $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        return $chk;
     }
     public function getConsentinfo($q) {
-    $targetDate = $q['dates'] . '-' . str_pad($q['month'], 2, '0', STR_PAD_LEFT) . '-01';
+        $targetDate = $q['dates'] . '-' . str_pad($q['month'], 2, '0', STR_PAD_LEFT) . '-01';
 
-    $qry = $this->sql->select("consent_info")
-        ->where(array(
-            "consent_id" => $q['employee_idx'],
-            "consent_type" => 3,
-        ));
+        $qry = $this->sql->select("consent_info")
+            ->where(array(
+                "consent_id" => $q['employee_idx'],
+                "consent_type" => 3,
+            ));
 
-    $results = $this->sql->prepareStatementForSqlObject($qry)->execute();
+        $results = $this->sql->prepareStatementForSqlObject($qry)->execute();
 
-    $data = [];
-    foreach ($results as $row) {
-        $data[] = $row;
+        $data = [];
+        foreach ($results as $row) {
+            $data[] = $row;
+        }
+
+        $filteredData = array_filter($data, function($item) use ($targetDate) {
+            return strpos($item['inside_column2'], $targetDate) !== false;
+        });
+
+        return array_values($filteredData);
     }
-
-    $filteredData = array_filter($data, function($item) use ($targetDate) {
-        return strpos($item['inside_column2'], $targetDate) !== false;
-    });
-
-    return array_values($filteredData);
-}
 
 public function getReceiptInfo($q)
 {
@@ -2771,4 +2801,86 @@ public function getReceiptInfo($q)
         $qry=$this->sql->update("employee_salarypayment_list")->set(["total_status" => 1])->where(["total_idx" => $id]);
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
+
+    public function getSalaryDataByYearAndMonth($year, $month) {
+        $qry = $this->sql->select("employee_salarypayment_list");
+        
+        $qry->where([
+            'year' => $year,
+            'month' => $month,
+        ]);
+        
+        $statement = $this->sql->prepareStatementForSqlObject($qry);
+        $result = $statement->execute();
+        
+        $resultSet = new \Zend\Db\ResultSet\ResultSet();
+        $resultSet->initialize($result);
+    
+        return $resultSet->current();
+    }
+    public function getAllDetail($p) {
+        // 기준 employee_idx보다 작은 값들 중 가장 큰 값을 가져오기
+        $qryPrev = $this->sql->select("employee_info_1");
+        $qryPrev->where([
+            'year' => $p['dates'],
+            'month' => $p['month'],
+            'employee_info_1.employee_idx < ?' => $p['employee_idx'],  // employee_idx에 테이블명 명시
+            "end_date" => "",   
+        ]);
+        $qryPrev->join("employee_info_1", 
+            "employee_info_1.employee_idx = employee_info_1.employee_idx", 
+            array(
+                "employee_no" => "employee_no", 
+                "employee_name_kanji_1" => "employee_name_kanji_1", 
+                "employee_name_kanji_2" => "employee_name_kanji_2", 
+                "company_mail" => "company_mail"
+            ), 
+            "INNER"
+        );
+        $qryPrev->order('employee_info_1.employee_idx DESC'); // employee_info_1 테이블에서 employee_idx를 기준으로 정렬
+        $qryPrev->limit(1);
+        
+        // 실행
+        $statementPrev = $this->sql->prepareStatementForSqlObject($qryPrev);
+        $resultPrev = $statementPrev->execute();
+        $resultSetPrev = new \Zend\Db\ResultSet\ResultSet();
+        $resultSetPrev->initialize($resultPrev);
+        $prevData = $resultSetPrev->current(); // 이전 데이터
+        
+        // 기준 employee_idx보다 큰 값들 중 가장 작은 값을 가져오기
+        $qryNext = $this->sql->select("employee_info_1");
+        $qryNext->where([
+            'year' => $p['dates'],
+            'month' => $p['month'],
+            'employee_info_1.employee_idx > ?' => $p['employee_idx'],  // employee_idx에 테이블명 명시
+            "end_date" => "",   
+        ]);
+        $qryNext->join("employee_info_1", 
+            "employee_info_1.employee_idx = employee_info_1.employee_idx", 
+            array(
+                "employee_no" => "employee_no", 
+                "employee_name_kanji_1" => "employee_name_kanji_1", 
+                "employee_name_kanji_2" => "employee_name_kanji_2", 
+                "company_mail" => "company_mail"
+            ), 
+            "INNER"
+        );
+        $qryNext->order('employee_info_1.employee_idx ASC'); // employee_info_1 테이블에서 employee_idx를 기준으로 정렬
+        $qryNext->limit(1);
+        
+        // 실행
+        $statementNext = $this->sql->prepareStatementForSqlObject($qryNext);
+        $resultNext = $statementNext->execute();
+        $resultSetNext = new \Zend\Db\ResultSet\ResultSet();
+        $resultSetNext->initialize($resultNext);
+        $nextData = $resultSetNext->current(); // 이후 데이터
+        
+        return [
+            'prev' => $prevData, // 이전 데이터
+            'next' => $nextData  // 이후 데이터
+        ];
+    }
+    
+    
+    
 }

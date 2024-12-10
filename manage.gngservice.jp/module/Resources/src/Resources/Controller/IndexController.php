@@ -284,7 +284,7 @@ class IndexController extends AbstractActionController
 		$vm->month=$q['month'];
 		$vm->routeId=$q['id'];
         
-        $five = ['idx' => 5]; // 배열 형식으로 설정
+        $five = ['idx' => 5];
         $salaryManager = $tbl->getPaymentmanagerInfo($five);
         $vm->firstManager = $salaryManager['first_manager_employee_idx'];
         $vm->secondManger = $salaryManager['second_manager_employee_idx'];
@@ -296,7 +296,11 @@ class IndexController extends AbstractActionController
         $idxExplode=explode(',',$getSalaryId['employee_idxs']);
         $param['allload']='yes';
         $param['work_status']='0';
-        $vm->employeelist = $restbl->getEmployeeList($param);
+        $param['dates']=$q['dates'];
+        $param['month']=$q['month'];
+				$vm->employeelist = $restbl->getEmployeeList($param);
+        
+
         $employeelist = $restbl->getEmployeeList($param);
         $employeeIdxList = array_column($employeelist, 'employee_idx');
         $salaryDataList = [];
@@ -346,17 +350,30 @@ class IndexController extends AbstractActionController
             if (isset($familyData[$index])) {
                 $familyCount = count(array_filter($familyData[$index], fn($value) => !empty($value)));
             }
-            $reiwaYear = $salary['year'] - 2018;
-            
-            $salaryMonth = $salary['month'] - 1;
-            if ($salaryMonth == 0) {
-                    $salaryMonth = 12;
-                    $reiwaYear--;
-            }
-            $today = date('Ymd');
-            // 급여 관련 텍스트 
-            $salaryText = "令和  {$reiwaYear}年{$salaryMonth}月分給与（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
-            $salaryTextShort = "（令和  {$reiwaYear}年{$salary['month']}月  1日支給）";
+
+						$today = date('Ymd');
+
+						$reiwaYear = $salary['year'] - 2018;  // 레이와 연도 계산
+
+						$salaryMonth = $salary['month'];  // 급여 월
+						if ($salaryMonth == 0) {
+								$salaryMonth = 12;  // 월이 0이면 12월로 설정
+								$reiwaYear--;  // 레이와 연도를 한 해 전으로 설정
+						}
+						
+						// 급여 관련 텍스트
+						$salaryText = "令和 {$reiwaYear}年{$salaryMonth}月分給与";
+						
+						// 만약 급여 월이 12월이라면, 다음 해의 1월로 설정
+						if ($salaryMonth == 12) {
+								$nextReiwaYear = $reiwaYear + 1;  // 레이와 연도를 1 증가시킴
+								$salaryText .= "（令和 {$nextReiwaYear}年1月支給）";  // 1월로 표시
+						} else {
+								$salaryText .= "（令和 {$reiwaYear}年{$salary['month']}月 1日支給）";
+						}
+						
+						// 짧은 급여 텍스트
+						$salaryTextShort = "（令和 {$reiwaYear}年{$salary['month']}月 1日支給）";
 
             $totalSalary = $salary['salary_base'] + $salary['salary_overtime'] + $salary['salary_retire'] + $salary['salary_housing'] + $salary['salary_total_overtime_amount'];
             $totalSalaryNocommute = $salary['salary_total_default_amount']+$salary['salary_total_overtime_amount'];
@@ -508,7 +525,7 @@ class IndexController extends AbstractActionController
 			}
 			
 			// 이전 달 계산
-			$previousMonth = date("m", strtotime("-1 month", strtotime($p['dates'] . '-' . sprintf('%02d', $p['month']) . '-01')));
+			// $previousMonth = date("m", strtotime("-1 month", strtotime($p['dates'] . '-' . sprintf('%02d', $p['month']) . '-01')));
 		
 			// 데이터 가져오기
 			$restbl = $this->getServiceLocator()->get('ResourcesTable');
@@ -538,7 +555,7 @@ class IndexController extends AbstractActionController
 			$param['password'] = $param['config']['db']['password'];
 			$param['smtp_password'] = $param['config']['smtp']['connection_config']['password'];
 			$param['title'] = "【{{month}}月分】給与明細｜株式会社ジエンジサービス";
-			$param["title"] = str_replace("{{month}}", $previousMonth, $param["title"]);
+			$param["title"] = str_replace("{{month}}", $p['month'], $param["title"]);
 
 			$successCount = 0;
 			$failCount = 0;
@@ -606,6 +623,43 @@ class IndexController extends AbstractActionController
 			}
 		}
 
+		public function saveSalaryListAction()
+		{
+				$response = [];
+				$p = $this->params()->fromPost();
+				$q = $this->params()->fromQuery();
+				$restbl = $this->getServiceLocator()->get('ResourcesTable');
+		
+				try {
+						// 데이터 삽입 처리
+						$ttt = $restbl->insertSalaryInfo($p);
+						$response['status'] = 'success';
+						$response['message'] = '給与詳細が正常に保存されました！';
+				} catch (\Exception $e) {
+						// 예외 메시지에 'Duplicate entry'가 포함되어 있을 경우
+						if (strpos($e->getMessage(), 'Duplicate entry') !== false) {
+								$response['status'] = 'error';
+								$response['message'] = '同じ年月の内容がすでに存在します。 ご確認ください.';
+						} else {
+								// 다른 예외가 발생했을 때
+								$response['status'] = 'error';
+								$response['message'] = '予期しないエラーが発生しました。';
+						}
+		
+						// 에러 메시지 출력 (디버그용)
+						$response['error_details'] = [
+								'message' => $e->getMessage(),
+								'file' => $e->getFile(),
+								'line' => $e->getLine(),
+								'trace' => $e->getTraceAsString(),
+						];
+				}
+		
+				// JSON 형식으로 응답 반환
+				return $this->getResponse()->setContent(json_encode($response));
+		}
+		
+
 		public function salaryregisterAction() {
 			$vm = new ViewModel();
 			$p = $this->params()->fromPost();
@@ -650,8 +704,8 @@ class IndexController extends AbstractActionController
 					$restbl->updateSalaryInfo($arr);
 					echo "
 					<script>
-                    alert('修正しました。');
-					self.location.href='/resources/salarydata';
+					alert('修正しました。');
+					self.location.href='/resources/salarydatadetail?id=" . $p['routeId'] ."&dates=". $p['year']."&month=".$p['month']."';
 					</script>
 					";
 					exit;
@@ -670,28 +724,40 @@ class IndexController extends AbstractActionController
         $vm->routeId = $q['id'];
 
         $vm->yeardata=$restbl->getSalaryDataList($q);
+        // $employee_list = $restbl->getAllDetail($q);
+
+
         if ($p['employee_idx'] != '') {
-            $p = array_map(function($value) {
+            // 입력 데이터의 ',' 제거
+            $p = array_map(function ($value) {
                 return is_string($value) ? str_replace(',', '', $value) : $value;
             }, $p);
-
-            $res=$restbl->setSalaryDataInfo($p);
-
+    
+            // 데이터 저장 처리
+            $res = $restbl->setSalaryDataInfo($p);
+    
+            // 데이터 저장 성공 여부 확인
             header('Content-Type: text/html; charset=utf-8');
-						if ($res == true) {
-							if (isset($q['id']) && !empty($q['id'])) {
-									echo "<script type='text/javascript'>alert('処理しました。');location.href='/resources/salarydatadetail?id=" . $q['id'] . "';</script>";
-							} else {
-								echo "<script type='text/javascript'>alert('処理しました。');location.href='/resources/salarydata?dates=".$p['year']."&month=".$p['month']."';</script>";
-							}
-					} else {
-							echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');history.go(-1);</script>";
-					}
-					exit;
-					
-        }
-        // print_r($routeId);exit;
+            if ($res == true) {
+                // 동일한 데이터가 있는지 확인
+                $existingData = $restbl->getSalaryDataByYearAndMonth($p['year'], $p['month']);
+                if (!empty($existingData) && isset($existingData['total_idx'])) {
+                    // 동일한 데이터의 ID를 URL에 추가
+                    $redirectUrl = "/resources/salarydatadetail?id=" . $existingData['total_idx'] . "&dates=" . $p['year'] . "&month=" . $p['month'] . "&check=ok";
+                } else {
+                    // 기본 URL
+                    $redirectUrl = "/resources/salarydatadetail?dates=" . $p['year'] . "&month=" . $p['month'];
+                }
 
+                // 성공 메시지와 리다이렉트
+                echo "<script type='text/javascript'>alert('処理しました。');location.href='" . $redirectUrl . "';</script>";
+            } else {
+                // 에러 메시지
+                echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');history.go(-1);</script>";
+            }
+            exit;
+        }
+			
         $vm->dates = $this->params()->fromQuery("dates");
         $vm->month = $this->params()->fromQuery("month");
         $vm->id = $this->params()->fromQuery("id");
@@ -759,7 +825,6 @@ class IndexController extends AbstractActionController
 				$restbl = $this->getServiceLocator()->get('ResourcesTable');
 				$vm = new \stdClass(); // 빈 객체 생성하여 Warning 방지
 				$vm->healthData = $restbl->getRemunerationInfo($p);
-				
 				// 5. JSON 출력
 				echo json_encode($vm->healthData);
 				exit; // 스크립트 종료
