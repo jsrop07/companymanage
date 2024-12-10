@@ -104,7 +104,7 @@ function tocalctime($time){
     }
 </script>
 
-<form id="editform" method="post" action="" onsubmit="chk_forms(this);return false;">
+<form id="editform" method="post" action="" onsubmit="return false;">
     <?php if ($this->setdata["employee_idx"] != ""): ?>
         <input type="hidden" name="actions" value="edit"/>
     <?php endif; ?>
@@ -1517,8 +1517,14 @@ $(function () {
         }
         var actionMessage = "<?php echo ($this->data['employee_idx'] != "") ? '修正' : '登録'; ?>";
         var confirmMessage = actionMessage + "しますか？";
-        
-        return confirm(confirmMessage);
+        if (confirm(confirmMessage)) {
+            // 확인이 성공하면 form 제출
+            document.getElementById('editform').submit();
+            return true;
+        } else {
+            // 확인이 취소되면 아무 작업도 하지 않음
+            return false;
+        }
     }
 </script>
 

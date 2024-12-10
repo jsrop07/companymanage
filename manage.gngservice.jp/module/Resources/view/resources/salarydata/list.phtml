@@ -282,10 +282,10 @@ html {
                                                 echo '作成中';
                                                 break;
                                             case 1:
-                                                echo '完了';
+                                                echo '作成完了';
                                                 break;
                                             case 2:
-                                                echo '承認';
+                                                echo '承認済';
                                                 break;
                                         }
                                     ?>
@@ -454,41 +454,40 @@ function saveSalaryList() {
             }
             const isChecked = checkedEmployees.includes(employee['employee_idx'].toString());
             selectedTable.innerHTML += `
-    <tr>
-        <td class='text-center'>${index + 1}</td>
-        <td class='text-center'>
-            <input type='checkbox' id="newCheck_${employee['employee_idx']}" name='salary[]' value='${employee['employee_idx']}' onchange='toggleApprovalButton(this);' ${isChecked ? 'checked' : ''}>
-        </td>
-        <td class='text-center' style="width:144px;">
-            <a href='${employeeLink}'>${employee['employee_name_kanji_1']} ${employee['employee_name_kanji_2']}</a>
-        </td>
-        <td class='text-center'>${getEmployeeType(employee['employee_type'])}</td>
-        <td class='text-center'>
-            ${employee['grade_id'] ? employee['grade_id'] : ''}${employee['class_id'] ? employee['class_id'] : ''} - ${employee['rank_id'] ? employee['rank_id'] : ''}
-        </td>
-        <td class='text-right salary-amount'>
-            ${numberWithCommas(employee['total_salary_amount'] || '')}
-        </td>
-        <td class='text-right salary_deduction_amount'>
-            ${numberWithCommas(employee['total_salary_deduction_amount'] || '')}
-        </td>
-        <td class='text-right paid_deduction_amount'>
-            ${numberWithCommas(employee['salary_paid_deduction_amount'] || '')}
-        </td>
-        <td class="text-center statusClass" 
-            data-id="${employee['employee_idx'] || 'なし'}" 
-            data-salary-status="${employee['salary_status'] || 'なし'}">
-            ${getSalaryStatus(employee['salary_status'] || '')}
-        </td>
-        <td class='text-center'>${employee['sending_statement_date']|| ''}</td>
-        <td class="text-left">
-            ${employee['comment'] || ''}
-        </td>
-        <td class="hidden salary-insurance" style="display:none" data-insurance="${employee['salary_total_social_insurance']}"></td>
-        <td class="hidden salary-taxincome" style="display:none" data-tax-income="${employee['salary_tax_income']}"></td>
-    </tr>
-    `;
-
+            <tr>
+                <td class='text-center'>${index + 1}</td>
+                <td class='text-center'>
+                    <input type='checkbox' id="newCheck_${employee['employee_idx']}" name='salary[]' value='${employee['employee_idx']}' onchange='toggleApprovalButton(this);' ${isChecked ? 'checked' : ''}>
+                </td>
+                <td class='text-center' style="width:144px;">
+                    <a href='${employeeLink}'>${employee['employee_name_kanji_1']} ${employee['employee_name_kanji_2']}</a>
+                </td>
+                <td class='text-center'>${getEmployeeType(employee['employee_type'])}</td>
+                <td class='text-center'>
+                    ${employee['grade_id'] ? employee['grade_id'] : ''}${employee['class_id'] ? employee['class_id'] : ''} - ${employee['rank_id'] ? employee['rank_id'] : ''}
+                </td>
+                <td class='text-right salary-amount'>
+                    ${numberWithCommas(employee['total_salary_amount'] || '')}
+                </td>
+                <td class='text-right salary_deduction_amount'>
+                    ${numberWithCommas(employee['total_salary_deduction_amount'] || '')}
+                </td>
+                <td class='text-right paid_deduction_amount'>
+                    ${numberWithCommas(employee['salary_paid_deduction_amount'] || '')}
+                </td>
+                <td class="text-center statusClass" 
+                    data-id="${employee['employee_idx'] || 'なし'}" 
+                    data-salary-status="${employee['salary_status'] || 'なし'}">
+                    ${getSalaryStatus(employee['salary_status'] || '')}
+                </td>
+                <td class='text-center'>${employee['sending_statement_date']|| ''}</td>
+                <td class="text-left">
+                    ${employee['comment'] || ''}
+                </td>
+                <td class="hidden salary-insurance" style="display:none" data-insurance="${employee['salary_total_social_insurance']}"></td>
+                <td class="hidden salary-taxincome" style="display:none" data-tax-income="${employee['salary_tax_income']}"></td>
+            </tr>
+            `;
         });
     } else {
         selectedTable.innerHTML = `
@@ -624,8 +623,8 @@ document.addEventListener("DOMContentLoaded", function () {
     function getSalaryStatus(status) {
         switch (status) {
             case '0': return '作成中';
-            case '1': return '完了';
-            case '2': return '承認';
+            case '1': return '作成完了';
+            case '2': return '承認済';
             default: return "";
 
         }
@@ -727,7 +726,7 @@ function submitForm(event) {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    toggleApprovalButton(); // 페이지 로드 시 체크박스 상태에 따라 승인 버튼 상태 설정
+    toggleApprovalButton();
 });
 
 
@@ -741,7 +740,7 @@ function toggleApprovalButton() {
     const firstManager = document.getElementById('firstManager').value;
     const secondManger = document.getElementById('secondManger').value;
     const currentManagerIdx = document.getElementById('currentManagerIdx').value;
-
+    
     let totalAmount = 0;
     let totalInsurance = 0;
     let totalTaxIncome = 0;
