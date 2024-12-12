@@ -923,7 +923,6 @@ class ResourcesTable {
             $return = new Paginator($paginatorAdapter);
             return $return;
         }
-
     }
 
     public function getEmployeeInfoSimple($idx){
@@ -2413,6 +2412,26 @@ public function updateSalaryInfo($salaryValue) {
     return $this->sql->prepareStatementForSqlObject($qry)->execute();
 }
 
+public function resetSalaryInfo($p) {
+    try {
+        $delete = $this->sql->delete("employee_salarydata_detail");
+
+        // 조건 추가
+        $delete->where(['year' => $p['year'], 'month' => $p['month']]);
+        $delete->where(new \Zend\Db\Sql\Predicate\NotIn('salary_status', [2, 3]));
+
+        // 생성된 SQL을 확인
+        $sqlString = $this->sql->buildSqlString($delete);
+        error_log("Generated SQL: " . $sqlString); // SQL을 로그에 출력
+
+        // 실행
+        return $this->sql->prepareStatementForSqlObject($delete)->execute();
+    } catch (\Exception $e) {
+        // 에러 로그
+        error_log($e->getMessage());
+        throw $e; // 예외 재발생
+    }
+}
 
 
   public function ReadByIdx($idx) {
@@ -2818,68 +2837,76 @@ public function getReceiptInfo($q)
     
         return $resultSet->current();
     }
-    public function getAllDetail($p) {
-        // 기준 employee_idx보다 작은 값들 중 가장 큰 값을 가져오기
-        $qryPrev = $this->sql->select("employee_info_1");
-        $qryPrev->where([
-            'year' => $p['dates'],
-            'month' => $p['month'],
-            'employee_info_1.employee_idx < ?' => $p['employee_idx'],  // employee_idx에 테이블명 명시
-            "end_date" => "",   
-        ]);
-        $qryPrev->join("employee_info_1", 
-            "employee_info_1.employee_idx = employee_info_1.employee_idx", 
-            array(
-                "employee_no" => "employee_no", 
-                "employee_name_kanji_1" => "employee_name_kanji_1", 
-                "employee_name_kanji_2" => "employee_name_kanji_2", 
-                "company_mail" => "company_mail"
-            ), 
-            "INNER"
-        );
-        $qryPrev->order('employee_info_1.employee_idx DESC'); // employee_info_1 테이블에서 employee_idx를 기준으로 정렬
-        $qryPrev->limit(1);
-        
-        // 실행
-        $statementPrev = $this->sql->prepareStatementForSqlObject($qryPrev);
-        $resultPrev = $statementPrev->execute();
-        $resultSetPrev = new \Zend\Db\ResultSet\ResultSet();
-        $resultSetPrev->initialize($resultPrev);
-        $prevData = $resultSetPrev->current(); // 이전 데이터
-        
-        // 기준 employee_idx보다 큰 값들 중 가장 작은 값을 가져오기
-        $qryNext = $this->sql->select("employee_info_1");
-        $qryNext->where([
-            'year' => $p['dates'],
-            'month' => $p['month'],
-            'employee_info_1.employee_idx > ?' => $p['employee_idx'],  // employee_idx에 테이블명 명시
-            "end_date" => "",   
-        ]);
-        $qryNext->join("employee_info_1", 
-            "employee_info_1.employee_idx = employee_info_1.employee_idx", 
-            array(
-                "employee_no" => "employee_no", 
-                "employee_name_kanji_1" => "employee_name_kanji_1", 
-                "employee_name_kanji_2" => "employee_name_kanji_2", 
-                "company_mail" => "company_mail"
-            ), 
-            "INNER"
-        );
-        $qryNext->order('employee_info_1.employee_idx ASC'); // employee_info_1 테이블에서 employee_idx를 기준으로 정렬
-        $qryNext->limit(1);
-        
-        // 실행
-        $statementNext = $this->sql->prepareStatementForSqlObject($qryNext);
-        $resultNext = $statementNext->execute();
-        $resultSetNext = new \Zend\Db\ResultSet\ResultSet();
-        $resultSetNext->initialize($resultNext);
-        $nextData = $resultSetNext->current(); // 이후 데이터
-        
-        return [
-            'prev' => $prevData, // 이전 데이터
-            'next' => $nextData  // 이후 데이터
-        ];
-    }
+    public function getAllDetail($p, $params) {
+        $qry = $this->sql->select("employee_info_1")->columns(array(
+            "employee_idx" => "employee_idx",
+            "employee_name_kanji_1" => "employee_name_kanji_1",
+            "employee_name_kanji_2" => "employee_name_kanji_2",
+        ));
+    
+        $qry->order("employee_info_1.depart_code asc")
+            ->order("employee_info_1.position_code asc")
+            ->order("employee_info_1.hire_date asc")
+            ->order("employee_name_kanji_1 asc")
+            ->order("employee_name_kanji_2 asc")
+            ->order("employee_info_1.employee_no asc");
+    
+        if ($params['work_status'] != '4') {
+            $qry->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != '')) AND employee_info_1.work_status != 4");
+        } else {
+            $qry->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != ''))");
+        }
+    
+        if ($params['allload'] == 'yes') {
+            $ret = $this->sql->prepareStatementForSqlObject($qry)->execute();
+            $rr = [];
+            foreach ($ret as $r) {
+                $qry = $this->sql->select("commute_work_record")->where("employee_idx='" . $r['employee_idx'] . "'")->order("reg_date desc")->limit(1);
+                $lastrow = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $r['lastday'] = $lastrow['reg_date'];
+                $rr[] = $r;
+            }
+            $ret = $rr;
+    
+            // Find the index of the current employee_idx
+            $currentIndex = -1;
+            foreach ($ret as $index => $data) {
+                if ($data['employee_idx'] == $p['employee_idx']) {
+                    $currentIndex = $index;
+                    break;
+                }
+            }
+    
+            // If current employee_idx found, find previous and next elements
+            if ($currentIndex >= 0) {
+                $previousData = null;
+                $nextData = null;
+    
+                // Get previous data if exists
+                if ($currentIndex > 0) {
+                    $previousData = $ret[$currentIndex - 1];
+                }
+    
+                // Get next data if exists
+                if ($currentIndex < count($ret) - 1) {
+                    $nextData = $ret[$currentIndex + 1];
+                }
+    
+                return [
+                    'previous' => $previousData,
+                    'current' => $ret[$currentIndex],
+                    'next' => $nextData,
+                ];
+            } else {
+                return null;  // If employee_idx is not found
+            }
+        } else {
+            $paginatorAdapter = new DbSelect($qry, $this->adapter);
+            $return = new Paginator($paginatorAdapter);
+            return $return;
+        }}
+    
+    
     
     
     

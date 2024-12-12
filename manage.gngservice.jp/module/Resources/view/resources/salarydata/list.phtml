@@ -86,7 +86,7 @@ html {
     <input type='hidden' name='currentManagerIdx' id="currentManagerIdx" value='<?php echo $this->currentManagerIdx?>'/>
     <input type="hidden" name="year" id="year" value='<?php if($this->data['year'] != ''){ echo $this->data['year']; } else { echo $this->dates; } ?>'/>
     <input type="hidden" name="month" id="month" value='<?php if($this->data['month'] != ''){ echo $this->data['month']; } else { echo $this->month; } ?>'/>
-    <input type='hidden' id="employee_idxs" name="employee_idxs" value="">
+    <!-- <input type='hidden' id="employee_idxs" name="employee_idxs" value=""> -->
     <input type='hidden' id="routeId" name="routeId" value="<?php echo $this->routeId?>">
     <input type='hidden' name="salaryentry" value="salaryentry" />
     
@@ -128,15 +128,15 @@ html {
     </dd>
     <dt >給与詳細</dt>
     <dd style="display:inline;">
-        <div class='text-right' style='margin-bottom:15px; display:flex; justify-content: flex-end; gap:15px;'>          
-        <a href='' id ="showButton"  onclick='showSalaryDetails(); saveSalaryList(); return false;' class='btn btn-success disabled'>給与詳細作成</a>
+        <div class='text-right' style='margin-bottom:15px; display:flex; justify-content: flex-end; gap:15px;'>
+        <a href='' id ="showButton"  class='btn btn-success disabled'>給与詳細作成</a>
         <!-- <a id="backButton" onclick="backToOriginalTable(); return false;" class='btn btn-secondary' style="display:none; color:white">戻る</a> -->
 
         </div>
         <div style="border:1px solid #aaaaaa;border-radius:5px;padding:10px;display:block;position:relative;padding-bottom:0;">
         <div style='position:relative;height:34px;overflow:hidden;margin-top:20px;'>  
             <div class="salarydata-top" >
-                <h6 class="total-salarydata-object" ><p style="margin:0">■ 対象</p><p style="margin:0" id="totalCountSalary"></p></h6> 
+                <h6 class="total-salarydata-object" ><p style="margin:0">■ 作成完了</p><p style="margin:0" id="totalCountSalary"></p></h6> 
                 <h6 class="total-amount-paid" ><p style="margin:0">■ 支給総額</p><p style="margin:0;" id="totalCountAmount"></p></h6> 
                 <h6 class="total-premium" ><p style="margin:0">■ 保険料合計 </p><p style="margin:0" id="totalCountInsurance"></p></h6> 
                 <h6 class="withholding-amount"><p style="margin:0">■ 源泉徴収額</p><p style="margin:0" id="totalCountTaxIncome"></p></h6> 
@@ -207,12 +207,9 @@ html {
                 }
             }
         </script>
-
-
         <div class='list' id="originalTableDiv" style='margin-top: 5px; margin-bottom: 20px;'>
             <table class='table table-bordered' style='margin-bottom:0;'>
                 <thead>
-                    <!-- <tr class='thead'> -->
                     <th class='text-center'>No</th>
                     <th class='text-center'><input type='checkbox' onclick='checkAll(this);'></th>
                     <th class='text-center'>社員名</th>
@@ -227,114 +224,37 @@ html {
                     </tr>
                 </thead>
                 <tbody id="">
-                <?php 
-                $aii = 1;  
-                $abci = 0;
-                if (sizeof($this->data['memberinfo']) > 0):
-                    $idxExplode = explode(',', $salaryidx['employee_idxs']);
-                    foreach ($this->data['memberinfo'] as $l):
-                        if (in_array($l['employee_idx'], $idxExplode)):    
-                            $abci++;
-                            ?>
-                            <tr>
-                                <td class='text-center'><?php echo $aii++; ?></td>
-                                <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']; ?>' onchange='toggleApprovalButton(this);' <?php echo in_array($l['employee_idx'], $idxExplode) ? 'checked' : ''; ?>></td>
-                                <td class='text-center' style="width:144px;">
-                                    <a href='/resources/salarydataedit?id=<?php echo $this->routeId; ?>&employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo (int)$this->dates; ?>&month=<?php echo (int)$this->month; ?>'>
-                                        <?php echo $l['employee_name_kanji_1'] . ' ' . $l['employee_name_kanji_2']; ?>
-                                    </a>
-                                </td>
-                                <td class='text-center'>
-                                    <?php switch ($l['employee_type']){
-                                        case '1': 
-                                            echo '正社員';
-                                            break;
-                                        case '2': 
-                                            echo '契約社員';
-                                            break;
-                                        case '3': 
-                                            echo 'アルバイト';
-                                            break;
-                                        case '4': 
-                                            echo 'その他';
-                                            break;
-                                        case '5': 
-                                            echo '役員';
-                                            break;
-                                        case '6': 
-                                            echo '個人事業主';
-                                            break;
-                                    }
-                                    ?>
-                                </td>
-                                <td class='text-center'><?php echo $l['grade_id']; echo $l['class_id'];?> - <?php echo $l['rank_id']; ?></td>
-                                <td class='text-right salary-amount'><?php echo number_format($l['total_salary_amount']); ?></td>
-                                <td class='text-right salary_deduction_amount'><?php echo number_format($l['total_salary_deduction_amount']); ?></td>
-                                <td class='text-right paid_deduction_amount'><?php echo number_format($l['salary_paid_deduction_amount']); ?></td>
-                                <td class="text-center statusClass" 
-                                    id="statusId-<?php echo $l['employee_idx']; ?>" 
-                                    name="status" 
-                                    data-id="<?php echo $l['employee_idx']; ?>" 
-                                    data-salary-status="<?php echo isset($l['salary_status']) ? $l['salary_status'] : ''; ?>">
-                                    <?php 
-                                        switch ($l['salary_status']) {
-                                            case 0:
-                                                echo '作成中';
-                                                break;
-                                            case 1:
-                                                echo '作成完了';
-                                                break;
-                                            case 2:
-                                                echo '承認済';
-                                                break;
-                                        }
-                                    ?>
-                                </td>
-                                <td class='text-center'><?php echo $l['sending_statement_date']?></td>
-                                <td class='text-left'><?php echo $l['comment']; ?></td>
-                                <td class="hidden salary-insurance" style="display:none" data-insurance="<?php echo $l['salary_total_social_insurance']; ?>"></td>
-                                <td class="hidden salary-taxincome" style="display:none" data-tax-income="<?php echo $l['salary_tax_income']; ?>"></td>
-                            </tr>
-                        <?php 
-                        endif;
-                    endforeach; 
-                endif; 
-                ?>
-                <?php if ($abci === 0): ?>
                     <tr>
                         <td colspan='11' class='text-center' style='padding-top:40px; padding-bottom:40px; font-weight:bold;'>
                             給与詳細作成をクリックしてください。
                         </td>
                     </tr>
-                <?php endif; ?>
                 </tbody>
             </table>
         </div>
 
         <div class="list" id="salaryDetailsDiv" style="display:none;margin-top: 5px; margin-bottom: 20px;">
-    <table class='table table-bordered' style='margin-bottom:0;'>
-        <thead>
-            <tr>
-                <th class='text-center'>No</th>
-                <th class='text-center'><input type='checkbox' onclick='checkAll(this);'></th>
-                <th class='text-center'>社員名</th>
-                <th class='text-center'>社員区分</th>
-                <th class='text-center'>等級＆ランク</th>
-                <th class='text-center'>支給総額</th>
-                <th class='text-center'>控除総額</th>
-                <th class='text-center'>差引支給額</th>
-                <th class='text-center'>ステータス</th>
-                <th class='text-center'>明細送付</th>
-                <th class='text-center'>備考</th>
-            </tr>
-        </thead>
-        <tbody id="selectedEmployeesTable">
-        </tbody>
-    </table>
-</div>
-
-
-        <div id="paginationControls" class="pagination justify-content-center" style="display: flex; justify-content: center; margin: 10px 0px; "></div>
+        <table class='table table-bordered' style='margin-bottom:0;'>
+            <thead>
+                <tr>
+                    <th class='text-center'>No</th>
+                    <th class='text-center'><input type='checkbox' onclick='checkAll(this);'></th>
+                    <th class='text-center'>社員名</th>
+                    <th class='text-center'>社員区分</th>
+                    <th class='text-center'>等級＆ランク</th>
+                    <th class='text-center'>支給総額</th>
+                    <th class='text-center'>控除総額</th>
+                    <th class='text-center'>差引支給額</th>
+                    <th class='text-center'>ステータス</th>
+                    <th class='text-center'>明細送付</th>
+                    <th class='text-center'>備考</th>
+                </tr>
+            </thead>
+            <tbody id="selectedEmployeesTable">
+            </tbody>
+        </table>
+    </div>
+    <div id="paginationControls" class="pagination justify-content-center" style="display: flex; justify-content: center; margin: 10px 0px; "></div>
         
     <dt>備考</dt>
     <dd><input type="text" class="form-control" style="width:500px" name="total_memo" value="<?php echo $this->salaryidx['total_memo'] ?>"></dd>
@@ -370,9 +290,17 @@ html {
 
 
 <script>
+document.getElementById('showButton').onclick = function() {
+    // saveSalaryList 함수 실행
+    saveSalaryList();
+    showSalaryDetails();
+    resetTable2();
+    event.preventDefault();
+};
+
 function saveSalaryList() {
     const id = getQueryParam('id');
-    if(id == null){
+    if (id == null) {
         const xhr = new XMLHttpRequest();
         const postData = new FormData();
         const showButton = document.getElementById('showButton');
@@ -382,7 +310,7 @@ function saveSalaryList() {
         const type = document.getElementById('salary_type').value;
         const title = document.getElementById('salaryTitle').value;
         const payment_date = document.getElementById('payment_date').value;
-        const transmission_date= document.getElementById('transmission_date').value;
+        const transmission_date = document.getElementById('transmission_date').value;
 
         postData.append('year', year);  
         postData.append('month', month);  
@@ -397,113 +325,107 @@ function saveSalaryList() {
             if (xhr.status === 200) {
                 try {
                     const result = JSON.parse(xhr.responseText);
-                    console.log('Response:', result);
-
                     if (result.status === 'success') {
-                        // 성공적인 응답 처리
+                        console.log('Salary list saved successfully.');
+
+                        // saveSalaryList가 실행된 후, showButton의 onclick을 변경하여 resetTable만 실행되도록 설정
+                        document.getElementById('showButton').onclick = function() {
+                            resetTable();
+                            event.preventDefault();
+                        };
+
                     } else if (result.status === 'error') {
-                        // 오류 처리
                         alert(result.message);  // 오류 메시지
-                        location.href='/resources/salarydata';
+                        location.href = '/resources/salarydata';
                     }
 
                 } catch (error) {
-                    console.error('JSON 파싱 에러:', error);
-                    alert('응답 처리 중 문제가 발생했습니다.');
+                    console.error('JSON parsing error:', error);
+                    alert('An issue occurred while processing the response.');
                 }
             } else {
-                console.error('HTTP 에러:', xhr.status);
-                alert('요청 처리 중 에러가 발생했습니다.');
+                console.error('HTTP error:', xhr.status);
+                alert('An error occurred while processing the request.');
             }
         };
 
-
         xhr.onerror = () => {
-            console.error('네트워크 에러 발생');
-            alert('서버와의 통신 중 문제가 발생했습니다.');
+            console.error('Network error occurred');
+            alert('A problem occurred while communicating with the server.');
         };
 
         xhr.send(postData); // 데이터 전송
     }
-    showButton.classList.add('disabled');
-
 }
-
-
     function showSalaryDetails() {
-    const memberInfo = <?php echo json_encode($this->employeelist); ?>;
-    const year = <?php echo json_encode($this->dates); ?>;
-    const month = <?php echo json_encode($this->month); ?>;
-    const routeId = <?php echo json_encode($this->routeId); ?>;
-    
-    // 이미 체크된 직원 인덱스를 가져옵니다.
-    const checkedEmployees = Array.from(document.querySelectorAll("input[name='salary[]']:checked")).map(checkbox => checkbox.value);
+        const memberInfo = <?php echo json_encode($this->employeelist); ?>;
+        const year = <?php echo json_encode($this->dates); ?>;
+        const month = <?php echo json_encode($this->month); ?>;
+        const routeId = <?php echo json_encode($this->routeId); ?>;
+        
+        const checkedEmployees = Array.from(document.querySelectorAll("input[name='salary[]']:checked"));
 
-    // 기존 테이블을 숨기고 급여 상세 테이블을 보여줍니다.
-    document.getElementById("originalTableDiv").style.display = "none";
-    document.getElementById("salaryDetailsDiv").style.display = "block";
+        const checkedValues = checkedEmployees.map(checkbox => checkbox.value);
+        // 기존 테이블을 숨기고 급여 상세 테이블을 보여줍니다.
+        document.getElementById("originalTableDiv").style.display = "none";
+        document.getElementById("salaryDetailsDiv").style.display = "block";
 
-    const selectedTable = document.getElementById("selectedEmployeesTable");
-    selectedTable.innerHTML = ""; // 기존 내용을 지움
-    // 데이터가 있을 경우 테이블을 채웁니다.
-    if (Array.isArray(memberInfo) && memberInfo.length > 0) {
-        memberInfo.forEach((employee, index) => {
-            let employeeLink = `/resources/salarydataedit?employee_idx=${employee['employee_idx']}&dates=${year}&month=${month}`;
-            if (routeId) {
-                employeeLink = `/resources/salarydataedit?id=${routeId}&employee_idx=${employee['employee_idx']}&dates=${year}&month=${month}`;
-            }
-            const isChecked = checkedEmployees.includes(employee['employee_idx'].toString());
-            selectedTable.innerHTML += `
-            <tr>
-                <td class='text-center'>${index + 1}</td>
-                <td class='text-center'>
-                    <input type='checkbox' id="newCheck_${employee['employee_idx']}" name='salary[]' value='${employee['employee_idx']}' onchange='toggleApprovalButton(this);' ${isChecked ? 'checked' : ''}>
-                </td>
-                <td class='text-center' style="width:144px;">
-                    <a href='${employeeLink}'>${employee['employee_name_kanji_1']} ${employee['employee_name_kanji_2']}</a>
-                </td>
-                <td class='text-center'>${getEmployeeType(employee['employee_type'])}</td>
-                <td class='text-center'>
-                    ${employee['grade_id'] ? employee['grade_id'] : ''}${employee['class_id'] ? employee['class_id'] : ''} - ${employee['rank_id'] ? employee['rank_id'] : ''}
-                </td>
-                <td class='text-right salary-amount'>
-                    ${numberWithCommas(employee['total_salary_amount'] || '')}
-                </td>
-                <td class='text-right salary_deduction_amount'>
-                    ${numberWithCommas(employee['total_salary_deduction_amount'] || '')}
-                </td>
-                <td class='text-right paid_deduction_amount'>
-                    ${numberWithCommas(employee['salary_paid_deduction_amount'] || '')}
-                </td>
-                <td class="text-center statusClass" 
-                    data-id="${employee['employee_idx'] || 'なし'}" 
-                    data-salary-status="${employee['salary_status'] || 'なし'}">
-                    ${getSalaryStatus(employee['salary_status'] || '')}
-                </td>
-                <td class='text-center'>${employee['sending_statement_date']|| ''}</td>
-                <td class="text-left">
-                    ${employee['comment'] || ''}
-                </td>
-                <td class="hidden salary-insurance" style="display:none" data-insurance="${employee['salary_total_social_insurance']}"></td>
-                <td class="hidden salary-taxincome" style="display:none" data-tax-income="${employee['salary_tax_income']}"></td>
-            </tr>
-            `;
-        });
-    } else {
-        selectedTable.innerHTML = `
-            <tr>
-                <td colspan='11' class='text-center' style='padding-top:40px;padding-bottom:40px;font-weight:bold;'>データがありません。</td>
-            </tr>`;
+        const selectedTable = document.getElementById("selectedEmployeesTable");
+        selectedTable.innerHTML = ""; // 기존 내용을 지움
+        // 데이터가 있을 경우 테이블을 채웁니다.
+        if (Array.isArray(memberInfo) && memberInfo.length > 0) {
+            memberInfo.forEach((employee, index) => {
+                let employeeLink = `/resources/salarydataedit?employee_idx=${employee['employee_idx']}&dates=${year}&month=${month}`;
+                if (routeId) {
+                    employeeLink = `/resources/salarydataedit?id=${routeId}&employee_idx=${employee['employee_idx']}&dates=${year}&month=${month}`;
+                }
+                // const isChecked = checkedEmployees.includes(employee['employee_idx'].toString());
+                selectedTable.innerHTML += `
+                <tr>
+                    <td class='text-center'>${index + 1}</td>
+                    <td class='text-center'>
+                        <input type='checkbox' id="newCheck_${employee['employee_idx']}" name='salary[]' value='${employee['employee_idx']}' onchange='toggleApprovalButton(this);'>
+                    </td>
+                    <td class='text-center' style="width:144px;">
+                        <a href='${employeeLink}'>${employee['employee_name_kanji_1']} ${employee['employee_name_kanji_2']}</a>
+                    </td>
+                    <td class='text-center'>${getEmployeeType(employee['employee_type'])}</td>
+                    <td class='text-center'>
+                        ${employee['grade_id'] ? employee['grade_id'] : ''}${employee['class_id'] ? employee['class_id'] : ''} - ${employee['rank_id'] ? employee['rank_id'] : ''}
+                    </td>
+                    <td class='text-right salary-amount'>
+                        ${numberWithCommas(employee['total_salary_amount'] || '')}
+                    </td>
+                    <td class='text-right salary_deduction_amount'>
+                        ${numberWithCommas(employee['total_salary_deduction_amount'] || '')}
+                    </td>
+                    <td class='text-right paid_deduction_amount'>
+                        ${numberWithCommas(employee['salary_paid_deduction_amount'] || '')}
+                    </td>
+                    <td class="text-center statusClass" 
+                        data-id="${employee['employee_idx'] || 'なし'}" 
+                        data-salary-status="${employee['salary_status'] || 'なし'}">
+                        ${getSalaryStatus(employee['salary_status'] || '')}
+                    </td>
+                    <td class='text-center'>${employee['sending_statement_date']|| ''}</td>
+                    <td class="text-left">
+                        ${employee['comment'] || ''}
+                    </td>
+                    <td class="hidden salary-insurance" style="display:none" data-insurance="${employee['salary_total_social_insurance']}"></td>
+                    <td class="hidden salary-taxincome" style="display:none" data-tax-income="${employee['salary_tax_income']}"></td>
+                </tr>
+                `;
+            });
+        } else {
+            selectedTable.innerHTML = `
+                <tr>    
+                    <td colspan='11' class='text-center' style='padding-top:40px;padding-bottom:40px;font-weight:bold;'>データがありません。</td>
+                </tr>`;
+        }
+
+        setupPaginations();
+        displayPages(1); // 첫 페이지 표시
     }
-
-    setupPaginations();
-    displayPages(1); // 첫 페이지 표시
-    
-    // document.getElementById("showButton").style.pointerEvents = "none";
-    // document.getElementById("showButton").style.opacity = "0.5";  // 비활성화된 상태로 시각적으로 표현
-    // document.getElementById("backButton").style.display = "inline-block";
-
-}
 
 // 원래 테이블로 돌아가는 함수
 // function backToOriginalTable() {
@@ -659,11 +581,11 @@ function submitSelected() {
     }
 
     // 체크된 값들을 숨겨진 input에 저장
-    document.getElementById("employee_idxs").value = checkedIdxs.join(',');
+    // document.getElementById("employee_idxs").value = checkedIdxs.join(',');
 
-    // 폼 제출 (폼 ID에 따라 수정)
-    // 예: document.forms['yourFormId'].submit();
-    console.log("선택된 직원 인덱스: " + document.getElementById("employee_idxs").value);
+    // // 폼 제출 (폼 ID에 따라 수정)
+    // // 예: document.forms['yourFormId'].submit();
+    // console.log("선택된 직원 인덱스: " + document.getElementById("employee_idxs").value);
     
     // 실제로 폼을 제출하려면 주석 해제
     validationCheck()
@@ -704,16 +626,8 @@ function validationCheck(event) {
     return false;
   }
 
-  // 체크된 항목이 없는지 확인
-  if (checkedIdxs.length === 0) {
-    alert("少なくとも1人の社員を選択してください。");
-
-    event.preventDefault(); 
-    return false;
-  }
-
   // 체크된 값들을 숨겨진 input에 저장
-  document.getElementById("employee_idxs").value = checkedIdxs.join(',');
+//   document.getElementById("employee_idxs").value = checkedIdxs.join(',');
 
   // 폼 제출을 위해 확인 메시지 표시
   submitForm(event);
@@ -731,8 +645,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 function toggleApprovalButton() {
-    const approvalButton = document.getElementById('salaryOk');
-    const checkboxes = document.getElementsByName('salary[]');
+    const approvalButton = document.getElementById('salaryOk'); //給与個別承認ボタン
+    const checkboxes = document.getElementsByName('salary[]'); //checkbox
     const allCheckbox = document.getElementById('checkAll');
     const statementButton = document.getElementById('salary_write');
     const pdfAllDownloadButton = document.getElementById('pdfAllDownload');
@@ -756,18 +670,18 @@ function toggleApprovalButton() {
             const tdElement = row.querySelector('.text-center.statusClass');
             if (tdElement) {
                 const salaryStatus = tdElement.getAttribute('data-salary-status');
+                
                 if (salaryStatus == 1 && (currentManagerIdx == firstManager || currentManagerIdx == secondManger)) {
                     hasApprovedStatus = true;
-
                 } else if (salaryStatus == 2) {
                     hasStatementApprovedStatus = true;
+
                 } else {
                     hasDisapprovedStatus = true;
                 }
             }
         }
     });
-
     const isAnyChecked = Array.from(checkboxes).some(cb => cb.checked);
 
     if (isAnyChecked && hasApprovedStatus && !hasDisapprovedStatus && !hasStatementApprovedStatus) {
@@ -783,11 +697,16 @@ function toggleApprovalButton() {
                 }
                 approveFunction(checkedIdx)
             }
+            event.preventDefault();
         };
-    }else if(isAnyChecked && hasApprovedStatus && !hasDisapprovedStatus){
+    }else if(isAnyChecked && !hasApprovedStatus && !hasDisapprovedStatus || !isAnyChecked){
         approvalButton.classList.add('disabled');
-
-    } else if (isAnyChecked && hasStatementApprovedStatus && !hasDisapprovedStatus) {
+    } 
+    else if (!hasStatementApprovedStatus) {
+        statementButton.classList.add('disabled');
+        pdfAllDownloadButton.classList.add('disabled');
+    } 
+    else if (isAnyChecked && hasStatementApprovedStatus && !hasDisapprovedStatus) {
         statementButton.classList.remove('disabled');
         pdfAllDownloadButton.classList.remove('disabled');
         const checkedStatementIdx = [];
@@ -809,19 +728,19 @@ function toggleApprovalButton() {
             
             if (checkedStatementIdx.length > 0) {
                 // pdfmodalFunction(checkedStatementIdx);
-    } else {
-        approvalButton.classList.add('disabled');
-    }
+        } else {
+            approvalButton.classList.add('disabled');
+        }
 
-    if (isAnyChecked && hasStatementApprovedStatus && !hasDisapprovedStatus) {
-        statementButton.classList.remove('disabled');
-        pdfAllDownloadButton.classList.remove('disabled');
+        if (isAnyChecked && hasStatementApprovedStatus && !hasDisapprovedStatus) {
+            statementButton.classList.remove('disabled');
+            pdfAllDownloadButton.classList.remove('disabled');
 
-    } else {
-        statementButton.classList.add('disabled');
-        pdfAllDownloadButton.classList.add('disabled');
+        } else {
+            statementButton.classList.add('disabled');
+            pdfAllDownloadButton.classList.add('disabled');
 
-    }
+        }
 
     // 금액 합산 로직
     Array.from(checkboxes).forEach(cb => {
@@ -849,7 +768,6 @@ function toggleApprovalButton() {
     });
 
     // 합계 표시
-    document.getElementById('totalCountSalary').textContent = count.toLocaleString() + "名";
     document.getElementById('totalCountAmount').textContent = totalAmount.toLocaleString() + "円";
     document.getElementById('totalCountInsurance').textContent = totalInsurance.toLocaleString() + "円";
     document.getElementById('totalCountTaxIncome').textContent = totalTaxIncome.toLocaleString() + "円";
@@ -880,12 +798,16 @@ function toggleApprovalButton() {
     var salaryTaxIncomes = document.querySelectorAll('[data-tax-income]');
     var totalTaxIncome = 0;
 
-    for (var i = 0; i < checks.length; i++) {
-        if (checks[i].checked) {
-            checkCount++;
+    const countList = <?php echo $countList; ?>;
+    const statusCells = document.querySelectorAll('td.statusClass');
+    let statusCount = 0;
+    statusCells.forEach(cell => {
+        const salaryStatus = cell.getAttribute('data-salary-status');
+        if (salaryStatus == '1') {
+            statusCount++;
         }
-    }
-    document.getElementById("totalCountSalary").textContent = checkCount + "名";
+    });
+    document.getElementById("totalCountSalary").textContent = statusCount + "/" + countList + "名";
     
     salaryAmounts.forEach(function(cell) {
         var amount = parseInt(cell.textContent.replace(/,/g, '').trim(), 10);
@@ -913,7 +835,7 @@ function toggleApprovalButton() {
 
 
 document.addEventListener("DOMContentLoaded", function () {
-    const rowsPerPage =10; // 페이지당 표시할 항목 수
+    const rowsPerPage = 10;
     const tableRows = Array.from(document.querySelectorAll("#selectedEmployeesTable tr"));
     const totalRows = tableRows.length;
     const pageCount = Math.ceil(totalRows / rowsPerPage);
@@ -1039,7 +961,7 @@ function approveFunction(checkedIdx) {
                 if (result === "success") {
                     const statusElement = document.querySelector(`.statusClass[data-id="${idx}"]`);
                     if (statusElement) {
-                        statusElement.textContent = '承認';
+                        statusElement.textContent = '承認済';
                         statusElement.setAttribute('data-salary-status', '2'); 
                         statementButton.classList.remove('disabled');
                         pdfAllDownloadButton.classList.remove('disabled');
@@ -1051,6 +973,7 @@ function approveFunction(checkedIdx) {
             completedRequests++;
             if (completedRequests === totalRequests) {
                 alert("承認が完了しました。");
+                location.reload()
             }
         };
 
@@ -1430,17 +1353,18 @@ document.getElementById('monthPicker').addEventListener('change', (event) => {
 
 
 document.addEventListener('DOMContentLoaded', () => {
-   
-    const check = getQueryParam('check');
-    if (check === 'ok') {
-        // 'check=ok'일 때 함수 실행
+    
+    const salaryidx = <?php echo json_encode($this->salaryidx['month']); ?>;
+    if (salaryidx != null ) {
         showSalaryDetails();
     }
+
     const monthPicker = document.getElementById('monthPicker');
     const salaryTitleElement = document.getElementById('salaryTitle');
     const paydateInfo = document.getElementById('paydate_info'); // paydate_info 요소
     const paymentDate = document.getElementById('payment_date'); // payment_date 요소
     const transmissionDate = document.getElementById('transmission_date'); // payment_date 요소
+
     if(routeId.value != '' ){
         monthPicker.addEventListener("mousedown", disableEvent);
         monthPicker.addEventListener("focus", disableEvent);
@@ -1450,6 +1374,7 @@ document.addEventListener('DOMContentLoaded', () => {
         monthPicker.style.background = "#E2E2E2";
         monthPicker.style.pointerEvents = "none"; // Prevents pointer interaction
     }
+    
     if (monthPicker) {
         // monthPicker의 값 가져오기
         const monthPickerValue = monthPicker.value; // YYYY-MM 형식의 값
@@ -1489,7 +1414,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 transmissionDate.value = formattedNextDate;
             }
 
-
             // paydate_info 숨기기
             if (paydateInfo) {
                 paydateInfo.style.display = 'none';
@@ -1509,7 +1433,101 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function disableEvent(event) {
-        event.preventDefault(); // Prevent the default event
-        event.stopPropagation(); // Stop the event from bubbling
-    }
+    event.preventDefault(); // Prevent the default event
+    event.stopPropagation(); // Stop the event from bubbling
+}
+
+
+function resetTable() {
+
+    if (confirm("初期化しますか？")) {
+        const xhr = new XMLHttpRequest();
+        const postData = new FormData();
+        const year = getQueryParam('dates');
+        const month = getQueryParam('month');
+        postData.append('year', year);  
+        postData.append('month', month);  
+        xhr.open("POST", "resetSalaryList", true); // true는 비동기 요청임
+
+        xhr.onload = () => {
+            if (xhr.status === 200) {
+                try {
+                    const result = JSON.parse(xhr.responseText);
+                    console.log('Response:', result);
+
+                    if (result.status === 'success') {
+                        alert("初期化しました");
+                        location.reload();
+                    } else if (result.status === 'error') {
+                        alert(result.message);  // 오류 메시지
+                    }
+
+                } catch (error) {
+                    console.error('JSON parsing error:', error);
+                    alert('An issue occurred while processing the response.');
+                }
+            } else {
+                console.error('HTTP error:', xhr.status);
+                alert('An error occurred while processing the request.');
+            }
+            };
+
+            xhr.onerror = () => {
+                console.error('Network error occurred');
+                alert('A problem occurred while communicating with the server.');
+            };
+
+            xhr.send(postData); // 데이터 전송
+
+            }
+        
+}
+
+function resetTable2() {
+    const salaryidx = <?php echo json_encode($this->salaryidx['month']); ?>;
+
+    if (salaryidx != null ) {
+        showSalaryDetails();
+    
+    if (confirm("初期化しますか？")) {
+        const xhr = new XMLHttpRequest();
+        const postData = new FormData();
+        const year = getQueryParam('dates');
+        const month = getQueryParam('month');
+        postData.append('year', year);  
+        postData.append('month', month);  
+        xhr.open("POST", "resetSalaryList", true); // true는 비동기 요청임
+
+        xhr.onload = () => {
+            if (xhr.status === 200) {
+                try {
+                    const result = JSON.parse(xhr.responseText);
+                    console.log('Response:', result);
+
+                    if (result.status === 'success') {
+                        alert("初期化しました");
+                    } else if (result.status === 'error') {
+                        alert(result.message);  // 오류 메시지
+                    }
+
+                } catch (error) {
+                    console.error('JSON parsing error:', error);
+                    alert('An issue occurred while processing the response.');
+                }
+            } else {
+                console.error('HTTP error:', xhr.status);
+                alert('An error occurred while processing the request.');
+            }
+            };
+
+            xhr.onerror = () => {
+                console.error('Network error occurred');
+                alert('A problem occurred while communicating with the server.');
+            };
+
+            xhr.send(postData); // 데이터 전송
+
+            }
+        }
+}
 </script>

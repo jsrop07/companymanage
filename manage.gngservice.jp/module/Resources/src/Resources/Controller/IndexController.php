@@ -298,10 +298,9 @@ class IndexController extends AbstractActionController
         $param['work_status']='0';
         $param['dates']=$q['dates'];
         $param['month']=$q['month'];
-				$vm->employeelist = $restbl->getEmployeeList($param);
-        
-
+        $vm->employeelist = $restbl->getEmployeeList($param);
         $employeelist = $restbl->getEmployeeList($param);
+        $vm->countList = count($employeelist);
         $employeeIdxList = array_column($employeelist, 'employee_idx');
         $salaryDataList = [];
         foreach ($employeeIdxList as $employee_idx) {
@@ -606,111 +605,127 @@ class IndexController extends AbstractActionController
 			]);
 	}
 
-		public function updateStatementDate($successIdx, $dates, $month) {
-		$p['statement'] = $successIdx;
-		$p['dates']=$dates;
-		$p['month']=$month;
-			if (empty($p['dates'])) {
-				$p['dates'] = date("Y");
-		}
-		if (empty($p['month'])) {
-				$p['month'] = date("m");
-		}
-			foreach ($successIdx as $idx) {
-				$restbl = $this->getServiceLocator()->get('ResourcesTable');
-				$updateStatement = $restbl->updateStatement($p);
-				// print_r($updateStatement);exit;
-			}
-		}
+    public function updateStatementDate($successIdx, $dates, $month) {
+    $p['statement'] = $successIdx;
+    $p['dates']=$dates;
+    $p['month']=$month;
+        if (empty($p['dates'])) {
+            $p['dates'] = date("Y");
+    }
+    if (empty($p['month'])) {
+            $p['month'] = date("m");
+    }
+        foreach ($successIdx as $idx) {
+            $restbl = $this->getServiceLocator()->get('ResourcesTable');
+            $updateStatement = $restbl->updateStatement($p);
+            // print_r($updateStatement);exit;
+        }
+    }
 
-		public function saveSalaryListAction()
-		{
-				$response = [];
-				$p = $this->params()->fromPost();
-				$q = $this->params()->fromQuery();
-				$restbl = $this->getServiceLocator()->get('ResourcesTable');
+    public function saveSalaryListAction()
+    {
+        $response = [];
+        $p = $this->params()->fromPost();
+        $q = $this->params()->fromQuery();
+        $restbl = $this->getServiceLocator()->get('ResourcesTable');
+
+        try {
+            // 데이터 삽입 처리
+            $ttt = $restbl->insertSalaryInfo($p);
+            $response['status'] = 'success';
+            $response['message'] = '給与詳細が正常に保存されました！';
+        } catch (\Exception $e) {
+            // 예외 메시지에 'Duplicate entry'가 포함되어 있을 경우
+            if (strpos($e->getMessage(), 'Duplicate entry') !== false) {
+                $response['status'] = 'error';
+                $response['message'] = '同じ年月の内容がすでに存在します。 ご確認ください.';
+            } else {
+                // 다른 예외가 발생했을 때
+                $response['status'] = 'error';
+                $response['message'] = '予期しないエラーが発生しました。';
+            }
+
+            // 에러 메시지 출력 (디버그용)
+            $response['error_details'] = [
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ];
+        }
+
+        // JSON 형식으로 응답 반환
+        return $this->getResponse()->setContent(json_encode($response));
+    }
+
+    public function resetSalaryListAction(){
+        $response = [];
+        $p = $this->params()->fromPost();
+        $restbl = $this->getServiceLocator()->get('ResourcesTable');
+        try {
+            $resetList = $restbl->resetSalaryInfo($p);
+            $response['status'] = 'success';
+            // $response['message'] = '給与詳細が正常に保存されました！';
+        } catch (\Exception $e) {
+            // 예외 메시지에 'Duplicate entry'가 포함되어 있을 경우
+            if (strpos($e->getMessage(), 'Duplicate entry') !== false) {
+                $response['status'] = 'error';
+                // $response['message'] = '同じ年月の内容がすでに存在します。 ご確認ください.';
+            } else {
+                // 다른 예외가 발생했을 때
+                $response['status'] = 'error';
+                // $response['message'] = '予期しないエラーが発生しました。';
+            }
+
+            // 에러 메시지 출력 (디버그용)
+            $response['error_details'] = [
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ];
+        }
+
+        // JSON 형식으로 응답 반환
+        return $this->getResponse()->setContent(json_encode($response));
+    }
+        
 		
-				try {
-						// 데이터 삽입 처리
-						$ttt = $restbl->insertSalaryInfo($p);
-						$response['status'] = 'success';
-						$response['message'] = '給与詳細が正常に保存されました！';
-				} catch (\Exception $e) {
-						// 예외 메시지에 'Duplicate entry'가 포함되어 있을 경우
-						if (strpos($e->getMessage(), 'Duplicate entry') !== false) {
-								$response['status'] = 'error';
-								$response['message'] = '同じ年月の内容がすでに存在します。 ご確認ください.';
-						} else {
-								// 다른 예외가 발생했을 때
-								$response['status'] = 'error';
-								$response['message'] = '予期しないエラーが発生しました。';
-						}
-		
-						// 에러 메시지 출력 (디버그용)
-						$response['error_details'] = [
-								'message' => $e->getMessage(),
-								'file' => $e->getFile(),
-								'line' => $e->getLine(),
-								'trace' => $e->getTraceAsString(),
-						];
-				}
-		
-				// JSON 형식으로 응답 반환
-				return $this->getResponse()->setContent(json_encode($response));
-		}
-		
 
-		public function salaryregisterAction() {
-			$vm = new ViewModel();
-			$p = $this->params()->fromPost();
-			$q = $this->params()->fromQuery();
-			$tbl = $this->getServiceLocator()->get('MasterTable');
-			$restbl = $this->getServiceLocator()->get('ResourcesTable');
+    public function salaryregisterAction() {
+        $vm = new ViewModel();
+        $p = $this->params()->fromPost();
+        $q = $this->params()->fromQuery();
+        $tbl = $this->getServiceLocator()->get('MasterTable');
+        $restbl = $this->getServiceLocator()->get('ResourcesTable');
 
-			$arr = [
-					'year' => $p['year'],
-					'month' => $p['month'],
-					'salary_type' => $p['salary_type'],
-					'employee_idxs' => $p['employee_idxs'],
-					'salary_title' => $p['salary_title'],
-					'payment_date' => $p['payment_date'],
-					'transmission_date' => $p['transmission_date'],
-					'total_memo' => $p['total_memo'],
-					'wdate' => $p['wdate'],
-					'writer' => $p['writer'],
-					'approve_date' => $p['approve_date'],
-					'approve_date' => date("Y-m-d H:i:s"),
-					'update' => date("Y-m-d H:i:s"),
-					'total_count_amount' => $p['total_count_amount'],
-					'total_count_insurance' => $p['total_count_insurance'],
-					'total_count_taxIncome' => $p['total_count_taxIncome'],
-				];
-
-			if (empty($p['routeId']) && $p['salaryentry'] == "salaryentry") {
-					$restbl->insertSalaryInfo($arr);
-				
-					echo "
-					<script>
-                    alert('登録しました。');
-					self.location.href='/resources/salarydata';
-					</script>
-					";
-					exit;
-			} elseif (!empty($p['routeId']) && $p['salaryentry'] == "salaryentry") {
-
-				$arr['total_idx'] = $p['routeId'];
-
-
-					$restbl->updateSalaryInfo($arr);
-					echo "
-					<script>
-					alert('修正しました。');
-					self.location.href='/resources/salarydatadetail?id=" . $p['routeId'] ."&dates=". $p['year']."&month=".$p['month']."';
-					</script>
-					";
-					exit;
-			}
-	}
+        $arr = [
+                'year' => $p['year'],
+                'month' => $p['month'],
+                'salary_type' => $p['salary_type'],
+                'salary_title' => $p['salary_title'],
+                'payment_date' => $p['payment_date'],
+                'transmission_date' => $p['transmission_date'],
+                'total_memo' => $p['total_memo'],
+                'wdate' => $p['wdate'],
+                'writer' => $p['writer'],
+                'approve_date' => $p['approve_date'],
+                'approve_date' => date("Y-m-d H:i:s"),
+                'update' => date("Y-m-d H:i:s"),
+                'total_count_amount' => $p['total_count_amount'],
+                'total_count_insurance' => $p['total_count_insurance'],
+                'total_count_taxIncome' => $p['total_count_taxIncome'],
+            ];
+            $arr['total_idx'] = $p['routeId'];
+            $restbl->updateSalaryInfo($arr);
+            echo "
+            <script>
+            alert('登録しました。');
+            self.location.href='/resources/salarydata';
+            </script>
+            ";
+            exit;    
+    }
 	
 	
 
@@ -722,28 +737,44 @@ class IndexController extends AbstractActionController
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
         $cmtbl=$this->getServiceLocator()->get('CommonTable');
         $vm->routeId = $q['id'];
-
+            $param['allload'] = 'yes';
+            $param['work_status'] = '0';
         $vm->yeardata=$restbl->getSalaryDataList($q);
-        // $employee_list = $restbl->getAllDetail($q);
+        $vm->employeePN = $restbl->getAllDetail($q,$param);
 
+        $existingData = $restbl->getSalaryDataByYearAndMonth($p['year'], $p['month']);
 
         if ($p['employee_idx'] != '') {
-            // 입력 데이터의 ',' 제거
             $p = array_map(function ($value) {
                 return is_string($value) ? str_replace(',', '', $value) : $value;
             }, $p);
-    
+
+            $p['apply_startdate'] = !empty($p['apply_startdate']) ? $p['apply_startdate'] : null;
+            $p['apply_enddate'] = !empty($p['apply_enddate']) ? $p['apply_enddate'] : null;
+            $p['salary_status'] = 1;
+            
+            if (!empty($p['prev'])) {
+                unset($p['prev']);
+                $res = $restbl->setSalaryDataInfo($p);
+                $redirectUrl = "/resources/salarydataedit?id=" . $existingData['total_idx'] . "&employee_idx=". $vm->employeePN['previous']['employee_idx'] . "&dates=" . $p['year'] . "&month=" . $p['month'] . "";
+                echo "<script type='text/javascript'>location.href='" . $redirectUrl . "';</script>";
+            }
+            if(!empty($p['next'])) {
+                unset($p['next']);
+                $res = $restbl->setSalaryDataInfo($p);
+                $redirectUrl = "/resources/salarydataedit?id=" . $existingData['total_idx'] . "&employee_idx=". $vm->employeePN['next']['employee_idx'] . "&dates=" . $p['year'] . "&month=" . $p['month'] . "";
+                echo "<script type='text/javascript'>location.href='" . $redirectUrl . "';</script>";
+            }
+
             // 데이터 저장 처리
             $res = $restbl->setSalaryDataInfo($p);
-    
             // 데이터 저장 성공 여부 확인
             header('Content-Type: text/html; charset=utf-8');
             if ($res == true) {
                 // 동일한 데이터가 있는지 확인
-                $existingData = $restbl->getSalaryDataByYearAndMonth($p['year'], $p['month']);
                 if (!empty($existingData) && isset($existingData['total_idx'])) {
                     // 동일한 데이터의 ID를 URL에 추가
-                    $redirectUrl = "/resources/salarydatadetail?id=" . $existingData['total_idx'] . "&dates=" . $p['year'] . "&month=" . $p['month'] . "&check=ok";
+                    $redirectUrl = "/resources/salarydatadetail?id=" . $existingData['total_idx'] . "&dates=" . $p['year'] . "&month=" . $p['month'];
                 } else {
                     // 기본 URL
                     $redirectUrl = "/resources/salarydatadetail?dates=" . $p['year'] . "&month=" . $p['month'];
@@ -780,10 +811,8 @@ class IndexController extends AbstractActionController
         $setdata['transportinfo'] = $restbl->getTransportInfo($q);
         $setdata['benefitinfo'] = $restbl->getBenefitInfo($q);
         $setdata['taxinfo'] = $restbl->getTaxInfo($q);
-
 				$vm->sonota = $restbl->getReceiptInfo($q);
         $vm->healthData = $restbl->getRemunerationList($q);
-
         $insuranceFirst= [
             'level_1' => '01',
             'level_2' => '0101',
