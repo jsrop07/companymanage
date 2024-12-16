@@ -265,24 +265,23 @@ class IndexController extends AbstractActionController
 
 
 	public function salarydatadetailAction(){
-		$vm=new ViewModel();
-		$p=$this->params()->fromPost();
-		$q=$this->params()->fromQuery();
+        $vm=new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $salaryid=$q['id'];
+        $vm->salaryid = $salaryid;
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $restbl=$this->getServiceLocator()->get('ResourcesTable');
 
-		$salaryid=$q['id'];
-		$vm->salaryid = $salaryid;
-		$tbl=$this->getServiceLocator()->get('MasterTable');
-		$restbl=$this->getServiceLocator()->get('ResourcesTable');
-
-		if($q['dates']==''){
-			$q['dates']=date("Y");
-		}
-		if($q['month']==''){
-			$q['month']=date("m");
-		}
-		$vm->dates=$q['dates'];
-		$vm->month=$q['month'];
-		$vm->routeId=$q['id'];
+        // if($q['dates']==''){
+        //     $q['dates']=date("Y");
+        // }
+        // if($q['month']==''){
+        //     $q['month']=date("m");
+        // }
+        $vm->dates=$q['dates'];
+        $vm->month=$q['month'];
+        $vm->routeId=$q['id'];
         
         $five = ['idx' => 5];
         $salaryManager = $tbl->getPaymentmanagerInfo($five);
@@ -293,14 +292,19 @@ class IndexController extends AbstractActionController
         $salaryData = $restbl->getSalaryDataList($q);
         $vm->data = $salaryData;
         $vm->salaryidx=$restbl->ReadByIdx($salaryid);
+
+				// $employeeYearMonth  = $restbl->ReadByYearMonth($q['dates'],$q['month']);
+				// $vm->emymIdx = $employeeYearMonth['total_idx'];
+				
         $idxExplode=explode(',',$getSalaryId['employee_idxs']);
         $param['allload']='yes';
         $param['work_status']='0';
         $param['dates']=$q['dates'];
         $param['month']=$q['month'];
+				
         $vm->employeelist = $restbl->getEmployeeList($param);
         $employeelist = $restbl->getEmployeeList($param);
-        $vm->countList = count($employeelist);
+        $vm->countList = count($salaryData['memberinfo']);
         $employeeIdxList = array_column($employeelist, 'employee_idx');
         $salaryDataList = [];
         foreach ($employeeIdxList as $employee_idx) {
@@ -626,13 +630,14 @@ class IndexController extends AbstractActionController
     {
         $response = [];
         $p = $this->params()->fromPost();
-        $q = $this->params()->fromQuery();
         $restbl = $this->getServiceLocator()->get('ResourcesTable');
-
         try {
             // 데이터 삽입 처리
             $ttt = $restbl->insertSalaryInfo($p);
+						$employeeYearMonth  = $restbl->ReadByYearMonth($p['year'],$p['month']);
+						$emymIdx = $employeeYearMonth['total_idx'];
             $response['status'] = 'success';
+						$response['emymIdx'] =$emymIdx;
             $response['message'] = '給与詳細が正常に保存されました！';
         } catch (\Exception $e) {
             // 예외 메시지에 'Duplicate entry'가 포함되어 있을 경우

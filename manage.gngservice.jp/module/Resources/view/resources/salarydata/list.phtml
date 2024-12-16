@@ -1,6 +1,6 @@
 <?php
   $today = date("Y-m-d H:i:s");
-?>
+  ?>
 
 <!-- <script>
   document.addEventListener("DOMContentLoaded", function() {
@@ -86,7 +86,6 @@ html {
     <input type='hidden' name='currentManagerIdx' id="currentManagerIdx" value='<?php echo $this->currentManagerIdx?>'/>
     <input type="hidden" name="year" id="year" value='<?php if($this->data['year'] != ''){ echo $this->data['year']; } else { echo $this->dates; } ?>'/>
     <input type="hidden" name="month" id="month" value='<?php if($this->data['month'] != ''){ echo $this->data['month']; } else { echo $this->month; } ?>'/>
-    <!-- <input type='hidden' id="employee_idxs" name="employee_idxs" value=""> -->
     <input type='hidden' id="routeId" name="routeId" value="<?php echo $this->routeId?>">
     <input type='hidden' name="salaryentry" value="salaryentry" />
     
@@ -276,8 +275,6 @@ html {
         <button class="btn btn-secondary" onclick="location.href='/resources/salarydata'">戻る</button>
     </p>
 
-
-
     <div class="modal" tabindex="-1" role="dialog" id="submitLoading">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
@@ -288,12 +285,9 @@ html {
         </div>
     </div>
 
-
 <script>
 document.getElementById('showButton').onclick = function() {
-    // saveSalaryList 함수 실행
     saveSalaryList();
-    showSalaryDetails();
     resetTable2();
     event.preventDefault();
 };
@@ -319,24 +313,16 @@ function saveSalaryList() {
         postData.append('payment_date', payment_date);  
         postData.append('transmission_date', transmission_date);  
 
-        xhr.open("POST", "saveSalaryList", true); // true는 비동기 요청임
-
+        xhr.open("POST", "saveSalaryList", true);
         xhr.onload = () => {
             if (xhr.status === 200) {
                 try {
                     const result = JSON.parse(xhr.responseText);
+
                     if (result.status === 'success') {
-                        console.log('Salary list saved successfully.');
-
-                        // saveSalaryList가 실행된 후, showButton의 onclick을 변경하여 resetTable만 실행되도록 설정
-                        document.getElementById('showButton').onclick = function() {
-                            resetTable();
-                            event.preventDefault();
-                        };
-
+                        location.href = '/resources/salarydatadetail?id=' + result.emymIdx + '&dates=' + year + '&month=' + month;
                     } else if (result.status === 'error') {
                         alert(result.message);  // 오류 메시지
-                        location.href = '/resources/salarydata';
                     }
 
                 } catch (error) {
@@ -358,7 +344,8 @@ function saveSalaryList() {
     }
 }
     function showSalaryDetails() {
-        const memberInfo = <?php echo json_encode($this->employeelist); ?>;
+        const memberInfo = <?php echo json_encode($data['memberinfo']); ?>;
+        console.log(memberInfo);
         const year = <?php echo json_encode($this->dates); ?>;
         const month = <?php echo json_encode($this->month); ?>;
         const routeId = <?php echo json_encode($this->routeId); ?>;
@@ -366,7 +353,7 @@ function saveSalaryList() {
         const checkedEmployees = Array.from(document.querySelectorAll("input[name='salary[]']:checked"));
 
         const checkedValues = checkedEmployees.map(checkbox => checkbox.value);
-        // 기존 테이블을 숨기고 급여 상세 테이블을 보여줍니다.
+
         document.getElementById("originalTableDiv").style.display = "none";
         document.getElementById("salaryDetailsDiv").style.display = "block";
 
@@ -699,14 +686,15 @@ function toggleApprovalButton() {
             }
             event.preventDefault();
         };
-    }else if(isAnyChecked && !hasApprovedStatus && !hasDisapprovedStatus || !isAnyChecked){
+    }
+    else if(isAnyChecked && !hasApprovedStatus && !hasDisapprovedStatus || !isAnyChecked){
         approvalButton.classList.add('disabled');
     } 
     else if (!hasStatementApprovedStatus) {
         statementButton.classList.add('disabled');
         pdfAllDownloadButton.classList.add('disabled');
     } 
-    else if (isAnyChecked && hasStatementApprovedStatus && !hasDisapprovedStatus) {
+    else if (isAnyChecked && hasStatementApprovedStatus) {
         statementButton.classList.remove('disabled');
         pdfAllDownloadButton.classList.remove('disabled');
         const checkedStatementIdx = [];

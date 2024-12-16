@@ -283,7 +283,14 @@ class ResourcesTable {
                 "employee_salarydata_detail.employee_idx=commute_work_record_monthly.employee_idx AND commute_work_record_monthly.reg_date=
                     REPLACE(REPLACE(DATE_SUB(CONCAT(employee_salarydata_detail.year, '-', employee_salarydata_detail.month, '-21'), INTERVAL 1 MONTH), '-21', ''), '-', '')"
             ),
-            array("consented_date" => "consented_date"), "LEFT");
+            array("consented_date" => "consented_date"), "LEFT")
+        ->order("employee_info_1.depart_code ASC")
+        ->order("employee_info_1.position_code ASC")
+        ->order("employee_info_1.hire_date ASC")
+        ->order("employee_info_1.employee_name_kanji_1 ASC")
+        ->order("employee_info_1.employee_name_kanji_2 ASC")
+        ->order("employee_info_1.employee_no ASC");
+    
         $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
         
         $ret['memberinfo'] = iterator_to_array($res);
@@ -2398,11 +2405,104 @@ public function setSalaryPaymentInfo($salaryValue) {
 
 // INSERT 메서드
 public function insertSalaryInfo($salaryValue) {
-    // total_idx 필드를 제거하여 AUTO_INCREMENT를 사용
     unset($salaryValue['total_idx']);
+
     $qry = $this->sql->insert("employee_salarypayment_list")->values($salaryValue);
-    return $this->sql->prepareStatementForSqlObject($qry)->execute();
+    $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+    $selectYearMonth = $this->sql->select("employee_salarypayment_list")->columns(['year', 'month']);
+    $statementFirst = $this->sql->prepareStatementForSqlObject($selectYearMonth);
+    $resultFirst = $statementFirst->execute();
+    $sc = "success";
+    $fi = "fail";
+
+
+
+    $selectEmployeeInfo1 = $this->sql->select("employee_info_1")->columns(array(
+        "employee_idx" => "employee_idx",
+        "employee_name_kanji_1" => "employee_name_kanji_1",
+        "employee_name_kanji_2" => "employee_name_kanji_2",
+    ));
+
+    $selectEmployeeInfo1->order("employee_info_1.depart_code asc")
+        ->order("employee_info_1.position_code asc")
+        ->order("employee_info_1.hire_date asc")
+        ->order("employee_name_kanji_1 asc")
+        ->order("employee_name_kanji_2 asc")
+        ->order("employee_info_1.employee_no asc");
+
+    if ($params['work_status'] != '4') {
+        $selectEmployeeInfo1->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != '')) AND employee_info_1.work_status != 4");
+    } else {
+        $selectEmployeeInfo1->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != ''))");
+    }
+
+    $selectEmployeeInfo1->join("employee_salary_info","employee_info_1.employee_idx=employee_salary_info.employee_idx",array("grade_id" => "grade_id","class_id" => "class_id","rank_id" => "rank_id"),"LEFT");
+    $selectEmployeeInfo1->join(
+        'master_salary_masterdata', 
+        new Expression(
+            'employee_salary_info.grade_id = master_salary_masterdata.grade_id AND ' . 
+            'employee_salary_info.class_id = master_salary_masterdata.class_id AND ' . 
+            'employee_salary_info.rank_id = master_salary_masterdata.rank_id'
+        ),
+        array(
+            'salary_base' => 'salary_base', // master_salary_masterdata 테이블에서 grade_id 컬럼
+            'salary_timebase' => 'salary_timebase', // master_salary_masterdata 테이블에서 class_id 컬럼
+            'master_rank_id' => 'rank_id',   // master_salary_masterdata 테이블에서 rank_id 컬럼
+            'salary_end_date' => 'salary_end_date', // master_salary_masterdata에서 salary_end_date 컬럼
+            'salary_total_monthly' => 'salary_total_monthly',
+        ),
+        'LEFT' // LEFT JOIN
+    )
+    ->where([
+        'employee_salary_info.salary_end_date' => null, // employee_salary_info에서 salary_end_date가 null인 조건
+        'master_salary_masterdata.salary_end_date' => null, // master_salary_masterdata에서 salary_end_date가 null인 조건
+    ]);
+    
+
+
+    $statementInfo1 = $this->sql->prepareStatementForSqlObject($selectEmployeeInfo1);
+    $resultInfo1 = $statementInfo1->execute();
+    
+    $insertedData = [];
+
+    foreach ($resultInfo1 as $employee) {
+        $employeeIdx = $employee['employee_idx'];
+
+        $detailCheck = $this->sql->select("employee_salarydata_detail")
+            ->where([
+                'year' => $salaryValue['year'],
+                'month' => $salaryValue['month'],
+                'employee_idx' => $employeeIdx
+            ]);
+        $statement2 = $this->sql->prepareStatementForSqlObject($detailCheck);
+        $result2 = $statement2->execute();
+        if ($result2->getResource()->rowCount() == 0) {
+            $insertData = [
+                'year' => $salaryValue['year'],
+                'month' => $salaryValue['month'],
+                'employee_idx' => $employeeIdx,
+                'grade_id' => $employee['grade_id'],
+                'class_id' => $employee['class_id'],
+                'rank_id' => $employee['rank_id'],
+                'total_salary_amount' => $employee['salary_total_monthly'],
+                'end_date' => '',
+            ];
+            $insertQuery = $this->sql->insert("employee_salarydata_detail")->values($insertData);
+            $insertStatement = $this->sql->prepareStatementForSqlObject($insertQuery);
+
+            try {
+                $insertStatement->execute();
+                $insertedData[] = $insertData;
+            } catch (\Exception $e) {
+                echo 'Error: ' . $e->getMessage();
+            }
+        }
+    }
+    return $insertedData;
+
 }
+
 
 // UPDATE 메서드
 public function updateSalaryInfo($salaryValue) {
@@ -2837,6 +2937,7 @@ public function getReceiptInfo($q)
     
         return $resultSet->current();
     }
+    
     public function getAllDetail($p, $params) {
         $qry = $this->sql->select("employee_info_1")->columns(array(
             "employee_idx" => "employee_idx",
@@ -2904,10 +3005,14 @@ public function getReceiptInfo($q)
             $paginatorAdapter = new DbSelect($qry, $this->adapter);
             $return = new Paginator($paginatorAdapter);
             return $return;
-        }}
+        }
+    }
     
+    public function ReadByYearMonth($year,$month) {  
+        $qry = $this->sql->select("employee_salarypayment_list")->where(["year" => $year,"month" => $month]);
     
-    
+        return $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+      }
     
     
 }

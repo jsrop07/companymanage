@@ -1083,7 +1083,8 @@ function disableEvent(event) {
     }
     
     function calc_expense_amount() { 
-        let salary_expense_amount = document.getElementById("salary_expense_amount").value;
+        let origin_salary_expense_amount = document.getElementById("salary_expense_amount").value;
+
         let consent_amount = document.getElementById("consentId").value;
         let cats_price = document.getElementById("catsprice").value;
 
@@ -1093,8 +1094,12 @@ function disableEvent(event) {
 
         let totalAmount = consentAmountParsed + catsPriceParsed;
         salary_expense_amount = formatNumberWithCommas(totalAmount > 0 ? totalAmount : 0);
-        document.getElementById("salary_expense_amount").value = salary_expense_amount;
-        
+      
+        if(origin_salary_expense_amount != salary_expense_amount){
+            document.getElementById("salary_expense_amount").value = origin_salary_expense_amount;
+        }else{
+            document.getElementById("salary_expense_amount").value = totalAmount;
+        }
         calc_total();
     }
 
