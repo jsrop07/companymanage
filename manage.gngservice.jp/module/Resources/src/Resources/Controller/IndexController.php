@@ -116,7 +116,6 @@ class IndexController extends AbstractActionController
 		$q=$this->params()->fromQuery();
 		$tbl=$this->getServiceLocator()->get('MasterTable');
 		$restbl=$this->getServiceLocator()->get('ResourcesTable');
-
 		$filter = $this->params()->fromQuery('salary_type');
 
 		if ($filter !== null && $filter !== '') {
@@ -124,27 +123,14 @@ class IndexController extends AbstractActionController
 		} else {
             $employee_list = $restbl->getTotalEmployeeList();
 		}
-		$vm->data = $restbl->getSalaryDataList($q);
+		
 		$param['allload'] = 'yes';
 		$param['work_status'] = '0';
 		$vm->employeelist = $restbl->getEmployeeList($param);
         $employee_calc = $restbl->getSalaryDataWithTotalAmounts(); // 합산된 급여 데이터를 가져옵니다
 
         $formatted_employee_list = [];
-        
         foreach ($employee_list as $employeeRow) {
-            // employee_idxs를 배열로 변환
-            $employee_idxs_array = explode(',', $employeeRow->employee_idxs);
-            // 합산된 급여 데이터에서 해당하는 항목 찾기
-            $matching_calc = null;
-            foreach ($employee_calc as $calc) {
-                if ($calc['total_idx'] == $employeeRow->total_idx && 
-                    $calc['month'] == $employeeRow->month && 
-                    $calc['year'] == $employeeRow->year) {
-                    $matching_calc = $calc;
-                    break;
-                }
-            }
         
             // 합산된 급여 데이터가 존재할 경우, 이를 리스트에 추가
             $formatted_employee_list[] = [
@@ -161,16 +147,50 @@ class IndexController extends AbstractActionController
                 'approver' => $employeeRow->approver,
                 'update' => $employeeRow->update,
                 'status' => $employeeRow->total_status,
-                'total_count_amount' => $matching_calc['total_salary_amount_sum'],
-                'total_count_insurance' => $matching_calc['salary_total_social_insurance_sum'],
-                'total_count_taxIncome' => $matching_calc['salary_tax_income_sum'],
+
                 'year' => $employeeRow->year,
                 'month' => $employeeRow->month,
             ];
         }
-        
-		$vm->employee_list = $formatted_employee_list;
 
+        $monthlyTotals = []; // 월별 합계를 저장할 배열
+
+        // 데이터 가져오기 및 그룹화와 합계 계산
+        foreach ($formatted_employee_list as $monthcalc) {
+            $q['dates'] = $monthcalc['year'];
+            $q['month'] = $monthcalc['month'];
+            $vm->data = $restbl->getSalaryDataList($q); // 데이터 가져오기
+        
+            // 가져온 데이터를 year와 month별로 그룹화하고 합산
+            foreach ($vm->data['memberinfo'] as $item) {
+                $year = $item['year'];
+                $month = $item['month'];
+                $amount1 = (int) $item['total_salary_amount']; // 첫 번째 금액
+                $amount2 = (int) $item['salary_total_social_insurance']; // 두 번째 금액
+                $amount3 = (int) $item['salary_tax_income']; // 세 번째 금액
+                $amount4 = (int) $item['salary_tax_amount']; // 네 번째 금액
+        
+                // year, month 키 초기화
+                if (!isset($monthlyTotals[$year])) {
+                    $monthlyTotals[$year] = [];
+                }
+                if (!isset($monthlyTotals[$year][$month])) {
+                    $monthlyTotals[$year][$month] = [
+                        'total_salary_amount' => 0,
+                        'salary_total_social_insurance' => 0,
+                        'salary_tax_income_and_amount' => 0,
+                    ];
+                }
+        
+                // 금액 합산
+                $monthlyTotals[$year][$month]['total_salary_amount'] += $amount1;
+                $monthlyTotals[$year][$month]['salary_total_social_insurance'] += $amount2;
+                $monthlyTotals[$year][$month]['salary_tax_income_and_amount'] += ($amount3 + $amount4);
+            }
+        }
+
+		$vm->employee_list = $formatted_employee_list;
+		$vm->month_total = $monthlyTotals;
 		$paginatorAdapter = new ArrayAdapter($formatted_employee_list);
 		$vm->employee_list = new Paginator($paginatorAdapter);
 		$vm->employee_list->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
@@ -287,6 +307,13 @@ class IndexController extends AbstractActionController
         $salaryManager = $tbl->getPaymentmanagerInfo($five);
         $vm->firstManager = $salaryManager['first_manager_employee_idx'];
         $vm->secondManger = $salaryManager['second_manager_employee_idx'];
+
+        $six = ['idx' => 6];
+        $salaryWriteManager = $tbl->getPaymentmanagerInfo($six);
+        $vm->firstWriteManager = $salaryWriteManager['first_manager_employee_idx'];
+        $vm->secondWriteManger = $salaryWriteManager['second_manager_employee_idx'];
+
+
         $vm->currentManagerIdx = $_SESSION['userInfo']['user_idx'];
         
         $salaryData = $restbl->getSalaryDataList($q);

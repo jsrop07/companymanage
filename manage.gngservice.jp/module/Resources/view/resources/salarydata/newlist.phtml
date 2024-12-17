@@ -100,9 +100,26 @@
                       }
                       ?>
                     </td>
-                    <td class='text-right'><?php echo number_format($l['total_count_amount']); ?></td>
-                    <td class='text-right'><?php echo number_format($l['total_count_insurance']); ?></td>
-                    <td class='text-right'><?php echo number_format($l['total_count_taxIncome']); ?></td>
+                    <td class='text-right'> 
+                        <?php if (isset($this->month_total[$l['year']][$l['month']]['total_salary_amount'])) {
+                        echo number_format($this->month_total[$l['year']][$l['month']]['total_salary_amount']);
+                        } else {
+                            echo '0';
+                        }
+                        ?>
+                    </td>
+                    <td class='text-right'> <?php if (isset($this->month_total[$l['year']][$l['month']]['salary_total_social_insurance'])) {
+                        echo number_format($this->month_total[$l['year']][$l['month']]['salary_total_social_insurance']);
+                        } else {
+                            echo '0';
+                        }
+                        ?></td>
+                    <td class='text-right'> <?php if (isset($this->month_total[$l['year']][$l['month']]['salary_tax_income_and_amount'])) {
+                        echo number_format($this->month_total[$l['year']][$l['month']]['salary_tax_income_and_amount']);
+                        } else {
+                            echo '0';
+                        }
+                        ?></td>
                     <td class='text-center'><?php echo date('Y-m-d', strtotime($l['payment_date'])); ?></td>
                     <td class='text-center'>
                       <?php switch ($l['status']){

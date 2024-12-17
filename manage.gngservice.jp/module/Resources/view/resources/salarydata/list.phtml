@@ -83,6 +83,10 @@ html {
     <form method='post' action='salaryregister' id='actform' style="padding:0px 30px;">
     <input type='hidden' name='firstManager' id="firstManager" value='<?php echo $this->firstManager?>'/>
     <input type='hidden' name='secondManger' id="secondManger" value='<?php echo $this->secondManger?>'/>
+
+    <input type='hidden' name='firstWriteManager' id="firstWriteManager" value='<?php echo $this->firstWriteManager?>'/>
+    <input type='hidden' name='secondWriteManager' id="secondWriteManager" value='<?php echo $this->secondWriteManager?>'/>
+
     <input type='hidden' name='currentManagerIdx' id="currentManagerIdx" value='<?php echo $this->currentManagerIdx?>'/>
     <input type="hidden" name="year" id="year" value='<?php if($this->data['year'] != ''){ echo $this->data['year']; } else { echo $this->dates; } ?>'/>
     <input type="hidden" name="month" id="month" value='<?php if($this->data['month'] != ''){ echo $this->data['month']; } else { echo $this->month; } ?>'/>
@@ -115,7 +119,7 @@ html {
     </dd>
 
     <dt>タイトル</dt>
-    <dd><input type="text" class="form-control" style="width:500px" id="salaryTitle" name="salary_title" value="<?php echo $this->salaryidx['salary_title'] ?>"></dd>
+    <dd><input type="text" class="form-control" style="width:300px" id="salaryTitle" name="salary_title" value="<?php echo $this->salaryidx['salary_title'] ?>"></dd>
 
     <dt>支給日</dt>
     <dd>
@@ -145,8 +149,8 @@ html {
         <div style="display:flex; justify-content:space-between; padding:0 28px;">
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
                 <a href='' class='btn btn-warning disabled' id="salaryOk" name="salaryOk" onclick="return false;">給与個別承認</a>
-                <!-- <a href='/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>&id=<?php echo $this->routeId ?>' class='btn btn-warning disabled'>一括作成済設定</a> -->
-            </p> 
+                <a href='' class='btn btn-warning disabled' id="salaryIrai" name="salaryIrai" onclick="return false;">給与個別依頼</a>
+                </p> 
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
                 <!-- <a href='#none' onclick='downloaddata();return false;' class='btn btn-success'>PDFダウンロード</a> -->
                 <a href='' id='pdfAllDownload' class='btn btn-success disabled'>PDFダウンロード</a>
@@ -258,15 +262,15 @@ html {
     <dt>備考</dt>
     <dd><input type="text" class="form-control" style="width:500px" name="total_memo" value="<?php echo $this->salaryidx['total_memo'] ?>"></dd>
     <dt>作成日</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="wdate" name="wdate" value='<?php echo isset($this->salaryidx['wdate']) ? $this->salaryidx['wdate'] : $today; ?>'/></dd>
+    <dd><input type='text' class='form-control' style="width: 125px;" readonly='readonly' id="wdate" name="wdate" value='<?php echo isset($this->salaryidx['wdate']) ? $this->salaryidx['wdate'] : $today; ?>'/></dd>
     <dt>作成者</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' name="writer" value="<?php echo isset($this->salaryidx['writer']) ? $this->salaryidx['writer'] : $_SESSION["userInfo"]["user_name"]; ?>"/></dd>
+    <dd><input type='text' class='form-control' style="width: 125px;" readonly='readonly' name="writer" value="<?php echo isset($this->salaryidx['writer']) ? $this->salaryidx['writer'] : $_SESSION["userInfo"]["user_name"]; ?>"/></dd>
     <dt>承認日</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="approve_date" name="approve_date" value='<?php echo isset($this->salaryidx['approve_date']) ? $this->salaryidx['approve_date'] : $today; ?>'/></dd>
+    <dd><input type='text' class='form-control' style="width: 125px;" readonly='readonly' id="approve_date" name="approve_date" value='<?php echo isset($this->salaryidx['approve_date']) ? $this->salaryidx['approve_date'] : $today; ?>'/></dd>
     <dt>承認者</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' name="approver"/></dd>
+    <dd><input type='text' class='form-control' style="width: 125px;" readonly='readonly' name="approver"/></dd>
     <dt>更新日</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="update" name="update" value='<?php echo isset($this->salaryidx['update']) ? $this->salaryidx['update'] : $today; ?>'/></dd>
+    <dd><input type='text' class='form-control' style="width: 125px;" readonly='readonly' id="update" name="update" value='<?php echo isset($this->salaryidx['update']) ? $this->salaryidx['update'] : $today; ?>'/></dd>
     </dl>
     </div>
     </form>
@@ -284,6 +288,41 @@ html {
             </div>
         </div>
     </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // hidden input에서 값 가져오기
+        var currentManagerIdx = document.getElementById('currentManagerIdx').value;
+        var firstManager = document.getElementById('firstManager').value;
+        var secondManager = document.getElementById('secondManger').value;
+        var firstWriteManager = document.getElementById('firstWriteManager').value;
+        var secondWriteManager = document.getElementById('secondWriteManager').value;
+
+        // 버튼 요소
+        var salaryOkButton = document.getElementById('salaryOk');
+        var salaryIraiButton = document.getElementById('salaryIrai');
+
+        if (salaryOkButton && salaryIraiButton) { // 버튼이 존재하는지 확인
+            // currentManagerIdx 값에 따라 버튼 표시 변경
+            if (currentManagerIdx == firstManager || currentManagerIdx == secondManager) {
+                salaryOkButton.style.display = 'inline-block'; // 보이기
+                salaryIraiButton.style.display = 'none'; // 숨기기
+            } else if (currentManagerIdx == firstWriteManager || currentManagerIdx == secondWriteManager) {
+                salaryOkButton.style.display = 'none'; // 숨기기
+                salaryIraiButton.style.display = 'inline-block'; // 보이기
+            } else {
+            salaryOkButton.style.display = 'none'; // 숨기기
+            salaryIraiButton.style.display = 'none'; // 보이기
+        }
+        } else {
+            console.error('salaryOk or salaryIrai button not found!');
+        }
+    });
+</script>
+
+</script>
+
+
 
 <script>
 document.getElementById('showButton').onclick = function() {
@@ -400,6 +439,7 @@ function saveSalaryList() {
                     </td>
                     <td class="hidden salary-insurance" style="display:none" data-insurance="${employee['salary_total_social_insurance']}"></td>
                     <td class="hidden salary-taxincome" style="display:none" data-tax-income="${employee['salary_tax_income']}"></td>
+                    <td class="hidden salary_tax_amount" style="display:none" data-tax-amount="${employee['salary_tax_amount']}"></td>
                 </tr>
                 `;
             });
@@ -633,6 +673,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function toggleApprovalButton() {
     const approvalButton = document.getElementById('salaryOk'); //給与個別承認ボタン
+    const approvalIraiButton = document.getElementById('salaryIrai');
     const checkboxes = document.getElementsByName('salary[]'); //checkbox
     const allCheckbox = document.getElementById('checkAll');
     const statementButton = document.getElementById('salary_write');
@@ -640,6 +681,12 @@ function toggleApprovalButton() {
 
     const firstManager = document.getElementById('firstManager').value;
     const secondManger = document.getElementById('secondManger').value;
+
+    const firstWriteManager = document.getElementById('firstWriteManager').value;
+    const secondWriteManager = document.getElementById('secondWriteManager').value;
+
+    
+
     const currentManagerIdx = document.getElementById('currentManagerIdx').value;
     
     let totalAmount = 0;
@@ -649,6 +696,7 @@ function toggleApprovalButton() {
 
     let hasDisapprovedStatus = false;
     let hasApprovedStatus = false;
+    let hasIraiApproveStatus = false;
     let hasStatementApprovedStatus = false;
 
     Array.from(checkboxes).forEach(cb => {
@@ -657,10 +705,12 @@ function toggleApprovalButton() {
             const tdElement = row.querySelector('.text-center.statusClass');
             if (tdElement) {
                 const salaryStatus = tdElement.getAttribute('data-salary-status');
-                
                 if (salaryStatus == 1 && (currentManagerIdx == firstManager || currentManagerIdx == secondManger)) {
                     hasApprovedStatus = true;
-                } else if (salaryStatus == 2) {
+                } else if (salaryStatus == 1 && (currentManagerIdx == firstWriteManager || currentManagerIdx == secondWriteManager)) {
+                    hasIraiApproveStatus = true;
+                }
+                else if (salaryStatus == 2) {
                     hasStatementApprovedStatus = true;
 
                 } else {
@@ -673,7 +723,8 @@ function toggleApprovalButton() {
 
     if (isAnyChecked && hasApprovedStatus && !hasDisapprovedStatus && !hasStatementApprovedStatus) {
         approvalButton.classList.remove('disabled');
-        
+        // alert("check1")
+
         approvalButton.onclick = function() {
             if(confirm("承認しますか？")){
                 const checkedIdx = [];
@@ -687,8 +738,24 @@ function toggleApprovalButton() {
             event.preventDefault();
         };
     }
+    else if(isAnyChecked && hasIraiApproveStatus && !hasDisapprovedStatus || !isAnyChecked){
+        approvalIraiButton.classList.remove('disabled');
+        approvalIraiButton.onclick = function() {
+            if(confirm("依頼しますか？")){
+                const checkedIdx = [];
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].checked) {
+                        checkedIdx.push(checkboxes[i].value);
+                    }
+                }
+                approveFunction(checkedIdx)
+            }
+            event.preventDefault();
+        };    }
     else if(isAnyChecked && !hasApprovedStatus && !hasDisapprovedStatus || !isAnyChecked){
-        approvalButton.classList.add('disabled');
+        // alert("check2")
+
+        approvalIraiButton.classList.add('disabled');
     } 
     else if (!hasStatementApprovedStatus) {
         statementButton.classList.add('disabled');
@@ -786,6 +853,9 @@ function toggleApprovalButton() {
     var salaryTaxIncomes = document.querySelectorAll('[data-tax-income]');
     var totalTaxIncome = 0;
 
+    var salaryTaxAmounts = document.querySelectorAll('[data-tax-amount]');
+    var totalTaxAmount = 0;
+
     const countList = <?php echo $countList; ?>;
     const statusCells = document.querySelectorAll('td.statusClass');
     let statusCount = 0;
@@ -813,7 +883,13 @@ function toggleApprovalButton() {
         var taxIncome = parseInt(cell.getAttribute('data-tax-income'), 10);
         totalTaxIncome += isNaN(taxIncome) ? 0 : taxIncome;
     });
-    document.getElementById("totalCountTaxIncome").textContent = new Intl.NumberFormat().format(totalTaxIncome) + "円";
+
+    salaryTaxAmounts.forEach(function(cell) {
+        var taxAmount = parseInt(cell.getAttribute('data-tax-amount'), 10);
+        totalTaxAmount += isNaN(taxAmount) ? 0 : taxAmount;
+    });
+
+    document.getElementById("totalCountTaxIncome").textContent = new Intl.NumberFormat().format(totalTaxIncome + totalTaxAmount)  + "円";
 
     document.getElementById('hiddenCA').value = totalAmount;
     document.getElementById('hiddenCI').value = totalInsurance;
@@ -1427,7 +1503,6 @@ function disableEvent(event) {
 
 
 function resetTable() {
-
     if (confirm("初期化しますか？")) {
         const xhr = new XMLHttpRequest();
         const postData = new FormData();
