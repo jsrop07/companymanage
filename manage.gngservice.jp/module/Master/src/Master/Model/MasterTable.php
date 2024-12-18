@@ -347,9 +347,96 @@ class MasterTable {
         
         // $qry->join("employee_info_1")
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-
         return $r;
     }
+
+    public function getiraimanagerInfo($q) {
+        $qry = $this->sql->select("master_paymentmanager")
+            ->join(
+                "employee_info_1", // 동일한 테이블을 한 번만 사용
+                "(master_paymentmanager.first_manager_employee_idx = employee_info_1.employee_idx OR master_paymentmanager.second_manager_employee_idx = employee_info_1.employee_idx)", // OR 조건으로 첫 번째, 두 번째 매니저를 모두 처리
+                [
+                    "company_mail" => "company_mail" // company_mail을 가져옴
+                ],
+                "INNER"
+            )
+            ->where(['master_paymentmanager.idx' => $q['idx']]);
+    
+        $result = $this->sql->prepareStatementForSqlObject($qry)->execute();
+    
+        $resultArray = [];
+        foreach ($result as $row) {
+            $resultArray[] = $row;
+        }
+    
+
+        return $resultArray;
+    }
+    
+
+    public function changeSalaryStatus($p, $sts)
+{
+    // $p를 배열로 변환
+    $employeeIds = explode(',', $p);
+
+    // 처리 결과를 저장할 변수
+    $results = [];
+
+    // `salary_status` 값을 조건에 따라 설정
+    $salaryStatus = ($sts === 'ok') ? 3 : (($sts === 'cancel') ? 1 : null);
+
+    if ($salaryStatus === null) {
+        // `$sts` 값이 유효하지 않음
+        return ['success' => false, 'message' => 'Invalid status value'];
+    }
+
+    // 배열을 반복하여 각 숫자를 처리
+    foreach ($employeeIds as $employeeId) {
+        // 첫 번째 업데이트: employee_salarydata_detail
+        $qry = $this->sql->update("employee_salarydata_detail")
+            ->set([
+                "salary_status" => $salaryStatus, // 조건에 따라 설정된 값 사용
+            ])
+            ->where([
+                "employee_idx" => trim($employeeId), // 공백 제거
+                "end_date" => "",
+            ]);
+
+        $statement = $this->sql->prepareStatementForSqlObject($qry);
+
+        try {
+            $result = $statement->execute();
+
+            if ($result->getAffectedRows() > 0) {
+                // 두 번째 업데이트: employee_salarypayment_list
+                $updatePaymentList = $this->sql->update("employee_salarypayment_list")
+                    ->set(["total_status" => 2])
+                    ->where(["total_idx" => trim($employeeId)]); // 필요에 따라 다른 조건 사용
+
+                $statementUpdatePaymentList = $this->sql->prepareStatementForSqlObject($updatePaymentList);
+                $statementUpdatePaymentList->execute();
+
+                $results[] = "Employee ID $employeeId: success";
+            } else {
+                // 첫 번째 업데이트 실패
+                $results[] = "Employee ID $employeeId: failed (no rows affected)";
+            }
+        } catch (\Exception $e) {
+            // 예외 처리
+            $results[] = [
+                'employeeId' => $employeeId,
+                'success' => false,
+                'message' => 'Error: ' . $e->getMessage()
+            ];
+        }
+    }
+
+    // 처리 결과 반환 또는 로그 출력
+    return $results;
+}
+
+    
+    
 
     public function confirmManagerIdx($q){
 

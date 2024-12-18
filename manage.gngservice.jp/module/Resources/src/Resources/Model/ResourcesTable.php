@@ -2450,7 +2450,7 @@ public function insertSalaryInfo($salaryValue) {
             'salary_timebase' => 'salary_timebase', // master_salary_masterdata 테이블에서 class_id 컬럼
             'master_rank_id' => 'rank_id',   // master_salary_masterdata 테이블에서 rank_id 컬럼
             'salary_end_date' => 'salary_end_date', // master_salary_masterdata에서 salary_end_date 컬럼
-            'salary_total_monthly' => 'salary_total_monthly',
+            // 'salary_total_monthly' => 'salary_total_monthly',
         ),
         'LEFT' // LEFT JOIN
     )
@@ -2485,7 +2485,7 @@ public function insertSalaryInfo($salaryValue) {
                 'grade_id' => $employee['grade_id'],
                 'class_id' => $employee['class_id'],
                 'rank_id' => $employee['rank_id'],
-                'total_salary_amount' => $employee['salary_total_monthly'],
+                // 'total_salary_amount' => $employee['salary_total_monthly'],
                 'end_date' => '',
             ];
             $insertQuery = $this->sql->insert("employee_salarydata_detail")->values($insertData);

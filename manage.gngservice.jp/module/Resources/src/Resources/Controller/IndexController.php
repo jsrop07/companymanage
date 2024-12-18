@@ -542,9 +542,147 @@ class IndexController extends AbstractActionController
 			return $config;
 	}
 
+		public function iraimailsendAction()
+		{
+			set_time_limit(0);
+			$p = $this->params()->fromPost();
+			$tbl = $this->getServiceLocator()->get('MasterTable');
+
+			$managerInfo = $_SESSION['userInfo'];
+			$mail = new MailRequest();
+			$param['config'] = $this->getConfig();
+			$param['managerEmail'] = $param['config']['smtp']['connection_config']['username'];
+			$param['password'] = $param['config']['db']['password'];
+			$param['smtp_password'] = $param['config']['smtp']['connection_config']['password'];
+			$param['title'] = "【{{title}}】に対する{{count}}名の承認要請があります。";
+			$param["title"] = str_replace("{{title}}", $p['title'], $param["title"]);
+			$param["title"] = str_replace("{{count}}", $p['count'], $param["title"]);
+			
+
+			$five = ['idx' => 5]; // 배열 형식으로 설정
+			$salaryManager = $tbl->getiraimanagerInfo($five);
+
+			$managers = [
+				$salaryManager[0]['company_mail'], // first manager's email
+				$salaryManager[1]['company_mail']  // second manager's email
+			];
+
+			$param['email'] = $email;
+			$param['content'] = "担当者様\n\n"
+												. "http://localhost/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
+												// . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
+												// . "株式会社ジエンジサービス\n"
+												// . "代表取締役　宋　齊鎬\n";
+			// $param["content"] = str_replace("{{employee_name}}", $employeeName, $param["content"]);
+			$param["content"] = str_replace("{{id}}", $p["id"], $param["content"]);
+			$param["content"] = str_replace("{{year}}", $p["dates"], $param["content"]);
+			$param["content"] = str_replace("{{month}}", $p["month"], $param["content"]);
+
+
+			$successCount = 0;
+			$failCount = 0;
+			$errors = [];
+			$successIdx = []; // employee_idx를 저장할 배열
+
+			foreach ($managers as $email) {
+				$param['email'] = $email;  // 현재 이메일 주소 설정
+				try {
+						$mail->mailiraisender($param);
+						$successCount++;
+						$successEmails[] = $email;  // 성공한 이메일 추가
+				} catch (\Exception $e) {
+						$failCount++;
+						$failEmails[] = $email;  // 실패한 이메일 추가
+						$errors[] = [
+								'email' => $email,
+								'error' => $e->getMessage(),
+						];
+				}
+		}
+
+		$salaryManager = $tbl->changeSalaryStatus($p['IraiIdxs'],$p['status']);
+
+		return new JsonModel([
+				'status' => $failCount === 0 ? 'OK' : 'PARTIAL_FAIL',
+				'successCount' => $successCount,
+				'failCount' => $failCount,
+				'successEmails' => $successEmails,
+				'failEmails' => $failEmails,
+				'errors' => $errors,
+		]);
+
+		}
+
+		public function cancelStatusAction(){
+			set_time_limit(0);	
+			$p = $this->params()->fromPost();
+			$tbl = $this->getServiceLocator()->get('MasterTable');
+			$managerInfo = $_SESSION['userInfo'];
+			$mail = new MailRequest();
+			$param['config'] = $this->getConfig();
+			$param['managerEmail'] = $param['config']['smtp']['connection_config']['username'];
+			$param['password'] = $param['config']['db']['password'];
+			$param['smtp_password'] = $param['config']['smtp']['connection_config']['password'];
+			$param['title'] = "【{{title}}】に対する承認要請が却下されました。";
+			$param["title"] = str_replace("{{title}}", $p['title'], $param["title"]);
+			
+
+			$six = ['idx' => 6]; // 배열 형식으로 설정
+			$salaryManager = $tbl->getiraimanagerInfo($six);
+
+			$managers = [
+				$salaryManager[0]['company_mail'], // first manager's email
+				$salaryManager[1]['company_mail']  // second manager's email
+			];
+
+			$param['email'] = $email;
+			$param['content'] = "\n\n"
+												. "http://localhost/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
+												// . "株式会社ジエンジサービス\n"
+												// . "代表取締役　宋　齊鎬\n";
+			// $param["content"] = str_replace("{{employee_name}}", $employeeName, $param["content"]);
+			$param["content"] = str_replace("{{id}}", $p["id"], $param["content"]);
+			$param["content"] = str_replace("{{year}}", $p["dates"], $param["content"]);
+			$param["content"] = str_replace("{{month}}", $p["month"], $param["content"]);
+
+
+			$successCount = 0;
+			$failCount = 0;
+			$errors = [];
+			$successIdx = []; // employee_idx를 저장할 배열
+
+			foreach ($managers as $email) {
+				$param['email'] = $email;  // 현재 이메일 주소 설정
+				try {
+						$mail->mailiraisender($param);
+						$successCount++;
+						$successEmails[] = $email;  // 성공한 이메일 추가
+				} catch (\Exception $e) {
+						$failCount++;
+						$failEmails[] = $email;  // 실패한 이메일 추가
+						$errors[] = [
+								'email' => $email,
+								'error' => $e->getMessage(),
+						];
+				}
+		}
+
+		$salaryManager = $tbl->changeSalaryStatus($p['IraiIdxs'],$p['status']);
+
+		return new JsonModel([
+				'status' => $failCount === 0 ? 'OK' : 'PARTIAL_FAIL',
+				'successCount' => $successCount,
+				'failCount' => $failCount,
+				'successEmails' => $successEmails,
+				'failEmails' => $failEmails,
+				'errors' => $errors,
+		]);
+
+		}
+
 
 		public function pdfmailsendAction()
-	{
+		{
 			set_time_limit(0);
 			$p = $this->params()->fromPost();
 			if (empty($p['dates'])) {
