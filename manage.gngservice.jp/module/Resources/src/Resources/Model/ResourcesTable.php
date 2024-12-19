@@ -217,13 +217,13 @@ class ResourcesTable {
 
 
     public function getTransportInfo($q){
+        $previous = $q['month']-1;
+
         $qry=$this->sql->select("commute_expense")->where(array(
             "employee_idx"=>(int)$q['employee_idx'],
-            new Expression("left(use_date,6)='".$q['dates'].$q['month']."'")
+            new Expression("left(use_date,6)='".$q['dates'].$previous."'")
         ));
-
         $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
-
         $rr = [];
         foreach($res as $r){
             $rr[] = $r;
@@ -323,8 +323,11 @@ class ResourcesTable {
             "employee_idx"=>$q['employee_idx'],
             "consent_status"=>"complete",
         );
+
         $qry=$this->sql->select("commute_work_record_monthly")->where($querydata);
+
         $row=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
         $chk['workinfo']=$row;
 
         return $chk;
@@ -2594,8 +2597,8 @@ public function resetSalaryInfo($p) {
         return $chk;
     }
     public function getConsentinfo($q) {
-        $targetDate = $q['dates'] . '-' . str_pad($q['month'], 2, '0', STR_PAD_LEFT) . '-01';
-
+        $previous = $q['month']-1;
+        $targetDate = $q['dates'] . '-' . str_pad($previous, 2, '0', STR_PAD_LEFT) . '-01';
         $qry = $this->sql->select("consent_info")
             ->where(array(
                 "consent_id" => $q['employee_idx'],

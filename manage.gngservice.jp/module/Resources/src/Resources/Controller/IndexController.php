@@ -131,7 +131,6 @@ class IndexController extends AbstractActionController
 
         $formatted_employee_list = [];
         foreach ($employee_list as $employeeRow) {
-        
             // 합산된 급여 데이터가 존재할 경우, 이를 리스트에 추가
             $formatted_employee_list[] = [
                 'id' => $employeeRow->total_idx,
@@ -568,7 +567,9 @@ class IndexController extends AbstractActionController
 			];
 
 			$param['email'] = $email;
-			$param['content'] = "担当者様\n\n"
+			$param['content'] = "お疲れ様です。\n"
+												. "{{month}}月分給与を〇名分作成されました。\n"
+												. "確認・承認をお願いいたします。\n\n"
 												. "http://localhost/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
 												// . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
 												// . "株式会社ジエンジサービス\n"
@@ -614,7 +615,7 @@ class IndexController extends AbstractActionController
 		}
 
 		public function cancelStatusAction(){
-			set_time_limit(0);	
+			set_time_limit(0);
 			$p = $this->params()->fromPost();
 			$tbl = $this->getServiceLocator()->get('MasterTable');
 			$managerInfo = $_SESSION['userInfo'];
@@ -626,7 +627,6 @@ class IndexController extends AbstractActionController
 			$param['title'] = "【{{title}}】に対する承認要請が却下されました。";
 			$param["title"] = str_replace("{{title}}", $p['title'], $param["title"]);
 			
-
 			$six = ['idx' => 6]; // 배열 형식으로 설정
 			$salaryManager = $tbl->getiraimanagerInfo($six);
 
@@ -636,8 +636,11 @@ class IndexController extends AbstractActionController
 			];
 
 			$param['email'] = $email;
-			$param['content'] = "\n\n"
+			$param['content'] = "お疲れ様です。\n"
+												. "{{month}}月分給与に対する承認要請が却下されました。\n"
+												. "ご確認ください。\n\n"
 												. "http://localhost/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
+												// . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
 												// . "株式会社ジエンジサービス\n"
 												// . "代表取締役　宋　齊鎬\n";
 			// $param["content"] = str_replace("{{employee_name}}", $employeeName, $param["content"]);
@@ -650,7 +653,75 @@ class IndexController extends AbstractActionController
 			$failCount = 0;
 			$errors = [];
 			$successIdx = []; // employee_idx를 저장할 배열
+			foreach ($managers as $email) {
+				$param['email'] = $email;  // 현재 이메일 주소 설정
+				try {
+						$mail->mailiraisender($param);
+						$successCount++;
+						$successEmails[] = $email;  // 성공한 이메일 추가
+				} catch (\Exception $e) {
+						$failCount++;
+						$failEmails[] = $email;  // 실패한 이메일 추가
+						$errors[] = [
+								'email' => $email,
+								'error' => $e->getMessage(),
+						];
+				}
+		}
+		if($successEmails != 0){
+			$salaryManager = $tbl->changeSalaryStatus($p['IraiIdxs'],$p['status']);
+		}
+		return new JsonModel([
+				'status' => $failCount === 0 ? 'OK' : 'PARTIAL_FAIL',
+				'successCount' => $successCount,
+				'failCount' => $failCount,
+				'successEmails' => $successEmails,
+				'failEmails' => $failEmails,
+				'errors' => $errors,
+		]);
+	}
 
+
+		public function cancelRequestAction(){
+			set_time_limit(0);
+			$p = $this->params()->fromPost();
+			$tbl = $this->getServiceLocator()->get('MasterTable');
+			$managerInfo = $_SESSION['userInfo'];
+			$mail = new MailRequest();
+			$param['config'] = $this->getConfig();
+			$param['managerEmail'] = $param['config']['smtp']['connection_config']['username'];
+			$param['password'] = $param['config']['db']['password'];
+			$param['smtp_password'] = $param['config']['smtp']['connection_config']['password'];
+			$param['title'] = "【{{title}}】に対する取消要請があります。";
+			$param["title"] = str_replace("{{title}}", $p['title'], $param["title"]);
+			$param["title"] = str_replace("{{count}}", $p['count'], $param["title"]);
+			
+			$five = ['idx' => 5]; // 배열 형식으로 설정
+			$salaryManager = $tbl->getiraimanagerInfo($five);
+
+			$managers = [
+				$salaryManager[0]['company_mail'], // first manager's email
+				$salaryManager[1]['company_mail']  // second manager's email
+			];
+
+			$param['email'] = $email;
+			$param['content'] = "お疲れ様です。\n"
+												. "承認済み{{month}}月分給与の取消要請がありました。\n"
+												. "ご確認ください。\n\n"
+												. "http://localhost/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
+												// . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
+												// . "株式会社ジエンジサービス\n"
+												// . "代表取締役　宋　齊鎬\n";
+			// $param["content"] = str_replace("{{employee_name}}", $employeeName, $param["content"]);
+			$param["content"] = str_replace("{{id}}", $p["id"], $param["content"]);
+			$param["content"] = str_replace("{{year}}", $p["dates"], $param["content"]);
+			$param["content"] = str_replace("{{month}}", $p["month"], $param["content"]);
+
+
+			$successCount = 0;
+			$failCount = 0;
+			$errors = [];
+			$successIdx = []; // employee_idx를 저장할 배열
 			foreach ($managers as $email) {
 				$param['email'] = $email;  // 현재 이메일 주소 설정
 				try {
@@ -667,8 +738,6 @@ class IndexController extends AbstractActionController
 				}
 		}
 
-		$salaryManager = $tbl->changeSalaryStatus($p['IraiIdxs'],$p['status']);
-
 		return new JsonModel([
 				'status' => $failCount === 0 ? 'OK' : 'PARTIAL_FAIL',
 				'successCount' => $successCount,
@@ -677,8 +746,8 @@ class IndexController extends AbstractActionController
 				'failEmails' => $failEmails,
 				'errors' => $errors,
 		]);
+	}
 
-		}
 
 
 		public function pdfmailsendAction()
@@ -951,7 +1020,7 @@ class IndexController extends AbstractActionController
                 }
 
                 // 성공 메시지와 리다이렉트
-                echo "<script type='text/javascript'>alert('処理しました。');location.href='" . $redirectUrl . "';</script>";
+                echo "<script type='text/javascript'>alert('保存しました。');location.href='" . $redirectUrl . "';</script>";
             } else {
                 // 에러 메시지
                 echo "<script type='text/javascript'>alert('エラーが発生しました。\\n記述支援部に問い合わせください。');history.go(-1);</script>";

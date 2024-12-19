@@ -20,7 +20,7 @@ switch ($this->data['salary_status']) {
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
     <li class="breadcrumb-item active"><a href='/resources/salarydata'>給与データ管理</a></li>
     <li class="breadcrumb-item active"><?php if($this->data['employee_idx']!=''):?>
-        <a href='/resources/salarydataedit?employee_idx=<?php echo $this->data['employee_idx']?>'>「<?php echo $this->data['employee_name_kanji_1']." ".$this->data['employee_name_kanji_2']?>」修正</a>
+        <a href='/resources/salarydataedit?employee_idx=<?php echo $this->data['employee_idx']?>'>「<?php echo $this->data['employee_name_kanji_1']." ".$this->data['employee_name_kanji_2']?>」保存</a>
     <?php else:?>
         <a href='/resources/salarydataedit'>登録</a>
     <?php endif?>
@@ -511,7 +511,7 @@ function tocalctime($time){
                                     }
                                 ?>'/>
                                 <br/>
-                                内訳<input type='text' class='form-control cardboxsize3' style='text-align:left;' name='salary_other_benefit_comment_1' value='<?php
+                                内訳<input type='text' class='form-control cardboxsize3' style='text-align:left;' id="salary_other_benefit_comment_1" name='salary_other_benefit_comment_1' value='<?php
                                     if($this->data['salary_other_benefit_comment_1']!=''){
                                         echo $this->data['salary_other_benefit_comment_1'];
                                     }else{
@@ -539,7 +539,7 @@ function tocalctime($time){
                                         echo "0";
                                     }
                                 ?>'/><br/>
-                                内訳<input type='text' class='form-control cardboxsize3' name='salary_other_benefit_comment_2' value='<?php
+                                内訳<input type='text' class='form-control cardboxsize3' name='salary_other_benefit_comment_2' id="salary_other_benefit_comment_2" value='<?php
                                     if($this->data['salary_other_benefit_comment_2']!=''){
                                         echo $this->data['salary_other_benefit_comment_2'];
                                     }else{
@@ -558,7 +558,7 @@ function tocalctime($time){
                                         echo "0";
                                     }
                                 ?>'/><br/>
-                                内訳<input type='text' class='form-control cardboxsize3' name='salary_other_benefit_comment_3' value='<?php
+                                内訳<input type='text' class='form-control cardboxsize3' name='salary_other_benefit_comment_3' id="salary_other_benefit_comment_3" value='<?php
                                     if($this->data['salary_other_benefit_comment_3']!=''){
                                         echo $this->data['salary_other_benefit_comment_3'];
                                     }else{
@@ -746,7 +746,7 @@ function tocalctime($time){
                                         echo "0";
                                     }
                                 ?>'/><br/>
-                                内訳<input type='text' style='text-align:left;' class='form-control cardboxsize3' name='salary_deduction_comment_1' value='<?php
+                                内訳<input type='text' style='text-align:left;' class='form-control cardboxsize3' name='salary_deduction_comment_1' id="salary_deduction_comment_1" value='<?php
                                     if($this->data['salary_deduction_comment_1']!=''){
                                         echo $this->data['salary_deduction_comment_1'];
                                     }else{
@@ -765,7 +765,7 @@ function tocalctime($time){
                                         echo "0";
                                     }
                                 ?>'/><br/>
-                                内訳<input type='text' style='text-align:left;' class='form-control cardboxsize3' name='salary_deduction_comment_2' value='<?php
+                                内訳<input type='text' style='text-align:left;' class='form-control cardboxsize3' name='salary_deduction_comment_2' id="salary_deduction_comment_2" value='<?php
                                     if($this->data['salary_deduction_comment_2']!=''){
                                         echo $this->data['salary_deduction_comment_2'];
                                     }else{
@@ -784,7 +784,7 @@ function tocalctime($time){
                                         echo "0";
                                     }
                                 ?>'/><br/>
-                                内訳<input type='text' style='text-align:left;' class='form-control cardboxsize3' name='salary_deduction_comment_3' value='<?php
+                                内訳<input type='text' style='text-align:left;' class='form-control cardboxsize3' name='salary_deduction_comment_3' id="salary_deduction_comment_3" value='<?php
                                     if($this->data['salary_deduction_comment_3']!=''){
                                         echo $this->data['salary_deduction_comment_3'];
                                     }else{
@@ -846,7 +846,7 @@ function tocalctime($time){
         <button type="button" class="btn btn-secondary" onclick="goBack();">戻る</button>
         <?php if($this->setdata['employee_idx'] != ''): ?>
             <button class="btn btn-warning" id="entryBtn" onclick="return confirmAction()">
-                <?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>作成完了<?php endif; ?>
+                <?php if ($this->data["employee_idx"] != ""): ?>保存<?php else: ?>作成完了<?php endif; ?>
             </button>
         <?php endif; ?>
     </div>
@@ -1558,22 +1558,67 @@ $(function () {
     //     return validateForm();
     // };
 
-    function confirmAction() {
-        var apply_startdate = document.getElementById('apply_startdate').value;
+    function validateField(amount, comment, alertMessage) {
+    if ((amount !== "" && amount !== "0" && comment === "") || 
+        (amount === "" && comment !== "") || 
+        (amount === "0" && comment !== "")) {
+        alert(alertMessage);
+        return false;
+    }
+    return true;
+}
 
-        if (apply_startdate === "") {
-            alert("標準報酬月額を確認してください。");
-            return false; 
-        }
-        var actionMessage = "<?php echo ($this->data['employee_idx'] != "") ? '修正' : '登録'; ?>";
+function validateSalaryFields() {
+    // その他
+    if (!validateField(
+            document.getElementById('salary_other_benefit_amount_1').value.trim(),
+            document.getElementById('salary_other_benefit_comment_1').value.trim(),
+            "その他１確認してください。")) return false;
+
+    if (!validateField(
+            document.getElementById('salary_other_benefit_amount_2').value.trim(),
+            document.getElementById('salary_other_benefit_comment_2').value.trim(),
+            "その他２確認してください。")) return false;
+
+    if (!validateField(
+            document.getElementById('salary_other_benefit_amount_3').value.trim(),
+            document.getElementById('salary_other_benefit_comment_3').value.trim(),
+            "その他３確認してください。")) return false;
+
+    // 控除
+    if (!validateField(
+            document.getElementById('salary_deduction_amount_1').value.trim(),
+            document.getElementById('salary_deduction_comment_1').value.trim(),
+            "控除１確認してください。")) return false;
+
+    if (!validateField(
+            document.getElementById('salary_deduction_amount_2').value.trim(),
+            document.getElementById('salary_deduction_comment_2').value.trim(),
+            "控除２確認してください。")) return false;
+
+    if (!validateField(
+            document.getElementById('salary_deduction_amount_3').value.trim(),
+            document.getElementById('salary_deduction_comment_3').value.trim(),
+            "控除３確認してください。")) return false;
+
+    return true;
+}
+
+
+
+    function confirmAction() {
+
+        if (!validateSalaryFields()) {
+        return false; // 검증 실패 시 종료
+    }
+
+        var actionMessage = "<?php echo ($this->data['employee_idx'] != "") ? '保存' : '登録'; ?>";
         var confirmMessage = actionMessage + "しますか？";
         if (confirm(confirmMessage)) {
-            // 확인이 성공하면 form 제출
             document.getElementById('editform').submit();
             return true;
         } else {
             event.preventDefault(); // Prevent the default event
-
             return false;
         }
     }
@@ -1816,6 +1861,12 @@ function goPrevious() {
         alert("標準報酬月額を確認してください。");
         return false; 
     }
+
+    if (!validateSalaryFields()) {
+        return false; // 검증 실패 시 종료
+    }
+
+
     var confirmMessage = "現在の社員を保存しますか？";
     if (confirm(confirmMessage)) {
         // 확인이 성공하면 form 제출
@@ -1838,6 +1889,10 @@ function goNext() {
     if (apply_startdate === "") {
         alert("標準報酬月額を確認してください。");
         return false; 
+    }
+
+    if (!validateSalaryFields()) {
+        return false; // 검증 실패 시 종료
     }
     // var confirmMessage = "<?php echo $employeePN['next']['employee_name_kanji_1']; ?>" + "<?php echo $employeePN['next']['employee_name_kanji_2']; ?>" + "を登録しますか？";
     var confirmMessage = "現在の社員を保存しますか？";

@@ -171,10 +171,12 @@ class MailRequest extends AbstractActionController
         $mail->setEncoding('ASCII');
         $mail->setBody($body);
         $mail->setFrom($params['fromemail'], $params['fromname']);
-    
+
         // 이메일 주소 배열을 받기
         if (is_array($params['email'])) {
+
             foreach ($params['email'] as $email) {
+
                 $mail->addTo($email); // 여러 이메일을 추가
             }
         } else {
@@ -198,7 +200,6 @@ class MailRequest extends AbstractActionController
             $result["status"] = "fail";
             return $result;
         }
-    
         $ret['transport'] = $transport;
         return $ret;
     }
