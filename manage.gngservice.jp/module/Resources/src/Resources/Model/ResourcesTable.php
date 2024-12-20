@@ -329,7 +329,7 @@ class ResourcesTable {
         $row=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
         $chk['workinfo']=$row;
-
+        
         return $chk;
     }
 
@@ -2283,7 +2283,7 @@ class ResourcesTable {
     // 作成日：2024/10/15
     public function getTotalEmployeeList(){
         $qry=$this->sql->select("employee_salarypayment_list");
-        $qry->order("total_idx DESC");
+        $qry->order(["year DESC", "month DESC"]);
 
         $statement = $this->sql->prepareStatementForSqlObject($qry);
         $result = $statement->execute();
@@ -2572,7 +2572,8 @@ public function resetSalaryInfo($p) {
         "master_remuneration_detail.employee_idx" => $employee_idx,
         new \Zend\Db\Sql\Predicate\Expression(
             "'$paydateStart' <= apply_enddate AND '$paydateEnd' >= apply_startdate"
-        ),"end_date"=>""
+        )
+        // ,"end_date"=>""
     ]);
 
     $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
@@ -2775,43 +2776,69 @@ public function getReceiptInfo($q)
 
 
     public function changeStatus($p)
-{
-    // 첫 번째 업데이트: employee_salarydata_detail
-    $qry = $this->sql->update("employee_salarydata_detail")
-        ->set([
-            "salary_status" => 2,
-        ])
-        ->where([
-            "employee_idx" => $p['id'],
-        ]);
+    {
+        $qry = $this->sql->update("employee_salarydata_detail")
+            ->set([
+                "salary_status" => 2,
+            ])
+            ->where([
+                "employee_idx" => $p['id'],
+            ]);
 
-    $statement = $this->sql->prepareStatementForSqlObject($qry);
-
-    try {
-        $result = $statement->execute();
-
-        if ($result->getAffectedRows() > 0) {
-            // 두 번째 업데이트: employee_salarypayment_list
-            $updatePaymentList = $this->sql->update("employee_salarypayment_list")
-                ->set(["total_status" => 2])
-                ->where(["total_idx" => $p['routeId']]);
-
-            $statementUpdatePaymentList = $this->sql->prepareStatementForSqlObject($updatePaymentList);
-            $statementUpdatePaymentList->execute();
-
-            return "success";
-        } else {
-            // 첫 번째 업데이트 실패
-            return "x";
+        $statement = $this->sql->prepareStatementForSqlObject($qry);
+        try {
+            $result = $statement->execute();
+        
+            if ($result->getAffectedRows() > 0) {
+                // 첫 번째 업데이트 성공 후 추가 검증
+                $checkQuery = $this->sql->select()
+                    ->from("employee_salarydata_detail")
+                    ->columns(["salary_status"])
+                    ->where([
+                        "year" => $p['year'],
+                        "month" => $p['month'],
+                        "end_date" => ""
+                    ]);
+        
+                $checkStatement = $this->sql->prepareStatementForSqlObject($checkQuery);
+                $checkResult = $checkStatement->execute();
+        
+                // 모든 데이터가 salary_status = 2인지 확인
+                $allStatusAreTwo = true;
+                foreach ($checkResult as $row) {
+                    if ($row['salary_status'] != 2) {
+                        $allStatusAreTwo = false;
+                        break;
+                    }
+                }
+        
+                if ($allStatusAreTwo) {
+                    // 두 번째 업데이트: employee_salarypayment_list
+                    $updatePaymentList = $this->sql->update("employee_salarypayment_list")
+                        ->set(["total_status" => 3])
+                        ->where(["total_idx" => $p['routeId']]);
+        
+                    $statementUpdatePaymentList = $this->sql->prepareStatementForSqlObject($updatePaymentList);
+                    $statementUpdatePaymentList->execute();
+        
+                    return "success";
+                } else {
+                    // 일부 데이터가 salary_status = 2가 아닌 경우
+                    return "partial";
+                }
+            } else {
+                // 첫 번째 업데이트 실패
+                return "x";
+            }
+        } catch (\Exception $e) {
+            // 예외 처리
+            return [
+                'success' => false,
+                'message' => 'Error: ' . $e->getMessage()
+            ];
         }
-    } catch (\Exception $e) {
-        // 예외 처리
-        return [
-            'success' => false,
-            'message' => 'Error: ' . $e->getMessage()
-        ];
+        
     }
-}
 
     
     public function getSalaryDataForPdfInfo($qa) {

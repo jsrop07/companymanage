@@ -190,6 +190,7 @@ class IndexController extends AbstractActionController
 
 		$vm->employee_list = $formatted_employee_list;
 		$vm->month_total = $monthlyTotals;
+
 		$paginatorAdapter = new ArrayAdapter($formatted_employee_list);
 		$vm->employee_list = new Paginator($paginatorAdapter);
 		$vm->employee_list->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
@@ -337,6 +338,27 @@ class IndexController extends AbstractActionController
             $salaryDataList[] = $restbl->getEmployeeSalary($employee_idx);
         }
         $vm->getEmployeeSalary = $salaryDataList;
+
+
+				$paginatorAdapter = new ArrayAdapter($salaryData);
+				$vm->salaryData = new Paginator($paginatorAdapter);
+				$vm->salaryData->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+				$vm->salaryData->setItemCountPerPage(3);
+				$currentPage = $vm->salaryData->getCurrentPageNumber(); 
+				$itemsPerPage = $vm->salaryData->getItemCountPerPage();
+
+				$startCurrentNum = $vm->salaryData->getTotalItemCount() - (($currentPage - 1) * $itemsPerPage);
+				$totalEmployeeNum = $vm->salaryData->getTotalItemCount();
+				
+				$vm->currentPage = $currentPage;
+				$vm->itemsPerPage = $itemsPerPage;
+				$vm->startCurrentNum = $startCurrentNum;
+				$vm->totalEmployeeNum = $totalEmployeeNum;
+
+
+
+
+
         $vm->settemplate('resources/salarydata/list.phtml');
         
         return $vm;
@@ -546,7 +568,6 @@ class IndexController extends AbstractActionController
 			set_time_limit(0);
 			$p = $this->params()->fromPost();
 			$tbl = $this->getServiceLocator()->get('MasterTable');
-
 			$managerInfo = $_SESSION['userInfo'];
 			$mail = new MailRequest();
 			$param['config'] = $this->getConfig();
@@ -601,7 +622,7 @@ class IndexController extends AbstractActionController
 				}
 		}
 
-		$salaryManager = $tbl->changeSalaryStatus($p['IraiIdxs'],$p['status']);
+		$salaryManager = $tbl->changeSalaryStatus($p['IraiIdxs'],$p['status'],$p['id']);
 
 		return new JsonModel([
 				'status' => $failCount === 0 ? 'OK' : 'PARTIAL_FAIL',
@@ -669,7 +690,7 @@ class IndexController extends AbstractActionController
 				}
 		}
 		if($successEmails != 0){
-			$salaryManager = $tbl->changeSalaryStatus($p['IraiIdxs'],$p['status']);
+			$salaryManager = $tbl->changeSalaryStatus($p['IraiIdxs'],$p['status'],$p['id']);
 		}
 		return new JsonModel([
 				'status' => $failCount === 0 ? 'OK' : 'PARTIAL_FAIL',

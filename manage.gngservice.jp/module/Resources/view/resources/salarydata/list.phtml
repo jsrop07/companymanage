@@ -478,12 +478,11 @@ function saveSalaryList() {
 // }
 function setupPaginations() {
     const tableRows = Array.from(document.querySelectorAll("#selectedEmployeesTable tr"));
-    const rowsPerPage = 10; // 페이지당 표시할 항목 수
+    const rowsPerPage =10; // 페이지당 표시할 항목 수
     const totalRows = tableRows.length;
     const pageCount = Math.ceil(totalRows / rowsPerPage);
     const paginationContainer = document.getElementById("paginationControls");
     paginationContainer.innerHTML = ""; // 초기화
-
     // Bootstrap 페이지네이션 구조 생성
     const ul = document.createElement("ul");
     ul.className = "pagination justify-content-center";
@@ -556,7 +555,7 @@ function displayPages(page) {
     // 현재 페이지 활성화
     const pageItems = document.querySelectorAll(".pagination .page-item");
     pageItems.forEach((item) => item.classList.remove("active"));
-    // pageItems[page].classList.add("active");
+    pageItems[page].classList.add("active");
 }
 
 // 페이지네이션 초기 설정
@@ -1019,92 +1018,6 @@ function toggleApprovalButton() {
 });
 
 
-document.addEventListener("DOMContentLoaded", function () {
-    const rowsPerPage = 10;
-    const tableRows = Array.from(document.querySelectorAll("#selectedEmployeesTable tr"));
-    const totalRows = tableRows.length;
-    const pageCount = Math.ceil(totalRows / rowsPerPage);
-    let currentPage = 1;
-
-    function displayPage(page) {
-        const start = (page - 1) * rowsPerPage;
-        const end = start + rowsPerPage;
-
-        tableRows.forEach((row, index) => {
-            row.style.display = (index >= start && index < end) ? "table-row" : "none";
-        });
-    }
-
-    function setupPagination() {
-        const paginationContainer = document.getElementById("paginationControls");
-        paginationContainer.innerHTML = ""; // 초기화
-
-        // Bootstrap 페이지네이션 사용
-        const ul = document.createElement("ul");
-        ul.classList.add("pagination");
-
-        // 이전 버튼
-        const prevItem = document.createElement("li");
-        prevItem.className = `page-item ${currentPage === 1 ? "disabled" : ""}`;
-        const prevLink = document.createElement("a");
-        prevLink.className = "page-link";
-        prevLink.href = "#";
-        prevLink.innerHTML = "&laquo;";
-        prevLink.onclick = function (event) {
-            event.preventDefault();
-            if (currentPage > 1) {
-                currentPage--;
-                displayPage(currentPage);
-                setupPagination();
-            }
-        };
-        prevItem.appendChild(prevLink);
-        ul.appendChild(prevItem);
-
-        // 페이지 번호
-        for (let i = 1; i <= pageCount; i++) {
-            const pageItem = document.createElement("li");
-            pageItem.className = `page-item ${i === currentPage ? "active" : ""}`;
-            const pageLink = document.createElement("a");
-            pageLink.className = "page-link";
-            pageLink.href = "#";
-            pageLink.innerText = i;
-            pageLink.onclick = function (event) {
-                event.preventDefault();
-                currentPage = i;
-                displayPage(currentPage);
-                setupPagination();
-            };
-            pageItem.appendChild(pageLink);
-            ul.appendChild(pageItem);
-        }
-
-        // 다음 버튼
-        const nextItem = document.createElement("li");
-        nextItem.className = `page-item ${currentPage === pageCount ? "disabled" : ""}`;
-        const nextLink = document.createElement("a");
-        nextLink.className = "page-link";
-        nextLink.href = "#";
-        nextLink.innerHTML = "&raquo;";
-        nextLink.onclick = function (event) {
-            event.preventDefault();
-            if (currentPage < pageCount) {
-                currentPage++;
-                displayPage(currentPage);
-                setupPagination();
-            }
-        };
-        nextItem.appendChild(nextLink);
-        ul.appendChild(nextItem);
-
-        paginationContainer.appendChild(ul);
-    }
-
-    // 초기 설정
-    displayPage(currentPage);
-    setupPagination();
-});
-
 
 $.datepicker.setDefaults({
   dateFormat: 'yy-mm-dd',
@@ -1134,9 +1047,10 @@ function approveFunction(checkedIdx) {
     checkedIdx.forEach(idx => {
         const xhr = new XMLHttpRequest();
         const postData = new FormData();
-        
         postData.append('id', idx);  
         postData.append('routeId', routeId);  
+        postData.append('year', year);  
+        postData.append('month', month);  
 
         xhr.open("POST", "changeStatus", true);
 
@@ -1157,7 +1071,7 @@ function approveFunction(checkedIdx) {
             }
             completedRequests++;
             if (completedRequests === totalRequests) {
-                alert("承認が完了しました。");
+                alert("承認しました。");
                 location.reload()
             }
         };

@@ -114,9 +114,9 @@
             <th class='text-center' colspan='2' style=''>適用年月</th>
             <th class='text-center' colspan='2' style=''>標準報酬月額</th>
             <th class='text-center' rowspan='2' style=''>種別</th>
-            <th class='text-center' rowspan='2' style=''>改定状況</th>
+            <!-- <th class='text-center' rowspan='2' style=''>改定状況</th> -->
             <th class='text-center' rowspan='2' style=''>更新日</th>
-            <th class='text-left' rowspan='2' style=''>備考</th>
+            <th class='text-center' rowspan='2' style=''>備考</th>
         </tr>
         <tr>
             <th class='text-center' style=''>開始</th>
@@ -157,14 +157,14 @@
                             case "23": echo "特例第三種"; break;
                         }
                     ?></td>
-                    <td class='text-center'><?php
+                    <!-- <td class='text-center'><?php
                         switch($l['revision_status']){
                             case "1": echo "改定要"; break;
                             case "2": echo "申請中"; break;
                             case "3": echo "申請不要"; break;
                             case "0": echo "改定完了"; break;
                         }
-                    ?></td>
+                    ?></td> -->
                     <td class='text-center'><?php echo date("Y.m.d",strtotime($l['udate']))?></td>
                     <td class='text-left'><?php echo $l['comment']?></td>
 

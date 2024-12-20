@@ -353,8 +353,6 @@ class IndexController extends AbstractActionController
 
         }
 
-
-
         $vm->data=$tbl->getRemunerationList($q);
         $param['allload']='yes';
         $param['work_status']='0';
@@ -362,14 +360,14 @@ class IndexController extends AbstractActionController
         $vm->settemplate('master/remuneration/list.phtml');
         return $vm;
     }
+
     public function remunerationeditAction(){
         $vm=new ViewModel();
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();
         $tbl=$this->getServiceLocator()->get('MasterTable');
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
-
-        $vm->yeardata=$tbl->getRemunerationList($q);
+        $vm->dataRecord=$tbl->getRemunerationRecord($q);
         if($p['employee_idx']!=''){
             $res=$tbl->setRemunerationInfo($p);
             header('Content-Type: text/html; charset=utf-8');
@@ -382,6 +380,10 @@ class IndexController extends AbstractActionController
         }
         $vm->dates = $this->params()->fromQuery("dates");
         $vm->data=$tbl->getRemunerationInfo($q);
+        $vm->employee_info=$restbl->getEmployeeInfo($q['employee_idx']);
+        
+
+
         $param['allload']='yes';
         $param['work_status']='0';
         $vm->employeelist = $restbl->getEmployeeList($param);

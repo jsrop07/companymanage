@@ -71,7 +71,7 @@
             <th class='text-center' style=''>備考</th>
             <!-- <th class='text-center' style=''><input type='checkbox' onclick='checkall(this);'></th> -->
         </tr>
-        <?php $aii = 1;  
+        <?php $aii = 1;
           if (sizeof($this->employee_list) > 0):
             $abci = 0;
             foreach ($this->employee_list as $l):
@@ -137,6 +137,9 @@
                           break;
                         case '3':
                           echo '承認済';
+                          break;
+                        case '4':
+                          echo '承認却下';
                           break;
                       } ?>
                     </td>
