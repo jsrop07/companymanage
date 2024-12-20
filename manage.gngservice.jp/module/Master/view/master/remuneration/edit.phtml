@@ -73,7 +73,7 @@
             <?php endif?>
             <dt><span style='font-size:0.9em;'>被保険者整理番号</span></dt>
             <dd>
-                <input type='text' class='form-control' size='4' maxlength='4' style='width:auto;'  value='<?php echo substr($employee_info['data3']['health_insurance_no'], 8, 5) ?>' readonly/>
+                <input type='text' class='form-control' size='4' maxlength='4' style='width:auto;' name="insured_number"  id="insured_number" value='<?php echo substr($employee_info['data3']['health_insurance_no'], 8, 5) ?>' />
             </dd>
             <dt>種別</dt>
             <dd>
@@ -242,6 +242,11 @@
 <script type="text/javascript">
 
   function chk_forms(f) {
+    const insuredNumber = document.getElementById("insured_number").value.trim();
+    if (!insuredNumber) {
+        alert("被保険者整理番号を確認してください。");
+        return false;
+    }
     if(confirm("<?php if($this->data['wdate']!=''){ echo "修正"; }else{ echo "登録"; }?>しますか？")){
         f.submit();
     }

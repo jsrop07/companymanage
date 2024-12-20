@@ -107,7 +107,7 @@
     <table class=' table table-bordered' style='margin-bottom:0;'>
         <tr>
             <th class='text-center' rowspan='2' style='width:30px;'>No</th>
-            <th class='text-center' rowspan='2' style=''><input type='checkbox' onclick='checkall(this);'/></th>
+            <!-- <th class='text-center' rowspan='2' style=''><input type='checkbox' onclick='checkall(this);'/></th> -->
             <th class='text-center' rowspan='2' style=''>社員番号</th>
             <th class='text-center' rowspan='2' style=''>名前</th>
             <th class='text-center' rowspan='2' style=''>被保険者<br/>整理番号</th>
@@ -135,11 +135,11 @@
                 ?>>
 
                     <td class='text-center' style='width:50px;'><?php echo $abci?></td>
-                    <td class='text-center' style='width:50px;'>
+                    <!-- <td class='text-center' style='width:50px;'>
                         <?php if($l['revision_status']=='1'):?>
                             <input type='checkbox' name='checkedval[]' value='<?php echo $l['employee_idx']?>'/>
                         <?php endif?>
-                    </td>
+                    </td> -->
                     <td class='text-center'><?php echo $l['employee_no']?></td>
                     <td class='text-left'><a href='/salarymaster/remunerationedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['year']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
                     <td class='text-center'><?php echo $l['insured_number']?></td>

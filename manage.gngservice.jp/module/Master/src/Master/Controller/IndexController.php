@@ -381,12 +381,12 @@ class IndexController extends AbstractActionController
         $vm->dates = $this->params()->fromQuery("dates");
         $vm->data=$tbl->getRemunerationInfo($q);
         $vm->employee_info=$restbl->getEmployeeInfo($q['employee_idx']);
-        
 
 
         $param['allload']='yes';
         $param['work_status']='0';
         $vm->employeelist = $restbl->getEmployeeList($param);
+
         $vm->settemplate('master/remuneration/edit.phtml');
         return $vm;
     }

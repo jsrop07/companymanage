@@ -1908,4 +1908,24 @@ document.addEventListener('keydown', function(event) {
     event.preventDefault();
   };
 }, true);
+
+
+function functiona(ids){
+		//on focus 왔을때
+		let numberAns = ids.value.replace(/[,]/g, "");
+		ids.value = numberAns;
+	}
+
+function functionb(ids){
+    //on blur 왔을때
+    let inputAnsValue = ids.value;
+    let numberAns = inputAnsValue.replace(/[^0-9]/g, "");
+    kanmaAns = numberAns.replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1,');
+    if(kanmaAns.match(/[^0-9]/g)){
+        ids.value= kanmaAns;
+        return true;
+    }
+}
+
+
 </script>
