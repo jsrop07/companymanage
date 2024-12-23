@@ -160,7 +160,8 @@ class MasterTable {
         ->where(array(
             "master_remuneration_detail.employee_idx"=>$q['employee_idx'],
             "year"=>$q['dates']
-        ));
+        ))
+        ->order("apply_startdate DESC");
 
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $ret['memberinfo'] = iterator_to_array($res); // ResultInterface를 배열로 변환
