@@ -232,18 +232,26 @@ class ResourcesTable {
         return $rr;
     }
 
-    public function getBenefitInfo($q){
-        $qry=$this->sql->select("receipt_data")->where(array(
-            "employee_idx"=>$q['employee_idx'],
-            new Expression("left(wdate,7)='".$q['dates']."-".$q['month']."'")
+    public function getBenefitInfo($q) {
+        $previous = $q['month']-1;
+
+        // $q['month'] 값이 한 자리수일 경우 앞에 0 추가
+        $q['month'] = str_pad($previous, 2, "0", STR_PAD_LEFT);
+    
+        $qry = $this->sql->select("receipt_data")->where(array(
+            "employee_idx" => $q['employee_idx'],
+            new Expression("left(wdate,7)='" . $q['dates'] . "-" . $q['month'] . "'")
         ));
+    
+    
         $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr = [];
-        foreach($res as $r){
+        foreach ($res as $r) {
             $rr[] = $r;
         }
         return $rr;
     }
+    
 
 
     public function getTaxInfo($q){

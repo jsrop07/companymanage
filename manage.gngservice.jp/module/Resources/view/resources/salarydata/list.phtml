@@ -151,7 +151,7 @@ html {
             <a href='' class='btn btn-warning disabled' id="salaryOk" name="salaryOk" onclick="return false;">給与個別承認</a>
             <a href='' class='btn btn-warning disabled' id="salaryIrai" name="salaryIrai" onclick="return false;">給与個別依頼</a>
             <a href='' class='btn btn-danger disabled' id="salaryCancel" name="salaryCancel" onclick="return false;">給与承認却下</a>
-            <a href='' class='btn btn-danger' id="salaryWriterCancel" name="salaryWriterCancel" onclick="return false;">給与承認取消</a>
+            <a href='' class='btn btn-danger' id="salaryWriterCancel" name="salaryWriterCancel" onclick="return false;">給与承認取消要請</a>
 
                 </p> 
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
@@ -979,9 +979,10 @@ function toggleApprovalButton() {
     const countList = <?php echo $countList; ?>;
     const statusCells = document.querySelectorAll('td.statusClass');
     let statusCount = 0;
+
     statusCells.forEach(cell => {
         const salaryStatus = cell.getAttribute('data-salary-status');
-        if (salaryStatus == '1') {
+        if (salaryStatus == '1' || salaryStatus == '2' || salaryStatus == '3' || salaryStatus == '4') {
             statusCount++;
         }
     });
@@ -1126,10 +1127,10 @@ function approveCancelFunction(year,month,routeIdv,checkedIdx) {
 
 
 function approveCancelRequestFunction(year,month,routeIdv,checkedIdx) {
-    if (confirm("取消しますか？")) {
+    if (confirm("取消要請しますか？")) {
         // OK 버튼을 누르면 submitLoading 모달을 띄운다
         $('#submitLoading').modal('show');
-        document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 取消中。。。<br>少々お待ちください。</span>";
+        document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 取消要請中。。。<br>少々お待ちください。</span>";
 
         const xhr = new XMLHttpRequest();
         xhr.open("POST", "cancelRequest", true);
@@ -1145,7 +1146,7 @@ function approveCancelRequestFunction(year,month,routeIdv,checkedIdx) {
             if (xhr.status === 200) {
                 const responseData = JSON.parse(xhr.responseText);
                 if (responseData.status === "OK") {
-                    alert("取消しました。");
+                    alert("取消要請しました。");
                     $('#submitLoading').modal('hide');
                     $("#salaryModal").modal("hide");
 
@@ -1584,10 +1585,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const jstOffset = 9 * 60 * 60 * 1000;
                 const jstDate = new Date(nextDate.getTime() + jstOffset);
 
-                const formattedNextDate = jstDate.toISOString().slice(0, 16).replace('T', ' '); // 'YYYY-MM-DD HH:MM'
+                // 날짜 부분만 포맷팅
+                const formattedNextDate = jstDate.toISOString().slice(0, 10); // 'YYYY-MM-DD'
                 paymentDate.value = formattedNextDate;
                 transmissionDate.value = formattedNextDate;
             }
+
 
 
             if (paydateInfo) {

@@ -423,18 +423,23 @@ class IndexController extends AbstractActionController
 								$salaryText .= "（令和 {$reiwaYear}年{$salary['month']}月 1日支給）";
 						}
 						
-						// 짧은 급여 텍스트
-						$salaryTextShort = "（令和 {$reiwaYear}年{$salary['month']}月 1日支給）";
+						if ($salary['month'] == 12) {
+							$nextReiwaYear = $reiwaYear + 1; // 레이와 연도를 1 증가시킴
+							$salaryTextShort = "（令和 {$nextReiwaYear}年1月 1日支給）"; // 1월로 표시
+					} else {
+							$salaryTextShort = "（令和 {$reiwaYear}年{$salary['month']}月 1日支給）";
+					}
+					
 
             $totalSalary = $salary['salary_base'] + $salary['salary_overtime'] + $salary['salary_retire'] + $salary['salary_housing'] + $salary['salary_total_overtime_amount'];
             $totalSalaryNocommute = $salary['salary_total_default_amount']+$salary['salary_total_overtime_amount'];
             
-						$spacedComment1 = implode(' ', mb_str_split($salary['salary_other_benefit_comment_1']));
-						$spacedComment2 = implode(' ', mb_str_split($salary['salary_other_benefit_comment_2']));
-						$spacedComment3 = implode(' ', mb_str_split($salary['salary_other_benefit_comment_3']));
-						$spacedComment4 = implode(' ', mb_str_split($salary['salary_deduction_comment_1']));
-						$spacedComment5 = implode(' ', mb_str_split($salary['salary_deduction_comment_2']));
-						$spacedComment6 = implode(' ', mb_str_split($salary['salary_deduction_comment_3']));
+						// $spacedComment1 = isset($salary['salary_other_benefit_comment_1']) && $salary['salary_other_benefit_comment_1'] !== ''? implode(' ', mb_str_split($salary['salary_other_benefit_comment_1'])): 'その他 １';
+						// $spacedComment2 = isset($salary['salary_other_benefit_comment_2']) && $salary['salary_other_benefit_comment_2'] !== ''? implode(' ', mb_str_split($salary['salary_other_benefit_comment_2'])): 'その他 ２';
+						// $spacedComment3 = isset($salary['salary_other_benefit_comment_3']) && $salary['salary_other_benefit_comment_3'] !== ''? implode(' ', mb_str_split($salary['salary_other_benefit_comment_3'])): 'その他 ３';
+						// $spacedComment4 = isset($salary['salary_deduction_comment_1']) && $salary['salary_deduction_comment_1'] !== ''? implode(' ', mb_str_split($salary['salary_deduction_comment_1'])): '控除 １';
+						// $spacedComment5 = isset($salary['salary_deduction_comment_2']) && $salary['salary_deduction_comment_2'] !== ''? implode(' ', mb_str_split($salary['salary_deduction_comment_2'])): '控除 ２';
+						// $spacedComment6 = isset($salary['salary_deduction_comment_3']) && $salary['salary_deduction_comment_3'] !== ''? implode(' ', mb_str_split($salary['salary_deduction_comment_3'])): '控除 ３';
 
 
 
@@ -466,20 +471,20 @@ class IndexController extends AbstractActionController
             $html = str_replace("{{total_salary}}", number_format($totalSalary), $html);
             $html = str_replace("{{salary_expense_amount}}", number_format($salary['salary_expense_amount']), $html);
             $html = str_replace("{{salary_total_other_benefit_amount}}", number_format($salary['salary_total_other_benefit_amount']), $html);
-            $html = str_replace("{{salary_other_benefit_comment_1}}", $spacedComment1, $html);
-            $html = str_replace("{{salary_other_benefit_amount_1}}", number_format($salary['salary_other_benefit_amount_1']), $html);
-            $html = str_replace("{{salary_other_benefit_comment_2}}", $spacedComment2, $html);
-            $html = str_replace("{{salary_other_benefit_amount_2}}", number_format($salary['salary_other_benefit_amount_2']), $html);
-            $html = str_replace("{{salary_other_benefit_comment_3}}", $spacedComment3, $html);
-            $html = str_replace("{{salary_other_benefit_amount_3}}", number_format($salary['salary_other_benefit_amount_3']), $html);
+            $html = str_replace("{{salary_other_benefit_comment_1}}", $salary['salary_other_benefit_comment_1'], $html);
+						$html = str_replace("{{salary_other_benefit_amount_1}}", $salary['salary_other_benefit_amount_1'] != 0 ? number_format($salary['salary_other_benefit_amount_1']) : '', $html);            
+						$html = str_replace("{{salary_other_benefit_comment_2}}", $salary['salary_other_benefit_comment_2'], $html);
+						$html = str_replace("{{salary_other_benefit_amount_2}}", $salary['salary_other_benefit_amount_2'] != 0 ? number_format($salary['salary_other_benefit_amount_2']) : '', $html);            
+						$html = str_replace("{{salary_other_benefit_comment_3}}", $salary['salary_other_benefit_comment_3'], $html);
+            $html = str_replace("{{salary_other_benefit_amount_3}}", $salary['salary_other_benefit_amount_3'] != 0 ? number_format($salary['salary_other_benefit_amount_3']) : '', $html);
             $html = str_replace("{{salary_tax_amount}}", number_format($salary['salary_tax_amount']), $html);
-            $html = str_replace("{{salary_deduction_comment_1}}", $spacedComment4, $html);
-            $html = str_replace("{{salary_deduction_amount_1}}", number_format($salary['salary_deduction_amount_1']), $html);
-            $html = str_replace("{{salary_deduction_comment_2}}", $spacedComment5, $html);
-            $html = str_replace("{{salary_deduction_amount_2}}", number_format($salary['salary_deduction_amount_2']), $html);
-            $html = str_replace("{{salary_deduction_comment_3}}", $spacedComment6, $html);
-            $html = str_replace("{{salary_deduction_amount_3}}", number_format($salary['salary_deduction_amount_3']), $html);
-            $html = str_replace("{{comment}}", $salary['comment'], $html);
+            $html = str_replace("{{salary_deduction_comment_1}}", $salary['salary_deduction_comment_1'], $html);
+						$html = str_replace("{{salary_deduction_amount_1}}", $salary['salary_deduction_amount_1'] != 0 ? number_format($salary['salary_deduction_amount_1']) : '', $html);            
+						$html = str_replace("{{salary_deduction_comment_2}}", $salary['salary_deduction_comment_2'], $html);
+            $html = str_replace("{{salary_deduction_amount_2}}", $salary['salary_deduction_amount_2'] != 0 ? number_format($salary['salary_deduction_amount_2']) : '', $html);
+            $html = str_replace("{{salary_deduction_comment_3}}", $salary['salary_deduction_comment_3'], $html);
+						$html = str_replace("{{salary_deduction_amount_3}}", $salary['salary_deduction_amount_3'] != 0 ? number_format($salary['salary_deduction_amount_3']) : '', $html);
+						$html = str_replace("{{comment}}", $salary['comment'], $html);
             $html = str_replace("{{wdate}}", $salary['wdate'], $html);
             $html = str_replace("{{edate}}", $salary['edate'], $html);
             $html = str_replace("{{pay_date}}", $salary['pay_date'], $html);

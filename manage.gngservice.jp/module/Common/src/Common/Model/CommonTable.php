@@ -2792,7 +2792,7 @@ class CommonTable {
             if($p['mid_consent_id']==''){
                 unset($data['mid_consent_id']);
             }
-
+            
             $qry=$this->sql->insert("consent_info")->values($data);
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             $consent_idx=$this->adapter->getDriver()->getLastGeneratedValue();
@@ -2921,8 +2921,10 @@ class CommonTable {
             $ret['last_consenter']['consenter']=$ures['employee_name_kanji_1']." ".$ures['employee_name_kanji_2'];
             $ret['last_consenter']['company_mail']=$cinfo['company_mail'];
         }
-
-        unset($ret_data['inside_column5']);
+        
+        if($p['consent_type'] != '02'){
+            unset($ret_data['inside_column5']);
+        }
         $ret['data']=$ret_data;
 
         return $ret;
