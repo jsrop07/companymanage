@@ -1,6 +1,6 @@
 <?php
   $today = date("Y-m-d H:i:s");
-?>
+  ?>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -33,27 +33,34 @@
 <?php if ($this->employeeid != ""):?>
         <input type="hidden" name="actions" value="edit"/>
     <?php endif; ?>
-<input type="hidden" name="employee_name" id="employee_name" value="<?php echo $familyName?>">
-<input type="hidden" name="employee_no" id="employee_no" value="<?php echo $familyNo?>">
 
 	<div class="list" style="margin: 40px 0;">
 		<dl class="emegra" id="childrenList">
             <dt>社員名</dt>
             <dd>
-            <select name="employee_idx" class="form-control" style="width:auto;min-width:auto;" onchange="updateEmployeeName(this); redirectToEditPage(this);">
-            <option value=""> -- 選択 -- </option>
-            <?php 
-            $selectedId = isset($_GET['id']) ? $_GET['id'] : null;
-            foreach ($this->salaryData['memberinfo'] as $e): ?>
-                <option value="<?php echo $e['employee_idx']; ?>" 
-                    data-kanji1="<?php echo $e['employee_name_kanji_1']; ?>"
-                    data-kanji2="<?php echo $e['employee_name_kanji_2']; ?>"
-                    data-employee_no="<?php echo $e['employee_no']; ?>"
-                    <?php if ($e['employee_idx'] == $selectedId): ?>selected="selected"<?php endif; ?>>
-                    「<?php echo $e['employee_no']; ?>」<?php echo $e['employee_name_kanji_1']; ?> <?php echo $e['employee_name_kanji_2']; ?>
-                </option>
-            <?php endforeach; ?>
+            <select name="employee_idx" id="employee_idx" class="form-control" style="width:auto;min-width:auto;" onchange="updateHiddenFields(); redirectToEditPage(this);">
+                <option value=""> -- 選択 -- </option>
+                <?php foreach ($this->salaryData as $e): ?>
+                    <option 
+                        value='<?php echo $e['employee_idx']?>' 
+                        data-name-kanji1='<?php echo $e['employee_name_kanji_1']?>'
+                        data-name-kanji2='<?php echo $e['employee_name_kanji_2']?>'
+                        data-employee-no='<?php echo $e['employee_no']?>'
+                        <?php echo isset($_GET['employee_idx']) && $_GET['employee_idx'] == $e['employee_idx'] ? 'selected' : ''; ?>>
+                        「<?php echo $e['employee_no']?>」<?php echo $e['depart_first_name']?><?php if (substr($e['depart_code'], 3, 3) != '000') {
+                            echo "　".$e['depart_second_name'];
+                        } ?><?php if (substr($e['depart_code'], 6, 3) != '000') {
+                            echo "　".$e['depart_third_name'];
+                        } ?><?php if (substr($e['depart_code'], -3, 3) != '000') {
+                            echo "　".$e['depart_forth_name'];
+                        } ?>　<?php echo $e['employee_name_kanji_1']?> <?php echo $e['employee_name_kanji_2']?> 
+                    </option>
+                <?php endforeach; ?>
             </select>
+
+
+            <input type="hidden" name="employee_name" id="employee_name" value="">
+            <input type="hidden" name="employee_no" id="employee_no" value="">
             </dd>
 
             <dt>配偶者</dt>
@@ -65,31 +72,35 @@
             <dt>扶養家族1</dt>
             <dd style="gap:10px">
                 <select name="first_relationships" id="" class="form-control" style="width:150px;">
-                    <option value="0" <?php echo $familyInfoData['0']['first_relationships'] === '0' ? 'selected' : ''; ?>>子</option>
-                    <option value="1" <?php echo $familyInfoData['0']['first_relationships'] === '1' ? 'selected' : ''; ?>>父</option>
-                    <option value="2" <?php echo $familyInfoData['0']['first_relationships'] === '2' ? 'selected' : ''; ?>>母</option>
-                    <option value="3" <?php echo $familyInfoData['0']['first_relationships'] === '3' ? 'selected' : ''; ?>>兄弟姉妹</option>
+                    <option value=""> -- 選択 -- </option>
+                    <option value="1" <?php echo $familyInfoData['0']['first_relationships'] === '1' ? 'selected' : ''; ?>>子</option>
+                    <option value="2" <?php echo $familyInfoData['0']['first_relationships'] === '2' ? 'selected' : ''; ?>>父</option>
+                    <option value="3" <?php echo $familyInfoData['0']['first_relationships'] === '3' ? 'selected' : ''; ?>>母</option>
+                    <option value="4" <?php echo $familyInfoData['0']['first_relationships'] === '4' ? 'selected' : ''; ?>>兄弟姉妹</option>
                 </select>
                 <select name="first_gender" id="" class="form-control" style="width:100px;">
-                    <option value="0" <?php echo $familyInfoData['0']['first_gender'] === '0' ? 'selected' : ''; ?>>男</option>
-                    <option value="1" <?php echo $familyInfoData['0']['first_gender'] === '1' ? 'selected' : ''; ?>>女</option>
+                    <option value=""> -- 選択 -- </option>
+                    <option value="1" <?php echo $familyInfoData['0']['first_gender'] === '1' ? 'selected' : ''; ?>>男</option>
+                    <option value="2" <?php echo $familyInfoData['0']['first_gender'] === '2' ? 'selected' : ''; ?>>女</option>
                 </select>    
                 <input type="text" name="first_name" class="form-control" style="width:210px;" placeholder="名前を入力してください。" value="<?php echo $familyInfoData['0']['first_name']?>">
-                <input type="text" name="first_child" class="form-control datepicker" style="width:210px;" placeholder="生年月日を入力してください。"
-                value="<?php echo !empty($familyInfoData['0']['first_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['first_child'])) : ''; ?>"/>
+                <input type="text" name="first_child" class="form-control datepicker" style="width:210px;" placeholder="生年月日を入力してください。" value="<?php echo !empty($familyInfoData['0']['first_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['first_child'])) : ''; ?>"/>
+                <!-- <button class="btn btn-warning" id="deleteFamily">削除</button> -->
             </dd>
 
             <dt>扶養家族2</dt>
             <dd style="gap:10px">
-                <select name="second_relationships" id="" class="form-control" style="width:150px;">
-                    <option value="0" <?php echo $familyInfoData['0']['second_relationships'] === '0' ? 'selected' : ''; ?>>子</option>
-                    <option value="1" <?php echo $familyInfoData['0']['second_relationships'] === '1' ? 'selected' : ''; ?>>父</option>
-                    <option value="2" <?php echo $familyInfoData['0']['second_relationships'] === '2' ? 'selected' : ''; ?>>母</option>
-                    <option value="3" <?php echo $familyInfoData['0']['second_relationships'] === '3' ? 'selected' : ''; ?>>兄弟姉妹</option>
+                <select name="second_relationships" class="form-control" style="width:150px;">
+                    <option value=""> -- 選択 -- </option>
+                    <option value="1" <?php echo $familyInfoData['0']['second_relationships'] === '1' ? 'selected' : ''; ?>>子</option>
+                    <option value="2" <?php echo $familyInfoData['0']['second_relationships'] === '2' ? 'selected' : ''; ?>>父</option>
+                    <option value="3" <?php echo $familyInfoData['0']['second_relationships'] === '3' ? 'selected' : ''; ?>>母</option>
+                    <option value="4" <?php echo $familyInfoData['0']['second_relationships'] === '4' ? 'selected' : ''; ?>>兄弟姉妹</option>
                 </select>
-                <select name="first_gender" id="" class="form-control" style="width:100px;">
-                    <option value="0" <?php echo $familyInfoData['0']['first_gender'] === '0' ? 'selected' : ''; ?>>男</option>
-                    <option value="1" <?php echo $familyInfoData['0']['first_gender'] === '1' ? 'selected' : ''; ?>>女</option>
+                <select name="second_gender" class="form-control" style="width:100px;">
+                    <option value=""> -- 選択 -- </option>
+                    <option value="1" <?php echo $familyInfoData['0']['second_gender'] === '1' ? 'selected' : ''; ?>>男</option>
+                    <option value="2" <?php echo $familyInfoData['0']['second_gender'] === '2' ? 'selected' : ''; ?>>女</option>
                 </select>    
                 <input type="text" name="second_name" class="form-control" style="width:210px;" placeholder="名前を入力してください。" value="<?php echo $familyInfoData['0']['second_name']?>">
                 <input type="text" name="second_child" class="form-control datepicker" style="width:210px" placeholder="生年月日を入力してください。"
@@ -99,14 +110,16 @@
             <dt>扶養家族3</dt>
             <dd style="gap:10px">
                 <select name="third_relationships" id="" class="form-control" style="width:150px;">
-                    <option value="0" <?php echo $familyInfoData['0']['third_relationships'] === '0' ? 'selected' : ''; ?>>子</option>
-                    <option value="1" <?php echo $familyInfoData['0']['third_relationships'] === '1' ? 'selected' : ''; ?>>父</option>
-                    <option value="2" <?php echo $familyInfoData['0']['third_relationships'] === '2' ? 'selected' : ''; ?>>母</option>
-                    <option value="3" <?php echo $familyInfoData['0']['third_relationships'] === '3' ? 'selected' : ''; ?>>兄弟姉妹</option>
+                    <option value="" <?php echo $familyInfoData['0']['third_relationships'] === '' ? 'selected' : ''; ?>> -- 選択 -- </option>
+                    <option value="1" <?php echo $familyInfoData['0']['third_relationships'] === '1' ? 'selected' : ''; ?>>子</option>
+                    <option value="2" <?php echo $familyInfoData['0']['third_relationships'] === '2' ? 'selected' : ''; ?>>父</option>
+                    <option value="3" <?php echo $familyInfoData['0']['third_relationships'] === '3' ? 'selected' : ''; ?>>母</option>
+                    <option value="4" <?php echo $familyInfoData['0']['third_relationships'] === '4' ? 'selected' : ''; ?>>兄弟姉妹</option>
                 </select>
-                <select name="first_gender" id="" class="form-control" style="width:100px;">
-                    <option value="0" <?php echo $familyInfoData['0']['first_gender'] === '0' ? 'selected' : ''; ?>>男</option>
-                    <option value="1" <?php echo $familyInfoData['0']['first_gender'] === '1' ? 'selected' : ''; ?>>女</option>
+                <select name="third_gender" id="" class="form-control" style="width:100px;">
+                    <option value=""> -- 選択 -- </option>
+                    <option value="1" <?php echo $familyInfoData['0']['third_gender'] === '1' ? 'selected' : ''; ?>>男</option>
+                    <option value="2" <?php echo $familyInfoData['0']['third_gender'] === '2' ? 'selected' : ''; ?>>女</option>
                 </select>    
                 <input type="text" name="third_name" class="form-control" style="width:210px;;" placeholder="名前を入力してください。" value="<?php echo $familyInfoData['0']['third_name']?>">
                 <input type="text" name="third_child" class="form-control datepicker" style="width:210px" placeholder="生年月日を入力してください。"
@@ -116,14 +129,16 @@
             <dt>扶養家族4</dt>
             <dd style="gap:10px">
                 <select name="fourth_relationships" id="" class="form-control" style="width:150px;">
-                    <option value="0" <?php echo $familyInfoData['0']['fourth_relationships'] === '0' ? 'selected' : ''; ?>>子</option>
-                    <option value="1" <?php echo $familyInfoData['0']['fourth_relationships'] === '1' ? 'selected' : ''; ?>>父</option>
-                    <option value="2" <?php echo $familyInfoData['0']['fourth_relationships'] === '2' ? 'selected' : ''; ?>>母</option>
-                    <option value="3" <?php echo $familyInfoData['0']['fourth_relationships'] === '3' ? 'selected' : ''; ?>>兄弟姉妹</option>
+                    <option value=""> -- 選択 -- </option>
+                    <option value="1" <?php echo $familyInfoData['0']['fourth_relationships'] === '1' ? 'selected' : ''; ?>>子</option>
+                    <option value="2" <?php echo $familyInfoData['0']['fourth_relationships'] === '2' ? 'selected' : ''; ?>>父</option>
+                    <option value="3" <?php echo $familyInfoData['0']['fourth_relationships'] === '3' ? 'selected' : ''; ?>>母</option>
+                    <option value="4" <?php echo $familyInfoData['0']['fourth_relationships'] === '4' ? 'selected' : ''; ?>>兄弟姉妹</option>
                 </select>
-                <select name="first_gender" id="" class="form-control" style="width:100px;">
-                    <option value="0" <?php echo $familyInfoData['0']['first_gender'] === '0' ? 'selected' : ''; ?>>男</option>
-                    <option value="1" <?php echo $familyInfoData['0']['first_gender'] === '1' ? 'selected' : ''; ?>>女</option>
+                <select name="fourth_gender" id="" class="form-control" style="width:100px;">
+                    <option value=""> -- 選択 -- </option>
+                    <option value="1" <?php echo $familyInfoData['0']['fourth_gender'] === '1' ? 'selected' : ''; ?>>男</option>
+                    <option value="2" <?php echo $familyInfoData['0']['fourth_gender'] === '2' ? 'selected' : ''; ?>>女</option>
                 </select>    
                 <input type="text" name="fourth_name" class="form-control" style="width:210px;;" placeholder="名前を入力してください。"  value="<?php echo $familyInfoData['0']['fourth_name']?>">
                 <input type="text" name="fourth_child" class="form-control datepicker" style="width:210px" placeholder="生年月日を入力してください。"
@@ -148,15 +163,17 @@
                     </dt>
                     <dd style="gap: 10px; display: <?php echo $displayStyle; ?>; align-items: center; flex-wrap: nowrap;">
                         <select name="<?php echo $childKey[$i]; ?>_relationships" class="form-control" style="width:150px;">
-                            <option value="0" <?php echo $relationshipsValue === '0' ? 'selected' : ''; ?>>子</option>
-                            <option value="1" <?php echo $relationshipsValue === '1' ? 'selected' : ''; ?>>父</option>
-                            <option value="2" <?php echo $relationshipsValue === '2' ? 'selected' : ''; ?>>母</option>
-                            <option value="3" <?php echo $relationshipsValue === '3' ? 'selected' : ''; ?>>兄弟姉妹</option>
+                            <option value=""> -- 選択 -- </option>
+                            <option value="1" <?php echo $relationshipsValue === '1' ? 'selected' : ''; ?>>子</option>
+                            <option value="2" <?php echo $relationshipsValue === '2' ? 'selected' : ''; ?>>父</option>
+                            <option value="3" <?php echo $relationshipsValue === '3' ? 'selected' : ''; ?>>母</option>
+                            <option value="4" <?php echo $relationshipsValue === '4' ? 'selected' : ''; ?>>兄弟姉妹</option>
                         </select>
 
                         <select name="<?php echo $childKey[$i]; ?>_gender" class="form-control" style="width:100px;">
-                            <option value="0" <?php echo $genderValue === '0' ? 'selected' : ''; ?>>男</option>
-                            <option value="1" <?php echo $genderValue === '1' ? 'selected' : ''; ?>>女</option>
+                            <option value=""> -- 選択 -- </option>
+                            <option value="1" <?php echo $genderValue === '1' ? 'selected' : ''; ?>>男</option>
+                            <option value="2" <?php echo $genderValue === '2' ? 'selected' : ''; ?>>女</option>
                         </select>
 
                         <input type="text" name="<?php echo $childKey[$i]; ?>_name" class="form-control" style="width:210px;" value="<?php echo htmlspecialchars($nameValue); ?>" placeholder="名前を入力してください。">
@@ -166,11 +183,10 @@
                 <?php
                 }
                 ?>
-
-
             <dt></dt>
             <dd>
                 <button onclick='addChild(); return false;' id="addChildBtn" class='btn btn-success'>+</button>
+                <button id="sortBtn" class="btn btn-success" style="width:150px; margin-left:10px;">順序の並べ替え</button>
             </dd>
 
             <dt>作成日</dt>
@@ -195,30 +211,6 @@
 
 
 <script type="text/javascript">
-    function chk_forms(f) {
-        if (f.position_code.value.length < 1){
-        alert("職位コードを入力してください。");
-        f.position_code.focus();
-        return false;
-        }
-        
-        if (f.position_name.value.length < 1) {
-        alert("職位名を入力してください。");
-        f.position_name.focus();
-        return false;
-        }
-        
-        f.submit();
-    }
-    
-    function delete_this(code) {
-        if (confirm("削除したら回復できません。よろしいですか？")) {
-        forms = document.getElementsByTagName("form");
-        forms[1].actions.value="delete";
-        chk_forms(forms[1]);
-        }
-    }
-
     $.datepicker.setDefaults({
     dateFormat: 'yy年mm月dd日',
     prevText: '前月',
@@ -290,43 +282,25 @@
         }
     }
 
-
-
-    function updateEmployeeName(selectElement) {
-        const selectedOption = selectElement.options[selectElement.selectedIndex];
-        
-        if (selectedOption.value !== "") {
-            const namePart1 = selectedOption.getAttribute('data-kanji1') || '';
-            const namePart2 = selectedOption.getAttribute('data-kanji2') || '';
-            const fullName = namePart1 + ' ' + namePart2;
-            
-            const employeeNo = selectedOption.getAttribute('data-employee_no') || '';
-            
-            document.getElementById('employee_name').value = fullName;
-            document.getElementById('employee_no').value = employeeNo;
-        } else {
-            document.getElementById('employee_name').value = '';
-            document.getElementById('employee_no').value = '';
-        }
-    }
-
     function redirectToEditPage(selectElement) {
-        const selectedOption = selectElement.options[selectElement.selectedIndex];
-        if (selectedOption.value !== "") {
-            const employeeIdx = selectedOption.value;
-            const employeeNo = selectedOption.getAttribute('data-employee_no') || '';
-            const namePart1 = selectedOption.getAttribute('data-kanji1') || '';
-            const namePart2 = selectedOption.getAttribute('data-kanji2') || '';
-            const fullName = encodeURIComponent(namePart1 + namePart2);
+    const selectedOption = selectElement.options[selectElement.selectedIndex];
 
-            // URL에 사원번호와 이름을 포함하여 이동
-            location.href = `/master/familyinfoedit?id=${employeeIdx}&no=${employeeNo}&name=${fullName}`;
-        }
+    // 선택된 옵션에서 값을 가져옴
+    const employeeIdx = selectedOption.value;
+    const kanji1 = selectedOption.getAttribute('data-name-kanji1') || '';
+    const kanji2 = selectedOption.getAttribute('data-name-kanji2') || '';
+    const fullName = encodeURIComponent(kanji1 + ' ' + kanji2); // Kanji 이름 결합
+
+    if (employeeIdx) {
+        // URL에 `employee_idx`와 이름 추가하여 이동
+        location.href = `/master/familyinfoedit?employee_idx=${employeeIdx}&employee_name=${fullName}`;
     }
+}
 
     document.addEventListener("DOMContentLoaded", function() {
+        
         // Check the value of employee_idx
-        var employeeIdxValue = "<?php echo $selectedId; ?>";
+        var employeeIdxValue = document.getElementById('employee_idx').value;
 
         // If employee_idx has a value, disable interaction on the select element
         if (employeeIdxValue) {
@@ -346,11 +320,102 @@
             event.preventDefault();
         }
     });
-
+    
     function confirmAction() {
-        var confirmMessage = "登録しますか？";
+        if(confirm("登録しますか？")){
+            form.submit()
+        }
+        event.preventDefault();
         
-        return confirm(confirmMessage);
     }
+
+    function updateHiddenFields() {
+        var selectElement = document.getElementById("employee_idx");
+        var selectedOption = selectElement.options[selectElement.selectedIndex];
+
+        // 선택된 옵션이 있는지 확인
+        if (selectedOption.value) {
+            var employeeNameKanji1 = selectedOption.getAttribute("data-name-kanji1");
+            var employeeNameKanji2 = selectedOption.getAttribute("data-name-kanji2");
+            var employeeNo = selectedOption.getAttribute("data-employee-no");
+
+            // 숨겨진 입력 필드에 값 설정
+            document.getElementById("employee_name").value = employeeNameKanji1 + " " + employeeNameKanji2;
+            document.getElementById("employee_no").value = employeeNo;
+        } else {
+            // 선택된 값이 없을 경우 숨겨진 필드 비우기
+            document.getElementById("employee_name").value = '';
+            document.getElementById("employee_no").value = '';
+        }
+    }
+
+    // 페이지 로드 시 초기화 (선택된 값이 있을 경우)
+    document.addEventListener("DOMContentLoaded", function() {
+        updateHiddenFields();
+    });
+
+    document.getElementById('sortBtn').addEventListener('click', function(event) {
+        event.preventDefault(); // 폼 제출 방지
+
+        // 데이터 배열 정의
+        const familyData = [];
+
+        // 'first'부터 'twentieth'까지 반복하며 familyData 배열에 객체 추가
+        for (let i = 1; i <= 20; i++) {
+            familyData.push({
+                relationships: document.querySelector(`[name="${ordinal(i)}_relationships"]`),
+                gender: document.querySelector(`[name="${ordinal(i)}_gender"]`),
+                name: document.querySelector(`[name="${ordinal(i)}_name"]`),
+                child: document.querySelector(`[name="${ordinal(i)}_child"]`),
+            });
+        }
+
+        // 유효한 데이터만 필터링
+        const validData = familyData.filter(item => 
+            item.relationships.value !== "" || 
+            item.gender.value !== "" || 
+            item.name.value !== "" || 
+            item.child.value !== ""
+        );
+
+        // 데이터 재배치
+        familyData.forEach((item, index) => {
+            if (validData[index]) {
+                // 유효한 데이터가 있으면 값을 복사
+                item.relationships.value = validData[index].relationships.value;
+                item.gender.value = validData[index].gender.value;
+                item.name.value = validData[index].name.value;
+                item.child.value = validData[index].child.value;
+            } else {
+                // 빈 데이터 초기화
+                item.relationships.value = "";
+                item.gender.value = "";
+                item.name.value = "";
+                item.child.value = "";
+            }
+        });
+    });
+
+    function ordinal(num) {
+        const ordinals = [
+            "first", "second", "third", "fourth", "fifth",
+            "sixth", "seventh", "eighth", "ninth", "tenth",
+            "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth",
+            "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth",
+        ];
+        return ordinals[num - 1];
+    }
+    // document.getElementById('deleteFamily').addEventListener('click', function(e) {
+    //     e.preventDefault(); // 버튼 클릭 시 기본 동작 방지
+    //     var formElements = this.closest('dd').querySelectorAll('input, select'); // 해당 dd 내의 모든 입력 요소
+    //     formElements.forEach(function(element) {
+    //         if (element.tagName === 'SELECT') {
+    //             element.selectedIndex = 0; // select 박스 초기화
+    //         } else {
+    //             element.value = ''; // input 필드 비우기
+    //         }
+    //     });
+    // });
+
 </script>
 <!-- ここまで -->

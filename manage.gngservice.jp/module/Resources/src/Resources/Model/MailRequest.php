@@ -132,6 +132,78 @@ class MailRequest extends AbstractActionController
     
         return $result;
     }
+
+    public function mailiraisender($params) {
+        $mail_title = $params['title'];
+    
+        $params['config']['smtp']['connection_config']['username'] = $params['managerEmail'];
+        $params['config']['smtp']['connection_config']['password'] = $params['smtp_password'];
+        $params['config']['smtp']['fromemail'] = $params['managerEmail'];
+    
+        $params = array(
+            'config' => $params['config'],
+            'email' => $params['email'],
+            'name' => $params['name'],
+            'title' => $mail_title,
+            'fromemail' => $params['config']['smtp']['fromemail'],
+            'fromname' => $params['config']['smtp']['fromname'],
+            'content' => $params['content'],
+        );
+
+        // 메시지 내용 준비
+        $viewModel = new ViewModel();
+        $viewModel->setVariables(array(
+            'content' => $params['content'],
+        ));
+    
+        $bodyPart = new \Zend\Mime\Message();
+        $bodyMessage = new \Zend\Mime\Part(mb_convert_encoding($params['content'], 'ISO-2022-JP-MS', 'UTF-8'));
+        $bodyMessage->charset = 'ISO-2022-JP';
+        $bodyMessage->type = "text/plain";
+    
+        mb_language("Japanese");
+        mb_internal_encoding("ISO-2022-JP");
+        $body = new MimeMessage();
+        $body->setParts(array($bodyMessage));
+    
+        // 메일 객체 생성
+        $mail = new Mail\Message();
+        $mail->setEncoding('ASCII');
+        $mail->setBody($body);
+        $mail->setFrom($params['fromemail'], $params['fromname']);
+
+        // 이메일 주소 배열을 받기
+        if (is_array($params['email'])) {
+
+            foreach ($params['email'] as $email) {
+
+                $mail->addTo($email); // 여러 이메일을 추가
+            }
+        } else {
+            $mail->setTo($params['email']);
+        }
+    
+        // 제목 처리
+        $mail->setSubject("=?iso-2022-jp?B?" . base64_encode(mb_convert_encoding($params['title'], "JIS", "UTF-8")) . "?=");
+    
+        // SMTP 전송 옵션 설정
+        $transport = new SmtpTransport();
+        unset($params['config']['smtp']['fromname']);
+        unset($params['config']['smtp']['fromemail']);
+        $options = new SmtpOptions($params['config']['smtp']);
+        $transport->setOptions($options);
+    
+        try {
+            $transport->send($mail);
+        } catch (\Exception $e) {
+            $result["exception"] = $e->getMessage();
+            $result["status"] = "fail";
+            return $result;
+        }
+        $ret['transport'] = $transport;
+        return $ret;
+    }
+    
     
     
 

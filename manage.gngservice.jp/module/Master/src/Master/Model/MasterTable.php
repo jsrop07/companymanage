@@ -131,6 +131,7 @@ class MasterTable {
         $qry=$this->sql->update("master_remuneration_detail")->set(array("month_".$q['month']."_check"=>date("Y-m-d H:i:s")))->where(array("start_year"=>$q['year']));
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
+    
     public function getRemunerationList($q){
         $qry=$this->sql->select("master_remuneration_detail")->where(array("(left(apply_startdate,4)='".$q['dates']."' or left(apply_enddate,4)='".$q['dates']."')","end_date"=>""));
         $qry->join("employee_info_1","master_remuneration_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
@@ -146,11 +147,27 @@ class MasterTable {
             ->where(array(
                 "master_remuneration_detail.employee_idx"=>$q['employee_idx'],
                 "year"=>$q['dates']
-            ));
+            ))    ->order("apply_startdate DESC"); // 정렬 조건 추가
+
         $qry->join("employee_info_1","master_remuneration_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
         $qry->join("employee_info_2","master_remuneration_detail.employee_idx=employee_info_2.employee_idx",array("birthday"=>"birthday"),"INNER");
         $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         return $chk;
+    }
+
+    public function getRemunerationRecord($q){
+        $qry=$this->sql->select("master_remuneration_detail")
+        ->where(array(
+            "master_remuneration_detail.employee_idx"=>$q['employee_idx'],
+            "year"=>$q['dates']
+        ))
+        ->order("apply_startdate DESC");
+
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $ret['memberinfo'] = iterator_to_array($res); // ResultInterface를 배열로 변환
+
+        return $ret;
+
     }
 
     public function setRemunerationInfo($p){
@@ -343,13 +360,113 @@ class MasterTable {
         return $rets;
     }
     public function getPaymentmanagerInfo($q){
-        $qry=$this->sql->select("master_paymentmanager")->where(array(
-            "idx"=>$q['idx']
-        ));
+        $qry=$this->sql->select("master_paymentmanager")->where(array("idx"=>$q['idx']));
+        
+        // $qry->join("employee_info_1")
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-
         return $r;
     }
+
+    public function getiraimanagerInfo($q) {
+        $qry = $this->sql->select("master_paymentmanager")
+            ->join(
+                "employee_info_1", // 동일한 테이블을 한 번만 사용
+                "(master_paymentmanager.first_manager_employee_idx = employee_info_1.employee_idx OR master_paymentmanager.second_manager_employee_idx = employee_info_1.employee_idx)", // OR 조건으로 첫 번째, 두 번째 매니저를 모두 처리
+                [
+                    "company_mail" => "company_mail" // company_mail을 가져옴
+                ],
+                "INNER"
+            )
+            ->where(['master_paymentmanager.idx' => $q['idx']]);
+    
+        $result = $this->sql->prepareStatementForSqlObject($qry)->execute();
+    
+        $resultArray = [];
+        foreach ($result as $row) {
+            $resultArray[] = $row;
+        }
+    
+
+        return $resultArray;
+    }
+    
+
+    public function changeSalaryStatus($p, $sts, $id)
+{
+    // $p를 배열로 변환
+    $employeeIds = explode(',', $p);
+
+    // 처리 결과를 저장할 변수
+    $results = [];
+
+    // `salary_status` 값을 조건에 따라 설정
+    $salaryStatus = ($sts === 'ok') ? 3 : (($sts === 'cancel') ? 1 : null);
+
+    if ($salaryStatus === null) {
+        // `$sts` 값이 유효하지 않음
+        return ['success' => false, 'message' => 'Invalid status value'];
+    }
+
+    // 배열을 반복하여 각 숫자를 처리
+    foreach ($employeeIds as $employeeId) {
+        // 첫 번째 업데이트: employee_salarydata_detail
+        $qry = $this->sql->update("employee_salarydata_detail")
+            ->set([
+                "salary_status" => $salaryStatus, // 조건에 따라 설정된 값 사용
+            ])
+            ->where([
+                "employee_idx" => trim($employeeId), // 공백 제거
+                "end_date" => "",
+            ]);
+
+        $statement = $this->sql->prepareStatementForSqlObject($qry);
+
+        try {
+            $result = $statement->execute();
+
+            if ($result->getAffectedRows() > 0) {
+                // $salaryStatus에 따라 total_status 설정
+                $totalStatus = ($salaryStatus === 3) ? 2 : 4;
+            
+                $updatePaymentList = $this->sql->update("employee_salarypayment_list")
+                    ->set(["total_status" => $totalStatus])
+                    ->where(["total_idx" => trim($id)]);
+            
+                $statementUpdatePaymentList = $this->sql->prepareStatementForSqlObject($updatePaymentList);
+                $statementUpdatePaymentList->execute();
+            
+                $results[] = "Employee ID $employeeId: success";
+            } else {
+                // 첫 번째 업데이트 실패
+                $results[] = "Employee ID $employeeId: failed (no rows affected)";
+            }
+            
+        } catch (\Exception $e) {
+            // 예외 처리
+            $results[] = [
+                'employeeId' => $employeeId,
+                'success' => false,
+                'message' => 'Error: ' . $e->getMessage()
+            ];
+        }
+    }
+
+    // 처리 결과 반환 또는 로그 출력
+    return $results;
+}
+
+    
+    
+
+    public function confirmManagerIdx($q){
+
+        $qry=$this->sql->select("employee_info_1")->where(array("employee_idx"=>$q));
+        
+        // $qry->join("employee_info_1")
+        $r=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        return $r;
+    }
+
     public function getNowPaymentmanagerInfo($q){
         $qry=$this->sql->select("master_paymentmanager")->where(array("idx"=>$q['idx']));
         $qry->join("employee_info_1","master_paymentmanager.first_manager_employee_idx=employee_info_1.employee_idx",array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","company_mail"=>"company_mail"),"INNER");
@@ -881,7 +998,8 @@ class MasterTable {
     }
 
     public function getfamilyInfo($q){
-        $qry=$this->sql->select("employee_info_familyinfo")->where("employee_idx='".$q['id']."'");
+
+        $qry=$this->sql->select("employee_info_familyinfo")->where("employee_idx='".$q['employee_idx']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rets=[];
         foreach($res as $r){

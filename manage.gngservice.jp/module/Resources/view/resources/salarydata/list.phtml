@@ -1,6 +1,6 @@
 <?php
   $today = date("Y-m-d H:i:s");
-?>
+  ?>
 
 <!-- <script>
   document.addEventListener("DOMContentLoaded", function() {
@@ -81,9 +81,15 @@ html {
 <h1><img src="/img/ic_menu09_round_bl.svg">給与データ登録</h1>
     <div class="list" style="margin: 40px 0;">
     <form method='post' action='salaryregister' id='actform' style="padding:0px 30px;">
-    <input type='hidden' name='year' value='<?php echo $this->dates?>'/>
-    <input type='hidden' name='month' value='<?php echo $this->month?>'/>
-    <input type='hidden' id="employee_idxs" name="employee_idxs" value="">
+    <input type='hidden' name='firstManager' id="firstManager" value='<?php echo $this->firstManager?>'/>
+    <input type='hidden' name='secondManger' id="secondManger" value='<?php echo $this->secondManger?>'/>
+
+    <input type='hidden' name='firstWriteManager' id="firstWriteManager" value='<?php echo $this->firstWriteManager?>'/>
+    <input type='hidden' name='secondWriteManager' id="secondWriteManager" value='<?php echo $this->secondWriteManager?>'/>
+
+    <input type='hidden' name='currentManagerIdx' id="currentManagerIdx" value='<?php echo $this->currentManagerIdx?>'/>
+    <input type="hidden" name="year" id="year" value='<?php if($this->data['year'] != ''){ echo $this->data['year']; } else { echo $this->dates; } ?>'/>
+    <input type="hidden" name="month" id="month" value='<?php if($this->data['month'] != ''){ echo $this->data['month']; } else { echo $this->month; } ?>'/>
     <input type='hidden' id="routeId" name="routeId" value="<?php echo $this->routeId?>">
     <input type='hidden' name="salaryentry" value="salaryentry" />
     
@@ -92,36 +98,48 @@ html {
     <input type='hidden' id="hiddenCT" name='total_count_taxIncome' value=''/>
 
     <dl class="emegra">
+    <dt>年月</dt>
+    <div style='display:flex;gap:30px;'>
+        <dd>
+            <input type="month" class='form-control' id="monthPicker"  min="2020-01" max="2040-12" style="width:150px;">
+            <dd id="paydate_info" style="color:red" >給与支給年月を選択してください。</dd>
+        </dd>
+    </div>
+    
     <dt>区分</dt>
     <?php
         $salary_type = isset($salaryidx['salary_type']) ? intval($salaryidx['salary_type']) : null;
     ?>
     <dd>
-        <select class="form-control" style="width:150px" name="salary_type">
+        <select class="form-control" style="width:150px" name="salary_type" id="salary_type">
             <option value="0" <?= $salary_type === 0 ? 'selected' : ''; ?>>給与</option>
             <option value="1" <?= $salary_type === 1 ? 'selected' : ''; ?>>賞与</option>
             <option value="2" <?= $salary_type === 2 ? 'selected' : ''; ?>>その他</option>
         </select>
     </dd>
+
     <dt>タイトル</dt>
-    <dd><input type="text" class="form-control" style="width:500px" name="salary_title" value="<?php echo $this->salaryidx['salary_title'] ?>"></dd>
+    <dd><input type="text" class="form-control" style="width:300px" id="salaryTitle" name="salary_title" value="<?php echo $this->salaryidx['salary_title'] ?>"></dd>
+
     <dt>支給日</dt>
     <dd>
-        <input type='text' class='form-control datepicker' name='payment_date' id='payment_date' style="width:150px" value='<?php echo isset($this->salaryidx['payment_date']) ? date("Y-m-d", strtotime($this->salaryidx['payment_date'])) : date("Y-m-d"); ?>'/>
+        <input type='text' class='form-control datepicker' name='payment_date' id='payment_date' style="width:200px" value=''/>
     </dd>    
-    <dt>明細遡及日</dt>
+    <dt>明細送信日</dt>
     <dd>
-        <input type='text' class='form-control datepicker' name='transmission_date' id='transmission_date' style="width:150px" value='<?php echo isset($this->salaryidx['transmission_date']) ? date("Y-m-d", strtotime($this->salaryidx['transmission_date'])) : date("Y-m-d"); ?>'/>
+        <input type='text' class='form-control datepicker' name='transmission_date' id='transmission_date' style="width:200px" value='<?php echo isset($this->salaryidx['transmission_date']) ? date("Y-m-d", strtotime($this->salaryidx['transmission_date'])) : '' ?>'/>
     </dd>
     <dt >給与詳細</dt>
     <dd style="display:inline;">
-        <div class='text-right' style='margin-bottom:15px; display:flex; justify-content: flex-end; gap:15px;'>          
-        <a href='#none' onclick='showSalaryDetails(); return false;' class='btn btn-success'>給与詳細作成</a>
+        <div class='text-right' style='margin-bottom:15px; display:flex; justify-content: flex-end; gap:15px;'>
+        <a href='' id ="showButton"  class='btn btn-success disabled'>給与詳細作成</a>
+        <!-- <a id="backButton" onclick="backToOriginalTable(); return false;" class='btn btn-secondary' style="display:none; color:white">戻る</a> -->
+
         </div>
         <div style="border:1px solid #aaaaaa;border-radius:5px;padding:10px;display:block;position:relative;padding-bottom:0;">
         <div style='position:relative;height:34px;overflow:hidden;margin-top:20px;'>  
             <div class="salarydata-top" >
-                <h6 class="total-salarydata-object" ><p style="margin:0">■ 対象</p><p style="margin:0" id="totalCountSalary"></p></h6> 
+                <h6 class="total-salarydata-object" ><p style="margin:0">■ 作成完了</p><p style="margin:0" id="totalCountSalary"></p></h6> 
                 <h6 class="total-amount-paid" ><p style="margin:0">■ 支給総額</p><p style="margin:0;" id="totalCountAmount"></p></h6> 
                 <h6 class="total-premium" ><p style="margin:0">■ 保険料合計 </p><p style="margin:0" id="totalCountInsurance"></p></h6> 
                 <h6 class="withholding-amount"><p style="margin:0">■ 源泉徴収額</p><p style="margin:0" id="totalCountTaxIncome"></p></h6> 
@@ -130,12 +148,15 @@ html {
 
         <div style="display:flex; justify-content:space-between; padding:0 28px;">
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
-                <a href='#none' class='btn btn-warning disabled' id="salaryOk" name="salaryOk" onclick="return false;">給与データ承認</a>
-                <a href='/resources/salarydataedit?dates=<?php echo $this->dates?>&month=<?php echo $this->month?>' class='btn btn-warning'>一括作成済設定</a>
-            </p> 
+            <a href='' class='btn btn-warning disabled' id="salaryOk" name="salaryOk" onclick="return false;">給与個別承認</a>
+            <a href='' class='btn btn-warning disabled' id="salaryIrai" name="salaryIrai" onclick="return false;">給与個別依頼</a>
+            <a href='' class='btn btn-danger disabled' id="salaryCancel" name="salaryCancel" onclick="return false;">給与承認却下</a>
+            <a href='' class='btn btn-danger' id="salaryWriterCancel" name="salaryWriterCancel" onclick="return false;">給与承認取消要請</a>
+
+                </p> 
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
                 <!-- <a href='#none' onclick='downloaddata();return false;' class='btn btn-success'>PDFダウンロード</a> -->
-                <a href='' id='pdfAllDownload' class='btn btn-success'>PDFダウンロード</a>
+                <a href='' id='pdfAllDownload' class='btn btn-success disabled'>PDFダウンロード</a>
                 <a href='' class='btn btn-success disabled' id="salary_write" name="salary_write">給与明細書作成</a>
             </p>
         </div>
@@ -154,7 +175,7 @@ html {
 
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" id="mailsend" name="mailsend">メール配信</button>
+                        <button type="button" class="btn btn-primary" id="mailsend" name="mailsend">メール送信</button>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick='return false();'>閉じる</button>
                     </div>
                 </div>
@@ -192,12 +213,9 @@ html {
                 }
             }
         </script>
-
-
-        <div class='list' style='margin-top: 5px; margin-bottom: 20px;'>
+        <div class='list' id="originalTableDiv" style='margin-top: 5px; margin-bottom: 20px;'>
             <table class='table table-bordered' style='margin-bottom:0;'>
                 <thead>
-                    <!-- <tr class='thead'> -->
                     <th class='text-center'>No</th>
                     <th class='text-center'><input type='checkbox' onclick='checkAll(this);'></th>
                     <th class='text-center'>社員名</th>
@@ -211,117 +229,58 @@ html {
                     <th class='text-center'>備考</th>
                     </tr>
                 </thead>
-                <tbody id="selectedEmployeesTable">
-                <?php 
-                $aii = 1;  
-                if (sizeof($this->data['memberinfo']) > 0):
-                    $abci = 0;
-                    $idxExplode = explode(',', $salaryidx['employee_idxs']);
-                    foreach ($this->data['memberinfo'] as $l):
-                        if (in_array($l['employee_idx'], $idxExplode)):    
-                            $abci++;
-                            ?>
-                            <tr>
-                                <td class='text-center'><?php echo $aii++; ?></td>
-                                <td class='text-center'><input type='checkbox' name='salary[]' value='<?php echo $l['employee_idx']; ?>' onchange='toggleApprovalButton(this);' <?php echo in_array($l['employee_idx'], $idxExplode) ? 'checked' : ''; ?>></td>
-                                <td class='text-center' style="width:144px;">
-                                    <a href='/resources/salarydataedit?id=<?php echo $this->routeId; ?>&employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo (int)$this->dates; ?>&month=<?php echo (int)$this->month; ?>'>
-                                        <?php echo $l['employee_name_kanji_1'] . ' ' . $l['employee_name_kanji_2']; ?>
-                                    </a>
-                                </td>
-                                <td class='text-center'>
-                                    <?php switch ($l['employee_type']){
-                                        case '1': 
-                                            echo '正社員';
-                                            break;
-                                        case '2': 
-                                            echo '契約社員';
-                                            break;
-                                        case '3': 
-                                            echo 'アルバイト';
-                                            break;
-                                        case '4': 
-                                            echo 'その他';
-                                            break;
-                                        case '5': 
-                                            echo '役員';
-                                            break;
-                                        case '6': 
-                                            echo '個人事業主';
-                                            break;
-                                    }
-                                    ?>
-                                </td>
-                                <td class='text-center'><?php echo $l['grade_id']; echo $l['class_id'];?> - <?php echo $l['rank_id']; ?></td>
-                                <td class='text-right salary-amount'><?php echo number_format($l['total_salary_amount']); ?></td>
-                                <td class='text-right salary_deduction_amount'><?php echo number_format($l['total_salary_deduction_amount']); ?></td>
-                                <td class='text-right paid_deduction_amount'><?php echo number_format($l['salary_paid_deduction_amount']); ?></td>
-                                <td class="text-center statusClass" 
-                                    id="statusId-<?php echo $l['employee_idx']; ?>" 
-                                    name="status" 
-                                    data-id="<?php echo $l['employee_idx']; ?>" 
-                                    data-salary-status="<?php echo isset($l['salary_status']) ? $l['salary_status'] : ''; ?>">
-                                    <?php 
-                                        switch ($l['salary_status']) {
-                                            case 0:
-                                                echo '作成中';
-                                                break;
-                                            case 1:
-                                                echo '完了';
-                                                break;
-                                            case 2:
-                                                echo '承認';
-                                                break;
-                                        }
-                                    ?>
-                                </td>
-                                <td class='text-right'></td>
-                                <td class='text-left'><?php echo $l['comment']; ?></td>
-                                <td class="hidden salary-insurance" style="display:none" data-insurance="<?php echo $l['salary_total_social_insurance']; ?>"></td>
-                                <td class="hidden salary-taxincome" style="display:none" data-tax-income="<?php echo $l['salary_tax_income']; ?>"></td>
-                            </tr>
-                        <?php 
-                        endif;
-                    endforeach; 
-                endif; 
-                ?>
-
-                <?php if ($abci === 0): ?>
+                <tbody id="">
                     <tr>
                         <td colspan='11' class='text-center' style='padding-top:40px; padding-bottom:40px; font-weight:bold;'>
                             給与詳細作成をクリックしてください。
                         </td>
                     </tr>
-                <?php endif; ?>
                 </tbody>
             </table>
         </div>
-        <div id="paginationControls" class="pagination justify-content-center" style="display: flex; justify-content: center; margin: 10px 0px; "></div>
-<style>
 
-
-</style>
+        <div class="list" id="salaryDetailsDiv" style="display:none;margin-top: 5px; margin-bottom: 20px;">
+        <table class='table table-bordered' style='margin-bottom:0;'>
+            <thead>
+                <tr>
+                    <th class='text-center'>No</th>
+                    <th class='text-center'><input type='checkbox' onclick='checkAll(this);'></th>
+                    <th class='text-center'>社員名</th>
+                    <th class='text-center'>社員区分</th>
+                    <th class='text-center'>等級＆ランク</th>
+                    <th class='text-center'>支給総額</th>
+                    <th class='text-center'>控除総額</th>
+                    <th class='text-center'>差引支給額</th>
+                    <th class='text-center'>ステータス</th>
+                    <th class='text-center'>明細送付</th>
+                    <th class='text-center'>備考</th>
+                </tr>
+            </thead>
+            <tbody id="selectedEmployeesTable">
+            </tbody>
+        </table>
+    </div>
+    <div id="paginationControls" class="pagination justify-content-center" style="display: flex; justify-content: center; margin: 10px 0px; "></div>
+        
     <dt>備考</dt>
     <dd><input type="text" class="form-control" style="width:500px" name="total_memo" value="<?php echo $this->salaryidx['total_memo'] ?>"></dd>
     <dt>作成日</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="wdate" name="wdate" value='<?php echo isset($this->salaryidx['wdate']) ? $this->salaryidx['wdate'] : $today; ?>'/></dd>
+    <dd><input type='text' class='form-control' style="width: 125px;" readonly='readonly' id="wdate" name="wdate" value='<?php echo isset($this->salaryidx['wdate']) ? $this->salaryidx['wdate'] : $today; ?>'/></dd>
     <dt>作成者</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' name="writer" value="<?php echo isset($this->salaryidx['writer']) ? $this->salaryidx['writer'] : $_SESSION["userInfo"]["user_name"]; ?>"/></dd>
+    <dd><input type='text' class='form-control' style="width: 125px;" readonly='readonly' name="writer" value="<?php echo isset($this->salaryidx['writer']) ? $this->salaryidx['writer'] : $_SESSION["userInfo"]["user_name"]; ?>"/></dd>
     <dt>承認日</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="approve_date" name="approve_date" value='<?php echo isset($this->salaryidx['approve_date']) ? $this->salaryidx['approve_date'] : $today; ?>'/></dd>
+    <dd><input type='text' class='form-control' style="width: 125px;" readonly='readonly' id="approve_date" name="approve_date" value='<?php echo isset($this->salaryidx['approve_date']) ? $this->salaryidx['approve_date'] : $today; ?>'/></dd>
     <dt>承認者</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' name="approver"/></dd>
+    <dd><input type='text' class='form-control' style="width: 125px;" readonly='readonly' name="approver"/></dd>
     <dt>更新日</dt>
-    <dd><input type='text' class='form-control' style="width:150px" readonly='readonly' id="update" name="update" value='<?php echo isset($this->salaryidx['update']) ? $this->salaryidx['update'] : $today; ?>'/></dd>
+    <dd><input type='text' class='form-control' style="width: 125px;" readonly='readonly' id="update" name="update" value='<?php echo isset($this->salaryidx['update']) ? $this->salaryidx['update'] : $today; ?>'/></dd>
     </dl>
     </div>
     </form>
     <p class="text-center">
-      <button class="btn btn-warning" id="submitId" onclick="validationCheck()">登録</button>		
-      <button class="btn btn-secondary" onclick="location.href='/resources/salarydata'">戻る</button>
+        <button class="btn btn-warning " id="submitId" onclick="validationCheck()">登録</button>		
+        <button class="btn btn-secondary" onclick="location.href='/resources/salarydata'">戻る</button>
     </p>
-
-
 
     <div class="modal" tabindex="-1" role="dialog" id="submitLoading">
         <div class="modal-dialog modal-dialog-centered" role="document">
@@ -333,31 +292,136 @@ html {
         </div>
     </div>
 
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // hidden input에서 값 가져오기
+        var currentManagerIdx = document.getElementById('currentManagerIdx').value;
+        var firstManager = document.getElementById('firstManager').value;
+        var secondManager = document.getElementById('secondManger').value;
+        var firstWriteManager = document.getElementById('firstWriteManager').value;
+        var secondWriteManager = document.getElementById('secondWriteManager').value;
+
+        // 버튼 요소
+        var salaryOkButton = document.getElementById('salaryOk');
+        var salaryIraiButton = document.getElementById('salaryIrai');
+        var salaryCancelButton = document.getElementById('salaryCancel');
+        var salaryWriterCancelButton = document.getElementById('salaryWriterCancel');
+        
+        if (salaryOkButton && salaryIraiButton) { // 버튼이 존재하는지 확인
+            // currentManagerIdx 값에 따라 버튼 표시 변경
+            if (currentManagerIdx == firstManager || currentManagerIdx == secondManager) {
+                salaryOkButton.style.display = 'inline-block'; // 보이기
+                salaryCancelButton.style.display = 'inline-block'; // 보이기
+                salaryIraiButton.style.display = 'none'; // 숨기기
+                salaryWriterCancelButton.style.display = 'none'; // 숨기기
+            } else if (currentManagerIdx == firstWriteManager || currentManagerIdx == secondWriteManager) {
+                salaryOkButton.style.display = 'none'; // 숨기기
+                salaryCancelButton.style.display = 'none'; // 숨기기
+                salaryIraiButton.style.display = 'inline-block'; // 보이기
+                salaryWriterCancelButton.style.display = 'inline-block'; // 보이기
+            } else {
+                salaryOkButton.style.display = 'none'; // 숨기기
+                salaryCancelButton.style.display = 'none'; // 숨기기
+                salaryIraiButton.style.display = 'none'; // 보이기
+                salaryWriterCancelButton.style.display = 'none'; // 보이기
+        }
+        } else {
+            console.error('salaryOk or salaryIrai button not found!');
+        }
+    });
+</script>
+
+</script>
+
+
 
 <script>
+document.getElementById('showButton').onclick = function() {
+    saveSalaryList();
+    resetTable2();
+    event.preventDefault();
+};
+
+function saveSalaryList() {
+    const id = getQueryParam('id');
+    if (id == null) {
+        const xhr = new XMLHttpRequest();
+        const postData = new FormData();
+        const showButton = document.getElementById('showButton');
+
+        const year = getQueryParam('dates');
+        const month = getQueryParam('month');
+        const type = document.getElementById('salary_type').value;
+        const title = document.getElementById('salaryTitle').value;
+        const payment_date = document.getElementById('payment_date').value;
+        const transmission_date = document.getElementById('transmission_date').value;
+
+        postData.append('year', year);  
+        postData.append('month', month);  
+        postData.append('salary_type', type);  
+        postData.append('salary_title', title);  
+        postData.append('payment_date', payment_date);  
+        postData.append('transmission_date', transmission_date);  
+
+        xhr.open("POST", "saveSalaryList", true);
+        xhr.onload = () => {
+            if (xhr.status === 200) {
+                try {
+                    const result = JSON.parse(xhr.responseText);
+
+                    if (result.status === 'success') {
+                        location.href = '/resources/salarydatadetail?id=' + result.emymIdx + '&dates=' + year + '&month=' + month;
+                    } else if (result.status === 'error') {
+                        alert(result.message);  // 오류 메시지
+                    }
+
+                } catch (error) {
+                    console.error('JSON parsing error:', error);
+                    alert('An issue occurred while processing the response.');
+                }
+            } else {
+                console.error('HTTP error:', xhr.status);
+                alert('An error occurred while processing the request.');
+            }
+        };
+
+        xhr.onerror = () => {
+            console.error('Network error occurred');
+            alert('A problem occurred while communicating with the server.');
+        };
+
+        xhr.send(postData); // 데이터 전송
+    }
+}
     function showSalaryDetails() {
-    const memberInfo = <?php echo json_encode($this->data['memberinfo']); ?>;
-    const year = <?php echo json_encode($this->dates); ?>;
-    const month = <?php echo json_encode($this->month); ?>;
-    // 이미 체크된 직원 인덱스를 가져옵니다.
-    const checkedEmployees = Array.from(document.querySelectorAll("input[name='salary[]']:checked")).map(checkbox => checkbox.value);
+        const memberInfo = <?php echo json_encode($data['memberinfo']); ?>;
+        console.log(memberInfo);
+        const year = <?php echo json_encode($this->dates); ?>;
+        const month = <?php echo json_encode($this->month); ?>;
+        const routeId = <?php echo json_encode($this->routeId); ?>;
+        
+        const checkedEmployees = Array.from(document.querySelectorAll("input[name='salary[]']:checked"));
 
-    const selectedTable = document.getElementById("selectedEmployeesTable");
-    selectedTable.innerHTML = ""; // 기존 내용을 지움
+        const checkedValues = checkedEmployees.map(checkbox => checkbox.value);
 
-    // memberInfo가 배열이고 비어 있지 않은지 확인
-    if (Array.isArray(memberInfo) && memberInfo.length > 0) {
-        memberInfo.forEach((employee, index) => {
-            const employeeLink = `/resources/salarydataedit?employee_idx=${employee['employee_idx']}&dates=${year}&month=${month}`;
-            
-            // 체크박스의 checked 속성을 설정합니다.
-            const isChecked = checkedEmployees.includes(employee['employee_idx'].toString());
+        document.getElementById("originalTableDiv").style.display = "none";
+        document.getElementById("salaryDetailsDiv").style.display = "block";
 
-            selectedTable.innerHTML += `
+        const selectedTable = document.getElementById("selectedEmployeesTable");
+        selectedTable.innerHTML = ""; // 기존 내용을 지움
+        // 데이터가 있을 경우 테이블을 채웁니다.
+        if (Array.isArray(memberInfo) && memberInfo.length > 0) {
+            memberInfo.forEach((employee, index) => {
+                let employeeLink = `/resources/salarydataedit?employee_idx=${employee['employee_idx']}&dates=${year}&month=${month}`;
+                if (routeId) {
+                    employeeLink = `/resources/salarydataedit?id=${routeId}&employee_idx=${employee['employee_idx']}&dates=${year}&month=${month}`;
+                }
+                // const isChecked = checkedEmployees.includes(employee['employee_idx'].toString());
+                selectedTable.innerHTML += `
                 <tr>
                     <td class='text-center'>${index + 1}</td>
                     <td class='text-center'>
-                        <input type='checkbox' id="newCheck" name='salary[]' value='${employee['employee_idx']}' onchange='toggleApprovalButton(this);' ${isChecked ? 'checked' : ''}>
+                        <input type='checkbox' id="newCheck_${employee['employee_idx']}" name='salary[]' value='${employee['employee_idx']}' onchange='toggleApprovalButton(this);'>
                     </td>
                     <td class='text-center' style="width:144px;">
                         <a href='${employeeLink}'>${employee['employee_name_kanji_1']} ${employee['employee_name_kanji_2']}</a>
@@ -367,43 +431,58 @@ html {
                         ${employee['grade_id'] ? employee['grade_id'] : ''}${employee['class_id'] ? employee['class_id'] : ''} - ${employee['rank_id'] ? employee['rank_id'] : ''}
                     </td>
                     <td class='text-right salary-amount'>
-                        ${numberWithCommas(employee['total_salary_amount'] || 0)}
+                        ${numberWithCommas(employee['total_salary_amount'] || '')}
                     </td>
                     <td class='text-right salary_deduction_amount'>
-                        ${numberWithCommas(employee['total_salary_deduction_amount'] || 0)}
+                        ${numberWithCommas(employee['total_salary_deduction_amount'] || '0')}
                     </td>
                     <td class='text-right paid_deduction_amount'>
-                        ${numberWithCommas(employee['salary_paid_deduction_amount'] || 0)}
+                        ${numberWithCommas(employee['salary_paid_deduction_amount'] || '0')}
                     </td>
-                    <td class='text-center statusClass' data-salary-status="${employee['salary_status']}">
-                        ${getSalaryStatus(employee['salary_status'])}
+                    <td class="text-center statusClass" 
+                        data-id="${employee['employee_idx'] || 'なし'}" 
+                        data-salary-status="${employee['salary_status'] || 'なし'}">
+                        ${getSalaryStatus(employee['salary_status'] || '')}
                     </td>
-                    <td class='text-right'></td>
+                    <td class='text-center'>${employee['sending_statement_date']|| ''}</td>
                     <td class="text-left">
                         ${employee['comment'] || ''}
                     </td>
                     <td class="hidden salary-insurance" style="display:none" data-insurance="${employee['salary_total_social_insurance']}"></td>
                     <td class="hidden salary-taxincome" style="display:none" data-tax-income="${employee['salary_tax_income']}"></td>
+                    <td class="hidden salary_tax_amount" style="display:none" data-tax-amount="${employee['salary_tax_amount']}"></td>
+                </tr>
+                `;
+            });
+        } else {
+            selectedTable.innerHTML = `
+                <tr>    
+                    <td colspan='11' class='text-center' style='padding-top:40px;padding-bottom:40px;font-weight:bold;'>データがありません。</td>
                 </tr>`;
-        });
-    } else {
-        selectedTable.innerHTML = `
-            <tr>
-                <td colspan='11' class='text-center' style='padding-top:40px;padding-bottom:40px;font-weight:bold;'>データがありません。</td>
-            </tr>`;
+        }
+
+        setupPaginations();
+        displayPages(1); // 첫 페이지 표시
     }
 
-    setupPaginations();
-    displayPages(1); // 첫 페이지 표시
-}
+// 원래 테이블로 돌아가는 함수
+// function backToOriginalTable() {
+//     // 급여 상세 테이블을 숨기고 원래 테이블을 보여줍니다.
+//     document.getElementById("originalTableDiv").style.display = "block";
+//         document.getElementById("salaryDetailsDiv").style.display = "none";
+
+//         document.getElementById("showButton").style.pointerEvents = "auto";
+// document.getElementById("showButton").style.opacity = "1";  // 원래 상태로 돌아옴
+//         // "戻る" 버튼을 숨깁니다.
+//         document.getElementById("backButton").style.display = "none";
+// }
 function setupPaginations() {
     const tableRows = Array.from(document.querySelectorAll("#selectedEmployeesTable tr"));
-    const rowsPerPage = 10; // 페이지당 표시할 항목 수
+    const rowsPerPage =10; // 페이지당 표시할 항목 수
     const totalRows = tableRows.length;
     const pageCount = Math.ceil(totalRows / rowsPerPage);
     const paginationContainer = document.getElementById("paginationControls");
     paginationContainer.innerHTML = ""; // 초기화
-
     // Bootstrap 페이지네이션 구조 생성
     const ul = document.createElement("ul");
     ul.className = "pagination justify-content-center";
@@ -476,7 +555,7 @@ function displayPages(page) {
     // 현재 페이지 활성화
     const pageItems = document.querySelectorAll(".pagination .page-item");
     pageItems.forEach((item) => item.classList.remove("active"));
-    // pageItems[page].classList.add("active");
+    pageItems[page].classList.add("active");
 }
 
 // 페이지네이션 초기 설정
@@ -503,8 +582,11 @@ document.addEventListener("DOMContentLoaded", function () {
     function getSalaryStatus(status) {
         switch (status) {
             case '0': return '作成中';
-            case '1': return '完了';
-            case '2': return '承認';
+            case '1': return '作成完了';
+            case '2': return '承認済';
+            case '3': return '承認中';
+            default: return "";
+
         }
     }
 
@@ -537,11 +619,11 @@ function submitSelected() {
     }
 
     // 체크된 값들을 숨겨진 input에 저장
-    document.getElementById("employee_idxs").value = checkedIdxs.join(',');
+    // document.getElementById("employee_idxs").value = checkedIdxs.join(',');
 
-    // 폼 제출 (폼 ID에 따라 수정)
-    // 예: document.forms['yourFormId'].submit();
-    console.log("선택된 직원 인덱스: " + document.getElementById("employee_idxs").value);
+    // // 폼 제출 (폼 ID에 따라 수정)
+    // // 예: document.forms['yourFormId'].submit();
+    // console.log("선택된 직원 인덱스: " + document.getElementById("employee_idxs").value);
     
     // 실제로 폼을 제출하려면 주석 해제
     validationCheck()
@@ -582,16 +664,8 @@ function validationCheck(event) {
     return false;
   }
 
-  // 체크된 항목이 없는지 확인
-  if (checkedIdxs.length === 0) {
-    alert("少なくとも1人の社員を選択してください。");
-
-    event.preventDefault(); 
-    return false;
-  }
-
   // 체크된 값들을 숨겨진 input에 저장
-  document.getElementById("employee_idxs").value = checkedIdxs.join(',');
+//   document.getElementById("employee_idxs").value = checkedIdxs.join(',');
 
   // 폼 제출을 위해 확인 메시지 표시
   submitForm(event);
@@ -604,15 +678,28 @@ function submitForm(event) {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    toggleApprovalButton(); // 페이지 로드 시 체크박스 상태에 따라 승인 버튼 상태 설정
+    toggleApprovalButton();
 });
 
 
 function toggleApprovalButton() {
-    const approvalButton = document.getElementById('salaryOk');
-    const checkboxes = document.getElementsByName('salary[]');
+    const approvalButton = document.getElementById('salaryOk'); //給与個別承認ボタン
+    const approvalCancelButton = document.getElementById('salaryCancel'); //給与個別承認ボタン
+    const approvalWriterCancelButton = document.getElementById('salaryWriterCancel'); //給与個別承認ボタン
+    const approvalIraiButton = document.getElementById('salaryIrai'); //依頼ボタン
+    const checkboxes = document.getElementsByName('salary[]'); //checkbox
     const allCheckbox = document.getElementById('checkAll');
     const statementButton = document.getElementById('salary_write');
+    const pdfAllDownloadButton = document.getElementById('pdfAllDownload');
+
+    const firstManager = document.getElementById('firstManager').value;
+    const secondManger = document.getElementById('secondManger').value;
+
+    const firstWriteManager = document.getElementById('firstWriteManager').value;
+    const secondWriteManager = document.getElementById('secondWriteManager').value;
+
+    const currentManagerIdx = document.getElementById('currentManagerIdx').value;
+    
     let totalAmount = 0;
     let totalInsurance = 0;
     let totalTaxIncome = 0;
@@ -620,7 +707,14 @@ function toggleApprovalButton() {
 
     let hasDisapprovedStatus = false;
     let hasApprovedStatus = false;
+    let hasApprovedCancelStatus = false;
+    let hasApprovedWriterCancelStatus = false;
+    let hasIraiApproveStatus = false;
+    let hasNoWriterStatus = false;
+    let hasNoOkStatus = false;
     let hasStatementApprovedStatus = false;
+    let hasEmptyStatus = false; // 'なし' 상태 여부 체크
+    let hasOnlyIraiStatus = false;
 
     Array.from(checkboxes).forEach(cb => {
         if (cb.checked) {
@@ -628,25 +722,58 @@ function toggleApprovalButton() {
             const tdElement = row.querySelector('.text-center.statusClass');
             if (tdElement) {
                 const salaryStatus = tdElement.getAttribute('data-salary-status');
-                if (salaryStatus == 1) {
-                    hasApprovedStatus = true;
-                } else if (salaryStatus == 2) {
-                    hasStatementApprovedStatus = true;
-                } else {
-                    hasDisapprovedStatus = true;
+                if (salaryStatus == 3 && (currentManagerIdx == firstManager || currentManagerIdx == secondManger)) {
+                    hasApprovedStatus = true; 
+                    hasApprovedCancelStatus = true;
+
+                } 
+                if (salaryStatus == 2 && (currentManagerIdx == firstManager || currentManagerIdx == secondManger)) {
+                    hasStatementApprovedStatus = true; // salaryStatus == 2 체크
+
+                } 
+                if (salaryStatus == 'なし' || salaryStatus === null || salaryStatus === '') {
+                    hasEmptyStatus = true; // 'なし' 상태 체크
+
                 }
+                if (salaryStatus != 3 && salaryStatus != 2 && salaryStatus != 1 && salaryStatus != 'なし') {
+                    hasDisapprovedStatus = true; // 다른 상태 체크
+
+                }
+                if (salaryStatus == 3 && (currentManagerIdx == firstWriteManager || currentManagerIdx == secondWriteManager)) {
+                    hasNoOkStatus = true;
+
+                } 
+
+                if (salaryStatus == 1 && (currentManagerIdx == firstWriteManager || currentManagerIdx == secondWriteManager)) {
+                    hasIraiApproveStatus = true;
+
+                }
+                
+                if (salaryStatus == 1 && (currentManagerIdx == firstManager || currentManagerIdx == secondManger)) {
+                    hasNoWriterStatus = true;
+
+                }
+                if (salaryStatus == 2  && (currentManagerIdx == firstWriteManager || currentManagerIdx == secondWriteManager)){
+                    hasOnlyIraiStatus = true;
+                    hasApprovedWriterCancelStatus = true;
+                }
+
             }
         }
     });
-
     const isAnyChecked = Array.from(checkboxes).some(cb => cb.checked);
+    let checkedIdx = [];
 
-    if (isAnyChecked && hasApprovedStatus && !hasDisapprovedStatus && !hasStatementApprovedStatus) {
+    if (!isAnyChecked || hasStatementApprovedStatus || hasNoWriterStatus|| hasEmptyStatus || hasDisapprovedStatus) {
+        approvalButton.classList.add('disabled');
+        approvalCancelButton.classList.add('disabled');
+    } else if (hasApprovedStatus && hasApprovedCancelStatus && !hasStatementApprovedStatus && !hasEmptyStatus) {
         approvalButton.classList.remove('disabled');
+        approvalCancelButton.classList.remove('disabled');
 
         approvalButton.onclick = function() {
             if(confirm("承認しますか？")){
-                const checkedIdx = [];
+                checkedIdx = [];
                 for (var i = 0; i < checkboxes.length; i++) {
                     if (checkboxes[i].checked) {
                         checkedIdx.push(checkboxes[i].value);
@@ -654,13 +781,67 @@ function toggleApprovalButton() {
                 }
                 approveFunction(checkedIdx)
             }
+            event.preventDefault();
         };
-    }else if(isAnyChecked && hasApprovedStatus && !hasDisapprovedStatus){
-        approvalButton.classList.add('disabled');
 
-    } else if (isAnyChecked && hasStatementApprovedStatus && !hasDisapprovedStatus) {
-            statementButton.classList.remove('disabled');
-            const checkedStatementIdx = [];
+        approvalCancelButton.onclick = function() {
+            const routeIdv=routeId.value;
+            checkedIdx = [];
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].checked) {
+                        checkedIdx.push(checkboxes[i].value);
+                    }
+                }
+            approveCancelFunction(year,month,routeIdv,checkedIdx)
+            event.preventDefault();
+        };
+    } else {
+        approvalButton.classList.add('disabled');
+        approvalCancelButton.classList.add('disabled');
+    }
+
+    if (!isAnyChecked || hasApprovedStatus || hasNoOkStatus || hasOnlyIraiStatus || hasEmptyStatus || hasDisapprovedStatus) {
+        approvalIraiButton.classList.add('disabled');
+
+    } 
+    else if(hasIraiApproveStatus && !hasEmptyStatus && !hasOnlyIraiStatus){
+        approvalIraiButton.classList.remove('disabled');
+        const checkedIraiIdx = [];
+        
+        for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+                    const row = checkboxes[i].closest('tr');
+                    const tdElement = row.querySelector('.text-center.statusClass');
+                    
+                    if (tdElement) {
+                        const salaryStatus = tdElement.getAttribute('data-salary-status');
+                        if (salaryStatus == 1) {
+                            checkedIraiIdx.push(checkboxes[i].value); 
+                        }
+                    }
+                }
+            }
+        
+        const countCheckedIrai = checkedIraiIdx.length;
+        approvalIraiButton.onclick = function() {
+  
+            const routeIdv=routeId.value;
+            sendIraiToManagerFunction(year,month,routeIdv,countCheckedIrai,checkedIraiIdx)
+            event.preventDefault();
+        };
+    }
+
+    
+
+    if (!isAnyChecked || hasApprovedStatus  && approvalCancelButton || hasEmptyStatus || hasDisapprovedStatus) {
+        statementButton.classList.add('disabled');
+        pdfAllDownloadButton.classList.add('disabled');    
+    } 
+    else if (isAnyChecked && hasStatementApprovedStatus  && !hasEmptyStatus) {
+        approvalCancelButton.classList.remove('disabled');
+        statementButton.classList.remove('disabled');
+        pdfAllDownloadButton.classList.remove('disabled');
+        const checkedStatementIdx = [];
             
             for (var i = 0; i < checkboxes.length; i++) {
                 if (checkboxes[i].checked) {
@@ -676,55 +857,101 @@ function toggleApprovalButton() {
                     }
                 }
             }
-            
-            if (checkedStatementIdx.length > 0) {
-                // pdfmodalFunction(checkedStatementIdx);
-    } else {
-        approvalButton.classList.add('disabled');
-    }
+            approvalCancelButton.onclick = function() {
+            const routeIdv=routeId.value;
+            checkedIdx = [];
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].checked) {
+                        checkedIdx.push(checkboxes[i].value);
+                    }
+                }
+            approveCancelFunction(year,month,routeIdv,checkedIdx)
+            event.preventDefault();
+        };
+        }
+        
 
-    if (isAnyChecked && hasStatementApprovedStatus && !hasDisapprovedStatus) {
-        statementButton.classList.remove('disabled');
-    } else {
-        statementButton.classList.add('disabled');
-    }
+        // if (!isAnyChecked || hasApprovedStatus || hasNoOkStatus  || hasIraiApproveStatus || hasEmptyStatus || hasDisapprovedStatus) {
+        if (!isAnyChecked ) {
+            approvalWriterCancelButton.style.display = 'none';
+        }
+        else if(isAnyChecked && hasApprovedWriterCancelStatus ){
+            approvalWriterCancelButton.style.display = 'block';
+            const otherStatuses = [];
+            Array.from(checkboxes).forEach(cb => {
+                if (cb.checked) {
+                    const row = cb.closest('tr');
+                    const tdElement = row.querySelector('.text-center.statusClass');
+                    if (tdElement) {
+                        const salaryStatus = tdElement.getAttribute('data-salary-status');
+                        if (salaryStatus !== '2') { // hasApprovedWriterCancelStatus와 관련 없는 상태들
+                            otherStatuses.push(salaryStatus);
+                        }
+                    }
+                }
+            });
+
+            // 상태를 alert로 출력
+            if (otherStatuses.length > 0) {
+            }
+            approvalWriterCancelButton.onclick = function() {
+                event.preventDefault();
+                if (otherStatuses.length > 0) {
+                // validation 실패 시 "stop" 메시지 표시
+                alert("承認済みのデータのみ選択してください。");
+                return; // 클릭 이벤트 중단
+            }
+
+            const routeIdv=routeId.value;
+            checkedIdx = [];
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].checked) {
+                        checkedIdx.push(checkboxes[i].value);
+                    }
+                }
+            approveCancelRequestFunction(year,month,routeIdv,checkedIdx)
+            event.preventDefault();
+        };
+        }
+        else{
+            approvalWriterCancelButton.style.display = 'none';
+        }
 
     // 금액 합산 로직
-    Array.from(checkboxes).forEach(cb => {
-        if (cb.checked) {
-            const row = cb.closest('tr');
-            const salaryAmount = row.querySelector('.salary-amount');
-            if (salaryAmount) {
-                const amountValue = parseFloat(salaryAmount.textContent.replace(/,/g, '')) || 0;
-                totalAmount += amountValue;
-                count++;
-            }
+    // Array.from(checkboxes).forEach(cb => {
+    //     if (cb.checked) {
+    //         const row = cb.closest('tr');
+    //         const salaryAmount = row.querySelector('.salary-amount');
+    //         if (salaryAmount) {
+    //             const amountValue = parseFloat(salaryAmount.textContent.replace(/,/g, '')) || 0;
+    //             totalAmount += amountValue;
+    //             count++;
+    //         }
 
-            const salaryInsurance = row.querySelector('.salary-insurance');
-            if (salaryInsurance) {
-                const insuranceValue = parseFloat(salaryInsurance.getAttribute('data-insurance')) || 0;
-                totalInsurance += insuranceValue;
-            }
+    //         const salaryInsurance = row.querySelector('.salary-insurance');
+    //         if (salaryInsurance) {
+    //             const insuranceValue = parseFloat(salaryInsurance.getAttribute('data-insurance')) || 0;
+    //             totalInsurance += insuranceValue;
+    //         }
 
-            const salaryTaxIncome = row.querySelector('.salary-taxincome');
-            if (salaryTaxIncome) {
-                const taxIncomeValue = parseFloat(salaryTaxIncome.getAttribute('data-tax-income')) || 0;
-                totalTaxIncome += taxIncomeValue;
-            }
-        }
-    });
+    //         const salaryTaxIncome = row.querySelector('.salary-taxincome');
+    //         if (salaryTaxIncome) {
+    //             const taxIncomeValue = parseFloat(salaryTaxIncome.getAttribute('data-tax-income')) || 0;
+    //             totalTaxIncome += taxIncomeValue;
+    //         }
+    //     }
+    // });
 
     // 합계 표시
-    document.getElementById('totalCountSalary').textContent = count.toLocaleString() + "名";
-    document.getElementById('totalCountAmount').textContent = totalAmount.toLocaleString() + "円";
-    document.getElementById('totalCountInsurance').textContent = totalInsurance.toLocaleString() + "円";
-    document.getElementById('totalCountTaxIncome').textContent = totalTaxIncome.toLocaleString() + "円";
+    // document.getElementById('totalCountAmount').textContent = totalAmount.toLocaleString() + "円";
+    // document.getElementById('totalCountInsurance').textContent = totalInsurance.toLocaleString() + "円";
+    // document.getElementById('totalCountTaxIncome').textContent = totalTaxIncome.toLocaleString() + "円";
 
     document.getElementById('hiddenCA').value = totalAmount;
     document.getElementById('hiddenCI').value = totalInsurance;
     document.getElementById('hiddenCT').value = totalTaxIncome;
     }
-}
+
     function checkAll(selectAllCheckbox) {
         const checkboxes = document.getElementsByName('salary[]');
         for (let checkbox of checkboxes) {
@@ -746,12 +973,20 @@ function toggleApprovalButton() {
     var salaryTaxIncomes = document.querySelectorAll('[data-tax-income]');
     var totalTaxIncome = 0;
 
-    for (var i = 0; i < checks.length; i++) {
-        if (checks[i].checked) {
-            checkCount++;
+    var salaryTaxAmounts = document.querySelectorAll('[data-tax-amount]');
+    var totalTaxAmount = 0;
+
+    const countList = <?php echo $countList; ?>;
+    const statusCells = document.querySelectorAll('td.statusClass');
+    let statusCount = 0;
+
+    statusCells.forEach(cell => {
+        const salaryStatus = cell.getAttribute('data-salary-status');
+        if (salaryStatus == '1' || salaryStatus == '2' || salaryStatus == '3' || salaryStatus == '4') {
+            statusCount++;
         }
-    }
-    document.getElementById("totalCountSalary").textContent = checkCount + "名";
+    });
+    document.getElementById("totalCountSalary").textContent = statusCount + "/" + countList + "名";
     
     salaryAmounts.forEach(function(cell) {
         var amount = parseInt(cell.textContent.replace(/,/g, '').trim(), 10);
@@ -769,7 +1004,13 @@ function toggleApprovalButton() {
         var taxIncome = parseInt(cell.getAttribute('data-tax-income'), 10);
         totalTaxIncome += isNaN(taxIncome) ? 0 : taxIncome;
     });
-    document.getElementById("totalCountTaxIncome").textContent = new Intl.NumberFormat().format(totalTaxIncome) + "円";
+
+    salaryTaxAmounts.forEach(function(cell) {
+        var taxAmount = parseInt(cell.getAttribute('data-tax-amount'), 10);
+        totalTaxAmount += isNaN(taxAmount) ? 0 : taxAmount;
+    });
+
+    document.getElementById("totalCountTaxIncome").textContent = new Intl.NumberFormat().format(totalTaxIncome + totalTaxAmount)  + "円";
 
     document.getElementById('hiddenCA').value = totalAmount;
     document.getElementById('hiddenCI').value = totalInsurance;
@@ -777,92 +1018,6 @@ function toggleApprovalButton() {
 
 });
 
-
-document.addEventListener("DOMContentLoaded", function () {
-    const rowsPerPage =10; // 페이지당 표시할 항목 수
-    const tableRows = Array.from(document.querySelectorAll("#selectedEmployeesTable tr"));
-    const totalRows = tableRows.length;
-    const pageCount = Math.ceil(totalRows / rowsPerPage);
-    let currentPage = 1;
-
-    function displayPage(page) {
-        const start = (page - 1) * rowsPerPage;
-        const end = start + rowsPerPage;
-
-        tableRows.forEach((row, index) => {
-            row.style.display = (index >= start && index < end) ? "table-row" : "none";
-        });
-    }
-
-    function setupPagination() {
-        const paginationContainer = document.getElementById("paginationControls");
-        paginationContainer.innerHTML = ""; // 초기화
-
-        // Bootstrap 페이지네이션 사용
-        const ul = document.createElement("ul");
-        ul.classList.add("pagination");
-
-        // 이전 버튼
-        const prevItem = document.createElement("li");
-        prevItem.className = `page-item ${currentPage === 1 ? "disabled" : ""}`;
-        const prevLink = document.createElement("a");
-        prevLink.className = "page-link";
-        prevLink.href = "#";
-        prevLink.innerHTML = "&laquo;";
-        prevLink.onclick = function (event) {
-            event.preventDefault();
-            if (currentPage > 1) {
-                currentPage--;
-                displayPage(currentPage);
-                setupPagination();
-            }
-        };
-        prevItem.appendChild(prevLink);
-        ul.appendChild(prevItem);
-
-        // 페이지 번호
-        for (let i = 1; i <= pageCount; i++) {
-            const pageItem = document.createElement("li");
-            pageItem.className = `page-item ${i === currentPage ? "active" : ""}`;
-            const pageLink = document.createElement("a");
-            pageLink.className = "page-link";
-            pageLink.href = "#";
-            pageLink.innerText = i;
-            pageLink.onclick = function (event) {
-                event.preventDefault();
-                currentPage = i;
-                displayPage(currentPage);
-                setupPagination();
-            };
-            pageItem.appendChild(pageLink);
-            ul.appendChild(pageItem);
-        }
-
-        // 다음 버튼
-        const nextItem = document.createElement("li");
-        nextItem.className = `page-item ${currentPage === pageCount ? "disabled" : ""}`;
-        const nextLink = document.createElement("a");
-        nextLink.className = "page-link";
-        nextLink.href = "#";
-        nextLink.innerHTML = "&raquo;";
-        nextLink.onclick = function (event) {
-            event.preventDefault();
-            if (currentPage < pageCount) {
-                currentPage++;
-                displayPage(currentPage);
-                setupPagination();
-            }
-        };
-        nextItem.appendChild(nextLink);
-        ul.appendChild(nextItem);
-
-        paginationContainer.appendChild(ul);
-    }
-
-    // 초기 설정
-    displayPage(currentPage);
-    setupPagination();
-});
 
 
 $.datepicker.setDefaults({
@@ -881,17 +1036,22 @@ $.datepicker.setDefaults({
 });
 
 $(function () {
-  $('.datepicker').datepicker();
+    $('.datepicker').datepicker();
 });
 
 function approveFunction(checkedIdx) {
     let completedRequests = 0;
     const totalRequests = checkedIdx.length;
+    const statementButton = document.getElementById('salary_write');
+    const pdfAllDownloadButton = document.getElementById('pdfAllDownload');
+    const routeId = document.getElementById('routeId').value;
     checkedIdx.forEach(idx => {
         const xhr = new XMLHttpRequest();
         const postData = new FormData();
-        
         postData.append('id', idx);  
+        postData.append('routeId', routeId);  
+        postData.append('year', year);  
+        postData.append('month', month);  
 
         xhr.open("POST", "changeStatus", true);
 
@@ -901,17 +1061,19 @@ function approveFunction(checkedIdx) {
                 if (result === "success") {
                     const statusElement = document.querySelector(`.statusClass[data-id="${idx}"]`);
                     if (statusElement) {
-                        statusElement.textContent = '承認';
+                        statusElement.textContent = '承認済';
                         statusElement.setAttribute('data-salary-status', '2'); 
+                        statementButton.classList.remove('disabled');
+                        pdfAllDownloadButton.classList.remove('disabled');
                     }
                 }
-
             } else {
                 console.error("サーバエラー:", xhr.status);
             }
             completedRequests++;
             if (completedRequests === totalRequests) {
-                alert("承認が完了しました。");
+                alert("承認しました。");
+                location.reload()
             }
         };
 
@@ -922,6 +1084,84 @@ function approveFunction(checkedIdx) {
         xhr.send(postData);
     });
 }
+
+function approveCancelFunction(year,month,routeIdv,checkedIdx) {
+    if (confirm("却下しますか？")) {
+        // OK 버튼을 누르면 submitLoading 모달을 띄운다
+        $('#submitLoading').modal('show');
+        document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与個別却下中。。。<br>少々お待ちください。</span>";
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "cancelStatus", true);
+
+        const iraiTitle = document.getElementById('salaryTitle').value
+        let sts = "cancel"
+        const postData = new FormData();        
+        postData.append("dates", year); // year 추가
+        postData.append("month", month); // month 추가
+        postData.append("id", routeIdv); // month 추가
+        postData.append("title", iraiTitle); // month 추가
+        postData.append("IraiIdxs", checkedIdx); // month 추가
+        postData.append("status", sts); // month 추가
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                const responseData = JSON.parse(xhr.responseText);
+                if (responseData.status === "OK") {
+                    alert("却下しました。");
+                    $('#submitLoading').modal('hide');
+                    $("#salaryModal").modal("hide");
+
+                    location.reload();
+                }
+                console.log(responseData);
+            } else {
+                console.log("メール送信に失敗しました。");
+            }
+        };
+
+        xhr.send(postData);
+    }
+}
+
+
+
+function approveCancelRequestFunction(year,month,routeIdv,checkedIdx) {
+    if (confirm("取消要請しますか？")) {
+        // OK 버튼을 누르면 submitLoading 모달을 띄운다
+        $('#submitLoading').modal('show');
+        document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 取消要請中。。。<br>少々お待ちください。</span>";
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "cancelRequest", true);
+        const iraiTitle = document.getElementById('salaryTitle').value
+        const postData = new FormData();        
+        postData.append("dates", year); // year 추가
+        postData.append("month", month); // month 추가
+        postData.append("id", routeIdv); // month 추가
+        postData.append("title", iraiTitle); // month 추가
+        postData.append("IraiIdxs", checkedIdx); // month 추가
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                const responseData = JSON.parse(xhr.responseText);
+                if (responseData.status === "OK") {
+                    alert("取消要請しました。");
+                    $('#submitLoading').modal('hide');
+                    $("#salaryModal").modal("hide");
+
+                    location.reload();
+                }
+                console.log(responseData);
+            } else {
+                console.log("メール送信に失敗しました。");
+            }
+        };
+
+        xhr.send(postData);
+    }
+}
+
 
 
 document.getElementById("salary_write").addEventListener("click", function (event) {
@@ -1082,6 +1322,13 @@ function pdfmodalFunction(checkedStatementIdx) {
     const postData = new FormData();
     const pdfUrls = [];
 
+    // Year 및 Month 추가
+    var year = document.getElementById("year")?.value || "";
+    var month = document.getElementById("month")?.value || "";
+    console.log(year)
+    postData.append("dates", year); // year 추가
+    postData.append("month", month); // month 추가
+    // checkedStatementIdx 추가
     checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
 
     xhr.onload = function () {
@@ -1142,12 +1389,17 @@ function pdfmodalFunction(checkedStatementIdx) {
 }
 
 
+
 function fetchPdfDownloadUrls(checkedStatementIdx) {
     return new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open("POST", "downloadPdf", true);
 
         const postData = new FormData();
+        var year = document.getElementById('year').value;
+        var month = document.getElementById('month').value;
+        postData.append("dates", year); // year 추가
+        postData.append("month", month); // month 추가
         checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
 
         xhr.onload = function () {
@@ -1192,11 +1444,13 @@ $('#salaryModal').on('hidden.bs.modal', function () {
 function sendPdfListener() {
     const checkedStatementIdx = this.checkedStatementIdx || [];
     const pdfUrls = this.pdfUrls || [];
+    var year = document.getElementById('year').value;
+    var month = document.getElementById('month').value;
 
-    if(confirm("給与明細書を転送しますか？")){
+    if (confirm("給与明細書を送信しますか？")) {
         // OK 버튼을 누르면 submitLoading 모달을 띄운다
         $('#submitLoading').modal('show');
-        document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与明細書転送中。。。<br>少々お待ちください。</span>";
+        document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与明細書送信中。。。<br>少々お待ちください。</span>";
 
         const xhr = new XMLHttpRequest();
         xhr.open("POST", "pdfmailsend", true);
@@ -1204,12 +1458,17 @@ function sendPdfListener() {
         const postData = new FormData();
         checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
         pdfUrls.forEach(url => postData.append("pdfUrls[]", url));
+        postData.append("dates", year); // year 추가
+        postData.append("month", month); // month 추가
 
         xhr.onload = function () {
             if (xhr.status === 200) {
                 const responseData = JSON.parse(xhr.responseText);
                 if (responseData.status === "OK") {
-                    alert("メールを正常に送信しました。")
+                    alert("送信メール : \n" + (responseData.successEmails ? responseData.successEmails.join("\n") : "なし") + "\n\n失敗メール : \n" + (responseData.failEmails ? responseData.failEmails.join("\n") : "なし"));
+                    $('#submitLoading').modal('hide');
+                    $("#salaryModal").modal("hide");
+
                     location.reload();
                 }
                 console.log(responseData);
@@ -1217,9 +1476,274 @@ function sendPdfListener() {
                 console.log("メール送信に失敗しました。");
             }
         };
-        
+
         xhr.send(postData);
     }
 }
 
+$(document).ready(function() {
+    $('.datepicker').datepicker();
+    $('#payment_date').on('change', function() {
+        var paymentDate = $(this).val(); 
+        $('#transmission_date').datepicker('setDate', paymentDate); 
+    });
+});
+
+
+function getQueryParam(param) {
+    const params = new URLSearchParams(window.location.search);
+    return params.get(param);
+}
+
+const year = getQueryParam('dates');
+const month = getQueryParam('month');
+const paydateInfo = document.getElementById('paydate_info');
+const showButton = document.getElementById('showButton');
+
+if (year && month) {
+    const monthPicker = document.getElementById('monthPicker');
+    monthPicker.value = `${year}-${month.padStart(2, '0')}`; 
+}
+
+// 'year'와 'month' 값이 있으면 monthPicker에 값 설정
+if (year && month) {
+    const monthPicker = document.getElementById('monthPicker');
+    monthPicker.value = `${year}-${month.padStart(2, '0')}`; // 'YYYY-MM' 형식으로 값 설정
+}
+
+document.getElementById('monthPicker').addEventListener('change', (event) => {
+    const fullDate = event.target.value; // YYYY-MM 형식의 선택된 값
+    localStorage.setItem('selectedDate', fullDate); // localStorage에 저장
+
+    const [year, month] = fullDate.split('-');
+    const baseUrl = `${window.location.origin}/resources/salarydatadetail`;
+    const params = new URLSearchParams(window.location.search);
+
+    params.set('dates', year);
+    params.set('month', month);
+
+    document.getElementById('year').value = year;
+    document.getElementById('month').value = month;
+
+    const updatedUrl = `${baseUrl}?${params.toString()}`;
+    window.location.href = updatedUrl; // 리다이렉트
+});
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+    const salaryidx = <?php echo json_encode($this->salaryidx['month']); ?>;
+    if (salaryidx != null ) {
+        showSalaryDetails();
+    }
+
+    const monthPicker = document.getElementById('monthPicker');
+    const salaryTitleElement = document.getElementById('salaryTitle');
+    const paydateInfo = document.getElementById('paydate_info'); 
+    const paymentDate = document.getElementById('payment_date'); 
+    const transmissionDate = document.getElementById('transmission_date'); 
+
+    if(routeId.value != '' ){
+        monthPicker.addEventListener("mousedown", disableEvent);
+        monthPicker.addEventListener("focus", disableEvent);
+        monthPicker.addEventListener("keydown", disableEvent);
+
+        // Optional: visually indicate that the input is disabled
+        monthPicker.style.background = "#E2E2E2";
+        monthPicker.style.pointerEvents = "none"; // Prevents pointer interaction
+    }
+    
+    if (monthPicker) {
+        const monthPickerValue = monthPicker.value; 
+        if (monthPickerValue) {
+            const [year, month] = monthPickerValue.split('-'); 
+            document.title = `${year}年${month}月分の給与`; 
+
+            if (salaryTitleElement) {
+                salaryTitleElement.value = `${year}年${month}月分の給与`;
+            }
+
+            if (paymentDate) {
+                const currentDate = new Date(`${year}-${month}-01`);
+                currentDate.setMonth(currentDate.getMonth() + 1); 
+                const nextYear = currentDate.getFullYear();
+                const nextMonth = String(currentDate.getMonth() + 1).padStart(2, '0'); 
+                let nextDate = new Date(`${nextYear}-${nextMonth}-01`);
+
+                const isHolidayOrWeekend = (date) => {
+                    const day = date.getDay();
+                    const holidays = ["2024-12-25", "2024-01-01"];
+                    const formattedDate = date.toISOString().split('T')[0];
+                    return day === 0 || day === 6 || holidays.includes(formattedDate);
+                };
+
+                while (isHolidayOrWeekend(nextDate)) {
+                    nextDate.setDate(nextDate.getDate() + 1);
+                }
+
+                nextDate.setUTCHours(0, 30, 0, 0);
+                const jstOffset = 9 * 60 * 60 * 1000;
+                const jstDate = new Date(nextDate.getTime() + jstOffset);
+
+                // 날짜 부분만 포맷팅
+                const formattedNextDate = jstDate.toISOString().slice(0, 10); // 'YYYY-MM-DD'
+                paymentDate.value = formattedNextDate;
+                transmissionDate.value = formattedNextDate;
+            }
+
+
+
+            if (paydateInfo) {
+                paydateInfo.style.display = 'none';
+            }
+
+            if (showButton) {
+                showButton.classList.remove('disabled');
+            }
+        } else {
+            // monthPicker 값이 없을 경우 paydate_info 표시
+            if (paydateInfo) {
+                paydateInfo.style.display = 'block';
+            }
+        }
+    }
+});
+
+function disableEvent(event) {
+    event.preventDefault(); // Prevent the default event
+    event.stopPropagation(); // Stop the event from bubbling
+}
+
+
+function resetTable() {
+    if (confirm("初期化しますか？")) {
+        const xhr = new XMLHttpRequest();
+        const postData = new FormData();
+        const year = getQueryParam('dates');
+        const month = getQueryParam('month');
+        postData.append('year', year);  
+        postData.append('month', month);  
+        xhr.open("POST", "resetSalaryList", true); // true는 비동기 요청임
+
+        xhr.onload = () => {
+            if (xhr.status === 200) {
+                try {
+                    const result = JSON.parse(xhr.responseText);
+                    console.log('Response:', result);
+
+                    if (result.status === 'success') {
+                        alert("初期化しました");
+                        location.reload();
+                    } else if (result.status === 'error') {
+                        alert(result.message);  // 오류 메시지
+                    }
+
+                } catch (error) {
+                    console.error('JSON parsing error:', error);
+                    alert('An issue occurred while processing the response.');
+                }
+            } else {
+                console.error('HTTP error:', xhr.status);
+                alert('An error occurred while processing the request.');
+            }
+            };
+
+            xhr.onerror = () => {
+                console.error('Network error occurred');
+                alert('A problem occurred while communicating with the server.');
+            };
+
+            xhr.send(postData); // 데이터 전송
+
+            }
+        
+}
+
+function resetTable2() {
+    const salaryidx = <?php echo json_encode($this->salaryidx['month']); ?>;
+
+    if (salaryidx != null ) {
+        showSalaryDetails();
+    
+    if (confirm("初期化しますか？")) {
+        const xhr = new XMLHttpRequest();
+        const postData = new FormData();
+        const year = getQueryParam('dates');
+        const month = getQueryParam('month');
+        postData.append('year', year);  
+        postData.append('month', month);  
+        xhr.open("POST", "resetSalaryList", true); // true는 비동기 요청임
+
+        xhr.onload = () => {
+            if (xhr.status === 200) {
+                try {
+                    const result = JSON.parse(xhr.responseText);
+                    console.log('Response:', result);
+
+                    if (result.status === 'success') {
+                        alert("初期化しました");
+                    } else if (result.status === 'error') {
+                        alert(result.message);  // 오류 메시지
+                    }
+
+                } catch (error) {
+                    console.error('JSON parsing error:', error);
+                    alert('An issue occurred while processing the response.');
+                }
+            } else {
+                console.error('HTTP error:', xhr.status);
+                alert('An error occurred while processing the request.');
+            }
+            };
+
+            xhr.onerror = () => {
+                console.error('Network error occurred');
+                alert('A problem occurred while communicating with the server.');
+            };
+
+            xhr.send(postData); // 데이터 전송
+
+            }
+        }
+}
+
+function sendIraiToManagerFunction(year,month,routeIdv,countCheckedIrai,checkedIraiIdx){    
+    if (confirm("依頼しますか？")) {
+        // OK 버튼을 누르면 submitLoading 모달을 띄운다
+        $('#submitLoading').modal('show');
+        document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与個別依頼中。。。<br>少々お待ちください。</span>";
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "iraimailsend", true);
+
+        const iraiTitle = document.getElementById('salaryTitle').value
+        let sts = "ok"
+        const postData = new FormData();        
+        postData.append("dates", year); // year 추가
+        postData.append("month", month); // month 추가
+        postData.append("id", routeIdv); // month 추가
+        postData.append("count", countCheckedIrai); // month 추가
+        postData.append("title", iraiTitle); // month 추가
+        postData.append("IraiIdxs", checkedIraiIdx); // month 추가
+        postData.append("status", sts); // month 추가
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                const responseData = JSON.parse(xhr.responseText);
+                if (responseData.status === "OK") {
+                    alert("依頼しました。");
+                    $('#submitLoading').modal('hide');
+                    $("#salaryModal").modal("hide");
+
+                    location.reload();
+                }
+                console.log(responseData);
+            } else {
+                console.log("メール送信に失敗しました。");
+            }
+        };
+
+        xhr.send(postData);
+    }
+}
 </script>

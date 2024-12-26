@@ -1,4 +1,7 @@
-
+<?php
+  $year=date("Y");
+  $month=date("m");
+  ?>
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -68,15 +71,15 @@
             <th class='text-center' style=''>備考</th>
             <!-- <th class='text-center' style=''><input type='checkbox' onclick='checkall(this);'></th> -->
         </tr>
-        <?php $aii = 1;  
+        <?php $aii = 1;
           if (sizeof($this->employee_list) > 0):
             $abci = 0;
             foreach ($this->employee_list as $l):
-;              $abci++; ?>
+              $abci++; ?>
                 <tr>
                     <td class='text-center' style='width:50px;'><?php echo $startCurrentNum--; ?></td>
                     <td class='text-left'>
-                      <a href='/resources/salarydatadetail?id=<?php echo $l['id']; ?>'>
+                      <a href='/resources/salarydatadetail?id=<?php echo $l['id']; ?>&dates=<?php echo $l['year'] ?>&month=<?php echo $l['month'] ?>'>
                         <?php echo $l['title']; ?>
                       </a>
                     </td>
@@ -97,17 +100,46 @@
                       }
                       ?>
                     </td>
-                    <td class='text-right'><?php echo number_format($l['total_count_amount']); ?></td>
-                    <td class='text-right'><?php echo number_format($l['total_count_insurance']); ?></td>
-                    <td class='text-right'><?php echo number_format($l['total_count_taxIncome']); ?></td>
-                    <td class='text-center'><?php echo $l['payment_date']; ?></td>
+                    <td class='text-right'> 
+                        <?php if (isset($this->month_total[$l['year']][$l['month']]['total_salary_amount'])) {
+                        echo number_format($this->month_total[$l['year']][$l['month']]['total_salary_amount']);
+                        } else {
+                            echo '0';
+                        }
+                        ?>
+                    </td>
+                    <td class='text-right'> <?php if (isset($this->month_total[$l['year']][$l['month']]['salary_total_social_insurance'])) {
+                        echo number_format($this->month_total[$l['year']][$l['month']]['salary_total_social_insurance']);
+                        } else {
+                            echo '0';
+                        }
+                        ?></td>
+                    <td class='text-right'> <?php if (isset($this->month_total[$l['year']][$l['month']]['salary_tax_income_and_amount'])) {
+                        echo number_format($this->month_total[$l['year']][$l['month']]['salary_tax_income_and_amount']);
+                        } else {
+                            echo '0';
+                        }
+                        ?></td>
+                    <td class='text-center'><?php echo date('Y-m-d', strtotime($l['payment_date'])); ?></td>
                     <td class='text-center'>
                       <?php switch ($l['status']){
-                        case '0':
-                          echo '<button class="btn btn-success btn-sm">承認依頼</button>';
+                        case '':
+                          echo '作成中';
                           break;
                         case '1':
-                          echo '依頼中';
+                          echo '<button class="btn btn-success btn-sm" id="mailConfirm" 
+                          data-id="' . $l['id'] . '" 
+                          data-year="' . $l['year'] . '" 
+                          data-month="' . $l['month'] . '">承認依頼</button>';
+                          break;
+                        case '2':
+                          echo '承認中';
+                          break;
+                        case '3':
+                          echo '承認済';
+                          break;
+                        case '4':
+                          echo '承認却下';
                           break;
                       } ?>
                     </td>
@@ -143,6 +175,16 @@
 </p>
 
 
+<div class="modal" tabindex="-1" role="dialog" id="submitLoading">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <h3 style="text-align:center;" id="processing" style="margin-top: -200px;"></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
 <script>
   window.onload = function() {
     const urlParams = new URLSearchParams(window.location.search);
@@ -164,4 +206,45 @@ function salary_sibori() {
     window.location.href = window.location.pathname; 
   }
 }
+
+function mailConfirm(button) {
+    if(confirm("依頼しますか？")){
+        const id = button.getAttribute('data-id');       // data-id 값 가져오기
+        const year = button.getAttribute('data-year');   // data-year 값 가져오기
+        const month = button.getAttribute('data-month'); // data-month 값 가져오기
+        $('#submitLoading').modal('show');
+        document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与明細書転送中。。。<br>少々お待ちください。</span>";
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "sendMailConfirm", true);
+
+        const postData = new FormData();
+        postData.append("id", id); // year 추가
+        postData.append("dates", year); // year 추가
+        postData.append("month", month); // month 추가
+
+        xhr.onload = function () {
+                if (xhr.status === 200) {
+                    const responseData = JSON.parse(xhr.responseText);
+                    if (responseData.status === "OK") {
+                        alert("依頼転送が完了しました！");
+                        $('#submitLoading').modal('hide');
+                        location.reload();
+                    }
+                    console.log(responseData);
+                } else {
+                    console.log("メール送信に失敗しました。");
+                }
+            };
+
+            xhr.send(postData);
+    }
+}
+// 이벤트 위임 방식으로 버튼 클릭 이벤트 추가
+document.addEventListener('click', function (event) {
+    if (event.target && event.target.id === 'mailConfirm') {
+        mailConfirm(event.target);
+    }
+});
+
+
 </script>
