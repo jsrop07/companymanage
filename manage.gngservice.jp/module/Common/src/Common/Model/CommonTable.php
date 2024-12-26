@@ -1439,7 +1439,7 @@ class CommonTable {
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rrr=[];
         foreach($r as $rr){
-            if($rr['consent_type']!='11' && $rr['consent_type'] != '2'){
+            if($rr['consent_type']!='11' && $rr['consent_type'] != '02'){
                 unset($rr['inside_column5']);
             }
 
@@ -1463,7 +1463,7 @@ class CommonTable {
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rrr=[];
         foreach($r as $rr){
-            if($rr['consent_type']!='11' && $rr['consent_type'] != '2'){
+            if($rr['consent_type']!='11' && $rr['consent_type'] != '02'){
                 unset($rr['inside_column5']);
             }
             $rrr[]=$rr;
@@ -1486,7 +1486,7 @@ class CommonTable {
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rrr=[];
         foreach($r as $rr){
-            if($rr['consent_type']!='11' && $rr['consent_type'] != '2'){
+            if($rr['consent_type']!='11' && $rr['consent_type'] != '02'){
                 unset($rr['inside_column5']);
             }
             $rrr[]=$rr;

@@ -1779,11 +1779,9 @@ function sendIraiToManagerFunction(year,month,routeIdv,countCheckedIrai,checkedI
 }
 
 function sendCancelFunction(year,month,routeIdv,checkedcancelIdx){    
-
     if (confirm("取消しますか？")) {
-        
         const xhr = new XMLHttpRequest();
-        xhr.open("POST", "writerCancel", true);
+        xhr.open("POST", "writercancel", true);
 
         let sts = "ok"
         const postData = new FormData();        

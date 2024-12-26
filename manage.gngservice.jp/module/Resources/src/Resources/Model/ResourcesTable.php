@@ -2781,6 +2781,15 @@ public function getReceiptInfo($q)
         return $resultsArray;
     }
     
+    public function cancelStatus($p){
+        $qry = $this->sql->update("employee_salarydata_detail")
+            ->set([
+                "salary_status" => 1,
+            ])
+            ->where([
+                "employee_idx" => $p['id'],
+            ]);
+    }
 
 
     public function changeStatus($p)
@@ -2790,7 +2799,10 @@ public function getReceiptInfo($q)
                 "salary_status" => 2,
             ])
             ->where([
-                "employee_idx" => $p['id'],
+                "year" => $p['dates'],
+                "month" => $p['month'],
+                "employee_idx" => $p['cancelIdxs'],
+                "end_date" => ""
             ]);
 
         $statement = $this->sql->prepareStatementForSqlObject($qry);
