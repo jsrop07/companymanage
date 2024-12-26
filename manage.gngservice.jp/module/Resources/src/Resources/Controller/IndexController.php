@@ -363,7 +363,13 @@ class IndexController extends AbstractActionController
         
         return $vm;
     }
+		public function writerCancelAction(){
+			$p = $this->params()->fromPost();
+			$restbl = $this->getServiceLocator()->get('ResourcesTable');
+			$cancelStatus = $restbl->cancelStatus($p);
+			print_r($p);exit;
 
+		}
 		public function changeStatusAction(){
 			$p = $this->params()->fromPost();
 			$restbl = $this->getServiceLocator()->get('ResourcesTable');

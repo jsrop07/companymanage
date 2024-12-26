@@ -150,8 +150,9 @@ html {
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
             <a href='' class='btn btn-warning disabled' id="salaryOk" name="salaryOk" onclick="return false;">給与個別承認</a>
             <a href='' class='btn btn-warning disabled' id="salaryIrai" name="salaryIrai" onclick="return false;">給与個別依頼</a>
+            <a href='' class='btn btn-warning' id="writerCancel" name="writerCancel" onclick="return false;"hidden>給与依頼取消</a>
             <a href='' class='btn btn-danger disabled' id="salaryCancel" name="salaryCancel" onclick="return false;">給与承認却下</a>
-            <a href='' class='btn btn-danger' id="salaryWriterCancel" name="salaryWriterCancel" onclick="return false;">給与承認取消要請</a>
+            <a href='' class='btn btn-danger' id="salaryCancelRequest" name="salaryCancelRequest" onclick="return false;">給与承認取消要請</a>
 
                 </p> 
             <p class='text-left' style='margin-top:15px; display:flex; gap:15px;'>
@@ -305,7 +306,7 @@ html {
         var salaryOkButton = document.getElementById('salaryOk');
         var salaryIraiButton = document.getElementById('salaryIrai');
         var salaryCancelButton = document.getElementById('salaryCancel');
-        var salaryWriterCancelButton = document.getElementById('salaryWriterCancel');
+        var salaryCancelRequestButton = document.getElementById('salaryCancelRequest');
         
         if (salaryOkButton && salaryIraiButton) { // 버튼이 존재하는지 확인
             // currentManagerIdx 값에 따라 버튼 표시 변경
@@ -313,17 +314,17 @@ html {
                 salaryOkButton.style.display = 'inline-block'; // 보이기
                 salaryCancelButton.style.display = 'inline-block'; // 보이기
                 salaryIraiButton.style.display = 'none'; // 숨기기
-                salaryWriterCancelButton.style.display = 'none'; // 숨기기
+                salaryCancelRequestButton.style.display = 'none'; // 숨기기
             } else if (currentManagerIdx == firstWriteManager || currentManagerIdx == secondWriteManager) {
                 salaryOkButton.style.display = 'none'; // 숨기기
                 salaryCancelButton.style.display = 'none'; // 숨기기
                 salaryIraiButton.style.display = 'inline-block'; // 보이기
-                salaryWriterCancelButton.style.display = 'inline-block'; // 보이기
+                salaryCancelRequestButton.style.display = 'inline-block'; // 보이기
             } else {
                 salaryOkButton.style.display = 'none'; // 숨기기
                 salaryCancelButton.style.display = 'none'; // 숨기기
                 salaryIraiButton.style.display = 'none'; // 보이기
-                salaryWriterCancelButton.style.display = 'none'; // 보이기
+                salaryCancelRequestButton.style.display = 'none'; // 보이기
         }
         } else {
             console.error('salaryOk or salaryIrai button not found!');
@@ -685,12 +686,13 @@ document.addEventListener('DOMContentLoaded', function() {
 function toggleApprovalButton() {
     const approvalButton = document.getElementById('salaryOk'); //給与個別承認ボタン
     const approvalCancelButton = document.getElementById('salaryCancel'); //給与個別承認ボタン
-    const approvalWriterCancelButton = document.getElementById('salaryWriterCancel'); //給与個別承認ボタン
+    const approvalSalaryCancelRequestButton = document.getElementById('salaryCancelRequest'); //給与個別承認ボタン
     const approvalIraiButton = document.getElementById('salaryIrai'); //依頼ボタン
     const checkboxes = document.getElementsByName('salary[]'); //checkbox
     const allCheckbox = document.getElementById('checkAll');
     const statementButton = document.getElementById('salary_write');
     const pdfAllDownloadButton = document.getElementById('pdfAllDownload');
+    const writerCancelButton =document.getElementById('writerCancel')
 
     const firstManager = document.getElementById('firstManager').value;
     const secondManger = document.getElementById('secondManger').value;
@@ -715,6 +717,7 @@ function toggleApprovalButton() {
     let hasStatementApprovedStatus = false;
     let hasEmptyStatus = false; // 'なし' 상태 여부 체크
     let hasOnlyIraiStatus = false;
+    let hasCancelStatus = false; // salary_status가 3인 데이터가 있는지 확인하기 위한 변수
 
     Array.from(checkboxes).forEach(cb => {
         if (cb.checked) {
@@ -722,11 +725,16 @@ function toggleApprovalButton() {
             const tdElement = row.querySelector('.text-center.statusClass');
             if (tdElement) {
                 const salaryStatus = tdElement.getAttribute('data-salary-status');
-                if (salaryStatus == 3 && (currentManagerIdx == firstManager || currentManagerIdx == secondManger)) {
-                    hasApprovedStatus = true; 
-                    hasApprovedCancelStatus = true;
-
-                } 
+                if (salaryStatus == 3) {
+                        if (currentManagerIdx == firstManager || currentManagerIdx == secondManger) {
+                            hasApprovedStatus = true;
+                            hasApprovedCancelStatus = true;
+                        }
+                        if (currentManagerIdx == firstWriteManager || currentManagerIdx == secondWriteManager) {
+                            hasNoOkStatus = true;
+                            hasCancelStatus = true;
+                        }
+                    }
                 if (salaryStatus == 2 && (currentManagerIdx == firstManager || currentManagerIdx == secondManger)) {
                     hasStatementApprovedStatus = true; // salaryStatus == 2 체크
 
@@ -739,10 +747,6 @@ function toggleApprovalButton() {
                     hasDisapprovedStatus = true; // 다른 상태 체크
 
                 }
-                if (salaryStatus == 3 && (currentManagerIdx == firstWriteManager || currentManagerIdx == secondWriteManager)) {
-                    hasNoOkStatus = true;
-
-                } 
 
                 if (salaryStatus == 1 && (currentManagerIdx == firstWriteManager || currentManagerIdx == secondWriteManager)) {
                     hasIraiApproveStatus = true;
@@ -802,7 +806,6 @@ function toggleApprovalButton() {
 
     if (!isAnyChecked || hasApprovedStatus || hasNoOkStatus || hasOnlyIraiStatus || hasEmptyStatus || hasDisapprovedStatus) {
         approvalIraiButton.classList.add('disabled');
-
     } 
     else if(hasIraiApproveStatus && !hasEmptyStatus && !hasOnlyIraiStatus){
         approvalIraiButton.classList.remove('disabled');
@@ -823,14 +826,46 @@ function toggleApprovalButton() {
             }
         
         const countCheckedIrai = checkedIraiIdx.length;
-        approvalIraiButton.onclick = function() {
-  
+            approvalIraiButton.onclick = function() {
+
             const routeIdv=routeId.value;
             sendIraiToManagerFunction(year,month,routeIdv,countCheckedIrai,checkedIraiIdx)
             event.preventDefault();
         };
     }
 
+    if(hasCancelStatus && hasNoOkStatus && !hasIraiApproveStatus && !hasEmptyStatus && !hasOnlyIraiStatus && !hasApprovedWriterCancelStatus){
+        approvalIraiButton.hidden = true;
+        writerCancelButton.hidden = false;
+        const checkedcancelIdx = [];
+        
+        for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+                    const row = checkboxes[i].closest('tr');
+                    const tdElement = row.querySelector('.text-center.statusClass');
+                    
+                    if (tdElement) {
+                        const salaryStatus = tdElement.getAttribute('data-salary-status');
+                        if (salaryStatus == 3) {
+                            checkedcancelIdx.push(checkboxes[i].value); 
+                        }
+                    }
+                }
+            }
+        
+        const countCheckedCancel = checkedcancelIdx.length;
+            writerCancelButton.onclick = function() {
+
+            const routeIdv=routeId.value;
+
+            sendCancelFunction(year,month,routeIdv,checkedcancelIdx)
+            event.preventDefault();
+        };
+    }
+    else{
+        approvalIraiButton.hidden = false;
+        writerCancelButton.hidden = true;
+    }
     
 
     if (!isAnyChecked || hasApprovedStatus  && approvalCancelButton || hasEmptyStatus || hasDisapprovedStatus) {
@@ -873,10 +908,10 @@ function toggleApprovalButton() {
 
         // if (!isAnyChecked || hasApprovedStatus || hasNoOkStatus  || hasIraiApproveStatus || hasEmptyStatus || hasDisapprovedStatus) {
         if (!isAnyChecked ) {
-            approvalWriterCancelButton.style.display = 'none';
+            approvalSalaryCancelRequestButton.style.display = 'none';
         }
         else if(isAnyChecked && hasApprovedWriterCancelStatus ){
-            approvalWriterCancelButton.style.display = 'block';
+            approvalSalaryCancelRequestButton.style.display = 'block';
             const otherStatuses = [];
             Array.from(checkboxes).forEach(cb => {
                 if (cb.checked) {
@@ -894,7 +929,7 @@ function toggleApprovalButton() {
             // 상태를 alert로 출력
             if (otherStatuses.length > 0) {
             }
-            approvalWriterCancelButton.onclick = function() {
+            approvalSalaryCancelRequestButton.onclick = function() {
                 event.preventDefault();
                 if (otherStatuses.length > 0) {
                 // validation 실패 시 "stop" 메시지 표시
@@ -914,7 +949,7 @@ function toggleApprovalButton() {
         };
         }
         else{
-            approvalWriterCancelButton.style.display = 'none';
+            approvalSalaryCancelRequestButton.style.display = 'none';
         }
 
     // 금액 합산 로직
@@ -1531,7 +1566,6 @@ document.getElementById('monthPicker').addEventListener('change', (event) => {
 
 
 document.addEventListener('DOMContentLoaded', () => {
-    
     const salaryidx = <?php echo json_encode($this->salaryidx['month']); ?>;
     if (salaryidx != null ) {
         showSalaryDetails();
@@ -1590,9 +1624,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 paymentDate.value = formattedNextDate;
                 transmissionDate.value = formattedNextDate;
             }
-
-
-
             if (paydateInfo) {
                 paydateInfo.style.display = 'none';
             }
@@ -1746,4 +1777,36 @@ function sendIraiToManagerFunction(year,month,routeIdv,countCheckedIrai,checkedI
         xhr.send(postData);
     }
 }
+
+function sendCancelFunction(year,month,routeIdv,checkedcancelIdx){    
+
+    if (confirm("取消しますか？")) {
+        
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "writerCancel", true);
+
+        let sts = "ok"
+        const postData = new FormData();        
+        postData.append("dates", year); // year 추가
+        postData.append("month", month); // month 추가
+        postData.append("id", routeIdv); // month 추가
+        postData.append("cancelIdxs", checkedcancelIdx); // month 추가
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                const responseData = JSON.parse(xhr.responseText);
+                if (responseData.status === "OK") {
+                    alert("取消しました。");
+                    location.reload();
+                }
+                console.log(responseData);
+            } else {
+                console.log("メール送信に失敗しました。");
+            }
+        };
+
+        xhr.send(postData);
+    }
+}
+
 </script>
