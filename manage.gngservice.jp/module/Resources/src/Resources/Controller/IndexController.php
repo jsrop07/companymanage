@@ -612,7 +612,8 @@ class IndexController extends AbstractActionController
 			$param['title'] = "【{{title}}】に対する{{count}}名の承認要請があります。";
 			$param["title"] = str_replace("{{title}}", $p['title'], $param["title"]);
 			$param["title"] = str_replace("{{count}}", $p['count'], $param["title"]);
-
+			$protocol = $_SERVER['SERVER_PORT'] === 443 ? 'https://' : 'http://';
+			$salaryUrl = $protocol . $_SERVER['SERVER_NAME'];
 
 
 			$five = ['idx' => 5]; // 배열 형식으로 설정
@@ -627,7 +628,7 @@ class IndexController extends AbstractActionController
 			$param['content'] = "お疲れ様です。\n"
 												. "{{month}}月分給与を{{count}}名分作成されました。\n"
 												. "確認・承認をお願いいたします。\n\n"
-												. "http://{{salaryurl}}/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
+												. "{{salaryurl}}/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
 												// . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
 												// . "株式会社ジエンジサービス\n"
 												// . "代表取締役　宋　齊鎬\n";
@@ -635,7 +636,7 @@ class IndexController extends AbstractActionController
 			$param["content"] = str_replace("{{year}}", $p["dates"], $param["content"]);
 			$param["content"] = str_replace("{{month}}", $p["month"], $param["content"]);
 			$param["content"] = str_replace("{{count}}", $p['count'], $param["content"]);
-			$param["content"] = str_replace("{{salaryurl}}", $_SERVER['SERVER_NAME'], $param["content"]);
+			$param["content"] = str_replace("{{salaryurl}}", $salaryUrl, $param["content"]);
 
 
 			$successCount = 0;
@@ -685,6 +686,9 @@ class IndexController extends AbstractActionController
 			$param['title'] = "【{{title}}】に対する承認要請が却下されました。";
 			$param["title"] = str_replace("{{title}}", $p['title'], $param["title"]);
 
+			$protocol = $_SERVER['SERVER_PORT'] === 443 ? 'https://' : 'http://';
+			$salaryUrl = $protocol . $_SERVER['SERVER_NAME'];
+			
 			$six = ['idx' => 6]; // 배열 형식으로 설정
 			$salaryManager = $tbl->getiraimanagerInfo($six);
 
@@ -697,7 +701,7 @@ class IndexController extends AbstractActionController
 			$param['content'] = "お疲れ様です。\n"
 												. "{{month}}月分給与に対する承認要請が却下されました。\n"
 												. "ご確認ください。\n\n"
-												. "http://{{salaryurl}}/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
+												. "{{salaryurl}}/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
 												// . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
 												// . "株式会社ジエンジサービス\n"
 												// . "代表取締役　宋　齊鎬\n";
@@ -705,7 +709,7 @@ class IndexController extends AbstractActionController
 			$param["content"] = str_replace("{{id}}", $p["id"], $param["content"]);
 			$param["content"] = str_replace("{{year}}", $p["dates"], $param["content"]);
 			$param["content"] = str_replace("{{month}}", $p["month"], $param["content"]);
-			$param["content"] = str_replace("{{salaryurl}}", $_SERVER['SERVER_NAME'], $param["content"]);
+			$param["content"] = str_replace("{{salaryurl}}", $salaryUrl, $param["content"]);
 
 
 			$successCount = 0;
@@ -755,6 +759,8 @@ class IndexController extends AbstractActionController
 			$param["title"] = str_replace("{{title}}", $p['title'], $param["title"]);
 			$param["title"] = str_replace("{{count}}", $p['count'], $param["title"]);
 
+			$protocol = $_SERVER['SERVER_PORT'] === 443 ? 'https://' : 'http://';
+			$salaryUrl = $protocol . $_SERVER['SERVER_NAME'];
 
 
 			$five = ['idx' => 5]; // 배열 형식으로 설정
@@ -769,7 +775,7 @@ class IndexController extends AbstractActionController
 			$param['content'] = "お疲れ様です。\n"
 												. "承認済み{{month}}月分給与の取消要請がありました。\n"
 												. "ご確認ください。\n\n"
-												. "http://{{salaryurl}}/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
+												. "{{salaryurl}}/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
 												// . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
 												// . "株式会社ジエンジサービス\n"
 												// . "代表取締役　宋　齊鎬\n";
@@ -777,7 +783,7 @@ class IndexController extends AbstractActionController
 			$param["content"] = str_replace("{{id}}", $p["id"], $param["content"]);
 			$param["content"] = str_replace("{{year}}", $p["dates"], $param["content"]);
 			$param["content"] = str_replace("{{month}}", $p["month"], $param["content"]);
-			$param["content"] = str_replace("{{salaryurl}}", $_SERVER['SERVER_NAME'], $param["content"]);
+			$param["content"] = str_replace("{{salaryurl}}", $salaryUrl, $param["content"]);
 
 
 			$successCount = 0;
