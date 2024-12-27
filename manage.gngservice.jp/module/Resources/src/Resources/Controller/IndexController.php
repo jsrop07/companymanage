@@ -694,8 +694,8 @@ class IndexController extends AbstractActionController
 			$param['email'] = $email;
 			$param['content'] = "お疲れ様です。\n"
 												. "{{month}}月分給与に対する承認要請が却下されました。\n"
-												. "ご確認ください。\n\n";
-												// . "https://managebeta.goms.jp/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
+												. "ご確認ください。\n\n"
+												. "https://managebeta.goms.jp/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
 												// . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
 												// . "株式会社ジエンジサービス\n"
 												// . "代表取締役　宋　齊鎬\n";
