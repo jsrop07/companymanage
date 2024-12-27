@@ -2781,15 +2781,38 @@ public function getReceiptInfo($q)
         return $resultsArray;
     }
     
-    public function cancelStatus($p){
-        $qry = $this->sql->update("employee_salarydata_detail")
-            ->set([
-                "salary_status" => 1,
-            ])
-            ->where([
-                "employee_idx" => $p['id'],
-            ]);
+    public function cancelStatus($p) {
+        try {
+            $qry = $this->sql->update("employee_salarydata_detail")
+                ->set([
+                    "salary_status" => 1,
+                ])
+                ->where([
+                    "year" => $p['dates'],
+                    "month" => $p['month'],
+                ])
+                ->where(function ($where) use ($p) {
+                    $where->in("employee_idx", $p['cancelIdxs']);
+                    $where->equalTo("end_date", "");
+                });
+    
+            // 쿼리 실행
+            $statement = $this->sql->prepareStatementForSqlObject($qry);
+            $result = $statement->execute();
+    
+            // 결과 확인
+            if ($result->getAffectedRows() > 0) {
+                return "success";
+            } else {
+                return "fail";
+            }
+        } catch (\Exception $e) {
+            // 예외 발생 시 fail 반환
+            return "fail";
+        }
     }
+    
+    
 
 
     public function changeStatus($p)
@@ -2799,10 +2822,7 @@ public function getReceiptInfo($q)
                 "salary_status" => 2,
             ])
             ->where([
-                "year" => $p['dates'],
-                "month" => $p['month'],
-                "employee_idx" => $p['cancelIdxs'],
-                "end_date" => ""
+                "employee_idx" => $p['id'],
             ]);
 
         $statement = $this->sql->prepareStatementForSqlObject($qry);

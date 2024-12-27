@@ -14,6 +14,9 @@ switch ($this->data['salary_status']) {
     case 3:
         $statusName = '承認済';
         break;
+    case 4:
+        $statusName = '承認取消中';
+        break;
 }
 ?>
 <link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
@@ -1086,9 +1089,10 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         let totalSocialAmount = parseFloat(document.getElementById("salary_total_social_insurance").value) || 0;
         // 계산
         const salary_certificate_income = salary_total_default_amount + salary_total_overtime_amount - totalSocialAmount;
-
         // 결과 반영
         document.getElementById("salary_certificate_income").value = salary_certificate_income;
+        formatAllInputsOnLoad();
+
     }
 
 
@@ -1124,6 +1128,7 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
 
         document.getElementById("salary_total_deduction_other").value = isNaN(totalDeductAmount) ? "ERROR" : (totalDeductAmount);
         deduction_calc_total();
+        formatAllInputsOnLoad();
     }
     document.getElementById("salary_deduction_amount_1").addEventListener("input", calc_deduction_salary);
     document.getElementById("salary_deduction_amount_2").addEventListener("input", calc_deduction_salary);
@@ -1451,7 +1456,7 @@ window.onload = function () {
     var entryButton = document.getElementById("entryBtn");
     var employeeIdxValue = "<?php echo $this->setdata['employee_idx']; ?>";
     // 초기 상태 설정
-    if (salaryStatus === "2" || salaryStatus === "3" ) {
+    if (salaryStatus === "2" || salaryStatus === "3" || salaryStatus === "4") {
         styleInputsAndButtonsAsDisabled();
     }
 

@@ -364,14 +364,25 @@ class IndexController extends AbstractActionController
         return $vm;
     }
 		
-		public function writercancelAction(){
+		public function writercancelAction() {
+			// POST 데이터 가져오기
 			$p = $this->params()->fromPost();
-
+	
+			// cancelIdxs 분리
+			$p['cancelIdxs'] = is_string($p['cancelIdxs']) 
+					? explode(',', $p['cancelIdxs']) 
+					: (array)$p['cancelIdxs'];
+	
+			// ResourcesTable 모델 호출
 			$restbl = $this->getServiceLocator()->get('ResourcesTable');
 			$cancelStatus = $restbl->cancelStatus($p);
+			echo json_encode($cancelStatus);
+			exit; // 스크립트 종료
+	}
 
-		}
+
 		public function changeStatusAction(){
+			set_time_limit(0);
 			$p = $this->params()->fromPost();
 			$restbl = $this->getServiceLocator()->get('ResourcesTable');
 			$vm = new \stdClass(); // 빈 객체 생성하여 Warning 방지
@@ -613,16 +624,16 @@ class IndexController extends AbstractActionController
 
 			$param['email'] = $email;
 			$param['content'] = "お疲れ様です。\n"
-												. "{{month}}月分給与を〇名分作成されました。\n"
+												. "{{month}}月分給与を{{count}}名分作成されました。\n"
 												. "確認・承認をお願いいたします。\n\n"
-												. "http://localhost/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
+												. "https://managebeta.goms.jp/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
 												// . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
 												// . "株式会社ジエンジサービス\n"
 												// . "代表取締役　宋　齊鎬\n";
-			// $param["content"] = str_replace("{{employee_name}}", $employeeName, $param["content"]);
 			$param["content"] = str_replace("{{id}}", $p["id"], $param["content"]);
 			$param["content"] = str_replace("{{year}}", $p["dates"], $param["content"]);
 			$param["content"] = str_replace("{{month}}", $p["month"], $param["content"]);
+			$param["content"] = str_replace("{{count}}", $p['count'], $param["content"]);
 
 
 			$successCount = 0;
@@ -683,8 +694,8 @@ class IndexController extends AbstractActionController
 			$param['email'] = $email;
 			$param['content'] = "お疲れ様です。\n"
 												. "{{month}}月分給与に対する承認要請が却下されました。\n"
-												. "ご確認ください。\n\n"
-												. "http://localhost/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
+												. "ご確認ください。\n\n";
+												// . "https://managebeta.goms.jp/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
 												// . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
 												// . "株式会社ジエンジサービス\n"
 												// . "代表取締役　宋　齊鎬\n";
@@ -753,7 +764,7 @@ class IndexController extends AbstractActionController
 			$param['content'] = "お疲れ様です。\n"
 												. "承認済み{{month}}月分給与の取消要請がありました。\n"
 												. "ご確認ください。\n\n"
-												. "http://localhost/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
+												. "https://managebeta.goms.jp/resources/salarydatadetail?id={{id}}&dates={{year}}&month={{month}}\n";
 												// . "給与明細書を送付させていただきますので、ご確認お願いいたします。\n\n"
 												// . "株式会社ジエンジサービス\n"
 												// . "代表取締役　宋　齊鎬\n";
@@ -782,7 +793,7 @@ class IndexController extends AbstractActionController
 						];
 				}
 		}
-
+			$cancelStatus = $tbl->changeSalaryStatus($p['IraiIdxs'],$p['status'],$p['id']);
 		return new JsonModel([
 				'status' => $failCount === 0 ? 'OK' : 'PARTIAL_FAIL',
 				'successCount' => $successCount,

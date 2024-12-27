@@ -400,8 +400,16 @@ class MasterTable {
     $results = [];
 
     // `salary_status` 값을 조건에 따라 설정
-    $salaryStatus = ($sts === 'ok') ? 3 : (($sts === 'cancel') ? 1 : null);
-
+    if ($sts === 'ok') {
+        $salaryStatus = 3;
+    } elseif ($sts === 'cancel') {
+        $salaryStatus = 1;
+    } elseif ($sts === 'cancelRequest') {
+        $salaryStatus = 4;
+    } else {
+        // `$sts` 값이 유효하지 않음
+        return ['success' => false, 'message' => 'Invalid status value'];
+    }
     if ($salaryStatus === null) {
         // `$sts` 값이 유효하지 않음
         return ['success' => false, 'message' => 'Invalid status value'];

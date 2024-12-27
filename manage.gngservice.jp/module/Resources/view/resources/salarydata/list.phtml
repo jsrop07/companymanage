@@ -586,6 +586,7 @@ document.addEventListener("DOMContentLoaded", function () {
             case '1': return '作成完了';
             case '2': return '承認済';
             case '3': return '承認中';
+            case '4': return '承認取消中';
             default: return "";
 
         }
@@ -710,6 +711,7 @@ function toggleApprovalButton() {
     let hasDisapprovedStatus = false;
     let hasApprovedStatus = false;
     let hasApprovedCancelStatus = false;
+    let hasStatus4CancelStatus = false;
     let hasApprovedWriterCancelStatus = false;
     let hasIraiApproveStatus = false;
     let hasNoWriterStatus = false;
@@ -762,6 +764,10 @@ function toggleApprovalButton() {
                     hasApprovedWriterCancelStatus = true;
                 }
 
+                if (salaryStatus == 4 && (currentManagerIdx == firstManager || currentManagerIdx == secondManger)) {
+                    hasStatus4CancelStatus = true;
+                }
+
             }
         }
     });
@@ -774,7 +780,6 @@ function toggleApprovalButton() {
     } else if (hasApprovedStatus && hasApprovedCancelStatus && !hasStatementApprovedStatus && !hasEmptyStatus) {
         approvalButton.classList.remove('disabled');
         approvalCancelButton.classList.remove('disabled');
-
         approvalButton.onclick = function() {
             if(confirm("承認しますか？")){
                 checkedIdx = [];
@@ -799,10 +804,29 @@ function toggleApprovalButton() {
             approveCancelFunction(year,month,routeIdv,checkedIdx)
             event.preventDefault();
         };
-    } else {
-        approvalButton.classList.add('disabled');
+    } 
+
+
+
+    if (!isAnyChecked || hasStatementApprovedStatus || hasNoWriterStatus || hasEmptyStatus) {
         approvalCancelButton.classList.add('disabled');
+    } else if (isAnyChecked && hasStatus4CancelStatus ) {
+        approvalCancelButton.classList.remove('disabled');
+
+        approvalCancelButton.onclick = function() {
+            const routeIdv=routeId.value;
+            checkedIdx = [];
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].checked) {
+                        checkedIdx.push(checkboxes[i].value);
+                    }
+                }
+            approveCancelFunction(year,month,routeIdv,checkedIdx)
+            event.preventDefault();
+        };
     }
+
+    
 
     if (!isAnyChecked || hasApprovedStatus || hasNoOkStatus || hasOnlyIraiStatus || hasEmptyStatus || hasDisapprovedStatus) {
         approvalIraiButton.classList.add('disabled');
@@ -1093,14 +1117,16 @@ function approveFunction(checkedIdx) {
         xhr.onload = () => {
             if (xhr.status === 200) {
                 const result = JSON.parse(xhr.responseText);
-                if (result === "success") {
-                    const statusElement = document.querySelector(`.statusClass[data-id="${idx}"]`);
-                    if (statusElement) {
-                        statusElement.textContent = '承認済';
-                        statusElement.setAttribute('data-salary-status', '2'); 
-                        statementButton.classList.remove('disabled');
-                        pdfAllDownloadButton.classList.remove('disabled');
-                    }
+                if (result === "success" || result === "partial") {
+                    // const statusElement = document.querySelector(`.statusClass[data-id="${idx}"]`);
+                    // if (statusElement) {
+                    //     statusElement.textContent = '承認済';
+                    //     statusElement.setAttribute('data-salary-status', '2'); 
+                    //     statementButton.classList.remove('disabled');
+                    //     pdfAllDownloadButton.classList.remove('disabled');
+                    // }
+                    // alert("承認しました。");
+                    // location.reload()
                 }
             } else {
                 console.error("サーバエラー:", xhr.status);
@@ -1170,12 +1196,14 @@ function approveCancelRequestFunction(year,month,routeIdv,checkedIdx) {
         const xhr = new XMLHttpRequest();
         xhr.open("POST", "cancelRequest", true);
         const iraiTitle = document.getElementById('salaryTitle').value
+        let sts = "cancelRequest"
         const postData = new FormData();        
         postData.append("dates", year); // year 추가
         postData.append("month", month); // month 추가
         postData.append("id", routeIdv); // month 추가
         postData.append("title", iraiTitle); // month 추가
         postData.append("IraiIdxs", checkedIdx); // month 추가
+        postData.append("status", sts); // month 추가
 
         xhr.onload = function () {
             if (xhr.status === 200) {
@@ -1782,8 +1810,6 @@ function sendCancelFunction(year,month,routeIdv,checkedcancelIdx){
     if (confirm("取消しますか？")) {
         const xhr = new XMLHttpRequest();
         xhr.open("POST", "writercancel", true);
-
-        let sts = "ok"
         const postData = new FormData();        
         postData.append("dates", year); // year 추가
         postData.append("month", month); // month 추가
@@ -1793,13 +1819,12 @@ function sendCancelFunction(year,month,routeIdv,checkedcancelIdx){
         xhr.onload = function () {
             if (xhr.status === 200) {
                 const responseData = JSON.parse(xhr.responseText);
-                if (responseData.status === "OK") {
+                if(responseData === "success"){
                     alert("取消しました。");
                     location.reload();
                 }
-                console.log(responseData);
             } else {
-                console.log("メール送信に失敗しました。");
+                console.log("ステータス変更が失敗しました。");
             }
         };
 

@@ -20,7 +20,7 @@ return array(
         ),
         
         'salaryurl'=> array(
-            'salaryurl' => 'http://localhost/resources/salarydatadetail',
+            'salaryurl' => 'https://managebeta.goms.jp/resources/salarydatadetail',
         ),
         'smtp' => array(
             'name'              => 'gngs.co.jp',
