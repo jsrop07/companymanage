@@ -103,7 +103,7 @@
                         <?php if($i==0):?><?php echo $this->dates?>年<?php endif?>
                         <?php echo (4+$i)?>月
                     </p>
-                    <input type='text' class='form-control' <?php if($this->yeardata['yearinfo']['month_'.(4+$i).'_check']!=''){ echo "readonly='readonly'";}?> style='width:150px;margin-right:10px;' id='month_<?php echo (4+$i)?>' name='month_<?php echo (4+$i)?>' value='<?php echo $this->data['month_'.(4+$i)]?>'/>
+                    <input type='text' class='form-control' <?php if($this->yeardata['yearinfo']['month_'.(4+$i).'_check']!='')?> style='width:150px;margin-right:10px;' id='month_<?php echo (4+$i)?>' name='month_<?php echo (4+$i)?>' value='<?php echo $this->data['month_'.(4+$i)]?>'/>
                     <?php if($i<2):?>
                         <button class='btn btn-warning btn-sm' onclick='copyunder(<?php echo (4+$i)?>); return false;'>下記の金額欄に貼付</button>
                     <?php endif?>

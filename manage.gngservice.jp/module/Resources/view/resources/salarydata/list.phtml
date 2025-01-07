@@ -1724,17 +1724,23 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (paymentDate) {
-                const currentDate = new Date(`${year}-${month}-01`);
-                currentDate.setMonth(currentDate.getMonth() + 1); 
+                const currentDate = new Date(year, month - 1, 1); // 월은 0부터 시작
+                currentDate.setMonth(currentDate.getMonth() + 1);
                 const nextYear = currentDate.getFullYear();
                 const nextMonth = String(currentDate.getMonth() + 1).padStart(2, '0'); 
                 let nextDate = new Date(`${nextYear}-${nextMonth}-01`);
 
                 const isHolidayOrWeekend = (date) => {
                     const day = date.getDay();
-                    const holidays = ["2024-12-25", "2024-01-01"];
-                    const formattedDate = date.toISOString().split('T')[0];
-                    return day === 0 || day === 6 || holidays.includes(formattedDate);
+                    const holidays = ["2024-12-25", "2024-01-01",
+                    "2025-01-01", "2025-01-13", "2025-02-11", "2025-02-23", "2025-02-24",
+                    "2025-03-20", "2025-04-29", "2025-05-03", "2025-05-04", "2025-05-05", 
+                    "2025-05-06", "2025-07-15", "2025-08-11", "2025-09-16", "2025-09-23", 
+                    "2025-10-14", "2025-11-03", "2025-11-23", "2025-11-24"
+                ];                    const formattedDateHoliday =   date.getFullYear() + '-' +
+                String(date.getMonth() + 1).padStart(2, '0') + '-' +
+                String(date.getDate()).padStart(2, '0');
+                    return day === 0 || day === 6 || holidays.includes(formattedDateHoliday);
                 };
 
                 while (isHolidayOrWeekend(nextDate)) {
@@ -1746,7 +1752,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const jstDate = new Date(nextDate.getTime() + jstOffset);
 
                 // 날짜 부분만 포맷팅
-                const formattedNextDate = jstDate.toISOString().slice(0, 10); // 'YYYY-MM-DD'
+                const formattedNextDate = jstDate.getFullYear() + '-' +
+                    String(jstDate.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(jstDate.getDate()).padStart(2, '0');
                 paymentDate.value = formattedNextDate;
                 transmissionDate.value = formattedNextDate;
             }
@@ -1760,7 +1768,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             // monthPicker 값이 없을 경우 paydate_info 표시
             if (paydateInfo) {
-                paydateInfo.style.display = 'block';
+                paydateInfo.style.display = 'none';
             }
         }
     }
