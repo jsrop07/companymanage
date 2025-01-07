@@ -217,8 +217,6 @@ class MasterTable {
             $qry=$this->sql->insert("master_tax")->values(array(
                 "start_year"=>$q['dates'],
                 "end_year"=>date("Y",strtotime($q['dates']."-04-01")+60*60*24*365),
-                "employeer_nums"=>0,
-                "amount"=>0,
                 "month_4_nums"=>0,
                 "month_5_nums"=>0,
                 "month_6_nums"=>0,

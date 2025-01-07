@@ -99,11 +99,14 @@ html {
 
     <dl class="emegra">
     <dt>年月</dt>
-    <div style='display:flex;gap:30px;'>
+    <div style='display:flex;gap:5px;'>
         <dd>
-            <input type="month" class='form-control' id="monthPicker"  min="2020-01" max="2040-12" style="width:150px;">
-            <dd id="paydate_info" style="color:red" >給与支給年月を選択してください。</dd>
+            <input type="text" class='form-control monthPicker' id="monthPicker"  style="width:210px;" placeholder="YYYY-MM">
+            <dd id="datePickButton" class="monthPicker"><button type="button" id="calendarButton" style="border: none; background: none; cursor: pointer;font-size:24px;" onclick="return false;">
+                🗓
+            </button></dd>
         </dd>
+        <dd id="paydate_info" style="color:red" >給与支給年月を選択してください。</dd>
     </div>
     
     <dt>区分</dt>
@@ -1098,6 +1101,118 @@ $(function () {
     $('.datepicker').datepicker();
 });
 
+
+$(document).ready(function () {
+    let isUserInput = false; // 사용자 입력 여부 플래그
+    let debounceTimer; // debounce 타이머
+
+    $(".monthPicker").datepicker({
+        dateFormat: 'yy MM',
+        changeMonth: true,
+        changeYear: true,
+        showButtonPanel: true,
+        gotoCurrent: false,
+        closeText: "選択",
+        currentText: "今月",
+        beforeShow: function (input, inst) {
+            var date = $(input).val();
+            if (date) {
+                var year = date.split("年")[0];
+                var month = parseInt(date.split("年")[1].replace("月", "")) - 1;
+                $(this).datepicker('option', 'defaultDate', new Date(year, month, 1));
+                $(this).datepicker('setDate', new Date(year, month, 1));
+            }
+            setTimeout(function () {
+                $(".ui-datepicker-calendar").hide();
+            }, 0);
+        },
+        onClose: function (dateText, inst) {
+            if (!isUserInput) {
+                 // 달력에서 선택된 경우 처리
+                 var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+                var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+                var formattedDate = `${year}年${(parseInt(month) + 1).toString().padStart(2, '0')}月`;
+                $(this).val(formattedDate);
+
+                const fullDate = formattedDate.replace('年', '-').replace('月', '');
+                localStorage.setItem('selectedDate', fullDate);
+
+                const [parsedYear, parsedMonth] = fullDate.split('-');
+                const baseUrl = `${window.location.origin}/resources/salarydatadetail`;
+                const params = new URLSearchParams(window.location.search);
+
+                params.set('dates', parsedYear);
+                params.set('month', parsedMonth);
+
+                document.getElementById('year').value = parsedYear;
+                document.getElementById('month').value = parsedMonth;
+
+                const updatedUrl = `${baseUrl}?${params.toString()}`;
+                window.location.href = updatedUrl; // 리다이렉트
+            }
+        }
+    });
+
+    $(".monthPicker").focus(function () {
+        $(this).val(""); 
+        $(".ui-datepicker-calendar").hide();
+        $("#ui-datepicker-div").position({
+            my: "center top",
+            at: "center bottom",
+            of: $(this)
+        });
+    });
+
+    // 사용자 입력 감지
+    $(".monthPicker").on("input", function () {
+        const inputVal = $(this).val().trim(); // 입력 값 확인
+        console.log("현재 입력 값:", inputVal); // 디버깅용 로그
+
+        // 값이 "YYYY-MM" 형식인지 확인
+        if (/^\d{4}-\d{2}$/.test(inputVal)) {
+            const [year, month] = inputVal.split("-");
+            const formattedDate = `${year}年${parseInt(month).toString().padStart(2, '0')}月`;
+            console.log("변환된 값:", formattedDate); // 디버깅용 로그
+
+            $(this).val(formattedDate); // 변환된 값으로 input 업데이트
+            const fullDate = formattedDate.replace('年', '-').replace('月', '');
+            localStorage.setItem('selectedDate', fullDate);
+
+            const [parsedYear, parsedMonth] = fullDate.split('-');
+            const baseUrl = `${window.location.origin}/resources/salarydatadetail`;
+            const params = new URLSearchParams(window.location.search);
+
+            params.set('dates', parsedYear);
+            params.set('month', parsedMonth);
+
+            document.getElementById('year').value = parsedYear;
+            document.getElementById('month').value = parsedMonth;
+
+            const updatedUrl = `${baseUrl}?${params.toString()}`;
+            console.log("리다이렉트 URL:", updatedUrl); // 디버깅용 로그
+            window.location.href = updatedUrl; // 리다이렉트
+        } else if (/^\d{4}-?$/.test(inputVal)) {
+            // "YYYY-" 형식까지는 허용 (입력 중)
+            console.log("입력 진행 중, 값 유지");
+        } else {
+            console.log("잘못된 형식, 입력값 초기화 예정");
+            // 잘못된 형식인 경우, 값을 초기화하지 않고 메시지만 표시
+        }
+    });
+    // 달력 아이콘 클릭 이벤트
+    $("#calendarButton").click(function () {
+        $("#monthPicker").focus();
+    });
+});
+
+
+
+
+
+
+
+
+
 function approveFunction(checkedIdx) {
     let completedRequests = 0;
     const totalRequests = checkedIdx.length;
@@ -1553,44 +1668,24 @@ $(document).ready(function() {
 });
 
 
+// URL에서 쿼리 매개변수 값을 가져오는 함수
 function getQueryParam(param) {
-    const params = new URLSearchParams(window.location.search);
-    return params.get(param);
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get(param);
 }
 
-const year = getQueryParam('dates');
-const month = getQueryParam('month');
+const year = getQueryParam('dates'); // 'dates' 쿼리 매개변수에서 연도 가져오기
+const month = getQueryParam('month'); // 'month' 쿼리 매개변수에서 월 가져오기
 const paydateInfo = document.getElementById('paydate_info');
 const showButton = document.getElementById('showButton');
 
+// 'year'와 'month' 값이 있으면 monthPicker에 값 설정 (YYYY年MM月 형식)
 if (year && month) {
-    const monthPicker = document.getElementById('monthPicker');
-    monthPicker.value = `${year}-${month.padStart(2, '0')}`; 
+  const monthPicker = document.getElementById('monthPicker');
+  monthPicker.value = `${year}年${month.padStart(2, '0')}月`; // 일본어 형식으로 값 설정
 }
 
-// 'year'와 'month' 값이 있으면 monthPicker에 값 설정
-if (year && month) {
-    const monthPicker = document.getElementById('monthPicker');
-    monthPicker.value = `${year}-${month.padStart(2, '0')}`; // 'YYYY-MM' 형식으로 값 설정
-}
 
-document.getElementById('monthPicker').addEventListener('change', (event) => {
-    const fullDate = event.target.value; // YYYY-MM 형식의 선택된 값
-    localStorage.setItem('selectedDate', fullDate); // localStorage에 저장
-
-    const [year, month] = fullDate.split('-');
-    const baseUrl = `${window.location.origin}/resources/salarydatadetail`;
-    const params = new URLSearchParams(window.location.search);
-
-    params.set('dates', year);
-    params.set('month', month);
-
-    document.getElementById('year').value = year;
-    document.getElementById('month').value = month;
-
-    const updatedUrl = `${baseUrl}?${params.toString()}`;
-    window.location.href = updatedUrl; // 리다이렉트
-});
 
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1600,6 +1695,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const monthPicker = document.getElementById('monthPicker');
+    const calendarButton = document.getElementById('calendarButton');
     const salaryTitleElement = document.getElementById('salaryTitle');
     const paydateInfo = document.getElementById('paydate_info'); 
     const paymentDate = document.getElementById('payment_date'); 
@@ -1610,6 +1706,8 @@ document.addEventListener('DOMContentLoaded', () => {
         monthPicker.addEventListener("focus", disableEvent);
         monthPicker.addEventListener("keydown", disableEvent);
 
+        calendarButton.style.display = 'none';
+
         // Optional: visually indicate that the input is disabled
         monthPicker.style.background = "#E2E2E2";
         monthPicker.style.pointerEvents = "none"; // Prevents pointer interaction
@@ -1618,7 +1716,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (monthPicker) {
         const monthPickerValue = monthPicker.value; 
         if (monthPickerValue) {
-            const [year, month] = monthPickerValue.split('-'); 
+
             document.title = `${year}年${month}月分の給与`; 
 
             if (salaryTitleElement) {
@@ -1766,7 +1864,7 @@ function resetTable2() {
         }
 }
 
-function sendIraiToManagerFunction(year,month,routeIdv,countCheckedIrai,checkedIraiIdx){    
+function sendIraiToManagerFunction(year,month,routeIdv,countCheckedIrai,checkedIraiIdx){
     if (confirm("依頼しますか？")) {
         // OK 버튼을 누르면 submitLoading 모달을 띄운다
         $('#submitLoading').modal('show');

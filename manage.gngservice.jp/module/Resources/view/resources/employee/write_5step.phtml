@@ -36,6 +36,7 @@
 
 <?php for($pi=0;$pi<5;$pi++):
 $pj=$this->s['project'][$pi];
+// print_r($this->s);
 ?>
 <div class='maincontent'>
 	<div class='card employee_insert' id='employee_insert_<?php echo ($pi+1)?>'>
@@ -94,12 +95,15 @@ $pj=$this->s['project'][$pi];
 						〜
 						<select name='end_date_y_<?php echo ($pi+1)?>' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
 							<option value=''> ---- </option>
-							<?php for($i=0;$i<100;$i++):?>
-								<option style='text-align:right;' <?php
-									if(substr($pj['end'],0,4)==(date("Y")+$i)){ echo " selected='selected'"; }
-								?> value='<?php echo (date("Y")+$i)?>'><?php echo (date("Y")+$i)?></option>
-							<?php
-							endfor?>
+							<?php for ($i = -1; $i < 100; $i++): ?>
+								<?php 
+										$currentYear = date("Y") + $i;
+										$isSelected = (substr($pj['end'], 0, 4) == $currentYear) ? "selected='selected'" : "";
+								?>
+								<option style='text-align:right;' value='<?php echo $currentYear; ?>' <?php echo $isSelected; ?>><?php echo $currentYear;?>
+								</option>
+						<?php endfor; ?>
+
 						</select>年
 						<select name='end_date_m_<?php echo ($pi+1)?>' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
 							<option value=''> -- </option>
