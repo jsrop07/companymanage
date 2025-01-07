@@ -100,10 +100,8 @@ $pj=$this->s['project'][$pi];
 										$currentYear = date("Y") + $i;
 										$isSelected = (substr($pj['end'], 0, 4) == $currentYear) ? "selected='selected'" : "";
 								?>
-								<option style='text-align:right;' value='<?php echo $currentYear; ?>' <?php echo $isSelected; ?>><?php echo $currentYear;?>
-								</option>
+								<option style='text-align:right;' value='<?php echo $currentYear; ?>' <?php echo $isSelected; ?>><?php echo $currentYear;?></option>
 						<?php endfor; ?>
-
 						</select>年
 						<select name='end_date_m_<?php echo ($pi+1)?>' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
 							<option value=''> -- </option>
@@ -191,9 +189,9 @@ $pj=$this->s['project'][$pi];
 				// eval('f.start_date_m_'+pi).value=response.project_info.start_date_m;
 				// eval('f.start_date_d_'+pi).value=response.project_info.start_date_d;
 				console.log(response.project_info);
-				eval('f.end_date_y_'+pi).value=response.project_info.end_date_y;
-				eval('f.end_date_m_'+pi).value=response.project_info.end_date_m;
-				eval('f.end_date_d_'+pi).value=response.project_info.end_date_d;
+				// eval('f.end_date_y_'+pi).value=response.project_info.end_date_y;
+				// eval('f.end_date_m_'+pi).value=response.project_info.end_date_m;
+				// eval('f.end_date_d_'+pi).value=response.project_info.end_date_d;
 
 				eval('f.max_end_date_'+pi).value=response.project_info.end_date_y+response.project_info.end_date_m+response.project_info.end_date_d+'';
 			},
