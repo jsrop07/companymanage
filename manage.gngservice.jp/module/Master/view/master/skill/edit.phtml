@@ -114,9 +114,20 @@
 	<?php foreach ($this->newkilltype as $k => $rr): ?>
 		rets[<?php echo $k?>] = "<?php echo $rr ?>";
 	<?php endforeach; ?>
-	
-	function types_codechange(ids) {
-		document.getElementById("skill_code").value = rets[ids.value];
-	}
+
+	document.addEventListener("DOMContentLoaded", function () {
+    const skillTypeSelect = document.getElementById("skill_type");
+    if (skillTypeSelect) {
+        types_codechange(skillTypeSelect);
+    }
+});
+
+function types_codechange(ids) {
+    const skillCodeInput = document.getElementById("skill_code");
+    if (skillCodeInput && ids.value in rets) {
+        skillCodeInput.value = rets[ids.value];
+    }
+}
+
 </script>
 <!-- ここまで -->
