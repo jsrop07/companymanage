@@ -1116,6 +1116,21 @@ class IndexController extends AbstractActionController
         // $q['month']=substr($change1monthpast,4,2);
 
         $setdata['transportinfo'] = $restbl->getTransportInfo($q);
+
+				$billType1 = [];
+				$billType0 = [];
+
+				foreach ($setdata['transportinfo'] as $data) {
+					if ($data['bill_type'] == 1) {
+							$billType1[] = $data; // bill_type이 1인 경우
+					} elseif ($data['bill_type'] == 0) {
+							$billType0[] = $data; // bill_type이 0인 경우
+					}
+			}
+
+			$vm->bill0 =$billType0 ;
+			$vm->bill1 =$billType1 ;
+
         $setdata['benefitinfo'] = $restbl->getBenefitInfo($q);
         $setdata['taxinfo'] = $restbl->getTaxInfo($q);
 				$vm->sonota = $restbl->getReceiptInfo($q);

@@ -217,13 +217,15 @@ class ResourcesTable {
 
 
     public function getTransportInfo($q){
-        $previous = $q['month']-1;
-
+        $previous = str_pad($q['month'] - 1, 2, "0", STR_PAD_LEFT);
+        
         $qry=$this->sql->select("commute_expense")->where(array(
             "employee_idx"=>(int)$q['employee_idx'],
             new Expression("left(use_date,6)='".$q['dates'].$previous."'")
         ));
         $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+				// print_r($res);exit;
+
         $rr = [];
         foreach($res as $r){
             $rr[] = $r;

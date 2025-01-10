@@ -783,6 +783,7 @@ function toggleApprovalButton() {
     } else if (hasApprovedStatus && hasApprovedCancelStatus && !hasStatementApprovedStatus && !hasEmptyStatus) {
         approvalButton.classList.remove('disabled');
         approvalCancelButton.classList.remove('disabled');
+
         approvalButton.onclick = function() {
             if(confirm("承認しますか？")){
                 checkedIdx = [];
@@ -977,6 +978,10 @@ function toggleApprovalButton() {
         }
         else{
             approvalSalaryCancelRequestButton.style.display = 'none';
+        }
+
+        if(isAnyChecked &&(!hasEmptyStatus)){
+            pdfAllDownloadButton.classList.remove('disabled');
         }
 
     // 금액 합산 로직
@@ -1373,7 +1378,7 @@ document.getElementById("pdfAllDownload").addEventListener("click", function (ev
                 alert("サーバーとの通信中にエラーが発生しました。");
             });
     } else {
-        alert("承認が完了したものだけを選択してください");
+        // alert("承認が完了したものだけを選択してください");
     }
 }
 });
@@ -1383,7 +1388,8 @@ function getCheckedStatementIndices() {
         .filter(checkbox => {
             const row = checkbox.closest("tr");
             const tdElement = row.querySelector(".text-center.statusClass");
-            return tdElement && tdElement.getAttribute("data-salary-status") == 2;
+            const validStatus = [1,2,3,4]
+            return tdElement && validStatus.includes(parseInt(tdElement.getAttribute("data-salary-status"), 10));
         })
         .map(checkbox => checkbox.value);
 }

@@ -448,7 +448,10 @@ function tocalctime($time){
                         ?>
                         <dt></dt>
                         <dd style='align-items: center;display:flex;position:relative;'>
-                        <input type="hidden" id="consentId" value='<?php echo $consentdata['0']['inside_column3']?>'>
+
+
+
+                        <!-- <input type="hidden" id="consentId" value='<?php echo $consentdata['0']['inside_column3']?>'>
                         <input type="hidden" id="catsprice" value='<?php echo $cats['0']['price']?>'>
                         <p class='cardbox cardred' style=''>
                         通勤手当<br/>
@@ -469,6 +472,31 @@ function tocalctime($time){
                             data-bs-html="true"
                             data-bs-content="
                                 <strong>定期券:</strong> <?php echo number_format($consentdata['0']['inside_column3']); ?>円 / <strong>交通費:</strong> <?php echo number_format($cats['0']['price']); ?>円"
+                            />  
+                        </p> -->
+
+
+                        <input type="hidden" id="consentId" value='<?php echo $bill1['0']['price']?>'>
+                        <input type="hidden" id="catsprice" value='<?php echo $bill0['0']['price']?>'>
+                        <p class='cardbox cardred' style=''>
+                        通勤手当<br/>
+                        <input type='text'
+                            style='width:100px; text-align: right;'
+                            class='form-control'
+                            name='salary_expense_amount'
+                            id='salary_expense_amount'
+                            onfocus='functiona(this);' onblur='functionb(this);'
+                            value='<?php
+                                if ($this->data['salary_expense_amount'] != '') {
+                                    echo ($this->data['salary_expense_amount']);
+                                }
+                            ?>'
+                            data-bs-toggle="popover"
+                            data-bs-trigger="hover focus"
+                            data-bs-placement="top"
+                            data-bs-html="true"
+                            data-bs-content="
+                                <strong>定期券:</strong> <?php echo number_format($bill0['0']['price']); ?>円 / <strong>交通費:</strong> <?php echo number_format($bill1['0']['price']); ?>円"
                             />  
                         </p>
                         </dd>
