@@ -760,6 +760,7 @@ function toggleApprovalButton() {
                 
                 if (salaryStatus == 1 && (currentManagerIdx == firstManager || currentManagerIdx == secondManger)) {
                     hasNoWriterStatus = true;
+                    hasApprovedStatus = true;
 
                 }
                 if (salaryStatus == 2  && (currentManagerIdx == firstWriteManager || currentManagerIdx == secondWriteManager)){
@@ -808,7 +809,37 @@ function toggleApprovalButton() {
             approveCancelFunction(year,month,routeIdv,checkedIdx)
             event.preventDefault();
         };
-    } 
+    }
+
+    if(hasApprovedStatus && hasNoWriterStatus && !hasStatementApprovedStatus && !hasEmptyStatus && !hasStatus4CancelStatus){
+        approvalButton.classList.remove('disabled');
+        approvalCancelButton.classList.remove('disabled');
+
+        approvalButton.onclick = function() {
+            if(confirm("承認しますか？")){
+                checkedIdx = [];
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].checked) {
+                        checkedIdx.push(checkboxes[i].value);
+                    }
+                }
+                approveFunction(checkedIdx)
+            }
+            event.preventDefault();
+        };
+
+        approvalCancelButton.onclick = function() {
+            const routeIdv=routeId.value;
+            checkedIdx = [];
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].checked) {
+                        checkedIdx.push(checkboxes[i].value);
+                    }
+                }
+            approveCancelFunction(year,month,routeIdv,checkedIdx)
+            event.preventDefault();
+        };    
+    }
 
 
 
@@ -980,7 +1011,7 @@ function toggleApprovalButton() {
             approvalSalaryCancelRequestButton.style.display = 'none';
         }
 
-        if(isAnyChecked &&(!hasEmptyStatus)){
+        if(isAnyChecked && !hasEmptyStatus){
             pdfAllDownloadButton.classList.remove('disabled');
         }
 
