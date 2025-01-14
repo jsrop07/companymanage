@@ -101,7 +101,7 @@ html {
     <dt>年月</dt>
     <div style='display:flex;gap:5px;'>
         <dd>
-            <input type="text" class='form-control monthPicker' id="monthPicker"  style="width:210px;" placeholder="YYYY-MM">
+            <input type="text" class='form-control monthPicker' id="monthPicker"  style="width:150px;" placeholder="YYYY-MM">
             <dd id="datePickButton" class="monthPicker"><button type="button" id="calendarButton" style="border: none; background: none; cursor: pointer;font-size:24px;" onclick="return false;">
                 🗓
             </button></dd>
@@ -126,11 +126,11 @@ html {
 
     <dt>支給日</dt>
     <dd>
-        <input type='text' class='form-control datepicker' name='payment_date' id='payment_date' style="width:200px" value=''/>
+        <input type='text' class='form-control datepicker' name='payment_date' id='payment_date' style="width:150px" value=''/>
     </dd>    
     <dt>明細送信日</dt>
     <dd>
-        <input type='text' class='form-control datepicker' name='transmission_date' id='transmission_date' style="width:200px" value='<?php echo isset($this->salaryidx['transmission_date']) ? date("Y-m-d", strtotime($this->salaryidx['transmission_date'])) : '' ?>'/>
+        <input type='text' class='form-control datepicker' name='transmission_date' id='transmission_date' style="width:150px" value='<?php echo isset($this->salaryidx['transmission_date']) ? date("Y-m-d", strtotime($this->salaryidx['transmission_date'])) : '' ?>'/>
     </dd>
     <dt >給与詳細</dt>
     <dd style="display:inline;">

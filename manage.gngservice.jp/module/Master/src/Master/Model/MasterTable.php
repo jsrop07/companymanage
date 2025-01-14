@@ -132,16 +132,34 @@ class MasterTable {
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
     
-    public function getRemunerationList($q){
-        $qry=$this->sql->select("master_remuneration_detail")->where(array("(left(apply_startdate,4)='".$q['dates']."' or left(apply_enddate,4)='".$q['dates']."')","end_date"=>""));
-        $qry->join("employee_info_1","master_remuneration_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
-
-        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
-        $ret['memberinfo'] = $res;
-
+    public function getRemunerationList($q)
+    {
+        // 쿼리 작성
+        $qry = $this->sql->select("master_remuneration_detail")
+            ->where(array(
+                "(left(apply_startdate,4)='" . $q['dates'] . "' or left(apply_enddate,4)='" . $q['dates'] . "')",
+                "end_date" => ""
+            ));
+        $qry->join(
+            "employee_info_1",
+            "master_remuneration_detail.employee_idx=employee_info_1.employee_idx",
+            array(
+                "employee_no" => "employee_no",
+                "employee_name_kanji_1" => "employee_name_kanji_1",
+                "employee_name_kanji_2" => "employee_name_kanji_2"
+            ),
+            "INNER"
+        );
+    
+        // 쿼리 실행
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+    
+        // ResultSet을 배열로 변환
+        $ret['memberinfo'] = iterator_to_array($res);
+    
         return $ret;
-
     }
+    
     public function getRemunerationInfo($q){
         $qry=$this->sql->select("master_remuneration_detail")
             ->where(array(
@@ -210,55 +228,126 @@ class MasterTable {
         $qry=$this->sql->update("master_tax")->set(array("month_".$q['month']."_check"=>date("Y-m-d H:i:s")))->where(array("start_year"=>$q['year']));
         return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
-    public function getTaxList($q){
-        $qry=$this->sql->select("master_tax")->where(array("start_year"=>$q['dates']));
-        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        if($res['start_year']==''){
-            $qry=$this->sql->insert("master_tax")->values(array(
-                "start_year"=>$q['dates'],
-                "end_year"=>date("Y",strtotime($q['dates']."-04-01")+60*60*24*365),
-                "month_4_nums"=>0,
-                "month_5_nums"=>0,
-                "month_6_nums"=>0,
-                "month_7_nums"=>0,
-                "month_8_nums"=>0,
-                "month_9_nums"=>0,
-                "month_10_nums"=>0,
-                "month_11_nums"=>0,
-                "month_12_nums"=>0,
-                "month_1_nums"=>0,
-                "month_2_nums"=>0,
-                "month_3_nums"=>0,
-                "month_4_amount"=>0,
-                "month_5_amount"=>0,
-                "month_6_amount"=>0,
-                "month_7_amount"=>0,
-                "month_8_amount"=>0,
-                "month_9_amount"=>0,
-                "month_10_amount"=>0,
-                "month_11_amount"=>0,
-                "month_12_amount"=>0,
-                "month_1_amount"=>0,
-                "month_2_amount"=>0,
-                "month_3_amount"=>0,
-                "wdate"=>date("Y-m-d H:i:s"),
-            ));
-            $this->sql->prepareStatementForSqlObject($qry)->execute();
-            $qry=$this->sql->select("master_tax")->where(array("start_year"=>$q['dates']));
-            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        }
-        $ret['yearinfo'] = $res;
 
 
-        $qry=$this->sql->select("master_tax_detail")->where(array("tax_year"=>$q['dates'],"end_date"=>""));
-        $qry->join("employee_info_1","master_tax_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
+    public function getTaxListFirst($q)
+{
+    // 'master_tax' 조회
+    $qry = $this->sql->select("master_tax")->where(array("start_year" => $q['dates']));
+    $res = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
-        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
-        $ret['memberinfo'] = $res;
-
-        return $ret;
-
+    if ($res['start_year'] == '') {
+        $qry = $this->sql->insert("master_tax")->values(array(
+            "start_year" => $q['dates'],
+            "end_year" => date("Y", strtotime($q['dates'] . "-04-01") + 60 * 60 * 24 * 365),
+            "month_4_nums" => 0,
+            "month_5_nums" => 0,
+            "month_6_nums" => 0,
+            "month_7_nums" => 0,
+            "month_8_nums" => 0,
+            "month_9_nums" => 0,
+            "month_10_nums" => 0,
+            "month_11_nums" => 0,
+            "month_12_nums" => 0,
+            "month_1_nums" => 0,
+            "month_2_nums" => 0,
+            "month_3_nums" => 0,
+            "month_4_amount" => 0,
+            "month_5_amount" => 0,
+            "month_6_amount" => 0,
+            "month_7_amount" => 0,
+            "month_8_amount" => 0,
+            "month_9_amount" => 0,
+            "month_10_amount" => 0,
+            "month_11_amount" => 0,
+            "month_12_amount" => 0,
+            "month_1_amount" => 0,
+            "month_2_amount" => 0,
+            "month_3_amount" => 0,
+            "wdate" => date("Y-m-d H:i:s"),
+        ));
+        $this->sql->prepareStatementForSqlObject($qry)->execute();
+        $qry = $this->sql->select("master_tax")->where(array("start_year" => $q['dates']));
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
     }
+    $ret['yearinfo'] = $res;
+
+    // 'master_tax_detail'와 'employee_info_1' 조인 조회
+    $qry = $this->sql->select("master_tax_detail")->where(array("tax_year" => $q['dates'], "end_date" => ""));
+    $qry->join(
+        "employee_info_1",
+        "master_tax_detail.employee_idx=employee_info_1.employee_idx",
+        array("employee_no" => "employee_no", "employee_name_kanji_1" => "employee_name_kanji_1", "employee_name_kanji_2" => "employee_name_kanji_2"),
+        "INNER"
+    );
+
+    // ResultSet을 배열로 변환
+    $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+    $ret['memberinfo'] = iterator_to_array($res); // 배열로 변환
+
+    return $ret;
+}
+
+
+
+    public function getTaxList($q)
+{
+    // 'master_tax' 조회
+    $qry = $this->sql->select("master_tax")->where(array("start_year" => $q['dates']));
+    $res = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+    if ($res['start_year'] == '') {
+        $qry = $this->sql->insert("master_tax")->values(array(
+            "start_year" => $q['dates'],
+            "end_year" => date("Y", strtotime($q['dates'] . "-04-01") + 60 * 60 * 24 * 365),
+            "month_4_nums" => 0,
+            "month_5_nums" => 0,
+            "month_6_nums" => 0,
+            "month_7_nums" => 0,
+            "month_8_nums" => 0,
+            "month_9_nums" => 0,
+            "month_10_nums" => 0,
+            "month_11_nums" => 0,
+            "month_12_nums" => 0,
+            "month_1_nums" => 0,
+            "month_2_nums" => 0,
+            "month_3_nums" => 0,
+            "month_4_amount" => 0,
+            "month_5_amount" => 0,
+            "month_6_amount" => 0,
+            "month_7_amount" => 0,
+            "month_8_amount" => 0,
+            "month_9_amount" => 0,
+            "month_10_amount" => 0,
+            "month_11_amount" => 0,
+            "month_12_amount" => 0,
+            "month_1_amount" => 0,
+            "month_2_amount" => 0,
+            "month_3_amount" => 0,
+            "wdate" => date("Y-m-d H:i:s"),
+        ));
+        $this->sql->prepareStatementForSqlObject($qry)->execute();
+        $qry = $this->sql->select("master_tax")->where(array("start_year" => $q['dates']));
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+    }
+    $ret['yearinfo'] = $res;
+
+    // 'master_tax_detail'와 'employee_info_1' 조인 조회
+    $qry = $this->sql->select("master_tax_detail")->where(array("tax_year" => $q['dates'], "end_date" => ""));
+    $qry->join(
+        "employee_info_1",
+        "master_tax_detail.employee_idx=employee_info_1.employee_idx",
+        array("employee_no" => "employee_no", "employee_name_kanji_1" => "employee_name_kanji_1", "employee_name_kanji_2" => "employee_name_kanji_2"),
+        "INNER"
+    );
+
+    // ResultSet을 배열로 변환
+    $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+    $ret['memberinfo'] = iterator_to_array($res); // 배열로 변환
+
+    return $ret;
+}
+
     public function getTaxInfo($q){
         $qry=$this->sql->select("master_tax_detail")
             ->where(array(
@@ -1004,7 +1093,6 @@ class MasterTable {
     }
 
     public function getfamilyInfo($q){
-
         $qry=$this->sql->select("employee_info_familyinfo")->where("employee_idx='".$q['employee_idx']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rets=[];

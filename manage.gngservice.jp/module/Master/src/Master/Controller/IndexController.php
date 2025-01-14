@@ -357,6 +357,30 @@ class IndexController extends AbstractActionController
         $param['allload']='yes';
         $param['work_status']='0';
         $vm->employeelist = $restbl->getEmployeeList($param);
+
+        
+
+        $currentPage = (int) $q['page'] ?? 1;
+        // Paginator 생성
+        $paginatorAdapter = new ArrayAdapter($vm->employeelist);
+        $vm->remunerationList = new Paginator($paginatorAdapter);
+        
+        $vm->remunerationList->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+        $vm->remunerationList->setItemCountPerPage(10);
+        $vm->employeelist = $vm->remunerationList->getCurrentItems();
+    
+        $currentPage = $vm->remunerationList->getCurrentPageNumber(); 
+        $itemsPerPage = $vm->remunerationList->getItemCountPerPage();
+        $startCurrentNum = $vm->remunerationList->getTotalItemCount() - (($currentPage - 1) * $itemsPerPage);
+        $totalFamilyNum = $vm->remunerationList->getTotalItemCount();
+        
+        $vm->currentPage = $currentPage;
+        $vm->itemsPerPage = $itemsPerPage;
+        $vm->startCurrentNum = $startCurrentNum;
+        $vm->totalFamilyNum = $totalFamilyNum;
+
+
+
         $vm->settemplate('master/remuneration/list.phtml');
         return $vm;
     }
@@ -403,11 +427,34 @@ class IndexController extends AbstractActionController
         $vm->dates=$q['dates'];
 
         $tbl=$this->getServiceLocator()->get('MasterTable');
-        $vm->data=$tbl->getTaxList($q);
+        $vm->data=$tbl->getTaxListFirst($q);
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
         $param['allload']='yes';
         $param['work_status']='0';
         $vm->employeelist = $restbl->getEmployeeList($param);
+
+        
+
+        $currentPage = (int) $q['page'] ?? 1;
+        // Paginator 생성
+        $paginatorAdapter = new ArrayAdapter($vm->employeelist);
+        $vm->taxList = new Paginator($paginatorAdapter);
+        
+        $vm->taxList->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+        $vm->taxList->setItemCountPerPage(10);
+        $vm->employeelist = $vm->taxList->getCurrentItems();
+    
+        $currentPage = $vm->taxList->getCurrentPageNumber(); 
+        $itemsPerPage = $vm->taxList->getItemCountPerPage();
+        $startCurrentNum = $vm->taxList->getTotalItemCount() - (($currentPage - 1) * $itemsPerPage);
+        $totalFamilyNum = $vm->taxList->getTotalItemCount();
+        
+        $vm->currentPage = $currentPage;
+        $vm->itemsPerPage = $itemsPerPage;
+        $vm->startCurrentNum = $startCurrentNum;
+        $vm->totalFamilyNum = $totalFamilyNum;
+
+
         $vm->settemplate('master/tax/list.phtml');
         return $vm;
     }
@@ -417,7 +464,6 @@ class IndexController extends AbstractActionController
         $q=$this->params()->fromQuery();
         $tbl=$this->getServiceLocator()->get('MasterTable');
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
-
         $vm->yeardata=$tbl->getTaxList($q);
         if($p['employee_idx']!=''){
             $res=$tbl->setTaxInfo($p);
@@ -732,16 +778,20 @@ class IndexController extends AbstractActionController
     $vm->dates = $q['dates'] ?? $currentYear;
     $vm->month = $q['month'] ?? $currentMonth;
     
+    $param['allload']='yes';
+    $param['work_status']='0';
+    $vm->employeelist = $restbl->getEmployeeList($param);
     // 페이지 번호 가져오기 (기본값: 1)
     $currentPage = (int) $q['page'] ?? 1;
-    
     // Paginator 생성
-    $paginatorAdapter = new ArrayAdapter($familyData);
+    $paginatorAdapter = new ArrayAdapter($vm->employeelist);
+
     $vm->family_list = new Paginator($paginatorAdapter);
     
     $vm->family_list->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
     $vm->family_list->setItemCountPerPage(10);
-    
+    $vm->employeelist = $vm->family_list->getCurrentItems();
+
     $currentPage = $vm->family_list->getCurrentPageNumber(); 
     $itemsPerPage = $vm->family_list->getItemCountPerPage();
     $startCurrentNum = $vm->family_list->getTotalItemCount() - (($currentPage - 1) * $itemsPerPage);

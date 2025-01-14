@@ -142,51 +142,80 @@
         </tr>
 
 
-        <?php $aii=1; 
-        if(sizeof($this->data['memberinfo'])>0):
-            $abci=0;
-            foreach($this->data['memberinfo'] as $l):
-                $abci++;?>
-                <tr <?php
-                ?>>
+        <?php $aii = 1; 
+            if (sizeof($this->employeelist) > 0): 
+                $abci = 0;
+                foreach ($this->employeelist as $l): 
+                    $abci++;
+            ?>
+                    <tr>
+                        <td class='text-center' style='width:50px;'><?php echo $abci; ?></td>
+                        <td class='text-left' colspan='3'>
+                            <a href='/salarymaster/taxedit?employee_idx=<?php echo $l['employee_idx']; ?>&dates=<?php echo $this->dates; ?>'>
+                                <?php echo htmlspecialchars($l['employee_name_kanji_1'] . ' ' . $l['employee_name_kanji_2']); ?>
+                            </a>
+                        </td>
 
-                    <td class='text-center' style='width:50px;'><?php echo $abci?></td>
-                    <td class='text-left' colspan='3'><a href='/salarymaster/taxedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['tax_year']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
-
-                    <?php for($i=0;$i<9;$i++):?>
                         <?php 
-                        if($l['month_'.(4+$i).""]==''){
-                            ?><td class='text-center' style=''>-<?php
-                        }else{
-                            ?><td class='text-center' style=''><?php echo number_format($l['month_'.(4+$i)]);
+                        $relatedList = []; 
+                        if (sizeof($this->data['memberinfo']) > 0) {
+                            foreach ($this->data['memberinfo'] as $d) {
+                                if ($l['employee_idx'] == $d['employee_idx']) {
+                                    $relatedList[] = $d;
+                                }
+                            }
                         }
-                        ?></td>
-                    <?php endfor?>
-                    <?php for($i=0;$i<3;$i++):?>
-                        <?php
-                        if($l['month_'.(1+$i).""]==''){
-                            ?><td class='text-center' style=''>-<?php
-                        }else{
-                            ?><td class='text-center' style=''><?php echo number_format($l['month_'.(1+$i)]);
-                        }
-                        ?></td>
-                    <?php endfor?>
+                        ?>
+                        <?php for ($i = 0; $i < 9; $i++): ?>
+                        <?php 
+                        $monthKey = 'month_' . (4 + $i); 
+                        $value = $relatedList[0][$monthKey] ?? null;
+                        ?>
+                        <td class='text-center'>
+                            <?php echo empty($value) ? '-' : number_format($value); ?>
+                        </td>
+                    <?php endfor; ?>
 
-
-
+                    <?php for ($i = 0; $i < 3; $i++): ?>
+                        <?php 
+                        $monthKey = 'month_' . (1 + $i); 
+                        $value = $relatedList[0][$monthKey] ?? null;
+                        ?>
+                        <td class='text-center'>
+                            <?php echo empty($value) ? '-' : number_format($value); ?>
+                        </td>
+                    <?php endfor; ?>
+                    </tr>
+            <?php 
+                $aii++;
+                endforeach; 
+            else: ?>
+                <tr>
+                    <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;font-weight:bold;'>データがありません。</td>
                 </tr>
-        <?php $aii++;
-         endforeach;
-        else:?>
-            <tr>
-                <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;text-weight:bold;'>データがありません。</td>
-            </tr>
-        <?php endif; ?>
+            <?php endif; ?>
     </table>
 </div>
 <p class='text-right' style='margin-top:15px;'>
-        <a href='#none' onclick='alert("準備中です");return false;' class='btn btn-warning'>新規作成（年度）</a>
-        <a href='/salarymaster/taxedit?dates=<?php echo $this->dates?>' class='btn btn-warning'>新規登録（個別）</a>
-    </p> 
+    <div style="display: flex; justify-content: center; align-items: start; margin-left: 250px;">
+        <div style="flex-grow: 1; text-align: center;">
+            <?php
+                echo $this->paginationControl(
+                    $this->taxList, 
+                    'sliding',
+                    array('layout/pagination', 'Notice'),
+                    array(
+                        'url' => "/salarymaster/tax?"
+                    )
+                );
+            ?>
+        </div>
+        <div class='text-center'>
+            <a href='#none' onclick='alert("準備中です");return false;' class='btn btn-warning'>新規作成（年度）</a>
+            <a href='/salarymaster/taxedit?dates=<?php echo $this->dates?>' class='btn btn-warning'>新規登録（個別）</a>
+        </div> 
+    </div>
+</p>
+
 <!-- ここまで -->
 

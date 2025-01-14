@@ -127,13 +127,12 @@
 
 
         <?php $aii=1; 
-        if(sizeof($this->data['memberinfo'])>0):
+        if(sizeof($this->employeelist)>0):
             $abci=0;
-            foreach($this->data['memberinfo'] as $l):
+            foreach($this->employeelist as $l):
                 $abci++;?>
                 <tr <?php
                 ?>>
-
                     <td class='text-center' style='width:50px;'><?php echo $abci?></td>
                     <!-- <td class='text-center' style='width:50px;'>
                         <?php if($l['revision_status']=='1'):?>
@@ -142,13 +141,25 @@
                     </td> -->
                     <td class='text-center'><?php echo $l['employee_no']?></td>
                     <td class='text-left'><a href='/salarymaster/remunerationedit?employee_idx=<?php echo $l['employee_idx']?>&dates=<?php echo $l['year']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
-                    <td class='text-center'><?php echo $l['insured_number']?></td>
-                    <td class='text-center'><?php echo date("Y.m.d",strtotime($l['apply_startdate']))?></td>
-                    <td class='text-center'><?php echo date("Y.m.d",strtotime($l['apply_enddate']))?></td>
-                    <td class='text-right'><?php echo number_format($l['health_amount'])?></td>
-                    <td class='text-right'><?php echo number_format($l['pension_amount'])?></td>
+
+                    <?php 
+                        $relatedList = []; 
+                        if (sizeof($this->data['memberinfo']) > 0) {
+                            foreach ($this->data['memberinfo'] as $d) {
+                                if ($l['employee_idx'] == $d['employee_idx']) {
+                                    $relatedList[] = $d;
+                                }
+                            }
+                        }
+                        ?>
+
+                    <td class='text-center'><?php echo $relatedList[0]['insured_number']?></td>
+                    <td class='text-center'><?php echo date("Y.m.d",strtotime($relatedList[0]['apply_startdate']))?></td>
+                    <td class='text-center'><?php echo date("Y.m.d",strtotime($relatedList[0]['apply_enddate']))?></td>
+                    <td class='text-right'><?php echo number_format($relatedList[0]['health_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($relatedList[0]['pension_amount'])?></td>
                     <td class='text-center'><?php
-                        switch($l['gubun']){
+                        switch($relatedList[0]['gubun']){
                             case "11": echo "第一種"; break;
                             case "12": echo "第二種"; break;
                             case "13": echo "第三種"; break;
@@ -158,17 +169,15 @@
                         }
                     ?></td>
                     <!-- <td class='text-center'><?php
-                        switch($l['revision_status']){
+                        switch($relatedList[0]['revision_status']){
                             case "1": echo "改定要"; break;
                             case "2": echo "申請中"; break;
                             case "3": echo "申請不要"; break;
                             case "0": echo "改定完了"; break;
                         }
                     ?></td> -->
-                    <td class='text-center'><?php echo date("Y.m.d",strtotime($l['udate']))?></td>
-                    <td class='text-left'><?php echo $l['comment']?></td>
-
-
+                    <td class='text-center'><?php echo date("Y.m.d",strtotime($relatedList[0]['udate']))?></td>
+                    <td class='text-left'><?php echo $relatedList[0]['comment']?></td>
                 </tr>
         <?php $aii++;
          endforeach;
@@ -180,9 +189,26 @@
     </table>
 </div>
 <p class='text-right' style='margin-top:15px;'>
-    <button id='submitbtn' class='btn btn-warning'>改定申請書作成</button>
-    <a id='newbtn' href='/salarymaster/remunerationedit?dates=<?php echo $this->dates?>' class='btn btn-warning'>新規登録</a>
-</p> 
+    <div style="display: flex; justify-content: center; align-items: start; margin-left: 250px;">
+        <div style="flex-grow: 1; text-align: center;">
+            <?php
+                echo $this->paginationControl(
+                    $this->remunerationList, 
+                    'sliding',
+                    array('layout/pagination', 'Notice'),
+                    array(
+                        'url' => "/salarymaster/remuneration?"
+                    )
+                );
+            ?>
+        </div>
+        <div class='text-center'>
+            <button id='submitbtn' class='btn btn-warning'>改定申請書作成</button>
+            <a id='newbtn' href='/salarymaster/remunerationedit?dates=<?php echo $this->dates?>' class='btn btn-warning'>新規登録</a>
+        </div> 
+    </div>
+</p>
+
 </form>
 <!-- ここまで -->
 
