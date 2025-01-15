@@ -305,7 +305,14 @@ function tocalctime($time){
                                     }else{
                                         echo "0";
                                     }
-                                ?>'/>
+                                    
+                                ?>'
+                                data-bs-toggle="popover"
+                            data-bs-trigger="hover focus"
+                            data-bs-placement="top"
+                            data-bs-html="true"
+                            data-bs-content="固定残業代を引いた手当です。"
+                            />  
                             </p>
                             <p style='width:112px;'>
                             </p>
@@ -1002,18 +1009,15 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
 
     function calc_overwork_salary() {
         const timebase = comma_to_number(document.getElementById("salary_timebase").value) || 0;
-
+        const salary_overtime = comma_to_number(document.getElementById("salary_overtime").value);
+        
         const overworkMins = parseFloat(document.getElementById("salary_overworktime_mins").value) || 0; 
         const roundedOverworkMins = Math.round(overworkMins); 
 
         const salary_overworktime = roundedOverworkMins * timebase * 1.25;
-        if (roundedOverworkMins >= 20) {   
             document.getElementById("salary_overworktime_amount").value = 
-                Math.ceil(salary_overworktime) - (timebase * 1.25 * 20);
-        } else {
-            document.getElementById("salary_overworktime_amount").value = 
-                Math.ceil(salary_overworktime);
-        }
+                Math.ceil(salary_overworktime)
+        
 
         const overtimeMins = parseFloat(document.getElementById("salary_60overtime_mins").value) || 0; 
         const roundedOvertimeMins = Math.round(overtimeMins); 
@@ -1025,8 +1029,6 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         const roundedOvernightMins = Math.round(overnightMins); 
         const salary_overnight = roundedOvernightMins * timebase * 1.5;
         document.getElementById("salary_overnight_amount").value = Math.ceil(salary_overnight); 
-
-
 
         const holidayWorkMins = parseFloat(document.getElementById("salary_holidaywork_mins").value) || 0;
         const roundedHolidayWorkMins = Math.round(holidayWorkMins);
@@ -1041,13 +1043,21 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         document.getElementById("salary_holidaynightwork_amount").value = Math.ceil(salary_holidaynightwork);
 
 
+        const totalMins = overworkMins + overtimeMins + overnightMins + holidayWorkMins + holidayNightWorkMins;
+
         // 총합 계산
-        const amount = 
+        let amount = 
         comma_to_number((document.getElementById("salary_overworktime_amount").value) || 0) +
         comma_to_number((document.getElementById("salary_60overtime_amount").value) || 0) +
         comma_to_number((document.getElementById("salary_overnight_amount").value) || 0) +
         comma_to_number ((document.getElementById("salary_holidaywork_amount").value) || 0) +
         comma_to_number ((document.getElementById("salary_holidaynightwork_amount").value) || 0);
+
+        if (totalMins > 20) {
+            amount -= salary_overtime-10;
+        }else{
+            amount = 0
+        }
 
         document.getElementById("salary_total_overtime_amount").value = isNaN(amount) ? "ERROR" : amount;
 
@@ -1136,9 +1146,10 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         let salary_total_overtime_amount = comma_to_number(form.salary_total_overtime_amount.value) || 0;
 
         // 총 사회보험금 가져오기
-        let totalSocialAmount = parseFloat(document.getElementById("salary_total_social_insurance").value) || 0;
+        let totalSocialAmount = comma_to_number(document.getElementById("salary_total_social_insurance").value) || 0;
         // 계산
         const salary_certificate_income = salary_total_default_amount + salary_total_overtime_amount - totalSocialAmount;
+
         // 결과 반영
         document.getElementById("salary_certificate_income").value = salary_certificate_income;
         formatAllInputsOnLoad();

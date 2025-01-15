@@ -73,12 +73,12 @@
             <?php else:?>
                 <dt>社員選択</dt>
                 <dd>
-                    <select name='employee_idx' class='form-control' style='width:auto;min-width:auto;'>
+                    <select name='employee_idx' class='form-control' style='width:auto;min-width:auto;' id="employeePicker">
                         <?php
                         foreach($this->employeelist as $e):
                             ?>
                                 <option value='<?php echo $e['employee_idx']?>' <?php
-                                if($e['employee_idx']==$this->data['employee_idx']):?>selected='selected'<?php endif;
+                                if($e['employee_idx']==$this->employee_idx):?>selected='selected'  <?php endif;
                             ?>>「<?php echo $e['employee_no']?>」<?php echo $e['depart_first_name']?><?php if(substr($e['depart_code'],3,3)!='000'){ echo "　".$e['depart_second_name'];}?><?php if(substr($e['depart_code'],6,3)!='000'){ echo "　".$e['depart_third_name'];}?><?php  if(substr($e['depart_code'],-3,3)!='000'){ echo "　".$e['depart_forth_name'];}?>　<?php echo $e['employee_name_kanji_1']?> <?php echo $e['employee_name_kanji_2']?> </option>
                         <?php endforeach?>
                     </select>
@@ -262,5 +262,33 @@
   }
 
   calc_all();
+
+
+  document.addEventListener("DOMContentLoaded", function() {
+    // Check the value of employee_idx
+    var employeeIdxValue = "<?php echo $this->employee_idx; ?>";
+    var employeePicker = document.getElementById('employeePicker');
+
+    // If employee_idx has a value, disable interaction on the monthPicker element
+    if (employeeIdxValue && employeePicker) {
+        // Disable mousedown, focus, and keyboard interactions
+        employeePicker.addEventListener("mousedown", disableEvent);
+        employeePicker.addEventListener("focus", disableEvent);
+        employeePicker.addEventListener("keydown", disableEvent);
+
+        // Optional: visually indicate that the input is disabled
+        employeePicker.style.background = "#E2E2E2";
+        employeePicker.style.pointerEvents = "none"; // Prevents pointer interaction
+    }
+    const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+    const popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+        return new bootstrap.Popover(popoverTriggerEl);
+    });
+})
+
+function disableEvent(event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
 </script>
 <!-- ここまで -->

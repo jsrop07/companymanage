@@ -28,13 +28,14 @@
 
 <div class='' style='position:relative;height:34px;overflow:hidden;margin-top:20px;'>
     <div style='text-align:center;position:relative;;z-index:4;font-size:16pt;'>
-        <a href='/salarymaster/tax?dates=<?php echo date("Y",strtotime("1 years ago",strtotime($this->dates."-04-01 01:01:01")))?>'
-            onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー" /></a>
+        <a href='/salarymaster/tax?dates=<?php echo date("Y",strtotime("1 years ago",strtotime($this->dates."-04-01 01:01:01")))?>'onclick='showon();'><img src="/icons/chevron-left.svg" alt="" width="28" height="28" title="カレンダー" /></a>
         &nbsp; &nbsp;
+
         <?php echo date("Y年",strtotime($this->dates."-04-01"));?>～<?php echo date("Y年",strtotime($this->dates."-04-01")+60*60*24*365);?>
-        <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt=""
-                width="28" height="28" title="カレンダー" id='datepickerview' /></a>
+        
+        <a onclick="$('#viewdate').datetimepicker('show'); return false;"><img src="/icons/calendar.svg" alt=""width="28" height="28" title="カレンダー" id='datepickerview' /></a>
         &nbsp; &nbsp;
+        
         <a <?php
 /*
         if(date("Ym",strtotime("+1 months",strtotime($this->dates."-01 01:01:01")))>date("Ym",strtotime(date("Y-m-01 01:01:01")))){

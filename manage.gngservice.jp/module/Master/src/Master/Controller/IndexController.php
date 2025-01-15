@@ -420,10 +420,15 @@ class IndexController extends AbstractActionController
         $vm=new ViewModel();
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();
-
-        if($q['dates']==''){
-            $q['dates']=date("Y");
+        if ($q['dates'] == '') {
+            $currentMonth = date("n");
+            if ($currentMonth < 4) {
+                $q['dates'] = date("Y") - 1;
+            } else {
+                $q['dates'] = date("Y");
+            }
         }
+        
         $vm->dates=$q['dates'];
 
         $tbl=$this->getServiceLocator()->get('MasterTable');
@@ -436,7 +441,6 @@ class IndexController extends AbstractActionController
         
 
         $currentPage = (int) $q['page'] ?? 1;
-        // Paginator 생성
         $paginatorAdapter = new ArrayAdapter($vm->employeelist);
         $vm->taxList = new Paginator($paginatorAdapter);
         
@@ -462,6 +466,7 @@ class IndexController extends AbstractActionController
         $vm=new ViewModel();
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();
+        $vm->employee_idx = $q['employee_idx'];
         $tbl=$this->getServiceLocator()->get('MasterTable');
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
         $vm->yeardata=$tbl->getTaxList($q);

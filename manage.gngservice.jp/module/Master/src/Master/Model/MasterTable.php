@@ -164,7 +164,6 @@ class MasterTable {
         $qry=$this->sql->select("master_remuneration_detail")
             ->where(array(
                 "master_remuneration_detail.employee_idx"=>$q['employee_idx'],
-                "year"=>$q['dates']
             ))    ->order("apply_startdate DESC"); // 정렬 조건 추가
 
         $qry->join("employee_info_1","master_remuneration_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
@@ -177,7 +176,6 @@ class MasterTable {
         $qry=$this->sql->select("master_remuneration_detail")
         ->where(array(
             "master_remuneration_detail.employee_idx"=>$q['employee_idx'],
-            "year"=>$q['dates']
         ))
         ->order("apply_startdate DESC");
 
