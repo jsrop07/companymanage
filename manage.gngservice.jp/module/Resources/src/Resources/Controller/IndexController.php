@@ -438,14 +438,16 @@ class IndexController extends AbstractActionController
 								$nextReiwaYear = $reiwaYear + 1;  // 레이와 연도를 1 증가시킴
 								$salaryText .= "（令和 {$nextReiwaYear}年1月支給）";  // 1월로 표시
 						} else {
-								$salaryText .= "（令和 {$reiwaYear}年{$salary['month']}月 1日支給）";
-						}
+							$nextMonth = $salaryMonth + 1; // 월을 1 증가시킴
+							$salaryText .= "（令和 {$reiwaYear}年{$nextMonth}月 1日支給）";
+					}
 						
 						if ($salary['month'] == 12) {
 							$nextReiwaYear = $reiwaYear + 1; // 레이와 연도를 1 증가시킴
 							$salaryTextShort = "（令和 {$nextReiwaYear}年1月 1日支給）"; // 1월로 표시
 					} else {
-							$salaryTextShort = "（令和 {$reiwaYear}年{$salary['month']}月 1日支給）";
+							$nextMonth = $salary['month'] + 1; // 월을 1 증가시킴
+							$salaryTextShort = "（令和 {$reiwaYear}年{$nextMonth}月 1日支給）";
 					}
 					
 
