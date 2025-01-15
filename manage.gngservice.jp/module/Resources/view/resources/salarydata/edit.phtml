@@ -1003,21 +1003,43 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
     function calc_overwork_salary() {
         const timebase = comma_to_number(document.getElementById("salary_timebase").value) || 0;
 
-        // 초과 근무 시간별 계산
-        const salary_overworktime = (comma_to_number(document.getElementById("salary_overworktime_mins").value) || 0) * timebase * 1.25;
-        document.getElementById("salary_overworktime_amount").value = Math.ceil(salary_overworktime);
+        const overworkMins = parseFloat(document.getElementById("salary_overworktime_mins").value) || 0; 
+        const roundedOverworkMins = Math.round(overworkMins); 
 
-        const salary_60overtime = (comma_to_number(document.getElementById("salary_60overtime_mins").value) || 0) * timebase * 1.5;
-        document.getElementById("salary_60overtime_amount").value = Math.ceil(salary_60overtime);
+        const salary_overworktime = roundedOverworkMins * timebase * 1.25;
+        if (roundedOverworkMins >= 20) {   
+            document.getElementById("salary_overworktime_amount").value = 
+                Math.ceil(salary_overworktime) - (timebase * 1.25 * 20);
+        } else {
+            document.getElementById("salary_overworktime_amount").value = 
+                Math.ceil(salary_overworktime);
+        }
 
-        const salary_overnight = (comma_to_number(document.getElementById("salary_overnight_mins").value) || 0) * timebase * 1.5;
-        document.getElementById("salary_overnight_amount").value = Math.ceil(salary_overnight);
+        const overtimeMins = parseFloat(document.getElementById("salary_60overtime_mins").value) || 0; 
+        const roundedOvertimeMins = Math.round(overtimeMins); 
+        const salary_60overtime = roundedOvertimeMins * timebase * 1.5;
 
-        const salary_holidaywork = (comma_to_number(document.getElementById("salary_holidaywork_mins").value) || 0) * timebase * 1.35;
+        document.getElementById("salary_60overtime_amount").value = Math.ceil(salary_60overtime); 
+
+        const overnightMins = parseFloat(document.getElementById("salary_overnight_mins").value) || 0; 
+        const roundedOvernightMins = Math.round(overnightMins); 
+        const salary_overnight = roundedOvernightMins * timebase * 1.5;
+        document.getElementById("salary_overnight_amount").value = Math.ceil(salary_overnight); 
+
+
+
+        const holidayWorkMins = parseFloat(document.getElementById("salary_holidaywork_mins").value) || 0;
+        const roundedHolidayWorkMins = Math.round(holidayWorkMins);
+        const salary_holidaywork = roundedHolidayWorkMins * timebase * 1.35;
+
         document.getElementById("salary_holidaywork_amount").value = Math.ceil(salary_holidaywork);
 
-        const salary_holidaynightwork = (comma_to_number(document.getElementById("salary_holidaynightwork_mins").value) || 0) * timebase * 1.65;
+        const holidayNightWorkMins = parseFloat(document.getElementById("salary_holidaynightwork_mins").value) || 0;
+        const roundedHolidayNightWorkMins = Math.round(holidayNightWorkMins);
+        const salary_holidaynightwork = roundedHolidayNightWorkMins * timebase * 1.65;
+
         document.getElementById("salary_holidaynightwork_amount").value = Math.ceil(salary_holidaynightwork);
+
 
         // 총합 계산
         const amount = 
