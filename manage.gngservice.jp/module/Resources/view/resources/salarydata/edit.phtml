@@ -664,7 +664,7 @@ function tocalctime($time){
                             <p class='cardbox cardboxcasesizemiddle'>
                             健康保険
                                 <br/>
-                                <input type='text' class='form-control cardboxsize2' id='salary_health_insurance_nursing'  value="0">（介護）
+                                <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_nursing' id='salary_health_insurance_nursing'  onfocus='functiona(this);' onblur='functionb(this);'        value="<?php echo isset($this->healthData['memberinfo'][0]['health_amount_nursing']) && $this->healthData['memberinfo'][0]['health_amount_nursing'] !== '' ? $this->healthData['memberinfo'][0]['health_amount_nursing'] : 0;?>"/>（介護）
                                 <br>
                                 <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_normal' id='salary_health_insurance_normal' onfocus='functiona(this);' onblur='functionb(this);' value="<?php echo isset($this->healthData['memberinfo'][0]['health_amount']) ? $this->healthData['memberinfo'][0]['health_amount'] : '';?>"/>（一般）
                             </p>
@@ -1015,8 +1015,11 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         const roundedOverworkMins = Math.round(overworkMins); 
 
         const salary_overworktime = roundedOverworkMins * timebase * 1.25;
-            document.getElementById("salary_overworktime_amount").value = 
-                Math.ceil(salary_overworktime)
+        if(roundedOverworkMins > 20){
+            document.getElementById("salary_overworktime_amount").value = Math.ceil(salary_overworktime)-(salary_overtime-10);
+        }else if(roundedOverworkMins<=20){
+            document.getElementById("salary_overworktime_amount").value = 0
+        }
         
 
         const overtimeMins = parseFloat(document.getElementById("salary_60overtime_mins").value) || 0; 
@@ -1043,7 +1046,7 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         document.getElementById("salary_holidaynightwork_amount").value = Math.ceil(salary_holidaynightwork);
 
 
-        const totalMins = overworkMins + overtimeMins + overnightMins + holidayWorkMins + holidayNightWorkMins;
+        // const totalMins = overworkMins + overtimeMins + overnightMins + holidayWorkMins + holidayNightWorkMins;
 
         // 총합 계산
         let amount = 
@@ -1053,11 +1056,11 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         comma_to_number ((document.getElementById("salary_holidaywork_amount").value) || 0) +
         comma_to_number ((document.getElementById("salary_holidaynightwork_amount").value) || 0);
 
-        if (totalMins > 20) {
-            amount -= salary_overtime-10;
-        }else{
-            amount = 0
-        }
+        // if (totalMins > 20) {
+        //     amount -= salary_overtime-10;
+        // }else{
+        //     amount = 0
+        // }
 
         document.getElementById("salary_total_overtime_amount").value = isNaN(amount) ? "ERROR" : amount;
 
@@ -1110,12 +1113,15 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         const socialAmount1 = comma_to_number(document.getElementById("salary_health_insurance_normal").value);
         const socialAmount2 = comma_to_number(document.getElementById("salary_welfare_pension").value);
         const socialAmount3 = comma_to_number(document.getElementById("salary_employment_insurance").value);
-        let totalSocialAmount = socialAmount1 + socialAmount2 + socialAmount3;
+        const socialAmount4 = comma_to_number(document.getElementById("salary_health_insurance_nursing").value);
+
+        let totalSocialAmount = socialAmount1 + socialAmount2 + socialAmount3 + socialAmount4;
         document.getElementById("salary_total_social_insurance").value = (totalSocialAmount);
         deduction_calc_total();
         formatAllInputsOnLoad();
     }
     document.getElementById("salary_health_insurance_normal").addEventListener("input", calc_social_insurance);
+    document.getElementById("salary_health_insurance_nursing").addEventListener("input", calc_social_insurance);
     document.getElementById("salary_welfare_pension").addEventListener("input", calc_social_insurance);
     document.getElementById("salary_employment_insurance").addEventListener("input", calc_social_insurance);
 
@@ -1359,9 +1365,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
     function populateFields(memberInfo) {
         const healthAmount = memberInfo.health_amount;
+        const healthNursingAmount = memberInfo.health_amount_nursing;
         const pensionAmount = memberInfo.pension_amount;
-
         document.getElementById("salary_health_insurance_normal").value = (healthAmount);
+        // document.getElementById("salary_health_insurance_nursing").value = (healthNursingAmount);        
         document.getElementById("salary_welfare_pension").value = (pensionAmount);
         document.getElementById("apply_startdate").value = memberInfo.apply_startdate;
         document.getElementById("apply_enddate").value = memberInfo.apply_enddate;

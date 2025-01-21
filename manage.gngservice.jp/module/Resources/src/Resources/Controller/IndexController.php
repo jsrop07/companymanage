@@ -585,7 +585,134 @@ class IndexController extends AbstractActionController
 		// 		exit;
 		// }
 		
-		
+
+		public function downloadAllEmployeeSalaryAction(){
+			$p = $this->params()->fromPost();
+			$restbl = $this->getServiceLocator()->get('ResourcesTable');
+			if (empty($p['dates'])) {
+							$p['dates'] = date("Y");
+			}
+			if (empty($p['month'])) {
+							$p['month'] = date("m");
+			}
+			$familyData = $restbl->getPdfFamilyCount($p);
+			
+			$salaryData = $restbl->getSalaryDataForPdfInfo($p);
+			if (empty($salaryData)) {
+                return json_encode(["error" => "No data available."]);
+			}
+			$result = [];   
+            $htmlTemplatePath = $_SERVER['DOCUMENT_ROOT'] . "/pdf/test.html";
+            if (!file_exists($htmlTemplatePath)) {
+                return json_encode(["error" => "HTML template not found"]);
+            }
+
+            $htmlTemplate = file_get_contents($htmlTemplatePath);
+            $no = 1;
+						$maxLength = 3;
+
+            $salaryName = '';
+            foreach ($salaryData as $salary) {
+							$salary_other_benefit_comment_1 = $salary['salary_other_benefit_comment_1'];
+							if (mb_strlen($salary_other_benefit_comment_1, 'UTF-8') > $maxLength) {
+									$salary_other_benefit_comment_1 = mb_substr($salary_other_benefit_comment_1, 0, $maxLength, 'UTF-8') . '...';
+							}
+							$salary_other_benefit_comment_2 = $salary['salary_other_benefit_comment_2'];
+							if (mb_strlen($salary_other_benefit_comment_2, 'UTF-8') > $maxLength) {
+									$salary_other_benefit_comment_2 = mb_substr($salary_other_benefit_comment_2, 0, $maxLength, 'UTF-8') . '...';
+							}
+							$salary_other_benefit_comment_3 = $salary['salary_other_benefit_comment_3'];
+							if (mb_strlen($salary_other_benefit_comment_3, 'UTF-8') > $maxLength) {
+									$salary_other_benefit_comment_3 = mb_substr($salary_other_benefit_comment_3, 0, $maxLength, 'UTF-8') . '...';
+							}
+							$salary_deduction_comment_1 = $salary['salary_deduction_comment_1'];
+							if (mb_strlen($salary_deduction_comment_1, 'UTF-8') > $maxLength) {
+									$salary_deduction_comment_1 = mb_substr($salary_deduction_comment_1, 0, $maxLength, 'UTF-8') . '...';
+							}
+							$salary_deduction_comment_2 = $salary['salary_deduction_comment_2'];
+							if (mb_strlen($salary_deduction_comment_2, 'UTF-8') > $maxLength) {
+									$salary_deduction_comment_2 = mb_substr($salary_deduction_comment_2, 0, $maxLength, 'UTF-8') . '...';
+							}
+							$salary_deduction_comment_3 = $salary['salary_deduction_comment_3'];
+							if (mb_strlen($salary_deduction_comment_3, 'UTF-8') > $maxLength) {
+									$salary_deduction_comment_3 = mb_substr($salary_deduction_comment_3, 0, $maxLength, 'UTF-8') . '...';
+							}
+							
+							$previousMonth = $salary['month']-1;
+
+
+                $salaryName .= '<tr style="text-align:center !important;">';
+                $salaryName .= '<td style="background-color: rgb(217, 217, 217);">' . $no . '</td>';
+                $salaryName .= '<td style="width:50px;background-color: rgb(217, 217, 217);">' . $salary['employee_name_kanji_1'] . ' ' . $salary['employee_name_kanji_2'] . '</td>';
+                $salaryName .= '<td style="background-color: rgb(217, 217, 217);">' . $salary['grade_id'] . ' ' . $salary['class_id'] . '</td>';
+                $salaryName .= '<td style="background-color: rgb(217, 217, 217);">' . $salary['rank_id'] . '</td>';
+                $no++;
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_base']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_overtime']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_position']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_retire']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_housing']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_overworktime_mins']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_overworktime_mins']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_overworktime_amount']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_60overtime_mins']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_60overtime_amount']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_overnight_mins']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_overnight_amount']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_holidaywork_mins']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_holidaywork_amount']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_holidaywork_mins']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_holidaywork_amount']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_holidaynightwork_mins']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_holidaynightwork_amount']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_expense_amount']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_other_benefit_amount_1']) . '</td>';
+                $salaryName .= '<td>' . $salary_other_benefit_comment_1 . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_other_benefit_amount_2']) . '</td>';
+                $salaryName .= '<td>' . $salary_other_benefit_comment_2 . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_other_benefit_amount_3']) . '</td>';
+                $salaryName .= '<td>' . $salary_other_benefit_comment_3 . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_deduction_amount_1']) . '</td>';
+                $salaryName .= '<td>' . $salary_deduction_comment_1 . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_deduction_amount_2']) . '</td>';
+                $salaryName .= '<td>' . $salary_deduction_comment_2 . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_deduction_amount_3']) . '</td>';
+                $salaryName .= '<td>' . $salary_deduction_comment_3 . '</td>';
+								$salaryName .= '</tr>';
+
+            }
+
+            $html = $htmlTemplate;
+            $html = str_replace("{{year}}", $salary['year'], $html);
+            $html = str_replace("{{month}}", $salary['month'], $html);
+            $html = str_replace("{{previousMonth}}", $previousMonth, $html);
+            $html = str_replace("{{salaryName}}", $salaryName, $html);
+
+            $today = date('Ymd');
+            $filename = "給与明細書_" . $today . ".pdf";
+            $dir_route = $_SERVER['DOCUMENT_ROOT'] . "/pdf/";
+
+            $options = new Options();
+            $dompdf = new Dompdf();
+            $dompdf->set_option("paperSize", "a4");
+            $dompdf->set_option('defaultMediaType', 'all');
+            $dompdf->set_option('isFontSubsettingEnabled', true);
+            $dompdf->setPaper('a3', 'landscape');
+            $dompdf->loadHtml($html, 'UTF-8');
+            $dompdf->render();
+            file_put_contents($dir_route . $filename, $dompdf->output());
+            $pdf_url = "/pdf/" . $filename;
+            
+            $result[] = [
+                // "employee_id"
+                "employee_name" => $salary['employee_name_kanji_1'] . " " . $salary['employee_name_kanji_2'],
+                "pdf_url" => $pdf_url
+        ];
+        
+        echo json_encode($result);
+        exit;
+		}
+
 		public function getConfig(){
 			if(isset($_SERVER['DOCUMENT_ROOT']) && $_SERVER['DOCUMENT_ROOT']!=''){
 					$droot = $_SERVER['DOCUMENT_ROOT'];
@@ -617,7 +744,6 @@ class IndexController extends AbstractActionController
 			$protocol = $_SERVER['SERVER_PORT'] === 443 ? 'https://' : 'http://';
 			$salaryUrl = $protocol . $_SERVER['SERVER_NAME'];
 
-
 			$five = ['idx' => 5]; // 배열 형식으로 설정
 			$salaryManager = $tbl->getiraimanagerInfo($five);
 
@@ -625,7 +751,7 @@ class IndexController extends AbstractActionController
 				$salaryManager[0]['company_mail'], // first manager's email
 				$salaryManager[1]['company_mail']  // second manager's email
 			];
-
+            
 			$param['email'] = $email;
 			$param['content'] = "お疲れ様です。\n"
 												. "{{month}}月分給与を{{count}}名分作成されました。\n"

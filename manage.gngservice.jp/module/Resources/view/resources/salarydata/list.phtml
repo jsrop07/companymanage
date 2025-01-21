@@ -1608,7 +1608,7 @@ function pdfmodalFunction(checkedStatementIdx) {
 function fetchPdfDownloadUrls(checkedStatementIdx) {
     return new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
-        xhr.open("POST", "downloadPdf", true);
+        xhr.open("POST", "downloadAllEmployeeSalary", true);
 
         const postData = new FormData();
         var year = document.getElementById('year').value;

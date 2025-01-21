@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>給与明細書</title>
+    <style>
+        html {
+            font-family: ipaexm;
+            font-size:10px;
+            }
+        table {
+        border-collapse: collapse;
+        text-align: center;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 5px;
+        }
+
+    </style>
+</head>
+<body>
+<div>
+    <table style="margin-top:-40px; ">
+        <thead>
+        <tr>
+            <th style="text-align:right; font-size:15px;font-weight:bold; width: 60px;">{{year}}</th>
+            <th style="text-align:left; background-color:#ececec;width: 40px;">年</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td style="text-align:right;font-size:15px;font-weight:bold;width: 60px;">{{month}}</td>
+            <td style="text-align:left;background-color:#ececec;width: 40px;">月分</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <table style="margin-top:10px;">
+        <thead>
+        <tr>
+            <th style="font-weight:bold;width:75px;background-color:#ececec">出社日数</th>
+            <th>22</th>
+            <th style="background-color:#ececec">日</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td style="background-color:#ececec">基準時間</td>
+            <td>196</td>
+            <td style="background-color:#ececec">時間</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div style="margin-top:10px;">
+    <div class="salaryMonth" style="display: flex;" >
+        <table class="table table-sm" style=" margin-top:10px;">
+            <thead>
+                <tr>
+                    <th rowspan="3" style="font-weight:bold;width:20px; height:20px;background-color:#D1E5F4;">No</th>
+                    <th rowspan="3" style="background-color:#D1E5F4;">氏名</th>
+                    <th rowspan="3" style="background-color:#D1E5F4;">等級</th>
+                    <th rowspan="3" style="background-color:#D1E5F4;">ランク</th>
+                    <th colspan="5" style="text-align: center; font-weight: bold;background-color:#D1E5F4;">{{month}}月分</th>
+                    <th colspan="26" style="background-color:#D1E5F4;">{{previousMonth}}月分</th>
+                </tr>
+                <tr>
+                    <th rowspan="2" style="background-color:#D1E5F4;">基本給</th>
+                    <th rowspan="2"style="background-color:#D1E5F4;">固定残業代</th>
+                    <th rowspan="2"style="background-color:#D1E5F4;">役職手当</th>
+                    <th rowspan="2"style="background-color:#D1E5F4;">退職手当</th>
+                    <th rowspan="2"style="background-color:#D1E5F4;">住宅手当</th>
+                    <th rowspan="2" style="background-color:#D1E5F4;">稼働時間</th>
+                    <th colspan="2" style="background-color:#D1E5F4;">法定外残業	
+                    </th>
+                    <th colspan="2" style="background-color:#D1E5F4;">60時間超えた残業	
+                    </th>
+                    <th colspan="2" style="background-color:#D1E5F4;">深夜残業	
+                    </th>
+                    <th colspan="2" style="background-color:#D1E5F4;">法定外休日労働	
+                    </th>
+                    <th colspan="2" style="background-color:#D1E5F4;">法定休日労働	
+                    </th>
+                    <th colspan="2" style="background-color:#D1E5F4;">休日深夜残業	
+                    </th>
+                    <th rowspan="2" style="background-color:#D1E5F4;">通勤手当</th>
+                    <th colspan="2" style="background-color:#D1E5F4;">その他の支給１	
+                    </th>
+                    <th colspan="2" style="background-color:#D1E5F4;">その他の支給２	
+                    </th>
+                    <th colspan="2" style="background-color:#D1E5F4;">その他の支給３	
+                    </th>
+                    <th colspan="2" style="background-color:#D1E5F4;">控除１	
+                    </th>
+                    <th colspan="2" style="background-color:#D1E5F4;">控除２	
+                    </th>
+                    <th colspan="2" style="background-color:#D1E5F4;">控除３	
+                    </th>
+                </tr>
+                <tr>
+                    <th style="background-color:#D1E5F4;">時間
+                    </th>
+                    <th style="background-color:#D1E5F4;">手当
+                    </th>
+                    <th style="background-color:#D1E5F4;">時間
+                    </th>
+                    <th style="background-color:#D1E5F4;">手当
+                    </th>
+                    <th style="background-color:#D1E5F4;">時間
+                    </th>
+                    <th style="background-color:#D1E5F4;">手当
+                    </th>
+                    <th style="background-color:#D1E5F4;">時間
+                    </th>
+                    <th style="background-color:#D1E5F4;">手当
+                    </th>
+                    <th style="background-color:#D1E5F4;">時間
+                    </th>
+                    <th style="background-color:#D1E5F4;">手当
+                    </th>
+                    <th style="background-color:#D1E5F4;">時間
+                    </th>
+                    <th style="background-color:#D1E5F4;">手当
+                    </th>
+                    <th style="background-color:#D1E5F4;">金額
+                    </th>
+                    <th style="background-color:#D1E5F4;">内訳
+                    </th>
+                    <th style="background-color:#D1E5F4;">金額
+                    </th>
+                    <th style="background-color:#D1E5F4;">内訳
+                    </th>
+                    <th style="background-color:#D1E5F4;">金額
+                    </th>
+                    <th style="background-color:#D1E5F4;">内訳
+                    </th>
+                    <th style="background-color:#D1E5F4;">金額
+                    </th>
+                    <th style="background-color:#D1E5F4;">内訳
+                    </th>
+                    <th style="background-color:#D1E5F4;">金額
+                    </th>
+                    <th style="background-color:#D1E5F4;">内訳
+                    </th>
+                    <th style="background-color:#D1E5F4;">金額
+                    </th>
+                    <th style="background-color:#D1E5F4;">内訳
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {{salaryName}}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

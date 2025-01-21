@@ -164,7 +164,9 @@ class MasterTable {
         $qry=$this->sql->select("master_remuneration_detail")
             ->where(array(
                 "master_remuneration_detail.employee_idx"=>$q['employee_idx'],
+                "end_date"=>"",
             ))    ->order("apply_startdate DESC"); // 정렬 조건 추가
+
 
         $qry->join("employee_info_1","master_remuneration_detail.employee_idx=employee_info_1.employee_idx",array("employee_no"=>"employee_no","employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2"),"INNER");
         $qry->join("employee_info_2","master_remuneration_detail.employee_idx=employee_info_2.employee_idx",array("birthday"=>"birthday"),"INNER");
@@ -173,18 +175,19 @@ class MasterTable {
     }
 
     public function getRemunerationRecord($q){
-        $qry=$this->sql->select("master_remuneration_detail")
-        ->where(array(
-            "master_remuneration_detail.employee_idx"=>$q['employee_idx'],
-        ))
-        ->order("apply_startdate DESC");
-
-        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $qry = $this->sql->select("master_remuneration_detail")
+            ->where(array(
+                "master_remuneration_detail.employee_idx" => $q['employee_idx'],
+            ))
+            ->order("end_date IS NULL DESC, apply_startdate DESC"); // end_date NULL 우선, apply_startdate 내림차순
+    
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
         $ret['memberinfo'] = iterator_to_array($res); // ResultInterface를 배열로 변환
-
+    
         return $ret;
-
     }
+    
+    
 
     public function setRemunerationInfo($p){
         $qry=$this->sql->select("master_remuneration_detail")

@@ -390,9 +390,15 @@ class IndexController extends AbstractActionController
         $p=$this->params()->fromPost();
         $q=$this->params()->fromQuery();
         $tbl=$this->getServiceLocator()->get('MasterTable');
+        $vm->routeId=$q['employee_idx'];
+
         $restbl=$this->getServiceLocator()->get('ResourcesTable');
         $vm->dataRecord=$tbl->getRemunerationRecord($q);
         if($p['employee_idx']!=''){
+            if($p['health_amount_nursing'] == null){
+                $p['health_amount_nursing']=0;
+            }
+
             $res=$tbl->setRemunerationInfo($p);
             header('Content-Type: text/html; charset=utf-8');
             if($res==true){
