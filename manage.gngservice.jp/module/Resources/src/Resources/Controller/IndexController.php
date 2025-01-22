@@ -661,8 +661,8 @@ class IndexController extends AbstractActionController
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_overnight_amount']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_holidaywork_mins']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_holidaywork_amount']) . '</td>';
-                $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_holidaywork_mins']) . '</td>';
-                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_holidaywork_amount']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_legalHolidaywork_mins']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_legalHolidaywork_amount']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_holidaynightwork_mins']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_holidaynightwork_amount']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_expense_amount']) . '</td>';
