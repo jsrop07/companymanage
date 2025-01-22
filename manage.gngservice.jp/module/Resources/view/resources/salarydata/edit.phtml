@@ -345,7 +345,7 @@ function tocalctime($time){
                             </p>
                             ＋
                             <p class='cardbox cardboxcasesizesmall'>
-                                60超残業
+                                60時間超えた残業 
                                 <br/>
                                 時間<input type='text' class='form-control cardboxsize2' name='salary_60overtime_mins' id='salary_60overtime_mins' value='<?php
                                     if($this->data['salary_60overtime_mins']!=''){
@@ -390,8 +390,10 @@ function tocalctime($time){
                                 ?>'/>
                             </p>
                             ＋
+
+
                             <p class='cardbox cardboxcasesizesmall'>
-                                休日労働
+                                法定外休日労働 
                                 <br/>
                                 時間<input type='text' class='form-control cardboxsize2' name='salary_holidaywork_mins' id='salary_holidaywork_mins' value='<?php
                                     if($this->data['salary_holidaywork_mins']!=''){
@@ -403,8 +405,27 @@ function tocalctime($time){
                                 手当<input type='text' class='form-control cardboxsize2' name='salary_holidaywork_amount' id='salary_holidaywork_amount'  onfocus='functiona(this);' onblur='functionb(this);' value='<?php
                                     if($this->data['salary_holidaywork_amount']!=''){
                                         echo ($this->data['salary_holidaywork_amount']);
+                                    }
+                                ?>'/>
+                            </p>
+                            ＋
+
+
+                            <p class='cardbox cardboxcasesizesmall'>
+                                休日労働
+                                <br/>
+                                時間<input type='text' class='form-control cardboxsize2' name='salary_legalHolidaywork_mins' id='salary_legalHolidaywork_mins' value='<?php
+                                    if($this->data['salary_legalHolidaywork_mins']!=''){
+                                        echo $this->data['salary_legalHolidaywork_mins'];
                                     }else{
-                                        echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['holiday_overtime_mins'])*100)/100)*1.35);
+                                        echo ceil(tocalctime($this->data['workinfo']['legal_holiday_overtime_mins'])*100)/100;
+                                    }
+                                ?>'/><br/>
+                                手当<input type='text' class='form-control cardboxsize2' name='salary_legalHolidaywork_amount' id='salary_legalHolidaywork_amount'  onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                    if($this->data['salary_legalHolidaywork_amount']!=''){
+                                        echo ($this->data['salary_legalHolidaywork_amount']);
+                                    }else{
+                                        echo ceil(($this->setdata['salaryinfo']['detail']['salary_timebase']*ceil(tocalctime($this->data['workinfo']['legal_holiday_overtime_mins'])*100)/100)*1.35);
                                     }
                                 ?>'/>
                             </p>
@@ -432,7 +453,7 @@ function tocalctime($time){
                                                         )*100)/100
                                                     )
                                                     *
-                                                    1.65
+                                                    1.6
                                                 );
                                     }
                                 ?>'/>
@@ -1008,13 +1029,23 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
     document.getElementById("salary_housing").addEventListener("input", calc_default_salary);
 
     function calc_overwork_salary() {
+        const overworktimeCalc =  1.25
+        const sixtyoverCalc =  1.5
+        const overnightCalc = 1.5
+        const legalholidayCalc = 1.35
+        const holidayCalc = 1.25
+        const holidaynightCalc = 1.6
+    
+
+
         const timebase = comma_to_number(document.getElementById("salary_timebase").value) || 0;
+
         const salary_overtime = comma_to_number(document.getElementById("salary_overtime").value);
+        console.log(salary_overtime);
         
         const overworkMins = parseFloat(document.getElementById("salary_overworktime_mins").value) || 0; 
         const roundedOverworkMins = Math.round(overworkMins); 
-
-        const salary_overworktime = roundedOverworkMins * timebase * 1.25;
+        const salary_overworktime = roundedOverworkMins * timebase * overworktimeCalc;
         if(roundedOverworkMins > 20){
             document.getElementById("salary_overworktime_amount").value = Math.ceil(salary_overworktime)-(salary_overtime-10);
         }else if(roundedOverworkMins<=20){
@@ -1024,25 +1055,27 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
 
         const overtimeMins = parseFloat(document.getElementById("salary_60overtime_mins").value) || 0; 
         const roundedOvertimeMins = Math.round(overtimeMins); 
-        const salary_60overtime = roundedOvertimeMins * timebase * 1.5;
-
+        const salary_60overtime = roundedOvertimeMins * timebase * sixtyoverCalc;
         document.getElementById("salary_60overtime_amount").value = Math.ceil(salary_60overtime); 
 
         const overnightMins = parseFloat(document.getElementById("salary_overnight_mins").value) || 0; 
         const roundedOvernightMins = Math.round(overnightMins); 
-        const salary_overnight = roundedOvernightMins * timebase * 1.5;
+        const salary_overnight = roundedOvernightMins * timebase * overnightCalc;
         document.getElementById("salary_overnight_amount").value = Math.ceil(salary_overnight); 
+
+        const legalholidayWorkMins = parseFloat(document.getElementById("salary_legalHolidaywork_mins").value) || 0;
+        const roundedlegalholidayWorkMins = Math.round(legalholidayWorkMins);
+        const salary_legalHolidaywork = roundedlegalholidayWorkMins * timebase * legalholidayCalc;
+        document.getElementById("salary_legalHolidaywork_amount").value = Math.ceil(salary_legalHolidaywork);
 
         const holidayWorkMins = parseFloat(document.getElementById("salary_holidaywork_mins").value) || 0;
         const roundedHolidayWorkMins = Math.round(holidayWorkMins);
-        const salary_holidaywork = roundedHolidayWorkMins * timebase * 1.35;
-
+        const salary_holidaywork = roundedHolidayWorkMins * timebase * holidayCalc;
         document.getElementById("salary_holidaywork_amount").value = Math.ceil(salary_holidaywork);
 
         const holidayNightWorkMins = parseFloat(document.getElementById("salary_holidaynightwork_mins").value) || 0;
         const roundedHolidayNightWorkMins = Math.round(holidayNightWorkMins);
-        const salary_holidaynightwork = roundedHolidayNightWorkMins * timebase * 1.65;
-
+        const salary_holidaynightwork = roundedHolidayNightWorkMins * timebase * holidaynightCalc;
         document.getElementById("salary_holidaynightwork_amount").value = Math.ceil(salary_holidaynightwork);
 
 
@@ -1053,6 +1086,7 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         comma_to_number((document.getElementById("salary_overworktime_amount").value) || 0) +
         comma_to_number((document.getElementById("salary_60overtime_amount").value) || 0) +
         comma_to_number((document.getElementById("salary_overnight_amount").value) || 0) +
+        comma_to_number ((document.getElementById("salary_legalHolidaywork_mins").value) || 0) +
         comma_to_number ((document.getElementById("salary_holidaywork_amount").value) || 0) +
         comma_to_number ((document.getElementById("salary_holidaynightwork_amount").value) || 0);
 
@@ -1071,6 +1105,7 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
     document.getElementById("salary_timebase").addEventListener("input", calc_overwork_salary);
     document.getElementById("salary_overworktime_mins").addEventListener("input", calc_overwork_salary);
     document.getElementById("salary_60overtime_mins").addEventListener("input", calc_overwork_salary);
+    document.getElementById("salary_legalHolidaywork_mins").addEventListener("input", calc_overwork_salary);
     document.getElementById("salary_overnight_mins").addEventListener("input", calc_overwork_salary);
     document.getElementById("salary_holidaywork_mins").addEventListener("input", calc_overwork_salary);
     document.getElementById("salary_holidaynightwork_mins").addEventListener("input", calc_overwork_salary);
