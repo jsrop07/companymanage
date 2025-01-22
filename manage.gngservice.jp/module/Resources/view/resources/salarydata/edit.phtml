@@ -212,6 +212,19 @@ function tocalctime($time){
                     }
                 ?>'/>
             </dd>
+            
+            <dt>課税支給額</dt>
+            <dd>
+                <input type='text' style='width:150px;text-align: right;' class='form-control' name='tax_salary_amount' id='tax_salary_amount' onfocus='functiona(this);' onblur='functionb(this);'
+                value='<?php
+                    if($this->data['tax_salary_amount']!=''){
+                        echo $this->data['tax_salary_amount'];
+                    }else{
+                        echo "0";
+                    }
+                ?>'/>
+            </dd>
+
             <dt>内訳</dt>
             <dd>
                 <div style='border:1px solid #aaaaaa;border-radius:5px;padding:10px;display:block;position:relative;padding-bottom:0;'>
@@ -249,7 +262,6 @@ function tocalctime($time){
                                     }
                                 ?>'/>
                             </p>
-                            <?php if($this->setdata['salaryinfo']['class_id']=='A'):?>
                             ＋
                             <p class='cardbox cardboxcasesizesmall'>
                                 役職手当
@@ -261,15 +273,6 @@ function tocalctime($time){
                                     }
                                 ?>'/>
                             </p>
-                            <?php else:?>
-                                <input type='hidden' name='salary_position' id='salary_position'  onfocus='functiona(this);' onblur='functionb(this);' value='<?php
-                                    if($this->data['salary_position']!=''){
-                                        echo ($this->data['salary_position']);
-                                    }else{
-                                        echo $this->setdata['salaryinfo']['detail']['salary_position'];
-                                    }
-                                ?>'/>
-                            <?php endif?>
                             ＋
                             <p class='cardbox cardboxcasesizesmall'>
                                 退職手当
@@ -1020,6 +1023,7 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         amount += salary_housing;
 
         document.getElementById("salary_total_default_amount").value = amount;
+        calc_taxation();
         calc_total();
     }
 
@@ -1098,7 +1102,7 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         // }
 
         document.getElementById("salary_total_overtime_amount").value = isNaN(amount) ? "ERROR" : amount;
-
+        calc_taxation();
         calc_total(); // 추가 계산
     }
 
@@ -1131,9 +1135,13 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
     
     function calc_employment_insurance() {      
         let employment = document.getElementById("salary_employment_insurance").value;
+        let total = comma_to_number(document.getElementById("salary_total_default_amount").value)
+        const overtime = comma_to_number(document.getElementById("salary_total_overtime_amount").value)
+        let calc = overtime + total
         if (employment === "0" || employment === "") {
-            let salaryAmount = (form.total_salary_amount.value);
+            let salaryAmount = (calc);
             let calculatedAmount = salaryAmount * (0.6 * 0.01);
+
             // 소수점 첫째 자리에서 반올림
             calculatedAmount = Math.round(calculatedAmount);
 
@@ -1201,7 +1209,7 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
 
 
     
-    function calc_expense_amount() { 
+    function calc_expense_amount() {
         let origin_salary_expense_amount = document.getElementById("salary_expense_amount").value;
         let consent_amount = document.getElementById("consentId").value;
         let cats_price = document.getElementById("catsprice").value;
@@ -1236,10 +1244,15 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
     document.getElementById("salary_deduction_amount_1").addEventListener("input", calc_deduction_salary);
     document.getElementById("salary_deduction_amount_2").addEventListener("input", calc_deduction_salary);
     document.getElementById("salary_deduction_amount_3").addEventListener("input", calc_deduction_salary);
-</script>
 
+    function calc_taxation(){
+        var amount  = 
+        comma_to_number(document.getElementById("salary_total_default_amount").value) +
+        comma_to_number(document.getElementById("salary_total_overtime_amount").value) ;
+        amount = isNaN(amount) ? "0" : amount;
+        document.getElementById("tax_salary_amount").value = (amount);
+    }
 
-<script>
     function calc_total() {
         var amount = 
         comma_to_number(document.getElementById("salary_total_default_amount").value) +
@@ -1284,11 +1297,10 @@ function formatNumberWithCommas(number) {
 }
 
     function updateSalaryInsurance() {
-        let salaryAmount = (document.getElementById("total_salary_amount").value);
+        let salaryAmount = (document.getElementById("tax_salary_amount").value);
         if (!isNaN(salaryAmount) && salaryAmount > 0) {
             let calculatedAmount = salaryAmount * (0.6 * 0.01);
             calculatedAmount = Math.round(calculatedAmount);
-
             document.getElementById("salary_employment_insurance").value = (calculatedAmount.toString());
             const inputBox = document.getElementById("salary_employment_insurance");
             document.getElementById("salary_employment_insurance").onkeydown = function(event) {
@@ -1299,13 +1311,13 @@ function formatNumberWithCommas(number) {
             if(isNaN(event.key) && event.key !== 'Backspace' && event.key !== 'Tab' && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') { event.preventDefault(); } calc_social_insurance();
             };
             const enterKeyEvent = new KeyboardEvent('keydown', {
-                            bubbles: true,
-                            cancelable: true,
-                            key: 'Enter',
-                            code: 'Enter',
-                            keyCode: 13
-                        });
-                        inputBox.dispatchEvent(enterKeyEvent);
+                    bubbles: true,
+                    cancelable: true,
+                    key: 'Enter',
+                    code: 'Enter',
+                    keyCode: 13
+                });
+                inputBox.dispatchEvent(enterKeyEvent);
             }
     }
 
