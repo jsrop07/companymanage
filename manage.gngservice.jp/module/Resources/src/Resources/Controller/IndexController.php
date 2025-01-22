@@ -340,20 +340,20 @@ class IndexController extends AbstractActionController
         $vm->getEmployeeSalary = $salaryDataList;
 
 
-				$paginatorAdapter = new ArrayAdapter($salaryData);
-				$vm->salaryData = new Paginator($paginatorAdapter);
-				$vm->salaryData->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
-				$vm->salaryData->setItemCountPerPage(3);
-				$currentPage = $vm->salaryData->getCurrentPageNumber(); 
-				$itemsPerPage = $vm->salaryData->getItemCountPerPage();
+        $paginatorAdapter = new ArrayAdapter($salaryData);
+        $vm->salaryData = new Paginator($paginatorAdapter);
+        $vm->salaryData->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+        $vm->salaryData->setItemCountPerPage(3);
+        $currentPage = $vm->salaryData->getCurrentPageNumber(); 
+        $itemsPerPage = $vm->salaryData->getItemCountPerPage();
 
-				$startCurrentNum = $vm->salaryData->getTotalItemCount() - (($currentPage - 1) * $itemsPerPage);
-				$totalEmployeeNum = $vm->salaryData->getTotalItemCount();
-				
-				$vm->currentPage = $currentPage;
-				$vm->itemsPerPage = $itemsPerPage;
-				$vm->startCurrentNum = $startCurrentNum;
-				$vm->totalEmployeeNum = $totalEmployeeNum;
+        $startCurrentNum = $vm->salaryData->getTotalItemCount() - (($currentPage - 1) * $itemsPerPage);
+        $totalEmployeeNum = $vm->salaryData->getTotalItemCount();
+        
+        $vm->currentPage = $currentPage;
+        $vm->itemsPerPage = $itemsPerPage;
+        $vm->startCurrentNum = $startCurrentNum;
+        $vm->totalEmployeeNum = $totalEmployeeNum;
 
 
 
