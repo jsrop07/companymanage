@@ -285,9 +285,12 @@ class ResourcesTable {
                 "employee_no" => "employee_no",
                 "employee_name_kanji_1" => "employee_name_kanji_1",
                 "employee_name_kanji_2" => "employee_name_kanji_2", 
-                "employee_type" => "employee_type"
+                "employee_type" => "employee_type",
+                "work_status" => "work_status",
             ), "INNER");
-    
+        $qry->where(array(
+            "employee_info_1.work_status" => 0
+        ));
         $qry->join("commute_work_record_monthly",
             new Expression(
                 "employee_salarydata_detail.employee_idx=commute_work_record_monthly.employee_idx AND commute_work_record_monthly.reg_date=

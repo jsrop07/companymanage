@@ -399,7 +399,6 @@ function saveSalaryList() {
 }
     function showSalaryDetails() {
         const memberInfo = <?php echo json_encode($data['memberinfo']); ?>;
-        console.log(memberInfo);
         const year = <?php echo json_encode($this->dates); ?>;
         const month = <?php echo json_encode($this->month); ?>;
         const routeId = <?php echo json_encode($this->routeId); ?>;
