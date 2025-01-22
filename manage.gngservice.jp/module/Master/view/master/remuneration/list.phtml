@@ -133,7 +133,7 @@
                 $abci++;?>
                 <tr <?php
                 ?>>
-                    <td class='text-center' style='width:50px;'><?php echo $abci?></td>
+                    <td class='text-center' style='width:50px;'><?php echo $startCurrentNum++?></td>
                     <!-- <td class='text-center' style='width:50px;'>
                         <?php if($l['revision_status']=='1'):?>
                             <input type='checkbox' name='checkedval[]' value='<?php echo $l['employee_idx']?>'/>
@@ -158,7 +158,6 @@
                     <td class='text-center'><?php echo !empty($relatedList[0]['apply_enddate']) ? date("Y.m.d", strtotime($relatedList[0]['apply_enddate'])) : ""; ?></td>
                     <td class='text-right'><?php echo number_format($relatedList[0]['health_amount'])?></td>
                     <td class='text-right'><?php echo number_format($relatedList[0]['pension_amount'])?></td>
-                    <td></td>
                     <td class='text-center'><?php
                         switch($relatedList[0]['gubun']){
                             case "11": echo "第一種"; break;
@@ -169,14 +168,7 @@
                             case "23": echo "特例第三種"; break;
                         }
                     ?></td>
-                    <!-- <td class='text-center'><?php
-                        switch($relatedList[0]['revision_status']){
-                            case "1": echo "改定要"; break;
-                            case "2": echo "申請中"; break;
-                            case "3": echo "申請不要"; break;
-                            case "0": echo "改定完了"; break;
-                        }
-                    ?></td> -->
+                   
                     <td class='text-center'><?php echo !empty($relatedList[0]['udate']) ? date("Y.m.d",strtotime($relatedList[0]['udate'])) : "";?></td>
                     <td class='text-left'><?php echo $relatedList[0]['comment']?></td>
                 </tr>
