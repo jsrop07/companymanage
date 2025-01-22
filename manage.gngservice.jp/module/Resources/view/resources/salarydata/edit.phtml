@@ -1219,7 +1219,7 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         }
         calc_total();
     }
-
+    document.getElementById("salary_expense_amount").addEventListener("input", calc_expense_amount);
 
     function calc_deduction_salary() {
         const deductionamount1 = comma_to_number(document.getElementById("salary_deduction_amount_1").value);
