@@ -1935,7 +1935,7 @@ class IndexController extends AbstractActionController
 					$mergedata['health_insurance_date_d']=intval($wa2['d']);
 				}
 				$mergedata['health_insurance_no_1']=(substr($mergedata['health_insurance_no'],0,8));
-				$mergedata['health_insurance_no_2']=(substr($mergedata['health_insurance_no'],-2,2));
+				$mergedata['health_insurance_no_2']=(substr($mergedata['health_insurance_no'],8,3));
 
 				if($mergedata['resident_expire']!=''){
 					$mergedata['resident_expire_y']=(substr($mergedata['resident_expire'],0,4));
