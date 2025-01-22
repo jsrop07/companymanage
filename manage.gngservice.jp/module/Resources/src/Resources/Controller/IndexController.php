@@ -590,10 +590,10 @@ class IndexController extends AbstractActionController
 			$p = $this->params()->fromPost();
 			$restbl = $this->getServiceLocator()->get('ResourcesTable');
 			if (empty($p['dates'])) {
-							$p['dates'] = date("Y");
+                $p['dates'] = date("Y");
 			}
 			if (empty($p['month'])) {
-							$p['month'] = date("m");
+                $p['month'] = date("m");
 			}
 			$familyData = $restbl->getPdfFamilyCount($p);
 			
@@ -609,37 +609,38 @@ class IndexController extends AbstractActionController
 
             $htmlTemplate = file_get_contents($htmlTemplatePath);
             $no = 1;
-						$maxLength = 3;
+            $maxLength = 3;
 
             $salaryName = '';
             foreach ($salaryData as $salary) {
-							$salary_other_benefit_comment_1 = $salary['salary_other_benefit_comment_1'];
-							if (mb_strlen($salary_other_benefit_comment_1, 'UTF-8') > $maxLength) {
-									$salary_other_benefit_comment_1 = mb_substr($salary_other_benefit_comment_1, 0, $maxLength, 'UTF-8') . '...';
-							}
-							$salary_other_benefit_comment_2 = $salary['salary_other_benefit_comment_2'];
-							if (mb_strlen($salary_other_benefit_comment_2, 'UTF-8') > $maxLength) {
-									$salary_other_benefit_comment_2 = mb_substr($salary_other_benefit_comment_2, 0, $maxLength, 'UTF-8') . '...';
-							}
-							$salary_other_benefit_comment_3 = $salary['salary_other_benefit_comment_3'];
-							if (mb_strlen($salary_other_benefit_comment_3, 'UTF-8') > $maxLength) {
-									$salary_other_benefit_comment_3 = mb_substr($salary_other_benefit_comment_3, 0, $maxLength, 'UTF-8') . '...';
-							}
-							$salary_deduction_comment_1 = $salary['salary_deduction_comment_1'];
-							if (mb_strlen($salary_deduction_comment_1, 'UTF-8') > $maxLength) {
-									$salary_deduction_comment_1 = mb_substr($salary_deduction_comment_1, 0, $maxLength, 'UTF-8') . '...';
-							}
-							$salary_deduction_comment_2 = $salary['salary_deduction_comment_2'];
-							if (mb_strlen($salary_deduction_comment_2, 'UTF-8') > $maxLength) {
-									$salary_deduction_comment_2 = mb_substr($salary_deduction_comment_2, 0, $maxLength, 'UTF-8') . '...';
-							}
-							$salary_deduction_comment_3 = $salary['salary_deduction_comment_3'];
-							if (mb_strlen($salary_deduction_comment_3, 'UTF-8') > $maxLength) {
-									$salary_deduction_comment_3 = mb_substr($salary_deduction_comment_3, 0, $maxLength, 'UTF-8') . '...';
-							}
-							
-							$previousMonth = $salary['month']-1;
-
+                $salary_other_benefit_comment_1 = $salary['salary_other_benefit_comment_1'];
+                if (mb_strlen($salary_other_benefit_comment_1, 'UTF-8') > $maxLength) {
+                        $salary_other_benefit_comment_1 = mb_substr($salary_other_benefit_comment_1, 0, $maxLength, 'UTF-8') . '...';
+                }
+                $salary_other_benefit_comment_2 = $salary['salary_other_benefit_comment_2'];
+                if (mb_strlen($salary_other_benefit_comment_2, 'UTF-8') > $maxLength) {
+                        $salary_other_benefit_comment_2 = mb_substr($salary_other_benefit_comment_2, 0, $maxLength, 'UTF-8') . '...';
+                }
+                $salary_other_benefit_comment_3 = $salary['salary_other_benefit_comment_3'];
+                if (mb_strlen($salary_other_benefit_comment_3, 'UTF-8') > $maxLength) {
+                        $salary_other_benefit_comment_3 = mb_substr($salary_other_benefit_comment_3, 0, $maxLength, 'UTF-8') . '...';
+                }
+                $salary_deduction_comment_1 = $salary['salary_deduction_comment_1'];
+                if (mb_strlen($salary_deduction_comment_1, 'UTF-8') > $maxLength) {
+                        $salary_deduction_comment_1 = mb_substr($salary_deduction_comment_1, 0, $maxLength, 'UTF-8') . '...';
+                }
+                $salary_deduction_comment_2 = $salary['salary_deduction_comment_2'];
+                if (mb_strlen($salary_deduction_comment_2, 'UTF-8') > $maxLength) {
+                        $salary_deduction_comment_2 = mb_substr($salary_deduction_comment_2, 0, $maxLength, 'UTF-8') . '...';
+                }
+                $salary_deduction_comment_3 = $salary['salary_deduction_comment_3'];
+                if (mb_strlen($salary_deduction_comment_3, 'UTF-8') > $maxLength) {
+                        $salary_deduction_comment_3 = mb_substr($salary_deduction_comment_3, 0, $maxLength, 'UTF-8') . '...';
+                }
+                
+                $previousMonth = $salary['month']-1;
+                
+                $alltime = 160 + round($salary['salary_overworktime_mins']) + round($salary['salary_60overtime_mins']) + round($salary['salary_overnight_mins']) + round($salary['salary_holidaywork_mins']) + round($salary['salary_legalHolidaywork_mins']) + round($salary['salary_holidaynightwork_mins']);
 
                 $salaryName .= '<tr style="text-align:center !important;">';
                 $salaryName .= '<td style="background-color: rgb(217, 217, 217);">' . $no . '</td>';
@@ -652,7 +653,7 @@ class IndexController extends AbstractActionController
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_position']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_retire']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_housing']) . '</td>';
-                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_overworktime_mins']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . $alltime  . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_overworktime_mins']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_overworktime_amount']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_60overtime_mins']) . '</td>';
@@ -661,8 +662,8 @@ class IndexController extends AbstractActionController
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_overnight_amount']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_holidaywork_mins']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_holidaywork_amount']) . '</td>';
-                $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_legalHolidaywork_mins']) . '</td>';
-                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_legalHolidaywork_amount']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_legal_holidaywork_mins']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_legal_holidaywork_amount']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . round($salary['salary_holidaynightwork_mins']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_holidaynightwork_amount']) . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_expense_amount']) . '</td>';
@@ -678,8 +679,9 @@ class IndexController extends AbstractActionController
                 $salaryName .= '<td>' . $salary_deduction_comment_2 . '</td>';
                 $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_deduction_amount_3']) . '</td>';
                 $salaryName .= '<td>' . $salary_deduction_comment_3 . '</td>';
-								$salaryName .= '</tr>';
-
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_tax_income']) . '</td>';
+                $salaryName .= '<td style="text-align:right !important;">' . number_format($salary['salary_tax_amount']) . '</td>';
+                $salaryName .= '</tr>';
             }
 
             $html = $htmlTemplate;
@@ -698,7 +700,7 @@ class IndexController extends AbstractActionController
             $dompdf->set_option('defaultMediaType', 'all');
             $dompdf->set_option('isFontSubsettingEnabled', true);
             $dompdf->setPaper('a3', 'landscape');
-            $dompdf->loadHtml($html, 'UTF-8');
+						$dompdf->loadHtml($html, 'UTF-8');
             $dompdf->render();
             file_put_contents($dir_route . $filename, $dompdf->output());
             $pdf_url = "/pdf/" . $filename;

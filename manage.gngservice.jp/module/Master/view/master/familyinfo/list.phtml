@@ -159,7 +159,7 @@
         }
     ?>
     <tr class='tbody'>
-        <td class='text-center'><?php echo $index + 1; ?></td>
+        <td class='text-center'><?php echo $startCurrentNum++ ?></td>
         <td class='text-center'> 
             <a href='/master/familyinfoedit?employee_idx=<?php echo $employeelist['employee_idx']; ?>&employee_name=<?php echo htmlspecialchars($employeelist['employee_name_kanji_1'] . $employeelist['employee_name_kanji_2']); ?>'>
                 <?php echo htmlspecialchars($employeelist['employee_no']); ?>

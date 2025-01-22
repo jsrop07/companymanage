@@ -371,7 +371,7 @@ class IndexController extends AbstractActionController
     
         $currentPage = $vm->remunerationList->getCurrentPageNumber(); 
         $itemsPerPage = $vm->remunerationList->getItemCountPerPage();
-        $startCurrentNum = $vm->remunerationList->getTotalItemCount() - (($currentPage - 1) * $itemsPerPage);
+        $startCurrentNum = (($currentPage - 1) * $itemsPerPage) + 1;
         $totalFamilyNum = $vm->remunerationList->getTotalItemCount();
         
         $vm->currentPage = $currentPage;
@@ -456,7 +456,7 @@ class IndexController extends AbstractActionController
     
         $currentPage = $vm->taxList->getCurrentPageNumber(); 
         $itemsPerPage = $vm->taxList->getItemCountPerPage();
-        $startCurrentNum = $vm->taxList->getTotalItemCount() - (($currentPage - 1) * $itemsPerPage);
+        $startCurrentNum = (($currentPage - 1) * $itemsPerPage) + 1;
         $totalFamilyNum = $vm->taxList->getTotalItemCount();
         
         $vm->currentPage = $currentPage;
@@ -805,7 +805,7 @@ class IndexController extends AbstractActionController
 
     $currentPage = $vm->family_list->getCurrentPageNumber(); 
     $itemsPerPage = $vm->family_list->getItemCountPerPage();
-    $startCurrentNum = $vm->family_list->getTotalItemCount() - (($currentPage - 1) * $itemsPerPage);
+    $startCurrentNum = (($currentPage - 1) * $itemsPerPage) + 1;
     $totalFamilyNum = $vm->family_list->getTotalItemCount();
     
     $vm->currentPage = $currentPage;
