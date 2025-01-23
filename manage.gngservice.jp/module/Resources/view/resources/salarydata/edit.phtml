@@ -717,32 +717,32 @@ function tocalctime($time){
                                 </p>
                                 </dd>
                             </div>
-                            <div>
-                                <dd style='align-items: center;display:flex;position:relative;'>
-                                    <p class='cardbox cardred' style=''>
-                                    扶養親族等の数<br/>
-                                        <input type='text' style='width:100px;text-align: right;' class='form-control'  id='salary_family_count' value='<?php echo $familyCount ?>'/>
-                                    </p>
-                                </dd>
-                            </div>
                         </div>
 
 
-                        <dd style='align-items: center;display:flex;position:relative;'>
-                        <p class='cardbox cardred' style=''>
-                            所得税<br/>
-                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_tax_income' id='salary_tax_income' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
-                                    if($this->data['salary_tax_income']!=''){
-                                        echo $this->data['salary_tax_income'];
-                                    }else{
-                                        echo "0";
-                                    }
-                                ?>'/>
+                        <dd style="display: flex; align-items: center; justify-content: flex-start; gap: 20px;">
+                            <!-- 所得税 -->
+                            <p class="cardbox cardred" style="margin: 0;">
+                                所得税<br/>
+                                <input type="text" style="width:100px; text-align: right;" class="form-control" name="salary_tax_income" id="salary_tax_income" 
+                                    onfocus="removeCommasOnFocus(this);" onblur="formatWithCommasOnBlur(this);" 
+                                    value="<?php echo $this->data['salary_tax_income'] !== '' ? $this->data['salary_tax_income'] : '0'; ?>" />
                             </p>
-                            <div style='text-align:right;margin-left:20px;margin-bottom:5px;'>
+
+                            <!-- 扶養親族等の数 -->
+                            <p class="cardbox cardred" style="margin: 0;">
+                                扶養親族等の数<br/>
+                                <input type="text" style="width:100px; text-align: right;" class="form-control" id="salary_family_count" 
+                                    value="<?php echo $familyCount; ?>" />
+                            </p>
+
+                            <!-- 所得税を見る  -->
+                            <div style="text-align: right;">
                                 <button class="btn btn-warning" onclick="window.open('/pdf/所得税.pdf', '_blank');">所得税を見る</button>
                             </div>
                         </dd>
+
+
                         <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred' style=''>
                             住民税<br/>
