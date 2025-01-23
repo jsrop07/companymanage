@@ -203,7 +203,7 @@ function tocalctime($time){
 
             <dt>支給合計</dt>
             <dd>
-                <input type='text' style='width:150px;text-align: right;' class='form-control' name='total_salary_amount' id='total_salary_amount' onfocus='functiona(this);' onblur='functionb(this);'
+                <input type='text' style='width:150px;text-align: right;' class='form-control' name='total_salary_amount' id='total_salary_amount' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);'
                 value='<?php
                     if($this->data['total_salary_amount']!=''){
                         echo $this->data['total_salary_amount'];
@@ -215,7 +215,7 @@ function tocalctime($time){
             
             <dt>課税支給額</dt>
             <dd>
-                <input type='text' style='width:150px;text-align: right;' class='form-control' name='tax_salary_amount' id='tax_salary_amount' onfocus='functiona(this);' onblur='functionb(this);'
+                <input type='text' style='width:150px;text-align: right;' class='form-control' name='tax_salary_amount' id='tax_salary_amount' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);'
                 value='<?php
                     if($this->data['tax_salary_amount']!=''){
                         echo $this->data['tax_salary_amount'];
@@ -232,7 +232,7 @@ function tocalctime($time){
                         <dd style='align-items: center;display:flex;'>
                             <p class='cardbox cardred'>
                                 合計
-                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_default_amount' id='salary_total_default_amount' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_default_amount' id='salary_total_default_amount' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_total_default_amount']!=''){
                                         echo ($this->data['salary_total_default_amount']);
                                     }else{
@@ -243,7 +243,7 @@ function tocalctime($time){
                             ＝
                             <p class='cardbox cardboxcasesizesmall'>
                                 基本給
-                                <input type='text' style='width:100%;text-align: right;' class='form-control' id='salary_base' name='salary_base' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                <input type='text' style='width:100%;text-align: right;' class='form-control' id='salary_base' name='salary_base' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_base']!=''){
                                         echo ($this->data['salary_base']);
                                     }else{
@@ -254,7 +254,7 @@ function tocalctime($time){
                             ＋
                             <p class='cardbox cardboxcasesizesmall'>
                                 固定残業代
-                                <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_overtime' id='salary_overtime' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_overtime' id='salary_overtime' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_overtime']!=''){
                                         echo ($this->data['salary_overtime']);
                                     }else{
@@ -265,7 +265,7 @@ function tocalctime($time){
                             ＋
                             <p class='cardbox cardboxcasesizesmall'>
                                 役職手当
-                                <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_position' id='salary_position' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_position' id='salary_position' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_position']!=''){
                                         echo ($this->data['salary_position']);
                                     }else{
@@ -276,7 +276,7 @@ function tocalctime($time){
                             ＋
                             <p class='cardbox cardboxcasesizesmall'>
                                 退職手当
-                                <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_retire' id='salary_retire' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_retire' id='salary_retire' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_retire']!=''){
                                         echo ($this->data['salary_retire']);
                                     }else{
@@ -287,7 +287,7 @@ function tocalctime($time){
                             ＋
                             <p class='cardbox cardboxcasesizesmall'>
                                 住宅手当
-                                <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_housing' id='salary_housing' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                <input type='text' style='width:100%;text-align: right;' class='form-control' name='salary_housing' id='salary_housing' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_housing']!=''){
                                         echo ($this->data['salary_housing']);
                                     }else{
@@ -302,7 +302,7 @@ function tocalctime($time){
                         <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred' style='position:absolute;top:0;'>
                                 残業手当
-                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_overtime_amount' id='salary_total_overtime_amount'  onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_overtime_amount' id='salary_total_overtime_amount'  onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_total_overtime_amount']!=''){
                                         echo ($this->data['salary_total_overtime_amount']);
                                     }else{
@@ -334,7 +334,7 @@ function tocalctime($time){
                                         }
                                     }
                                 ?>'/><br/>
-                                手当<input type='text' class='form-control cardboxsize2' name='salary_overworktime_amount' id='salary_overworktime_amount'  onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                手当<input type='text' class='form-control cardboxsize2' name='salary_overworktime_amount' id='salary_overworktime_amount'  onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_overworktime_amount']!=''){
                                         echo ($this->data['salary_overworktime_amount']);
                                     }else{
@@ -361,7 +361,7 @@ function tocalctime($time){
                                         }
                                     }
                                 ?>'/><br/>
-                                手当<input type='text' class='form-control cardboxsize2' name='salary_60overtime_amount' id='salary_60overtime_amount'  onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                手当<input type='text' class='form-control cardboxsize2' name='salary_60overtime_amount' id='salary_60overtime_amount'  onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_60overtime_amount']!=''){
                                         echo ($this->data['salary_60overtime_amount']);
                                     }else{
@@ -384,7 +384,7 @@ function tocalctime($time){
                                         echo ceil(tocalctime($this->data['workinfo']['night_overwork_time_mins'])*100)/100;
                                     }
                                 ?>'/><br/>
-                                手当<input type='text' class='form-control cardboxsize2' name='salary_overnight_amount' id='salary_overnight_amount'  onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                手当<input type='text' class='form-control cardboxsize2' name='salary_overnight_amount' id='salary_overnight_amount'  onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_overnight_amount']!=''){
                                         echo ($this->data['salary_overnight_amount']);
                                     }else{
@@ -405,7 +405,7 @@ function tocalctime($time){
                                         echo ceil(tocalctime($this->data['workinfo']['holiday_overtime_mins'])*100)/100;
                                     }
                                 ?>'/><br/>
-                                手当<input type='text' class='form-control cardboxsize2' name='salary_holidaywork_amount' id='salary_holidaywork_amount'  onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                手当<input type='text' class='form-control cardboxsize2' name='salary_holidaywork_amount' id='salary_holidaywork_amount'  onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_holidaywork_amount']!=''){
                                         echo ($this->data['salary_holidaywork_amount']);
                                     }
@@ -424,7 +424,7 @@ function tocalctime($time){
                                         echo ceil(tocalctime($this->data['workinfo']['legal_holiday_overtime_mins'])*100)/100;
                                     }
                                 ?>'/><br/>
-                                手当<input type='text' class='form-control cardboxsize2' name='salary_legal_holidaywork_amount' id='salary_legal_holidaywork_amount'  onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                手当<input type='text' class='form-control cardboxsize2' name='salary_legal_holidaywork_amount' id='salary_legal_holidaywork_amount'  onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_legal_holidaywork_amount']!=''){
                                         echo ($this->data['salary_legal_holidaywork_amount']);
                                     }else{
@@ -444,7 +444,7 @@ function tocalctime($time){
                                         echo ceil(tocalctime($this->data['workinfo']['night_overwork_time_in_holiday_mins'])*100)/100;
                                     }
                                 ?>'/><br/>
-                                手当<input type='text' class='form-control cardboxsize2' name='salary_holidaynightwork_amount' id='salary_holidaynightwork_amount'  onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                手当<input type='text' class='form-control cardboxsize2' name='salary_holidaynightwork_amount' id='salary_holidaynightwork_amount'  onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_holidaynightwork_amount']!=''){
                                         echo ($this->data['salary_holidaynightwork_amount']);
                                     }else{
@@ -480,34 +480,6 @@ function tocalctime($time){
                         ?>
                         <dt></dt>
                         <dd style='align-items: center;display:flex;position:relative;'>
-
-
-
-                        <!-- <input type="hidden" id="consentId" value='<?php echo $consentdata['0']['inside_column3']?>'>
-                        <input type="hidden" id="catsprice" value='<?php echo $cats['0']['price']?>'>
-                        <p class='cardbox cardred' style=''>
-                        通勤手当<br/>
-                        <input type='text'
-                            style='width:100px; text-align: right;'
-                            class='form-control'
-                            name='salary_expense_amount'
-                            id='salary_expense_amount'
-                            onfocus='functiona(this);' onblur='functionb(this);'
-                            value='<?php
-                                if ($this->data['salary_expense_amount'] != '') {
-                                    echo ($this->data['salary_expense_amount']);
-                                }
-                            ?>'
-                            data-bs-toggle="popover"
-                            data-bs-trigger="hover focus"
-                            data-bs-placement="top"
-                            data-bs-html="true"
-                            data-bs-content="
-                                <strong>定期券:</strong> <?php echo number_format($consentdata['0']['inside_column3']); ?>円 / <strong>交通費:</strong> <?php echo number_format($cats['0']['price']); ?>円"
-                            />  
-                        </p> -->
-
-
                         <input type="hidden" id="consentId" value='<?php echo $bill1['0']['price']?>'>
                         <input type="hidden" id="catsprice" value='<?php echo $bill0['0']['price']?>'>
                         <p class='cardbox cardred' style=''>
@@ -517,7 +489,7 @@ function tocalctime($time){
                             class='form-control'
                             name='salary_expense_amount'
                             id='salary_expense_amount'
-                            onfocus='functiona(this);' onblur='functionb(this);'
+                            onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);'
                             value='<?php
                                 if ($this->data['salary_expense_amount'] != '') {
                                     echo ($this->data['salary_expense_amount']);
@@ -551,7 +523,7 @@ function tocalctime($time){
                         <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred' style='position:absolute;top:0;'>
                                 その他の支給
-                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_other_benefit_amount' id='salary_total_other_benefit_amount' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_other_benefit_amount' id='salary_total_other_benefit_amount' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_total_other_benefit_amount']!=''){
                                         echo ($this->data['salary_total_other_benefit_amount']);
                                     }else{
@@ -565,7 +537,7 @@ function tocalctime($time){
                             <p class='cardbox cardboxcasesizebig'>
                                 その他１
                                 <br/>
-                                金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_1' id='salary_other_benefit_amount_1' onfocus='functiona(this);' onblur='functionb(this);' value='
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_1' id='salary_other_benefit_amount_1' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='
                                 <?php
                                  if($this->data['salary_other_benefit_amount_1']!=''){
                                     echo $this->data['salary_other_benefit_amount_1'];
@@ -600,7 +572,7 @@ function tocalctime($time){
                             <p class='cardbox cardboxcasesizebig'>
                                 その他２
                                 <br/>
-                                金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_2' id='salary_other_benefit_amount_2'  onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_2' id='salary_other_benefit_amount_2'  onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_other_benefit_amount_2']!=''){
                                         echo ($this->data['salary_other_benefit_amount_2']);
                                     }else{
@@ -619,7 +591,7 @@ function tocalctime($time){
                             <p class='cardbox cardboxcasesizebig'>
                                 その他３
                                 <br/>
-                                金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_3' id='salary_other_benefit_amount_3'  onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_other_benefit_amount_3' id='salary_other_benefit_amount_3'  onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_other_benefit_amount_3']!=''){
                                         echo ($this->data['salary_other_benefit_amount_3']);
                                     }else{
@@ -642,7 +614,7 @@ function tocalctime($time){
 
             <dt>控除合計</dt>
             <dd>
-                <input type='text' style='width:150px;text-align: right;' class='form-control' name='total_salary_deduction_amount' id='total_salary_deduction_amount' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                <input type='text' style='width:150px;text-align: right;' class='form-control' name='total_salary_deduction_amount' id='total_salary_deduction_amount' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                     if($this->data['total_salary_deduction_amount']!=''){
                         echo $this->data['total_salary_deduction_amount'];
                     }else{
@@ -681,7 +653,7 @@ function tocalctime($time){
                         <dd style='align-items: center;display:flex;position:relative;'>
                         <p class='cardbox cardred' style='position:absolute;top:0;'>
                             合計
-                            <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_social_insurance' id='salary_total_social_insurance' onfocus='functiona(this);' onblur='functionb(this);'value=''/>
+                            <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_social_insurance' id='salary_total_social_insurance' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);'value=''/>
                             </p>
                             <p style='width:112px;'>
                             </p>
@@ -689,15 +661,15 @@ function tocalctime($time){
                             <p class='cardbox cardboxcasesizemiddle'>
                             健康保険
                                 <br/>
-                                <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_nursing' id='salary_health_insurance_nursing'  onfocus='functiona(this);' onblur='functionb(this);'        value="<?php echo isset($this->healthData['memberinfo'][0]['health_amount_nursing']) && $this->healthData['memberinfo'][0]['health_amount_nursing'] !== '' ? $this->healthData['memberinfo'][0]['health_amount_nursing'] : 0;?>"/>（介護）
+                                <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_nursing' id='salary_health_insurance_nursing'  onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);'        value="<?php echo isset($this->healthData['memberinfo'][0]['health_amount_nursing']) && $this->healthData['memberinfo'][0]['health_amount_nursing'] !== '' ? $this->healthData['memberinfo'][0]['health_amount_nursing'] : 0;?>"/>（介護）
                                 <br>
-                                <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_normal' id='salary_health_insurance_normal' onfocus='functiona(this);' onblur='functionb(this);' value="<?php echo isset($this->healthData['memberinfo'][0]['health_amount']) ? $this->healthData['memberinfo'][0]['health_amount'] : '';?>"/>（一般）
+                                <input type='text' class='form-control cardboxsize2' name='salary_health_insurance_normal' id='salary_health_insurance_normal' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value="<?php echo isset($this->healthData['memberinfo'][0]['health_amount']) ? $this->healthData['memberinfo'][0]['health_amount'] : '';?>"/>（一般）
                             </p>
                             ＋
                             <p class='cardbox cardboxcasesizesmall'>
                             厚生年金
                                 <br/>
-                                金額<input type='text' class='form-control cardboxsize2' name='salary_welfare_pension' id='salary_welfare_pension' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_welfare_pension' id='salary_welfare_pension' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_welfare_pension']!=''){
                                         echo $this->healthData['memberinfo'][0]['pension_amount'];
                                     }else{
@@ -710,7 +682,7 @@ function tocalctime($time){
                             <p class='cardbox cardboxcasesizesmall'>
                             雇用保険
                                 <br/>
-                                金額<input type='text' class='form-control cardboxsize2' name='salary_employment_insurance' id='salary_employment_insurance' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_employment_insurance' id='salary_employment_insurance' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_employment_insurance']!=''){
                                         echo $this->data['salary_employment_insurance'];
                                     }else{
@@ -730,32 +702,36 @@ function tocalctime($time){
                                 ?>' readonly/>
                             </p> -->
                         </dd>
+
+
                         <div style="display:flex; gap:20px">
                             <div>
-                            <dd style='align-items: center;display:flex;position:relative;'>
-                            <p class='cardbox cardred ' style=''>
-                            課税対象額<br/>
-                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_certificate_income' id='salary_certificate_income' value='<?php
-                                    if($this->data['salary_certificate_income']!=''){
-                                        echo $this->data['salary_certificate_income'];
-                                    }
-                                ?>' readonly/>
-                            </p>
-                            </dd>
-                        </div>
-                        <div>
-                            <dd style='align-items: center;display:flex;position:relative;'>
-                            <p class='cardbox cardred' style=''>
-                            扶養親族等の数<br/>
-                                <input type='text' style='width:100px;text-align: right;' class='form-control'  id='salary_family_count' value='<?php echo $familyCount ?>'/>
-                            </p>
-                            </dd>
+                                <dd style='align-items: center;display:flex;position:relative;'>
+                                <p class='cardbox cardred ' style=''>
+                                    課税対象額<br/>
+                                    <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_certificate_income' id='salary_certificate_income' value='<?php
+                                        if($this->data['salary_certificate_income']!=''){
+                                            echo $this->data['salary_certificate_income'];
+                                        }
+                                    ?>' readonly/>
+                                </p>
+                                </dd>
+                            </div>
+                            <div>
+                                <dd style='align-items: center;display:flex;position:relative;'>
+                                    <p class='cardbox cardred' style=''>
+                                    扶養親族等の数<br/>
+                                        <input type='text' style='width:100px;text-align: right;' class='form-control'  id='salary_family_count' value='<?php echo $familyCount ?>'/>
+                                    </p>
+                                </dd>
                             </div>
                         </div>
+
+
                         <dd style='align-items: center;display:flex;position:relative;'>
                         <p class='cardbox cardred' style=''>
                             所得税<br/>
-                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_tax_income' id='salary_tax_income' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_tax_income' id='salary_tax_income' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_tax_income']!=''){
                                         echo $this->data['salary_tax_income'];
                                     }else{
@@ -770,7 +746,7 @@ function tocalctime($time){
                         <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred' style=''>
                             住民税<br/>
-                            <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_tax_amount' id='salary_tax_amount' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                            <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_tax_amount' id='salary_tax_amount' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                 if($this->data['salary_tax_amount']!=''){
                                 echo $this->data['salary_tax_amount'];
                                 }else{
@@ -788,7 +764,7 @@ function tocalctime($time){
                         <dd style='align-items: center;display:flex;position:relative;'>
                             <p class='cardbox cardred' style='position:absolute;top:0;'>
                                 合計
-                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_deduction_other' id='salary_total_deduction_other' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_total_deduction_other' id='salary_total_deduction_other' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_total_deduction_other']!=''){
                                         echo $this->data['salary_total_deduction_other'];
                                     }else{
@@ -802,7 +778,7 @@ function tocalctime($time){
                             <p class='cardbox cardboxcasesizebig'>
                                 控除１
                                 <br/>
-                                金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_1' id='salary_deduction_amount_1' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_1' id='salary_deduction_amount_1' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_deduction_amount_1']!=''){
                                         echo $this->data['salary_deduction_amount_1'];
                                     }else{
@@ -821,7 +797,7 @@ function tocalctime($time){
                             <p class='cardbox cardboxcasesizebig'>
                                 控除２
                                 <br/>
-                                金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_2' id='salary_deduction_amount_2' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_2' id='salary_deduction_amount_2' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_deduction_amount_2']!=''){
                                         echo $this->data['salary_deduction_amount_2'];
                                     }else{
@@ -840,7 +816,7 @@ function tocalctime($time){
                             <p class='cardbox cardboxcasesizebig'>
                                 控除３
                                 <br/>
-                                金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_3' id='salary_deduction_amount_3' onfocus='functiona(this);' onblur='functionb(this);' value='<?php
+                                金額<input type='text' class='form-control cardboxsize2' name='salary_deduction_amount_3' id='salary_deduction_amount_3' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_deduction_amount_3']!=''){
                                         echo $this->data['salary_deduction_amount_3'];
                                     }else{
@@ -862,7 +838,7 @@ function tocalctime($time){
             </dd>
             <dt>差引支給額</dt>
             <dd>
-                <input type='text' class='form-control' style="width:150px;" name="salary_paid_deduction_amount" id="salary_paid_deduction_amount" onfocus='functiona(this);' onblur='functionb(this);'/>
+                <input type='text' class='form-control' style="width:150px;" name="salary_paid_deduction_amount" id="salary_paid_deduction_amount" onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);'/>
             </dd>
             <dt>ステータス</dt>
             <dd>
@@ -930,14 +906,7 @@ function disableEvent(event) {
         event.preventDefault();
         event.stopPropagation();
     }
-    
     const form = document.getElementById("editform");
-
-    // const remuneration_health = (document.getElementById("remunerationHealth").value);
-    // document.getElementById("remunerationHealth").value = (remuneration_health);
-    
-    // const remuneration_pension = (document.getElementById("remunerationPension").value);
-    // document.getElementById("remunerationPension").value = (remuneration_pension);
 </script>
 
 <script>
@@ -1134,24 +1103,25 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
     document.getElementById("salary_other_benefit_amount_2").addEventListener("input", calc_benefit_salary);
     document.getElementById("salary_other_benefit_amount_3").addEventListener("input", calc_benefit_salary);
     
-    function calc_employment_insurance() {      
-        let employment = document.getElementById("salary_employment_insurance").value;
-        let total = comma_to_number(document.getElementById("salary_total_default_amount").value)
-        const overtime = comma_to_number(document.getElementById("salary_total_overtime_amount").value)
-        let calc = overtime + total
-        if (employment === "0" || employment === "") {
-            let salaryAmount = (calc);
-            let calculatedAmount = salaryAmount * (0.6 * 0.01);
+    // function calc_employment_insurance() {      
+    //     let employment = document.getElementById("salary_employment_insurance").value;
+    //     let total = comma_to_number(document.getElementById("salary_total_default_amount").value)
+    //     const overtime = comma_to_number(document.getElementById("salary_total_overtime_amount").value)
+    //     const salaryExpense = comma_to_number(document.getElementById("salary_expense_amount").value)
+    //     let calc = overtime + total+ salaryExpense
 
-            // 소수점 첫째 자리에서 반올림
-            calculatedAmount = Math.round(calculatedAmount);
+    //     if (employment === "0" || employment === "") {
+    //         let salaryAmount = (calc);
+    //         let calculatedAmount = salaryAmount * (0.6 * 0.01);
 
-            employment = calculatedAmount.toString();
-            document.getElementById("salary_employment_insurance").value = (employment);
-        } else {
-            employment = (employment);
-        }
-    }
+    //         calculatedAmount = Math.round(calculatedAmount);
+
+    //         employment = calculatedAmount.toString();
+    //         document.getElementById("salary_employment_insurance").value = (employment);
+    //     } else {
+    //         employment = (employment);
+    //     }
+    // }
 
 
     function calc_social_insurance() {
@@ -1228,13 +1198,13 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
     }
 
     // 주기적으로 값 변화 확인 (500ms)
-    console.log(setInterval(checkAndUpdateCertificateIncome, 500));
-    
+    setInterval(checkAndUpdateCertificateIncome, 500);
 
 
 
 
-    
+    let isInitialLoad = true;
+
     function calc_expense_amount() {
         let origin_salary_expense_amount = document.getElementById("salary_expense_amount").value;
         let consent_amount = document.getElementById("consentId").value;
@@ -1246,8 +1216,9 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         let totalAmount = consentAmountParsed + catsPriceParsed; 
         salary_expense_amount = (totalAmount > 0 ? totalAmount : 0);
 
-        if (origin_salary_expense_amount === '') {
+        if (isInitialLoad === true && origin_salary_expense_amount === '') {
             document.getElementById("salary_expense_amount").value = salary_expense_amount;
+            isInitialLoad = false;
         } else if (origin_salary_expense_amount != salary_expense_amount) {
             document.getElementById("salary_expense_amount").value = (origin_salary_expense_amount);
         }
@@ -1323,9 +1294,10 @@ function formatNumberWithCommas(number) {
 }
 
     function updateSalaryInsurance() {
-        let salaryAmount = (document.getElementById("tax_salary_amount").value);
+        let salaryAmount = comma_to_number(document.getElementById("tax_salary_amount").value);
+        let salaryExpense = comma_to_number(document.getElementById("salary_expense_amount").value);
         if (!isNaN(salaryAmount) && salaryAmount > 0) {
-            let calculatedAmount = salaryAmount * (0.6 * 0.01);
+            let calculatedAmount = (salaryAmount + salaryExpense) * (0.6 * 0.01);
             calculatedAmount = Math.round(calculatedAmount);
             document.getElementById("salary_employment_insurance").value = (calculatedAmount.toString());
             const inputBox = document.getElementById("salary_employment_insurance");
@@ -1366,7 +1338,7 @@ function formatNumberWithCommas(number) {
     calc_overwork_salary();
     calc_benefit_salary();
     // calc_welfare_pension();
-    calc_employment_insurance();
+    // calc_employment_insurance();
     // calc_social_insurance();
     // calc_certificate_income();
     calc_expense_amount();
@@ -1900,13 +1872,13 @@ document.addEventListener('keydown', function(event) {
 }, true);
 
 
-function functiona(idsa){
+function removeCommasOnFocus(idsa){
 		//on focus 왔을때
 		let numberAns = idsa.value.replace(/[,]/g, "");
 		idsa.value = numberAns;
 	}
 
-function functionb(idsb){
+function formatWithCommasOnBlur(idsb){
     //on blur 왔을때
     let inputAnsValue = idsb.value;
     let numberAns = inputAnsValue.replace(/[^0-9]/g, "");
