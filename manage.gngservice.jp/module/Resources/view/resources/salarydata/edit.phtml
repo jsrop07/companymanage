@@ -1193,13 +1193,14 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
 
     function calc_certificate_income() {
         // 기본 금액과 초과근무 금액 가져오기
-        let salary_total_default_amount = comma_to_number(form.salary_total_default_amount.value) || 0;
+        let tax_salary_amount = comma_to_number(form.tax_salary_amount.value) || 0;
         let salary_total_overtime_amount = comma_to_number(form.salary_total_overtime_amount.value) || 0;
 
         // 총 사회보험금 가져오기
         let totalSocialAmount = comma_to_number(document.getElementById("salary_total_social_insurance").value) || 0;
         // 계산
-        const salary_certificate_income = salary_total_default_amount + salary_total_overtime_amount - totalSocialAmount;
+        const salary_certificate_income = tax_salary_amount - totalSocialAmount;
+
 
         // 결과 반영
         document.getElementById("salary_certificate_income").value = salary_certificate_income;
