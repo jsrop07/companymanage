@@ -929,6 +929,7 @@ function formatAllInputsOnLoad() {
         'salary_total_overtime_amount',
         'salary_overworktime_amount',
         'salary_60overtime_amount',
+        'salary_legal_holidaywork_amount',
         'salary_overnight_amount',
         'salary_holidaywork_amount',
         'salary_holidaynightwork_amount',
@@ -998,6 +999,9 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         amount += salary_housing;
 
         document.getElementById("salary_total_default_amount").value = amount;
+        if(isNaN(document.getElementById("salary_total_default_amount").value)){
+            document.getElementById("salary_total_default_amount").value = "";
+        }
         calc_taxation();
         calc_total();
     }
@@ -1008,6 +1012,10 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
     document.getElementById("salary_retire").addEventListener("input", calc_default_salary);
     document.getElementById("salary_housing").addEventListener("input", calc_default_salary);
 
+    function roundYen(amount){
+        return Math.round(amount);
+    }
+    let isFirstLoad = true; // 초기 로드 여부를 나타내는 플래그
     function calc_overwork_salary() {
         const overworktimeCalc =  1.25
         const sixtyoverCalc =  1.5
@@ -1021,42 +1029,60 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         const timebase = comma_to_number(document.getElementById("salary_timebase").value) || 0;
 
         const salary_overtime = comma_to_number(document.getElementById("salary_overtime").value);
-        console.log(salary_overtime);
-        
-        const overworkMins = parseFloat(document.getElementById("salary_overworktime_mins").value) || 0; 
+
+        let overworkMins = parseFloat(document.getElementById("salary_overworktime_mins").value) || 0; 
         const roundedOverworkMins = Math.round(overworkMins); 
         const salary_overworktime = roundedOverworkMins * timebase * overworktimeCalc;
-        if(roundedOverworkMins > 20){
-            document.getElementById("salary_overworktime_amount").value = Math.ceil(salary_overworktime)-(salary_overtime-10);
-        }else if(roundedOverworkMins<=20){
+        if(isFirstLoad && roundedOverworkMins<=20){
+            document.getElementById("salary_overworktime_mins").value = 0;
             document.getElementById("salary_overworktime_amount").value = 0
+            isFirstLoad = false;
+        }else if(isFirstLoad && roundedOverworkMins > 20){
+            document.getElementById("salary_overworktime_amount").value = roundYen(salary_overworktime)-(20 * timebase * overworktimeCalc);
+            const remainingMins = roundedOverworkMins - 20; // 20을 뺀 나머지 계산
+            document.getElementById("salary_overworktime_mins").value = remainingMins;
+            isFirstLoad = false;
+
+        }else{
+            document.getElementById("salary_overworktime_amount").value = roundYen(salary_overworktime); 
         }
+        // if(roundedOverworkMins > 20){
+        //     document.getElementById("salary_overworktime_amount").value = Math.ceil(salary_overworktime)-(20 * timebase * overworktimeCalc);
+        //     const remainingMins = roundedOverworkMins - 20; // 20을 뺀 나머지 계산
+        //     document.getElementById("salary_overworktime_mins").value = remainingMins;
+        // }else if(isFirstLoad && roundedOverworkMins<=20){
+        //     document.getElementById("salary_overworktime_mins").value = 0;
+        //     document.getElementById("salary_overworktime_amount").value = 0
+        //     isFirstLoad = false;
+        // }else{
+        //     let overworkMins = parseFloat(document.getElementById("salary_overworktime_mins").value) || 0; 
+        // }
         
 
         const overtimeMins = parseFloat(document.getElementById("salary_60overtime_mins").value) || 0; 
         const roundedOvertimeMins = Math.round(overtimeMins); 
         const salary_60overtime = roundedOvertimeMins * timebase * sixtyoverCalc;
-        document.getElementById("salary_60overtime_amount").value = Math.ceil(salary_60overtime); 
+        document.getElementById("salary_60overtime_amount").value = roundYen(salary_60overtime); 
 
         const overnightMins = parseFloat(document.getElementById("salary_overnight_mins").value) || 0; 
         const roundedOvernightMins = Math.round(overnightMins); 
         const salary_overnight = roundedOvernightMins * timebase * overnightCalc;
-        document.getElementById("salary_overnight_amount").value = Math.ceil(salary_overnight); 
-
-        const legalholidayWorkMins = parseFloat(document.getElementById("salary_legal_holidaywork_mins").value) || 0;
-        const roundedlegalholidayWorkMins = Math.round(legalholidayWorkMins);
-        const salary_legalHolidaywork = roundedlegalholidayWorkMins * timebase * legalholidayCalc;
-        document.getElementById("salary_legal_holidaywork_amount").value = Math.ceil(salary_legalHolidaywork);
+        document.getElementById("salary_overnight_amount").value = roundYen(salary_overnight); 
 
         const holidayWorkMins = parseFloat(document.getElementById("salary_holidaywork_mins").value) || 0;
         const roundedHolidayWorkMins = Math.round(holidayWorkMins);
         const salary_holidaywork = roundedHolidayWorkMins * timebase * holidayCalc;
-        document.getElementById("salary_holidaywork_amount").value = Math.ceil(salary_holidaywork);
+        document.getElementById("salary_holidaywork_amount").value = roundYen(salary_holidaywork);
+
+        const legalholidayWorkMins = parseFloat(document.getElementById("salary_legal_holidaywork_mins").value) || 0;
+        const roundedlegalholidayWorkMins = Math.round(legalholidayWorkMins);
+        const salary_legalHolidaywork = roundedlegalholidayWorkMins * timebase * legalholidayCalc;
+        document.getElementById("salary_legal_holidaywork_amount").value = roundYen(salary_legalHolidaywork);
 
         const holidayNightWorkMins = parseFloat(document.getElementById("salary_holidaynightwork_mins").value) || 0;
         const roundedHolidayNightWorkMins = Math.round(holidayNightWorkMins);
         const salary_holidaynightwork = roundedHolidayNightWorkMins * timebase * holidaynightCalc;
-        document.getElementById("salary_holidaynightwork_amount").value = Math.ceil(salary_holidaynightwork);
+        document.getElementById("salary_holidaynightwork_amount").value = roundYen(salary_holidaynightwork);
 
 
         // const totalMins = overworkMins + overtimeMins + overnightMins + holidayWorkMins + holidayNightWorkMins;
@@ -1066,9 +1092,9 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
         comma_to_number((document.getElementById("salary_overworktime_amount").value) || 0) +
         comma_to_number((document.getElementById("salary_60overtime_amount").value) || 0) +
         comma_to_number((document.getElementById("salary_overnight_amount").value) || 0) +
-        comma_to_number ((document.getElementById("salary_legal_holidaywork_mins").value) || 0) +
-        comma_to_number ((document.getElementById("salary_holidaywork_amount").value) || 0) +
-        comma_to_number ((document.getElementById("salary_holidaynightwork_amount").value) || 0);
+        comma_to_number((document.getElementById("salary_holidaywork_amount").value) || 0) +
+        comma_to_number((document.getElementById("salary_legal_holidaywork_amount").value) || 0) +
+        comma_to_number((document.getElementById("salary_holidaynightwork_amount").value) || 0);
 
         // if (totalMins > 20) {
         //     amount -= salary_overtime-10;
@@ -1082,12 +1108,13 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
     }
 
     // 이벤트 리스너 추가
+    
     document.getElementById("salary_timebase").addEventListener("input", calc_overwork_salary);
     document.getElementById("salary_overworktime_mins").addEventListener("input", calc_overwork_salary);
     document.getElementById("salary_60overtime_mins").addEventListener("input", calc_overwork_salary);
-    document.getElementById("salary_legal_holidaywork_mins").addEventListener("input", calc_overwork_salary);
     document.getElementById("salary_overnight_mins").addEventListener("input", calc_overwork_salary);
     document.getElementById("salary_holidaywork_mins").addEventListener("input", calc_overwork_salary);
+    document.getElementById("salary_legal_holidaywork_mins").addEventListener("input", calc_overwork_salary);
     document.getElementById("salary_holidaynightwork_mins").addEventListener("input", calc_overwork_salary);
 
 
@@ -1286,7 +1313,7 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
     if (amount !== "ERROR") {
         document.getElementById("total_salary_deduction_amount").value = formatNumberWithCommas(amount);
     } else {
-        document.getElementById("total_salary_deduction_amount").value = amount;
+        document.getElementById("total_salary_deduction_amount").value = "";
     }
 
     update_paid_deduction_amount();
@@ -1329,6 +1356,9 @@ function formatNumberWithCommas(number) {
         const paidDeductionAmount = totalAmount - deductionAmount;
 
         document.getElementById("salary_paid_deduction_amount").value = (paidDeductionAmount);
+        if(isNaN(document.getElementById("salary_paid_deduction_amount").value)){
+            document.getElementById("salary_paid_deduction_amount").value = "";
+        }
     }
 
     document.getElementById("salary_total_social_insurance").onchange = function(event) { deduction_calc_total(); };
@@ -1487,21 +1517,6 @@ $(function () {
 </script>
 
 <script>
-    // function validateForm() {
-    //     var apply_startdate = document.getElementById('apply_startdate').value;
-
-    //     if (apply_startdate === "") {
-    //         alert("適用期間を入力してください。");
-    //         return false; 
-    //     }
-
-    //     return true;
-    // }
-
-    // document.querySelector('form').onsubmit = function() {
-    //     return validateForm();
-    // };
-
     function validateField(amount, comment, alertMessage) {
     if ((amount !== "" && amount !== "0" && comment === "") || 
         (amount === "" && comment !== "") || 
@@ -1510,9 +1525,150 @@ $(function () {
         return false;
     }
     return true;
-}
+    }
+
+    function validateAmount(amount,alertMessage){
+        if(amount == "" || amount =="ERROR"){
+            alert(alertMessage);
+            return false;
+        }
+        return true;
+    }
 
 function validateSalaryFields() {
+    if(!validateAmount(
+            document.getElementById('total_salary_amount').value,
+            "支給合計を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('tax_salary_amount').value,
+            "課税支給額合計を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_total_default_amount').value,
+            "内訳の合計を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_base').value,
+            "基本給を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_overtime').value,
+            "固定残業代を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_position').value,
+            "役職手当を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_retire').value,
+            "退職手当を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_housing').value,
+            "住宅手当を確認してください。"
+    ))return false;
+    
+
+    if(!validateAmount(
+            document.getElementById('salary_total_overtime_amount').value,
+            "残業手当を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_overworktime_mins').value,
+            "時外残業（時間）を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_overworktime_amount').value,
+            "時外残業（手当）を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_60overtime_mins').value,
+            "60時間超えた残業（時間）を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_60overtime_amount').value,
+            "60時間超えた残業（手当）を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_overnight_mins').value,
+            "深夜残業（時間）を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_overnight_amount').value,
+            "深夜残業（手当）を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_holidaywork_mins').value,
+            "法定外休日労働（時間）を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_holidaywork_amount').value,
+            "法定外休日労働（手当）を確認してください。"
+    ))return false;
+
+    if(!validateAmount(
+            document.getElementById('salary_legal_holidaywork_mins').value,
+            "休日労働（時間）を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_legal_holidaywork_amount').value,
+            "休日労働（手当）を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_holidaynightwork_mins').value,
+            "休日深夜残業（時間）を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_holidaynightwork_amount').value,
+            "休日深夜残業（手当）を確認してください。"
+    ))return false;
+    
+
+    if(!validateAmount(
+            document.getElementById('salary_expense_amount').value,
+            "通勤手当を確認してください。"
+    ))return false;
+
+
+    if(!validateAmount(
+            document.getElementById('total_salary_deduction_amount').value,
+            "控除合計を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_total_social_insurance').value,
+            "社会保険料の合計を確認してください。"
+    ))return false;
+
+    if(!validateAmount(
+            document.getElementById('salary_health_insurance_nursing').value,
+            "健康保険（介護）を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_health_insurance_normal').value,
+            "健康保険（一般）を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_welfare_pension').value,
+            "厚生年金を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_employment_insurance').value,
+            "雇用保険を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_tax_income').value,
+            "所得税を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_family_count').value,
+            "扶養親族等の数を確認してください。"
+    ))return false;
+    if(!validateAmount(
+            document.getElementById('salary_tax_amount').value,
+            "住民税を確認してください。"
+    ))return false;
+
     // その他
     if (!validateField(
             document.getElementById('salary_other_benefit_amount_1').value.trim(),
@@ -1545,6 +1701,9 @@ function validateSalaryFields() {
             document.getElementById('salary_deduction_comment_3').value.trim(),
             "控除３確認してください。")) return false;
 
+    if(!validateAmount(
+        document.getElementById('salary_paid_deduction_amount').value,
+        "差引支給額を確認してください。"))return false;
     return true;
 }
 
@@ -1749,7 +1908,7 @@ function goBack() {
     if(salaryStatus == 2 || salaryStatus == 3){
         window.location.href = url;
     }else{
-    var confirmMessage = "保存しますか？";
+    var confirmMessage = "編集中の情報を保存しますか？";
     if (confirm(confirmMessage)) {
         // const editfields = [
         //     "total_salary_deduction_amount",
@@ -1893,5 +2052,49 @@ function formatWithCommasOnBlur(idsb){
     }
 }
 
+
+
+
+
+
+function changeJpnToNum(str){
+    if(str == "０"){
+        return "1"
+    }
+    if(str == "１"){
+        return "2"
+    }
+    if(str == "３"){
+        return "3"
+    }
+    if(str == "４"){
+        return "4"
+    }
+    if(str == "５"){
+        return "5"
+    }
+    if(str == "６"){
+        return "6"
+    }
+    if(str == "７"){
+        return "7"
+    }
+    if(str == "８"){
+        return "8"
+    }
+    if(str == "９"){
+        return "9"
+    }
+}
+// var a = '01111';
+// alert(a)
+// function change_num(ids){
+//     temp_int = ids.value;
+//     temp_return_cal = '';
+
+//     for(var i =0;i>temp_int.length;i++){
+
+//     }
+// }
 
 </script>
