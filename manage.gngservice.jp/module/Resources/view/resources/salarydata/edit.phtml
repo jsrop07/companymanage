@@ -722,11 +722,16 @@ function tocalctime($time){
 
                         <dd style="display: flex; align-items: center; justify-content: flex-start; gap: 20px;">
                             <!-- 所得税 -->
-                            <p class="cardbox cardred" style="margin: 0;">
-                                所得税<br/>
-                                <input type="text" style="width:100px; text-align: right;" class="form-control" name="salary_tax_income" id="salary_tax_income" 
-                                    onfocus="removeCommasOnFocus(this);" onblur="formatWithCommasOnBlur(this);" 
-                                    value="<?php echo $this->data['salary_tax_income'] !== '' ? $this->data['salary_tax_income'] : '0'; ?>" />
+                            <p class='cardbox cardred' style=''>
+                            所得税<br/>
+                                <input type='text' style='width:100px;text-align: right;' class='form-control' name='salary_tax_income' id='salary_tax_income' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
+                                    if($this->data['salary_tax_income']!=''){
+                                        echo $this->data['salary_tax_income'];
+                                    }else{
+                                        echo "0";
+                                    }
+                                ?>'/>
+
                             </p>
 
                             <!-- 扶養親族等の数 -->
@@ -1267,7 +1272,6 @@ document.addEventListener('DOMContentLoaded', formatAllInputsOnLoad);
     function deduction_calc_total() {
     const salary_tax_income = comma_to_number(document.getElementById("salary_tax_income").value);
     const salary_tax_amount = comma_to_number(document.getElementById("salary_tax_amount").value);
-
     // 계산
     let amount = 
         comma_to_number(document.getElementById("salary_total_social_insurance").value) +
