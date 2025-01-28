@@ -602,7 +602,7 @@ class IndexController extends AbstractActionController
                 return json_encode(["error" => "No data available."]);
 			}
 			$result = [];   
-            $htmlTemplatePath = $_SERVER['DOCUMENT_ROOT'] . "/pdf/test.html";
+            $htmlTemplatePath = $_SERVER['DOCUMENT_ROOT'] . "/pdf/salary_all.html";
             if (!file_exists($htmlTemplatePath)) {
                 return json_encode(["error" => "HTML template not found"]);
             }

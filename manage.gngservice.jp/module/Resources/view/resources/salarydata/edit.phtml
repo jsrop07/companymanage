@@ -984,8 +984,9 @@ function tocalctime($time){
         }
 
         // 숫자로 변환 후 설정
-        const return_int = parseInt(temp_return_val, 10) || 0; // 변환이 실패하면 기본값 0
+        const return_int = comma_to_number(temp_return_val, 10) || 0; // 변환이 실패하면 기본값 0
         idsb.value = return_int.toLocaleString(); // 최종 값에 콤마 추가하여 설정
+
     }
 
 
@@ -1051,7 +1052,6 @@ function tocalctime($time){
         calc_taxation();
         calc_total();
     }
-
 
     document.getElementById("salary_base").addEventListener("input", calc_default_salary);
     document.getElementById("salary_overtime").addEventListener("input", calc_default_salary);
@@ -1407,28 +1407,57 @@ function tocalctime($time){
     function updateSalaryInsurance() {
         let salaryAmount = comma_to_number(document.getElementById("tax_salary_amount").value);
         let salaryExpense = comma_to_number(document.getElementById("salary_expense_amount").value);
+
         if (!isNaN(salaryAmount) && salaryAmount > 0) {
             let calculatedAmount = (salaryAmount + salaryExpense) * (0.6 * 0.01);
             calculatedAmount = Math.round(calculatedAmount);
-            document.getElementById("salary_employment_insurance").value = (calculatedAmount.toString());
-            const inputBox = document.getElementById("salary_employment_insurance");
-            document.getElementById("salary_employment_insurance").onkeydown = function(event) {
-            // Only allow if the e.key value is a number or if it's 'Backspace'
-            if(isNaN(event.key) && event.key !== 'Backspace' && event.key !== 'Tab' && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') { event.preventDefault(); } calc_social_insurance();
-            };
-            document.getElementById("salary_employment_insurance").onkeyup = function(event) {
-            if(isNaN(event.key) && event.key !== 'Backspace' && event.key !== 'Tab' && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') { event.preventDefault(); } calc_social_insurance();
-            };
-            const enterKeyEvent = new KeyboardEvent('keydown', {
-                    bubbles: true,
-                    cancelable: true,
-                    key: 'Enter',
-                    code: 'Enter',
-                    keyCode: 13
-                });
-                inputBox.dispatchEvent(enterKeyEvent);
+
+            // 결과 설정 및 포맷팅 적용
+            const insuranceField = document.getElementById("salary_employment_insurance");
+            if (insuranceField) {
+                insuranceField.value = calculatedAmount.toString();
+                formatWithCommasOnBlur(insuranceField); // 천 단위 콤마 추가
             }
+
+            // 입력 제한 및 이벤트 처리
+            document.getElementById("salary_employment_insurance").onkeydown = function (event) {
+                if (
+                    isNaN(event.key) &&
+                    event.key !== 'Backspace' &&
+                    event.key !== 'Tab' &&
+                    event.key !== 'ArrowLeft' &&
+                    event.key !== 'ArrowRight'
+                ) {
+                    event.preventDefault();
+                }
+                calc_social_insurance();
+            };
+
+            document.getElementById("salary_employment_insurance").onkeyup = function (event) {
+                if (
+                    isNaN(event.key) &&
+                    event.key !== 'Backspace' &&
+                    event.key !== 'Tab' &&
+                    event.key !== 'ArrowLeft' &&
+                    event.key !== 'ArrowRight'
+                ) {
+                    event.preventDefault();
+                }
+                calc_social_insurance();
+            };
+
+            // Enter 키 이벤트 생성 및 디스패치
+            const enterKeyEvent = new KeyboardEvent('keydown', {
+                bubbles: true,
+                cancelable: true,
+                key: 'Enter',
+                code: 'Enter',
+                keyCode: 13,
+            });
+            insuranceField.dispatchEvent(enterKeyEvent);
+        }
     }
+
 
     function update_paid_deduction_amount() {
         // 입력 값 가져오기 및 콤마 제거
