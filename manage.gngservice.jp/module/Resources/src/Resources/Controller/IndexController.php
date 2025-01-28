@@ -686,12 +686,12 @@ class IndexController extends AbstractActionController
                         $salary_deduction_comment_3 = mb_substr($salary_deduction_comment_3, 0, $maxLength, 'UTF-8') . '...';
                 }
                 
-								if($salary['month'] = 1){
-									$previousMonth = 12;
-								}
-								else{
-                $previousMonth = $salary['month']-1;
-							}
+                if($salary['month'] == 1){
+                    $previousMonth = 12;
+                }
+                else{
+                    $previousMonth = $salary['month']-1;
+                }
                 $alltime = 160 + round($salary['salary_overworktime_mins']) + round($salary['salary_60overtime_mins']) + round($salary['salary_overnight_mins']) + round($salary['salary_holidaywork_mins']) + round($salary['salary_legalHolidaywork_mins']) + round($salary['salary_holidaynightwork_mins']);
 
                 $salaryName .= '<tr style="text-align:center !important;">';
