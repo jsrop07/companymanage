@@ -588,15 +588,63 @@ class IndexController extends AbstractActionController
 
 		public function downloadAllEmployeeSalaryAction(){
 			$p = $this->params()->fromPost();
+			$q = $this->params()->fromQuery();
+	
 			$restbl = $this->getServiceLocator()->get('ResourcesTable');
+			$tbl = $this->getServiceLocator()->get('MasterTable');
 			if (empty($p['dates'])) {
-                $p['dates'] = date("Y");
+					$p['dates'] = date("Y");
 			}
 			if (empty($p['month'])) {
-                $p['month'] = date("m");
+					$p['month'] = date("m");
 			}
 			$familyData = $restbl->getPdfFamilyCount($p);
+	
+			$q['holiday_year'] = $p['dates'];
+	
+			$holidaydata = $tbl->getHolidaysList($q); // 데이터 가져오기
+	
+			// 월별 카운트를 저장할 배열
+			$monthCounts = [];
+			foreach ($holidaydata as $holiday) {
+					// holiday_date에서 월 추출
+					$month = substr($holiday['holiday_date'], 5, 2); // 5번째부터 2글자 추출
+	
+					// 해당 월 카운트 증가
+					if (!isset($monthCounts[$month])) {
+							$monthCounts[$month] = 0; // 초기화
+					}
+					$monthCounts[$month]++;
+			}
+	
+			// 현재 월의 평일 개수 계산
+			$currentMonth = str_pad($p['month'], 2, '0', STR_PAD_LEFT); // 월을 "01" 형식으로 변환
+			$daysInMonth = cal_days_in_month(CAL_GREGORIAN, $p['month'], $p['dates']); // 해당 월의 총 일수
+	
+			$weekdaysInMonth = 0; // 평일 카운트 초기화
+			for ($day = 1; $day <= $daysInMonth; $day++) {
+					$date = strtotime("{$p['dates']}-{$p['month']}-$day");
+					$dayOfWeek = date('N', $date); // 1(월요일) ~ 7(일요일)
+					if ($dayOfWeek < 6) { // 월~금인 경우
+							$weekdaysInMonth++;
+					}
+			}
+	
+			// 공휴일 개수와 남은 평일 계산
+			$holidaysInCurrentMonth = isset($monthCounts[$currentMonth]) ? $monthCounts[$currentMonth] : 0;
+			$remainingWeekdays = $weekdaysInMonth - $holidaysInCurrentMonth;
+			$weekTime = ($remainingWeekdays*8)+20;
+			// // 결과 출력
+			// echo "현재 월: $currentMonth\n";
+			// echo "총 평일 수: $weekdaysInMonth\n";
+			// echo "공휴일 수: $holidaysInCurrentMonth\n";
+			// echo "남은 평일 수: $remainingWeekdays\n";
+	
+			// exit;
 			
+			
+
+
 			$salaryData = $restbl->getSalaryDataForPdfInfo($p);
 			if (empty($salaryData)) {
                 return json_encode(["error" => "No data available."]);
@@ -638,8 +686,12 @@ class IndexController extends AbstractActionController
                         $salary_deduction_comment_3 = mb_substr($salary_deduction_comment_3, 0, $maxLength, 'UTF-8') . '...';
                 }
                 
+								if($salary['month'] = 1){
+									$previousMonth = 12;
+								}
+								else{
                 $previousMonth = $salary['month']-1;
-                
+							}
                 $alltime = 160 + round($salary['salary_overworktime_mins']) + round($salary['salary_60overtime_mins']) + round($salary['salary_overnight_mins']) + round($salary['salary_holidaywork_mins']) + round($salary['salary_legalHolidaywork_mins']) + round($salary['salary_holidaynightwork_mins']);
 
                 $salaryName .= '<tr style="text-align:center !important;">';
@@ -687,6 +739,9 @@ class IndexController extends AbstractActionController
             $html = $htmlTemplate;
             $html = str_replace("{{year}}", $salary['year'], $html);
             $html = str_replace("{{month}}", $salary['month'], $html);
+            $html = str_replace("{{remainingWeekdays}}", $remainingWeekdays, $html);
+            $html = str_replace("{{weekTime}}", $weekTime, $html);
+						
             $html = str_replace("{{previousMonth}}", $previousMonth, $html);
             $html = str_replace("{{salaryName}}", $salaryName, $html);
 
@@ -714,7 +769,7 @@ class IndexController extends AbstractActionController
         echo json_encode($result);
         exit;
 		}
-
+		
 		public function getConfig(){
 			if(isset($_SERVER['DOCUMENT_ROOT']) && $_SERVER['DOCUMENT_ROOT']!=''){
 					$droot = $_SERVER['DOCUMENT_ROOT'];
