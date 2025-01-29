@@ -88,7 +88,6 @@ function tocalctime($time){
 <?php
 $default_daily_work_mins = 8*60;
 if($this->monthlyresult['consent_status']!='complete'){
-
 	if(sizeof($this->attendancelist)>0){
 
 		$paid_holiday=0.0;
@@ -110,7 +109,6 @@ if($this->monthlyresult['consent_status']!='complete'){
 
 		foreach($this->attendancelist as $date => $l):		
 			$addreason = false;
-
 			if($l['holiday']['holiday_type']=='10' && !$l['govholiday']){
 				$paid_holiday+=1.0;
 			}
@@ -121,14 +119,18 @@ if($this->monthlyresult['consent_status']!='complete'){
 				$holidays+=1;
 			}
 
-			if($l['start_at']!=''){
+			if ($l['start_at'] != '' && (!isset($l['is_notwork']) || $l['is_notwork'] != 'y')) {
 				$working_day++;
-			}
+		}
+		
 			if($l['is_early']=='y'){
 				$early_day++;
 			}
 			if($l['is_late']=='y'){
 				$late_day++;
+			}
+			if($l['is_notwork']=='y'){
+				$not_working_day++;
 			}
 
 			$work_time_mins += $l['work_time_mins'];
@@ -279,7 +281,7 @@ if($this->monthlyresult['consent_status']!='complete'){
 		修正後： -->
 			<th class='text-center' style='width:10%;'>日付</th>
 			<!-- <th class='text-left' style='max-width:;'>プロジェクト</th> -->
-			<th class='text-left' style='max-width:;'>勤怠区分</th>
+			<th class='text-center' style='max-width:;'>勤怠区分</th>
 			<th class='text-center' style='max-width:;'>始業時刻</th>
 			<th class='text-center' style='max-width:;'>終業時刻</th>
 			<th class='text-center' style='max-width:;'>休憩時間</th>
@@ -309,13 +311,7 @@ if($this->monthlyresult['consent_status']!='complete'){
 							<?php echo intval(date('d', strtotime($date." 01:01:01")))?>（<?php echo($yobi[date('w', strtotime($date." 01:01:01"))]);?>）
 						</span>
 					</td>
-<!-- 
-					<td class='text-left'>
-						<?php if(date('w', strtotime($date." 01:01:01"))!=6):?>
-							<?php if($l['holiday']!=''):?><span style='color:red;'><?php echo $l['holiday']?></span><?php endif?>
-							<?php echo $l['project_name']?>
-						<?php endif?>
-					</td> -->
+			
 
 					<td class='text-center'>
 						<?php
@@ -346,13 +342,14 @@ if($this->monthlyresult['consent_status']!='complete'){
 						?></span><?php endif?>
 						<?php if($l['is_late']=='y'): $addreason = true;?><span style='color:red;'>遅刻</span><?php endif?>
 						<?php if($l['is_early']=='y'): $addreason = true;?><span style='color:red;'>早退</span><?php endif?>
+						<?php if($l['is_notwork']=='y'): $addreason = true;?><span style='color:red;'>欠勤</span><?php endif?>
 
 						<?php if($l['govholiday']!='' && $l['start_at']!=''): $addreason = true;?><span style='color:red;'><?php echo "休日出勤"; ?></span><?php endif?>
 
 						<?php if($l['start_at']!='' && $addreason==false):?>出勤<?php endif?></td>
 					</td>
-					<td class='text-center'><?php echo toviewtime($l['start_at'])?></td>
-					<td class='text-center'><?php echo toviewtime($l['end_at'])?></td>
+					<td class='text-center'><?php echo ($l['is_notwork'] == 'y') ? ""  :  toviewtime($l['start_at'])?></td>
+					<td class='text-center'><?php echo ($l['is_notwork'] == 'y') ? ""  :  toviewtime($l['end_at'])?></td>
 					<td class='text-center'><?php echo tocalctime($l['rest_time_mins'])?></td>
 					<td class='text-center'><?php echo tocalctime($l['work_time_mins'])?></td>
 

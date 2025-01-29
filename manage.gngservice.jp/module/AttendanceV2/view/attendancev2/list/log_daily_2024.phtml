@@ -77,7 +77,7 @@ foreach($this->attendancelist as $l){
 		continue;
 	}
 
-	if($l['start_at']=='' && $l['holidays']==''){
+	if($l['start_at']=='' && $l['holidays']=='' || $l['is_notwork'] == 'y'){
 		$is_notwork++;
 	}
 	if($l['is_late']=='y'){
@@ -98,7 +98,7 @@ foreach($this->attendancelist as $l){
 	if($l['out_legal_overtime_mins']>60*6){
 		$is_6hours++;
 	}
-
+	
 }
 
 
@@ -405,7 +405,7 @@ foreach($this->attendancelist as $l){
 					<tr class='<?php 
 					/*20241011 - 勤怠チェックしない人*/
 					if($l['kintai_check']!='n'){
-						if($l['is_late']=='' && $l['holidays']==''){
+						if($l['start_at']=='' && $l['holidays']=='' || $l['is_notwork'] == 'y'){
 							echo "is_notwork ";
 						}
 						if($l['is_late']=='y'){
@@ -470,7 +470,7 @@ foreach($this->attendancelist as $l){
 								<?php if($l['holidays']!=''):?>
 									休日（<?php echo $l['holiday_consent']?>）
 								<?php else:?>
-								<input type='checkbox' onclick='return false;' <?php echo (($l['is_telework']=='')?"checked":"")?>/>欠勤
+								<input type='checkbox' onclick='return false;' <?php echo (($l['is_telework']=='' || $l['is_notwork']=='y')?"checked":"")?>/>欠勤
 								<input type='checkbox' onclick='return false;' <?php echo (($l['is_late']=='y')?"checked":"")?>/>遅刻
 								<input type='checkbox' onclick='return false;' <?php echo (($l['is_early']=='y')?"checked":"")?>/>早退
 								<?php endif?>

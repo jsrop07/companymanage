@@ -31,7 +31,7 @@
 
 <div>
     <div style='float:left;'>
-        年度：<select class='form-control' style='display:inline-block;width:100px;' onchange='yearchange(this.value);'>
+        年度：<select class='form-control' style='display:inline-block;width:110px;' onchange='yearchange(this.value);'>
             <?php for($i=-5;$i<=0;$i++):?>
                 <option value='<?php echo (date("Y")+$i)?>' <?php if($this->dates==(date("Y")+$i)){ echo "selected='selected'";}?>><?php echo (date("Y")+$i)?>年</option>
             <?php endfor?>
