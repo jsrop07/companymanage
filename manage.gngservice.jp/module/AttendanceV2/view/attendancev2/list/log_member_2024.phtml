@@ -350,9 +350,8 @@ if($this->monthlyresult['consent_status']!='complete'){
 					</td>
 					<td class='text-center'><?php echo ($l['is_notwork'] == 'y') ? ""  :  toviewtime($l['start_at'])?></td>
 					<td class='text-center'><?php echo ($l['is_notwork'] == 'y') ? ""  :  toviewtime($l['end_at'])?></td>
-					<td class='text-center'><?php echo tocalctime($l['rest_time_mins'])?></td>
-					<td class='text-center'><?php echo tocalctime($l['work_time_mins'])?></td>
-
+					<td class='text-center'><?php echo ($l['is_notwork'] == 'y') ? ""  :  tocalctime($l['rest_time_mins'])?></td>
+					<td class='text-center'><?php echo ($l['is_notwork'] == 'y') ? ""  :  tocalctime($l['work_time_mins'])?></td>
 					<td class='text-center'><?php echo tocalctime($l['in_legal_overtime_mins'])?></td>
 					<td class='text-center'><?php echo tocalctime($l['out_legal_overtime_mins'])?></td>
 					<td class='text-center'><?php echo tocalctime($l['night_overtime_mins'])?></td>
