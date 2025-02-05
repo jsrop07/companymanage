@@ -1,0 +1,270 @@
+<?php 
+    $routeId = $this->routeId;
+    $isEdit = !empty($routeId); // 값이 있으면 true (修正), 없으면 false (登録)
+?>
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">給与マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/salarymaster/insurancerate'>標準報酬データ管理</a></li>
+    <li class="breadcrumb-item active"><?php if($this->insuration[0]['id'] !=''):?>
+        <a href='/salarymaster/insurancemasteredit?id=<?php echo $this->insuration[0]['id']?>'>「<?php echo $this->insuration[0]['rank']?>」修正</a>
+    <?php else:?>
+        <a href='/salarymaster/insurancemasteredit'>登録</a>
+    <?php endif?>
+    </li>
+  </ol>
+</nav>
+<h1><img src="/img/ic_menu09_round_bl.svg">保険料率管理</h1>
+<style type="text/css">
+	dl.emegra {
+		padding: 16px;
+		grid-template-columns: 120px 1fr;
+		line-height: 38px;
+	}
+</style>
+
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="/js/datetimepicker.js"></script>
+
+
+<form method="post" action="" onsubmit="chk_forms(this);return false;">
+
+	<div class="list" style="margin: 40px 0;">
+
+		<dl class="emegra">
+            <dt><span style='font-size:0.9em;' readonly>ID</span></dt>
+            <dd>
+                <input style='width:auto;margin-right:5px;' size='15' type='text' class='form-control' id='id' name='id' value='<?php echo $this->remunerate[0]['id']?>' readonly/>
+            </dd>
+            <dt>等級</dt>
+            <dd>
+                <input style='width:auto;margin-right:5px;' size='15' type='text' class='form-control' id='rank' name='rank' value='<?php echo $this->remunerate[0]['rank']?>'/>
+            </dd>
+            <dt>適用期限</dt>
+            <dd>
+                <div style="display: flex; flex-direction: column;gap: 10px;">
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <label style="text-align:right">開始日
+                        </label>
+                        <input type='text' class='form-control' name='remunerate_startdate' id='remunerate_startdate'
+                            style='width:150px;' value='<?php echo !empty($this->remunerate[0]['remunerate_startdate']) ? date("Y-m-d", strtotime($this->remunerate[0]['remunerate_startdate'])) : ""; ?>' />
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <label style="text-align:right">終了日
+                        </label>
+                        <input type='text' class='form-control' name='remunerate_enddate' id='remunerate_enddate'
+                            style='width:150px;' value='<?php echo !empty($this->remunerate[0]['remunerate_enddate']) ? date("Y-m-d", strtotime($this->remunerate[0]['remunerate_enddate'])) : ""; ?>' />
+                    </div>
+                </div>
+            </dd>
+            <dt>月額	
+            </dt>
+            <dd>
+                <input type='text' class='form-control' id='monthly_payment'  name='monthly_payment' style='width:200px;' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php echo $this->remunerate[0]['monthly_payment']?>'/>
+            </dd>
+            <dt>報酬月額</dt>
+            <dd>
+                <div style="display: flex; flex-direction: column;gap: 10px;">
+                    <div style="display: flex; align-items: center; gap: 9px;">
+                        <label style="text-align:right">Min</label>
+                        <input type='text' class='form-control' name='monthly_min' id='monthly_min' style='width:150px;'onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php echo $this->remunerate[0]['monthly_min']?>' />
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <label style="text-align:right">Max</label>
+                        <input type='text' class='form-control' name='monthly_max' id='monthly_max' style='width:150px;'onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php echo $this->remunerate[0]['monthly_max']?>' />
+                    </div>
+                </div>
+            </dd>
+		</dl>
+	</div>
+    <input type='text' class='form-control' name="actions" style='width:500px;' value='edit' hidden <?php echo $isEdit ? "" : "disabled"; ?>/>
+    <input type='text' class='form-control' name="actions" style='width:500px;' value='insert' hidden <?php echo $isEdit ? "disabled" : ""; ?>/>
+	
+    <p class="text-center">
+    <button class="btn btn-warning"><?php echo $isEdit ? "修正" : "登録"; ?></button>
+    <button class="btn btn-secondary" onclick="location.href='/salarymaster/remuneratedata'; return false;">戻る</button>
+    
+    </p>
+
+</form>
+<script type="text/javascript">
+        const inputFieldIds = [
+            'monthly_payment',
+            'monthly_min',
+            'monthly_max'
+        ]
+    function removeCommasOnFocus(idsa) {
+        const numberAns = idsa.value.replace(/[,]/g, ""); // 쉼표 제거
+        idsa.value = numberAns; // 결과를 입력 필드에 반영
+    }
+
+    // 포커스 해제 시 쉼표 추가
+    function formatWithCommasOnBlur(idsb) {
+        const inputAnsValue = idsb.value;
+        const numberAns = inputAnsValue.replace(/[^0-9]/g, ""); // 숫자만 추출
+        const kanmaAns = numberAns.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,'); // 천 단위 콤마 추가
+        idsb.value = kanmaAns; // 결과를 입력 필드에 반영
+
+        // 일본어 숫자 변환 및 숫자 필터링
+        let temp_return_val = ''; // 임시 변수 초기화
+        for (let i = 0; i < inputAnsValue.length; i++) {
+            let test_String = inputAnsValue[i]; // 현재 문자 가져오기
+            if (typeof changeJpnToNum === "function" && changeJpnToNum(test_String)) {
+                test_String = changeJpnToNum(test_String); // 일본어 숫자를 아라비아 숫자로 변환
+            }
+            if (!isNaN(test_String)) {
+                temp_return_val += test_String; // 숫자만 추가
+            }
+        }
+
+        // 숫자로 변환 후 설정
+        const return_int = comma_to_number(temp_return_val, 10) || 0; // 변환이 실패하면 기본값 0
+        idsb.value = return_int.toLocaleString(); // 최종 값에 콤마 추가하여 설정
+
+    }
+// 초기화 및 이벤트 등록
+function setupInputFieldFormatting() {
+        inputFieldIds.forEach(fieldId => {
+            const inputField = document.getElementById(fieldId);
+            if (inputField) {
+                // 페이지 로드 시 초기 포맷팅
+                formatWithCommasOnBlur(inputField);
+
+                // onfocus 이벤트 등록
+                inputField.onfocus = function () {
+                    removeCommasOnFocus(inputField);
+                };
+
+                // onblur 이벤트 등록
+                inputField.onblur = function () {
+                    formatWithCommasOnBlur(inputField);
+                };
+            }
+        });
+    }
+
+    // DOMContentLoaded 이벤트에 초기화 등록
+    document.addEventListener('DOMContentLoaded', setupInputFieldFormatting);
+
+    function comma_to_number(str){
+        return parseInt(str.replace(/,/g, ''), 10)
+    }
+
+    function validateAmount(amount,alertMessage){
+        if (amount === "") {  // 공백 입력도 체크
+        alert(alertMessage);
+        return false;
+    }
+    return true;
+    }
+
+    function validateInsuranceFields() {
+        if(!validateAmount(
+                document.getElementById('rank').value.trim(),
+                "等級を確認してください。"
+        ))return false;
+        if(!validateAmount(
+                document.getElementById('remunerate_startdate').value,
+                "開始日を確認してください。"
+        ))return false;
+        // if(!validateAmount(
+        //         document.getElementById('remunerate_enddate').value,
+        //         "介護２号外を確認してください。"
+        // ))return false;
+        if(!validateAmount(
+                document.getElementById('monthly_payment').value,
+                "月額を確認してください。"
+        ))return false;
+        if(!validateAmount(
+                document.getElementById('monthly_min').value,
+                "報酬月額（Min）を確認してください。"
+        ))return false;
+        if(!validateAmount(
+                document.getElementById('monthly_max').value,
+                "報酬月額（Max）を確認してください。"
+        ))return false;
+
+        return true;
+
+    }
+
+  function chk_forms(f) {
+    if (!validateInsuranceFields()) {
+            return false;
+        }
+    if(confirm("<?php if($this->remunerate[0]['id']!=''){ echo "修正"; }else{ echo "登録"; }?>しますか？")){
+        f.submit();
+    }
+  }
+  
+  $.datepicker.setDefaults({
+    dateFormat: 'yy-mm-dd',
+    prevText: '前月',
+    nextText: '翌月',
+    monthNames: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+    monthNamesShort: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+    dayNames: ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'],
+    dayNamesShort: ['日', '月', '火', '水', '木', '金', '土'],
+    dayNamesMin: ['日', '月', '火', '水', '木', '金', '土'],
+    showMonthAfterYear: true,
+    yearSuffix: '年',
+    changeMonth: true,
+    changeYear: true,
+    });
+
+    $(function () {
+        $('.datepicker').datepicker();
+    });
+
+    document.addEventListener('DOMContentLoaded', getPkId);
+
+    function getPkId(){
+        const postData = new FormData();
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "getRMpkid", true);   
+        xhr.send(postData);
+
+        xhr.onload = function() {
+        try {
+            if (xhr.status === 200) {
+                let responseData;
+
+                // JSON パースエラー処理
+                try {
+                    responseData = JSON.parse(xhr.responseText);
+                } catch (error) {
+                    console.error("JSON パースエラー:", error);
+                    alert("サーバーから無効な応答を受信しました。");
+                    return;
+                }
+
+                // DOM 要素が存在するか確認
+                let remunerate_id = document.getElementById("id");
+                if (!remunerate_id) {
+                    alert("入力フィールドが見つかりません。");
+                    return;
+                }
+
+                // 値を設定
+                if(remunerate_id.value == ''){
+                remunerate_id.value = responseData;
+                }
+            } else {
+                console.error("サーバーリクエスト失敗:", xhr.status, xhr.statusText);
+                alert("サーバーリクエストに失敗しました。もう一度試してください。");
+            }
+        } catch (e) {
+            console.error("予期しないエラーが発生:", e);
+            alert("エラーが発生しました。管理者にお問い合わせください。");
+        }
+    };
+}
+    
+</script>
+<!-- ここまで -->

@@ -1102,4 +1102,155 @@ class MasterTable {
         }
         return $rets;
     }
+
+    public function getInsuranceId(){
+
+        // 가장 큰 ID 값을 가져오는 쿼리 실행
+        $qry = $this->sql->select("master_insurance_master")->columns(['max_id' => new \Zend\Db\Sql\Expression('MAX(CAST(id AS UNSIGNED))')]);
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+        
+        // 결과에서 가장 큰 ID 값을 가져오기
+        $row = $res->current();
+        $maxId = $row['max_id'] ?? 0; // NULL이면 0 처리
+
+        $nextId = $maxId + 1;
+
+        return str_pad($nextId, 2, '0', STR_PAD_LEFT);
+    }
+    
+
+    public function setInsuranceMasterInfo($p){
+        if($p['actions']=='edit'){
+            unset($p['actions']);
+
+            $qry=$this->sql->select("master_insurance_master")->where(["id" => $p['id']]);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if (!$res) {
+                return 'notfound'; // ID가 존재하지 않으면 오류 반환
+            }
+            if (empty($p['insurance_enddate'])) {
+                $p['insurance_enddate'] = null;
+            }
+            
+            $qry=$this->sql->update("master_insurance_master")->set($p)->where(["id" => $p['id']]);
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+            return 'ok';
+        }else{
+            unset($p['actions']);
+            $qry=$this->sql->select("master_insurance_master")->where(["id" => $p['id']]);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if ($res) {
+                return 'existscode'; // 동일한 holiday_date가 있으면 중복 처리
+            }
+            if (empty($p['insurance_enddate'])) {
+                $p['insurance_enddate'] = null;
+            }
+            
+            $qry = $this->sql->insert("master_insurance_master")->values($p);
+
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+            return 'ok';
+        }
+        return $res;
+    }
+
+    public function getInsuranceMaster(){
+        $qry = $this->sql->select("master_insurance_master");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rets=[];
+        foreach($res as $r){
+            $rets[]=$r;
+        }
+        return $rets;
+    }
+    public function getInsuranceMasterInfo($q){
+        $qry=$this->sql->select("master_insurance_master")->where("id='".$q['id']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rets=[];
+        foreach($res as $r){
+            $rets[]=$r;
+        }
+        return $rets;
+    }
+
+    public function getremuneratedata($q){
+        $qry = $this->sql->select("master_remunerate_data")
+        ->where(array(
+             "(left(remunerate_startdate,4)='" . $q['dates'] . "')",
+            "remunerate_enddate" => null
+        ));
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+
+        $rets=[];
+        foreach($res as $r){
+            $rets[]=$r;
+        }
+
+        return $rets;
+    }
+    
+    public function getremuneratedataInfo($q){
+        $qry=$this->sql->select("master_remunerate_data")->where("id='".$q['id']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rets=[];
+        foreach($res as $r){
+            $rets[]=$r;
+        }
+        return $rets;
+    }
+
+    public function setremuneratedataInfo($p){
+        $p['monthly_payment'] = str_replace(',', '', $p['monthly_payment']);
+        $p['monthly_min'] = str_replace(',', '', $p['monthly_min']);
+        $p['monthly_max'] = str_replace(',', '', $p['monthly_max']);
+        if($p['actions']=='edit'){
+            unset($p['actions']);
+
+            $qry=$this->sql->select("master_remunerate_data")->where(["id" => $p['id']]);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if (!$res) {
+                return 'notfound'; // ID가 존재하지 않으면 오류 반환
+            }
+            
+            if (empty($p['remunerate_enddate'])) {
+                $p['remunerate_enddate'] = null;
+            }
+
+            $qry=$this->sql->update("master_remunerate_data")->set($p)->where(["id" => $p['id']]);
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+            return 'ok';
+        }else{
+            unset($p['actions']);
+            $qry=$this->sql->select("master_remunerate_data")->where(["id" => $p['id']]);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if ($res) {
+                return 'existscode'; // 동일한 holiday_date가 있으면 중복 처리
+            }
+
+            if (empty($p['remunerate_enddate'])) {
+                $p['remunerate_enddate'] = null;
+            }
+
+            $qry = $this->sql->insert("master_remunerate_data")->values($p);
+
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+            return 'ok';
+        }
+        return $res;
+    }
+
+    public function getRemunerateId(){
+
+        // 가장 큰 ID 값을 가져오는 쿼리 실행
+        $qry = $this->sql->select("master_remunerate_data")->columns(['max_id' => new \Zend\Db\Sql\Expression('MAX(CAST(id AS UNSIGNED))')]);
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+        
+        // 결과에서 가장 큰 ID 값을 가져오기
+        $row = $res->current();
+        $maxId = $row['max_id'] ?? 0; // NULL이면 0 처리
+
+        $nextId = $maxId + 1;
+
+        return str_pad($nextId, 2, '0', STR_PAD_LEFT);
+    }
 }

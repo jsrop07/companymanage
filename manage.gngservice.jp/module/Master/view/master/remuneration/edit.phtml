@@ -88,22 +88,26 @@
             </dd>
             <dt>標準報酬改定給</dt>
             <dd>
-                <input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='revised_salary' value='<?php echo $this->data['revised_salary']?>'/>円　　<span style='color:gray;'>※3ヶ月間の支給総額の返金額</span>
+                <input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='revised_salary' value='<?php echo $this->data['revised_salary']?>'/>円　<button class='btn btn-warning' style="width:80px" onclick='return false;'>検索</button><span style='color:gray;'>　※3ヶ月間の支給総額の返金額</span>
             </dd>
 
             <dt>標準報酬月額</dt>
             <dd>
                 <div style='width:100%;border-radius:3px;border:1px solid #aaaaaa;'>
                     <dl class="emegra">
+                        <dt>等級</dt>
+                        <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='remuneration_rank' value='<?php echo $this->data['remuneration_rank']?>'/><button class="btn btn-warning" onclick="return false;" style="width:80px; margin-left:590px;">適用</button></dd>
+                        <dt>健康保険</dt>
+                        <dd>一般<input style='width:auto;margin-right:5px;margin-left:10px;' size='10' maxlength='10' type='text' class='form-control' name='health_amount' value='<?php echo $this->data['health_amount']?>'/>円・介護<input style='width:auto;margin-right:5px;margin-left:10px;' size='10' maxlength='10' type='text' class='form-control' name='health_amount_nursing' value='<?php echo $this->data['health_amount_nursing']?>'/>円</dd>
+                        <dt>厚生年金</dt>
+                        <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='pension_amount' value='<?php echo $this->data['pension_amount']?>'/>円</dd>
                         <dt>適用期間</dt>
                         <dd>
                             <input type='text' class='form-control'  name='apply_startdate' id='apply_startdate' style='width:150px;' value='<?php echo $this->data['apply_startdate']?>'/>　～　<input type='text' class='form-control'  name='apply_enddate' id='apply_enddate' style='width:150px;' value='<?php echo $this->data['apply_enddate']?>'/>
                             <button type="button" class="arrow-button" onclick="toggleDetails('detailsSection')" style="margin-left:10px; height:20px; line-height:1; margin-top:10px; background:none; border:none; padding:0; font-size:16px; cursor:pointer;">▼</button>
                             </dd>
-
                         <dt></dt>
                         <dd><div class="list" id="detailsSection" style="display: none; margin-top: 10px;">
-                            
                         <table class="table table-sm" style="margin:0">
                                     <thead>
                                         <tr>
@@ -131,16 +135,8 @@
                                         <?php endforeach; ?>                                    
                                     </tbody>
                                 </table>
-
                             </div>
                             </dd>
-                        <dt>等級</dt>
-                        <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='remuneration_rank' value='<?php echo $this->data['remuneration_rank']?>'/></dd>
-                        <dt>健康保険</dt>
-                        <dd>一般<input style='width:auto;margin-right:5px;margin-left:10px;' size='10' maxlength='10' type='text' class='form-control' name='health_amount' value='<?php echo $this->data['health_amount']?>'/>円
-                        ・介護<input style='width:auto;margin-right:5px;margin-left:10px;' size='10' maxlength='10' type='text' class='form-control' name='health_amount_nursing' value='<?php echo $this->data['health_amount_nursing']?>'/>円</dd>
-                        <dt>厚生年金</dt>
-                        <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='pension_amount' value='<?php echo $this->data['pension_amount']?>'/>円</dd>
                     </dl>
                     <div style='text-align:right;margin-right:10px;margin-bottom:10px;'>
                         <button class='btn btn-warning' onclick='window.open("/include/remuneration.png");return false;'>保険料額表を見る</button>
@@ -181,8 +177,6 @@
 
 	<p class="text-center">
 		<button class="btn btn-warning"><?php if ($this->data["employee_idx"] != ""): ?>修正<?php else: ?>登録<?php endif; ?></button>
-		
-			
 		<button class="btn btn-secondary" onclick="location.href='/salarymaster/remuneration'; return false;">戻る</button>
   </p>
 </form>

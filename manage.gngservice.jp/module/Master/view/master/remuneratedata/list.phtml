@@ -1,0 +1,131 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">給与マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/salarymaster/remuneratedata'>標準報酬データ管理</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+.card .card-body dt {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+
+.card .card-body dd {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+</style>
+<script type='text/javascript'>
+    function locchange(loc){
+        location.href='?location='+loc;
+    }
+</script>
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);' />
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>' />
+
+<!-- <div>
+    <div style='float:left;'>
+        地域：<select class='form-control' name='locationselect' id='locationselect' style='display:inline-block;width:100px;' onchange='locchange(this.value);'>
+                <option value='01'>東京</option>
+        </select>
+    </div>
+    <p class='clearfix'></p>
+</div> -->
+
+
+
+
+<style type='text/css'>
+    .list{
+        overflow:hidden;
+    }
+    .list .table{
+        position:relative;
+        left:-20px;
+        right:-20px;
+        width:calc(100% + 40px);
+    }
+
+    .list .table tr th{
+        background-color:#efffff;
+    }
+</style>
+<div style='float:left;'>
+年度：
+<select class='form-control' style='display:inline-block;width:260px;' onchange='yearchange(this.value);'>
+    <?php for($i=-5;$i<=3;$i++): ?>
+        <?php 
+            $year = date("Y") + $i;
+            $start_year = $year;
+            $end_year = $year + 1;
+            $display_text = "{$start_year}年04月~{$end_year}年03月";
+        ?>
+        <option value='<?php echo $year; ?>' 
+            <?php if($this->dates == $year) { echo "selected='selected'"; } ?>>
+            <?php echo $display_text; ?>
+        </option>
+    <?php endfor; ?>
+</select>
+
+</div>
+<form method='post' id='submitlist' onsubmit='listsubmit(this);return false;'>
+<div class='list' style='margin-top:60px;'>
+    <table class=' table table-bordered' style='margin-bottom:0;'>
+        <tr>
+            <th class='text-center' rowspan='2' style=''>No</th>
+            <th class='text-center' rowspan='2' style=''>ID</th>
+            <th class='text-center' rowspan='2' style=''>等級</th>
+            <th class='text-center' colspan='2' style=''>適用期限</th>
+            <th class='text-center' rowspan='2' style=''>月額</th>
+            <th class='text-center' colspan='2' style=''>報酬月額</th>
+        </tr>
+        <tr>
+            <th class='text-center' style='width:200px;'>開始日</th>
+            <th class='text-center' style='width:200px;'>終了日</th>
+            <th class='text-center' style=''>Min</th>
+            <th class='text-center' style=''>Max</th>
+        </tr>
+
+
+
+        <?php $aii=1; 
+        if(sizeof($this->remunerate)>0):
+            $abci=0;
+            foreach($this->remunerate as $l):
+                $abci++;?>
+                <tr>
+                    <td class='text-center' style='width:50px;'><?php echo $abci?></td>
+                    <td class='text-center'><?php echo $l['id']?></a></td>
+                    <td class='text-center'><a href='/salarymaster/remuneratedataedit?id=<?php echo $l['id']?>&date=<?php echo date("Y"); ?>年04月'><?php echo $l['rank']?></a></td>
+                    <td class='text-center'><?php echo $l['remunerate_startdate']?></td>
+                    <td class='text-center'><?php echo $l['remunerate_enddate']?></td>
+                    <td class='text-right'><?php echo number_format($l['monthly_payment'])?></td>
+                    <td class='text-right'><?php echo number_format($l['monthly_min'])?></td>
+                    <td class='text-right'><?php echo number_format($l['monthly_max'])?></td>
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;text-weight:bold;'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+</div>
+<p class='text-right' style='margin-top:15px;'>
+    <a id='newbtn' href='/salarymaster/remuneratedataedit' class='btn btn-warning'>新規登録</a>
+</p> 
+</form>
+<!-- ここまで -->
+
+<script>
+    function yearchange(year){
+        location.href='?dates='+year;
+    }
+</script>

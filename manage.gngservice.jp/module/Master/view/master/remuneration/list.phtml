@@ -112,7 +112,7 @@
             <th class='text-center' rowspan='2' style=''>名前</th>
             <th class='text-center' rowspan='2' style=''>被保険者<br/>整理番号</th>
             <th class='text-center' colspan='2' style=''>適用年月</th>
-            <th class='text-center' colspan='2' style=''>標準報酬月額</th>
+            <th class='text-center' colspan='3' style=''>標準報酬月額</th>
             <th class='text-center' rowspan='2' style=''>種別</th>
             <!-- <th class='text-center' rowspan='2' style=''>改定状況</th> -->
             <th class='text-center' rowspan='2' style=''>更新日</th>
@@ -121,7 +121,9 @@
         <tr>
             <th class='text-center' style=''>開始</th>
             <th class='text-center' style=''>終了</th>
-            <th class='text-center' style=''>健保</th>
+            <th class='text-center' style=''>健保（一般）</th>
+            <th class='text-center' style=''>健保（介護）</th>
+
             <th class='text-center' style=''>厚年</th>
         </tr>
 
@@ -157,6 +159,7 @@
                     <td class='text-center'><?php echo !empty($relatedList[0]['apply_startdate']) ? date("Y.m.d",strtotime($relatedList[0]['apply_startdate'])) : "";?></td>
                     <td class='text-center'><?php echo !empty($relatedList[0]['apply_enddate']) ? date("Y.m.d", strtotime($relatedList[0]['apply_enddate'])) : ""; ?></td>
                     <td class='text-right'><?php echo number_format($relatedList[0]['health_amount'])?></td>
+                    <td class='text-right'><?php echo number_format($relatedList[0]['health_amount_nursing'])?></td>
                     <td class='text-right'><?php echo number_format($relatedList[0]['pension_amount'])?></td>
                     <td class='text-center'><?php
                         switch($relatedList[0]['gubun']){

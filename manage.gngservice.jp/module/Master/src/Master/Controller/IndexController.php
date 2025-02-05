@@ -952,7 +952,7 @@ class IndexController extends AbstractActionController
             if (strpos($e->getMessage(), 'Duplicate entry') !== false) {
                 unset($arr['employee_no']);
                 unset($arr['wdate']); 
-                unset($arr['employee_name']);
+                unset($arr['employee_name']);   
                 $tbl->updateFamilyInfo($arr);
             } else {
                 throw $e;
@@ -965,6 +965,130 @@ class IndexController extends AbstractActionController
         </script>
         ";
         exit;
+    }
+
+    public function insurancemasterAction(){
+        $vm = new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+
+        $insuranceData = $tbl->getInsuranceMaster();
+        $vm->insurance = $insuranceData;
+        $vm->settemplate('master/insurancemaster/list.phtml');
+        return $vm;
+    }
+
+    public function insurancemastereditAction(){
+        $vm = new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $vm->routeId = $q['id'];
+
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        if($p['id'] != ''){
+            $res=$tbl->setInsuranceMasterInfo($p);
+            header('Content-Type: text/html; charset=utf-8');
+            if($res=='ok'){
+                echo "<script type='text/javascript'>alert('処理しました。');location.href='/salarymaster/insurancemaster';</script>";
+            }
+            exit;
+        }
+        
+        $vm->insuration = $tbl->getInsuranceMasterInfo($q);
+        $vm->settemplate('master/insurancemaster/edit.phtml');
+        return $vm;
+    }
+
+    public function getpkidAction(){
+        // 1. 출력 버퍼 청소
+        ob_clean(); 
+
+        // 2. JSON 응답 헤더 설정
+        header('Content-Type: application/json; charset=utf-8');
+
+        // 3. POST 데이터 가져오기
+        $p = $this->params()->fromPost();
+        
+        // 4. 서비스 호출
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $vm = new \stdClass(); // 빈 객체 생성하여 Warning 방지
+
+        $vm->getid = $tbl->getInsuranceId();
+        // 5. JSON 출력
+        echo json_encode($vm->getid);
+        exit; // 스크립트 종료
+    }
+
+
+    public function remuneratedataAction(){
+        $vm = new ViewModel();
+        $p = $this->params()->fromPost();
+        $q = $this->params()->fromQuery();
+        $tbl = $this->getServiceLocator()->get('MasterTable');
+    
+        $isFirstLoad = empty($q['dates']) && empty($q['month']);
+    
+        if (empty($q['dates'])) {
+            $q['dates'] = date("Y");
+        }
+        
+        if (empty($q['month'])) {
+            $q['month'] = date("m");
+        }
+    
+        if ($isFirstLoad && $q['month'] < 4) {
+            $q['dates'] = date("Y") - 1;
+        }
+    
+        $vm->dates = $q['dates'];
+        $remuneratedata = $tbl->getremuneratedata($q);
+        $vm->remunerate = $remuneratedata;
+        $vm->setTemplate('master/remuneratedata/list.phtml');
+    
+        return $vm;
+    }
+    
+
+    public function remuneratedataeditAction(){
+        $vm = new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $vm->routeId = $q['id'];
+        
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        if($p['id'] != ''){
+            $res=$tbl->setremuneratedataInfo($p);
+            header('Content-Type: text/html; charset=utf-8');
+            if($res=='ok'){
+                echo "<script type='text/javascript'>alert('処理しました。');location.href='/salarymaster/remuneratedata';</script>";
+            }
+            exit;
+        }
+        
+        $vm->remunerate = $tbl->getremuneratedataInfo($q);
+        $vm->settemplate('master/remuneratedata/edit.phtml');
+        return $vm;
+    }
+
+    public function getRMpkidAction(){
+        // 1. 출력 버퍼 청소
+        ob_clean(); 
+
+        // 2. JSON 응답 헤더 설정
+        header('Content-Type: application/json; charset=utf-8');
+
+        // 3. POST 데이터 가져오기
+        $p = $this->params()->fromPost();
+        
+        // 4. 서비스 호출
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        $vm = new \stdClass(); // 빈 객체 생성하여 Warning 방지
+
+        $vm->getid = $tbl->getRemunerateId();
+        // 5. JSON 출력
+        echo json_encode($vm->getid);
+        exit; // 스크립트 종료
     }
 
 }

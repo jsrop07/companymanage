@@ -1,0 +1,208 @@
+<?php 
+    $routeId = $this->routeId;
+    $isEdit = !empty($routeId); // 값이 있으면 true (修正), 없으면 false (登録)
+?>
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">給与マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/salarymaster/insurancerate'>保険率管理</a></li>
+    <li class="breadcrumb-item active"><?php if($this->insuration[0]['id'] !=''):?>
+        <a href='/salarymaster/insurancemasteredit?id=<?php echo $this->insuration[0]['id']?>'>「<?php echo $this->insuration[0]['insurance_name']?>」修正</a>
+    <?php else:?>
+        <a href='/salarymaster/insurancemasteredit'>登録</a>
+    <?php endif?>
+    </li>
+  </ol>
+</nav>
+<h1><img src="/img/ic_menu09_round_bl.svg">保険料率管理</h1>
+<style type="text/css">
+	dl.emegra {
+		padding: 16px;
+		grid-template-columns: 120px 1fr;
+		line-height: 38px;
+	}
+</style>
+
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="/js/datetimepicker.js"></script>
+
+
+<form method="post" action="" onsubmit="chk_forms(this);return false;">
+
+	<div class="list" style="margin: 40px 0;">
+
+		<dl class="emegra">
+            <dt><span style='font-size:0.9em;' readonly>ID</span></dt>
+            <dd>
+                <input style='width:auto;margin-right:5px;' size='15' type='text' class='form-control' id='id' name='id' value='<?php echo $this->insuration[0]['id']?>' readonly/>
+            </dd>
+            <dt>名称</dt>
+            <dd>
+                <input style='width:auto;margin-right:5px;' size='15' type='text' class='form-control' id='insurance_name' name='insurance_name' value='<?php echo $this->insuration[0]['insurance_name']?>'/>
+            </dd>
+            <dt>開始日</dt>
+            <dd>
+            <input type='text' class='form-control datepicker' size='15' name='insurance_startdate' id='insurance_startdate' style="width:auto;" value='<?php echo !empty($this->insuration[0]['insurance_startdate']) ? date("Y-m-d", strtotime($this->insuration[0]['insurance_startdate'])) : ""; ?>' placeholder='YYYY-MM-DD'/>
+            </dd>
+            <dt>終了日</dt>
+            <dd>
+                <input style='width:auto;margin-right:5px;' size='15' type='text' class='form-control' name='insurance_enddate' value='<?php echo !empty($this->insuration[0]['insurance_enddate']) ? date("Y-m-d", strtotime($this->insuration[0]['insurance_enddate'])) : ""; ?>'/>
+            </dd>
+            <dt>健康保険率</dt>
+            <dd>
+                <div style="display: flex; flex-direction: column;gap: 10px;">
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <label style="text-align:right">介護２号外</label>
+                        <input type='text' class='form-control' name='nursing_two_other' id='nursing_two_other'
+                            style='width:150px;' value='<?php echo $this->insuration[0]['nursing_two_other']?>' />
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <label style="text-align:right">介護２号</label>
+                        <input type='text' class='form-control' name='nursing_two' id='nursing_two'
+                            style='width:150px;' value='<?php echo $this->insuration[0]['nursing_two']?>' />
+                    </div>
+                </div>
+            </dd>
+            <dt>厚生年金率</dt>
+            <dd>
+                <input type='text' class='form-control' id='welfare_pension_rate'  name='welfare_pension_rate' style='width:200px;' value='<?php echo $this->insuration[0]['welfare_pension_rate']?>'/>
+            </dd>
+            <dt>介護率</dt>
+            <dd>
+                <input type='text' class='form-control' id='nursing_care_rate'  name='nursing_care_rate' style='width:200px;' value='<?php echo $this->insuration[0]['nursing_care_rate']?>'/>
+            </dd>
+            <dt>備考</dt>
+            <dd>
+                <input type='text' class='form-control'  name='insurance_memo' style='width:500px;' value='<?php echo $this->insuration[0]['insurance_memo']?>'/>
+            </dd>
+		</dl>
+	</div>
+    <input type='text' class='form-control' name="actions" style='width:500px;' value='edit' hidden <?php echo $isEdit ? "" : "disabled"; ?>/>
+    <input type='text' class='form-control' name="actions" style='width:500px;' value='insert' hidden <?php echo $isEdit ? "disabled" : ""; ?>/>
+	
+    <p class="text-center">
+    <button class="btn btn-warning"><?php echo $isEdit ? "修正" : "登録"; ?></button>
+    <button class="btn btn-secondary" onclick="location.href='/salarymaster/insurancemaster'; return false;">戻る</button>
+    
+    </p>
+
+</form>
+<script type="text/javascript">
+    function validateAmount(amount,alertMessage){
+        if (amount === "") {  // 공백 입력도 체크
+        alert(alertMessage);
+        return false;
+    }
+    return true;
+    }
+
+    function validateInsuranceFields() {
+        if(!validateAmount(
+                document.getElementById('insurance_name').value.trim(),
+                "名称を確認してください。"
+        ))return false;
+        if(!validateAmount(
+                document.getElementById('insurance_startdate').value,
+                "開始日を確認してください。"
+        ))return false;
+        if(!validateAmount(
+                document.getElementById('nursing_two_other').value,
+                "介護２号外を確認してください。"
+        ))return false;
+        if(!validateAmount(
+                document.getElementById('nursing_two').value,
+                "介護２号を確認してください。"
+        ))return false;
+        if(!validateAmount(
+                document.getElementById('welfare_pension_rate').value,
+                "厚生年金率を確認してください。"
+        ))return false;
+        if(!validateAmount(
+                document.getElementById('nursing_care_rate').value,
+                "介護率を確認してください。"
+        ))return false;
+
+        return true;
+
+    }
+
+  function chk_forms(f) {
+    if (!validateInsuranceFields()) {
+            return false;
+        }
+    if(confirm("<?php if($this->insuration[0]['id']!=''){ echo "修正"; }else{ echo "登録"; }?>しますか？")){
+        f.submit();
+    }
+  }
+  
+  $.datepicker.setDefaults({
+    dateFormat: 'yy-mm-dd',
+    prevText: '前月',
+    nextText: '翌月',
+    monthNames: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+    monthNamesShort: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+    dayNames: ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'],
+    dayNamesShort: ['日', '月', '火', '水', '木', '金', '土'],
+    dayNamesMin: ['日', '月', '火', '水', '木', '金', '土'],
+    showMonthAfterYear: true,
+    yearSuffix: '年',
+    changeMonth: true,
+    changeYear: true,
+    });
+
+    $(function () {
+        $('.datepicker').datepicker();
+    });
+
+    document.addEventListener('DOMContentLoaded', getPkId);
+
+    function getPkId(){
+        const postData = new FormData();
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "getpkid", true);   
+        xhr.send(postData);
+
+        xhr.onload = function() {
+        try {
+            if (xhr.status === 200) {
+                let responseData;
+
+                // JSON パースエラー処理
+                try {
+                    responseData = JSON.parse(xhr.responseText);
+                } catch (error) {
+                    console.error("JSON パースエラー:", error);
+                    alert("サーバーから無効な応答を受信しました。");
+                    return;
+                }
+
+                // DOM 要素が存在するか確認
+                let insurance_id = document.getElementById("id");
+                if (!insurance_id) {
+                    alert("入力フィールドが見つかりません。");
+                    return;
+                }
+
+                // 値を設定
+                if(insurance_id.value == ''){
+                insurance_id.value = responseData;
+                }
+            } else {
+                console.error("サーバーリクエスト失敗:", xhr.status, xhr.statusText);
+                alert("サーバーリクエストに失敗しました。もう一度試してください。");
+            }
+        } catch (e) {
+            console.error("予期しないエラーが発生:", e);
+            alert("エラーが発生しました。管理者にお問い合わせください。");
+        }
+    };
+}
+    
+</script>
+<!-- ここまで -->

@@ -1,0 +1,129 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">給与マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/salarymaster/insurancemaster'>保険率管理</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+.card .card-body dt {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+
+.card .card-body dd {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+</style>
+<script type='text/javascript'>
+    function locchange(loc){
+        location.href='?location='+loc;
+    }
+</script>
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);' />
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>' />
+
+<!-- <div>
+    <div style='float:left;'>
+        地域：<select class='form-control' name='locationselect' id='locationselect' style='display:inline-block;width:100px;' onchange='locchange(this.value);'>
+                <option value='01'>東京</option>
+        </select>
+    </div>
+    <p class='clearfix'></p>
+</div> -->
+
+
+
+
+<style type='text/css'>
+    .list{
+        overflow:hidden;
+    }
+    .list .table{
+        position:relative;
+        left:-20px;
+        right:-20px;
+        width:calc(100% + 40px);
+    }
+
+    .list .table tr th{
+        background-color:#efffff;
+    }
+</style>
+<form method='post' id='submitlist' onsubmit='listsubmit(this);return false;'>
+<div class='list' style='margin-top:10px;'>
+    <table class=' table table-bordered' style='margin-bottom:0;'>
+        <tr>
+            <th class='text-center' rowspan='2' style=''>No</th>
+            <th class='text-center' rowspan='2' style=''>ID</th>
+            <th class='text-center' rowspan='2' style=''>名称</th>
+            <th class='text-center' rowspan='2' style=''>開始日</th>
+            <th class='text-center' rowspan='2' style=''>終了日</th>
+            <th class='text-center' colspan='2' style=''>健康保険率</th>
+            <th class='text-center' rowspan='2' style=''>厚生年金率</th>
+            <th class='text-center' rowspan='2' style=''>介護率</th>
+            <th class='text-center' rowspan='2' style=''>備考</th>
+        </tr>
+        <tr>
+            <th class='text-center' style=''>介護２号外</th>
+            <th class='text-center' style=''>介護２号</th>
+        </tr>
+
+
+
+        <?php $aii=1; 
+
+        $level_1_data = array(
+            "01"=>"健康保険",
+            "02"=>"雇用保険料率",
+        );
+        $level_2_data = array(
+            "0101"=>"一般",
+            "0102"=>"介護",
+            "0103"=>"合計",
+            "0104"=>"子ども・子育て拠出金率",
+            "0201"=>"従業員",
+            "0202"=>"事業主",
+        );
+
+        if(sizeof($this->insurance)>0):
+            $abci=0;
+            foreach($this->insurance as $l):
+
+                $abci++;?>
+                <tr <?php
+                ?>>
+                    <td class='text-center' style='width:50px;'><?php echo $abci?></td>
+                    <td class='text-center'><?php echo $l['id']?></a></td>
+                    <td class='text-center'><a href='/salarymaster/insurancemasteredit?id=<?php echo $l['id']?>'><?php echo $l['insurance_name']?></a></td>
+                    <td class='text-center'><?php echo $l['insurance_startdate']?></td>
+                    <td class='text-center'><?php echo $l['insurance_enddate']?></td>
+                    <td class='text-right'><?php echo $l['nursing_two_other']?></td>
+                    <td class='text-right'><?php echo $l['nursing_two']?></td>
+                    <td class='text-right'><?php echo $l['welfare_pension_rate']?></td>
+                    <td class='text-right'><?php echo $l['nursing_care_rate']?></td>
+                    <td class='text-left'><?php echo $l['insurance_memo']?></td>
+
+
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;text-weight:bold;'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+</div>
+<p class='text-right' style='margin-top:15px;'>
+    <a id='newbtn' href='/salarymaster/insurancemasteredit' class='btn btn-warning'>新規登録</a>
+</p> 
+</form>
+<!-- ここまで -->
+
