@@ -88,7 +88,7 @@
             </dd>
             <dt>標準報酬改定給</dt>
             <dd>
-                <input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='revised_salary' value='<?php echo $this->data['revised_salary']?>'/>円　<button class='btn btn-warning' style="width:80px" onclick='return false;'>検索</button><span style='color:gray;'>　※3ヶ月間の支給総額の返金額</span>
+                <input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' id='revised_salary' name='revised_salary' value='<?php echo $this->data['revised_salary']?>'/>円　<button class='btn btn-warning' style="width:80px" onclick='searchRank(); return false;'>検索</button><span style='color:gray;'>　※3ヶ月間の支給総額の返金額</span>
             </dd>
 
             <dt>標準報酬月額</dt>
@@ -96,11 +96,13 @@
                 <div style='width:100%;border-radius:3px;border:1px solid #aaaaaa;'>
                     <dl class="emegra">
                         <dt>等級</dt>
-                        <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='remuneration_rank' value='<?php echo $this->data['remuneration_rank']?>'/><button class="btn btn-warning" onclick="return false;" style="width:80px; margin-left:590px;">適用</button></dd>
+                        <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' id='remuneration_rank' name='remuneration_rank' value='<?php echo $this->data['remuneration_rank']?>'/>
+                        <!-- <button class="btn btn-warning" onclick="return false;" style="width:80px; margin-left:590px;">適用</button> -->
+                    </dd>
                         <dt>健康保険</dt>
-                        <dd>一般<input style='width:auto;margin-right:5px;margin-left:10px;' size='10' maxlength='10' type='text' class='form-control' name='health_amount' value='<?php echo $this->data['health_amount']?>'/>円・介護<input style='width:auto;margin-right:5px;margin-left:10px;' size='10' maxlength='10' type='text' class='form-control' name='health_amount_nursing' value='<?php echo $this->data['health_amount_nursing']?>'/>円</dd>
+                        <dd>一般<input style='width:auto;margin-right:5px;margin-left:10px;' size='10' maxlength='10' type='text' class='form-control' id='health_amount' name='health_amount' value='<?php echo $this->data['health_amount']?>'/>円・介護<input style='width:auto;margin-right:5px;margin-left:10px;' size='10' maxlength='10' type='text' class='form-control' name='health_amount_nursing' value='<?php echo $this->data['health_amount_nursing']?>'/>円</dd>
                         <dt>厚生年金</dt>
-                        <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' name='pension_amount' value='<?php echo $this->data['pension_amount']?>'/>円</dd>
+                        <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' id='pension_amount' name='pension_amount' value='<?php echo $this->data['pension_amount']?>'/>円</dd>
                         <dt>適用期間</dt>
                         <dd>
                             <input type='text' class='form-control'  name='apply_startdate' id='apply_startdate' style='width:150px;' value='<?php echo $this->data['apply_startdate']?>'/>　～　<input type='text' class='form-control'  name='apply_enddate' id='apply_enddate' style='width:150px;' value='<?php echo $this->data['apply_enddate']?>'/>
@@ -183,61 +185,58 @@
 
 
 <script type='text/javascript'>
-    $(function(){
-        $('#apply_startdate').datetimepicker({
-            format:'Y-m-d',
-            step:10,
-
-            onShow:function( ct ){
-                this.setOptions({
-                }),
-                setTimeout(function() {
-                    $('.xdsoft_datetimepicker').css({
-    //                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
-    //                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
-                    });
-    //                $('.xdsoft_calendar').css({'display':'none'});
-                    $('.xdsoft_datetimepicker').css({
-                        'visibility' : 'visible'
-                    });
-                }, 100);
-            },
-            onClose: function () {
+$(function () {
+    $('#apply_startdate').datetimepicker({
+        format: 'Y-m-d',
+        step: 10,
+        timepicker: false,
+        onShow: function (ct) {
+            this.setOptions({});
+            setTimeout(function () {
                 $('.xdsoft_datetimepicker').css({
-                    'visibility' : 'hidden'
+                    'visibility': 'visible'
                 });
-            },
-            timepicker:false
-        });
-        $('#apply_enddate').datetimepicker({
-            format:'Y-m-d',
-            step:10,
-
-            onShow:function( ct ){
-                this.setOptions({
-                }),
-                setTimeout(function() {
-                    $('.xdsoft_datetimepicker').css({
-    //                    'top' : getRealOffsetTop(document.getElementById("datepickerview"))+'px',
-    //                    'left': getRealOffsetLeft(document.getElementById("datepickerview"))+'px'
-                    });
-    //                $('.xdsoft_calendar').css({'display':'none'});
-                    $('.xdsoft_datetimepicker').css({
-                        'visibility' : 'visible'
-                    });
-                }, 100);
-            },
-            onClose: function () {
-                $('.xdsoft_datetimepicker').css({
-                    'visibility' : 'hidden'
-                });
-            },
-            timepicker:false
-        });
-        $.datetimepicker.setLocale('ja');
-
-
+            }, 100);
+        },
+        onClose: function () {
+            $('.xdsoft_datetimepicker').css({
+                'visibility': 'hidden'
+            });
+        },
+        // 날짜가 선택될 때 실행
+        onChangeDateTime: function (dp, $input) {
+            const startDate = $input.val(); // 선택한 시작 날짜
+            if (startDate) {
+                const endDate = calculateEndDate(startDate); // 종료 날짜 계산
+                $('#apply_enddate').val(endDate); // 종료 날짜 설정
+            }
+        }
     });
+});
+$.datetimepicker.setLocale('ja');
+
+/**
+ * 종료 날짜 계산 함수
+ * @param {string} startDate - 'YYYY-MM-DD' 형식의 시작 날짜
+ * @returns {string} - 계산된 종료 날짜 ('YYYY-MM-DD')
+ */
+function calculateEndDate(startDate) {
+    const date = new Date(startDate); // 시작 날짜를 Date 객체로 변환
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+
+    if (month === 1 || (month === 3 && day <= 31)) {
+        // 시작 날짜가 1월 또는 4월 5일 이하인 경우 같은 해 3월 31일
+        return `${year}-03-31`;
+    } else {
+        // 그 외의 경우 다음 해 3월 31일
+        return `${year + 1}-03-31`;
+    }
+}
+
+
+
 </script>
 <script type="text/javascript">
 
@@ -295,8 +294,44 @@ document.addEventListener("DOMContentLoaded", function() {
 })
 
 function disableEvent(event) {
-        event.preventDefault();
-        event.stopPropagation();
+    event.preventDefault();
+    event.stopPropagation();
+}
+
+function searchRank(){
+    const revised_salary = document.getElementById("revised_salary").value;
+    const postData = new FormData();
+    postData.append("revised_salary", revised_salary);
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "searchRank", true);   
+    xhr.send(postData);
+
+    xhr.onload = function() {
+    try {
+        if (xhr.status === 200) {
+            let responseData;
+
+            // JSON パースエラー処理
+            try {
+                responseData = JSON.parse(xhr.responseText);
+                console.log("Input Rank:", responseData.monthly_payment);
+                document.getElementById("remuneration_rank").value = responseData.rank
+                const monthly_payment = responseData.monthly_payment
+                const healthCalc = 0.0998/2
+                const pensionCalc = 0.183/2
+                document.getElementById("health_amount").value = monthly_payment*healthCalc
+                document.getElementById("pension_amount").value = monthly_payment*pensionCalc
+            } catch (error) {
+                console.error("JSON パースエラー:", error);
+                alert("サーバーから無効な応答を受信しました。");
+                return;
+            }
+        }
+    } catch (e) {
+        console.error("エラーが発生しました:", e);
     }
+};
+}
+
 </script>
 <!-- ここまで -->

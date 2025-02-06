@@ -2106,10 +2106,13 @@ class CommonTable {
         $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$ores['consent_id']."'");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
-        if($ores['consent_idx']!='' && $ores['consent_status']=='3'){
+        if($ores['consent_idx']!='' && $ores['consent_status']=='3'){ 
             $qry=$this->sql->update("consent_info")->set(array("consent_status"=>"7","record_update_date"=>date("YmdHis")))->where("consent_idx='".$p['consent_idx']."'");
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             $qry=$this->sql->insert("consent_history")->values(array("consent_idx"=>$p['consent_idx'],"consent_action"=>"7","consent_id"=>$consenter_idx,"consent_comment"=>$p['consent_comment'],"record_status"=>"0","record_update_date"=>date("YmdHis")));
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+            $qry = $this->sql->delete("commute_holiday")->where(["employee_idx" => $ores['consent_id'],"start_date" => $ores['inside_column1'],"end_date" => $ores['inside_column2']]);
             $this->sql->prepareStatementForSqlObject($qry)->execute();
 
             $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$ores['consent_id']."'");
@@ -2152,7 +2155,6 @@ class CommonTable {
 
             $ret['contents']=$ores;
             $ret['company_mail']=$ures['company_mail'];
-
             return $ret;
         }else{
             return false;

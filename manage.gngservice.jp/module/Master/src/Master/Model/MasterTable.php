@@ -189,38 +189,60 @@ class MasterTable {
     
     
 
-    public function setRemunerationInfo($p){
-        $qry=$this->sql->select("master_remuneration_detail")
+    public function setRemunerationInfo($p) {
+        $qry = $this->sql->select("master_remuneration_detail")
             ->where(array(
-                "employee_idx"=>$p['employee_idx'],
-                "year"=>$p['year'],
-                "end_date"=>""
+                "employee_idx" => $p['employee_idx'],
+                "year" => $p['year'],
+                "end_date" => ""
             ));
         $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $data = $p;
+    
         unset($data['actions']);
-
-        if($chk['employee_idx']!=''){
-            $fdata['end_date']=date("Y-m-d H:i:s");
-            $qry = $this->sql->update("master_remuneration_detail")->set($fdata)->where(array("employee_idx"=>$p['employee_idx'],"year"=>$p['year'],"end_date"=>""));
+    
+        if ($chk['employee_idx'] != '') {
+            // end_date를 현재 시각으로 설정
+            $fdata['end_date'] = date("Y-m-d H:i:s");
+    
+            // new의 apply_startdate가 유효한지 확인
+            if (!empty($p['apply_startdate']) && strtotime($p['apply_startdate']) !== false) {
+                // apply_startdate에서 하루를 빼서 apply_enddate 계산
+                $applyEndDate = date('Y-m-d', strtotime($p['apply_startdate'] . ' -1 day'));
+                $fdata['apply_enddate'] = $applyEndDate;
+            }
+    
+            // 기존 데이터 업데이트
+            $qry = $this->sql->update("master_remuneration_detail")
+                ->set($fdata)
+                ->where(array(
+                    "employee_idx" => $p['employee_idx'],
+                    "year" => $p['year'],
+                    "end_date" => ""
+                ));
             $this->sql->prepareStatementForSqlObject($qry)->execute();
         }
-
-        $data['start_date']=date("Y-m-d H:i:s");
-        $data['end_date']="";
-        for($i=1;$i<=12;$i++){
-            if($data['month_'.$i]==''){
-                unset($data['month_'.$i]);
+    
+        // 새로운 데이터 추가
+        $data['start_date'] = date("Y-m-d H:i:s");
+        $data['end_date'] = ""; // 새 데이터의 end_date는 비워둠
+        for ($i = 1; $i <= 12; $i++) {
+            if ($data['month_' . $i] == '') {
+                unset($data['month_' . $i]); // 빈 값 제거
             }
         }
         $qry = $this->sql->insert("master_remuneration_detail")->values($data);
-        if($this->sql->prepareStatementForSqlObject($qry)->execute()){
-            $qry=$this->sql->select("master_remuneration_detail")->where(array("year"=>$p['year'],"end_date"=>""));
+        if ($this->sql->prepareStatementForSqlObject($qry)->execute()) {
+            $qry = $this->sql->select("master_remuneration_detail")->where(array(
+                "year" => $p['year'],
+                "end_date" => ""
+            ));
             return $this->sql->prepareStatementForSqlObject($qry)->execute();
-        }else{
+        } else {
             return false;
         }
     }
+    
 
 
 
@@ -1253,4 +1275,34 @@ class MasterTable {
 
         return str_pad($nextId, 2, '0', STR_PAD_LEFT);
     }
+
+    public function searchrankId($p){
+        // 먼저 id = 50 데이터 가져오기
+        $qry50=$this->sql->select("master_remunerate_data")->where(["id" => 50]);
+
+        $res50 = $this->sql->prepareStatementForSqlObject($qry50)->execute()->current();
+        // id = 50의 데이터가 존재하고, p['revised_salary']가 id = 50의 monthly_min 값보다 크거나 같으면
+        if ($res50 && $p['revised_salary'] >= $res50['monthly_min']) {
+            return $res50; // id = 50의 데이터를 반환
+        }
+    
+        // 일반 조건에 따라 데이터 검색
+        $qry = $this->sql->select("master_remunerate_data", "*", []);
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+    
+        // 일반 조건 반복 확인
+        foreach ($res as $row) {
+            if ($row['monthly_min'] <= $p['revised_salary'] && $row['monthly_max'] >= $p['revised_salary']) {
+                // 조건에 맞는 데이터 반환
+                return $row;
+            }
+        }
+    
+        // 조건에 맞는 데이터가 없을 경우 null 반환
+        return null;
+    }
+    
+    
+    
+    
 }
