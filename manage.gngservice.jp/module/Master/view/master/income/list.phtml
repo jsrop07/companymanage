@@ -1,0 +1,143 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">給与マスタ管理</li>
+    <li class="breadcrumb-item active"><a href='/salarymaster/income'>所得税表管理</a></li>
+  </ol>
+</nav>
+<style type='text/css'>
+.card .card-body dt {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+
+.card .card-body dd {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+</style>
+<script type='text/javascript'>
+    function locchange(loc){
+        location.href='?location='+loc;
+    }
+</script>
+
+<link rel="stylesheet" type="text/css" href="/css/datetimepicker.css" />
+<script src="/js/datetimepicker.js"></script>
+<input type='text' name='viewdate' id='viewdate' style='display:none;' onchange='change_location(this.value);' />
+<input type='text' name='maxdate' style='display:none;' id='maxdate' value='<?php echo date("Y-m-d H:i:s");?>' />
+
+<!-- <div>
+    <div style='float:left;'>
+        地域：<select class='form-control' name='locationselect' id='locationselect' style='display:inline-block;width:100px;' onchange='locchange(this.value);'>
+                <option value='01'>東京</option>
+        </select>
+    </div>
+    <p class='clearfix'></p>
+</div> -->
+
+
+
+
+<style type='text/css'>
+    .list{
+        overflow:hidden;
+    }
+    .list .table{
+        position:relative;
+        left:-20px;
+        right:-20px;
+        width:calc(100% + 40px);
+    }
+
+    .list .table tr th{
+        background-color:#efffff;
+    }
+</style>
+<div style='float:left;'>
+年度：
+<select class='form-control' style='display:inline-block;width:260px;' onchange='yearchange(this.value);'>
+    <?php for($i=-5;$i<=3;$i++): ?>
+        <?php 
+            $year = date("Y") + $i;
+            $start_year = $year;
+            $end_year = $year + 1;
+            $display_text = "{$start_year}年04月~{$end_year}年03月";
+        ?>
+        <option value='<?php echo $year; ?>' 
+            <?php if($this->dates == $year) { echo "selected='selected'"; } ?>>
+            <?php echo $display_text; ?>
+        </option>
+    <?php endfor; ?>
+</select>
+
+</div>
+<form method='post' id='submitlist' onsubmit='listsubmit(this);return false;'>
+<div class='list' style='margin-top:60px;'>
+    <table class=' table table-bordered' style='margin-bottom:0;'>
+        <tr>
+            <th class='text-center' rowspan='2' style=''>No</th>
+            <th class='text-center' rowspan='2' style=''>以  上</th>
+            <th class='text-center' rowspan='2' style=''>未  満</th>
+            <th class='text-center' colspan='2' style=''>適用期限</th>
+            <th class='text-center' colspan='8' style=''>扶養親族等の数</th>
+            <th class='text-center' rowspan='2' style=''>税  額</th>
+        </tr>
+        <tr>
+            <th class='text-center' style='width:120px;'>開始日</th>
+            <th class='text-center' style='width:120px;'>終了日</th>
+            <th class='text-center' style='width:120px;'>0  人</th>
+            <th class='text-center' style='width:120px;'>1  人</th>
+            <th class='text-center' style='width:120px;'>2  人</th>
+            <th class='text-center' style='width:120px;'>3  人</th>
+            <th class='text-center' style='width:120px;'>4  人</th>
+            <th class='text-center' style='width:120px;'>5  人</th>
+            <th class='text-center' style='width:120px;'>6  人</th>
+            <th class='text-center' style='width:120px;'>7  人</th>
+        </tr>
+
+
+
+        <?php $aii=1; 
+        if(sizeof($this->income)>0):
+            $abci=0;
+            foreach($this->income as $l):
+                $abci++;?>
+                <tr>
+                    <td class='text-center' style='width:50px;'><?php echo $abci?></td>
+                    <td class='text-center'><?php echo number_format($l['income_min'])?></a></td>
+                    <td class='text-center'><a href='/salarymaster/incomeedit?id=<?php echo $l['id']?>&date=<?php echo date("Y"); ?>年04月'><?php echo number_format($l['income_max'])?></a></td>
+                    <td class='text-center'><?php echo date("Y-m-d", strtotime($l['income_startdate']))?></td>
+                    <td class='text-center'><?php echo $l['income_enddate']?></td>
+                    <td class='text-right'><?php echo number_format($l['income_zero'])?></td>
+                    <td class='text-right'><?php echo number_format($l['income_first'])?></td>
+                    <td class='text-right'><?php echo number_format($l['income_second'])?></td>
+                    <td class='text-right'><?php echo number_format($l['income_third'])?></td>
+                    <td class='text-right'><?php echo number_format($l['income_fourth'])?></td>
+                    <td class='text-right'><?php echo number_format($l['income_fifth'])?></td>
+                    <td class='text-right'><?php echo number_format($l['income_sixth'])?></td>
+                    <td class='text-right'><?php echo number_format($l['income_seventh'])?></td>
+                    <td class='text-right'><?php echo number_format($l['income_amount_tax'])?></td>
+                </tr>
+        <?php $aii++;
+         endforeach;
+        else:?>
+            <tr>
+                <td colspan='16' class='text-center' style='padding-top:40px;padding-bottom:40px;text-weight:bold;'>データがありません。</td>
+            </tr>
+        <?php endif; ?>
+    </table>
+</div>
+<p class='text-right' style='margin-top:15px;'>
+    <a id='newbtn' href='/salarymaster/incomeedit' class='btn btn-warning'>新規登録</a>
+</p> 
+</form>
+<!-- ここまで -->
+
+<script>
+    function yearchange(year){
+        location.href='?dates='+year;
+    }
+</script> 

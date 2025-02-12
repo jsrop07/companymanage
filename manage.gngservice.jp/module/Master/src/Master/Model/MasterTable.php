@@ -1301,8 +1301,77 @@ class MasterTable {
         // 조건에 맞는 데이터가 없을 경우 null 반환
         return null;
     }
+
+    public function getincomedata($q){
+        $qry = $this->sql->select("master_income_data")
+        ->where(array(
+            "(left(income_startdate,4)='" . $q['dates'] . "')",
+            "income_enddate" => null
+        ));
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rets=[];
+        foreach($res as $r){
+            $rets[]=$r;
+        }
+        return $rets;
+    }
     
+    public function setincomeInfo($p){
+        $p['income_min'] = str_replace(',', '', $p['income_min']);
+        $p['income_max'] = str_replace(',', '', $p['income_max']);
+        $p['income_zero'] = str_replace(',', '', $p['income_zero']);
+        $p['income_first'] = str_replace(',', '', $p['income_first']);
+        $p['income_second'] = str_replace(',', '', $p['income_second']);
+        $p['income_third'] = str_replace(',', '', $p['income_third']);
+        $p['income_fourth'] = str_replace(',', '', $p['income_fourth']);
+        $p['income_fifth'] = str_replace(',', '', $p['income_fifth']);
+        $p['income_sixth'] = str_replace(',', '', $p['income_sixth']);
+        $p['income_seventh'] = str_replace(',', '', $p['income_seventh']);
+        $p['income_amount_tax'] = str_replace(',', '', $p['income_amount_tax']);
+
+        if($p['actions']=='edit'){
+            unset($p['actions']);
+
+            $qry=$this->sql->select("master_income_data")->where(["id" => $p['id']]);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if (!$res) {
+                return 'notfound'; // ID가 존재하지 않으면 오류 반환
+            }
+            
+            if (empty($p['income_enddate'])) {
+                $p['income_enddate'] = null;
+            }
+
+            $qry=$this->sql->update("master_income_data")->set($p)->where(["id" => $p['id']]);
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+            return 'ok';
+        }else{
+            unset($p['actions']);
+            $qry=$this->sql->select("master_income_data")->where(["id" => $p['id']]);
+            $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            if ($res) {
+                return 'existscode'; // 동일한 holiday_date가 있으면 중복 처리
+            }
+
+            if (empty($p['income_enddate'])) {
+                $p['income_enddate'] = null;
+            }
+
+            $qry = $this->sql->insert("master_income_data")->values($p);
+
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+            return 'ok';
+        }
+        return $res;
+    }
     
-    
-    
+    public function getincomedataInfo($q){
+        $qry=$this->sql->select("master_income_data")->where("id='".$q['id']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
+        $rets=[];
+        foreach($res as $r){
+            $rets[]=$r;
+        }
+        return $rets;
+    }
 }

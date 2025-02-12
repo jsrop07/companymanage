@@ -7,11 +7,11 @@
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="/">ホーム</a></li>
     <li class="breadcrumb-item">給与マスタ管理</li>
-    <li class="breadcrumb-item active"><a href='/salarymaster/insurancerate'>標準報酬データ管理</a></li>
-    <li class="breadcrumb-item active"><?php if($this->insuration[0]['id'] !=''):?>
-        <a href='/salarymaster/insurancemasteredit?id=<?php echo $this->insuration[0]['id']?>'>「<?php echo $this->insuration[0]['rank']?>」修正</a>
+    <li class="breadcrumb-item active"><a href='/salarymaster/remuneratedata'>標準報酬データ管理</a></li>
+    <li class="breadcrumb-item active"><?php if($this->remunerate[0]['id'] !=''):?>
+        <a href='/salarymaster/remuneratedataedit?id=<?php echo $this->remunerate[0]['id']?>'>「<?php echo $this->remunerate[0]['rank']?>」修正</a>
     <?php else:?>
-        <a href='/salarymaster/insurancemasteredit'>登録</a>
+        <a href='/salarymaster/remuneratedataedit'>登録</a>
     <?php endif?>
     </li>
   </ol>

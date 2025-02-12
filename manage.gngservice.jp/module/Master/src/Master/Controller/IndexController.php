@@ -1110,4 +1110,52 @@ class IndexController extends AbstractActionController
         exit; // 스크립트 종료
     }
 
+    public function incomeAction(){
+        $vm = new ViewModel();
+        $p = $this->params()->fromPost();
+        $q = $this->params()->fromQuery();
+        $tbl = $this->getServiceLocator()->get('MasterTable');
+    
+        $isFirstLoad = empty($q['dates']) && empty($q['month']);
+    
+        if (empty($q['dates'])) {
+            $q['dates'] = date("Y");
+        }
+        
+        if (empty($q['month'])) {
+            $q['month'] = date("m");
+        }
+    
+        if ($isFirstLoad && $q['month'] < 4) {
+            $q['dates'] = date("Y") - 1;
+        }
+    
+        $vm->dates = $q['dates'];
+        $incomedata = $tbl->getincomedata($q);
+        $vm->income = $incomedata;
+
+        $vm->setTemplate('master/income/list.phtml');
+    
+        return $vm;
+    }
+
+    public function incomeeditAction(){
+        $vm = new ViewModel();
+        $p=$this->params()->fromPost();
+        $q=$this->params()->fromQuery();
+        $vm->routeId = $q['id'];
+        $tbl=$this->getServiceLocator()->get('MasterTable');
+        if($p['id'] != ''){
+            $res=$tbl->setincomeInfo($p);
+            header('Content-Type: text/html; charset=utf-8');
+            if($res=='ok'){
+                echo "<script type='text/javascript'>alert('処理しました。');location.href='/salarymaster/income';</script>";
+            }
+            exit;
+        }
+        
+        $vm->income = $tbl->getincomedataInfo($q);
+        $vm->settemplate('master/income/edit.phtml');
+        return $vm;
+    }
 }

@@ -100,7 +100,7 @@
                         <!-- <button class="btn btn-warning" onclick="return false;" style="width:80px; margin-left:590px;">適用</button> -->
                     </dd>
                         <dt>健康保険</dt>
-                        <dd>一般<input style='width:auto;margin-right:5px;margin-left:10px;' size='10' maxlength='10' type='text' class='form-control' id='health_amount' name='health_amount' value='<?php echo $this->data['health_amount']?>'/>円・介護<input style='width:auto;margin-right:5px;margin-left:10px;' size='10' maxlength='10' type='text' class='form-control' name='health_amount_nursing' value='<?php echo $this->data['health_amount_nursing']?>'/>円</dd>
+                        <dd>一般<input style='width:auto;margin-right:5px;margin-left:10px;' size='10' maxlength='10' type='text' class='form-control' id='health_amount' name='health_amount' value='<?php echo $this->data['health_amount']?>'/>円・介護<input style='width:auto;margin-right:5px;margin-left:10px;' size='10' maxlength='10' type='text' class='form-control' id='health_amount_nursing' name='health_amount_nursing' value='<?php echo $this->data['health_amount_nursing']?>'/>円</dd>
                         <dt>厚生年金</dt>
                         <dd><input style='width:auto;margin-right:5px;' size='10' maxlength='10' type='text' class='form-control' id='pension_amount' name='pension_amount' value='<?php echo $this->data['pension_amount']?>'/>円</dd>
                         <dt>適用期間</dt>
@@ -185,6 +185,70 @@
 
 
 <script type='text/javascript'>
+    const inputFieldIds = [
+            'revised_salary',
+            'health_amount',
+            'health_amount_nursing',
+            'pension_amount'
+        ]
+    function removeCommasOnFocus(idsa) {
+        const numberAns = idsa.value.replace(/[,]/g, ""); // 쉼표 제거
+        idsa.value = numberAns; // 결과를 입력 필드에 반영
+    }
+
+    // 포커스 해제 시 쉼표 추가
+    function formatWithCommasOnBlur(idsb) {
+        const inputAnsValue = idsb.value;
+        const numberAns = inputAnsValue.replace(/[^0-9]/g, ""); // 숫자만 추출
+        const kanmaAns = numberAns.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,'); // 천 단위 콤마 추가
+        idsb.value = kanmaAns; // 결과를 입력 필드에 반영
+
+        // 일본어 숫자 변환 및 숫자 필터링
+        let temp_return_val = ''; // 임시 변수 초기화
+        for (let i = 0; i < inputAnsValue.length; i++) {
+            let test_String = inputAnsValue[i]; // 현재 문자 가져오기
+            if (typeof changeJpnToNum === "function" && changeJpnToNum(test_String)) {
+                test_String = changeJpnToNum(test_String); // 일본어 숫자를 아라비아 숫자로 변환
+            }
+            if (!isNaN(test_String)) {
+                temp_return_val += test_String; // 숫자만 추가
+            }
+        }
+
+        // 숫자로 변환 후 설정
+        const return_int = comma_to_number(temp_return_val, 10) || 0; // 변환이 실패하면 기본값 0
+        idsb.value = return_int.toLocaleString(); // 최종 값에 콤마 추가하여 설정
+
+    }
+// 초기화 및 이벤트 등록
+function setupInputFieldFormatting() {
+        inputFieldIds.forEach(fieldId => {
+            const inputField = document.getElementById(fieldId);
+            if (inputField) {
+                // 페이지 로드 시 초기 포맷팅
+                formatWithCommasOnBlur(inputField);
+
+                // onfocus 이벤트 등록
+                inputField.onfocus = function () {
+                    removeCommasOnFocus(inputField);
+                };
+
+                // onblur 이벤트 등록
+                inputField.onblur = function () {
+                    formatWithCommasOnBlur(inputField);
+                };
+            }
+        });
+    }
+
+    // DOMContentLoaded 이벤트에 초기화 등록
+    document.addEventListener('DOMContentLoaded', setupInputFieldFormatting);
+
+    function comma_to_number(str){
+        return parseInt(str.replace(/,/g, ''), 10)
+    }
+
+
 $(function () {
     $('#apply_startdate').datetimepicker({
         format: 'Y-m-d',
