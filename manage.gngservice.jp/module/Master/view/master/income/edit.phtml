@@ -48,7 +48,7 @@
             </dd>
             <dt>未  満</dt>
             <dd>
-                <input style='width:auto;margin-right:5px;' size='15' type='text' class='form-control' id='income_max' name='income_max' value='<?php echo $this->income[0]['income_max']?>'/>
+                <input style='width:auto;margin-right:5px;' size='15' type='text' class='form-control' id='income_max' name='income_max' value='<?php echo $this->income[0]['income_max'] ?? ""; ?>'/>
             </dd>
             <dt>適用期限</dt>
             <dd>
@@ -165,7 +165,7 @@
         }
 
         // 숫자로 변환 후 설정
-        const return_int = comma_to_number(temp_return_val, 10) || 0; // 변환이 실패하면 기본값 0
+        const return_int = comma_to_number(temp_return_val, 10) || ""; // 변환이 실패하면 기본값 0
         idsb.value = return_int.toLocaleString(); // 최종 값에 콤마 추가하여 설정
 
     }
@@ -214,42 +214,42 @@ function setupInputFieldFormatting() {
                 document.getElementById('income_max').value,
                 "終了日を確認してください。"
         ))return false;
-        if(!validateAmount(
-                document.getElementById('income_zero').value,
-                "0  人を確認してください。"
-        ))return false;
-        if(!validateAmount(
-                document.getElementById('income_first').value,
-                "1  人を確認してください。"
-        ))return false;
-        if(!validateAmount(
-                document.getElementById('income_second').value,
-                "2  人を確認してください。"
-        ))return false;
-        if(!validateAmount(
-                document.getElementById('income_third').value,
-                "3  人を確認してください。"
-        ))return false;
-        if(!validateAmount(
-                document.getElementById('income_fourth').value,
-                "4  人を確認してください。"
-        ))return false;
-        if(!validateAmount(
-                document.getElementById('income_fifth').value,
-                "5  人を確認してください。"
-        ))return false;
-        if(!validateAmount(
-                document.getElementById('income_sixth').value,
-                "6  人を確認してください。"
-        ))return false;
-        if(!validateAmount(
-                document.getElementById('income_seventh').value,
-                "7  人を確認してください。"
-        ))return false;
-        if(!validateAmount(
-                document.getElementById('income_amount_tax').value,
-                "税  額を確認してください。"
-        ))return false;
+        // if(!validateAmount(
+        //         document.getElementById('income_zero').value,
+        //         "0  人を確認してください。"
+        // ))return false;
+        // if(!validateAmount(
+        //         document.getElementById('income_first').value,
+        //         "1  人を確認してください。"
+        // ))return false;
+        // if(!validateAmount(
+        //         document.getElementById('income_second').value,
+        //         "2  人を確認してください。"
+        // ))return false;
+        // if(!validateAmount(
+        //         document.getElementById('income_third').value,
+        //         "3  人を確認してください。"
+        // ))return false;
+        // if(!validateAmount(
+        //         document.getElementById('income_fourth').value,
+        //         "4  人を確認してください。"
+        // ))return false;
+        // if(!validateAmount(
+        //         document.getElementById('income_fifth').value,
+        //         "5  人を確認してください。"
+        // ))return false;
+        // if(!validateAmount(
+        //         document.getElementById('income_sixth').value,
+        //         "6  人を確認してください。"
+        // ))return false;
+        // if(!validateAmount(
+        //         document.getElementById('income_seventh').value,
+        //         "7  人を確認してください。"
+        // ))return false;
+        // if(!validateAmount(
+        //         document.getElementById('income_amount_tax').value,
+        //         "税  額を確認してください。"
+        // ))return false;
         return true;
 
     }

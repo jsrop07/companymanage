@@ -1275,7 +1275,9 @@ function tocalctime($time){
         if (salary_certificate_income_field) {
             salary_certificate_income_field.value = salary_certificate_income; // 값을 먼저 설정
             formatWithCommasOnBlur(salary_certificate_income_field); // 포맷팅 적용
+
         }
+        // getIncomeData(); // 값이 변경될 때마다 데이터 요청 실행
     }
     document.getElementById("salary_certificate_income").addEventListener("input", calc_certificate_income);
 
@@ -1585,8 +1587,96 @@ function tocalctime($time){
             }
         };
         });
+
+        // $(document).ready(function () {
+        // const certificateValue = document.getElementById("salary_certificate_income").value;
+
+        // // FormData 객체 생성
+        // const postForm = new FormData();
+        // postForm.append("certificate", certificateValue);
+        // postForm.append("year", year);
+        // postForm.append("month", month);
+
+        // // 비동기 요청
+        // const xhr = new XMLHttpRequest();
+        // xhr.open("POST", "getIncomeData", true);
+        // xhr.send(postForm);
+
+        // xhr.onload = () => {
+        //     if (xhr.status === 200) {
+        //         try {
+        //             const response = JSON.parse(xhr.responseText);
+        //             const memberInfo = response.memberinfo && response.memberinfo.length > 0 ? response.memberinfo[0] : null;
+
+        //             // const applyStartDate = document.getElementById("apply_startdate");
+        //             // const applyEndDate = document.getElementById("apply_enddate");
+        //             // if (memberInfo) {
+        //             //     populateFields(memberInfo);
+        //             //     disableInputs([applyStartDate, applyEndDate]);
+        //             // } else {
+        //             //     displayError();
+        //             //     disableInputs([applyStartDate, applyEndDate]);
+        //             // }
+        //         } catch (error) {
+        //             console.error("JSON parsing error:", error);
+        //             console.error("Server response:", xhr.responseText);
+        //             displayError();
+        //         }
+        //     }
+        // };
+        // });
         
     })
+    
+    function getIncomeData() {
+        const salary_certificate_income_field = document.getElementById("salary_certificate_income");
+        const familyCount = document.getElementById("salary_family_count").value;
+        const employee_idx = '<?php echo $this->setdata['employee_idx']; ?>';
+        if (!salary_certificate_income_field) {
+            console.error("Element with ID 'salary_certificate_income' not found.");
+            return;
+        }
+
+    const certificateValue = salary_certificate_income_field.value;
+    const salary_tax_income = document.getElementById("salary_tax_income")
+
+    // year와 month 값 설정
+    const year = new Date().getFullYear();
+    const month = new Date().getMonth() + 1;
+
+    // FormData 객체 생성
+    const postForm = new FormData();
+    postForm.append("certificate", certificateValue);
+    postForm.append("employee_idx", employee_idx);
+    postForm.append("familyCount", familyCount);
+
+    // 비동기 요청
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "getIncomeData", true);
+    xhr.send(postForm);
+
+    xhr.onload = () => {
+        if (xhr.status === 200) {
+            try {
+                const response = JSON.parse(xhr.responseText);
+                // const memberInfo = response.memberinfo && response.memberinfo.length > 0 ? response.memberinfo[0] : null;
+
+                if (response) {
+                    salary_tax_income.value = response
+                    formatWithCommasOnBlur(salary_tax_income)
+                    deduction_calc_total()
+                } else {
+                    console.warn("No member information found.");
+                }
+            } catch (error) {
+                console.error("JSON parsing error:", error);
+                console.error("Server response:", xhr.responseText);
+            }
+        } else {
+            console.error("HTTP error:", xhr.status);
+        }
+    };
+}
 
     function populateFields(memberInfo) {
         const healthAmount = memberInfo.health_amount;
@@ -1624,6 +1714,8 @@ function tocalctime($time){
         // 연관된 계산 호출
         calc_social_insurance();
         calc_certificate_income();
+        getIncomeData(); // 값이 변경될 때마다 데이터 요청 실행
+
     }
 
 
@@ -2293,4 +2385,5 @@ function styleInputsAndButtonsAsEnabled() {
     }
     return false;
     }
+
 </script>

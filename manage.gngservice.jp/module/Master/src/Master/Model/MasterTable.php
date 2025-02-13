@@ -196,10 +196,22 @@ class MasterTable {
                 "year" => $p['year'],
                 "end_date" => ""
             ));
+    
         $chk = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $data = $p;
-    
+        
         unset($data['actions']);
+    
+        // 콤마 제거 및 빈 값 0 처리할 필드 목록
+        $numericFields = [
+            'revised_salary', 'health_amount', 'health_amount_nursing', 'pension_amount'
+        ];
+    
+        foreach ($numericFields as $field) {
+            $data[$field] = isset($data[$field]) && $data[$field] !== ''
+                ? (int) str_replace(',', '', $data[$field])
+                : 0;
+        }
     
         if ($chk['employee_idx'] != '') {
             // end_date를 현재 시각으로 설정
@@ -226,11 +238,13 @@ class MasterTable {
         // 새로운 데이터 추가
         $data['start_date'] = date("Y-m-d H:i:s");
         $data['end_date'] = ""; // 새 데이터의 end_date는 비워둠
+    
         for ($i = 1; $i <= 12; $i++) {
             if ($data['month_' . $i] == '') {
                 unset($data['month_' . $i]); // 빈 값 제거
             }
         }
+    
         $qry = $this->sql->insert("master_remuneration_detail")->values($data);
         if ($this->sql->prepareStatementForSqlObject($qry)->execute()) {
             $qry = $this->sql->select("master_remuneration_detail")->where(array(
@@ -242,6 +256,7 @@ class MasterTable {
             return false;
         }
     }
+    
     
 
 
@@ -1317,17 +1332,18 @@ class MasterTable {
     }
     
     public function setincomeInfo($p){
-        $p['income_min'] = str_replace(',', '', $p['income_min']);
-        $p['income_max'] = str_replace(',', '', $p['income_max']);
-        $p['income_zero'] = str_replace(',', '', $p['income_zero']);
-        $p['income_first'] = str_replace(',', '', $p['income_first']);
-        $p['income_second'] = str_replace(',', '', $p['income_second']);
-        $p['income_third'] = str_replace(',', '', $p['income_third']);
-        $p['income_fourth'] = str_replace(',', '', $p['income_fourth']);
-        $p['income_fifth'] = str_replace(',', '', $p['income_fifth']);
-        $p['income_sixth'] = str_replace(',', '', $p['income_sixth']);
-        $p['income_seventh'] = str_replace(',', '', $p['income_seventh']);
-        $p['income_amount_tax'] = str_replace(',', '', $p['income_amount_tax']);
+        $fields = [
+            'income_min', 'income_max', 'income_zero', 'income_first', 'income_second',
+            'income_third', 'income_fourth', 'income_fifth', 'income_sixth',
+            'income_seventh', 'income_amount_tax'
+        ];
+    
+        foreach ($fields as $field) {
+            // 값이 존재하면 콤마 제거 후 숫자로 변환, 없으면 0으로 설정
+            $p[$field] = isset($p[$field]) && $p[$field] !== ''
+                ? (int) str_replace(',', '', $p[$field])
+                : 0;
+        }
 
         if($p['actions']=='edit'){
             unset($p['actions']);

@@ -3089,5 +3089,40 @@ public function getReceiptInfo($q)
         return $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
       }
     
+      public function getIncomeDataWithFamily($p) {
+        $qry = $this->sql->select("master_income_data", "*", []);
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+    
+        // familyCount 값이 있는지 확인하고, 숫자로 변환
+        $familyCount = isset($p['familyCount']) ? (int) $p['familyCount'] : 0;
+    
+        // 필드 이름 매핑
+        $incomeFields = [
+            0 => 'income_zero',
+            1 => 'income_first',
+            2 => 'income_second',
+            3 => 'income_third',
+            4 => 'income_fourth',
+            5 => 'income_fifth',
+            6 => 'income_sixth',
+            7 => 'income_seventh'
+        ];
+    
+        foreach ($res as $row) {
+            // 숫자로 변환하기 전에 콤마 제거
+            $p['certificate'] = str_replace(',', '', $p['certificate']);
+            
+            if ($row['income_min'] <= $p['certificate'] && $row['income_max'] > $p['certificate']) {
+                $incomeField = $incomeFields[$familyCount] ?? 'income_seventh';
+                // print_r($row['income_min']);
+                // print_r($p['certificate']);exit;
+                return $row[$incomeField] ?? null;
+            }
+        }
+    
+        // 조건에 맞는 데이터가 없을 경우 null 반환
+        return null;
+    }
+    
     
 }

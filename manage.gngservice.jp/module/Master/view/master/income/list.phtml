@@ -107,8 +107,8 @@
                 $abci++;?>
                 <tr>
                     <td class='text-center' style='width:50px;'><?php echo $abci?></td>
-                    <td class='text-center'><?php echo number_format($l['income_min'])?></a></td>
-                    <td class='text-center'><a href='/salarymaster/incomeedit?id=<?php echo $l['id']?>&date=<?php echo date("Y"); ?>年04月'><?php echo number_format($l['income_max'])?></a></td>
+                    <td class='text-center'><a href='/salarymaster/incomeedit?id=<?php echo $l['id']?>&date=<?php echo date("Y"); ?>年04月'><?php echo number_format($l['income_min'])?></a></td>
+                    <td class='text-center'><?php echo ($l['income_max'] !== null) ? number_format($l['income_max']) : ""; ?></a></td>
                     <td class='text-center'><?php echo date("Y-m-d", strtotime($l['income_startdate']))?></td>
                     <td class='text-center'><?php echo $l['income_enddate']?></td>
                     <td class='text-right'><?php echo number_format($l['income_zero'])?></td>
