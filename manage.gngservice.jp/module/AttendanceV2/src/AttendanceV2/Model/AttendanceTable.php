@@ -1031,7 +1031,7 @@ class AttendanceTable {
         /* $qry=$this->sql->select("consent_info")->where("consent_id='".$employee_idx."' and consent_type='01' and inside_column1='".$p['year'].substr("0".$p['month'],-2,2)."' and inside_column2='".$p['com_id']."'")->order("consent_idx desc")->limit(1); */
         $chks=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $editable=true;
-        if($chks['consent_status']=='2' || $chks['consent_status']=='3'){
+        if($chks['consent_status']=='1' || $chks['consent_status']=='2' || $chks['consent_status']=='3'){
             $editable=false;
         }
         return $editable;
