@@ -29,7 +29,7 @@
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
 
 
-<form method="post" action="familyinforegister">
+<form method="post" id="form" action="familyinforegister">
 <?php if ($this->employeeid != ""):?>
         <input type="hidden" name="actions" value="edit"/>
     <?php endif; ?>
@@ -71,46 +71,46 @@
 
             <dt>扶養家族1</dt>
             <dd style="gap:10px">
-                <select name="first_relationships" id="" class="form-control" style="width:150px;">
+                <select name="first_relationships" id="first_relationships" class="form-control" style="width:150px;">
                     <option value=""> -- 選択 -- </option>
                     <option value="1" <?php echo $familyInfoData['0']['first_relationships'] === '1' ? 'selected' : ''; ?>>子</option>
                     <option value="2" <?php echo $familyInfoData['0']['first_relationships'] === '2' ? 'selected' : ''; ?>>父</option>
                     <option value="3" <?php echo $familyInfoData['0']['first_relationships'] === '3' ? 'selected' : ''; ?>>母</option>
                     <option value="4" <?php echo $familyInfoData['0']['first_relationships'] === '4' ? 'selected' : ''; ?>>兄弟姉妹</option>
                 </select>
-                <select name="first_gender" id="" class="form-control" style="width:100px;">
+                <select name="first_gender" id="first_gender" class="form-control" style="width:100px;">
                     <option value=""> -- 選択 -- </option>
                     <option value="1" <?php echo $familyInfoData['0']['first_gender'] === '1' ? 'selected' : ''; ?>>男</option>
                     <option value="2" <?php echo $familyInfoData['0']['first_gender'] === '2' ? 'selected' : ''; ?>>女</option>
                 </select>    
-                <input type="text" name="first_name" class="form-control" style="width:210px;" placeholder="名前を入力してください。" value="<?php echo $familyInfoData['0']['first_name']?>">
-                <input type="text" name="first_child" class="form-control datepicker" style="width:210px;" placeholder="生年月日を入力してください。" value="<?php echo !empty($familyInfoData['0']['first_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['first_child'])) : ''; ?>"/>
+                <input type="text" name="first_name" id="first_name" class="form-control" style="width:210px;" placeholder="名前を入力してください。" value="<?php echo $familyInfoData['0']['first_name']?>">
+                <input type="text" name="first_child" id="first_child" class="form-control datepicker" style="width:210px;" placeholder="生年月日を入力してください。" value="<?php echo !empty($familyInfoData['0']['first_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['first_child'])) : ''; ?>"/>
                 <!-- <button class="btn btn-warning" id="deleteFamily">削除</button> -->
             </dd>
 
             <dt>扶養家族2</dt>
             <dd style="gap:10px">
-                <select name="second_relationships" class="form-control" style="width:150px;">
+                <select name="second_relationships" id="second_relationships" class="form-control" style="width:150px;">
                     <option value=""> -- 選択 -- </option>
                     <option value="1" <?php echo $familyInfoData['0']['second_relationships'] === '1' ? 'selected' : ''; ?>>子</option>
                     <option value="2" <?php echo $familyInfoData['0']['second_relationships'] === '2' ? 'selected' : ''; ?>>父</option>
                     <option value="3" <?php echo $familyInfoData['0']['second_relationships'] === '3' ? 'selected' : ''; ?>>母</option>
                     <option value="4" <?php echo $familyInfoData['0']['second_relationships'] === '4' ? 'selected' : ''; ?>>兄弟姉妹</option>
                 </select>
-                <select name="second_gender" class="form-control" style="width:100px;">
+                <select name="second_gender" id="second_gender" class="form-control" style="width:100px;">
                     <option value=""> -- 選択 -- </option>
                     <option value="1" <?php echo $familyInfoData['0']['second_gender'] === '1' ? 'selected' : ''; ?>>男</option>
                     <option value="2" <?php echo $familyInfoData['0']['second_gender'] === '2' ? 'selected' : ''; ?>>女</option>
                 </select>    
-                <input type="text" name="second_name" class="form-control" style="width:210px;" placeholder="名前を入力してください。" value="<?php echo $familyInfoData['0']['second_name']?>">
-                <input type="text" name="second_child" class="form-control datepicker" style="width:210px" placeholder="生年月日を入力してください。"
+                <input type="text" name="second_name" id="second_name" class="form-control" style="width:210px;" placeholder="名前を入力してください。" value="<?php echo $familyInfoData['0']['second_name']?>">
+                <input type="text" name="second_child" id="second_child" class="form-control datepicker" style="width:210px" placeholder="生年月日を入力してください。"
                 value="<?php echo !empty($familyInfoData['0']['second_child']) ? date('Y年m月d日', strtotime($familyInfoData['0']['second_child'])) : ''; ?>"/>
             </dd>
 
             <dt>扶養家族3</dt>
             <dd style="gap:10px">
                 <select name="third_relationships" id="" class="form-control" style="width:150px;">
-                    <option value="" <?php echo $familyInfoData['0']['third_relationships'] === '' ? 'selected' : ''; ?>> -- 選択 -- </option>
+                    <option value=""  <?php echo $familyInfoData['0']['third_relationships'] === '' ? 'selected' : ''; ?>> -- 選択 -- </option>
                     <option value="1" <?php echo $familyInfoData['0']['third_relationships'] === '1' ? 'selected' : ''; ?>>子</option>
                     <option value="2" <?php echo $familyInfoData['0']['third_relationships'] === '2' ? 'selected' : ''; ?>>父</option>
                     <option value="3" <?php echo $familyInfoData['0']['third_relationships'] === '3' ? 'selected' : ''; ?>>母</option>
@@ -321,13 +321,13 @@
         }
     });
     
-    function confirmAction() {
-        if(confirm("登録しますか？")){
-            form.submit()
-        }
-        event.preventDefault();
+    // function confirmAction() {
+    //     if(confirm("登録しますか？")){
+    //         form.submit()
+    //     }
+    //     event.preventDefault();
         
-    }
+    // }
 
     function updateHiddenFields() {
         var selectElement = document.getElementById("employee_idx");
@@ -416,6 +416,93 @@
     //         }
     //     });
     // });
+
+
+    const inputFieldGroups = [
+    ['first_relationships', 'first_gender', 'first_name', 'first_child'],
+    ['second_relationships', 'second_gender', 'second_name', 'second_child'],
+    ['third_relationships', 'third_gender', 'third_name', 'third_child'],
+    ['fourth_relationships', 'fourth_gender', 'fourth_name', 'fourth_child']
+];
+
+const additionalKeys = ['fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth',
+    'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth',
+    'seventeenth', 'eighteenth', 'nineteenth', 'twentieth'];
+
+additionalKeys.forEach(key => {
+    inputFieldGroups.push([
+        `${key}_relationships`,
+        `${key}_gender`,
+        `${key}_name`,
+        `${key}_child`
+    ]);
+});
+
+function validateField(alertMessage) {
+    for (const group of inputFieldGroups) {
+        let isAnyFieldFilled = false;
+        let isAnyFieldEmpty = false;
+
+        group.forEach(fieldName => {
+            const inputField = document.querySelector(`[name="${fieldName}"]`);
+            if (inputField) {
+                let value = inputField.value.trim();
+
+                if (inputField.tagName === "SELECT") {
+                    if (value !== "") {
+                        isAnyFieldFilled = true;
+                    } else {
+                        isAnyFieldEmpty = true;
+                    }
+                } 
+                else if (inputField.tagName === "INPUT" && (inputField.type === "text" || inputField.type === "date")) {
+                    if (value !== "") {
+                        isAnyFieldFilled = true;
+                    } else {
+                        isAnyFieldEmpty = true;
+                    }
+                }
+            }
+        });
+
+        if (isAnyFieldFilled && isAnyFieldEmpty) {
+            alert(`扶養家族を入力してください。`);
+            return false;
+        }
+    }
+    const spouseName = document.querySelector(`[name="spouse_name"]`);
+    const spouseIncome = document.querySelector(`[name="spouse_income"]`);
+
+    if (spouseIncome && spouseName) {
+        let incomeValue = spouseIncome.value.trim();
+        let nameValue = spouseName.value.trim();
+
+        if (incomeValue !== "" && nameValue === "") {
+            alert(`配偶者の名前を入力してください。`);
+            return false;
+        }
+    }
+
+    return true;
+}
+
+
+
+function confirmAction(event) {
+    event.preventDefault(); 
+
+    if (confirm("登録しますか？")) {
+        document.getElementById("form").submit();
+    }
+}
+
+document.getElementById("familyentry").addEventListener("click", function(event) {
+    if (validateField()) {
+        confirmAction(event);
+    }
+    event.preventDefault();
+
+});
 
 </script>
 <!-- ここまで -->

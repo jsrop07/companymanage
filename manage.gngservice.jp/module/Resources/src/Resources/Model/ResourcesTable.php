@@ -217,19 +217,25 @@ class ResourcesTable {
 
 
     public function getTransportInfo($q){
-        $previous = str_pad($q['month'] - 1, 2, "0", STR_PAD_LEFT);
-        
+        if ((int)$q['month'] === 01) {
+            // 만약 1월이면 전년도 12월로 설정
+            $previous = "12";
+            $year = ((int)$q['dates']) - 1;
+        } else {
+            $previous = str_pad((int)$q['month'] - 1, 2, "0", STR_PAD_LEFT);
+            $year = $q['dates'];
+        }        
         $qry=$this->sql->select("commute_expense")->where(array(
             "employee_idx"=>(int)$q['employee_idx'],
-            new Expression("left(use_date,6)='".$q['dates'].$previous."'")
+            new Expression("left(use_date,6)='".$year.$previous."'")
         ));
         $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
-				// print_r($res);exit;
 
         $rr = [];
         foreach($res as $r){
             $rr[] = $r;
         }
+
 
         return $rr;
     }
