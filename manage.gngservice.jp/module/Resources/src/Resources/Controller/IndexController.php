@@ -110,6 +110,26 @@ class IndexController extends AbstractActionController
 
 	}
 
+	public function setPointChangeAction(){
+		// 1. 출력 버퍼 청소
+		ob_clean(); 
+
+		// 2. JSON 응답 헤더 설정
+		header('Content-Type: application/json; charset=utf-8');
+
+		// 3. POST 데이터 가져오기
+		$p = $this->params()->fromPost();
+		
+		// 4. 서비스 호출
+		$restbl=$this->getServiceLocator()->get('ResourcesTable');
+		$vm = new \stdClass(); // 빈 객체 생성하여 Warning 방지
+
+		$vm->getid = $restbl->setPointChange();
+		// 5. JSON 출력
+		echo json_encode($vm->getid);
+		exit; // 스크립트 종료
+	}
+
 	public function salarydataAction(){
 		$vm=new ViewModel();
 		$p=$this->params()->fromPost();
