@@ -136,17 +136,6 @@
                     return;
                 }
 
-                // DOM 要素が存在するか確認
-                let insurance_id = document.getElementById("id");
-                if (!insurance_id) {
-                    alert("入力フィールドが見つかりません。");
-                    return;
-                }
-
-                // 値を設定
-                if(insurance_id.value == ''){
-                insurance_id.value = responseData;
-                }
             } else {
                 console.error("サーバーリクエスト失敗:", xhr.status, xhr.statusText);
                 alert("サーバーリクエストに失敗しました。もう一度試してください。");

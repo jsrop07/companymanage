@@ -84,20 +84,20 @@ class ResourcesTable {
 
         return $val;
     }
-    
+
+
     public function setPointChange(){
         $update = $this->sql->update("employee_point");
     
         $update->set(array(
             "point_previous" => new \Zend\Db\Sql\Literal("point_total"), 
-            "point_total" => 0 
+            "point_total" => 0 ,
+            "updatedate"=>date("Y-m-d H:i:s")
         ));
     
-        // 실행
         $stmt = $this->sql->prepareStatementForSqlObject($update);
-        $stmt->execute();
-    
-        echo "ポイントの更新が完了しました。";
+        $stmt->execute();    
+        // echo "ポイントの更新が完了しました。";
     }
 
 

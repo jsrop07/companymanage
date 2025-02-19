@@ -477,7 +477,7 @@ function validateField(alertMessage) {
         let incomeValue = spouseIncome.value.trim();
         let nameValue = spouseName.value.trim();
 
-        if (incomeValue !== "" && nameValue === "") {
+        if (incomeValue !== "" && incomeValue !== "0"  && nameValue === "") {
             alert(`配偶者の名前を入力してください。`);
             return false;
         }

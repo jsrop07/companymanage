@@ -218,6 +218,7 @@ class IndexController extends AbstractActionController
                 if(date("m-d")=='04-01' && $execute!=0){
                     echo " : EXECUTE 12MONTHS : ";
                     $restbl->settingHolidays($l['employee_idx'],$execute);
+                    // $restbl->setPointChange();
                 /* 신입, 중간입사자들 매월 1회 실행 - 제거(등록시 적용으로 변경 20200508) */
                 }else{
                     echo " : NOTEXECUTE\n";
