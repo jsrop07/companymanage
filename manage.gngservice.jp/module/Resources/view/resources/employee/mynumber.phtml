@@ -1,0 +1,145 @@
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+        <li class="breadcrumb-item">人事・考課管理</li>
+        <li class="breadcrumb-item active"><a href='/resources/employee'>社員一覧</a></li>
+    </ol>
+</nav>
+<!-- 作成日：2024/02/15(layout_sw) -->
+<h1><img src="/img/ic_menu07_round_bl.svg">社員一覧</h1>
+<!-- ここまで -->
+
+<style type='text/css'>
+.card .card-body dt {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+
+.card .card-body dd {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #aaaaaa;
+}
+
+. tr th,
+. tr td {
+    font-size: 11pt;
+    font-family: meiryo;
+}
+</style>
+
+<div class='text-right'>
+    <div class="custom-control custom-switch">
+        <script type='text/javascript'>
+        function reloadMember(ids) {
+            if (ids.checked == true) {
+                location.href = '/resources/employee?work_status=4';
+            } else {
+                location.href = '/resources/employee';
+            }
+        }
+        </script>
+        <!-- <input type="checkbox" class="custom-control-input" id="customSwitch1"
+            <?php if($this->work_status=='4'){ echo " checked='checked'";}?> onchange='reloadMember(this);' />
+        <label class="custom-control-label" for="customSwitch1" >退職者</label> -->
+    </div>
+</div>   
+    <!-- 作成：丁錫圓
+    作成日：2024/02/06-> 02/15 ->02/19
+<div class='list' style="margin-top:24px">
+    <table class='table ' style="max-width:100%">
+        <tr class='thead'>
+            <th class='text-center' style='width:1%' >No</th>
+            <th class='text-center' style='width:100px;'>社員番号</th>
+            <th class='text-center' >氏名</th>
+            <th class='text-center' >性別</th>
+            <th class='text-center' style='max-width:;min-width:80px;'>社員区分</th>
+            <th class='text-center' >所属</th>
+
+            <td>-> text-center->left
+
+</div> -->
+
+<div class='list' style="margin-top:10px">
+    <table class='table ' style="max-width:100%">
+        <tr class='thead'>
+            <th class='text-center' style='width:1%' >No</th>
+            <th class='text-center' style='width:100px;'>社員番号</th>
+            <th class='text-center' >氏名</th>
+            <th class='text-center' >生年月日</th>
+            <th class='text-left' style='min-width:80px;'>マイナンバー</th>
+            <?php if($this->work_status=='4'):?>
+            <th class='text-center'>退社日</th>
+            <?php endif?>
+        </tr>
+        <?php $aii=1; 
+		if(sizeof($this->employeelist)>0):
+			foreach($this->employeelist as $l):
+
+                /*20240820 - 自分の所属ではない場合表示しない*/
+                $perm = json_decode($_SESSION['userInfo']['permission']);
+                if($perm->edit=='n' && $perm->delete=='n' && substr($l['depart_code'],0,6)!=$_SESSION['userInfo']['depart']){
+                    continue;
+                }
+				if($this->work_status=='4'){
+					if($l['work_status']!='4'){
+						continue;
+					}
+				}else{
+					if($l['work_status']=='4'){
+						continue;
+					}
+				}
+				?>
+        <tr <?php
+				
+				?> onclick='location.href="/resources/employeeview?idx=<?php echo $l['employee_idx']?>";'
+            title='<?php echo $l['employee_idx']?>' style='cursor:pointer;'>
+            <td class='text-center'><?php echo $aii?></td>
+            <?php if($l['employee_type']!='4'):?>
+            <td class='text-center'style='min-width:120px;'><?php
+							if(strlen($l['employee_no'])<8){
+								echo "<span style='color:red;'>".$l['employee_no']."</span>";
+								if(strlen($l['employee_no'])==0){
+									echo "<span style='color:red;'>未登録</span>";
+								}
+							}else{
+								echo $l['employee_no'];
+							}?></td>
+            <?php else:?>
+            <td class='text-center'style='min-width:80px;'></td>
+            <?php endif?>
+            <td class='text-center'style='min-width:100px;'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?>
+            </td>
+            <td class='text-center' style='min-width:80px;'><?php echo $l['birthday']?></td>
+            <td class='text-left'style='min-width:100px;'><?php $number = $l['my_number']; $formatted = preg_replace("/(\d{4})(?=\d)/", "$1-", $number); echo $formatted;?></td>
+            <?php if($this->work_status=='4'):?>
+            <td class='text-center' style='max-width:;'>
+                <?php if($l['lastday']!=''){ echo date("Y/m/d",strtotime($l['lastday'])); }else{ echo "<span style='color:#dddddd;'>データなし</a>"; }?>
+                </th>
+                <?php endif?>
+        </tr>
+        <?php $aii++;
+		 endforeach;
+		else:?>
+        <tr>
+            <td colspan='8' class='text-center'>データがありません。</td>
+        </tr>
+        <?php endif; ?>
+    </table>
+</div>
+<!-- <div class='text-center'>
+    <?php 
+        /*20240820 - 自分の所属ではない場合表示しない*/
+        $perm = json_decode($_SESSION['userInfo']['permission']);
+        if($perm->edit!='n' && $perm->delete!='n'){
+            ?><a href='/resources/employeewrite' class='btn btn-danger'>社員登録</a><?php
+        }
+    ?>
+    </div> -->
+
+<div class='text-center'>
+    <?php
+	?>
+</div>
