@@ -54,7 +54,7 @@
             <th class='text-center' style=''>No</th>
             <th class='text-center' style=''>名前</th>
             <th class='text-center' style=''>ポイント残高</th>
-            <!-- <th class='text-center' style=''>前年度ポイント</th> -->
+            <th class='text-center' style=''>前年度ポイント</th>
             <th class='text-center' style=''>更新日</th>
         </tr>
         <?php $aii=1; 
@@ -64,8 +64,7 @@
                 $abci++;?>
                 <?php
                 if($temp_depname!=$l['depart_name']):?>
-                    <tr style='border-left:1px solid #aaaaaa;'><td colspan='4' class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;'><?php echo $l['depart_name']?></td></tr>
-                    <!-- <tr style='border-left:1px solid #aaaaaa;'><td colspan='5' class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;'><?php echo $l['depart_name']?></td></tr> -->
+                    <tr style='border-left:1px solid #aaaaaa;'><td colspan='5' class='text-left' style='font-size:0.8em;background-color:#eeffff;padding-top:3px;padding-bottom:3px;'><?php echo $l['depart_name']?></td></tr>
                     <?php
                     $temp_depname = $l['depart_name'];
                 endif;
@@ -74,8 +73,8 @@
                     <td class='text-center' style='width:50px;'><?php echo $abci?></td>
                     <td class='text-left'><a href='/resources/point/history?employee_idx=<?php echo $l['employee_idx']?>'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?></a></td>
                     <td class='text-right'><?php echo number_format($l['point_remain'])?></td>
-                    <!-- <td class='text-right'><?php echo number_format($l['point_total'])?></td>
-                    <td class='text-right'><?php echo number_format($l['point_previous'])?></td> -->
+                    <!-- <td class='text-right'><?php echo number_format($l['point_total'])?></td>-->
+                    <td class='text-right'><?php echo number_format($l['point_previous'])?></td> 
                     <td class='text-center'><?php if($l['updatedate']!=''){ echo date("Y.m.d",strtotime($l['updatedate'])); }?></td>
                 </tr>
         <?php $aii++;

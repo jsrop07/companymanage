@@ -90,11 +90,13 @@ class ResourcesTable {
         $update = $this->sql->update("employee_point");
     
         $update->set(array(
-            "point_previous" => new \Zend\Db\Sql\Literal("point_total"), 
+            "point_previous" => new \Zend\Db\Sql\Literal("point_remain"), 
             "point_total" => 0 ,
+            "point_remain" => 0 ,
+            "point_use" => 0 ,
             "updatedate"=>date("Y-m-d H:i:s")
         ));
-    
+        $update->where(array("work_status"=>"0","employee_idx" => "1"));
         $stmt = $this->sql->prepareStatementForSqlObject($update);
         $stmt->execute();    
         // echo "ポイントの更新が完了しました。";
