@@ -87,6 +87,28 @@ class ResourcesTable {
 
 
     public function setPointChange(){
+        $qry = $this->sql->select("employee_info_1");
+        $qry->columns(array("employee_name_kanji_1"=>"employee_name_kanji_1","employee_name_kanji_2"=>"employee_name_kanji_2","depart_code"=>"depart_code"));
+        $qry->join("employee_point","employee_info_1.employee_idx=employee_point.employee_idx",array("*"),"LEFT");
+
+
+        $qry->where(array(
+            "employee_info_1.work_status"=>0,
+            "employee_info_1.employee_type"=>1,
+        ));
+        
+        $stmt = $this->sql->prepareStatementForSqlObject($qry);
+        $result = $stmt->execute();
+    
+        $employees = [];
+        foreach ($result as $row) {
+            $employees[] = $row['employee_idx'];
+        }
+    
+        if (empty($employees)) {
+            return; // 업데이트할 대상이 없으면 종료
+        }
+
         $update = $this->sql->update("employee_point");
     
         $update->set(array(
@@ -94,12 +116,11 @@ class ResourcesTable {
             "point_total" => 0 ,
             "point_remain" => 0 ,
             "point_use" => 0 ,
-            "updatedate"=>date("Y-m-d H:i:s")
+            "updatedate"=>date("Y-m-d")        
         ));
-        $update->where(array("work_status"=>"0","employee_idx" => "1"));
+        $update->where->in("employee_idx", $employees);
         $stmt = $this->sql->prepareStatementForSqlObject($update);
         $stmt->execute();    
-        // echo "ポイントの更新が完了しました。";
     }
 
 
