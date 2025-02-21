@@ -249,29 +249,35 @@ class IndexController extends AbstractActionController
 //            print_r($l);
         }
 
-        // if(date("m-d")=='04-01'){
-        //     echo " : EXECUTE POINT MOVE : ";
-        //     $restbl->setPointChange();
-        // }else{
-        //     echo " : NOTEXECUTE\n";
-        // }
+        if(date("m-d")=='04-01'){
+            echo " : EXECUTE POINT MOVE : ";
+            $restbl->setPointChange();
+        }else{
+            echo " : NOTEXECUTE\n";
+        }
 
         echo "OK";
     }
 
-    public function pointmoveAction(){
-        $restbl=$this->getServiceLocator()->get('ResourcesTable');
-        $config=\Custom\Session\UserFunc::getConfig();
+    // public function pointmoveAction(){
+    //     $restbl=$this->getServiceLocator()->get('ResourcesTable');
+    //     $config=\Custom\Session\UserFunc::getConfig();
 
-        set_time_limit(0);
+    //     set_time_limit(0);
 
-        $request = $this->getRequest();
-        if (!$request instanceof ConsoleRequest){
-            throw new \RuntimeException('You can only use this action from a console!');
-        }
+    //     $request = $this->getRequest();
+    //     if (!$request instanceof ConsoleRequest){
+    //         throw new \RuntimeException('You can only use this action from a console!');
+    //     }
 
-        $restbl->setPointChange();
-    }
+
+    //     if(date("m-d")=='02-25'){
+    //         echo " : EXECUTE POINT MOVE : ";
+    //         $restbl->setPointChange();
+    //     }else{
+    //         echo " : NOTEXECUTE\n";
+    //     }
+    // }
 
     public function addholidayhistoryAction(){
         $atttbl=$this->getServiceLocator()->get('AttendanceTable');

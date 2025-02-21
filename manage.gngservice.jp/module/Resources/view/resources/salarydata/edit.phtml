@@ -737,7 +737,7 @@ function tocalctime($time){
                             <!-- 扶養親族等の数 -->
                             <p class="cardbox cardred" style="margin: 0;">
                                 扶養親族等の数<br/>
-                                <input type="text" style="width:100px; text-align: right;" class="form-control" id="salary_family_count" name="salary_family_count" onblur='formatWithCommasOnBlur(this);'
+                                <input type="text" style="width:100px; text-align: right;" class="form-control" id="salary_family_count" name="salary_family_count" onblur='formatWithCommasOnBlur(this);' readonly
                                 value='<?php
                                     if($this->data['salary_family_count']!=''){
                                         echo $this->data['salary_family_count'];
@@ -1079,7 +1079,9 @@ function tocalctime($time){
         let overworkMins = parseFloat(document.getElementById("salary_overworktime_mins").value) || 0;
         const roundedOverworkMins = Math.round(overworkMins);
         const salary_overworktime = roundedOverworkMins * timebase * overworktimeCalc;
-        if (isFirstLoad && roundedOverworkMins <= 20) {
+        const saveOvertimeData = '<?php echo $this->data['salary_overworktime_mins']; ?>';
+
+        if (isFirstLoad && roundedOverworkMins <= 20 && saveOvertimeData == '') {
             document.getElementById("salary_overworktime_mins").value = 0;
             document.getElementById("salary_overworktime_amount").value = 0;
             isFirstLoad = false;
