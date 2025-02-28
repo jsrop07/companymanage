@@ -209,18 +209,18 @@ function salary_sibori() {
 
 function mailConfirm(button) {
     if(confirm("依頼しますか？")){
-        const id = button.getAttribute('data-id');       // data-id 값 가져오기
-        const year = button.getAttribute('data-year');   // data-year 값 가져오기
-        const month = button.getAttribute('data-month'); // data-month 값 가져오기
+        const id = button.getAttribute('data-id');
+        const year = button.getAttribute('data-year');
+        const month = button.getAttribute('data-month');
         $('#submitLoading').modal('show');
         document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与明細書転送中。。。<br>少々お待ちください。</span>";
         const xhr = new XMLHttpRequest();
         xhr.open("POST", "sendMailConfirm", true);
 
         const postData = new FormData();
-        postData.append("id", id); // year 추가
-        postData.append("dates", year); // year 추가
-        postData.append("month", month); // month 추가
+        postData.append("id", id);
+        postData.append("dates", year);
+        postData.append("month", month);
 
         xhr.onload = function () {
                 if (xhr.status === 200) {
@@ -239,7 +239,6 @@ function mailConfirm(button) {
             xhr.send(postData);
     }
 }
-// 이벤트 위임 방식으로 버튼 클릭 이벤트 추가
 document.addEventListener('click', function (event) {
     if (event.target && event.target.id === 'mailConfirm') {
         mailConfirm(event.target);

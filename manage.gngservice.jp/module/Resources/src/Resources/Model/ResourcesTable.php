@@ -106,7 +106,7 @@ class ResourcesTable {
         }
     
         if (empty($employees)) {
-            return; // 업데이트할 대상이 없으면 종료
+            return;
         }
 
         $update = $this->sql->update("employee_point");
@@ -256,7 +256,6 @@ class ResourcesTable {
 
     public function getTransportInfo($q){
         if ((int)$q['month'] === 01) {
-            // 만약 1월이면 전년도 12월로 설정
             $previous = "12";
             $year = ((int)$q['dates']) - 1;
         } else {
@@ -281,7 +280,7 @@ class ResourcesTable {
     public function getBenefitInfo($q) {
         $previous = $q['month']-1;
 
-        // $q['month'] 값이 한 자리수일 경우 앞에 0 추가
+        // $q['month'] 値が一桁の場合、前に0を追加します
         $q['month'] = str_pad($previous, 2, "0", STR_PAD_LEFT);
     
         $qry = $this->sql->select("receipt_data")->where(array(
@@ -317,7 +316,6 @@ class ResourcesTable {
 
     public function getSalaryDataList($q)
     {
-        // SQL 쿼리 작성
         $qry = $this->sql->select("employee_salarydata_detail")
             ->where(array(
                 "year" => $q['dates'],

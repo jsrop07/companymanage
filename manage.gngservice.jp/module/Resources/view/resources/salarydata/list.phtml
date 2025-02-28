@@ -206,8 +206,7 @@ html {
                 opacity: 0.5; 
             }
             .checkbox.disabled {
-            /* pointer-events: none; 클릭 이벤트 비활성화 */
-            opacity: 0.5; /* 투명도 낮추기 (선택적) */
+            opacity: 0.5;
             }
         </style>
         <script type='text/javascript'>
@@ -298,36 +297,34 @@ html {
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // hidden input에서 값 가져오기
+        // hidden inputに値を取得
         var currentManagerIdx = document.getElementById('currentManagerIdx').value;
         var firstManager = document.getElementById('firstManager').value;
         var secondManager = document.getElementById('secondManger').value;
         var firstWriteManager = document.getElementById('firstWriteManager').value;
         var secondWriteManager = document.getElementById('secondWriteManager').value;
 
-        // 버튼 요소
         var salaryOkButton = document.getElementById('salaryOk');
         var salaryIraiButton = document.getElementById('salaryIrai');
         var salaryCancelButton = document.getElementById('salaryCancel');
         var salaryCancelRequestButton = document.getElementById('salaryCancelRequest');
         
-        if (salaryOkButton && salaryIraiButton) { // 버튼이 존재하는지 확인
-            // currentManagerIdx 값에 따라 버튼 표시 변경
+        if (salaryOkButton && salaryIraiButton) { 
             if (currentManagerIdx == firstManager || currentManagerIdx == secondManager) {
-                salaryOkButton.style.display = 'inline-block'; // 보이기
-                salaryCancelButton.style.display = 'inline-block'; // 보이기
-                salaryIraiButton.style.display = 'none'; // 숨기기
-                salaryCancelRequestButton.style.display = 'none'; // 숨기기
+                salaryOkButton.style.display = 'inline-block';
+                salaryCancelButton.style.display = 'inline-block';
+                salaryIraiButton.style.display = 'none';
+                salaryCancelRequestButton.style.display = 'none';
             } else if (currentManagerIdx == firstWriteManager || currentManagerIdx == secondWriteManager) {
-                salaryOkButton.style.display = 'none'; // 숨기기
-                salaryCancelButton.style.display = 'none'; // 숨기기
-                salaryIraiButton.style.display = 'inline-block'; // 보이기
-                salaryCancelRequestButton.style.display = 'inline-block'; // 보이기
+                salaryOkButton.style.display = 'none';
+                salaryCancelButton.style.display = 'none';
+                salaryIraiButton.style.display = 'inline-block';
+                salaryCancelRequestButton.style.display = 'inline-block';
             } else {
-                salaryOkButton.style.display = 'none'; // 숨기기
-                salaryCancelButton.style.display = 'none'; // 숨기기
-                salaryIraiButton.style.display = 'none'; // 보이기
-                salaryCancelRequestButton.style.display = 'none'; // 보이기
+                salaryOkButton.style.display = 'none';
+                salaryCancelButton.style.display = 'none';
+                salaryIraiButton.style.display = 'none';
+                salaryCancelRequestButton.style.display = 'none';
         }
         } else {
             console.error('salaryOk or salaryIrai button not found!');
@@ -376,7 +373,7 @@ function saveSalaryList() {
                     if (result.status === 'success') {
                         location.href = '/resources/salarydatadetail?id=' + result.emymIdx + '&dates=' + year + '&month=' + month;
                     } else if (result.status === 'error') {
-                        alert(result.message);  // 오류 메시지
+                        alert(result.message);
                     }
 
                 } catch (error) {
@@ -394,7 +391,7 @@ function saveSalaryList() {
             alert('A problem occurred while communicating with the server.');
         };
 
-        xhr.send(postData); // 데이터 전송
+        xhr.send(postData);
     }
 }
     function showSalaryDetails() {
@@ -411,8 +408,7 @@ function saveSalaryList() {
         document.getElementById("salaryDetailsDiv").style.display = "block";
 
         const selectedTable = document.getElementById("selectedEmployeesTable");
-        selectedTable.innerHTML = ""; // 기존 내용을 지움
-        // 데이터가 있을 경우 테이블을 채웁니다.
+        selectedTable.innerHTML = "";
         if (Array.isArray(memberInfo) && memberInfo.length > 0) {
             memberInfo.forEach((employee, index) => {
                 let employeeLink = `/resources/salarydataedit?employee_idx=${employee['employee_idx']}&dates=${year}&month=${month}`;
@@ -465,32 +461,19 @@ function saveSalaryList() {
         }
 
         setupPaginations();
-        displayPages(1); // 첫 페이지 표시
+        displayPages(1);
     }
 
-// 원래 테이블로 돌아가는 함수
-// function backToOriginalTable() {
-//     // 급여 상세 테이블을 숨기고 원래 테이블을 보여줍니다.
-//     document.getElementById("originalTableDiv").style.display = "block";
-//         document.getElementById("salaryDetailsDiv").style.display = "none";
-
-//         document.getElementById("showButton").style.pointerEvents = "auto";
-// document.getElementById("showButton").style.opacity = "1";  // 원래 상태로 돌아옴
-//         // "戻る" 버튼을 숨깁니다.
-//         document.getElementById("backButton").style.display = "none";
-// }
 function setupPaginations() {
     const tableRows = Array.from(document.querySelectorAll("#selectedEmployeesTable tr"));
-    const rowsPerPage =10; // 페이지당 표시할 항목 수
+    const rowsPerPage =10;
     const totalRows = tableRows.length;
     const pageCount = Math.ceil(totalRows / rowsPerPage);
     const paginationContainer = document.getElementById("paginationControls");
-    paginationContainer.innerHTML = ""; // 초기화
-    // Bootstrap 페이지네이션 구조 생성
+    paginationContainer.innerHTML = "";
     const ul = document.createElement("ul");
     ul.className = "pagination justify-content-center";
 
-    // 이전 버튼
     const prevItem = document.createElement("li");
     prevItem.className = "page-item";
     const prevLink = document.createElement("a");
@@ -507,7 +490,6 @@ function setupPaginations() {
     prevItem.appendChild(prevLink);
     ul.appendChild(prevItem);
 
-    // 페이지 번호 생성
     for (let i = 1; i <= pageCount; i++) {
         const pageItem = document.createElement("li");
         pageItem.className = "page-item";
@@ -524,7 +506,6 @@ function setupPaginations() {
         ul.appendChild(pageItem);
     }
 
-    // 다음 버튼
     const nextItem = document.createElement("li");
     nextItem.className = "page-item";
     const nextLink = document.createElement("a");
@@ -546,22 +527,19 @@ function setupPaginations() {
 
 function displayPages(page) {
     const tableRows = Array.from(document.querySelectorAll("#selectedEmployeesTable tr"));
-    const rowsPerPage = 10; // 페이지당 표시할 항목 수
+    const rowsPerPage = 10;
     const start = (page - 1) * rowsPerPage;
     const end = start + rowsPerPage;
 
-    // 테이블 행 표시
     tableRows.forEach((row, index) => {
         row.style.display = (index >= start && index < end) ? "table-row" : "none";
     });
 
-    // 현재 페이지 활성화
     const pageItems = document.querySelectorAll(".pagination .page-item");
     pageItems.forEach((item) => item.classList.remove("active"));
     pageItems[page].classList.add("active");
 }
 
-// 페이지네이션 초기 설정
 document.addEventListener("DOMContentLoaded", function () {
     displayPages(1);
     setupPaginations();
@@ -609,27 +587,18 @@ function submitSelected() {
     const checks = document.getElementsByName("salary[]");
     const checkedIdxs = [];
 
-    // 체크된 체크박스의 값을 가져옴
+    //チェックしたチェックボックスの値を取得
     for (var i = 0; i < checks.length; i++) {
         if (checks[i].checked) {
             checkedIdxs.push(checks[i].value);
         }
     }
 
-    // 체크된 값이 없다면 경고 메시지 표시
     if (checkedIdxs.length === 0) {
         alert("少なくとも1つの項目を選択してください。");
         return;
     }
 
-    // 체크된 값들을 숨겨진 input에 저장
-    // document.getElementById("employee_idxs").value = checkedIdxs.join(',');
-
-    // // 폼 제출 (폼 ID에 따라 수정)
-    // // 예: document.forms['yourFormId'].submit();
-    // console.log("선택된 직원 인덱스: " + document.getElementById("employee_idxs").value);
-    
-    // 실제로 폼을 제출하려면 주석 해제
     validationCheck()
 }
 
@@ -641,7 +610,7 @@ function validationCheck(event) {
   const checks = document.getElementsByName("salary[]");
   const checkedIdxs = [];
 
-  // 체크된 체크박스의 값을 가져옴
+ //チェックしたチェックボックスの値を取得
   for (var i = 0; i < checks.length; i++) {
     if (checks[i].checked) {
       checkedIdxs.push(checks[i].value);
@@ -658,7 +627,6 @@ function validationCheck(event) {
     return false;
   }
 
-  // 제목이 비어있는지 확인
   if (form.salary_title.value === "") {
     alert("タイトルを入力してください。");
     setTimeout(function() {
@@ -668,10 +636,6 @@ function validationCheck(event) {
     return false;
   }
 
-  // 체크된 값들을 숨겨진 input에 저장
-//   document.getElementById("employee_idxs").value = checkedIdxs.join(',');
-
-  // 폼 제출을 위해 확인 메시지 표시
   submitForm(event);
 }
 
@@ -719,7 +683,7 @@ function toggleApprovalButton() {
     let hasNoWriterStatus = false;
     let hasNoOkStatus = false;
     let hasStatementApprovedStatus = false;
-    let hasEmptyStatus = false; // 'なし' 상태 여부 체크
+    let hasEmptyStatus = false;
     let hasOnlyIraiStatus = false;
     let hasCancelStatus = false; // salary_status가 3인 데이터가 있는지 확인하기 위한 변수
 
@@ -740,15 +704,15 @@ function toggleApprovalButton() {
                         }
                     }
                 if (salaryStatus == 2 && (currentManagerIdx == firstManager || currentManagerIdx == secondManger)) {
-                    hasStatementApprovedStatus = true; // salaryStatus == 2 체크
+                    hasStatementApprovedStatus = true; // salaryStatus == 2 チェック
 
                 } 
                 if (salaryStatus == 'なし' || salaryStatus === null || salaryStatus === '') {
-                    hasEmptyStatus = true; // 'なし' 상태 체크
+                    hasEmptyStatus = true; // 'なし' 状態チェック
 
                 }
                 if (salaryStatus != 3 && salaryStatus != 2 && salaryStatus != 1 && salaryStatus != 'なし') {
-                    hasDisapprovedStatus = true; // 다른 상태 체크
+                    hasDisapprovedStatus = true; // 他の状態チェック
 
                 }
 
@@ -938,13 +902,13 @@ function toggleApprovalButton() {
             
             for (var i = 0; i < checkboxes.length; i++) {
                 if (checkboxes[i].checked) {
-                    const row = checkboxes[i].closest('tr'); // 체크박스의 부모 행 가져오기
-                    const tdElement = row.querySelector('.text-center.statusClass'); // 상태 클래스 검색
+                    const row = checkboxes[i].closest('tr');//チェックボックスの親行のインポート
+                    const tdElement = row.querySelector('.text-center.statusClass'); // 状態クラス検索
                     
                     if (tdElement) {
                         const salaryStatus = tdElement.getAttribute('data-salary-status');
                         if (salaryStatus == 2) {
-                            // salaryStatus가 2인 경우에만 배열에 추가
+                            // salaryStatusが2だけ配列追加
                             checkedStatementIdx.push(checkboxes[i].value); 
                         }
                     }
@@ -977,22 +941,20 @@ function toggleApprovalButton() {
                     const tdElement = row.querySelector('.text-center.statusClass');
                     if (tdElement) {
                         const salaryStatus = tdElement.getAttribute('data-salary-status');
-                        if (salaryStatus !== '2') { // hasApprovedWriterCancelStatus와 관련 없는 상태들
+                        if (salaryStatus !== '2') { // hasApprovedWriterCancelStatusと関連しない状態たち
                             otherStatuses.push(salaryStatus);
                         }
                     }
                 }
             });
 
-            // 상태를 alert로 출력
             if (otherStatuses.length > 0) {
             }
             approvalSalaryCancelRequestButton.onclick = function() {
                 event.preventDefault();
                 if (otherStatuses.length > 0) {
-                // validation 실패 시 "stop" 메시지 표시
                 alert("承認済みのデータのみ選択してください。");
-                return; // 클릭 이벤트 중단
+                return;
             }
 
             const routeIdv=routeId.value;
@@ -1013,36 +975,6 @@ function toggleApprovalButton() {
         if(isAnyChecked && !hasEmptyStatus){
             pdfAllDownloadButton.classList.remove('disabled');
         }
-
-    // 금액 합산 로직
-    // Array.from(checkboxes).forEach(cb => {
-    //     if (cb.checked) {
-    //         const row = cb.closest('tr');
-    //         const salaryAmount = row.querySelector('.salary-amount');
-    //         if (salaryAmount) {
-    //             const amountValue = parseFloat(salaryAmount.textContent.replace(/,/g, '')) || 0;
-    //             totalAmount += amountValue;
-    //             count++;
-    //         }
-
-    //         const salaryInsurance = row.querySelector('.salary-insurance');
-    //         if (salaryInsurance) {
-    //             const insuranceValue = parseFloat(salaryInsurance.getAttribute('data-insurance')) || 0;
-    //             totalInsurance += insuranceValue;
-    //         }
-
-    //         const salaryTaxIncome = row.querySelector('.salary-taxincome');
-    //         if (salaryTaxIncome) {
-    //             const taxIncomeValue = parseFloat(salaryTaxIncome.getAttribute('data-tax-income')) || 0;
-    //             totalTaxIncome += taxIncomeValue;
-    //         }
-    //     }
-    // });
-
-    // 합계 표시
-    // document.getElementById('totalCountAmount').textContent = totalAmount.toLocaleString() + "円";
-    // document.getElementById('totalCountInsurance').textContent = totalInsurance.toLocaleString() + "円";
-    // document.getElementById('totalCountTaxIncome').textContent = totalTaxIncome.toLocaleString() + "円";
 
     document.getElementById('hiddenCA').value = totalAmount;
     document.getElementById('hiddenCI').value = totalInsurance;
@@ -1128,8 +1060,8 @@ $.datepicker.setDefaults({
   dayNamesMin: ['日', '月', '火', '水', '木', '金', '土'],
   showMonthAfterYear: true,
   yearSuffix: '年',
-  changeMonth: true,  // 월 선택 드롭다운 활성화
-  changeYear: true,   // 년도 선택 드롭다운 활성화
+  changeMonth: true,
+  changeYear: true,
 });
 
 $(function () {
@@ -1138,8 +1070,8 @@ $(function () {
 
 
 $(document).ready(function () {
-    let isUserInput = false; // 사용자 입력 여부 플래그
-    let debounceTimer; // debounce 타이머
+    let isUserInput = false;
+    let debounceTimer;
 
     $(".monthPicker").datepicker({
         dateFormat: 'yy MM',
@@ -1163,7 +1095,6 @@ $(document).ready(function () {
         },
         onClose: function (dateText, inst) {
             if (!isUserInput) {
-                 // 달력에서 선택된 경우 처리
                  var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
                 var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
                 var formattedDate = `${year}年${(parseInt(month) + 1).toString().padStart(2, '0')}月`;
@@ -1183,7 +1114,7 @@ $(document).ready(function () {
                 document.getElementById('month').value = parsedMonth;
 
                 const updatedUrl = `${baseUrl}?${params.toString()}`;
-                window.location.href = updatedUrl; // 리다이렉트
+                window.location.href = updatedUrl;
             }
         }
     });
@@ -1198,18 +1129,14 @@ $(document).ready(function () {
         });
     });
 
-    // 사용자 입력 감지
     $(".monthPicker").on("input", function () {
-        const inputVal = $(this).val().trim(); // 입력 값 확인
-        console.log("현재 입력 값:", inputVal); // 디버깅용 로그
+        const inputVal = $(this).val().trim();
 
-        // 값이 "YYYY-MM" 형식인지 확인
         if (/^\d{4}-\d{2}$/.test(inputVal)) {
             const [year, month] = inputVal.split("-");
             const formattedDate = `${year}年${parseInt(month).toString().padStart(2, '0')}月`;
-            console.log("변환된 값:", formattedDate); // 디버깅용 로그
 
-            $(this).val(formattedDate); // 변환된 값으로 input 업데이트
+            $(this).val(formattedDate);
             const fullDate = formattedDate.replace('年', '-').replace('月', '');
             localStorage.setItem('selectedDate', fullDate);
 
@@ -1224,28 +1151,16 @@ $(document).ready(function () {
             document.getElementById('month').value = parsedMonth;
 
             const updatedUrl = `${baseUrl}?${params.toString()}`;
-            console.log("리다이렉트 URL:", updatedUrl); // 디버깅용 로그
-            window.location.href = updatedUrl; // 리다이렉트
+            window.location.href = updatedUrl; 
         } else if (/^\d{4}-?$/.test(inputVal)) {
-            // "YYYY-" 형식까지는 허용 (입력 중)
-            console.log("입력 진행 중, 값 유지");
+
         } else {
-            console.log("잘못된 형식, 입력값 초기화 예정");
-            // 잘못된 형식인 경우, 값을 초기화하지 않고 메시지만 표시
         }
     });
-    // 달력 아이콘 클릭 이벤트
     $("#calendarButton").click(function () {
         $("#monthPicker").focus();
     });
 });
-
-
-
-
-
-
-
 
 
 function approveFunction(checkedIdx) {
@@ -1298,7 +1213,6 @@ function approveFunction(checkedIdx) {
 
 function approveCancelFunction(year,month,routeIdv,checkedIdx) {
     if (confirm("却下しますか？")) {
-        // OK 버튼을 누르면 submitLoading 모달을 띄운다
         $('#submitLoading').modal('show');
         document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与個別却下中。。。<br>少々お待ちください。</span>";
 
@@ -1308,12 +1222,12 @@ function approveCancelFunction(year,month,routeIdv,checkedIdx) {
         const iraiTitle = document.getElementById('salaryTitle').value
         let sts = "cancel"
         const postData = new FormData();        
-        postData.append("dates", year); // year 추가
-        postData.append("month", month); // month 추가
-        postData.append("id", routeIdv); // month 추가
-        postData.append("title", iraiTitle); // month 추가
-        postData.append("IraiIdxs", checkedIdx); // month 추가
-        postData.append("status", sts); // month 추가
+        postData.append("dates", year); 
+        postData.append("month", month);
+        postData.append("id", routeIdv);
+        postData.append("title", iraiTitle);
+        postData.append("IraiIdxs", checkedIdx);
+        postData.append("status", sts);
 
         xhr.onload = function () {
             if (xhr.status === 200) {
@@ -1339,7 +1253,6 @@ function approveCancelFunction(year,month,routeIdv,checkedIdx) {
 
 function approveCancelRequestFunction(year,month,routeIdv,checkedIdx) {
     if (confirm("取消要請しますか？")) {
-        // OK 버튼을 누르면 submitLoading 모달을 띄운다
         $('#submitLoading').modal('show');
         document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 取消要請中。。。<br>少々お待ちください。</span>";
 
@@ -1348,12 +1261,12 @@ function approveCancelRequestFunction(year,month,routeIdv,checkedIdx) {
         const iraiTitle = document.getElementById('salaryTitle').value
         let sts = "cancelRequest"
         const postData = new FormData();        
-        postData.append("dates", year); // year 추가
-        postData.append("month", month); // month 추가
-        postData.append("id", routeIdv); // month 추가
-        postData.append("title", iraiTitle); // month 추가
-        postData.append("IraiIdxs", checkedIdx); // month 추가
-        postData.append("status", sts); // month 추가
+        postData.append("dates", year);
+        postData.append("month", month);
+        postData.append("id", routeIdv);
+        postData.append("title", iraiTitle);
+        postData.append("IraiIdxs", checkedIdx);
+        postData.append("status", sts);
 
         xhr.onload = function () {
             if (xhr.status === 200) {
@@ -1388,17 +1301,16 @@ document.getElementById("salary_write").addEventListener("click", function (even
 });
 
 document.getElementById("pdfAllDownload").addEventListener("click", function (event) {
-    event.preventDefault(); // 기본 동작 방지
+    event.preventDefault(); 
     if(confirm("PDFをダウンロードしますか？")){
-    // 체크된 항목 가져오기
     const checkedStatementIdx = getCheckedStatementIndices();
 
     if (checkedStatementIdx.length > 0) {
-        // 비동기 통신으로 서버 요청 및 PDF 다운로드 처리
+        // 非同期通信でサーバ要請・pdfダウンロード処理
         fetchPdfDownloadUrls(checkedStatementIdx)
             .then(downloadUrls => {
                 if (downloadUrls.length > 0) {
-                    bulkDownload(downloadUrls); // URL 리스트를 사용해 파일 일괄 다운로드
+                    bulkDownload(downloadUrls); // URLリストを使うしてファイル一括ダウンロード
                 } else {
                     alert("ダウンロード可能なファイルがありません。");
                 }
@@ -1408,7 +1320,6 @@ document.getElementById("pdfAllDownload").addEventListener("click", function (ev
                 alert("サーバーとの通信中にエラーが発生しました。");
             });
     } else {
-        // alert("承認が完了したものだけを選択してください");
     }
 }
 });
@@ -1424,103 +1335,8 @@ function getCheckedStatementIndices() {
         .map(checkbox => checkbox.value);
 }
 
-// function pdfmodalFunction(checkedStatementIdx) {
-//     const modalBody = document.getElementById("modal-body");
-//     modalBody.innerHTML = ""; // 초기화
-
-//     fetch("downloadPdf", {
-//         method: "POST",
-//         body: new URLSearchParams(checkedStatementIdx.map(idx => ["checkedStatementIdx[]", idx]))
-//     })
-//         .then(response => response.json())
-//         .then(responseData => {
-//             if (Array.isArray(responseData)) {
-//                 const downloadUrls = responseData.map(item => {
-//                     if (item.employee_name && item.pdf_url) {
-//                         const container = document.createElement("div");
-//                         container.style.display = "flex";
-//                         container.style.gap = "10px";
-
-//                         const employeeName = document.createElement("span");
-//                         employeeName.textContent = "名前: " + item.employee_name;
-//                         container.appendChild(employeeName);
-
-//                         const downloadLink = document.createElement("a");
-//                         downloadLink.href = item.pdf_url;
-//                         downloadLink.textContent = "PDF ダウンロード";
-//                         downloadLink.target = "_blank";
-//                         container.appendChild(downloadLink);
-
-//                         modalBody.appendChild(container);
-
-//                         return item.pdf_url;
-//                     }
-//                 });
-
-//                 document.getElementById("pdfAllDownload").onclick = function (event) {
-//                     event.preventDefault();
-//                     bulkDownload(downloadUrls);
-//                 };
-//             } else {
-//                 modalBody.textContent = "サーバー応答データが正しくありません。";
-//             }
-//         })
-//         .catch(error => {
-//             console.error("Fetch error:", error);
-//             modalBody.textContent = "サーバーとの接続に失敗しました。";
-//         })
-//         .finally(() => {
-//             $("#salaryModal").modal("show");
-//         });
-// }
-
-// function bulkDownload(downloadUrls) {
-//     downloadUrls.forEach(url => {
-//         const link = document.createElement("a");
-//         link.href = url;
-//         link.download = "";
-//         link.target = "_blank";
-//         link.click();
-//     });
-// }
-
-// $('#salaryModal').on('hidden.bs.modal', function () {
-//     document.getElementById("modal-body").innerHTML = "";
-// });
-
-
-
-// document.getElementById("salary_write").addEventListener("click", function (event) {
-//     event.preventDefault(); 
-
-//     const checkboxes = document.getElementsByName('salary[]');
-//     const checkedStatementIdx = [];
-
-//     checkboxes.forEach(checkbox => {
-//         if (checkbox.checked) {
-//             const row = checkbox.closest('tr');
-//             const tdElement = row.querySelector('.text-center.statusClass');
-//             if (tdElement) {
-//                 const salaryStatus = tdElement.getAttribute('data-salary-status');
-//                 if (salaryStatus == 2) {
-//                     checkedStatementIdx.push(checkbox.value);
-//                 }
-//             }
-//         }
-//     });
-
-//     if (checkedStatementIdx.length > 0) {
-//         // PDF 모달을 열기 전에 필요한 데이터를 준비하고 모달을 표시
-//         pdfmodalFunction(checkedStatementIdx);
-//     } else {
-//         alert("選択された項目のステータスが条件に合いません。");
-//     }
-// });
-
-// 버튼 참조
 const mailsendButton = document.getElementById("mailsend");
 
-// 이벤트 리스너 함수 (참조 고정)
 function sendPdfListener(event) {
     sendPdf(event.target.checkedStatementIdx);
 }
@@ -1536,13 +1352,11 @@ function pdfmodalFunction(checkedStatementIdx) {
     const postData = new FormData();
     const pdfUrls = [];
 
-    // Year 및 Month 추가
     var year = document.getElementById("year")?.value || "";
     var month = document.getElementById("month")?.value || "";
     console.log(year)
-    postData.append("dates", year); // year 추가
-    postData.append("month", month); // month 추가
-    // checkedStatementIdx 추가
+    postData.append("dates", year);
+    postData.append("month", month);
     checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
 
     xhr.onload = function () {
@@ -1570,19 +1384,16 @@ function pdfmodalFunction(checkedStatementIdx) {
 
                             modalBody.appendChild(container);
 
-                            // PDF URL 추가
                             pdfUrls.push(item.pdf_url);
                         }
                     });
-
-                    // 기존 리스너 제거
+    
                     mailsendButton.removeEventListener("click", sendPdfListener);
 
-                    // 버튼에 최신 데이터 전달
+                    // 버튼에 최신 데이터 전달ボタンに最新データを伝達
                     mailsendButton.checkedStatementIdx = checkedStatementIdx;
-                    mailsendButton.pdfUrls = pdfUrls; // PDF URL 추가
+                    mailsendButton.pdfUrls = pdfUrls;
 
-                    // 새로운 리스너 추가
                     mailsendButton.addEventListener("click", sendPdfListener);
                 } else {
                     modalBody.textContent = "サーバー応答データが正しくありません。";
@@ -1595,7 +1406,6 @@ function pdfmodalFunction(checkedStatementIdx) {
             modalBody.textContent = "サーバーとの接続に失敗しました。";
         }
 
-        // 모달 표시
         $("#salaryModal").modal("show");
     };
 
@@ -1612,8 +1422,8 @@ function fetchPdfDownloadUrls(checkedStatementIdx) {
         const postData = new FormData();
         var year = document.getElementById('year').value;
         var month = document.getElementById('month').value;
-        postData.append("dates", year); // year 추가
-        postData.append("month", month); // month 추가
+        postData.append("dates", year);
+        postData.append("month", month);
         checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
 
         xhr.onload = function () {
@@ -1662,7 +1472,6 @@ function sendPdfListener() {
     var month = document.getElementById('month').value;
 
     if (confirm("給与明細書を送信しますか？")) {
-        // OK 버튼을 누르면 submitLoading 모달을 띄운다
         $('#submitLoading').modal('show');
         document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与明細書送信中。。。<br>少々お待ちください。</span>";
 
@@ -1672,8 +1481,8 @@ function sendPdfListener() {
         const postData = new FormData();
         checkedStatementIdx.forEach(idx => postData.append("checkedStatementIdx[]", idx));
         pdfUrls.forEach(url => postData.append("pdfUrls[]", url));
-        postData.append("dates", year); // year 추가
-        postData.append("month", month); // month 추가
+        postData.append("dates", year);
+        postData.append("month", month);
 
         xhr.onload = function () {
             if (xhr.status === 200) {
@@ -1704,21 +1513,21 @@ $(document).ready(function() {
 });
 
 
-// URL에서 쿼리 매개변수 값을 가져오는 함수
+// urlにquery媒介変数値を取得関数
 function getQueryParam(param) {
   const urlParams = new URLSearchParams(window.location.search);
   return urlParams.get(param);
 }
 
-const year = getQueryParam('dates'); // 'dates' 쿼리 매개변수에서 연도 가져오기
-const month = getQueryParam('month'); // 'month' 쿼리 매개변수에서 월 가져오기
+const year = getQueryParam('dates'); 
+const month = getQueryParam('month'); 
 const paydateInfo = document.getElementById('paydate_info');
 const showButton = document.getElementById('showButton');
 
-// 'year'와 'month' 값이 있으면 monthPicker에 값 설정 (YYYY年MM月 형식)
+
 if (year && month) {
   const monthPicker = document.getElementById('monthPicker');
-  monthPicker.value = `${year}年${month.padStart(2, '0')}月`; // 일본어 형식으로 값 설정
+  monthPicker.value = `${year}年${month.padStart(2, '0')}月`;
 }
 
 
@@ -1789,7 +1598,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const jstOffset = 9 * 60 * 60 * 1000;
                 const jstDate = new Date(nextDate.getTime() + jstOffset);
 
-                // 날짜 부분만 포맷팅
                 const formattedNextDate = jstDate.getFullYear() + '-' +
                     String(jstDate.getMonth() + 1).padStart(2, '0') + '-' +
                     String(jstDate.getDate()).padStart(2, '0');
@@ -1804,7 +1612,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 showButton.classList.remove('disabled');
             }
         } else {
-            // monthPicker 값이 없을 경우 paydate_info 표시
             if (paydateInfo) {
                 paydateInfo.style.display = 'none';
             }
@@ -1826,7 +1633,7 @@ function resetTable() {
         const month = getQueryParam('month');
         postData.append('year', year);  
         postData.append('month', month);  
-        xhr.open("POST", "resetSalaryList", true); // true는 비동기 요청임
+        xhr.open("POST", "resetSalaryList", true); 
 
         xhr.onload = () => {
             if (xhr.status === 200) {
@@ -1838,7 +1645,7 @@ function resetTable() {
                         alert("初期化しました");
                         location.reload();
                     } else if (result.status === 'error') {
-                        alert(result.message);  // 오류 메시지
+                        alert(result.message); 
                     }
 
                 } catch (error) {
@@ -1856,7 +1663,7 @@ function resetTable() {
                 alert('A problem occurred while communicating with the server.');
             };
 
-            xhr.send(postData); // 데이터 전송
+            xhr.send(postData);
 
             }
         
@@ -1875,7 +1682,7 @@ function resetTable2() {
         const month = getQueryParam('month');
         postData.append('year', year);  
         postData.append('month', month);  
-        xhr.open("POST", "resetSalaryList", true); // true는 비동기 요청임
+        xhr.open("POST", "resetSalaryList", true);
 
         xhr.onload = () => {
             if (xhr.status === 200) {
@@ -1886,7 +1693,7 @@ function resetTable2() {
                     if (result.status === 'success') {
                         alert("初期化しました");
                     } else if (result.status === 'error') {
-                        alert(result.message);  // 오류 메시지
+                        alert(result.message);
                     }
 
                 } catch (error) {
@@ -1904,7 +1711,7 @@ function resetTable2() {
                 alert('A problem occurred while communicating with the server.');
             };
 
-            xhr.send(postData); // 데이터 전송
+            xhr.send(postData);
 
             }
         }
@@ -1912,7 +1719,6 @@ function resetTable2() {
 
 function sendIraiToManagerFunction(year,month,routeIdv,countCheckedIrai,checkedIraiIdx){
     if (confirm("依頼しますか？")) {
-        // OK 버튼을 누르면 submitLoading 모달을 띄운다
         $('#submitLoading').modal('show');
         document.getElementById('processing').innerHTML = "<div class='spinner-border' role='status'></div> <span style='font-size: 20px;'> 給与個別依頼中。。。<br>少々お待ちください。</span>";
 
@@ -1922,13 +1728,13 @@ function sendIraiToManagerFunction(year,month,routeIdv,countCheckedIrai,checkedI
         const iraiTitle = document.getElementById('salaryTitle').value
         let sts = "ok"
         const postData = new FormData();        
-        postData.append("dates", year); // year 추가
-        postData.append("month", month); // month 추가
-        postData.append("id", routeIdv); // month 추가
-        postData.append("count", countCheckedIrai); // month 추가
-        postData.append("title", iraiTitle); // month 추가
-        postData.append("IraiIdxs", checkedIraiIdx); // month 추가
-        postData.append("status", sts); // month 추가
+        postData.append("dates", year);
+        postData.append("month", month);
+        postData.append("id", routeIdv);
+        postData.append("count", countCheckedIrai);
+        postData.append("title", iraiTitle);
+        postData.append("IraiIdxs", checkedIraiIdx);
+        postData.append("status", sts);
 
         xhr.onload = function () {
             if (xhr.status === 200) {
@@ -1954,10 +1760,10 @@ function sendCancelFunction(year,month,routeIdv,checkedcancelIdx){
         const xhr = new XMLHttpRequest();
         xhr.open("POST", "writercancel", true);
         const postData = new FormData();        
-        postData.append("dates", year); // year 추가
-        postData.append("month", month); // month 추가
-        postData.append("id", routeIdv); // month 추가
-        postData.append("cancelIdxs", checkedcancelIdx); // month 추가
+        postData.append("dates", year);
+        postData.append("month", month);
+        postData.append("id", routeIdv);
+        postData.append("cancelIdxs", checkedcancelIdx);
 
         xhr.onload = function () {
             if (xhr.status === 200) {
