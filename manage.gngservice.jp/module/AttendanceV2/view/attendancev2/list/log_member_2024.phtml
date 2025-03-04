@@ -360,14 +360,14 @@ if($this->monthlyresult['consent_status']!='complete'){
 					<td class='text-center'><?php echo tocalctime($l['holiday_night_overtime_mins'])?></td>
 
 					<td class='text-left'><?php
-						if(!$l['govholiday']){
+						// if(!$l['govholiday']){
 							$printdata = $l['holiday']['reason']." ".$l['reason'];
 							if(mb_strlen(str_replace(" ","",$printdata),"UTF-8")>5){
 								echo "<a href='#none' class='popover-dismiss' role='button' data-toggle='popover' data-trigger='focus' title='備考詳細' data-content='".$printdata."'>".mb_substr($printdata,0,5,"UTF-8")."…</a>";
 							}else{
 								echo $printdata;
 							}
-						}
+						// }
 					?></a></td>
 			<!-- ここまで -->
 		</tr>
