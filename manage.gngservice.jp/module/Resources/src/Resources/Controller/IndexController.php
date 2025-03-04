@@ -110,20 +110,21 @@ class IndexController extends AbstractActionController
 
 	}
 
-	public function setPointChangeAction(){
-		ob_clean(); 
+	// public function setPointHistoryAction(){
+	// 	ob_clean(); 
 
-		header('Content-Type: application/json; charset=utf-8');
+	// 	header('Content-Type: application/json; charset=utf-8');
 
-		$p = $this->params()->fromPost();
+	// 	$p = $this->params()->fromPost();
 		
-		$restbl=$this->getServiceLocator()->get('ResourcesTable');
-		$vm = new \stdClass();
+	// 	$restbl=$this->getServiceLocator()->get('ResourcesTable');
+	// 	$vm = new \stdClass();
 
-		$vm->getid = $restbl->setPointChange();
-		echo json_encode($vm->getid);
-		exit;
-	}
+	// 	$vm->getid = $restbl->setPointHistory();
+	// 	$vm->getid = $restbl->setPointChange();
+	// 	echo json_encode($vm->getid);
+	// 	exit;
+	// }
 
 	public function salarydataAction(){
 		$vm=new ViewModel();

@@ -252,6 +252,7 @@ class IndexController extends AbstractActionController
         if(date("m-d")=='04-01'){
             echo " : EXECUTE POINT MOVE : ";
             $restbl->setPointChange();
+            $restbl->setPointHistory();
         }else{
             echo " : NOTEXECUTE\n";
         }

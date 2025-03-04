@@ -87,7 +87,7 @@
     </table>
 </div>
 </form>
-<!-- <button id="test" onclick="setPointChange()">変更</button> -->
+<!-- <button id="test" onclick="setPointHistory()">変更</button> -->
 <script type='text/javascript'>
     function checkall(ids){
         var checks = document.getElementsByName("salary[]");
@@ -120,7 +120,7 @@
     function setPointChange(){
         const postData = new FormData();
         const xhr = new XMLHttpRequest();
-        xhr.open("POST", "setPointChange", true);   
+        xhr.open("POST", "setcopyTableData", true);   
         xhr.send(postData);
 
         xhr.onload = function() {

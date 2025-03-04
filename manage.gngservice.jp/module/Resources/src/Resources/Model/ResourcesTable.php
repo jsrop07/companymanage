@@ -123,6 +123,38 @@ class ResourcesTable {
         $stmt->execute();    
     }
 
+    public function setPointHistory() {
+        $connection = $this->sql->getAdapter()->getDriver()->getConnection();
+    
+        try {
+            $connection->beginTransaction();
+    
+            $deleteLastHistory = $this->sql->delete("employee_point_last_history");
+            $stmtDeleteLastHistory = $this->sql->prepareStatementForSqlObject($deleteLastHistory);
+            $stmtDeleteLastHistory->execute();
+    
+            $insert = $this->sql->insert("employee_point_last_history");
+            $select = $this->sql->select("employee_point_history");
+    
+            $insert->columns(["idx", "employee_idx", "point_title", "point_type", "point_amount", "wdate"]);
+            $insert->select($select);
+    
+            $stmtInsert = $this->sql->prepareStatementForSqlObject($insert);
+            $stmtInsert->execute();
+    
+            $deleteHistory = $this->sql->delete("employee_point_history");
+            $stmtDeleteHistory = $this->sql->prepareStatementForSqlObject($deleteHistory);
+            $stmtDeleteHistory->execute();
+    
+            $connection->commit();
+        } catch (\Exception $e) {
+            $connection->rollback();
+            throw $e;
+        }
+    }
+    
+    
+
 
     public function getPointRemainList($p){
         $qry = $this->sql->select("employee_info_1");
