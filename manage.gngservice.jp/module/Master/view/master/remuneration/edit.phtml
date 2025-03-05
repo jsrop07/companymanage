@@ -363,13 +363,12 @@ function disableEvent(event) {
 }
 
 function searchRank(){
-    const revised_salary = document.getElementById("revised_salary").value;
+    const revised_salary = document.getElementById("revised_salary").value.replace(/,/g, "");
     const postData = new FormData();
     postData.append("revised_salary", revised_salary);
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "searchRank", true);   
     xhr.send(postData);
-
     xhr.onload = function() {
     try {
         if (xhr.status === 200) {
@@ -381,10 +380,10 @@ function searchRank(){
                 console.log("Input Rank:", responseData.monthly_payment);
                 document.getElementById("remuneration_rank").value = responseData.rank
                 const monthly_payment = responseData.monthly_payment
-                const healthCalc = 0.0998/2
+                const healthCalc = 0.0991/2
                 const pensionCalc = 0.183/2
-                document.getElementById("health_amount").value = monthly_payment*healthCalc
-                document.getElementById("pension_amount").value = monthly_payment*pensionCalc
+                document.getElementById("health_amount").value = Math.round(monthly_payment * healthCalc);
+                document.getElementById("pension_amount").value = Math.round(monthly_payment * pensionCalc);
             } catch (error) {
                 console.error("JSON パースエラー:", error);
                 alert("サーバーから無効な応答を受信しました。");
