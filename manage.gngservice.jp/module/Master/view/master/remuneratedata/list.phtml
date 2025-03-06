@@ -79,7 +79,7 @@
     <table class=' table table-bordered' style='margin-bottom:0;'>
         <tr>
             <th class='text-center' rowspan='2' style=''>No</th>
-            <th class='text-center' rowspan='2' style=''>ID</th>
+            <!-- <th class='text-center' rowspan='2' style=''>ID</th> -->
             <th class='text-center' rowspan='2' style=''>等級</th>
             <th class='text-center' colspan='2' style=''>適用期限</th>
             <th class='text-center' rowspan='2' style=''>月額</th>
@@ -101,7 +101,7 @@
                 $abci++;?>
                 <tr>
                     <td class='text-center' style='width:50px;'><?php echo $abci?></td>
-                    <td class='text-center'><?php echo $l['id']?></a></td>
+                    <!-- <td class='text-center'><?php echo $l['id']?></a></td> -->
                     <td class='text-center'><a href='/salarymaster/remuneratedataedit?id=<?php echo $l['id']?>&date=<?php echo date("Y"); ?>年04月'><?php echo $l['rank']?></a></td>
                     <td class='text-center'><?php echo date("Y-m-d", strtotime($l['remunerate_startdate']))?></td>
                     <td class='text-center'><?php echo $l['remunerate_enddate']?></td>
