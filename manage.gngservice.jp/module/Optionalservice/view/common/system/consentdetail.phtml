@@ -408,14 +408,14 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 								$consenter["userinfo"]["near_station"] . ":A:A:" . 
 								$consenter["userinfo"]["married"] . ":A:A:" . 
 								//2024/07/13 新規追加
-								$consenter["userinfo"]['user1']["nationality"] . ":A:A:" . 
-								$consenter["userinfo"]["visa_code"] . ":A:A:" . 
-								$consenter["userinfo"]["resident_expire"] . ":A:A:" . 
-								$consenter["userinfo"]["resident_apply"] . ":A:A:" . 
+								$consenter["userinfo"]["my_number "] . ":A:A:" . 
+								$consenter["userinfo"]["nationality"] . ":A:A:" . 
 								$consenter["userinfo"]["resident_card"] . ":A:A:" . 
 								$consenter["userinfo"]["resident_card_expire"] . ":A:A:" . 
-								$consenter["userinfo"]["passport"] . ":A:A:" . 
-								$consenter["userinfo"]["passpassport_expireport"] . ":A:A:"
+								$consenter["userinfo"]["resident_card_name_1"] . ":A:A:" . 
+								$consenter["userinfo"]["resident_card_name_2"] . ":A:A:" . 
+								$consenter["userinfo"]["permanent_residency"] . ":A:A:" . 
+								$consenter["userinfo"]["passport"] . ":A:A:"
 								;
 
 
@@ -516,42 +516,62 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 						<tbody>
 
 							<tr>
-								<th>国籍</th>
+								<th>マイナンバー</th>
 								<td><?php echo $of[15]; ?></td>
 								<td><?php if ($of[15] != $af[15]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[15]; ?></span></td>
 							</tr>
 							<tr>
-								<th>在留資格</th>
-								<td><?php echo $of[16]; ?></td>
-								<td><?php if ($of[16] != $af[16]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[16]; ?></span></td>
+								<th>国籍</th>
+								<td><?php switch ($of[16]){
+										case '01' : echo '日本'; break; 
+										case '02' : echo '韓国'; break; 
+										case '03' : echo '中国'; break; 
+										case '04' : echo '大満'; break; 
+										}?></td>
+								<td><?php if ($of[16] != $af[16]) { echo "<span style='color: red;'>"; } ?> 
+									<?php switch ($af[16]){
+										case '01' : echo '日本'; break; 
+										case '02' : echo '韓国'; break; 
+										case '03' : echo '中国'; break; 
+										case '04' : echo '大満'; break; 
+										}?>
+								</td>
 							</tr>
 							<tr>
-								<th>在留期間</th>
+								<th>在留カード番号</th>
 								<td><?php echo $of[17]; ?></td>
 								<td><?php if ($of[17] != $af[17]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[17]; ?></span></td>
 							</tr>
-<!-- 							<tr>
-								<th>適用日</th>
+							<tr>
+								<th>在留期間</th>
 								<td><?php echo $of[18]; ?></td>
 								<td><?php if ($of[18] != $af[18]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[18]; ?></span></td>
 							</tr>
- -->							<tr>
-								<th>在留カード番号</th>
+							<tr>
+								<th style="width:220px;">在留カード名前（姓）</th>
 								<td><?php echo $of[19]; ?></td>
 								<td><?php if ($of[19] != $af[19]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[19]; ?></span></td>
 							</tr>
 							<tr>
-								<th>在留カード満了日</th>
+								<th style="width:220px;">在留カード名前（名）</th>
 								<td><?php echo $of[20]; ?></td>
 								<td><?php if ($of[20] != $af[20]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[20]; ?></span></td>
 							</tr>
 							<tr>
-								<th>パスポート番号</th>
-								<td><?php echo $of[21]; ?></td>
-								<td><?php if ($of[21] != $af[21]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[21]; ?></span></td>
+								<th>永住権</th>
+								<td><?php switch ($of[21]){
+										case '0' : echo 'X';
+										case '1' : echo 'O';
+									}; ?></td>
+								<td><?php if ($of[21] != $af[21]) { echo "<span style='color: red;'>"; } ?> 
+									<?php switch ($af[21]){
+										case '0' : echo 'X';
+										case '1' : echo 'O';
+									}; ?>
+								</td>
 							</tr>
 							<tr>
-								<th>パスポート満了日</th>
+								<th>パスポート番号</th>
 								<td><?php echo $of[22]; ?></td>
 								<td><?php if ($of[22] != $af[22]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[22]; ?></span></td>
 							</tr>

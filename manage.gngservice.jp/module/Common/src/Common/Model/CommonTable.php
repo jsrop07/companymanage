@@ -1970,17 +1970,23 @@ class CommonTable {
 
 
                 /*20240723 在留カード・パスポート追加*/
-                if($af[15]!=''){    $data3['nationality']=$af[15];  }           //国籍（日本01、韓国02、中国03、大満04）
-                if($af[16]!=''){    $data3['visa_code']=$af[16];  }             //在留資格（/system/master [visa]から取得）
-                if($af[17]!=''){    $data3['resident_expire']=$af[17];  }       //在留期間（1~20 数字のみ）
-                if($af[18]!=''){    $data3['resident_apply']=$af[18];  }        //適用日（今日で：20180619）
-                if($af[19]!=''){    $data3['resident_card']=$af[19];  }         //在留カード番号（AA1234567EE）
-                if($af[20]!=''){    $data3['resident_card_expire']=$af[20];  }  //在留カード満了日（20250718）
-                if($af[21]!=''){    $data3['passport']=$af[21];  }              //パスポート番号（AB12345678）
-                if($af[22]!=''){    $data3['passport_expire']=$af[22];  }       //パスポート満了日（20120101）
+                if($af[15]!=''){    $data3['my_number']=$af[15];  }             //在留資格（/system/master [visa]から取得）
                 if($data3!=null){
                     $data3['record_update_date']=date("YmdHis");
-                    $qry=$this->sql->update("employee_info_4")->set($data3)->where("employee_idx='".$ores['consent_id']."'");
+                    $qry=$this->sql->update("employee_info_3")->set($data3)->where("employee_idx='".$ores['consent_id']."'");
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+                
+                if($af[16]!=''){    $data4['nationality']=$af[16];  }           //国籍（日本01、韓国02、中国03、大満04）
+                if($af[17]!=''){    $data4['resident_card']=$af[17];  }       //在留期間（1~20 数字のみ）
+                if($af[18]!=''){    $data4['resident_card_expire']=$af[18];  }        //適用日（今日で：20180619）
+                if($af[19]!=''){    $data4['resident_card_name_1']=$af[19];  }         //在留カード番号（AA1234567EE）
+                if($af[20]!=''){    $data4['resident_card_name_2']=$af[20];  }  //在留カード満了日（20250718）
+                if($af[21]!=''){    $data4['permanent_residency']=$af[21];  }              //パスポート番号（AB12345678）
+                if($af[22]!=''){    $data4['passport']=$af[22];  }       //パスポート満了日（20120101）
+                if($data4!=null){
+                    $data4['record_update_date']=date("YmdHis");
+                    $qry=$this->sql->update("employee_info_4")->set($data4)->where("employee_idx='".$ores['consent_id']."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }
 
@@ -2784,6 +2790,16 @@ class CommonTable {
                 $qry->where("employee_idx='".$ures['employee_idx']."'");
                 $ures2=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
+
+                $qry3=$this->sql->select("employee_info_3");
+                $qry3->where("employee_idx='".$ures['employee_idx']."'");
+                $ures3=$this->sql->prepareStatementForSqlObject($qry3)->execute()->current();
+
+
+                $qry4=$this->sql->select("employee_info_4");
+                $qry4->where("employee_idx='".$ures['employee_idx']."'");
+                $ures4=$this->sql->prepareStatementForSqlObject($qry4)->execute()->current();
+
                 $data['inside_column4']=
                     $ures['employee_name_kanji_1'].":A:A:".
                     $ures['employee_name_kanji_2'].":A:A:".
@@ -2795,8 +2811,13 @@ class CommonTable {
                     $ures2['tel_1']."-".$ures2['tel_2']."-".$ures2['tel_3'].":A:A:".
                     $ures2['postal_code'].":A:A:".
                     $ures2['address_1'].":A:A:".$ures2['address_2'].":A:A:".
-                    $ures2['near_station'].":A:A:".$ures2['married'].":A:A:";
-
+                    $ures2['near_station'].":A:A:".$ures2['married'].":A:A:".
+                    $p['inside_column4'].":A:A:".
+                    $ures3['my_number'].":A:A:".
+                    $ures4['nationality'].":A:A:".$ures4['resident_card'].":A:A:".
+                    $ures4['resident_card_expire'].":A:A:".
+                    $ures4['resident_card_name_1'].":A:A:".$ures4['resident_card_name_2'].":A:A:".
+                    $ures4['permanent_residency'].":A:A:".$ures4['passport'].":A:A:";
                 if(@is_file($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ures['employee_idx'])){
                     @copy($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ures['employee_idx'],$_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ures['employee_idx']."_old");
                 }
@@ -2807,7 +2828,6 @@ class CommonTable {
             if($p['mid_consent_id']==''){
                 unset($data['mid_consent_id']);
             }
-            
             $qry=$this->sql->insert("consent_info")->values($data);
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             $consent_idx=$this->adapter->getDriver()->getLastGeneratedValue();
@@ -2841,7 +2861,7 @@ class CommonTable {
                     "inside_column3"=>$p['inside_column3'],
                     "inside_column4"=>$p['inside_column4'],
                 );
-                $qry=$this->sql->update("consent_info")->set($data)->where("consent_idx='".$p['consent_idx']."'");
+        $qry=$this->sql->update("consent_info")->set($data)->where("consent_idx='".$p['consent_idx']."'");
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
                 $consent_idx=$p['consent_idx'];
 
@@ -2855,7 +2875,6 @@ class CommonTable {
                 }
 
             }else{
-
                 $mid_consenter_exists=false;
                 for($i=1;$i<=5;$i++){
                     if($ures['mid_consent_id_'.$i]!=''){

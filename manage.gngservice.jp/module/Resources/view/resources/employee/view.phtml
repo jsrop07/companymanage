@@ -530,21 +530,6 @@
 							<?php endif?>
 						</div>
 					</div>
-	<!-- 				<div class='form-group row'>
-						<label class='col-sm-3'>在留許可年月日</label>
-						<div class='col-sm-9'>
-							<?php if($this->data['data4']['resident_apply']!=''):?>
-								<?php
-									$sp1=substr($this->data['data4']['resident_apply'],0,4);
-									$sp2=substr($this->data['data4']['resident_apply'],4,2);
-									$sp3=substr($this->data['data4']['resident_apply'],-2,2);
-									echo $sp1."年 ".$sp2."月 ".$sp3."日";
-								?>
-							<?php else:?>
-								<span style='color:#aaaaaa;'>未登録</span>
-							<?php endif?>
-						</div>
-					</div> -->
 					<div class='form-group row'>
 						<label class='col-sm-3'>在留カード</label>
 						<div class='col-sm-9'>
@@ -563,6 +548,30 @@
 							<?php else:?>
 								<span style='color:#aaaaaa;'>未登録</span>
 							<?php endif?>
+						</div>
+					</div>
+					<div class='form-group row'>
+						<label class='col-sm-3'>在留期間</label>
+						<div class='col-sm-9'>
+							<?php if($this->data['data4']['resident_card_expire']!=''):?>
+								<?php echo $this->data['data4']['resident_card_expire']?>
+							<?php else:?>
+								<span style='color:#aaaaaa;'>未登録</span>
+							<?php endif?>
+						</div>
+					</div>
+					<div class='form-group row'>
+						<label class='col-sm-3'>在留カード名前（ALPHABET）</label>
+						<div class='col-sm-9'>
+							<?php echo $this->data['data4']['resident_card_name_1']?> <?php echo $this->data['data4']['resident_card_name_2']?>
+						</div>
+					</div>
+					<div class='form-group row'>
+						<label class='col-sm-3'>永住権</label>
+						<div class='col-sm-9'>
+						<?php switch($this->data['data4']['permanent_residency']){
+							case "0": echo "X";break;
+							case "1": echo "O";break;}?>
 						</div>
 					</div>
 					<div class='form-group row' style='border:0;'>
