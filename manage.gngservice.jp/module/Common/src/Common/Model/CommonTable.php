@@ -372,7 +372,7 @@ class CommonTable {
 
     /* 2022-04-05 */
     public function getMemberInfo($p){
-
+        
         $pwd=hash('sha256',$p['password'].'%gNgS!!%');
         $p['user_id']=str_replace("%40","@",$p['user_id']);
 
@@ -435,7 +435,9 @@ class CommonTable {
         $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("holidays"=>"holidays","holidays_prevyear"=>"holidays_prevyear"),"INNER");
 
         $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("*"),"INNER");
+        $qry->join("employee_info_3","employee_info_1.employee_idx=employee_info_3.employee_idx",array("*"),"INNER");
         $qry->join("employee_info_5","employee_info_1.employee_idx=employee_info_5.employee_idx",array("*"),"INNER");
+        $qry->join("employee_info_4","employee_info_1.employee_idx=employee_info_4.employee_idx",array("*"),"INNER");
 
         $qry->where("(employee_info_app.password='".$pwd."'or employee_info_app.password='".$p['password']."')");
 
@@ -450,6 +452,7 @@ class CommonTable {
 
 
         if($res){
+
             $ret['employee_no']=$res['employee_no'];
             $ret['employee_name_kanji_1']=$res['employee_name_kanji_1'];
             $ret['employee_name_kanji_2']=$res['employee_name_kanji_2'];
@@ -489,6 +492,13 @@ class CommonTable {
             $ret['sns_open_3']=$res['sns_open_3'];
             $ret['comment']=$res['comment'];
             $ret['comment_open']=$res['comment_open'];
+
+            $ret['my_number']=$res['my_number'];
+            $ret['resident_card']=$res['resident_card'];
+            $ret['resident_card_expire']=$res['resident_card_expire'];
+            $ret['resident_card_name']=$res['resident_card_name'];
+            $ret['permanent_residency']=$res['permanent_residency'];
+            $ret['passport']=$res['passport'];
 
             $qry=$this->sql->select("master_depart")->where(array("depart_first_code"=>substr($res['depart_code'],0,3)));
             $cret = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();

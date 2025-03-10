@@ -1645,7 +1645,9 @@ class ResourcesTable {
             "resident_apply"=>$s['resident_apply'],
             "resident_card"=>$s['resident_card'],
             "resident_card_expire"=>$s['resident_card_expire'],
+            "resident_card_name"=>$s['resident_card_name'],
             "visa_status"=>$s['visa_status'],
+            "permanent_residency"=>$s['permanent_residency'],
             "record_status"=>"0",
             "record_update_date"=>date("YmdHis"),
         );
