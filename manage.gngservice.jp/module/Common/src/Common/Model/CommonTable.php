@@ -497,7 +497,8 @@ class CommonTable {
             $ret['nationality']=$res['nationality'];
             $ret['resident_card']=$res['resident_card'];
             $ret['resident_card_expire']=$res['resident_card_expire'];
-            $ret['resident_card_name']=$res['resident_card_name'];
+            $ret['resident_card_name_1']=$res['resident_card_name_1'];
+            $ret['resident_card_name_2']=$res['resident_card_name_2'];
             $ret['permanent_residency']=$res['permanent_residency'];
             $ret['passport']=$res['passport'];
 
