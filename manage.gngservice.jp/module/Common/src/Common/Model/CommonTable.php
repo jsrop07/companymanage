@@ -494,6 +494,7 @@ class CommonTable {
             $ret['comment_open']=$res['comment_open'];
 
             $ret['my_number']=$res['my_number'];
+            $ret['nationality']=$res['nationality'];
             $ret['resident_card']=$res['resident_card'];
             $ret['resident_card_expire']=$res['resident_card_expire'];
             $ret['resident_card_name']=$res['resident_card_name'];
