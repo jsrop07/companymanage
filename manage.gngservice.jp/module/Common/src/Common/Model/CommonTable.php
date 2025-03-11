@@ -1408,7 +1408,7 @@ class CommonTable {
                 $temp['idx']=$ures['employee_idx'];
                 $ret['last_consenter_'.$i]=$temp;
             }
-        }
+}
 
         $res['consent_info']=$ores;
         $ret['userinfo']=$res;
@@ -2785,7 +2785,15 @@ class CommonTable {
                 "inside_column5"=>$p['inside_column5'],
             );
 
+            // 20250311 社員情報修正の場合承認者設定
             if($p['consent_type']=='05'){
+                $qry1=$this->sql->select("master_paymentmanager");
+                $qry1->where(['idx' => 4]);
+                $ures1=$this->sql->prepareStatementForSqlObject($qry1)->execute()->current();
+                if($p['last_consent_id']==''){
+                    $data['last_consent_id'] = $ures1['first_manager_employee_idx'];
+                }
+
                 $qry=$this->sql->select("employee_info_2");
                 $qry->where("employee_idx='".$ures['employee_idx']."'");
                 $ures2=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
@@ -2861,7 +2869,7 @@ class CommonTable {
                     "inside_column3"=>$p['inside_column3'],
                     "inside_column4"=>$p['inside_column4'],
                 );
-        $qry=$this->sql->update("consent_info")->set($data)->where("consent_idx='".$p['consent_idx']."'");
+            $qry=$this->sql->update("consent_info")->set($data)->where("consent_idx='".$p['consent_idx']."'");
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
                 $consent_idx=$p['consent_idx'];
 
