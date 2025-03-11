@@ -560,13 +560,13 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 							<tr>
 								<th>永住権</th>
 								<td><?php switch ($of[21]){
-										case '0' : echo 'X';
-										case '1' : echo 'O';
+										case '0' : echo 'X'; break;
+										case '1' : echo 'O'; break;
 									}; ?></td>
 								<td><?php if ($of[21] != $af[21]) { echo "<span style='color: red;'>"; } ?> 
 									<?php switch ($af[21]){
-										case '0' : echo 'X';
-										case '1' : echo 'O';
+										case '0' : echo 'X'; break;
+										case '1' : echo 'O'; break;
 									}; ?>
 								</td>
 							</tr>

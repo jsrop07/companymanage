@@ -1648,7 +1648,7 @@ class ResourcesTable {
             "resident_card_name_1"=>$s['resident_card_name_1'],
             "resident_card_name_2"=>$s['resident_card_name_2'],
             "visa_status"=>$s['visa_status'],
-            "permanent_residency"=>$s['permanent_residency'],
+            "permanent_residency" => (!empty($s['permanent_residency']) && is_numeric($s['permanent_residency'])) ? $s['permanent_residency'] : null,
             "record_status"=>"0",
             "record_update_date"=>date("YmdHis"),
         );

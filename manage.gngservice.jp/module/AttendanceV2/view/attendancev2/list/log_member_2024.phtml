@@ -292,6 +292,7 @@ if($this->monthlyresult['consent_status']!='complete'){
 			<th class='text-center' style='max-width:;'>法定外休日<br/>労働時間</th>
 			<th class='text-center' style='max-width:;'>法定休日<br/>労働時間</th>
 			<th class='text-center' style='max-width:;'>休日深夜<br/>残業時間</th>
+			<th class='text-center' style='max-width:;'>在宅</th>
 			<th class='text-left' style='max-width:;'>備考</th>
 		</tr>
 		<?php if(sizeof($this->attendancelist)>0):
@@ -358,6 +359,7 @@ if($this->monthlyresult['consent_status']!='complete'){
 					<td class='text-center'><?php echo tocalctime($l['holiday_overtime_mins'])?></td>
 					<td class='text-center'><?php echo tocalctime($l['legal_holiday_overtime_mins'])?></td>
 					<td class='text-center'><?php echo tocalctime($l['holiday_night_overtime_mins'])?></td>
+					<td class='text-center'><?php echo $l['is_telework']?></td>
 
 					<td class='text-left'><?php
 						// if(!$l['govholiday']){
