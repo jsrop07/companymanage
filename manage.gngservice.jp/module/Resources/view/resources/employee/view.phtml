@@ -244,10 +244,10 @@
 			<div class='form-group row'>
 				<label class='col-sm-3'>マイナンバー</label>
 				<div class='col-sm-9'>
-					<?php if($this->data['data3']['my_number']!=''){
-						echo substr($this->data['data3']['my_number'],0,4)."-";
-						echo substr($this->data['data3']['my_number'],4,4)."-";
-						echo substr($this->data['data3']['my_number'],-4,4);
+					<?php if($decrypted_my_number!=''){
+						echo substr($decrypted_my_number,0,4)."-";
+						echo substr($decrypted_my_number,4,4)."-";
+						echo substr($decrypted_my_number,-4,4);
 					}else{
 						echo "<span style='color:#aaaaaa;'>未登録</span>";
 					}
@@ -533,8 +533,8 @@
 					<div class='form-group row'>
 						<label class='col-sm-3'>在留カード</label>
 						<div class='col-sm-9'>
-							<?php if($this->data['data4']['resident_card']!=''):?>
-								<?php echo $this->data['data4']['resident_card']?>
+							<?php if($decrypted_resident_card!=''):?>
+								<?php echo $decrypted_resident_card?>
 								<?php if($this->data['data4']['visa_code']!='02'):?>
 									（<?php
 										$sp1=substr($this->data['data4']['resident_expire'],0,4);

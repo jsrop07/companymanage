@@ -1841,7 +1841,36 @@ class IndexController extends AbstractActionController
 		return $vm;
 	}
 
+	public function decryptData($encryptedData, $key) {
+		$cipher = "AES-256-CBC";
+		
+		if (!preg_match('/^[a-zA-Z0-9\/\r\n+]*={0,2}$/', $encryptedData)) {
+			return $encryptedData; 
+		}
+	
+		$data = base64_decode($encryptedData);
+		if ($data === false) {
+			return $encryptedData; 
+		}
+	
+		$iv_length = openssl_cipher_iv_length($cipher);
+		
+		if (strlen($data) < $iv_length) {
+			return $encryptedData;
+		}
+	
+		$iv = substr($data, 0, $iv_length);
+		$encrypted = substr($data, $iv_length);
+	
+		$decrypted = openssl_decrypt($encrypted, $cipher, $key, 0, $iv);
+	
+		return $decrypted !== false ? $decrypted : $encryptedData;
+	}
+	
+
 	public function employeeviewAction(){
+		$param['config'] = $this->getConfig();
+		$encryptionKey = $param['config']['encryptionKey'];
 		$this->loginCheck();
 		$config=$this->getServiceLocator()->get('config');
 		$tbl=$this->getServiceLocator()->get('ResourcesTable');
@@ -1862,6 +1891,14 @@ class IndexController extends AbstractActionController
 		$_SESSION['adminInfo']['UW']=null;
 		$vm->data=$data;
 		$vm->salary_info = $tbl->getEmployeeSalary($q['idx']);
+		if (isset($vm->data['data3']['my_number']) && isset($vm->data['data4']['resident_card'])) {
+			$vm->decrypted_my_number = $this->decryptData($vm->data['data3']['my_number'], $encryptionKey);
+			$vm->decrypted_resident_card = $this->decryptData($vm->data['data4']['resident_card'], $encryptionKey);
+		} else {
+			$vm->decrypted_my_number = $vm->data['data3']['my_number'] ?? '';
+			$vm->decrypted_resident_card = $vm->data['data4']['resident_card'] ?? '';
+		}
+		
 		$vm->setTemplate("resources/employee/view");
 		return $vm;
 	}
@@ -2490,9 +2527,9 @@ class IndexController extends AbstractActionController
 			unset($_SESSION['adminInfo']['UW']);
 	
 			$vm->employeelist=$tbl->getEmployeeList($q);
-					$vm->employeelist->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
-					$vm->employeelist->setItemCountPerPage(1000);
-					$vm->allgroupmaster=$tbl->getAllGroupMaster();
+				$vm->employeelist->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+				$vm->employeelist->setItemCountPerPage(1000);
+				$vm->allgroupmaster=$tbl->getAllGroupMaster();
 			$this->layout()->setVariables(array('config'=>$config));
 			$vm->setTemplate("resources/employee/mynumber");
 			$vm->work_status=strip_tags(stripslashes($q['work_status']));

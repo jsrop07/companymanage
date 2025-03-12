@@ -1408,8 +1408,17 @@ class ResourcesTable {
         return $res;
     }
 
+    public function encryptData($data, $key) {
+        $cipher = "AES-256-CBC";
+        $iv = openssl_random_pseudo_bytes(openssl_cipher_iv_length($cipher));
+        $encrypted = openssl_encrypt($data, $cipher, $key, 0, $iv);
+        return base64_encode($iv . $encrypted);
+    }
+    
 
     public function saveEmployeeDataStep1($s){
+        $param['config'] = $this->getConfig();
+        $encryptionKey = $param['config']['encryptionKey'];			
 
         // print_r($s);exit;
         if($s['group_owner']==''){$s['group_owner']='n';}
@@ -1590,7 +1599,7 @@ class ResourcesTable {
             "bank_name_kana_2"=>$s['bank_name_kana_2'],
             "bank_name_kanji_1"=>$s['bank_name_kanji_1'],
             "bank_name_kanji_2"=>$s['bank_name_kanji_2'],
-            "my_number"=>$s['my_number'],
+            "my_number"=>$this->encryptData($s['my_number'],$encryptionKey),
             "emp_insurance_date"=>$s['emp_insurance_date'],
             "emp_insurance_no"=>$s['emp_insurance_no'],
             "pension_insurance_no"=>$s['pension_insurance_no'],
@@ -1643,7 +1652,7 @@ class ResourcesTable {
             "passport"=>$s['passport'],
             "passport_expire"=>$s['passport_expire'],
             "resident_apply"=>$s['resident_apply'],
-            "resident_card"=>$s['resident_card'],
+            "resident_card" =>$this->encryptData($s['resident_card'], $encryptionKey),  // 🔒 암호화
             "resident_card_expire"=>$s['resident_card_expire'],
             "resident_card_name_1"=>$s['resident_card_name_1'],
             "resident_card_name_2"=>$s['resident_card_name_2'],
@@ -3202,5 +3211,17 @@ public function getReceiptInfo($q)
         return null;
     }
     
-    
+    public function getConfig(){
+        if(isset($_SERVER['DOCUMENT_ROOT']) && $_SERVER['DOCUMENT_ROOT']!=''){
+                $droot = $_SERVER['DOCUMENT_ROOT'];
+        }else{
+                $droot = "abc";
+        }
+        if(is_file($droot.'/../config/autoload/local.php')){
+            $config = require $droot.'/../config/autoload/global.php';
+        }else{
+                $config = require $droot.'/../config/autoload/global.php';
+        }
+        return $config;
+}
 }

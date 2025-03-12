@@ -113,7 +113,7 @@
             <td class='text-center'style='min-width:100px;'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?>
             </td>
             <td class='text-center' style='min-width:80px;'><?php echo $l['birthday']?></td>
-            <td class='text-left'style='min-width:100px;'><?php $number = $l['my_number']; $formatted = preg_replace("/(\d{4})(?=\d)/", "$1-", $number); echo $formatted;?></td>
+            <td class='text-left'style='min-width:100px;'><?php $number = $decrypted_my_numbers; $formatted = preg_replace("/(\d{4})(?=\d)/", "$1-", $number); echo $formatted;?></td>
             <?php if($this->work_status=='4'):?>
             <td class='text-center' style='max-width:;'>
                 <?php if($l['lastday']!=''){ echo date("Y/m/d",strtotime($l['lastday'])); }else{ echo "<span style='color:#dddddd;'>データなし</a>"; }?>

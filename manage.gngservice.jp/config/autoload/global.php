@@ -22,6 +22,9 @@ return array(
         'salaryurl'=> array(
             'salaryurl' => 'https://managebeta.goms.jp/resources/salarydatadetail',
         ),
+
+        'encryptionKey'=> "A1k4P2i9Xl0Z9nT7Rb2V8s4Jc6WqM8Yd",
+        
         'smtp' => array(
             'name'              => 'gngs.co.jp',
             'host'              => 'smtp.mail.us-east-1.awsapps.com',
