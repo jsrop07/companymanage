@@ -372,7 +372,8 @@ class CommonTable {
 
     /* 2022-04-05 */
     public function getMemberInfo($p){
-        
+        $param['config'] = $this->getConfigs();
+        $encryptionKey = $param['config']['encryptionKey'];			
         $pwd=hash('sha256',$p['password'].'%gNgS!!%');
         $p['user_id']=str_replace("%40","@",$p['user_id']);
 
@@ -493,9 +494,9 @@ class CommonTable {
             $ret['comment']=$res['comment'];
             $ret['comment_open']=$res['comment_open'];
 
-            $ret['my_number']=$res['my_number'];
+            $ret['my_number']=$this->decryptData($res['my_number'],$encryptionKey);
             $ret['nationality']=$res['nationality'];
-            $ret['resident_card']=$res['resident_card'];
+            $ret['resident_card']=$this->decryptData($res['resident_card'],$encryptionKey);
             $ret['resident_card_expire']=$res['resident_card_expire'];
             $ret['resident_card_name_1']=$res['resident_card_name_1'];
             $ret['resident_card_name_2']=$res['resident_card_name_2'];
