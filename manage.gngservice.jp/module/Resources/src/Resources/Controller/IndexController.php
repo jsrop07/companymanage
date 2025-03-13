@@ -2002,6 +2002,8 @@ class IndexController extends AbstractActionController
 		$this->loginCheck();
 		$config=$this->getServiceLocator()->get('config');
 		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+    $param['config'] = $this->getConfig();
+    $encryptionKey = $param['config']['encryptionKey'];
 
 		$p=$this->params()->fromPost();
 		$q=$this->params()->fromQuery();
@@ -2027,9 +2029,15 @@ class IndexController extends AbstractActionController
 				}
 				if(is_array($data['data4'])){
 					$mergedata=array_merge($mergedata,$data['data4']);
+						
 				}
+				if (isset($mergedata['my_number']) && isset($mergedata['resident_card']) ) {
+					$mergedata['my_number'] = $this->decryptData($mergedata['my_number'], $encryptionKey);
+					$mergedata['resident_card'] = $this->decryptData($mergedata['resident_card'], $encryptionKey);
+				}			
 				if(is_array($data['data5'])){
 					$mergedata=array_merge($mergedata,$data['data5']);
+					
 				}
 				$mergedata['hire_date_y']=substr($mergedata['hire_date'],0,4);
 				$mergedata['hire_date_m']=intval(substr($mergedata['hire_date'],4,2));
@@ -2517,11 +2525,14 @@ class IndexController extends AbstractActionController
 			$this->loginCheck();
 			$config=$this->getServiceLocator()->get('config');
 			$tbl=$this->getServiceLocator()->get('ResourcesTable');
-	
+	    $param['config'] = $this->getConfig();
+    	$encryptionKey = $param['config']['encryptionKey'];
+
 			$p=$this->params()->fromPost();
 			$q=$this->params()->fromQuery();
 			$r=$this->params()->fromRoute();
 			$vm=new ViewModel();
+			$vm->encryptionKey =$encryptionKey;
 	
 			$_SESSION['adminInfo']['UW']=null;
 			unset($_SESSION['adminInfo']['UW']);

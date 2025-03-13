@@ -253,7 +253,33 @@
 	}
 </style>
 
+<?php
+function decryptData($encryptedData, $key) {
+    $cipher = "AES-256-CBC";
+    
+    if (!preg_match('/^[a-zA-Z0-9\/\r\n+]*={0,2}$/', $encryptedData)) {
+        return $encryptedData; 
+    }
 
+    $data = base64_decode($encryptedData);
+    if ($data === false) {
+        return $encryptedData; 
+    }
+
+    $iv_length = openssl_cipher_iv_length($cipher);
+    
+    if (strlen($data) < $iv_length) {
+        return $encryptedData;
+    }
+
+    $iv = substr($data, 0, $iv_length);
+    $encrypted = substr($data, $iv_length);
+
+    $decrypted = openssl_decrypt($encrypted, $cipher, $key, 0, $iv);
+
+    return $decrypted !== false ? $decrypted : $encryptedData;
+}
+?>
 
 <?php
 if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
@@ -517,7 +543,7 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 
 							<tr>
 								<th>マイナンバー</th>
-								<td><?php echo $of[15]; ?></td>
+								<td><?php echo $of[15]=decryptData($of[15],$encryptionKey); ; ?></td>
 								<td><?php if ($of[15] != $af[15]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[15]; ?></span></td>
 							</tr>
 							<tr>
@@ -539,7 +565,7 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 							</tr>
 							<tr>
 								<th>在留カード番号</th>
-								<td><?php echo $of[17]; ?></td>
+								<td><?php echo $of[17]=decryptData($of[17],$encryptionKey); ?></td>
 								<td><?php if ($of[17] != $af[17]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[17]; ?></span></td>
 							</tr>
 							<tr>

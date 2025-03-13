@@ -16,6 +16,19 @@ class ServiceController extends AbstractActionController
 	}
 
 
+	public function getConfig(){
+		if(isset($_SERVER['DOCUMENT_ROOT']) && $_SERVER['DOCUMENT_ROOT']!=''){
+				$droot = $_SERVER['DOCUMENT_ROOT'];
+		}else{
+				$droot = "abc";
+		}
+		if(is_file($droot.'/../config/autoload/local.php')){
+			$config = require $droot.'/../config/autoload/global.php';
+		}else{
+				$config = require $droot.'/../config/autoload/global.php';
+		}
+		return $config;
+}
 
 
 	public function testnamecardAction(){
@@ -1969,9 +1982,38 @@ class ServiceController extends AbstractActionController
 		return $vm;
 	}
 
+	// 250313 データ復号化コード
+
+	public function decryptData($encryptedData, $key) {
+		$cipher = "AES-256-CBC";
+		
+		if (!preg_match('/^[a-zA-Z0-9\/\r\n+]*={0,2}$/', $encryptedData)) {
+			return $encryptedData; 
+		}
+	
+		$data = base64_decode($encryptedData);
+		if ($data === false) {
+			return $encryptedData; 
+		}
+	
+		$iv_length = openssl_cipher_iv_length($cipher);
+		
+		if (strlen($data) < $iv_length) {
+			return $encryptedData;
+		}
+	
+		$iv = substr($data, 0, $iv_length);
+		$encrypted = substr($data, $iv_length);
+	
+		$decrypted = openssl_decrypt($encrypted, $cipher, $key, 0, $iv);
+	
+		return $decrypted !== false ? $decrypted : $encryptedData;
+	}
+
 	public function consentdetailAction(){
 		$this->loginCheck();
-
+		$param['config'] = $this->getConfig();
+		$encryptionKey = $param['config']['encryptionKey'];
 		$tbl=$this->getServiceLocator()->get('CommonTable');
 		$deftbl=$this->getServiceLocator()->get('DefaultTable');
 		$atttbl=$this->getServiceLocator()->get('AttendanceTable');
@@ -1986,6 +2028,7 @@ class ServiceController extends AbstractActionController
 		$vm=new ViewModel();
 		$vm->config=$config;
 		$vm->myinfo=$myinfo;
+		$vm->encryptionKey =$encryptionKey;
 		$qq=[];
 		foreach($q as $qk=> $qv){
 			$qv=strip_tags(stripslashes(str_replace("'","`",$qv)));
@@ -2001,8 +2044,8 @@ class ServiceController extends AbstractActionController
 		if($vm->data['consent_type']=='02'){
 			$pe['start_date']=$vm->data['inside_column1'];
 			$pe['end_date']=$vm->data['inside_column2'];
-		    $peres=$tbl->calcAttandanceHolidays($pe);
-		    $vm->data_holiday_days=$peres;
+			$peres=$tbl->calcAttandanceHolidays($pe);
+			$vm->data_holiday_days=$peres;
 		}
 
 

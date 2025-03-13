@@ -1356,8 +1356,37 @@ class CommonTable {
 
     }
 
+    // 250313 データ復号化コード
+    public function decryptData($encryptedData, $key) {
+		$cipher = "AES-256-CBC";
+		
+		if (!preg_match('/^[a-zA-Z0-9\/\r\n+]*={0,2}$/', $encryptedData)) {
+			return $encryptedData; 
+		}
+	
+		$data = base64_decode($encryptedData);
+		if ($data === false) {
+			return $encryptedData; 
+		}
+	
+		$iv_length = openssl_cipher_iv_length($cipher);
+		
+		if (strlen($data) < $iv_length) {
+			return $encryptedData;
+		}
+	
+		$iv = substr($data, 0, $iv_length);
+		$encrypted = substr($data, $iv_length);
+	
+		$decrypted = openssl_decrypt($encrypted, $cipher, $key, 0, $iv);
+	
+		return $decrypted !== false ? $decrypted : $encryptedData;
+	}
+    
 
     public function getConsenterIdx($p){
+        $param['config'] = $this->getConfigs();
+        $encryptionKey = $param['config']['encryptionKey'];			
         $qry=$this->sql->select("consent_info")->where("consent_idx='".$p['consent_idx']."'");
         $ores=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
 
@@ -1381,6 +1410,12 @@ class CommonTable {
         $res4=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         if(is_array($res4)){
             $res=array_merge($res,$res4);
+        }
+
+
+        if (isset($res['my_number']) && isset($res['resident_card'])) {
+            $res['my_number'] = $this->decryptData($res['my_number'], $encryptionKey);
+            $res['resident_card'] = $this->decryptData($res['resident_card'], $encryptionKey);
         }
 
         $qry=$this->sql->select("employee_info_5")->where("employee_idx='".$ores['consent_id']."'");
@@ -1857,7 +1892,20 @@ class CommonTable {
         }
     }
 
+	// 250313 データ暗号化コード
+
+    public function encryptData($data, $key) {
+        $cipher = "AES-256-CBC";
+        $iv = openssl_random_pseudo_bytes(openssl_cipher_iv_length($cipher));
+        $encrypted = openssl_encrypt($data, $cipher, $key, 0, $iv);
+        return base64_encode($iv . $encrypted);
+    }
+
+
     public function setConsentLastOK($p){
+        $param['config'] = $this->getConfigs();
+        $encryptionKey = $param['config']['encryptionKey'];			
+
         if($p['consenter_id']!=''){
             $consenter_idx=$p['consenter_id'];
             $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$p['consenter_id']."'");
@@ -1970,15 +2018,17 @@ class CommonTable {
 
 
                 /*20240723 在留カード・パスポート追加*/
-                if($af[15]!=''){    $data3['my_number']=$af[15];  }             //在留資格（/system/master [visa]から取得）
+                
+                if($af[15]!=''){$data3['my_number']=$this->encryptData($af[15],$encryptionKey);  }             //在留資格（/system/master [visa]から取得）
                 if($data3!=null){
                     $data3['record_update_date']=date("YmdHis");
+                    
                     $qry=$this->sql->update("employee_info_3")->set($data3)->where("employee_idx='".$ores['consent_id']."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }
                 
                 if($af[16]!=''){    $data4['nationality']=$af[16];  }           //国籍（日本01、韓国02、中国03、大満04）
-                if($af[17]!=''){    $data4['resident_card']=$af[17];  }       //在留期間（1~20 数字のみ）
+                if($af[17]!=''){    $data4['resident_card']=$this->encryptData($af[17],$encryptionKey);  }       //在留期間（1~20 数字のみ）
                 if($af[18]!=''){    $data4['resident_card_expire']=$af[18];  }        //適用日（今日で：20180619）
                 if($af[19]!=''){    $data4['resident_card_name_1']=$af[19];  }         //在留カード番号（AA1234567EE）
                 if($af[20]!=''){    $data4['resident_card_name_2']=$af[20];  }  //在留カード満了日（20250718）
@@ -3119,5 +3169,17 @@ class CommonTable {
     }
 
 
-
+    public function getConfigs(){
+        if(isset($_SERVER['DOCUMENT_ROOT']) && $_SERVER['DOCUMENT_ROOT']!=''){
+                $droot = $_SERVER['DOCUMENT_ROOT'];
+        }else{
+                $droot = "abc";
+        }
+        if(is_file($droot.'/../config/autoload/local.php')){
+            $config = require $droot.'/../config/autoload/global.php';
+        }else{
+                $config = require $droot.'/../config/autoload/global.php';
+        }
+        return $config;
+}
 }
