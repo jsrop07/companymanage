@@ -1832,6 +1832,19 @@ class IndexController extends AbstractActionController
 		unset($_SESSION['adminInfo']['UW']);
 
 		$vm->employeelist=$tbl->getEmployeeList($q);
+		$numbers = [];
+		$numbers = [];
+		foreach ($vm->employeelist as $r) {
+				$numbers[] = [
+						'name' => $r['employee_name_kanji_1'].$r['employee_name_kanji_2'],
+						'my_number' => $r['my_number'],
+						'resident_card' => isset($r['resident_card']) && !empty($r['resident_card']) ? $r['resident_card'] : ''
+				];
+		}
+		
+		// print_r($numbers);exit;
+		
+		
         $vm->employeelist->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
         $vm->employeelist->setItemCountPerPage(1000);
         $vm->allgroupmaster=$tbl->getAllGroupMaster();

@@ -187,3 +187,37 @@
     <?php
 	?>
 </div>
+
+<button id="test" onclick="setEncription()">変更</button>
+<script>
+        function setEncription(){
+        const postData = new FormData();
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "setEncription", true);   
+        xhr.send(postData);
+
+        xhr.onload = function() {
+        try {
+            if (xhr.status === 200) {
+                let responseData;
+
+                // JSON パースエラー処理
+                try {
+                    responseData = JSON.parse(xhr.responseText);
+                } catch (error) {
+                    console.error("JSON パースエラー:", error);
+                    alert("サーバーから無効な応答を受信しました。");
+                    return;
+                }
+
+            } else {
+                console.error("サーバーリクエスト失敗:", xhr.status, xhr.statusText);
+                alert("サーバーリクエストに失敗しました。もう一度試してください。");
+            }
+        } catch (e) {
+            console.error("予期しないエラーが発生:", e);
+            alert("エラーが発生しました。管理者にお問い合わせください。");
+        }
+    };
+}
+</script>

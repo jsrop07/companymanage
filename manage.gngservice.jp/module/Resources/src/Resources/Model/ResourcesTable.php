@@ -944,6 +944,7 @@ class ResourcesTable {
 
         $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender","birthday"=>"birthday"),"INNER");
         $qry->join("employee_info_3",new Expression("employee_info_1.employee_idx=employee_info_3.employee_idx"),array("my_number"=>"my_number"),"INNER");
+        $qry->join("employee_info_4",new Expression("employee_info_1.employee_idx=employee_info_4.employee_idx"),array("resident_card"=>"resident_card"),"INNER");
 
         $qry->join(["md1" =>"master_depart"],new Expression("employee_info_1.depart_code=concat(md1.depart_first_code,md1.depart_second_code,md1.depart_third_code,md1.depart_forth_code)"),array("depart_name"=>"depart_name"),"LEFT");
 
