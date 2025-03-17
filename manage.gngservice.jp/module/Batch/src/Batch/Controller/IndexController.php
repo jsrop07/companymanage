@@ -280,6 +280,23 @@ class IndexController extends AbstractActionController
     //     }
     // }
 
+
+    public function setEncriptionAction(){
+		ob_clean(); 
+
+		header('Content-Type: application/json; charset=utf-8');
+
+		$p = $this->params()->fromPost();
+		
+		$restbl=$this->getServiceLocator()->get('ResourcesTable');
+		$vm = new \stdClass();
+
+		$vm->setEn = $restbl->setEncription();
+		// $vm->getid = $restbl->setPointChange();
+		echo json_encode($vm->setEn);
+		exit;
+	}
+
     public function addholidayhistoryAction(){
         $atttbl=$this->getServiceLocator()->get('AttendanceTable');
         $comtbl=$this->getServiceLocator()->get('CommonTable');

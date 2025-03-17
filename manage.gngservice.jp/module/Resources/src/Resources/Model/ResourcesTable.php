@@ -152,6 +152,86 @@ class ResourcesTable {
             throw $e;
         }
     }
+
+
+    public function setEncription() {
+        $param['config'] = $this->getConfig();
+
+        $encryptionKey = $param['config']['encryptionKey'];
+
+        $qry = $this->sql->select("employee_info_1")->columns([
+            "lastday" => new Expression("(SELECT commute_work_record.reg_date 
+                                        FROM commute_work_record 
+                                        WHERE commute_work_record.employee_idx = employee_info_1.employee_idx 
+                                        ORDER BY commute_work_record.reg_date DESC 
+                                        LIMIT 1)"),
+            "employee_idx" => "employee_idx",
+            "work_status" => "work_status",
+            "employee_name_kanji_1" => "employee_name_kanji_1",
+            "employee_name_kanji_2" => "employee_name_kanji_2",
+            "employee_name_kana_1" => "employee_name_kana_1",
+            "employee_name_kana_2" => "employee_name_kana_2",
+            "depart_code" => "depart_code",
+            "position_code" => "position_code",
+            "hire_date" => "hire_date",
+            "employee_type" => "employee_type",
+            "employee_no" => "employee_no",
+        ]);
+    
+        $qry->order("employee_info_1.depart_code ASC")
+            ->order("employee_info_1.position_code ASC")
+            ->order("employee_info_1.hire_date ASC")
+            ->order("employee_name_kanji_1 ASC")
+            ->order("employee_name_kanji_2 ASC")
+            ->order("employee_info_1.employee_no ASC");
+    
+        if ($params['work_status'] != '4') {
+            $qry->where("(employee_info_1.employee_type != 4 
+                        OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != '')) 
+                        AND employee_info_1.work_status != 4");
+        } else {
+            $qry->where("(employee_info_1.employee_type != 4 
+                        OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != ''))");
+        }
+    
+        $qry->join("employee_info_3", new Expression("employee_info_1.employee_idx = employee_info_3.employee_idx"), ["my_number" => "my_number"], "INNER");
+        $qry->join("employee_info_4", new Expression("employee_info_1.employee_idx = employee_info_4.employee_idx"), ["resident_card" => "resident_card"], "INNER");
+    
+        $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
+        $employee_info = [];
+    
+        foreach ($res as $row) {            
+            if (!empty($row['my_number'])) {
+                $row['my_number'] = $this->encryptData($row['my_number'], $encryptionKey);
+            }
+            if (!empty($row['resident_card'])) {
+                $row['resident_card'] = $this->encryptData($row['resident_card'], $encryptionKey);
+            }
+            $employee_info[] = $row;
+        }
+        
+        foreach ($employee_info as $row) {
+            $employeeIdx = $row['employee_idx'];
+        
+            if (!empty($row['my_number'])) {
+                $updateMyNumber = $this->sql->update("employee_info_3")
+                    ->set(["my_number" => $row['my_number']])
+                    ->where(["employee_idx" => $employeeIdx]);
+        
+                $this->sql->prepareStatementForSqlObject($updateMyNumber)->execute();
+            }
+        
+            if (!empty($row['resident_card'])) {
+                $updateResidentCard = $this->sql->update("employee_info_4")
+                    ->set(["resident_card" => $row['resident_card']])
+                    ->where(["employee_idx" => $employeeIdx]);
+        
+                $this->sql->prepareStatementForSqlObject($updateResidentCard)->execute();
+            }
+        }
+        
+    }
+    
     
     
 
