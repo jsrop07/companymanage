@@ -194,8 +194,8 @@ class ResourcesTable {
                         OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != ''))");
         }
     
-        $qry->join("employee_info_3", new Expression("employee_info_1.employee_idx = employee_info_3.employee_idx"), ["my_number" => "my_number","encrypy_flag"=>"encrypy_flag"], "INNER");
-        $qry->join("employee_info_4", new Expression("employee_info_1.employee_idx = employee_info_4.employee_idx"), ["resident_card" => "resident_card","encrypy_flag"=>"encrypy_flag"], "INNER");
+        $qry->join("employee_info_3", new Expression("employee_info_1.employee_idx = employee_info_3.employee_idx"), ["my_number" => "my_number","encrypt_flag"=>"encrypt_flag"], "INNER");
+        $qry->join("employee_info_4", new Expression("employee_info_1.employee_idx = employee_info_4.employee_idx"), ["resident_card" => "resident_card","encrypt_flag"=>"encrypt_flag"], "INNER");
     
         $res = $this->sql->prepareStatementForSqlObject($qry)->execute();
         $employee_info = [];
@@ -212,18 +212,18 @@ class ResourcesTable {
         foreach ($employee_info as $row) {
             $employeeIdx = $row['employee_idx'];
         
-            if (!empty($row['my_number'])&&$row['encrypy_flag'] == "n") {
+            if (!empty($row['my_number'])&&$row['encrypt_flag'] == "n") {
 
                 $updateMyNumber = $this->sql->update("employee_info_3")
-                    ->set(["my_number" => $row['my_number'],"encrypy_flag" => "y"])
+                    ->set(["my_number" => $row['my_number'],"encrypt_flag" => "y"])
                     ->where(["employee_idx" => $employeeIdx]);
         
                 $this->sql->prepareStatementForSqlObject($updateMyNumber)->execute();
             }
         
-            if (!empty($row['resident_card']) && $row['encrypy_flag'] == "n") {
+            if (!empty($row['resident_card']) && $row['encrypt_flag'] == "n") {
                 $updateResidentCard = $this->sql->update("employee_info_4")
-                    ->set(["resident_card" => $row['resident_card'],"encrypy_flag" => "y"])
+                    ->set(["resident_card" => $row['resident_card'],"encrypt_flag" => "y"])
                     ->where(["employee_idx" => $employeeIdx]);
         
                 $this->sql->prepareStatementForSqlObject($updateResidentCard)->execute();
