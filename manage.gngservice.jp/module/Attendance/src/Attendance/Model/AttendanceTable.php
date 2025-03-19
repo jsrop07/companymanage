@@ -1159,6 +1159,7 @@ class AttendanceTable {
                 "legal_holiday_overtime_mins"=>$j['legal_holiday_overtime_mins'],
                 "holiday_night_overtime_mins"=>$j['holiday_night_overtime_mins'],
                 "default_daily_work_mins"=>$j['default_daily_work_mins'],
+                "temp_rest_time_mins"=>$j['temp_rest_time_mins'],
             );
 
             if($j['delete']=='0'){
