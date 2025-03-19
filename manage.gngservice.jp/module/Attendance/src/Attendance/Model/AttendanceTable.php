@@ -1114,6 +1114,7 @@ class AttendanceTable {
             $jrow['legal_holiday_overtime_mins'] = $r['legal_holiday_overtime_mins'];
             $jrow['holiday_night_overtime_mins'] = $r['holiday_night_overtime_mins'];
             $jrow['default_daily_work_mins'] = $r['default_daily_work_mins'];
+            $jrow['temp_rest_time_mins'] = $r['temp_rest_time_mins'];
 
            $rr[] = $jrow; 
         }
