@@ -96,6 +96,7 @@ function decryptData($encryptedData, $key) {
             <th class='text-center' >氏名</th>
             <th class='text-center' >生年月日</th>
             <th class='text-left' style='min-width:80px;'>マイナンバー</th>
+            <th class='text-left' style='min-width:80px;'>在留カード</th>
             <?php if($this->work_status=='4'):?>
             <th class='text-center'>退社日</th>
             <?php endif?>
@@ -140,7 +141,8 @@ function decryptData($encryptedData, $key) {
             <td class='text-center'style='min-width:100px;'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?>
             </td>
             <td class='text-center' style='min-width:80px;'><?php echo $l['birthday']?></td>
-            <td class='text-left' style='min-width:100px;'><?php $number = decryptData($l['my_number'],$encryptionKey); $formatted = preg_replace("/(\d{4})(?=\d)/", "$1-", $number); echo $formatted;?></td>
+            <td class='text-left' style='min-width:100px;'><?php $number = decryptData($l['my_number'],$encryptionKey); $formattedMyNum = preg_replace("/(\d{4})(?=\d)/", "$1-", $number); echo $formattedMyNum;?></td>
+            <td class='text-left' style='min-width:100px;'><?php $resident_card = decryptData($l['resident_card'],$encryptionKey); $formattedResident = preg_replace("/(\d{4})(?=\d)/", "$1-", $resident_card); echo $formattedResident;?></td>
             <?php if($this->work_status=='4'):?>
             <td class='text-center' style='max-width:;'>
                 <?php if($l['lastday']!=''){ echo date("Y/m/d",strtotime($l['lastday'])); }else{ echo "<span style='color:#dddddd;'>データなし</a>"; }?>
