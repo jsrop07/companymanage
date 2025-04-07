@@ -265,6 +265,16 @@
 				</div>
 			</div>
 			<div class='form-group row'>
+				<label class='col-sm-3'>会社用番号</label>
+				<div class='col-sm-9'>
+					<?php if($this->data['data2']['company_tel_1']!=''):?>
+						<?php echo $this->data['data2']['company_tel_1']?>-<?php echo $this->data['data2']['company_tel_2']?>-<?php echo $this->data['data2']['company_tel_3']?>
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未登録</span>
+					<?php endif?>
+				</div>
+			</div>
+			<div class='form-group row'>
 				<label class='col-sm-3'>住所</label>
 				<div class='col-sm-9'>
 					<?php if($this->data['data2']['postal_code']!=''){
