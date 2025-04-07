@@ -467,6 +467,9 @@ class CommonTable {
             $ret['gender_open']=$res['gender_open'];
             $ret['birthday']=$res['birthday'];
             $ret['birthday_open']=$res['birthday_open'];
+            $ret['tel_1']=$res['tel_1'];
+            $ret['tel_2']=$res['tel_2'];
+            $ret['tel_3']=$res['tel_3'];
             $ret['company_tel_1']=$res['company_tel_1'];
             $ret['company_tel_2']=$res['company_tel_2'];
             $ret['company_tel_3']=$res['company_tel_3'];

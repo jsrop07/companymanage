@@ -302,7 +302,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3 text-right'> 会社用番号<span class='red'>必須</span></label>
+				<label class='col-sm-3 text-right'> 会社用番号</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='company_tel_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' id='company_tel_1' name='company_tel_1' value='' placeholder='090' maxlength='4' style='display:inline-block;width:50px;'/> -
@@ -1165,42 +1165,42 @@ function chk_employee_form_2(f){
 	}
 
 
-	if(f.company_tel_1.value.length<3){
-		$('#company_tel_msgbox').html('会社用番号を入力してください。');
-		$(f.tel_1).addClass('error_active');
-		f.tel_1.focus();
-		return false;
-	}
-	if(!ja2Bitnum(f.company_tel_1.value)){
-		$('#company_tel_msgbox').html('会社用番号を半角数字で入力してください。');
-		$(f.tel_1).addClass('error_active');
-		f.tel_1.focus();
-		return false;
-	}
-	if(f.company_tel_2.value.length<4){
-		$('#company_tel_msgbox').html('会社用番号を入力してください。');
-		$(f.company_tel_2).addClass('error_active');
-		f.company_tel_2.focus();
-		return false;
-	}
-	if(!ja2Bitnum(f.company_tel_2.value)){
-		$('#company_tel_msgbox').html('会社用番号を半角数字で入力してください。');
-		$(f.company_tel_2).addClass('error_active');
-		f.company_tel_2.focus();
-		return false;
-	}
-	if(f.company_tel_3.value.length<4){
-		$('#company_tel_msgbox').html('会社用番号を入力してください。');
-		$(f.company_tel_3).addClass('error_active');
-		f.company_tel_3.focus();
-		return false;
-	}
-	if(!ja2Bitnum(f.company_tel_3.value)){
-		$('#company_tel_msgbox').html('会社用番号を半角数字で入力してください。');
-		$(f.company_tel_3).addClass('error_active');
-		f.company_tel_3.focus();
-		return false;
-	}
+	// if(f.company_tel_1.value.length<3){
+	// 	$('#company_tel_msgbox').html('会社用番号を入力してください。');
+	// 	$(f.tel_1).addClass('error_active');
+	// 	f.tel_1.focus();
+	// 	return false;
+	// }
+	// if(!ja2Bitnum(f.company_tel_1.value)){
+	// 	$('#company_tel_msgbox').html('会社用番号を半角数字で入力してください。');
+	// 	$(f.tel_1).addClass('error_active');
+	// 	f.tel_1.focus();
+	// 	return false;
+	// }
+	// if(f.company_tel_2.value.length<4){
+	// 	$('#company_tel_msgbox').html('会社用番号を入力してください。');
+	// 	$(f.company_tel_2).addClass('error_active');
+	// 	f.company_tel_2.focus();
+	// 	return false;
+	// }
+	// if(!ja2Bitnum(f.company_tel_2.value)){
+	// 	$('#company_tel_msgbox').html('会社用番号を半角数字で入力してください。');
+	// 	$(f.company_tel_2).addClass('error_active');
+	// 	f.company_tel_2.focus();
+	// 	return false;
+	// }
+	// if(f.company_tel_3.value.length<4){
+	// 	$('#company_tel_msgbox').html('会社用番号を入力してください。');
+	// 	$(f.company_tel_3).addClass('error_active');
+	// 	f.company_tel_3.focus();
+	// 	return false;
+	// }
+	// if(!ja2Bitnum(f.company_tel_3.value)){
+	// 	$('#company_tel_msgbox').html('会社用番号を半角数字で入力してください。');
+	// 	$(f.company_tel_3).addClass('error_active');
+	// 	f.company_tel_3.focus();
+	// 	return false;
+	// }
 
 
 
