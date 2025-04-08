@@ -573,7 +573,7 @@ class CommonTable {
 
         $qry=$this->sql->select("employee_info_1")->where("work_status!='4' and employee_info_1.record_status='0'")->order("depart_code asc")->order("position_code asc")->order("employee_name_kana_1 asc")->order("employee_name_kana_2 asc");
 
-        $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("tel"=>new Expression("concat(employee_info_2.tel_1,'-',employee_info_2.tel_2,'-',employee_info_2.tel_3)"),"tel_open"=>"tel_open"),"LEFT");
+        $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("company_tel" => new Expression("concat_ws('-', employee_info_2.company_tel_1, employee_info_2.company_tel_2, employee_info_2.company_tel_3)"),"tel"=>new Expression("concat(employee_info_2.tel_1,'-',employee_info_2.tel_2,'-',employee_info_2.tel_3)"),"tel_open"=>"tel_open"),"LEFT");
 
         $qry->join("employee_info_5","employee_info_1.employee_idx=employee_info_5.employee_idx",array("personal_mail_open"=>"personal_mail_open"),"LEFT");
 
@@ -608,6 +608,7 @@ class CommonTable {
             $rr['name_kanji']=$r['employee_name_kanji_1'].' '.$r['employee_name_kanji_2'];
             $rr['name_kana']=$r['employee_name_kana_1'].' '.$r['employee_name_kana_2'];
             $rr['tel']=$r['tel'];
+            $rr['company_tel']=$r['company_tel'];
             if($r['tel_open']=='1'){
                 $rr['tel']="非公開";
             }
