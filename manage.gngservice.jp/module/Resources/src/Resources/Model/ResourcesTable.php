@@ -1776,13 +1776,14 @@ class ResourcesTable {
                         $qry=$this->sql->update("employee_salary_info")->set(array("salary_end_date"=>date("Y-m-d H:i:s")))->where(array("employee_idx"=>$s['employee_idx']));
                         $this->sql->prepareStatementForSqlObject($qry)->execute();
                         $salary_data = array(
-                            "employee_idx"=>$s['employee_idx'],
-                            "grade_id"=>$s['grade_id'],
-                            "grade_up_date"=>$s['grade_up_date'],
-                            "class_id"=>$s['class_id'],
-                            "rank_id"=>$s['rank_id'],
-                            "salary_start_date"=>date("Y-m-d H:i:s")
-                        );
+                            "employee_idx"    => $s['employee_idx'],
+                            "grade_id"        => ($s['grade_id'] === '' ? null : $s['grade_id']),
+                            "grade_up_date"   => ($s['grade_up_date'] === '' ? null : $s['grade_up_date']),
+                            "class_id"        => ($s['class_id'] === '' ? null : $s['class_id']),
+                            "rank_id"         => ($s['rank_id'] === '' ? null : $s['rank_id']),
+                            "salary_start_date" => date("Y-m-d H:i:s")
+                          );
+                          
                         // print_r($salary_data);
                         // if($chksalary['grade_id']!=$s['grade_id'] || $chksalary['grade_up_date']==''){
                         //     $salary_data['grade_up_date']=$s['grade_up_date'];
@@ -1794,7 +1795,14 @@ class ResourcesTable {
                         $this->sql->prepareStatementForSqlObject($qry)->execute();
                     }
                 }else{
-                    $qry=$this->sql->insert("employee_salary_info")->values(array("employee_idx"=>$s['employee_idx'],"grade_up_date"=>$s['grade_up_date'],"grade_id"=>$s['grade_id'],"class_id"=>$s['class_id'],"rank_id"=>$s['rank_id'],"salary_start_date"=>date("Y-m-d H:i:s")));
+                    $qry = $this->sql->insert("employee_salary_info")->values(array(
+                        "employee_idx"      => $s['employee_idx'],
+                        "grade_up_date"     => ($s['grade_up_date'] === '' ? null : $s['grade_up_date']),
+                        "grade_id"          => ($s['grade_id'] === '' ? null : $s['grade_id']),
+                        "class_id"          => ($s['class_id'] === '' ? null : $s['class_id']),
+                        "rank_id"           => ($s['rank_id'] === '' ? null : $s['rank_id']),
+                        "salary_start_date" => date("Y-m-d H:i:s")
+                      ));
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
 
                 }

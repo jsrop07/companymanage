@@ -176,7 +176,10 @@
 								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
 							<?php endfor?>
 						</select>日
-
+						<label style="margin-top: 5px;">
+						<input type="checkbox" id="useless" name="useless_checkbox"> 今から該当なし
+						<!-- <input type="hidden" name="useless" id="useless_hidden" value="0"> -->
+					</label>
 					</div>
 				</div>
 			</div>
@@ -968,7 +971,7 @@ function chk_employee_form_2(f){
 
 	const telCheckbox = document.getElementById('same_tel');
 	const hidden = document.getElementById('same_tel_hidden');
-
+	const uselessButton = document.getElementById('useless').checked;
 	if (telCheckbox.value=="on") {
 		if (telCheckbox.checked) {
 
@@ -1059,7 +1062,7 @@ function chk_employee_form_2(f){
 	if(f.employee_type.value=='1' || f.employee_type.value=='5'){
 		var date = new Date(f.hire_date_y.value,f.hire_date_m.value-1,f.hire_date_d.value);
 		var month = date.getMonth() + 1;
-		if(f.hire_date_m.value!=month){
+		if(f.hire_date_m.value!=month && !uselessButton){
 			$('#hire_date_msgbox').html('不正な値です。');
 			$(f.hire_date_y).addClass('error_active');
 			$(f.hire_date_m).addClass('error_active');
@@ -1070,7 +1073,7 @@ function chk_employee_form_2(f){
 	}else{
 		var date = new Date(f.hire_start_date_y.value,f.hire_start_date_m.value-1,f.hire_start_date_d.value);
 		var month = date.getMonth() + 1;
-		if(f.hire_start_date_m.value!=month){
+		if(f.hire_start_date_m.value!=month  && !uselessButton ){
 			$('#hire_start_date_msgbox').html('不正な値です。');
 			$(f.hire_start_date_y).addClass('error_active');
 			$(f.hire_start_date_m).addClass('error_active');
@@ -1080,7 +1083,7 @@ function chk_employee_form_2(f){
 		}
 		var date = new Date(f.hire_end_date_y.value,f.hire_end_date_m.value-1,f.hire_end_date_d.value);
 		var month = date.getMonth() + 1;
-		if(f.hire_end_date_m.value!=month){
+		if(f.hire_end_date_m.value!=month && !uselessButton){
 			$('#hire_end_date_msgbox').html('不正な値です。');
 			$(f.hire_end_date_y).addClass('error_active');
 			$(f.hire_end_date_m).addClass('error_active');
@@ -1091,25 +1094,25 @@ function chk_employee_form_2(f){
 	}
 
 	if(f.employee_type.value!='5'){
-		if(f.grade_id.value==''){
+		if(f.grade_id.value=='' && !uselessButton){
 			$('#grade_id_msgbox').html('等級を選択してください。');
 			$(f.grade_id).addClass('error_active');
 			f.grade_id.focus();
 			return false;
 		}
-		if(f.grade_up_date.value==''){
+		if(f.grade_up_date.value=='' && !uselessButton){
 			$('#grade_id_msgbox').html('等級の適用日を入力してください。');
 			$(f.grade_up_date).addClass('error_active');
 			f.grade_up_date.focus();
 			return false;
 		}
-		if(f.class_id.value==''){
+		if(f.class_id.value=='' && !uselessButton){
 			$('#class_id_msgbox').html('区分を選択してください。');
 			$(f.class_id).addClass('error_active');
 			f.class_id.focus();
 			return false;
 		}
-		if(f.rank_id.value==''){
+		if(f.rank_id.value=='' && !uselessButton){
 			$('#rank_id_msgbox').html('ランクを選択してください。');
 			$(f.rank_id).addClass('error_active');
 			f.rank_id.focus();
@@ -1119,7 +1122,7 @@ function chk_employee_form_2(f){
 
 	var date = new Date(f.birthday_y.value,f.birthday_m.value-1,f.birthday_d.value);
 	var month = date.getMonth() + 1;
-	if(f.birthday_m.value!=month){
+	if(f.birthday_m.value!=month && !uselessButton){
 		$('#birthday_msgbox').html('不正な値です。');
 		$(f.birthday_y).addClass('error_active');
 		$(f.birthday_m).addClass('error_active');
