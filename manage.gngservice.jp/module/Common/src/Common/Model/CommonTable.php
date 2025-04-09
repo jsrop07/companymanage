@@ -2023,11 +2023,11 @@ class CommonTable {
 
 
                 /*20240723 在留カード・パスポート追加*/
-                
                 if($af[15]!=''){$data3['my_number']=$this->encryptData($af[15],$encryptionKey);  }             //在留資格（/system/master [visa]から取得）
                 if($data3!=null){
                     $data3['record_update_date']=date("YmdHis");
-                    
+                    $data3['encrypt_flag'] = 'y';
+
                     $qry=$this->sql->update("employee_info_3")->set($data3)->where("employee_idx='".$ores['consent_id']."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }
@@ -2041,6 +2041,8 @@ class CommonTable {
                 if($af[22]!=''){    $data4['passport']=$af[22];  }       //パスポート満了日（20120101）
                 if($data4!=null){
                     $data4['record_update_date']=date("YmdHis");
+                    $data4['encrypt_flag'] = 'y';
+
                     $qry=$this->sql->update("employee_info_4")->set($data4)->where("employee_idx='".$ores['consent_id']."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                 }
