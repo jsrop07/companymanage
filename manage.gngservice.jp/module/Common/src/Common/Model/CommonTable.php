@@ -573,8 +573,25 @@ class CommonTable {
 
         $qry=$this->sql->select("employee_info_1")->where("work_status!='4' and employee_info_1.record_status='0'")->order("depart_code asc")->order("position_code asc")->order("employee_name_kana_1 asc")->order("employee_name_kana_2 asc");
 
-        $qry->join("employee_info_2","employee_info_1.employee_idx=employee_info_2.employee_idx",array("company_tel" => new Expression("concat_ws('-', employee_info_2.company_tel_1, employee_info_2.company_tel_2, employee_info_2.company_tel_3)"),"tel"=>new Expression("concat(employee_info_2.tel_1,'-',employee_info_2.tel_2,'-',employee_info_2.tel_3)"),"tel_open"=>"tel_open"),"LEFT");
-
+        $qry->join(
+            "employee_info_2",
+            "employee_info_1.employee_idx=employee_info_2.employee_idx",
+            array(
+                "company_tel" => new Expression("
+                    IF(
+                        company_tel_1 IS NULL OR company_tel_1 = '' OR 
+                        company_tel_2 IS NULL OR company_tel_2 = '' OR 
+                        company_tel_3 IS NULL OR company_tel_3 = '',
+                        '--',
+                        concat(company_tel_1, '-', company_tel_2, '-', company_tel_3)
+                    )
+                "),
+                "tel" => new Expression("concat(employee_info_2.tel_1, '-', employee_info_2.tel_2, '-', employee_info_2.tel_3)"),
+                "tel_open" => "tel_open"
+            ),
+            "LEFT"
+        );
+        
         $qry->join("employee_info_5","employee_info_1.employee_idx=employee_info_5.employee_idx",array("personal_mail_open"=>"personal_mail_open"),"LEFT");
 
         $qry->join("master_depart",new Expression("concat(master_depart.depart_first_code,master_depart.depart_second_code,master_depart.depart_third_code,master_depart.depart_forth_code)=employee_info_1.depart_code"),array("depart_name"=>"depart_name"),"LEFT");

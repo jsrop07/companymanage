@@ -1,7 +1,7 @@
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="/">ホーム</a></li>
-        <li class="breadcrumb-item">人事・考課管理</li>
+        <li class="breadcrumb-item">社員情報管理</li>
         <li class="breadcrumb-item active"><a href='/resources/employee'>社員一覧</a></li>
     </ol>
 </nav>
@@ -100,20 +100,31 @@
 				?> onclick='location.href="/resources/employeeview?idx=<?php echo $l['employee_idx']?>";'
             title='<?php echo $l['employee_idx']?>' style='cursor:pointer;'>
             <td class='text-center'><?php echo $aii?></td>
+
             <?php if($l['employee_type']!='4'):?>
-            <td class='text-center'style='min-width:120px;'><?php
-							if(strlen($l['employee_no'])<8){
-								echo "<span style='color:red;'>".$l['employee_no']."</span>";
-								if(strlen($l['employee_no'])==0){
-									echo "<span style='color:red;'>未登録</span>";
-								}
-							}else{
-								echo $l['employee_no'];
-							}?></td>
+            <td class='text-center'style='min-width:120px;'>
+            <span style="border-bottom: 1px solid #4285f4;">
+                <?php
+                    if(strlen($l['employee_no'])<8){
+                        echo "<span style='color:red;'>".$l['employee_no']."</span>";
+                        if(strlen($l['employee_no'])==0){
+                            echo "<span style='color:red;'>未登録</span>";
+                        }
+                    }else{
+                        echo $l['employee_no'];
+                    }?>
+            </span>
+            </td>
             <?php else:?>
+                
             <td class='text-center'style='min-width:80px;'></td>
             <?php endif?>
-            <td class='text-center'style='min-width:100px;'><?php echo $l['employee_name_kanji_1']?> <?php echo $l['employee_name_kanji_2']?>
+            
+            <td class='text-center' style='min-width:100px;'>
+            <span style="border-bottom: 1px solid #4285f4;">
+                <?php echo $l['employee_name_kanji_1'] . $l['employee_name_kanji_2']; ?>
+            </span>
+            </td>
             </td>
             <td class='text-center' style='min-width:80px;'><?php switch($l['gender']){
 						case "1": echo "男性"; break;
