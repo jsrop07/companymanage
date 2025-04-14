@@ -95,33 +95,62 @@
 					}
 				}
 				?>
-        <tr <?php
-				
-				?> onclick='location.href="/resources/employeeview?idx=<?php echo $l['employee_idx']?>";'
+
+            <style>
+                .link-like {
+                    color: #007bff;
+                    text-decoration: none;
+                    cursor: pointer;
+                }
+                .link-like:hover {
+                    color: #0056b3;
+                    text-decoration: underline;
+                }
+            </style>
+
+
+        <tr onclick='location.href="/resources/employeeview?idx=<?php echo $l['employee_idx']?>";'
             title='<?php echo $l['employee_idx']?>' style='cursor:pointer;'>
             <td class='text-center'><?php echo $aii?></td>
 
             <?php if($l['employee_type']!='4'):?>
-            <td class='text-center'style='min-width:120px;'>
-            <span style="border-bottom: 1px solid #4285f4;">
-                <?php
-                    if(strlen($l['employee_no'])<8){
-                        echo "<span style='color:red;'>".$l['employee_no']."</span>";
-                        if(strlen($l['employee_no'])==0){
-                            echo "<span style='color:red;'>未登録</span>";
+                <td class='text-center' style='min-width:120px;'>
+                <span class="link-like">
+                    <?php
+                        if(strlen($l['employee_no']) < 8){
+                            echo "<span style='color:red;'>".$l['employee_no']."</span>";
+                            if(strlen($l['employee_no']) == 0){
+                                echo "<span style='color:red;'>未登録</span>";
+                            }
+                        } else {
+                            echo $l['employee_no'];
                         }
-                    }else{
-                        echo $l['employee_no'];
-                    }?>
-            </span>
-            </td>
+                    ?>
+                </span>
+                <?php
+                $check_key_value = 0;
+                foreach ($check_results as $chk) {
+
+                    if ($chk['employee_idx'] == $l['employee_idx']) {
+                        $check_key_value = $chk['check_key'];
+                        break;
+                    }
+                }
+
+                ?>
+                <?php if ($check_key_value == 1): ?>
+                    <span style="color:red;">未</span>
+                <?php endif; ?>
+                </td>
+
+
             <?php else:?>
                 
             <td class='text-center'style='min-width:80px;'></td>
             <?php endif?>
             
             <td class='text-center' style='min-width:100px;'>
-            <span style="border-bottom: 1px solid #4285f4;">
+            <span class="link-like">
                 <?php echo $l['employee_name_kanji_1'] . $l['employee_name_kanji_2']; ?>
             </span>
             </td>

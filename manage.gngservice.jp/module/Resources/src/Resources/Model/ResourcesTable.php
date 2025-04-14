@@ -1022,9 +1022,11 @@ class ResourcesTable {
             $qry->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != ''))");
         }
 
-        $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender","birthday"=>"birthday"),"INNER");
-        $qry->join("employee_info_3",new Expression("employee_info_1.employee_idx=employee_info_3.employee_idx"),array("my_number"=>"my_number"),"INNER");
-        $qry->join("employee_info_4",new Expression("employee_info_1.employee_idx=employee_info_4.employee_idx"),array("resident_card"=>"resident_card"),"INNER");
+        $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender","birthday"=>"birthday","company_tel_1"=>"company_tel_1","company_tel_2"=>"company_tel_2","company_tel_3"=>"company_tel_3","near_station"=>"near_station"),"INNER");
+        $qry->join("employee_info_3",new Expression("employee_info_1.employee_idx=employee_info_3.employee_idx"),array("my_number"=>"my_number","health_insurance_no"=>"health_insurance_no","pension_insurance_no"=>"pension_insurance_no","emp_insurance_date"=>"emp_insurance_date","emp_insurance_no"=>"emp_insurance_no","bank_code"=>"bank_code","branch_code"=>"branch_code"
+        ,"bank_number"=>"bank_number","bank_name_kana_1"=>"bank_name_kana_1","bank_name_kana_2"=>"bank_name_kana_2","bank_name_kanji_1"=>"bank_name_kanji_1","bank_name_kanji_2"=>"bank_name_kanji_2"
+        ),"INNER");
+        $qry->join("employee_info_4",new Expression("employee_info_1.employee_idx=employee_info_4.employee_idx"),array("visa_code"=>"visa_code","resident_card"=>"resident_card","resident_expire"=>"resident_expire","resident_card_expire"=>"resident_card_expire","resident_card_name_1"=>"resident_card_name_1","resident_card_name_2"=>"resident_card_name_2","permanent_residency"=>"permanent_residency","passport"=>"passport","passport_expire"=>"passport_expire"),"INNER");
 
         $qry->join(["md1" =>"master_depart"],new Expression("employee_info_1.depart_code=concat(md1.depart_first_code,md1.depart_second_code,md1.depart_third_code,md1.depart_forth_code)"),array("depart_name"=>"depart_name"),"LEFT");
 

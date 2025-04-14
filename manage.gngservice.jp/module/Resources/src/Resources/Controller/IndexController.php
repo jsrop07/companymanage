@@ -1831,22 +1831,53 @@ class IndexController extends AbstractActionController
 		$_SESSION['adminInfo']['UW']=null;
 		unset($_SESSION['adminInfo']['UW']);
 
-		$vm->employeelist=$tbl->getEmployeeList($q);
-		$numbers = [];
-		$numbers = [];
+		
+		$check_keys = [
+			'my_number',
+			'company_tel_1', 'company_tel_2', 'company_tel_3',
+			'near_station',
+			'health_insurance_no',
+			'pension_insurance_no',
+			'emp_insurance_date',
+			'emp_insurance_no',
+			'bank_code',
+			'branch_code',
+			'bank_number',
+			'bank_name_kana_1', 'bank_name_kana_2',
+			'bank_name_kanji_1', 'bank_name_kanji_2',
+			'passport',
+			'passport_expire',
+			'visa_code',
+			'resident_expire',
+			'resident_card',
+			'resident_card_expire',
+			'resident_card_name_1', 'resident_card_name_2',
+			'permanent_residency'
+		];
+		$q['allload'] = 'yes'; // 강제로 전체 불러오도록
+		
+		$vm->employeelist = $tbl->getEmployeeList($q);
+		$check_results = [];
+		
 		foreach ($vm->employeelist as $r) {
-				$numbers[] = [
-						'name' => $r['employee_name_kanji_1'].$r['employee_name_kanji_2'],
-						'my_number' => $r['my_number'],
-						'resident_card' => isset($r['resident_card']) && !empty($r['resident_card']) ? $r['resident_card'] : ''
-				];
+			$check_key = 0;
+			
+			foreach ($check_keys as $key) {
+				if (!isset($r[$key]) || trim($r[$key]) === '') {
+					$check_key = 1; // 하나라도 누락되면 1로 설정
+					break;
+				}
+			}
+		
+			$check_results[] = [
+				'employee_idx' => $r['employee_idx'],
+				'check_key' => $check_key
+			];
 		}
 		
-		// print_r($numbers);exit;
-		
-		
-        $vm->employeelist->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
-        $vm->employeelist->setItemCountPerPage(1000);
+		// 결과 출력
+		$vm->check_results = $check_results;
+	
         $vm->allgroupmaster=$tbl->getAllGroupMaster();
 		$this->layout()->setVariables(array('config'=>$config));
 		$vm->setTemplate("resources/employee/list");
