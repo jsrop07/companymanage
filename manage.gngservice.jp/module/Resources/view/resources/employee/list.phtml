@@ -1,3 +1,30 @@
+<?php
+function decryptData($encryptedData, $key) {
+    $cipher = "AES-256-CBC";
+    
+    if (!preg_match('/^[a-zA-Z0-9\/\r\n+]*={0,2}$/', $encryptedData)) {
+        return $encryptedData; 
+    }
+
+    $data = base64_decode($encryptedData);
+    if ($data === false) {
+        return $encryptedData; 
+    }
+
+    $iv_length = openssl_cipher_iv_length($cipher);
+    
+    if (strlen($data) < $iv_length) {
+        return $encryptedData;
+    }
+
+    $iv = substr($data, 0, $iv_length);
+    $encrypted = substr($data, $iv_length);
+
+    $decrypted = openssl_decrypt($encrypted, $cipher, $key, 0, $iv);
+
+    return $decrypted !== false ? $decrypted : $encryptedData;
+}
+?>
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="/">ホーム</a></li>
@@ -45,22 +72,6 @@
         <label class="custom-control-label" for="customSwitch1" >退職者</label>
     </div>
 </div>   
-    <!-- 作成：丁錫圓
-    作成日：2024/02/06-> 02/15 ->02/19
-<div class='list' style="margin-top:24px">
-    <table class='table ' style="max-width:100%">
-        <tr class='thead'>
-            <th class='text-center' style='width:1%' >No</th>
-            <th class='text-center' style='width:100px;'>社員番号</th>
-            <th class='text-center' >氏名</th>
-            <th class='text-center' >性別</th>
-            <th class='text-center' style='max-width:;min-width:80px;'>社員区分</th>
-            <th class='text-center' >所属</th>
-
-            <td>-> text-center->left
-
-</div> -->
-
 <div class='list' style="margin-top:10px">
     <table class='table ' style="max-width:100%">
         <tr class='thead'>
@@ -70,7 +81,9 @@
             <th class='text-center' >性別</th>
             <th class='text-left' style='min-width:80px;'>社員区分</th>
             <th class='text-left'>所属</th>
+            <th class='text-left'>マイナンバー</th>
             <th class='text-center' >役職</th>
+            <th class='text-center' >勤続年数</th>
             <!-- 			<th class='text-center' style='max-width:30%;'>プロジェクト</th>
 			<th class='text-center' style='max-width:;'>プロジェクト契約期間</th> -->
             <?php if($this->work_status=='4'):?>
@@ -182,6 +195,8 @@
 								echo $na;
 							}
 						}?></td>
+
+                        <td style='text-align:left'><?php $number = decryptData($l['my_number'],$encryptionKey); $formattedMyNum = preg_replace("/(\d{4})(?=\d)/", "$1-", $number); echo $formattedMyNum;?></td>
             <td class='text-center' style='min-width:60px;'><?php echo $l['position_name']?></td>
             <!-- 					<td class='text-center' style='font-size:10pt;max-width:200px;'><p style='height:1.2em;overflow:hidden;padding:0;margin:0;'><?php echo $l['project_name']?></p></td>
 					<td class='text-center' style='font-size:8pt;'><?php 
@@ -197,7 +212,20 @@
 							$sp3=substr($l['project_end_date'],-2,2);
 							echo $sp1."/".$sp2."/".$sp3;
 						}?></td>
- -->
+            -->
+
+            <?php 
+            $hire_date = $l['hire_date']; 
+            $hire_year = (int)substr($hire_date, 0, 4);
+
+            $current_year = (int)date('Y');
+
+            $year_diff = $current_year - $hire_year;
+            if(empty($hire_date)){
+                $year_diff = '-';
+            }
+            ?>
+            <td><?php echo $year_diff ?>年</td>
             <?php if($this->work_status=='4'):?>
             <td class='text-center' style='max-width:;'>
                 <?php if($l['lastday']!=''){ echo date("Y/m/d",strtotime($l['lastday'])); }else{ echo "<span style='color:#dddddd;'>データなし</a>"; }?>
@@ -205,7 +233,7 @@
                 <?php endif?>
         </tr>
         <?php $aii++;
-		 endforeach;
+        endforeach;
 		else:?>
         <tr>
             <td colspan='8' class='text-center'>データがありません。</td>

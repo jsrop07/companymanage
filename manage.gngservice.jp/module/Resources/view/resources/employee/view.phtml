@@ -540,26 +540,56 @@
 							<?php endif?>
 						</div>
 					</div>
-					<div class='form-group row'>
-						<label class='col-sm-3'>在留カード</label>
-						<div class='col-sm-9'>
-							<?php if($decrypted_resident_card!=''):?>
-								<?php echo $decrypted_resident_card?>
-								<?php if($this->data['data4']['visa_code']!='02'):?>
-									（<?php
-										$sp1=substr($this->data['data4']['resident_expire'],0,4);
-										$sp2=substr($this->data['data4']['resident_expire'],4,2);
-										$sp3=substr($this->data['data4']['resident_expire'],-2,2);
-										echo $sp1."年";
-									?>）
-								<?php else:?>
-									（無期間）
-								<?php endif;?>
-							<?php else:?>
-								<span style='color:#aaaaaa;'>未登録</span>
-							<?php endif?>
-						</div>
+<div class='form-group row'>
+    <label class='col-sm-3'>在留カード</label>
+    <div class='col-sm-9'>
+            <div>
+                <?php if($decrypted_resident_card!=''):?>
+                    <?php echo $decrypted_resident_card?>
+                    <?php if($this->data['data4']['visa_code']!='02'):?>
+                        （<?php
+                            $sp1=substr($this->data['data4']['resident_expire'],0,4);
+                            $sp2=substr($this->data['data4']['resident_expire'],4,2);
+                            $sp3=substr($this->data['data4']['resident_expire'],-2,2);
+                            echo $sp1."年";
+                        ?>）
+                    <?php else:?>
+                        （無期間）
+                    <?php endif;?>
+                <?php else:?>
+                    <span style='color:#aaaaaa;'>未登録</span>
+                <?php endif?>
+            </div>
+						<div class="d-flex align-items-center" style="padding-top:10px;">
+
+            <div style="height:200px">
+							<?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/resident_front/'.$this->data['data1']['employee_idx'])): ?>
+									<img class='memberImage' src='/resident_front/<?php echo $this->data['data1']['employee_idx']?>' style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
+							<?php else: ?>
+									<img class='memberImage' src='/img/upload_card.png'style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
+							<?php endif ?>
+							<div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
+								<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+									$perm = json_decode($_SESSION['userInfo']['permission']);
+									if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-warning btn-sm' onclick='residentcardfront();return false;'>在留カード（前面）</button><?php } ?>
+							</div>
+            </div>
+						<div style="height:200px">
+							<?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/resident_back/'.$this->data['data1']['employee_idx'])): ?>
+									<img class='memberImage' src='/resident_back/<?php echo $this->data['data1']['employee_idx']?>' style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
+							<?php else: ?>
+									<img class='memberImage' src='/img/upload_card.png'style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
+							<?php endif ?>
+							<div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
+								<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+									$perm = json_decode($_SESSION['userInfo']['permission']);
+									if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-warning btn-sm' onclick='residentcardback();return false;'>在留カード（後面）</button><?php } ?>
+							</div>
+            </div>
 					</div>
+    </div>
+</div>
+
 					<div class='form-group row'>
 						<label class='col-sm-3'>在留期間</label>
 						<div class='col-sm-9'>
@@ -597,7 +627,22 @@
 								?>）
 							<?php else:?>
 								<span style='color:#aaaaaa;'>未登録</span>
+								
 							<?php endif?>
+							<div style="width:200px">
+							<div style="height:200px">
+							<?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/passport/'.$this->data['data1']['employee_idx'])): ?>
+									<img class='memberImage' src='/passport/<?php echo $this->data['data1']['employee_idx']?>' style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
+							<?php else: ?>
+									<img class='memberImage' src='/img/upload_card.png'style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
+							<?php endif ?>
+							<div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
+								<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+									$perm = json_decode($_SESSION['userInfo']['permission']);
+									if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-warning btn-sm' onclick='passportuploadstart();return false;'>パスポート追加</button><?php } ?>
+							</div>
+							</div>
+            </div>
 						</div>
 					</div>
 				</div>
@@ -792,10 +837,93 @@
   </div>
 </div>
 
+
+<div class="modal fade" id="residentfront" tabindex="-1" role="dialog" aria-labelledby="residentfront" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+	<form method='post'>
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">写真登録</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      	<input type='file' id='frontupload' name='frontupload' onchange='upload_front(this);return false;'/>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+      </div>
+    </div>
+	</form>
+  </div>
+</div>
+
+
+<div class="modal fade" id="residentback" tabindex="-1" role="dialog" aria-labelledby="residentback" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+	<form method='post'>
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">写真登録</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      	<input type='file' id='backupload' name='backupload' onchange='upload_back(this);return false;'/>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+      </div>
+    </div>
+	</form>
+  </div>
+</div>
+
+
+<div class="modal fade" id="passportupload" tabindex="-1" role="dialog" aria-labelledby="passportupload" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+	<form method='post'>
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">写真登録</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      	<input type='file' id='passportupload' name='passportupload' onchange='upload_passport(this);return false;'/>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+      </div>
+    </div>
+	</form>
+  </div>
+</div>
+
+
+
 <script type='text/javascript'>
 $('#photoupload').on('show.bs.modal', function () {
 
 });
+
+$('#residentfront').on('show.bs.modal', function () {
+
+});
+
+$('#residentback').on('show.bs.modal', function () {
+
+});
+
+$('#passportupload').on('show.bs.modal', function () {
+
+});
+
+
+
 function password_reset(){
 	if(confirm("本当にリセットしますか？")){
 		var fd = new FormData();
@@ -849,9 +977,99 @@ function upload_photo(ids){
 			alert('ERROR');
 		}
 	});
-
-
 }
 
+function residentcardfront(){
+    $('#residentfront').modal('show');
+}
+function upload_front(ids){
+	var fd = new FormData();
+	if ($("input[name='frontupload']").val()!== '') {
+		fd.append( "file", $("input[name='frontupload']").prop("files")[0] );
+	}
+	fd.append("dir",$("#frontupload").val());
+	fd.append("filename",'preview_file');
+	fd.append("employee_idx",'<?php echo $this->data['data1']['employee_idx']?>');
+	var postData = {
+		type : "POST",
+		dataType : "json",
+		data : fd,
+
+		processData : false,
+		contentType : false
+	};
+	$.ajax(
+		"/resources/api/uploadresidentfrontDirect", postData
+	).done(function(response){
+		if(response.return=='OK'){
+			console.log("okok")
+			location.reload();
+		}else{
+			alert('ERROR');
+		}
+	});
+}
+
+function residentcardback(){
+    $('#residentback').modal('show');
+}
+function upload_back(ids){
+	var fd = new FormData();
+	if ($("input[name='backupload']").val()!== '') {
+		fd.append( "file", $("input[name='backupload']").prop("files")[0] );
+	}
+	fd.append("dir",$("#backupload").val());
+	fd.append("filename",'preview_file');
+	fd.append("employee_idx",'<?php echo $this->data['data1']['employee_idx']?>');
+	var postData = {
+		type : "POST",
+		dataType : "json",
+		data : fd,
+
+		processData : false,
+		contentType : false
+	};
+	$.ajax(
+		"/resources/api/uploadresidentbackDirect", postData
+	).done(function(response){
+		if(response.return=='OK'){
+			console.log("okok")
+			location.reload();
+		}else{
+			alert('ERROR');
+		}
+	});
+}
+
+function passportuploadstart(){
+    $('#passportupload').modal('show');
+}
+function upload_passport(ids){
+	var fd = new FormData();
+	if ($("input[name='passportupload']").val()!== '') {
+		fd.append( "file", $("input[name='passportupload']").prop("files")[0] );
+	}
+	fd.append("dir",$("#passportupload").val());
+	fd.append("filename",'preview_file');
+	fd.append("employee_idx",'<?php echo $this->data['data1']['employee_idx']?>');
+	var postData = {
+		type : "POST",
+		dataType : "json",
+		data : fd,
+
+		processData : false,
+		contentType : false
+	};
+	$.ajax(
+		"/resources/api/uploadpassportDirect", postData
+	).done(function(response){
+		if(response.return=='OK'){
+			console.log("okok")
+			location.reload();
+		}else{
+			alert('ERROR');
+		}
+	});
+}
 
 </script>

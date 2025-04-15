@@ -1625,6 +1625,84 @@ class IndexController extends AbstractActionController
 					$vm->filename=$f2;
 				}
 				break;
+
+
+				case 'uploadresidentfrontDirect':
+					$f1=explode("/",$_FILES['file']['tmp_name']);
+
+					if(sizeof($f1)<2){
+						$f1=explode("\\",$_FILES['file']['tmp_name']);
+					}
+					if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
+						$ext="jpg";
+					}else if(strstr($_FILES['file']['type'],"png")){
+						$ext="png";
+						
+					}else if(strstr($_FILES['file']['type'],"gif")){
+						$ext="gif";
+					}else{
+						$return='error';
+					}
+					if($return!='error'){
+						$f2=$f1[sizeof($f1)-1].".".$ext;
+						@mkdir($_SERVER['DOCUMENT_ROOT'].'/resident_front/');
+						move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/resident_front/'.$_POST['employee_idx']);
+						$return='OK';
+						$vm->filename=$f2;
+					}
+					break;
+
+
+					case 'uploadresidentbackDirect':
+						$f1=explode("/",$_FILES['file']['tmp_name']);
+	
+						if(sizeof($f1)<2){
+							$f1=explode("\\",$_FILES['file']['tmp_name']);
+						}
+						if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
+							$ext="jpg";
+						}else if(strstr($_FILES['file']['type'],"png")){
+							$ext="png";
+							
+						}else if(strstr($_FILES['file']['type'],"gif")){
+							$ext="gif";
+						}else{
+							$return='error';
+						}
+						if($return!='error'){
+							$f2=$f1[sizeof($f1)-1].".".$ext;
+							@mkdir($_SERVER['DOCUMENT_ROOT'].'/resident_back/');
+							move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/resident_back/'.$_POST['employee_idx']);
+							$return='OK';
+							$vm->filename=$f2;
+						}
+						break;
+
+						case 'uploadpassportDirect':
+							$f1=explode("/",$_FILES['file']['tmp_name']);
+		
+							if(sizeof($f1)<2){
+								$f1=explode("\\",$_FILES['file']['tmp_name']);
+							}
+							if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
+								$ext="jpg";
+							}else if(strstr($_FILES['file']['type'],"png")){
+								$ext="png";
+								
+							}else if(strstr($_FILES['file']['type'],"gif")){
+								$ext="gif";
+							}else{
+								$return='error';
+							}
+							if($return!='error'){
+								$f2=$f1[sizeof($f1)-1].".".$ext;
+								@mkdir($_SERVER['DOCUMENT_ROOT'].'/passport/');
+								move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/passport/'.$_POST['employee_idx']);
+								$return='OK';
+								$vm->filename=$f2;
+							}
+							break;
+
 			case 'get_group_list':
 				$ret=$tbl->getGroupList($this->params()->fromPost('g1'),$this->params()->fromPost('g2'),$this->params()->fromPost('g3'));
 				$rr=[];
@@ -1822,12 +1900,13 @@ class IndexController extends AbstractActionController
 		$this->loginCheck();
 		$config=$this->getServiceLocator()->get('config');
 		$tbl=$this->getServiceLocator()->get('ResourcesTable');
-
+		$param['config'] = $this->getConfig();
 		$p=$this->params()->fromPost();
 		$q=$this->params()->fromQuery();
 		$r=$this->params()->fromRoute();
 		$vm=new ViewModel();
-
+		$encryptionKey = $param['config']['encryptionKey'];
+		$vm->encryptionKey =$encryptionKey;
 		$_SESSION['adminInfo']['UW']=null;
 		unset($_SESSION['adminInfo']['UW']);
 
@@ -1878,7 +1957,7 @@ class IndexController extends AbstractActionController
 		// 결과 출력
 		$vm->check_results = $check_results;
 	
-        $vm->allgroupmaster=$tbl->getAllGroupMaster();
+		$vm->allgroupmaster=$tbl->getAllGroupMaster();
 		$this->layout()->setVariables(array('config'=>$config));
 		$vm->setTemplate("resources/employee/list");
 		$vm->work_status=strip_tags(stripslashes($q['work_status']));
