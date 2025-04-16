@@ -72,11 +72,57 @@ function decryptData($encryptedData, $key) {
         <label class="custom-control-label" for="customSwitch1" >退職者</label>
     </div>
 </div>   
+<div style="margin-top:10px;margin-bottom:10px;">
+<!-- 作成日：2024/02/15(layout_sw) -->
+<!-- ここまで -->
+	<div style='float:right;margin-bottom:5px;'>
+		<input type='text' class='form-control form-control-sm' id='search_key' name='search_key'style='display:inline;width:160px;' placeholder='氏名' onkeydown='check_enter(event);' value='<?php echo $this->search_key?>'/>
+        <a onclick='search_start($("#search_key").val());'><img src="public/icons/search.svg" alt="" width="25" height="25"
+                title="" /></a>
+          絞込み
+		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sibori' onchange='change_sibori(this.value);'>
+			<option value=''>すべて</option>
+            <option value='only_employeer'>男</option>
+            <option value='only_employeer'>女</option>
+			<option value='without_employeer'>正社員</option>
+			<option value='without_employeer'>役員</option>
+			<option value='without_employeer'>個人事業主</option>
+			<option value='without_employeer'>パート</option>
+			<option value='without_employeer'>所属</option>
+			<option value='without_employeer'>社長</option>
+			<option value='without_employeer'>部長</option>
+			<option value='without_employeer'>次長</option>
+			<option value='without_employeer'>課長</option>
+			<option value='without_employeer'>主任</option>
+			<option value='without_employeer'>社員</option>
+			<option value='without_employeer'>顧問</option>
+		</select>
+		　並び替え
+		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort' onchange='change_sort(this.value);'>
+            <option value='depart_asc'>所属</option>
+			<option value='name_asc'>氏名（昇順）</option>
+			<option value='name_desc'>氏名（降順）</option>
+			<option value='hire_year_asc'>勤続年数（昇順）</option>
+			<option value='hire_year_desc'>勤続年数（降順）</option>
+		</select>
+	</div>
+	<p class='clearfix'></p>
+</div>
+<?php if($this->sibori!=''):?>
+	<script type='text/javascript'>
+		document.getElementById("page_sibori").value='<?php echo $this->sibori?>';
+	</script>
+<?php endif?>
+<?php if($this->sort!=''):?>
+	<script type='text/javascript'>
+		document.getElementById("page_sort").value='<?php echo $this->sort?>';
+	</script>
+<?php endif?>
 <div class='list' style="margin-top:10px">
     <table class='table ' style="max-width:100%">
         <tr class='thead'>
             <th class='text-center' style='width:1%' >No</th>
-            <th class='text-center' style='width:100px;'>社員番号</th>
+            <th class='text-left' style='width:100px;'>社員番号</th>
             <th class='text-center' >氏名</th>
             <th class='text-center' >性別</th>
             <th class='text-left' style='min-width:80px;'>社員区分</th>
@@ -127,7 +173,7 @@ function decryptData($encryptedData, $key) {
             <td class='text-center'><?php echo $aii?></td>
 
             <?php if($l['employee_type']!='4'):?>
-                <td class='text-center' style='min-width:120px;'>
+                <td class='text-left' style='min-width:120px;'>
                 <span class="link-like">
                     <?php
                         if(strlen($l['employee_no']) < 8){
@@ -288,4 +334,23 @@ function decryptData($encryptedData, $key) {
         }
     };
 }
+
+
+function change_sibori(val){
+ 	showon();
+ 	location.href='/resources/employee?&sort=<?php echo $this->sort?>&sibori='+val+'&search_key=<?php echo $this->search_key?>';
+ }
+ function change_sort(val){
+ 	showon();
+ 	location.href='/resources/employee?&sort='+val+'&sibori=<?php echo $this->sibori?>&search_key=<?php echo $this->search_key?>';
+ }
+ function search_start(val){
+ 	showon();
+ 	location.href='/resources/employee?&sort=<?php echo $this->sort?>&sibori=<?php echo $this->sibori?>&search_key='+val;
+ }
+ function check_enter(e){
+	if ( e.keyCode == 13 || ( e.keyCode === 13 && (e.shiftKey === true || e.ctrlKey === true || e.altKey === true) )) {
+ 		search_start($("#search_key").val());
+	}
+ }
 </script>

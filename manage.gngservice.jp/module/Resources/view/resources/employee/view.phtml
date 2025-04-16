@@ -75,7 +75,7 @@
 		<div style='text-align: center; padding-top: 16px; padding-bottom: 16px; min-width: 200px;'>
 			<?php         /*20240820 - 自分の所属ではない場合表示しない*/
         $perm = json_decode($_SESSION['userInfo']['permission']);
-        if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button><?php } ?>
+        if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='photouploadstart();return false;'>写真変更</button><?php } ?>
 		</div>
 	</div>
 <!-- ここまで -->
@@ -92,7 +92,6 @@
 	<div class='card-body'>
 		<?php if($this->data['data1']['employee_type']!='4'):?>
 			<div class='form-group row' style='margin-top:40px;'>
-	
 				<label class='col-sm-3'>社員番号</label>
 				<div class='col-sm-9'>
 					<?php if($this->data['data1']['employee_no']!=''):?>
@@ -571,7 +570,7 @@
 							<div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
 								<?php         /*20240820 - 自分の所属ではない場合表示しない*/
 									$perm = json_decode($_SESSION['userInfo']['permission']);
-									if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-warning btn-sm' onclick='residentcardfront();return false;'>在留カード（前面）</button><?php } ?>
+									if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='residentcardfront();return false;'>在留カード登録（表）</button><?php } ?>
 							</div>
             </div>
 						<div style="height:200px">
@@ -583,7 +582,7 @@
 							<div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
 								<?php         /*20240820 - 自分の所属ではない場合表示しない*/
 									$perm = json_decode($_SESSION['userInfo']['permission']);
-									if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-warning btn-sm' onclick='residentcardback();return false;'>在留カード（後面）</button><?php } ?>
+									if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='residentcardback();return false;'>在留カード登録（裏）</button><?php } ?>
 							</div>
             </div>
 					</div>
@@ -639,7 +638,7 @@
 							<div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
 								<?php         /*20240820 - 自分の所属ではない場合表示しない*/
 									$perm = json_decode($_SESSION['userInfo']['permission']);
-									if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-warning btn-sm' onclick='passportuploadstart();return false;'>パスポート追加</button><?php } ?>
+									if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='passportuploadstart();return false;'>パスポート登録</button><?php } ?>
 							</div>
 							</div>
             </div>

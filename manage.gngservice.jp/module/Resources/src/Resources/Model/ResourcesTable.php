@@ -1088,6 +1088,46 @@ class ResourcesTable {
         
         $qry->group("employee_info_1.employee_idx");
 
+
+        if (!empty($params['search_key'])) {
+            $search = str_replace(['　', ' '], '', $params['search_key']); // 全角スペースと半角スペース削除
+            $qry->where("
+                (
+                    concat(employee_info_1.employee_name_kanji_1, employee_info_1.employee_name_kanji_2) like '%{$search}%'
+                    OR concat(employee_info_1.employee_name_kana_1, employee_info_1.employee_name_kana_2) like '%{$search}%'
+                )
+            ");
+        }
+        $sort = $params['sort'] ?? 'depart_asc';
+        $qry->reset('order'); 
+        switch ($sort) {
+            case 'depart_asc':
+                $qry->order("employee_info_1.depart_code asc")
+                    ->order("employee_info_1.position_code asc");
+                break;
+            case 'name_asc':
+                $qry->order("employee_info_1.employee_name_kanji_1 asc")
+                    ->order("employee_info_1.employee_name_kanji_2 asc");
+                break;
+            case 'name_desc':
+                $qry->order("employee_info_1.employee_name_kanji_1 desc")
+                    ->order("employee_info_1.employee_name_kanji_2 desc");
+                break;
+            case 'hire_year_asc':
+                $qry->order("employee_info_1.hire_date asc");
+                break;
+            case 'hire_year_desc':
+                $qry->order("employee_info_1.hire_date desc");
+                break;
+            default:
+                // 기본 정렬
+                $qry->order("employee_info_1.depart_code asc")
+                    ->order("employee_info_1.position_code asc");
+                break;
+        }
+
+
+
         if($params['allload']=='yes'){
             $ret=$this->sql->prepareStatementForSqlObject($qry)->execute();
             $rr=[];
@@ -1104,7 +1144,7 @@ class ResourcesTable {
             $return = new Paginator($paginatorAdapter);
             return $return;
         }
-    }
+        }
 
     public function getEmployeeInfoSimple($idx){
         $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$idx."'");

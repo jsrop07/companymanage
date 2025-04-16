@@ -1910,7 +1910,13 @@ class IndexController extends AbstractActionController
 		$_SESSION['adminInfo']['UW']=null;
 		unset($_SESSION['adminInfo']['UW']);
 
-		
+
+		if($q['sort']==''){$q['sort']='depart_asc';}
+        $vm->sort=$q['sort'];
+        if($q['sibori']==''){$q['sibori']='';}
+        $vm->sibori=$q['sibori'];
+		$vm->search_key=str_replace("'",'"',$q['search_key']);
+
 		$check_keys = [
 			'my_number',
 			'company_tel_1', 'company_tel_2', 'company_tel_3',
@@ -1936,6 +1942,7 @@ class IndexController extends AbstractActionController
 		$q['allload'] = 'yes'; // 강제로 전체 불러오도록
 		
 		$vm->employeelist = $tbl->getEmployeeList($q);
+
 		$check_results = [];
 		
 		foreach ($vm->employeelist as $r) {
