@@ -1098,6 +1098,36 @@ class ResourcesTable {
                 )
             ");
         }
+
+
+        // if($params['sibori_first']=='' && $params['sibori_second']=='' ){
+        //     $qry->where("employee_info_1.employee_type in(1,2,3,4,5)");
+        // }
+        if (!empty($params['sibori_first']) && !empty($params['sibori_second'])) {
+            switch ($params['sibori_first']) {
+                case 'gender':
+                    $qry->where("employee_info_2.gender = '{$params['sibori_second']}'");
+                    break;
+        
+                case 'employee_type':
+                    $qry->where("employee_info_1.employee_type = '{$params['sibori_second']}'");
+                    break;
+        
+                case 'depart_code':
+                    $qry->where("employee_info_1.depart_code = '{$params['sibori_second']}'");
+                    break;
+        
+                case 'position_code':
+                    $qry->where("master_position.position_name = '{$params['sibori_second']}'");
+                    break;
+        
+                default:
+
+                    break;
+            }
+        }
+        
+
         $sort = $params['sort'] ?? 'depart_asc';
         $qry->reset('order'); 
         switch ($sort) {
@@ -1120,7 +1150,6 @@ class ResourcesTable {
                 $qry->order("employee_info_1.hire_date desc");
                 break;
             default:
-                // 기본 정렬
                 $qry->order("employee_info_1.depart_code asc")
                     ->order("employee_info_1.position_code asc");
                 break;

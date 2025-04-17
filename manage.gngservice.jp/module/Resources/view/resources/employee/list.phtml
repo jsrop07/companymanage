@@ -77,26 +77,23 @@ function decryptData($encryptedData, $key) {
 <!-- ここまで -->
 	<div style='float:right;margin-bottom:5px;'>
 		<input type='text' class='form-control form-control-sm' id='search_key' name='search_key'style='display:inline;width:160px;' placeholder='氏名' onkeydown='check_enter(event);' value='<?php echo $this->search_key?>'/>
-        <a onclick='search_start($("#search_key").val());'><img src="public/icons/search.svg" alt="" width="25" height="25"
+        <a onclick='search_start($("#search_key").val());'><img src="/icons/search.svg" alt="" width="25" height="25"
                 title="" /></a>
-          絞込み
-		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sibori' onchange='change_sibori(this.value);'>
-			<option value=''>すべて</option>
-            <option value='only_employeer'>男</option>
-            <option value='only_employeer'>女</option>
-			<option value='without_employeer'>正社員</option>
-			<option value='without_employeer'>役員</option>
-			<option value='without_employeer'>個人事業主</option>
-			<option value='without_employeer'>パート</option>
-			<option value='without_employeer'>所属</option>
-			<option value='without_employeer'>社長</option>
-			<option value='without_employeer'>部長</option>
-			<option value='without_employeer'>次長</option>
-			<option value='without_employeer'>課長</option>
-			<option value='without_employeer'>主任</option>
-			<option value='without_employeer'>社員</option>
-			<option value='without_employeer'>顧問</option>
-		</select>
+        絞込み
+        <select class="form-control form-control-sm" style="width:auto;display:inline-block;" id="select_sibori" onchange="select_sibori(this.value);">
+            <option value="">すべて</option>
+            <option value="gender" <?= $siboriFirst == 'gender' ? 'selected' : '' ?>>性別</option>
+            <option value="employee_type" <?= $siboriFirst == 'employee_type' ? 'selected' : '' ?>>社員区分</option>
+            <option value="depart_code" <?= $siboriFirst == 'depart_code' ? 'selected' : '' ?>>所属</option>
+            <option value="position_code" <?= $siboriFirst == 'position_code' ? 'selected' : '' ?>>役職</option>
+        </select>
+
+
+        <select class="form-control form-control-sm" style="width:auto;display:inline-block;max-width:200px;" id="page_sibori" onchange="change_sibori(this.value);">
+            <option value="">すべて</option>
+        </select>
+
+
 		　並び替え
 		<select class='form-control form-control-sm' style='width:auto;display:inline-block;' id='page_sort' onchange='change_sort(this.value);'>
             <option value='depart_asc'>所属</option>
@@ -304,53 +301,181 @@ function decryptData($encryptedData, $key) {
 
 <!-- <button id="test" onclick="setEncription()">変更</button> -->
 <script>
-    function setEncription(){
-        const postData = new FormData();
-        const xhr = new XMLHttpRequest();
-        xhr.open("POST", "setEncription", true);   
-        xhr.send(postData);
+//     function setEncription(){
+//         const postData = new FormData();
+//         const xhr = new XMLHttpRequest();
+//         xhr.open("POST", "setEncription", true);   
+//         xhr.send(postData);
 
-        xhr.onload = function() {
-        try {
-            if (xhr.status === 200) {
-                let responseData;
+//         xhr.onload = function() {
+//         try {
+//             if (xhr.status === 200) {
+//                 let responseData;
 
-                // JSON パースエラー処理
-                try {
-                    responseData = JSON.parse(xhr.responseText);
-                } catch (error) {
-                    console.error("JSON パースエラー:", error);
-                    alert("サーバーから無効な応答を受信しました。");
-                    return;
-                }
+//                 // JSON パースエラー処理
+//                 try {
+//                     responseData = JSON.parse(xhr.responseText);
+//                 } catch (error) {
+//                     console.error("JSON パースエラー:", error);
+//                     alert("サーバーから無効な応答を受信しました。");
+//                     return;
+//                 }
 
-            } else {
-                console.error("サーバーリクエスト失敗:", xhr.status, xhr.statusText);
-                alert("サーバーリクエストに失敗しました。もう一度試してください。");
-            }
-        } catch (e) {
-            console.error("予期しないエラーが発生:", e);
-            alert("エラーが発生しました。管理者にお問い合わせください。");
+//             } else {
+//                 console.error("サーバーリクエスト失敗:", xhr.status, xhr.statusText);
+//                 alert("サーバーリクエストに失敗しました。もう一度試してください。");
+//             }
+//         } catch (e) {
+//             console.error("予期しないエラーが発生:", e);
+//             alert("エラーが発生しました。管理者にお問い合わせください。");
+//         }
+//     };
+// }
+
+ const subOptions = {
+    gender: [
+    <?php
+      foreach ($genderArray as $g) {
+          if ($g == '1') {
+              echo "{ value: '1', text: '男' },";
+          } elseif ($g == '2') {
+              echo "{ value: '2', text: '女' },";
+          }
+      }
+    ?>
+  ],
+  employee_type: [
+    <?php
+      foreach ($typeArray as $e) {
+          if ($e == '1') {
+              echo "{ value: '1', text: '正社員' },";
+          } elseif ($e == '2') {
+              echo "{ value: '2', text: '契約社員' },";
+          } elseif ($e == '3') {
+            echo "{ value: '3', text: 'アルバイト' },";
+        } elseif ($e == '4') {
+            echo "{ value: '4', text: 'その他' },";
+        } elseif ($e == '5') {
+            echo "{ value: '5', text: '個人事業主' },";
+        } elseif ($e == '6') {
+            echo "{ value: '6', text: '役員' },";
         }
-    };
+    }
+    ?>
+  ],
+  depart_code: [
+    <?php foreach ($departCodeMap as $code => $label): ?>
+    { value: '<?= $code ?>', text: '<?= $label ?>' },
+  <?php endforeach; ?>
+  ],
+   position_code: [
+    <?php
+      // positionNameArray가 있다고 가정하고
+      foreach ($positionNameArray as $p) {
+        // 빈 값은 건너뛰기
+        if (empty($p)) continue;
+        echo "{ value: '{$p}', text: '{$p}' },";
+      }
+    ?>
+  ]
+};
+
+function select_sibori(selectedValue) {
+    console.log("選択された絞り込み種別:", selectedValue);
+  const subSelect = document.getElementById("page_sibori");
+  subSelect.innerHTML = "";
+
+  const defaultOption = document.createElement("option");
+  defaultOption.value = "";
+  defaultOption.text = "すべて";
+  subSelect.appendChild(defaultOption);
+
+  
+  if (selectedValue == '') {
+    location.href = "/resources/employee";
+    return;
+  }
+
+  if (subOptions[selectedValue]) {
+    subOptions[selectedValue].forEach(option => {
+      const opt = document.createElement("option");
+      opt.value = option.value;
+      opt.text = option.text;
+      subSelect.appendChild(opt);
+    });
+  }
 }
 
+function change_sibori(val) {
 
-function change_sibori(val){
- 	showon();
- 	location.href='/resources/employee?&sort=<?php echo $this->sort?>&sibori='+val+'&search_key=<?php echo $this->search_key?>';
- }
- function change_sort(val){
- 	showon();
- 	location.href='/resources/employee?&sort='+val+'&sibori=<?php echo $this->sibori?>&search_key=<?php echo $this->search_key?>';
- }
- function search_start(val){
- 	showon();
- 	location.href='/resources/employee?&sort=<?php echo $this->sort?>&sibori=<?php echo $this->sibori?>&search_key='+val;
- }
+  const subSelect = document.getElementById("page_sibori");
+  const selectedText = subSelect.options[subSelect.selectedIndex].text;
+
+  const firstSelect = document.getElementById("select_sibori");
+  const selectedFirst = firstSelect.value;
+
+  const sort = "<?php echo $this->sort ?>";
+  const search_key = "<?php echo $this->search_key ?>";
+
+  const url = "/resources/employee"
+    + "?sort=" + encodeURIComponent(sort)
+    + "&sibori_first=" + encodeURIComponent(selectedFirst)
+    + "&sibori_second=" + encodeURIComponent(val)
+    + "&search_key=" + encodeURIComponent(search_key);
+
+  location.href = url;
+}
+
+function change_sort(val){
+  showon();
+
+  const siboriFirst = "<?= $_GET['sibori_first'] ?? '' ?>";
+  const siboriSecond = "<?= $_GET['sibori_second'] ?? '' ?>";
+  const searchKey = "<?= $this->search_key ?>";
+
+  const url = "/resources/employee"
+    + "?sort=" + encodeURIComponent(val)
+    + "&sibori_first=" + encodeURIComponent(siboriFirst)
+    + "&sibori_second=" + encodeURIComponent(siboriSecond)
+    + "&search_key=" + encodeURIComponent(searchKey);
+
+  location.href = url;
+}
+function search_start(val){
+  showon();
+
+  const siboriFirst = "<?= $_GET['sibori_first'] ?? '' ?>";
+  const siboriSecond = "<?= $_GET['sibori_second'] ?? '' ?>";
+  const sort = "<?= $this->sort ?>";
+
+  const url = "/resources/employee"
+    + "?sort=" + encodeURIComponent(sort)
+    + "&sibori_first=" + encodeURIComponent(siboriFirst)
+    + "&sibori_second=" + encodeURIComponent(siboriSecond)
+    + "&search_key=" + encodeURIComponent(val);
+
+  location.href = url;
+}
+
  function check_enter(e){
 	if ( e.keyCode == 13 || ( e.keyCode === 13 && (e.shiftKey === true || e.ctrlKey === true || e.altKey === true) )) {
  		search_start($("#search_key").val());
 	}
  }
+
+</script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const siboriFirst = "<?= $siboriFirst ?>";
+  const siboriSecond = "<?= $siboriSecond ?>";
+  if (siboriFirst) {
+    select_sibori(siboriFirst);
+    setTimeout(() => {
+      const subSelect = document.getElementById("page_sibori");
+      if (siboriSecond) {
+        subSelect.value = siboriSecond;
+      }
+    }, 100); // 약간의 지연 후 적용
+  }
+});
 </script>

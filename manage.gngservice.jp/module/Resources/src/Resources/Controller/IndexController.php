@@ -1913,10 +1913,14 @@ class IndexController extends AbstractActionController
 
 		if($q['sort']==''){$q['sort']='depart_asc';}
         $vm->sort=$q['sort'];
-        if($q['sibori']==''){$q['sibori']='';}
-        $vm->sibori=$q['sibori'];
+		if($q['sibori_first']==''){$q['sibori_first']='';}
+        $vm->sibori_first=$q['sibori_first'];
+		if($q['sibori_second']==''){$q['sibori_second']='';}
+        $vm->sibori_second=$q['sibori_second'];
 		$vm->search_key=str_replace("'",'"',$q['search_key']);
 
+		$vm->siboriFirst = $q['sibori_first'] ?? '';
+		$vm->siboriSecond = $q['sibori_second'] ?? '';
 		$check_keys = [
 			'my_number',
 			'company_tel_1', 'company_tel_2', 'company_tel_3',
@@ -1939,9 +1943,48 @@ class IndexController extends AbstractActionController
 			'resident_card_name_1', 'resident_card_name_2',
 			'permanent_residency'
 		];
-		$q['allload'] = 'yes'; // 강제로 전체 불러오도록
+		$q['allload'] = 'yes';
 		
 		$vm->employeelist = $tbl->getEmployeeList($q);
+		$allParams = $q;
+		$allParams['sibori_first'] = '';
+		$allParams['sibori_second'] = '';
+		$allParams['search_key'] = '';
+		$allParams['sort'] = 'depart_asc';
+		$allParams['allload'] = 'yes';
+		$allEmployeeList = $tbl->getEmployeeList($allParams);
+		$genderArray = [];
+		$typeArray = [];
+		$positionNameArray = [];
+		$departCodeMap = [];
+		
+		foreach ($allEmployeeList as $k) {
+			$gender = $k['gender'];
+			$employee_type = $k['employee_type'];
+			$position = $k['position_name'];
+			$depart_code= $k['depart_code'];
+			$depart_first_name = $k['depart_first_name'];
+			$depart_name = $k['depart_name'];
+			$combined = trim($depart_first_name . $depart_name);
+	
+			if ($gender !== null && !in_array($gender, $genderArray)) {
+					$genderArray[] = $gender;
+			}
+			if ($employee_type !== null && !in_array($employee_type, $typeArray)) {
+					$typeArray[] = $employee_type;
+			}
+			if ($position !== null && !in_array($position, $positionNameArray)) {
+					$positionNameArray[] = $position;
+			}
+			if (!empty($depart_code) && !isset($departCodeMap[$depart_code])) {
+        $departCodeMap[$depart_code] = $combined;
+    	}
+	}
+
+		$vm->genderArray = $genderArray;
+		$vm->typeArray = $typeArray;
+		$vm->positionNameArray = $positionNameArray;
+		$vm->departCodeMap = $departCodeMap;
 
 		$check_results = [];
 		
