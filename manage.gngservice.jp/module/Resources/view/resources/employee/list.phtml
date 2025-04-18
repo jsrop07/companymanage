@@ -407,23 +407,23 @@ function select_sibori(selectedValue) {
 }
 
 function change_sibori(val) {
+    showon();
+    const subSelect = document.getElementById("page_sibori");
+    const selectedText = subSelect.options[subSelect.selectedIndex].text;
 
-  const subSelect = document.getElementById("page_sibori");
-  const selectedText = subSelect.options[subSelect.selectedIndex].text;
+    const firstSelect = document.getElementById("select_sibori");
+    const selectedFirst = firstSelect.value;
 
-  const firstSelect = document.getElementById("select_sibori");
-  const selectedFirst = firstSelect.value;
+    const sort = "<?php echo $this->sort ?>";
+    const search_key = "<?php echo $this->search_key ?>";
 
-  const sort = "<?php echo $this->sort ?>";
-  const search_key = "<?php echo $this->search_key ?>";
+    const url = "/resources/employee"
+        + "?sort=" + encodeURIComponent(sort)
+        + "&sibori_first=" + encodeURIComponent(selectedFirst)
+        + "&sibori_second=" + encodeURIComponent(val)
+        + "&search_key=" + encodeURIComponent(search_key);
 
-  const url = "/resources/employee"
-    + "?sort=" + encodeURIComponent(sort)
-    + "&sibori_first=" + encodeURIComponent(selectedFirst)
-    + "&sibori_second=" + encodeURIComponent(val)
-    + "&search_key=" + encodeURIComponent(search_key);
-
-  location.href = url;
+    location.href = url;
 }
 
 function change_sort(val){
