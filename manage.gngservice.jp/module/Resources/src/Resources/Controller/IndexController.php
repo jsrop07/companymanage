@@ -2714,8 +2714,8 @@ class IndexController extends AbstractActionController
 			$this->loginCheck();
 			$config=$this->getServiceLocator()->get('config');
 			$tbl=$this->getServiceLocator()->get('ResourcesTable');
-	    $param['config'] = $this->getConfig();
-    	$encryptionKey = $param['config']['encryptionKey'];
+			$param['config'] = $this->getConfig();
+			$encryptionKey = $param['config']['encryptionKey'];
 
 			$p=$this->params()->fromPost();
 			$q=$this->params()->fromQuery();
@@ -2727,9 +2727,9 @@ class IndexController extends AbstractActionController
 			unset($_SESSION['adminInfo']['UW']);
 	
 			$vm->employeelist=$tbl->getEmployeeList($q);
-				$vm->employeelist->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
-				$vm->employeelist->setItemCountPerPage(1000);
-				$vm->allgroupmaster=$tbl->getAllGroupMaster();
+			$vm->employeelist->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+			$vm->employeelist->setItemCountPerPage(1000);
+			$vm->allgroupmaster=$tbl->getAllGroupMaster();
 			$this->layout()->setVariables(array('config'=>$config));
 			$vm->setTemplate("resources/employee/mynumber");
 			$vm->work_status=strip_tags(stripslashes($q['work_status']));

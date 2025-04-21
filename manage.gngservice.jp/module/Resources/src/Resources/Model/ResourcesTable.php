@@ -1022,7 +1022,7 @@ class ResourcesTable {
             $qry->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != ''))");
         }
 
-        $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender","birthday"=>"birthday","company_tel_1"=>"company_tel_1","company_tel_2"=>"company_tel_2","company_tel_3"=>"company_tel_3","near_station"=>"near_station"),"INNER");
+        $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender","birthday"=>"birthday","company_tel_1"=>"company_tel_1","company_tel_2"=>"company_tel_2","company_tel_3"=>"company_tel_3","near_station"=>"near_station","address_1"=>"address_1","address_2"=>"address_2"),"INNER");
         $qry->join("employee_info_3",new Expression("employee_info_1.employee_idx=employee_info_3.employee_idx"),array("my_number"=>"my_number","health_insurance_no"=>"health_insurance_no","pension_insurance_no"=>"pension_insurance_no","emp_insurance_date"=>"emp_insurance_date","emp_insurance_no"=>"emp_insurance_no","bank_code"=>"bank_code","branch_code"=>"branch_code"
         ,"bank_number"=>"bank_number","bank_name_kana_1"=>"bank_name_kana_1","bank_name_kana_2"=>"bank_name_kana_2","bank_name_kanji_1"=>"bank_name_kanji_1","bank_name_kanji_2"=>"bank_name_kanji_2"
         ),"INNER");
