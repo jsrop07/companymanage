@@ -286,7 +286,7 @@
 					</select>日
 				</div>
 			</div>
-			<div class='form-group row'>
+			<!-- <div class='form-group row'>
 				<label class='col-sm-3 text-right'> マイナンバー</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='my_number_msgbox'></p>
@@ -294,7 +294,7 @@
 					<input type='text' class='form-control form-control-sm' name='my_number_2' value='' maxlength='4' placeholder='5678' style='display:inline-block;width:60px;'/> -
 					<input type='text' class='form-control form-control-sm' name='my_number_3' value='' maxlength='4' placeholder='9012' style='display:inline-block;width:60px;'/>
 				</div>
-			</div>
+			</div> -->
 			<div class='form-group row'>
 				<label class='col-sm-3 text-right'> 個人携帯<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
@@ -545,9 +545,9 @@
 
 <div class='maincontent'>
 	<div class='card employee_insert' style='margin-top:10px;'>
-		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">国籍・パスポート＆在留資格情報</div>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">在留資格情報</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-			<div class='form-group row'>
+		<div class='form-group row'>
 				<label class='col-sm-3 text-right'> 国籍 <span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<select name='nationality' id='nationality' class='form-control form-control-sm' style='width:auto;display:inline-block;' onchange='cng_nationality(this.value);'>
@@ -559,6 +559,93 @@
 				</div>
 			</div>
 			<div id='nations'>
+			<div class='form-group row'>
+					<label class='col-sm-3 text-right'>在留カード記載の英語名</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='passport_expire_msgbox'></p>
+						<input type='text' class='form-control form-control-sm' name='resident_card_name_1' value='' placeholder='Kin' style='display:inline-block;width:247px;'/>
+						<input type='text' class='form-control form-control-sm' name='resident_card_name_2' value='' placeholder='Tarou' style='display:inline-block;width:248px;'/>
+					</div>
+				</div>	
+				<div class='form-group row'>
+					<label class='col-sm-3 text-right'> 在留資格</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='visa_code_msgbox'></p>
+						<select name='visa_code' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+							<?php foreach($this->master_visa as $v):?>
+								<option value='<?php echo $v['visa_code']?>'><?php echo $v['visa_name']?></option>
+							<?php endforeach?>
+						</select>
+					</div>
+				</div>
+				<div class='form-group row'>
+					<label class='col-sm-3 text-right'> 在留期間</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='resident_expire_msgbox'></p>
+						<select name='resident_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+							<option value=''> ---- </option>
+							<?php for($i=1;$i<20;$i++):?>
+								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
+							<?php 
+							endfor?>
+						</select>年
+						</div>
+				</div>
+				<div class='form-group row'>
+					<label class='col-sm-3 text-right'> 在留カード番号</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='resident_card_msgbox'></p>
+						<input type='text' class='form-control form-control-sm' name='resident_card_1' value='' maxlength='2' placeholder='12' style='display:inline-block;width:40px;'/> -
+						<input type='text' class='form-control form-control-sm' name='resident_card_2' value='' maxlength='8' placeholder='34567890' style='display:inline-block;width:100px;'/> -
+						<input type='text' class='form-control form-control-sm' name='resident_card_3' value='' maxlength='2' placeholder='12' style='display:inline-block;width:40px;'/>
+					</div>
+				</div>
+				
+				<div class='form-group row'>
+					<label class='col-sm-3 text-right'> 在留カード期間（満了日）</label>
+					<div class='col-sm-9'>
+						<p class='error_text' id='resident_card_expire_msgbox'></p>
+						<select name='resident_card_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+							<option value=''> ---- </option>
+							<?php for($i=0;$i<100;$i++):?>
+								<option style='text-align:right;' value='<?php echo (date("Y")-10+$i)?>'><?php echo (date("Y")-10+$i)?></option>
+							<?php 
+							endfor?>
+						</select>年
+						<select name='resident_card_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=12;$i++):?>
+								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>月
+						<select name='resident_card_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+							<option value=''> -- </option>
+							<?php for($i=1;$i<=31;$i++):?>
+								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
+							<?php endfor?>
+						</select>日
+					</div>
+				</div>
+				<!-- <div class='form-group row'>
+				<label class='col-sm-3 text-right'> 永住権</label>
+				<div class='col-sm-9'>
+					<select name='permanent_residency' id='permanent_residency' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+						<option value=''> ---- </option>
+						<option value='0'>X</option>
+						<option value='1'>O</option>
+					</select>
+				</div>
+			</div> -->
+			</div>	
+
+			</div>
+		</div>
+	</div>
+
+	<div class='maincontent'>
+		<div class='card employee_insert' style='margin-top:10px;'>
+			<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">パスポート情報</div>
+				<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 				<div class='form-group row'>
 					<label class='col-sm-3 text-right'> パスポート番号</label>
 					<div class='col-sm-9'>
@@ -590,95 +677,43 @@
 							<?php endfor?>
 						</select>日
 					</div>
+				</div> 
 				</div>
-				<div class='form-group row'>
-					<label class='col-sm-3 text-right'> 在留資格</label>
+			</div>
+		</div>
+
+		<div class='maincontent'>
+		<div class='card employee_insert' style='margin-top:10px;'>
+			<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;"> マイナンバー情報</div>
+				<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+					<div class='form-group row'>
+					<label class='col-sm-3 text-right'> マイナンバー</label>
 					<div class='col-sm-9'>
-						<p class='error_text' id='visa_code_msgbox'></p>
-						<select name='visa_code' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-							<?php foreach($this->master_visa as $v):?>
-								<option value='<?php echo $v['visa_code']?>'><?php echo $v['visa_name']?></option>
-							<?php endforeach?>
-						</select>
+						<p class='error_text' id='my_number_msgbox'></p>
+						<input type='text' class='form-control form-control-sm' name='my_number_1' value='' maxlength='4' placeholder='1234' style='display:inline-block;width:60px;'/> -
+						<input type='text' class='form-control form-control-sm' name='my_number_2' value='' maxlength='4' placeholder='5678' style='display:inline-block;width:60px;'/> -
+						<input type='text' class='form-control form-control-sm' name='my_number_3' value='' maxlength='4' placeholder='9012' style='display:inline-block;width:60px;'/>
 					</div>
 				</div>
+				
 				<div class='form-group row'>
-					<label class='col-sm-3 text-right'> 在留期間</label>
+					<label class='col-sm-3 text-right'>有効期間</label>
 					<div class='col-sm-9'>
-						<p class='error_text' id='resident_expire_msgbox'></p>
-						<select name='resident_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
-							<option value=''> ---- </option>
-							<?php for($i=1;$i<20;$i++):?>
-								<option style='text-align:right;' value='<?php echo ($i)?>'><?php echo ($i)?></option>
-							<?php 
-							endfor?>
-						</select>年
-	<!-- 					<select name='resident_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-							<option value=''> -- </option>
-							<?php for($i=1;$i<=12;$i++):?>
-								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
-							<?php endfor?>
-						</select>月
-						<select name='resident_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-							<option value=''> -- </option>
-							<?php for($i=1;$i<=31;$i++):?>
-								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
-							<?php endfor?>
-						</select>日
-	-->				</div>
-				</div>
-	<!-- 			<div class='form-group row'>
-					<label class='col-sm-3 text-right'> 在留許可年月日</label>
-					<div class='col-sm-9'>
-						<p class='error_text' id='resident_apply_msgbox'></p>
-						<select name='resident_apply_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
+						<p class='error_text' id='my_number_expire_msgbox'></p>
+						<select name='my_number_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
 							<option value=''> ---- </option>
 							<?php for($i=0;$i<100;$i++):?>
 								<option style='text-align:right;' value='<?php echo (date("Y")-10+$i)?>'><?php echo (date("Y")-10+$i)?></option>
 							<?php 
 							endfor?>
 						</select>年
-						<select name='resident_apply_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<select name='my_number_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
 							<option value=''> -- </option>
 							<?php for($i=1;$i<=12;$i++):?>
 								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
 							<?php endfor?>
 						</select>月
-						<select name='resident_apply_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-							<option value=''> -- </option>
-							<?php for($i=1;$i<=31;$i++):?>
-								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
-							<?php endfor?>
-						</select>日
-					</div>
-				</div> -->
-				<div class='form-group row'>
-					<label class='col-sm-3 text-right'> 在留カード番号</label>
-					<div class='col-sm-9'>
-						<p class='error_text' id='resident_card_msgbox'></p>
-						<input type='text' class='form-control form-control-sm' name='resident_card_1' value='' maxlength='2' placeholder='12' style='display:inline-block;width:40px;'/> -
-						<input type='text' class='form-control form-control-sm' name='resident_card_2' value='' maxlength='8' placeholder='34567890' style='display:inline-block;width:100px;'/> -
-						<input type='text' class='form-control form-control-sm' name='resident_card_3' value='' maxlength='2' placeholder='12' style='display:inline-block;width:40px;'/>
-					</div>
-				</div>
-				<div class='form-group row'>
-					<label class='col-sm-3 text-right'> 在留カード期間（満了日）</label>
-					<div class='col-sm-9'>
-						<p class='error_text' id='resident_card_expire_msgbox'></p>
-						<select name='resident_card_expire_y' class='form-control form-control-sm' style='display:inline-block;width:80px;text-align:right;'>
-							<option value=''> ---- </option>
-							<?php for($i=0;$i<100;$i++):?>
-								<option style='text-align:right;' value='<?php echo (date("Y")-10+$i)?>'><?php echo (date("Y")-10+$i)?></option>
-							<?php 
-							endfor?>
-						</select>年
-						<select name='resident_card_expire_m' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
-							<option value=''> -- </option>
-							<?php for($i=1;$i<=12;$i++):?>
-								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
-							<?php endfor?>
-						</select>月
-						<select name='resident_card_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
+						<select name='my_number_expire_d' class='form-control form-control-sm' style='display:inline-block;width:60px;text-align:right;'>
 							<option value=''> -- </option>
 							<?php for($i=1;$i<=31;$i++):?>
 								<option style='text-align:right;' value='<?php echo substr("0".$i,-2,2)?>'><?php echo ($i)?></option>
@@ -686,42 +721,28 @@
 						</select>日
 					</div>
 				</div>
-				<div class='form-group row'>
-					<label class='col-sm-3 text-right'> 在留カード名前（ALPHABET）</label>
-					<div class='col-sm-9'>
-						<p class='error_text' id='passport_expire_msgbox'></p>
-						<input type='text' class='form-control form-control-sm' name='resident_card_name_1' value='' placeholder='Kin' style='display:inline-block;width:247px;'/>
-						<input type='text' class='form-control form-control-sm' name='resident_card_name_2' value='' placeholder='Tarou' style='display:inline-block;width:248px;'/>
+
+				</div>
+			</div>
+		</div>
+
+
+	<div class='maincontent'>
+		<div class='card employee_insert' style='margin-top:10px;'>
+			<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">メモ（管理画面のみ表示される）</div>
+				<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+					<div class='form-group row' style='border-bottom:0;'>
+						<label class='col-sm-3 text-right'> メモ</label>
+						<div class='col-sm-9'>
+							<p class='error_text' id='employee_memo_msgbox'></p>
+							<textarea class='form-control form-control-sm' rows='4' name='employee_memo'></textarea>
+						</div>
 					</div>
 				</div>
-				<div class='form-group row'>
-				<label class='col-sm-3 text-right'> 永住権</label>
-				<div class='col-sm-9'>
-					<select name='permanent_residency' id='permanent_residency' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
-						<option value=''> ---- </option>
-						<option value='0'>X</option>
-						<option value='1'>O</option>
-					</select>
-				</div>
-			</div>
 			</div>
 		</div>
 	</div>
-</div>
-<div class='maincontent'>
-	<div class='card employee_insert' style='margin-top:10px;'>
-		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">メモ（管理画面のみ表示される）</div>
-		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3 text-right'> メモ</label>
-				<div class='col-sm-9'>
-					<p class='error_text' id='employee_memo_msgbox'></p>
-					<textarea class='form-control form-control-sm' rows='4' name='employee_memo'></textarea>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
+
 <div class='text-center' style='margin-top:20px;'>
 	<a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employee";return false;'>戻る</a>
 	<input type='submit' class='btn btn-warning' onclick='chk_employee_form(document.getElementById("employee_form"),"direct");return false;' value='保存'/>

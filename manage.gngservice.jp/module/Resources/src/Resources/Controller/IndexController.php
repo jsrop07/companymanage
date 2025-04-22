@@ -1703,6 +1703,57 @@ class IndexController extends AbstractActionController
 							}
 							break;
 
+					case 'uploadmynumberfrontDirect':
+						$f1=explode("/",$_FILES['file']['tmp_name']);
+	
+						if(sizeof($f1)<2){
+							$f1=explode("\\",$_FILES['file']['tmp_name']);
+						}
+						if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
+							$ext="jpg";
+						}else if(strstr($_FILES['file']['type'],"png")){
+							$ext="png";
+							
+						}else if(strstr($_FILES['file']['type'],"gif")){
+							$ext="gif";
+						}else{
+							$return='error';
+						}
+						if($return!='error'){
+							$f2=$f1[sizeof($f1)-1].".".$ext;
+							@mkdir($_SERVER['DOCUMENT_ROOT'].'/mynumber_front/');
+							move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/mynumber_front/'.$_POST['employee_idx']);
+							$return='OK';
+							$vm->filename=$f2;
+						}
+						break;
+	
+	
+						case 'uploadmynumberbackDirect':
+							$f1=explode("/",$_FILES['file']['tmp_name']);
+		
+							if(sizeof($f1)<2){
+								$f1=explode("\\",$_FILES['file']['tmp_name']);
+							}
+							if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
+								$ext="jpg";
+							}else if(strstr($_FILES['file']['type'],"png")){
+								$ext="png";
+								
+							}else if(strstr($_FILES['file']['type'],"gif")){
+								$ext="gif";
+							}else{
+								$return='error';
+							}
+							if($return!='error'){
+								$f2=$f1[sizeof($f1)-1].".".$ext;
+								@mkdir($_SERVER['DOCUMENT_ROOT'].'/mynumber_back/');
+								move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/mynumber_back/'.$_POST['employee_idx']);
+								$return='OK';
+								$vm->filename=$f2;
+							}
+							break;
+
 			case 'get_group_list':
 				$ret=$tbl->getGroupList($this->params()->fromPost('g1'),$this->params()->fromPost('g2'),$this->params()->fromPost('g3'));
 				$rr=[];
@@ -1923,6 +1974,7 @@ class IndexController extends AbstractActionController
 		$vm->siboriSecond = $q['sibori_second'] ?? '';
 		$check_keys = [
 			'my_number',
+			'my_number_expire',
 			'company_tel_1', 'company_tel_2', 'company_tel_3',
 			'near_station',
 			'health_insurance_no',
@@ -1990,7 +2042,6 @@ class IndexController extends AbstractActionController
 		
 		foreach ($vm->employeelist as $r) {
 			$check_key = 0;
-			
 			foreach ($check_keys as $key) {
 				if (!isset($r[$key]) || trim($r[$key]) === '') {
 					$check_key = 1; // 하나라도 누락되면 1로 설정
@@ -2298,6 +2349,12 @@ class IndexController extends AbstractActionController
 				if($mergedata['married']=='' || $mergedata['married']=='0'){ $mergedata['married']='2'; }
 				if($mergedata['bank_type']==''){ $mergedata['bank_type']='1'; }
 				if($mergedata['visa_code']==''){ $mergedata['visa_code']='01'; }
+
+				if($mergedata['my_number_expire']!=''){
+					$mergedata['my_number_expire_y']=(substr($mergedata['my_number_expire'],0,4));
+					$mergedata['my_number_expire_m']=(substr($mergedata['my_number_expire'],4,2));
+					$mergedata['my_number_expire_d']=(substr($mergedata['my_number_expire'],-2,2));
+				}
 
 				$vm->last_employee_no=$mergedata['employee_no'];
 				$vm->s=$mergedata;

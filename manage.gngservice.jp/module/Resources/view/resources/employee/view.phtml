@@ -619,7 +619,7 @@
 							case "1": echo "O";break;}?>
 						</div>
 					</div> -->
-					<div class='form-group row' style='border:0;'>
+					<!-- <div class='form-group row' style='border:0;'>
 						<label class='col-sm-3'>パスポート</label>
 						<div class='col-sm-9'>
 							<?php if($this->data['data4']['passport']!=''):?>
@@ -648,8 +648,8 @@
 							</div>
 							</div>
             </div>
-						</div>
-					</div>
+						</div> -->
+					<!-- </div> -->
 				</div>
 			<?php endif?>
 		</div>
@@ -694,8 +694,8 @@
 					<div class='form-group row'>
 						<label class='col-sm-3'>有効期間</label>
 						<div class='col-sm-9'>
-							<?php if($this->data['data4']['resident_card_expire']!=''):?>
-								<?php echo $this->data['data4']['resident_card_expire']?>
+							<?php if($this->data['data4']['passport_expire']!=''):?>
+								<?php echo $this->data['data4']['passport_expire']?>
 							<?php else:?>
 								<span style='color:#aaaaaa;'>未登録</span>
 							<?php endif?>
@@ -727,27 +727,27 @@
 
           <div class="d-flex align-items-center" style="gap:20px;">
           <div style="height:200px">
-                  <?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/resident_front/'.$this->data['data1']['employee_idx'])): ?>
-                      <img class='memberImage' src='/resident_front/<?php echo $this->data['data1']['employee_idx']?>' style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
+                  <?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/mynumber_front/'.$this->data['data1']['employee_idx'])): ?>
+                      <img class='memberImage' src='/mynumber_front/<?php echo $this->data['data1']['employee_idx']?>' style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
                   <?php else: ?>
                       <img class='memberImage' src='/img/upload_card.png'style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
                   <?php endif ?>
                   <div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
                     <?php         /*20240820 - 自分の所属ではない場合表示しない*/
                       $perm = json_decode($_SESSION['userInfo']['permission']);
-                      if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='residentcardfront();return false;'>マイナンバーカード登録（表）</button><?php } ?>
+                      if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='mynumbercardfront();return false;'>マイナンバーカード登録（表）</button><?php } ?>
                   </div>
 								</div>
                 <div style="height:200px">
-                  <?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/resident_back/'.$this->data['data1']['employee_idx'])): ?>
-                      <img class='memberImage' src='/resident_back/<?php echo $this->data['data1']['employee_idx']?>' style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
+                  <?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/mynumber_back/'.$this->data['data1']['employee_idx'])): ?>
+                      <img class='memberImage' src='/mynumber_back/<?php echo $this->data['data1']['employee_idx']?>' style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
                   <?php else: ?>
                       <img class='memberImage' src='/img/upload_card.png'style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
                   <?php endif ?>
                   <div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
                     <?php         /*20240820 - 自分の所属ではない場合表示しない*/
                       $perm = json_decode($_SESSION['userInfo']['permission']);
-                      if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='residentcardback();return false;'>マイナンバーカード登録（裏）</button><?php } ?>
+                      if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='mynumbercardback();return false;'>マイナンバーカード登録（裏）</button><?php } ?>
                   </div>
 								</div>
           </div>
@@ -757,8 +757,8 @@
       <div class="form-group row">
         <label class="col-sm-3">有効期間</label>
         <div class="col-sm-9">
-          <?php if ($this->data['data4']['resident_card_expire'] != ''): ?>
-            <?php echo $this->data['data4']['resident_card_expire'] ?>
+          <?php if ($this->data['data3']['my_number_expire'] != ''): ?>
+            <?php echo $this->data['data3']['my_number_expire'] ?>
           <?php else: ?>
             <span style="color:#aaaaaa;">未登録</span>
           <?php endif; ?>
@@ -812,7 +812,7 @@
 			</div>
 			<div class='form-group row' style=''>
 				<label class='col-sm-3'>パスワード</label>
-				<div class='col-sm-9' style='margin:10px 0;'>
+				<div class='col-sm-9' style=''>
 					<?php if($this->data['dataapp']['password']=='gngs1234'):?>
 						現在初期パスワードです。
 					<?php else:?>
@@ -986,6 +986,50 @@
 </div>
 
 
+<div class="modal fade" id="mynumberfront" tabindex="-1" role="dialog" aria-labelledby="mynumberfront" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+	<form method='post'>
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">写真登録</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      	<input type='file' id='frontmynumberupload' name='frontmynumberupload' onchange='upload_mynumberfront(this);return false;'/>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+      </div>
+    </div>
+	</form>
+  </div>
+</div>
+
+
+<div class="modal fade" id="mynumberback" tabindex="-1" role="dialog" aria-labelledby="mynumberback" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+	<form method='post'>
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalCenterTitle">写真登録</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      	<input type='file' id='backmynumberupload' name='backmynumberupload' onchange='upload_mynumberback(this);return false;'/>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+      </div>
+    </div>
+	</form>
+  </div>
+</div>
+
+
 
 <script type='text/javascript'>
 $('#photoupload').on('show.bs.modal', function () {
@@ -1004,7 +1048,13 @@ $('#passportupload').on('show.bs.modal', function () {
 
 });
 
+$('#mynumberfront').on('show.bs.modal', function () {
 
+});
+
+$('#mynumberback').on('show.bs.modal', function () {
+
+});
 
 function password_reset(){
 	if(confirm("本当にリセットしますか？")){
@@ -1144,6 +1194,69 @@ function upload_passport(ids){
 	};
 	$.ajax(
 		"/resources/api/uploadpassportDirect", postData
+	).done(function(response){
+		if(response.return=='OK'){
+			console.log("okok")
+			location.reload();
+		}else{
+			alert('ERROR');
+		}
+	});
+}
+
+
+function mynumbercardfront(){
+    $('#mynumberfront').modal('show');
+}
+function upload_mynumberfront(ids){
+	var fd = new FormData();
+	if ($("input[name='frontmynumberupload']").val()!== '') {
+		fd.append( "file", $("input[name='frontmynumberupload']").prop("files")[0] );
+	}
+	fd.append("dir",$("#frontmynumberupload").val());
+	fd.append("filename",'preview_file');
+	fd.append("employee_idx",'<?php echo $this->data['data1']['employee_idx']?>');
+	var postData = {
+		type : "POST",
+		dataType : "json",
+		data : fd,
+
+		processData : false,
+		contentType : false
+	};
+	$.ajax(
+		"/resources/api/uploadmynumberfrontDirect", postData
+	).done(function(response){
+		if(response.return=='OK'){
+			console.log("okok")
+			location.reload();
+		}else{
+			alert('ERROR');
+		}
+	});
+}
+
+function mynumbercardback(){
+    $('#mynumberback').modal('show');
+}
+function upload_mynumberback(ids){
+	var fd = new FormData();
+	if ($("input[name='backmynumberupload']").val()!== '') {
+		fd.append( "file", $("input[name='backmynumberupload']").prop("files")[0] );
+	}
+	fd.append("dir",$("#backmynumberupload").val());
+	fd.append("filename",'preview_file');
+	fd.append("employee_idx",'<?php echo $this->data['data1']['employee_idx']?>');
+	var postData = {
+		type : "POST",
+		dataType : "json",
+		data : fd,
+
+		processData : false,
+		contentType : false
+	};
+	$.ajax(
+		"/resources/api/uploadmynumberbackDirect", postData
 	).done(function(response){
 		if(response.return=='OK'){
 			console.log("okok")
