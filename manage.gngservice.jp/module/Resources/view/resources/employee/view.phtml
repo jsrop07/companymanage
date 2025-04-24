@@ -177,7 +177,7 @@
 
 <div class="maincontent">
 	<div class='card employee_insert' style='margin-top:10px;'>
-		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">基本情報</div>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">個人情報</div>
 		<div class='card-body'>
 			<div class='form-group row'>
 				<?php if($this->data['data1']['employee_type']=='1'):?>
@@ -214,6 +214,17 @@
 						<?php endif?>
 					</div>
 				<?php endif?>
+			</div>
+			<div class='form-group row'<?php if($this->data['data4']['nationality']=='01'):?> style='border:0;'<?php endif?>>
+				<label class='col-sm-3'>国籍</label>
+				<div class='col-sm-9'>
+					<?php switch($this->data['data4']['nationality']){
+						case "01": echo "日本";break;
+						case "02": echo "韓国";break;
+						case "03": echo "中国";break;
+						case "04": echo "大満";break;
+					}?>
+				</div>
 			</div>
 			<div class='form-group row'>
 				<label class='col-sm-3'>性別</label>
@@ -375,15 +386,15 @@
 
 <div class="maincontent">
 	<div class='card employee_insert' style='margin-top:10px;'>
-		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">厚生年金・健康保健・雇用保険</div>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">厚生年金・健康保険・雇用保険</div>
 		<div class='card-body'>
 			<div class='form-group row'>
-				<label class='col-sm-3'>健康保</label>
+				<label class='col-sm-3'>被保険者整理番号</label>
 				<div class='col-sm-9'>
 					<?php
 					if($this->data['data3']['health_insurance_no']!=''){
-						echo "記号 ".substr($this->data['data3']['health_insurance_no'],0,8);
-						echo "　番号 ".substr($this->data['data3']['health_insurance_no'],8,5);
+						// echo "記号 ".substr($this->data['data3']['health_insurance_no'],0,8);
+						echo "番号 ".substr($this->data['data3']['health_insurance_no'],8,5);
 						/*
 						if($this->data['data3']['health_insurance_date']!=''):
 							?>（<?php echo $this->data['data3']['health_insurance_date']?>交付）<?php
@@ -395,10 +406,11 @@
 						echo "<span style='color:#aaaaaa;'>未登録</span>";
 					}
 					?>
-				</div>
+					<span style="font-weight:bold;color:var(--black1, #444)">（取得日）</span>
+					</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'>基礎年金</label>
+				<label class='col-sm-3'>基礎年金番号</label>
 				<div class='col-sm-9'>
 					<?php
 					if($this->data['data3']['pension_insurance_no']!=''){
@@ -408,10 +420,12 @@
 						echo "<span style='color:#aaaaaa;'>未登録</span>";
 					}
 					?>
+					<span style="font-weight:bold;color:var(--black1, #444)">　　　　　 （取得日）</span>
 				</div>
+				
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3'>雇用保険</label>
+				<label class='col-sm-3'>雇用保険被保険者番号</label>
 				<div class='col-sm-9'>
 					<?php
 					if($this->data['data3']['emp_insurance_no']!=''){
@@ -521,13 +535,7 @@
 	<div class='card employee_insert' style='margin-top:10px;'>
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">在留資格情報</div>
 		<div class='card-body'>
-		<div class='form-group row'>
-						<label class='col-sm-3'>在留カード記載の英語名</label>
-						<div class='col-sm-9'>
-							<?php echo $this->data['data4']['resident_card_name_1']?> <?php echo $this->data['data4']['resident_card_name_2']?>
-						</div>
-					</div>
-			<div class='form-group row'<?php if($this->data['data4']['nationality']=='01'):?> style='border:0;'<?php endif?>>
+			<!-- <div class='form-group row'<?php if($this->data['data4']['nationality']=='01'):?> style='border:0;'<?php endif?>>
 				<label class='col-sm-3'>国籍</label>
 				<div class='col-sm-9'>
 					<?php switch($this->data['data4']['nationality']){
@@ -537,9 +545,15 @@
 						case "04": echo "大満";break;
 					}?>
 				</div>
-			</div>
+			</div> -->
 			<?php if($this->data['data4']['nationality']!='01'):?>
 				<div id='nations'>
+				<div class='form-group row'>
+						<label class='col-sm-3'>在留カード記載の英語名</label>
+						<div class='col-sm-9'>
+							<?php echo $this->data['data4']['resident_card_name_1']?> <?php echo $this->data['data4']['resident_card_name_2']?>
+						</div>
+					</div>
 					<div class='form-group row'>
 						<label class='col-sm-3'>在留資格</label>
 						<div class='col-sm-9'>
@@ -818,6 +832,8 @@
 					<?php else:?>
 						変更済み 
 					<?php endif?>
+					<a class='btn btn-warning' href='#none' onclick='password_reset();return false;'>パスワードリセット</a>
+
 				</div>
 			</div>
 			<div class='form-group row' style='display:none;'>
@@ -832,13 +848,12 @@
 </div>
 <div class="container-fluid">
 
-	<div style='float:right;margin-top:32px;'>
+	<div style='text-align:center;margin-top:32px;'>
 	<!-- 	<a class='btn btn-warning' href='/attendance/log_member?employee_idx=<?php echo $this->data['data1']['employee_idx']?>&dates=<?php echo date("Y-m")?>'>勤怠情報見る</a> -->
 		<a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employee";return false;'>戻る</a>
 		<?php /*20240820 - 自分の所属ではない場合表示しない*/
 	$perm = json_decode($_SESSION['userInfo']['permission']);
 	if($perm->edit!='n' && $perm->delete!='n'){?>
-			<a class='btn btn-warning' href='#none' onclick='password_reset();return false;'>パスワードリセット</a>
 			<a class='btn btn-danger' href='/resources/employeewrite?idx=<?php echo $this->data['data1']['employee_idx']?>'>修正</a>
 		<?php }?>
 	</div>
@@ -1081,35 +1096,35 @@ function password_reset(){
 
 	}
 }
-function photouploadstart(){
-    $('#photoupload').modal('show');
-}
-function upload_photo(ids){
-	var fd = new FormData();
-	if ($("input[name='fileupload']").val()!== '') {
-		fd.append( "file", $("input[name='fileupload']").prop("files")[0] );
-	}
-	fd.append("dir",$("#fileupload").val());
-	fd.append("filename",'preview_file');
-	fd.append("employee_idx",'<?php echo $this->data['data1']['employee_idx']?>');
-	var postData = {
-		type : "POST",
-		dataType : "json",
-		data : fd,
+// function photouploadstart(){
+//     $('#photoupload').modal('show');
+// }
+// function upload_photo(ids){
+// 	var fd = new FormData();
+// 	if ($("input[name='fileupload']").val()!== '') {
+// 		fd.append( "file", $("input[name='fileupload']").prop("files")[0] );
+// 	}
+// 	fd.append("dir",$("#fileupload").val());
+// 	fd.append("filename",'preview_file');
+// 	fd.append("employee_idx",'<?php echo $this->data['data1']['employee_idx']?>');
+// 	var postData = {
+// 		type : "POST",
+// 		dataType : "json",
+// 		data : fd,
 
-		processData : false,
-		contentType : false
-	};
-	$.ajax(
-		"/resources/api/uploadProfilePhotoDirect", postData
-	).done(function(response){
-		if(response.return=='OK'){
-			location.reload();
-		}else{
-			alert('ERROR');
-		}
-	});
-}
+// 		processData : false,
+// 		contentType : false
+// 	};
+// 	$.ajax(
+// 		"/resources/api/uploadProfilePhotoDirect", postData
+// 	).done(function(response){
+// 		if(response.return=='OK'){
+// 			location.reload();
+// 		}else{
+// 			alert('ERROR');
+// 		}
+// 	});
+// }
 
 function residentcardfront(){
     $('#residentfront').modal('show');

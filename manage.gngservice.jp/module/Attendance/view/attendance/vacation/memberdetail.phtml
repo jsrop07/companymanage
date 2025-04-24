@@ -70,38 +70,43 @@ if($perm->edit=='n' && $perm->delete=='n' && substr($this->data['depart_code'],0
     <div class='card'>
         <div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">休暇情報</div>
         <div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+            <?php
+                $currentYear = date('Y');             // 현재 연도 (예: 2025)
+                $prevYear = $currentYear - 1;         // 전년도 (예: 2024)
+                $twoYearsAgo = $currentYear - 2;      // 전전년도 (예: 2023)
+            ?>
             <div class='form-group row'>
-                <label class='col-sm-4'>前々年度の残日数</label>
+                <label class='col-sm-4'><?php echo $twoYearsAgo ?>年度の残日数</label>
                 <div class='col-sm-8'>
                     <?php echo $zenzensum?>日
                 </div>
             </div>
             <div class='form-group row'>
-                <label class='col-sm-4'>前年度の付与日数</label>
+                <label class='col-sm-4'><?php echo $prevYear ?>年度の付与日数</label>
                 <div class='col-sm-8'>
                     <?php echo number_format($this->data['holidays_prevyear'])?>日
                 </div>
             </div>
             <div class='form-group row'>
-                <label class='col-sm-4'>前年度の使用日数</label>
+                <label class='col-sm-4'><?php echo $prevYear ?>年度の使用日数</label>
                 <div class='col-sm-8'>
                     <?php echo number_format($this->data['holidays_prevyear_used'])?>日
                 </div>
             </div>
             <div class='form-group row'>
-                <label class='col-sm-4'>前年度の残日数</label>
+                <label class='col-sm-4'><?php echo $prevYear ?>年度の残日数</label>
                 <div class='col-sm-8'> 
                     <?php echo number_format($remainPrev)?>日
                 </div>
             </div>
             <div class='form-group row'>
-                <label class='col-sm-4'>今年度の付与日数</label>
+                <label class='col-sm-4'><?php echo $currentYear ?>年度の付与日数</label>
                 <div class='col-sm-8'> 
                     <?php echo number_format($this->data['holidays'])?>日
                 </div>
             </div>
             <div class='form-group row'>
-                <label class='col-sm-4'>今年度の使用日数</label>
+                <label class='col-sm-4'><?php echo $currentYear ?>年度の使用日数</label>
                 <div class='col-sm-8'>
                 <?php echo number_format($this->data['holidays_used'])?>日
                 </div>

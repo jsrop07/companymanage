@@ -47,7 +47,7 @@
 	<input type='hidden' id='actionstep' name='actionstep' value=''/>
 <div class='maincontent'>
 	<div class='card employee_insert'>
-		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">基本情報</div>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">個人情報</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 			<div class='form-group row'>
 				<label class='col-sm-3 text-right'>社員区分<span class='red'>必須</span> </label>
@@ -252,6 +252,17 @@
 	<div class='card employee_insert' style='margin-top:10px;'>
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">社員情報</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
+		<div class='form-group row'>
+				<label class='col-sm-3 text-right'> 国籍 <span class='red'>必須</span></label>
+				<div class='col-sm-9'>
+					<select name='nationality' id='nationality' class='form-control form-control-sm' style='width:auto;display:inline-block;' onchange='cng_nationality(this.value);'>
+						<option value='01'>日本</option>
+						<option value='02'>韓国</option>
+						<option value='03'>中国</option>
+						<option value='04'>大満</option>
+					</select>
+				</div>
+			</div>
 			<div class='form-group row'>
 				<label class='col-sm-3 text-right'> 性別 <span class='red'>必須</span></label>
 				<div class='col-sm-9'>
@@ -369,7 +380,7 @@
 
 <div class='maincontent'>
 	<div class='card employee_insert' style='margin-top:10px;'>
-		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">厚生年金・健康保健・雇用保険</div>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">厚生年金・健康保険・雇用保険</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 	<!-- 		<div class='form-group row'>
 				<label class='col-sm-3 text-right'> 健康保険交付日</label>
@@ -401,7 +412,7 @@
 				</div>
 			</div> -->
 			<div class='form-group row' style='border-bottom:0;'>
-				<label class='col-sm-3 text-right'>健康保険番号 </label>
+				<label class='col-sm-3 text-right'>被保険者整理番号 </label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='health_insurance_no_msgbox'></p>
 					記号
@@ -419,7 +430,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3 text-right'>雇用保険取得日</label>
+				<label class='col-sm-3 text-right'>雇用保険被保険者番号</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='emp_insurance_date_msgbox'></p>
 					<select name='emp_insurance_date_y1' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
@@ -547,7 +558,7 @@
 	<div class='card employee_insert' style='margin-top:10px;'>
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">在留資格情報</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-		<div class='form-group row'>
+		<!-- <div class='form-group row'>
 				<label class='col-sm-3 text-right'> 国籍 <span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<select name='nationality' id='nationality' class='form-control form-control-sm' style='width:auto;display:inline-block;' onchange='cng_nationality(this.value);'>
@@ -557,7 +568,7 @@
 						<option value='04'>大満</option>
 					</select>
 				</div>
-			</div>
+			</div> -->
 			<div id='nations'>
 			<div class='form-group row'>
 					<label class='col-sm-3 text-right'>在留カード記載の英語名</label>
