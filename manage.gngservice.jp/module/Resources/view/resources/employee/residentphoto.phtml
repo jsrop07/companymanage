@@ -1,0 +1,223 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">社員情報管理</li>
+    <li class="breadcrumb-item"><a href='/resources/employee'>社員一覧</a></li>
+    <?php if($this->s['employee_idx']!=''):?>
+    	<li class="breadcrumb-item"><?php echo $this->s['employee_name_kanji_1']?> <?php echo $this->s['employee_name_kanji_2']?></li>
+    <?php endif?>
+    <?php if($this->s['employee_idx']!=''):?>
+	    <li class="breadcrumb-item active"><a href='/resources/employeewrite?idx=<?php echo $this->s['employee_idx']?>'>社員情報修正</a></li>
+    <?php else:?>
+	    <li class="breadcrumb-item active"><a href='/resources/employeewrite'>社員登録</a></li>
+	<?php endif?>
+  </ol>
+</nav>
+<!-- 作成日：2024/02/15(layout_sw) -->
+<h1><img src="/img/ic_menu07_round_bl.svg">
+<?php if($this->s['employee_idx']==''):?>
+	社員登録
+	<?php else:?>
+		社員情報修正
+	<?php endif?>(在留カード)</h1>
+	<!-- ここまで -->
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.img_back{width:100%;height:350px;border:1px solid #aaaaaa;vertical-align:middle;display:table;}
+	.img_preview_back{z-index:1;position:absolute;top:0;left:0;margin-top:150px;text-align:center;width:100%;}
+	#preview_image_front{position:relative;z-index:33;width:100%;border:1px solid red;}
+	#preview_image_back{position:relative;z-index:33;width:100%;border:1px solid red;}
+</style>
+
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/resources/employeewrite_3step' id='employee_form_2step' onsubmit='chk_employee_form(this);return false;'>
+	<input type='hidden' name='face_file'/>
+	<!-- <input type='hidden' id='actionstep' name='actionstep' value='save'/> -->
+
+</form>
+<input type='file' name='fileuploadfront' id='fileuploadfront' style='display:none;' onchange='upload_front(this);return false;'/>
+<input type='file' name='fileuploadback' id='fileuploadback' style='display:none;' onchange='upload_back(this);return false;'/>
+<div class='maincontent'>
+	<div class='card employee_insert'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">在留カード</div>
+		<div class='card-body' style="display:flex">
+			<div class='form-group row'>
+				<div class='col-sm-3'>
+					<div class='img_back' style='text-align:center;position:relative;width:300px;'>
+						<img src='' id='preview_image_front' display='none'/>
+						<div class='img_preview_back'>プレビュー</div>
+					</div>
+				</div>
+				<div class='col-sm-9'>
+					<button onclick='document.getElementById("fileuploadfront").click();return false;' class='btn btn-primary' style='margin-top:380px;margin-left:-65px;'>在留カード登録（表）</button>
+				</div>
+			</div>
+
+      <div class='form-group row'>
+				<div class='col-sm-3'>
+					<div class='img_back' style='text-align:center;position:relative;width:300px;'>
+						<img src='' id='preview_image_back' display='none'/>
+						<div class='img_preview_back'>プレビュー</div>
+					</div>
+				</div>
+				<div class='col-sm-9'>
+					<button onclick='document.getElementById("fileuploadback").click();return false;' class='btn btn-primary' style='margin-top:380px;margin-left:-60px;'>在留カード登録（裏）</button>
+				</div>
+			</div>
+
+
+		</div>
+	</div>
+</div>
+
+
+
+<div class='text-center' style='margin-top:20px;'>
+<a href='#none' class='btn btn-secondary' onclick='history.go(-1);;return false;'>戻る</a>
+<input type='button' class='btn btn-danger' onclick='upload_photo_direct()' value='保存'/>
+</div>
+<input type="hidden" id="uploaded_preview_filename_front" name="uploaded_preview_filename_front" value="">
+<input type="hidden" id="uploaded_preview_filename_back" name="uploaded_preview_filename_back" value="">
+
+<script type='text/javascript'>
+	f = document.getElementById("employee_form");
+
+	<?php 
+	$imgexists_front = false;
+	$imgexists_back = false;
+
+	if (sizeof($s) > 0):
+		foreach ($s as $k => $v): ?>
+			try { f.<?php echo $k ?>.value = '<?php echo str_replace("<br />", "\\n", $v) ?>'; } catch(e) {}
+
+			<?php if ($k == 'face_file'): ?>
+				document.getElementById("preview_image_front").src = '<?php echo $v ?>';
+				<?php $imgexists_front = true; ?>
+			<?php endif; ?>
+
+			<?php if ($k == 'face_file_back'): ?>
+				document.getElementById("preview_image_back").src = '<?php echo $v ?>';
+				<?php $imgexists_back = true; ?>
+			<?php endif; ?>
+
+		<?php endforeach;
+	endif;
+	?>
+
+	<?php if ($s['data1']['employee_idx'] != '' || $imgexists_front == false): ?>
+		<?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/resident_front/'.$s['data1']['employee_idx'])): ?>
+			if (document.getElementById("preview_image_front").src == '' || document.getElementById("preview_image_front").src == location.href) {
+				document.getElementById("preview_image_front").src = '<?php echo '/resident_front/'.$s['data1']['employee_idx'] ?>';
+			}
+		<?php endif; ?>
+	<?php endif; ?>
+
+	<?php if ($s['data1']['employee_idx'] != '' || $imgexists_back == false): ?>
+		<?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/resident_back/'.$s['data1']['employee_idx'])): ?>
+			if (document.getElementById("preview_image_back").src == '' || document.getElementById("preview_image_back").src == location.href) {
+				document.getElementById("preview_image_back").src = '<?php echo '/resident_back/'.$s['data1']['employee_idx'] ?>';
+			}
+		<?php endif; ?>
+	<?php endif; ?>
+</script>
+
+
+
+
+<script type='text/javascript'>
+	function upload_front(ids){
+	var fd = new FormData();
+	if ($("input[name='fileuploadfront']").val()!== '') {
+		fd.append( "file", $("input[name='fileuploadfront']").prop("files")[0] );
+	}
+	fd.append("dir",$("#fileuploadfront").val());
+	fd.append("filename",'preview_file');
+	fd.append("employee_idx",'<?php echo $this->s['data1']['employee_idx']?>');
+	var postData = {
+		type : "POST",
+		dataType : "json",
+		data : fd,
+
+		processData : false,
+		contentType : false
+	};
+	$.ajax("/resources/api/uploadProfilePhoto", postData)
+	.done(function(response){
+		if(response.return == 'OK'){
+			document.getElementById("preview_image_front").src = '/upload_preview/' + response.filename;
+			document.getElementById("preview_image_front").style.display = 'table-cell';
+
+			// 👉 파일 이름을 히든 필드에 저장
+			$("#uploaded_preview_filename_front").val(response.filename);
+		}else{
+			alert('ERROR');
+		}
+	});
+	}
+
+
+  function upload_back(ids){
+	var fd = new FormData();
+	if ($("input[name='fileuploadback']").val()!== '') {
+		fd.append( "file", $("input[name='fileuploadback']").prop("files")[0] );
+	}
+	fd.append("dir",$("#fileuploadback").val());
+	fd.append("filename",'preview_file2');
+	fd.append("employee_idx",'<?php echo $this->s['data1']['employee_idx']?>');
+	var postData = {
+		type : "POST",
+		dataType : "json",
+		data : fd,
+
+		processData : false,
+		contentType : false
+	};
+	$.ajax("/resources/api/uploadProfilePhoto2", postData)
+	.done(function(response){
+		if(response.return == 'OK'){
+			document.getElementById("preview_image_back").src = '/upload_preview2/' + response.filename;
+			document.getElementById("preview_image_back").style.display = 'table-cell';
+
+			// 👉 파일 이름을 히든 필드에 저장
+			$("#uploaded_preview_filename_back").val(response.filename);
+		}else{
+			alert('ERROR');
+		}
+	});
+	}
+
+
+	function upload_photo_direct() {
+    var fd = new FormData();
+    fd.append("employee_idx", '<?php echo $s['data1']['employee_idx']?>');
+    fd.append("front_filename", $("#uploaded_preview_filename_front").val());
+    fd.append("back_filename", $("#uploaded_preview_filename_back").val());
+
+    var postData = {
+        type: "POST",
+        dataType: "json",
+        data: fd,
+        processData: false,
+        contentType: false
+    };
+
+    $.ajax("/resources/api/uploadresidentDirect", postData)
+    .done(function(response) {
+        if (response.return == 'OK') {
+            alert("保存しました。");
+            location.href = '/resources/employeeview?idx=<?php echo $s['data1']['employee_idx']?>';
+        } else {
+            alert('ERROR');
+        }
+    });
+}
+
+
+
+
+</script>
+
+
+
+

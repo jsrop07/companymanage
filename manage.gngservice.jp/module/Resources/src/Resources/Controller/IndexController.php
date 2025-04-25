@@ -1581,178 +1581,278 @@ class IndexController extends AbstractActionController
 			case 'search_company_mail':
 				$return=$tbl->searchCompanyMail($this->params()->fromPost('company_mail'));
 				break;
+
+
 			case 'uploadProfilePhoto':
-				$f1=explode("/",$_FILES['file']['tmp_name']);
-				if(sizeof($f1)<2){
-					$f1=explode("\\",$_FILES['file']['tmp_name']);
+				$f1 = explode("/", $_FILES['file']['tmp_name']);
+				if (sizeof($f1) < 2) {
+						$f1 = explode("\\", $_FILES['file']['tmp_name']);
 				}
-				if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
-					$ext="jpg";
-				}else if(strstr($_FILES['file']['type'],"png")){
-					$ext="png";
-				}else if(strstr($_FILES['file']['type'],"gif")){
-					$ext="gif";
-				}else{
-					$return='error';
+		
+				if (strstr($_FILES['file']['type'], "jpg") || strstr($_FILES['file']['type'], "jpeg")) {
+						$ext = "jpg";
+				} elseif (strstr($_FILES['file']['type'], "png")) {
+						$ext = "png";
+				} elseif (strstr($_FILES['file']['type'], "gif")) {
+						$ext = "gif";
+				} else {
+						$return = 'error';
 				}
-				if($return!='error'){
-					$f2=$f1[sizeof($f1)-1].".".$ext;
-					@mkdir($_SERVER['DOCUMENT_ROOT'].'/upload_preview/');
-					move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/upload_preview/'.$f2);
-					$return='OK';
-					$vm->filename=$f2;
+		
+				if ($return != 'error') {
+						$f2 = $f1[sizeof($f1) - 1] . "." . $ext;
+						@mkdir($_SERVER['DOCUMENT_ROOT'] . '/upload_preview/');
+						move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'] . '/upload_preview/' . $f2);
+						$return = 'OK';
+						$vm->filename = $f2;
 				}
 				break;
+
+
+			case 'uploadProfilePhoto2':
+				$f1 = explode("/", $_FILES['file']['tmp_name']);
+				if (sizeof($f1) < 2) {
+						$f1 = explode("\\", $_FILES['file']['tmp_name']);
+				}
+		
+				if (strstr($_FILES['file']['type'], "jpg") || strstr($_FILES['file']['type'], "jpeg")) {
+						$ext = "jpg";
+				} elseif (strstr($_FILES['file']['type'], "png")) {
+						$ext = "png";
+				} elseif (strstr($_FILES['file']['type'], "gif")) {
+						$ext = "gif";
+				} else {
+						$return = 'error';
+				}
+		
+				if ($return != 'error') {
+						$f2 = $f1[sizeof($f1) - 1] . "." . $ext;
+						@mkdir($_SERVER['DOCUMENT_ROOT'] . '/upload_preview2/');
+						move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'] . '/upload_preview2/' . $f2);
+						$return = 'OK';
+						$vm->filename = $f2;
+				}
+				break;
+			
+
 			case 'uploadProfilePhotoDirect':
-				$f1=explode("/",$_FILES['file']['tmp_name']);
-				if(sizeof($f1)<2){
-					$f1=explode("\\",$_FILES['file']['tmp_name']);
-				}
-				if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
-					$ext="jpg";
-				}else if(strstr($_FILES['file']['type'],"png")){
-					$ext="png";
-				}else if(strstr($_FILES['file']['type'],"gif")){
-					$ext="gif";
-				}else{
-					$return='error';
-				}
-				if($return!='error'){
-					$f2=$f1[sizeof($f1)-1].".".$ext;
-					@mkdir($_SERVER['DOCUMENT_ROOT'].'/member_face/');
-					move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/member_face/'.$_POST['employee_idx']);
-					$return='OK';
-					$vm->filename=$f2;
-				}
-				break;
-
-
-				case 'uploadresidentfrontDirect':
-					$f1=explode("/",$_FILES['file']['tmp_name']);
-
-					if(sizeof($f1)<2){
-						$f1=explode("\\",$_FILES['file']['tmp_name']);
-					}
-					if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
-						$ext="jpg";
-					}else if(strstr($_FILES['file']['type'],"png")){
-						$ext="png";
-						
-					}else if(strstr($_FILES['file']['type'],"gif")){
-						$ext="gif";
-					}else{
-						$return='error';
-					}
-					if($return!='error'){
-						$f2=$f1[sizeof($f1)-1].".".$ext;
-						@mkdir($_SERVER['DOCUMENT_ROOT'].'/resident_front/');
-						move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/resident_front/'.$_POST['employee_idx']);
-						$return='OK';
-						$vm->filename=$f2;
+					$filename = $p['filename']; // 새로 추가된 방식
+					$employee_idx = $p['employee_idx'];
+					$src = $_SERVER['DOCUMENT_ROOT'] . '/upload_preview/' . basename($filename);
+					$dst = $_SERVER['DOCUMENT_ROOT'] . '/member_face/' . $employee_idx; // 또는 .png 등 확장자 판단 가능
+			
+					@mkdir($_SERVER['DOCUMENT_ROOT'] . '/member_face/');
+			
+					if (file_exists($src)) {
+							copy($src, $dst); // 또는 rename()으로 이동도 가능
+							$return = 'OK';
+							$vm->filename = $employee_idx;
+					} else {
+							$return = 'error';
 					}
 					break;
+			
 
 
-					case 'uploadresidentbackDirect':
-						$f1=explode("/",$_FILES['file']['tmp_name']);
+			case 'uploadresidentDirect':
+				$employee_idx = $p['employee_idx'];
+				$front_filename = $p['front_filename'];
+				$back_filename = $p['back_filename'];
+		
+				@mkdir($_SERVER['DOCUMENT_ROOT'] . '/resident_front/');
+				@mkdir($_SERVER['DOCUMENT_ROOT'] . '/resident_back/');
+		
+				$return = 'error'; // 기본값
+				$saved = false;
+		
+				// 앞면 저장
+				if (!empty($front_filename)) {
+						$src_front = $_SERVER['DOCUMENT_ROOT'] . '/upload_preview/' . basename($front_filename);
+						$dst_front = $_SERVER['DOCUMENT_ROOT'] . '/resident_front/' . $employee_idx;
+		
+						if (file_exists($src_front)) {
+								copy($src_front, $dst_front);
+								$saved = true;
+						}
+				}
+		
+				// 뒷면 저장
+				if (!empty($back_filename)) {
+						$src_back = $_SERVER['DOCUMENT_ROOT'] . '/upload_preview2/' . basename($back_filename);
+						$dst_back = $_SERVER['DOCUMENT_ROOT'] . '/resident_back/' . $employee_idx;
+		
+						if (file_exists($src_back)) {
+								copy($src_back, $dst_back);
+								$saved = true;
+						}
+				}
+		
+				if ($saved) {
+						$return = 'OK';
+						$vm->filename = $employee_idx;
+				}
+		
+				break;
 	
-						if(sizeof($f1)<2){
-							$f1=explode("\\",$_FILES['file']['tmp_name']);
+			case 'uploadpassportDirect':
+				$filename = $p['filename']; // 새로 추가된 방식
+				$employee_idx = $p['employee_idx'];
+				$src = $_SERVER['DOCUMENT_ROOT'] . '/upload_preview/' . basename($filename);
+				$dst = $_SERVER['DOCUMENT_ROOT'] . '/passport/' . $employee_idx; // 또는 .png 등 확장자 판단 가능
+		
+				@mkdir($_SERVER['DOCUMENT_ROOT'] . '/passport/');
+		
+				if (file_exists($src)) {
+						copy($src, $dst); // 또는 rename()으로 이동도 가능
+						$return = 'OK';
+						$vm->filename = $employee_idx;
+				} else {
+						$return = 'error';
+				}
+				break;
+
+
+
+			case 'uploadmynumberDirect':
+				$employee_idx = $p['employee_idx'];
+				$front_filename = $p['front_filename'];
+				$back_filename = $p['back_filename'];
+		
+				@mkdir($_SERVER['DOCUMENT_ROOT'] . '/mynumber_front/');
+				@mkdir($_SERVER['DOCUMENT_ROOT'] . '/mynumber_back/');
+		
+				$return = 'error'; // 기본값
+				$saved = false;
+		
+				// 앞면 저장
+				if (!empty($front_filename)) {
+						$src_front = $_SERVER['DOCUMENT_ROOT'] . '/upload_preview/' . basename($front_filename);
+						$dst_front = $_SERVER['DOCUMENT_ROOT'] . '/mynumber_front/' . $employee_idx;
+		
+						if (file_exists($src_front)) {
+								copy($src_front, $dst_front);
+								$saved = true;
 						}
-						if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
-							$ext="jpg";
-						}else if(strstr($_FILES['file']['type'],"png")){
-							$ext="png";
-							
-						}else if(strstr($_FILES['file']['type'],"gif")){
-							$ext="gif";
-						}else{
-							$return='error';
+				}
+				
+						// 뒷면 저장
+						if (!empty($back_filename)) {
+								$src_back = $_SERVER['DOCUMENT_ROOT'] . '/upload_preview2/' . basename($back_filename);
+								$dst_back = $_SERVER['DOCUMENT_ROOT'] . '/mynumber_back/' . $employee_idx;
+				
+								if (file_exists($src_back)) {
+										copy($src_back, $dst_back);
+										$saved = true;
+								}
 						}
-						if($return!='error'){
-							$f2=$f1[sizeof($f1)-1].".".$ext;
-							@mkdir($_SERVER['DOCUMENT_ROOT'].'/resident_back/');
-							move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/resident_back/'.$_POST['employee_idx']);
-							$return='OK';
-							$vm->filename=$f2;
+				
+						if ($saved) {
+								$return = 'OK';
+								$vm->filename = $employee_idx;
 						}
+				
 						break;
 
-						case 'uploadpassportDirect':
-							$f1=explode("/",$_FILES['file']['tmp_name']);
-		
-							if(sizeof($f1)<2){
-								$f1=explode("\\",$_FILES['file']['tmp_name']);
-							}
-							if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
-								$ext="jpg";
-							}else if(strstr($_FILES['file']['type'],"png")){
-								$ext="png";
-								
-							}else if(strstr($_FILES['file']['type'],"gif")){
-								$ext="gif";
-							}else{
-								$return='error';
-							}
-							if($return!='error'){
-								$f2=$f1[sizeof($f1)-1].".".$ext;
-								@mkdir($_SERVER['DOCUMENT_ROOT'].'/passport/');
-								move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/passport/'.$_POST['employee_idx']);
-								$return='OK';
-								$vm->filename=$f2;
-							}
-							break;
-
-					case 'uploadmynumberfrontDirect':
-						$f1=explode("/",$_FILES['file']['tmp_name']);
+					// case 'uploadresidentbackDirect':
+					// 	$f1=explode("/",$_FILES['file']['tmp_name']);
 	
-						if(sizeof($f1)<2){
-							$f1=explode("\\",$_FILES['file']['tmp_name']);
-						}
-						if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
-							$ext="jpg";
-						}else if(strstr($_FILES['file']['type'],"png")){
-							$ext="png";
+					// 	if(sizeof($f1)<2){
+					// 		$f1=explode("\\",$_FILES['file']['tmp_name']);
+					// 	}
+					// 	if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
+					// 		$ext="jpg";
+					// 	}else if(strstr($_FILES['file']['type'],"png")){
+					// 		$ext="png";
 							
-						}else if(strstr($_FILES['file']['type'],"gif")){
-							$ext="gif";
-						}else{
-							$return='error';
-						}
-						if($return!='error'){
-							$f2=$f1[sizeof($f1)-1].".".$ext;
-							@mkdir($_SERVER['DOCUMENT_ROOT'].'/mynumber_front/');
-							move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/mynumber_front/'.$_POST['employee_idx']);
-							$return='OK';
-							$vm->filename=$f2;
-						}
-						break;
-	
-	
-						case 'uploadmynumberbackDirect':
-							$f1=explode("/",$_FILES['file']['tmp_name']);
+					// 	}else if(strstr($_FILES['file']['type'],"gif")){
+					// 		$ext="gif";
+					// 	}else{
+					// 		$return='error';
+					// 	}
+					// 	if($return!='error'){
+					// 		$f2=$f1[sizeof($f1)-1].".".$ext;
+					// 		@mkdir($_SERVER['DOCUMENT_ROOT'].'/resident_back/');
+					// 		move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/resident_back/'.$_POST['employee_idx']);
+					// 		$return='OK';
+					// 		$vm->filename=$f2;
+					// 	}
+					// 	break;
+
+						// case 'uploadpassportDirect':
+						// 	$f1=explode("/",$_FILES['file']['tmp_name']);
 		
-							if(sizeof($f1)<2){
-								$f1=explode("\\",$_FILES['file']['tmp_name']);
-							}
-							if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
-								$ext="jpg";
-							}else if(strstr($_FILES['file']['type'],"png")){
-								$ext="png";
+						// 	if(sizeof($f1)<2){
+						// 		$f1=explode("\\",$_FILES['file']['tmp_name']);
+						// 	}
+						// 	if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
+						// 		$ext="jpg";
+						// 	}else if(strstr($_FILES['file']['type'],"png")){
+						// 		$ext="png";
 								
-							}else if(strstr($_FILES['file']['type'],"gif")){
-								$ext="gif";
-							}else{
-								$return='error';
-							}
-							if($return!='error'){
-								$f2=$f1[sizeof($f1)-1].".".$ext;
-								@mkdir($_SERVER['DOCUMENT_ROOT'].'/mynumber_back/');
-								move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/mynumber_back/'.$_POST['employee_idx']);
-								$return='OK';
-								$vm->filename=$f2;
-							}
-							break;
+						// 	}else if(strstr($_FILES['file']['type'],"gif")){
+						// 		$ext="gif";
+						// 	}else{
+						// 		$return='error';
+						// 	}
+						// 	if($return!='error'){
+						// 		$f2=$f1[sizeof($f1)-1].".".$ext;
+						// 		@mkdir($_SERVER['DOCUMENT_ROOT'].'/passport/');
+						// 		move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/passport/'.$_POST['employee_idx']);
+						// 		$return='OK';
+						// 		$vm->filename=$f2;
+						// 	}
+						// 	break;
+
+					// case 'uploadmynumberfrontDirect':
+					// 	$f1=explode("/",$_FILES['file']['tmp_name']);
+	
+					// 	if(sizeof($f1)<2){
+					// 		$f1=explode("\\",$_FILES['file']['tmp_name']);
+					// 	}
+					// 	if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
+					// 		$ext="jpg";
+					// 	}else if(strstr($_FILES['file']['type'],"png")){
+					// 		$ext="png";
+							
+					// 	}else if(strstr($_FILES['file']['type'],"gif")){
+					// 		$ext="gif";
+					// 	}else{
+					// 		$return='error';
+					// 	}
+					// 	if($return!='error'){
+					// 		$f2=$f1[sizeof($f1)-1].".".$ext;
+					// 		@mkdir($_SERVER['DOCUMENT_ROOT'].'/mynumber_front/');
+					// 		move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/mynumber_front/'.$_POST['employee_idx']);
+					// 		$return='OK';
+					// 		$vm->filename=$f2;
+					// 	}
+					// 	break;
+	
+	
+					// 	case 'uploadmynumberbackDirect':
+					// 		$f1=explode("/",$_FILES['file']['tmp_name']);
+		
+					// 		if(sizeof($f1)<2){
+					// 			$f1=explode("\\",$_FILES['file']['tmp_name']);
+					// 		}
+					// 		if(strstr($_FILES['file']['type'],"jpg") || strstr($_FILES['file']['type'],"jpeg")){
+					// 			$ext="jpg";
+					// 		}else if(strstr($_FILES['file']['type'],"png")){
+					// 			$ext="png";
+								
+					// 		}else if(strstr($_FILES['file']['type'],"gif")){
+					// 			$ext="gif";
+					// 		}else{
+					// 			$return='error';
+					// 		}
+					// 		if($return!='error'){
+					// 			$f2=$f1[sizeof($f1)-1].".".$ext;
+					// 			@mkdir($_SERVER['DOCUMENT_ROOT'].'/mynumber_back/');
+					// 			move_uploaded_file($_FILES['file']['tmp_name'], $_SERVER['DOCUMENT_ROOT'].'/mynumber_back/'.$_POST['employee_idx']);
+					// 			$return='OK';
+					// 			$vm->filename=$f2;
+					// 		}
+					// 		break;
 
 			case 'get_group_list':
 				$ret=$tbl->getGroupList($this->params()->fromPost('g1'),$this->params()->fromPost('g2'),$this->params()->fromPost('g3'));
@@ -2128,6 +2228,9 @@ class IndexController extends AbstractActionController
 		if($data['data3']['health_insurance_date']!=''){
 			$data['data3']['health_insurance_date']=$tbl->wareki($data['data3']['health_insurance_date']);
 		}
+		if($data['data3']['pension_insurance_date']!=''){
+			$data['data3']['pension_insurance_date']=$tbl->wareki($data['data3']['pension_insurance_date']);
+		}
 		$_SESSION['adminInfo']['UW']=null;
 		$vm->data=$data;
 		$vm->salary_info = $tbl->getEmployeeSalary($q['idx']);
@@ -2389,33 +2492,30 @@ class IndexController extends AbstractActionController
 			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
 			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
 		}
+			$data=$tbl->getEmployeeInfo($q['idx']);
+			// $mergedata=array_merge($data['data1'],$data['data2']);
 
-		if($_SESSION['adminInfo']['UW']['idx']!=''){
-			$data=$tbl->getEmployeeInfo($_SESSION['adminInfo']['UW']['idx']);
-			$mergedata=array_merge($data['data1'],$data['data2']);
+			// if(is_array($data['data3'])){
+			// 	$mergedata=array_merge($mergedata,$data['data3']);
+			// }
+			// if(is_array($data['data4'])){
+			// 	$mergedata=array_merge($mergedata,$data['data4']);
+			// }
+			// if(is_array($data['data5'])){
+			// 	$mergedata=array_merge($mergedata,$data['data5']);
+			// }
 
-			if(is_array($data['data3'])){
-				$mergedata=array_merge($mergedata,$data['data3']);
-			}
-			if(is_array($data['data4'])){
-				$mergedata=array_merge($mergedata,$data['data4']);
-			}
-			if(is_array($data['data5'])){
-				$mergedata=array_merge($mergedata,$data['data5']);
-			}
+			$vm->s=$data;
+			// print_r($vm->s['data1']);exit;
+	
+		
 
-			$vm->s=array_merge($mergedata,$_SESSION['adminInfo']['UW']);
-		}else{
-			$vm->s=$_SESSION['adminInfo']['UW'];
-		}
-//		print_r($vm->s);
-		// print_r($p);exit;
-		if($p['actionstep']=='save'){
-			$last_idx = $tbl->saveEmployeeDataStep1($vm->s);
-            header('Content-Type: text/html; charset=utf-8');
-            echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/employeeview?idx=".$last_idx."';</script>";
-            exit;
-		}
+		// if($p['actionstep']=='save'){
+		// 	$last_idx = $tbl->saveEmployeeDataStep1($vm->s);
+    //         header('Content-Type: text/html; charset=utf-8');
+    //         echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/employeeview?idx=".$last_idx."';</script>";
+    //         exit;
+		// }
 		$this->layout()->setVariables(array('config'=>$config));
 		$vm->setTemplate("resources/employee/write_2step");
 		return $vm;
@@ -2766,6 +2866,80 @@ class IndexController extends AbstractActionController
 		return $vm;
 	}
 
+
+
+	public function employeeresidentAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+		if(!isset($_SESSION['adminInfo']['UW'])){
+			$_SESSION['adminInfo']['UW']='';
+		}
+		foreach($p as $k => $v){
+			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+		}
+			$data=$tbl->getEmployeeInfo($q['idx']);
+			$vm->s=$data;
+
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/residentphoto");
+		return $vm;
+	}
+
+
+	public function employeepassportAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+		if(!isset($_SESSION['adminInfo']['UW'])){
+			$_SESSION['adminInfo']['UW']='';
+		}
+		foreach($p as $k => $v){
+			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+		}
+			$data=$tbl->getEmployeeInfo($q['idx']);
+			$vm->s=$data;
+
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/passportphoto");
+		return $vm;
+	}
+
+	public function employeemynumberAction(){
+		$this->loginCheck();
+		$config=$this->getServiceLocator()->get('config');
+		$tbl=$this->getServiceLocator()->get('ResourcesTable');
+
+		$p=$this->params()->fromPost();
+		$q=$this->params()->fromQuery();
+		$r=$this->params()->fromRoute();
+		$vm=new ViewModel();
+		if(!isset($_SESSION['adminInfo']['UW'])){
+			$_SESSION['adminInfo']['UW']='';
+		}
+		foreach($p as $k => $v){
+			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
+			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
+		}
+			$data=$tbl->getEmployeeInfo($q['idx']);
+			$vm->s=$data;
+
+		$this->layout()->setVariables(array('config'=>$config));
+		$vm->setTemplate("resources/employee/mynumberphoto");
+		return $vm;
+	}
 
 		public function mynumberAction(){
 			$this->loginCheck();

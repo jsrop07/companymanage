@@ -32,6 +32,8 @@
 
 <form style='padding-top:0;padding-bottom:0;' method='post' action='/resources/employeewrite_3step' id='employee_form_2step' onsubmit='chk_employee_form(this);return false;'>
 	<input type='hidden' name='face_file'/>
+	<!-- <input type='hidden' id='actionstep' name='actionstep' value='save'/> -->
+
 </form>
 <input type='file' name='fileupload' id='fileupload' style='display:none;' onchange='upload_photo(this);return false;'/>
 <div class='maincontent'>
@@ -54,27 +56,29 @@
 </div>
 
 <div class='text-center' style='margin-top:20px;'>
-	<a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employeewrite?idx=<?php echo $this->s['idx']?>";return false;'>戻る</a>
-	<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form_2step"));return false;' value='次へ'/>
+<!-- <a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employeewrite?idx=<?php echo $this->s['data1']['idx']?>";return false;'>戻る</a> -->
+<a href='#none' class='btn btn-secondary' onclick='history.go(-1);;return false;'>戻る</a>
+<!-- <input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form_2step"));return false;' value='保存'/> -->
+<input type='button' class='btn btn-danger' onclick='upload_photo_direct()' value='保存'/>
 </div>
-
+<input type="hidden" id="uploaded_preview_filename" name="uploaded_preview_filename" value="">
 
 <script type='text/javascript'>
 	f=document.getElementById("employee_form");
 	<?php 
 	$imgexists=false;
-	if(sizeof($this->s)>0):
-	foreach($this->s as $k => $v):?>
+	if(sizeof($s)>0):
+	foreach($s as $k => $v):?>
 		try{ f.<?php echo $k?>.value='<?php echo str_replace("<br />","\\n",$v)?>'; }catch(e){}
 		<?php if($k=='face_file'):?>
 			document.getElementById("preview_image").src='<?php echo $v?>';
 		<?php $imgexists=true; endif?>
 	<?php endforeach; 
 	endif;
-	if($this->s['idx']!='' || $imgexists==false):
-		if(is_file($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$this->s['idx'])):?>
+	if($s['data1']['employee_idx']!='' || $imgexists==false):
+		if(is_file($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$s['data1']['employee_idx'])):?>
 			if(document.getElementById("preview_image").src=='' || document.getElementById("preview_image").src==location.href){
-				document.getElementById("preview_image").src='<?php echo '/member_face/'.$this->s['idx']?>';
+				document.getElementById("preview_image").src='<?php echo '/member_face/'.$s['data1']['employee_idx']?>';
 			}
 		<?php endif;
 	endif; ?>
@@ -84,38 +88,63 @@
 
 
 <script type='text/javascript'>
-	function chk_employee_form(f){
-		f.face_file.value=document.getElementById("preview_image").src;
-		f.submit();
-	}
+	// function chk_employee_form(f){
+	// 	f.face_file.value=document.getElementById("preview_image").src;
+	// 	f.submit();
+	// }
 	function upload_photo(ids){
-		var fd = new FormData();
-		if ($("input[name='fileupload']").val()!== '') {
-			fd.append( "file", $("input[name='fileupload']").prop("files")[0] );
-		}
-		fd.append("dir",$("#fileupload").val());
-		fd.append("filename",'preview_file');
-		var postData = {
-			type : "POST",
-			dataType : "json",
-			data : fd,
-
-			processData : false,
-			contentType : false
-		};
-		$.ajax(
-			"/resources/api/uploadProfilePhoto", postData
-		).done(function(response){
-			if(response.return=='OK'){
-				document.getElementById("preview_image").src='/upload_preview/'+response.filename;
-				document.getElementById("preview_image").style.display='table-cell';
-			}else{
-				alert('ERROR');
-			}
-		});
-
-
+	var fd = new FormData();
+	if ($("input[name='fileupload']").val()!== '') {
+		fd.append( "file", $("input[name='fileupload']").prop("files")[0] );
 	}
+	fd.append("dir",$("#fileupload").val());
+	fd.append("filename",'preview_file');
+	fd.append("employee_idx",'<?php echo $this->s['data1']['employee_idx']?>');
+	// alert(<?php echo $this->s['employee_idx']?>)
+	var postData = {
+		type : "POST",
+		dataType : "json",
+		data : fd,
+
+		processData : false,
+		contentType : false
+	};
+	$.ajax("/resources/api/uploadProfilePhoto", postData)
+	.done(function(response){
+		if(response.return == 'OK'){
+			document.getElementById("preview_image").src = '/upload_preview/' + response.filename;
+			document.getElementById("preview_image").style.display = 'table-cell';
+
+			// 👉 파일 이름을 히든 필드에 저장
+			$("#uploaded_preview_filename").val(response.filename);
+		}else{
+			alert('ERROR');
+		}
+	});
+	}
+
+	function upload_photo_direct() {
+	var fd = new FormData();
+	fd.append("filename", $("#uploaded_preview_filename").val());
+	fd.append("employee_idx", '<?php echo $s['data1']['employee_idx']?>');
+	var postData = {
+		type: "POST",
+		dataType: "json",
+		data: fd,
+		processData: false,
+		contentType: false
+	};
+
+	$.ajax("/resources/api/uploadProfilePhotoDirect", postData)
+	.done(function(response) {
+		if (response.return == 'OK') {
+			alert("保存しました。")
+			location.href='/resources/employeeview?idx=<?php echo $s['data1']['employee_idx']?>';
+		} else {
+			alert('ERROR');
+		}
+	});
+}
 
 
 

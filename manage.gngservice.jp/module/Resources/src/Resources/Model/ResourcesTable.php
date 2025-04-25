@@ -1730,6 +1730,22 @@ class ResourcesTable {
         // echo "f14\n";
             $s['health_insurance_date']=$se;
         }
+        if($s['pension_insurance_date_y1']!=''){
+            // echo "f11\n";
+                $se='';switch($s['pension_insurance_date_y1']){
+                    case "R":$se.="令和";break;
+                    case "H":$se.="平成";break;
+                    case "S":$se.="昭和";break;
+                }
+            // echo "f12\n";
+                $se=$this->seireki($se.$s['pension_insurance_date_y2']."年");
+            // echo "f13\n";
+                $se.=substr("0".$s['pension_insurance_date_m'],-2,2).substr("0".$s['pension_insurance_date_d'],-2,2);
+            // echo "f14\n";
+                $s['pension_insurance_date']=$se;
+            }
+
+
         if($s['my_number_1']!=''){
             $s['my_number']=$s['my_number_1'].$s['my_number_2'].$s['my_number_3'].$s['my_number_4'];
         }
@@ -1762,6 +1778,7 @@ class ResourcesTable {
             "my_number_expire"=>$s['my_number_expire'],
             "emp_insurance_date"=>$s['emp_insurance_date'],
             "emp_insurance_no"=>$s['emp_insurance_no'],
+            "pension_insurance_date"=>$s['pension_insurance_date'],
             "pension_insurance_no"=>$s['pension_insurance_no'],
             "health_insurance_date"=>$s['health_insurance_date'],
             "health_insurance_no"=>$s['health_insurance_no'],

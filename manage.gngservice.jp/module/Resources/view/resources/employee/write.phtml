@@ -382,8 +382,8 @@
 	<div class='card employee_insert' style='margin-top:10px;'>
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">厚生年金・健康保険・雇用保険</div>
 		<div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
-	<!-- 		<div class='form-group row'>
-				<label class='col-sm-3 text-right'> 健康保険交付日</label>
+			<div class='form-group row'>
+				<label class='col-sm-3 text-right'>被保険者整理取得日</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='health_insurance_date_msgbox'></p>
 					<select name='health_insurance_date_y1' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
@@ -410,15 +410,44 @@
 						<?php endfor?>
 					</select>
 				</div>
-			</div> -->
+			</div>
 			<div class='form-group row' style='border-bottom:0;'>
 				<label class='col-sm-3 text-right'>被保険者整理番号 </label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='health_insurance_no_msgbox'></p>
-					記号
-					<input type='text' class='form-control form-control-sm' name='health_insurance_no_1' value='19421337' maxlength='8' placeholder='19421337' style='display:inline-block;width:95px;'/>
+					<!-- 記号
+					<input type='text' class='form-control form-control-sm' name='health_insurance_no_1' value='19421337' maxlength='8' placeholder='19421337' style='display:inline-block;width:95px;'/> -->
 					番号
 					<input type='text' class='form-control form-control-sm' name='health_insurance_no_2' value='' maxlength='5' placeholder='90' style='display:inline-block;width:45px;'/>
+				</div>
+			</div>
+					<div class='form-group row'>
+				<label class='col-sm-3 text-right'> 基礎年金取得日</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='pension_insurance_date_msgbox'></p>
+					<select name='pension_insurance_date_y1' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+						<option value='R'>令和</option>
+						<option value='H'>平成</option>
+						<option value='S'>昭和</option>
+					</select>
+					<select name='pension_insurance_date_y2' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+						<option value=''> ---- </option>
+						<?php for($i=1;$i<=64;$i++):?>
+							<option value='<?php echo $i?>'><?php echo $i?>年</option>
+						<?php endfor?>
+					</select>
+					<select name='pension_insurance_date_m' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=12;$i++):?>
+							<option value='<?php echo $i?>'><?php echo $i?>月</option>
+						<?php endfor?>
+					</select>
+					<select name='pension_insurance_date_d' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
+						<option value=''> -- </option>
+						<?php for($i=1;$i<=31;$i++):?>
+							<option value='<?php echo $i?>'><?php echo $i?>日</option>
+						<?php endfor?>
+					</select>
 				</div>
 			</div>
 			<div class='form-group row'>
@@ -430,7 +459,7 @@
 				</div>
 			</div>
 			<div class='form-group row'>
-				<label class='col-sm-3 text-right'>雇用保険被保険者番号</label>
+				<label class='col-sm-3 text-right'>雇用被保護取得日</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='emp_insurance_date_msgbox'></p>
 					<select name='emp_insurance_date_y1' class='form-control form-control-sm' style='width:auto;display:inline-block;'>
@@ -755,14 +784,16 @@
 	</div>
 
 <div class='text-center' style='margin-top:20px;'>
-	<a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employee";return false;'>戻る</a>
-	<input type='submit' class='btn btn-warning' onclick='chk_employee_form(document.getElementById("employee_form"),"direct");return false;' value='保存'/>
+<!-- <a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employee";return false;'>戻る</a> -->
+<a href='#none' class='btn btn-secondary' onclick='history.go(-1)'>戻る</a>
 
-	<?php if($this->s['employee_idx']!=''):?>
+<input type='submit' class='btn btn-warning' onclick='chk_employee_form(document.getElementById("employee_form"),"direct");return false;' value='保存'/>
+
+	<!-- <?php if($this->s['employee_idx']!=''):?>
 	<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form"));return false;' value='続けて他の情報も修正'/>
 	<?php else:?>
 	<input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form"));return false;' value='次へ'/>
-	<?php endif?>		
+	<?php endif?>		 -->
 </div>
 </form>
 

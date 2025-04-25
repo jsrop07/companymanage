@@ -60,7 +60,7 @@
 				<img class='memberImage' src='/img/user_profile.png' style='width: 100%; height: 100%; object-fit: cover; display: block;' />
 			</div>
 		<?php endif ?>
-		<div style='text-align: center; padding-top: 16px; padding-bottom: 16px; min-width: 200px;'>
+		<div style='text-align: center; padding-top: 16px; padding-bottom: 8px; min-width: 200px;'>
 			<button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button>
 		</div>
 	</div>
@@ -72,10 +72,13 @@
 		<?php else: ?>
 				<img class='memberImage' src='/img/user_profile.png'style='max-width: 100%; max-height: 415px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
 		<?php endif ?>
-		<div style='text-align: center; padding-top: 16px; padding-bottom: 16px; min-width: 200px;'>
+		<div style='text-align: center; padding-top: 16px; padding-bottom: 8px; min-width: 200px;'>
 			<?php         /*20240820 - 自分の所属ではない場合表示しない*/
         $perm = json_decode($_SESSION['userInfo']['permission']);
-        if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='photouploadstart();return false;'>写真変更</button><?php } ?>
+        if($perm->edit!='n' && $perm->delete!='n'){
+					?>			<a class='btn btn-danger' href='/resources/employeewrite_2step?idx=<?php echo $this->data['data1']['employee_idx']?>'>写真変更</a>
+					<?php } 
+					?>
 		</div>
 	</div>
 <!-- ここまで -->
@@ -395,6 +398,12 @@
 					if($this->data['data3']['health_insurance_no']!=''){
 						// echo "記号 ".substr($this->data['data3']['health_insurance_no'],0,8);
 						echo "番号 ".substr($this->data['data3']['health_insurance_no'],8,5);
+						if($this->data['data3']['health_insurance_date']!=''):
+							?>　　　 （<?php echo $this->data['data3']['health_insurance_date']?>取得）<?php
+						else:
+							?>　　　　（<span style='color:#aaaaaa;'>取得日未登録</span>）<?php
+						endif;
+
 						/*
 						if($this->data['data3']['health_insurance_date']!=''):
 							?>（<?php echo $this->data['data3']['health_insurance_date']?>交付）<?php
@@ -406,7 +415,6 @@
 						echo "<span style='color:#aaaaaa;'>未登録</span>";
 					}
 					?>
-					<span style="font-weight:bold;color:var(--black1, #444)">（取得日）</span>
 					</div>
 			</div>
 			<div class='form-group row'>
@@ -416,11 +424,16 @@
 					if($this->data['data3']['pension_insurance_no']!=''){
 						echo substr($this->data['data3']['pension_insurance_no'],0,4);
 						echo "-".substr($this->data['data3']['pension_insurance_no'],-6,6);
+						if($this->data['data3']['pension_insurance_date']!=''):
+							?>   　（<?php echo $this->data['data3']['pension_insurance_date']?>取得）<?php
+						else:
+							?>　 （<span style='color:#aaaaaa;'>取得日未登録</span>）<?php
+						endif;
+
 					}else{
 						echo "<span style='color:#aaaaaa;'>未登録</span>";
 					}
 					?>
-					<span style="font-weight:bold;color:var(--black1, #444)">　　　　　 （取得日）</span>
 				</div>
 				
 			</div>
@@ -592,10 +605,8 @@
                   <?php else: ?>
                       <img class='memberImage' src='/img/upload_card.png'style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
                   <?php endif ?>
-                  <div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
-                    <?php         /*20240820 - 自分の所属ではない場合表示しない*/
-                      $perm = json_decode($_SESSION['userInfo']['permission']);
-                      if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='residentcardfront();return false;'>在留カード登録（表）</button><?php } ?>
+									<div style='margin-top:20px;margin-left:10px;padding-bottom: 8px; min-width: 200px;text-align:center'>
+										在留カード（表）
                   </div>
 								</div>
                 <div style="height:200px">
@@ -604,17 +615,20 @@
                   <?php else: ?>
                       <img class='memberImage' src='/img/upload_card.png'style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
                   <?php endif ?>
-                  <div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
-                    <?php         /*20240820 - 自分の所属ではない場合表示しない*/
-                      $perm = json_decode($_SESSION['userInfo']['permission']);
-                      if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='residentcardback();return false;'>在留カード登録（裏）</button><?php } ?>
+									<div style='margin-top:20px;margin-left:10px;padding-bottom: 8px; min-width: 200px;text-align:center'>
+									在留カード（裏）
                   </div>
+									<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+                      $perm = json_decode($_SESSION['userInfo']['permission']);
+                      if($perm->edit!='n' && $perm->delete!='n'){?>
+											<a class='btn btn-danger' href='/resources/employeeresident?idx=<?php echo $this->data['data1']['employee_idx']?>' style="margin-left:-45px;">写真変更</a>
+											<?php } ?>
 								</div>
               </div>
 						</div>
 					</div>
 
-					<div class='form-group row'>
+					<div class='form-group row' style="margin-top:30px">
 						<label class='col-sm-3'>在留期間</label>
 						<div class='col-sm-9'>
 							<?php if($this->data['data4']['resident_card_expire']!=''):?>
@@ -655,7 +669,7 @@
 							<?php else: ?>
 									<img class='memberImage' src='/img/upload_card.png'style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
 							<?php endif ?>
-							<div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
+							<div style='padding-top: 16px; padding-bottom: 8px; min-width: 200px;text-align:center'>
 								<?php         /*20240820 - 自分の所属ではない場合表示しない*/
 									$perm = json_decode($_SESSION['userInfo']['permission']);
 									if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='passportuploadstart();return false;'>パスポート登録</button><?php } ?>
@@ -696,16 +710,19 @@
 							<?php else: ?>
 									<img class='memberImage' src='/img/upload_card.png'style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
 							<?php endif ?>
-							<div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
-								<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+							<div style='margin-top:10px;padding-bottom: 8px; min-width: 200px;text-align:center'>
+							パスポート
+							</div>
+							<?php         /*20240820 - 自分の所属ではない場合表示しない*/
 									$perm = json_decode($_SESSION['userInfo']['permission']);
-									if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='passportuploadstart();return false;'>パスポート登録</button><?php } ?>
+									if($perm->edit!='n' && $perm->delete!='n'){?>
+											<a class='btn btn-danger' href='/resources/employeepassport?idx=<?php echo $this->data['data1']['employee_idx']?>' style="margin-left:50px;">写真変更</a>
+											<?php } ?>
 							</div>
 							</div>
-            				</div>
 						</div>
 					</div>
-					<div class='form-group row'>
+					<div class='form-group row' style="margin-top:30px">
 						<label class='col-sm-3'>有効期間</label>
 						<div class='col-sm-9'>
 							<?php if($this->data['data4']['passport_expire']!=''):?>
@@ -746,10 +763,8 @@
                   <?php else: ?>
                       <img class='memberImage' src='/img/upload_card.png'style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
                   <?php endif ?>
-                  <div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
-                    <?php         /*20240820 - 自分の所属ではない場合表示しない*/
-                      $perm = json_decode($_SESSION['userInfo']['permission']);
-                      if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='mynumbercardfront();return false;'>マイナンバーカード登録（表）</button><?php } ?>
+									<div style='margin-top:20px;margin-left:10px;padding-bottom: 8px; min-width: 200px;text-align:center'>
+										マイナンバー（表）
                   </div>
 								</div>
                 <div style="height:200px">
@@ -758,17 +773,21 @@
                   <?php else: ?>
                       <img class='memberImage' src='/img/upload_card.png'style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
                   <?php endif ?>
-                  <div style='padding-top: 16px; padding-bottom: 16px; min-width: 200px;text-align:center'>
-                    <?php         /*20240820 - 自分の所属ではない場合表示しない*/
-                      $perm = json_decode($_SESSION['userInfo']['permission']);
-                      if($perm->edit!='n' && $perm->delete!='n'){?><button class='btn btn-sm' style="background:linear-gradient(111deg, #1bc8d7 0%, #40ADF0 100%);color:white" onclick='mynumbercardback();return false;'>マイナンバーカード登録（裏）</button><?php } ?>
+                  <div style='margin-top:20px;margin-left:10px;padding-bottom: 8px; min-width: 200px;text-align:center'>
+										マイナンバー（表）
                   </div>
+										<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+                      $perm = json_decode($_SESSION['userInfo']['permission']);
+                      if($perm->edit!='n' && $perm->delete!='n'){?>
+											<a class='btn btn-danger' href='/resources/employeemynumber?idx=<?php echo $this->data['data1']['employee_idx']?>' style="margin-left:-55px;">写真変更</a>
+											<?php } ?>
 								</div>
+								
           </div>
         </div>
       </div>
 
-      <div class="form-group row">
+      <div class="form-group row" style="margin-top:30px">
         <label class="col-sm-3">有効期間</label>
         <div class="col-sm-9">
           <?php if ($this->data['data3']['my_number_expire'] != ''): ?>

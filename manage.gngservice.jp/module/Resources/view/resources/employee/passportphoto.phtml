@@ -1,0 +1,155 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">ホーム</a></li>
+    <li class="breadcrumb-item">社員情報管理</li>
+    <li class="breadcrumb-item"><a href='/resources/employee'>社員一覧</a></li>
+    <?php if($this->s['employee_idx']!=''):?>
+    	<li class="breadcrumb-item"><?php echo $this->s['employee_name_kanji_1']?> <?php echo $this->s['employee_name_kanji_2']?></li>
+    <?php endif?>
+    <?php if($this->s['employee_idx']!=''):?>
+	    <li class="breadcrumb-item active"><a href='/resources/employeewrite?idx=<?php echo $this->s['employee_idx']?>'>社員情報修正</a></li>
+    <?php else:?>
+	    <li class="breadcrumb-item active"><a href='/resources/employeewrite'>社員登録</a></li>
+	<?php endif?>
+  </ol>
+</nav>
+<!-- 作成日：2024/02/15(layout_sw) -->
+<h1><img src="/img/ic_menu07_round_bl.svg">
+<?php if($this->s['employee_idx']==''):?>
+	社員登録
+	<?php else:?>
+		社員情報修正
+	<?php endif?>(パスポート)</h1>
+	<!-- ここまで -->
+<style type='text/css'>
+	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.card .card-body dd{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
+	.img_back{width:100%;height:350px;border:1px solid #aaaaaa;vertical-align:middle;display:table;}
+	.img_preview_back{z-index:1;position:absolute;top:0;left:0;margin-top:150px;text-align:center;width:100%;}
+	#preview_image{position:relative;z-index:33;width:100%;border:1px solid red;}
+</style>
+
+
+<form style='padding-top:0;padding-bottom:0;' method='post' action='/resources/employeewrite_3step' id='employee_form_2step' onsubmit='chk_employee_form(this);return false;'>
+	<input type='hidden' name='face_file'/>
+	<!-- <input type='hidden' id='actionstep' name='actionstep' value='save'/> -->
+
+</form>
+<input type='file' name='fileupload' id='fileupload' style='display:none;' onchange='upload_passport(this);return false;'/>
+<div class='maincontent'>
+	<div class='card employee_insert'>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">パスポート</div>
+		<div class='card-body'>
+			<div class='form-group row'>
+				<div class='col-sm-3'>
+					<div class='img_back' style='text-align:center;position:relative;'>
+						<img src='' id='preview_image' display='none'/>
+						<div class='img_preview_back'>プレビュー</div>
+					</div>
+				</div>
+				<div class='col-sm-9'>
+					<button onclick='document.getElementById("fileupload").click();return false;' class='btn btn-primary' style='margin-top:310px;'>パスポート登録</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class='text-center' style='margin-top:20px;'>
+<!-- <a href='#none' class='btn btn-secondary' onclick='location.href="/resources/employeewrite?idx=<?php echo $this->s['data1']['idx']?>";return false;'>戻る</a> -->
+<a href='#none' class='btn btn-secondary' onclick='history.go(-1);;return false;'>戻る</a>
+<!-- <input type='submit' class='btn btn-danger' onclick='chk_employee_form(document.getElementById("employee_form_2step"));return false;' value='保存'/> -->
+<input type='button' class='btn btn-danger' onclick='upload_passport_direct()' value='保存'/>
+</div>
+<input type="hidden" id="uploaded_preview_filename" name="uploaded_preview_filename" value="">
+
+<script type='text/javascript'>
+	f=document.getElementById("employee_form");
+	<?php 
+	$imgexists=false;
+	if(sizeof($s)>0):
+	foreach($s as $k => $v):?>
+		try{ f.<?php echo $k?>.value='<?php echo str_replace("<br />","\\n",$v)?>'; }catch(e){}
+		<?php if($k=='face_file'):?>
+			document.getElementById("preview_image").src='<?php echo $v?>';
+		<?php $imgexists=true; endif?>
+	<?php endforeach; 
+	endif;
+	if($s['data1']['employee_idx']!='' || $imgexists==false):
+		if(is_file($_SERVER['DOCUMENT_ROOT'].'/passport/'.$s['data1']['employee_idx'])):?>
+			if(document.getElementById("preview_image").src=='' || document.getElementById("preview_image").src==location.href){
+				document.getElementById("preview_image").src='<?php echo '/passport/'.$s['data1']['employee_idx']?>';
+			}
+		<?php endif;
+	endif; ?>
+
+</script>
+
+
+
+<script type='text/javascript'>
+	// function chk_employee_form(f){
+	// 	f.face_file.value=document.getElementById("preview_image").src;
+	// 	f.submit();
+	// }
+	function upload_passport(ids){
+	var fd = new FormData();
+	if ($("input[name='fileupload']").val()!== '') {
+		fd.append( "file", $("input[name='fileupload']").prop("files")[0] );
+	}
+	fd.append("dir",$("#fileupload").val());
+	fd.append("filename",'preview_file');
+	fd.append("employee_idx",'<?php echo $this->s['data1']['employee_idx']?>');
+	// alert(<?php echo $this->s['employee_idx']?>)
+	var postData = {
+		type : "POST",
+		dataType : "json",
+		data : fd,
+
+		processData : false,
+		contentType : false
+	};
+	$.ajax("/resources/api/uploadProfilePhoto", postData)
+	.done(function(response){
+		if(response.return == 'OK'){
+			document.getElementById("preview_image").src = '/upload_preview/' + response.filename;
+			document.getElementById("preview_image").style.display = 'table-cell';
+
+			// 👉 파일 이름을 히든 필드에 저장
+			$("#uploaded_preview_filename").val(response.filename);
+		}else{
+			alert('ERROR');
+		}
+	});
+	}
+
+	function upload_passport_direct() {
+	var fd = new FormData();
+	fd.append("filename", $("#uploaded_preview_filename").val());
+	fd.append("employee_idx", '<?php echo $s['data1']['employee_idx']?>');
+	var postData = {
+		type: "POST",
+		dataType: "json",
+		data: fd,
+		processData: false,
+		contentType: false
+	};
+
+	$.ajax("/resources/api/uploadpassportDirect", postData)
+	.done(function(response) {
+		if (response.return == 'OK') {
+			alert("保存しました。")
+			location.href='/resources/employeeview?idx=<?php echo $s['data1']['employee_idx']?>';
+		} else {
+			alert('ERROR');
+		}
+	});
+}
+
+
+
+</script>
+
+
+
+
