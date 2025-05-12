@@ -1160,6 +1160,230 @@ class ResourcesTable {
                 break;
         }
 
+        // if ($params['allload'] == 'yes') {
+        //     $ret = $this->sql->prepareStatementForSqlObject($qry)->execute();
+        //     $rr = [];
+        //     foreach ($ret as $r) {
+        //         $qry = $this->sql->select("commute_work_record")
+        //             ->where("employee_idx='" . $r['employee_idx'] . "'")
+        //             ->order("reg_date desc")
+        //             ->limit(1);
+        //         $lastrow = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        //         $r['lastday'] = $lastrow['reg_date'];
+        
+        //         // ✅ check_key 계산 추가
+        //         $check_key = 0;
+        //         $check_keys = [ 'my_number', 'my_number_expire', 'company_tel_1', 'company_tel_2', 'company_tel_3',
+        //                         'near_station', 'health_insurance_no', 'health_insurance_date', 'pension_insurance_no',
+        //                         'pension_insurance_date', 'emp_insurance_date', 'emp_insurance_no', 'bank_code',
+        //                         'branch_code', 'bank_number', 'bank_name_kana_1', 'bank_name_kana_2',
+        //                         'bank_name_kanji_1', 'bank_name_kanji_2', 'passport', 'passport_expire',
+        //                         'visa_code', 'resident_expire', 'resident_card', 'resident_card_expire',
+        //                         'resident_card_name_1', 'resident_card_name_2', 'permanent_residency'
+        //                       ];
+        //         foreach ($check_keys as $key) {
+        //             if (!isset($r[$key]) || trim($r[$key]) === '') {
+        //                 $check_key = 1;
+        //                 break;
+        //             }
+        //         }
+        //         $r['check_key'] = $check_key;
+        
+        //         $rr[] = $r;
+        //     }
+        //     $ret = $rr;
+        //     $paginator = new Paginator(new ArrayAdapter($ret));
+        //     return $paginator;
+        // }
+
+
+        if($params['allload']=='yes'){
+            $ret=$this->sql->prepareStatementForSqlObject($qry)->execute();
+            $rr=[];
+            foreach($ret as $r){
+                $qry=$this->sql->select("commute_work_record")->where("employee_idx='".$r['employee_idx']."'")->order("reg_date desc")->limit(1);
+                $lastrow=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+                $r['lastday']=$lastrow['reg_date'];
+                $rr[]=$r;
+            }
+            $ret=$rr;
+            // $paginator = new Paginator(new ArrayAdapter($ret));
+            return $ret;
+        }else{
+            $paginatorAdapter = new DbSelect($qry,$this->adapter);
+            $return = new Paginator($paginatorAdapter);
+            return $return;
+        }
+    }
+
+
+
+
+    public function getEmployeeListPagingVer($params){
+        $qry=$this->sql->select("employee_info_1")->columns(array(
+            "lastday"=>new Expression("(select commute_work_record.reg_date from commute_work_record where commute_work_record.employee_idx=employee_info_1.employee_idx order by commute_work_record.reg_date desc limit 1)"),
+            "employee_idx"=>"employee_idx",
+            "work_status"=>"work_status",
+            "company_mail"=>"company_mail",
+            "employee_name_kanji_1"=>"employee_name_kanji_1",
+            "employee_name_kanji_2"=>"employee_name_kanji_2",
+            "employee_name_kana_1"=>"employee_name_kana_1",
+            "employee_name_kana_2"=>"employee_name_kana_2",
+            "employee_name_eng_1"=>"employee_name_eng_1",
+            "employee_name_eng_2"=>"employee_name_eng_2",
+            "depart_code"=>"depart_code",
+            "position_code"=>"position_code",
+            "hire_date"=>"hire_date",
+            "employee_type"=>"employee_type",
+            "employee_no"=>"employee_no",
+        ));
+        $qry->order("employee_info_1.depart_code asc")->order("employee_info_1.position_code asc")->order("employee_info_1.hire_date asc")->order("employee_name_kanji_1 asc")->order("employee_name_kanji_2 asc")->order("employee_info_1.employee_no asc");
+
+        // if($params['work_status']!='4'){
+        //     $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='') and work_status!=4");
+        // }else{
+        //     $qry->where("(employee_type!=4 or employee_type=4 and depart_code!='')");
+        // }
+
+        if ($params['work_status'] != '4') {
+            $qry->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != '')) AND employee_info_1.work_status != 4");
+        } else {
+            $qry->where("(employee_info_1.employee_type != 4 OR (employee_info_1.employee_type = 4 AND employee_info_1.depart_code != ''))");
+        }
+
+        $qry->join("employee_info_2",new Expression("employee_info_1.employee_idx=employee_info_2.employee_idx"),array("gender"=>"gender","birthday"=>"birthday","company_tel_1"=>"company_tel_1","company_tel_2"=>"company_tel_2","company_tel_3"=>"company_tel_3","near_station"=>"near_station","postal_code"=>"postal_code","address_1"=>"address_1","address_2"=>"address_2"),"INNER");
+        $qry->join("employee_info_3",new Expression("employee_info_1.employee_idx=employee_info_3.employee_idx"),array("my_number"=>"my_number","my_number_expire"=>"my_number_expire","health_insurance_no"=>"health_insurance_no","health_insurance_date"=>"health_insurance_date","pension_insurance_no"=>"pension_insurance_no","pension_insurance_date"=>"pension_insurance_date","emp_insurance_date"=>"emp_insurance_date","emp_insurance_no"=>"emp_insurance_no","bank_type"=>"bank_type","bank_code"=>"bank_code","branch_code"=>"branch_code"
+        ,"bank_number"=>"bank_number","bank_name_kana_1"=>"bank_name_kana_1","bank_name_kana_2"=>"bank_name_kana_2","bank_name_kanji_1"=>"bank_name_kanji_1","bank_name_kanji_2"=>"bank_name_kanji_2"
+        ),"INNER");
+        $qry->join("employee_info_4",new Expression("employee_info_1.employee_idx=employee_info_4.employee_idx"),array("visa_code"=>"visa_code","nationality"=>"nationality","resident_card"=>"resident_card","resident_expire"=>"resident_expire","resident_card_expire"=>"resident_card_expire","resident_card_name_1"=>"resident_card_name_1","resident_card_name_2"=>"resident_card_name_2","permanent_residency"=>"permanent_residency","passport"=>"passport","passport_expire"=>"passport_expire"),"INNER");
+
+        $qry->join(["md1" =>"master_depart"],new Expression("employee_info_1.depart_code=concat(md1.depart_first_code,md1.depart_second_code,md1.depart_third_code,md1.depart_forth_code)"),array("depart_name"=>"depart_name"),"LEFT");
+
+        $qry->join(["md2"=>"master_depart"],new Expression("left(employee_info_1.depart_code,3)=concat(md2.depart_first_code)"),array("depart_first_name"=>"depart_name"),"LEFT");
+        $qry->join(["md3"=>"master_depart"],new Expression("left(employee_info_1.depart_code,6)=concat(md3.depart_first_code,md3.depart_second_code)"),array("depart_second_name"=>"depart_name"),"LEFT");
+        $qry->join(["md4"=>"master_depart"],new Expression("left(employee_info_1.depart_code,9)=concat(md4.depart_first_code,md4.depart_second_code,md4.depart_third_code)"),array("depart_third_name"=>"depart_name"),"LEFT");
+        $qry->join(["md5"=>"master_depart"],new Expression("left(employee_info_1.depart_code,12)=concat(md5.depart_first_code,md5.depart_second_code,md5.depart_third_code,md5.depart_forth_code)"),array("depart_forth_name"=>"depart_name"),"LEFT");
+
+        $qry->join("master_position",new Expression("employee_info_1.position_code=master_position.position_code"),array("position_name"=>"position_name"),"LEFT");
+        $qry->join("master_visa",new Expression("employee_info_4.visa_code = master_visa.visa_code"),array("visa_name" => "visa_name"),"LEFT");
+        $qry->join("project_history","employee_info_1.employee_idx=project_history.employee_idx",array("project_start_date"=>"start_date","project_end_date"=>"end_date"),"LEFT");
+        // $qry->where("(project_history.end_date>'".date("Ymd")."' or project_history.end_date is null)");
+
+        $qry->join("project_info",new Expression("project_history.project_no=project_info.project_no"),array("project_name"=>"project_name","start_date"=>"start_date","end_date"=>"end_date"),"LEFT");
+
+        $qry->join("employee_info_app",new Expression("employee_info_1.employee_idx=employee_info_app.employee_idx"),array("holidays"=>"holidays","holidays_used"=>"holidays_used","holidays_prevyear"=>"holidays_prevyear","holidays_prevyear_used"=>"holidays_prevyear_used","holidays_summer"=>"holidays_summer","holidays_summer_used"=>"holidays_summer_used"),"LEFT");
+        
+        $qry->join("employee_salary_info","employee_info_1.employee_idx=employee_salary_info.employee_idx",array("grade_id" => "grade_id","class_id" => "class_id","rank_id" => "rank_id"),"LEFT");
+        $qry->join(
+            'master_salary_masterdata', 
+            new Expression(
+                'employee_salary_info.grade_id = master_salary_masterdata.grade_id AND ' . 
+                'employee_salary_info.class_id = master_salary_masterdata.class_id AND ' . 
+                'employee_salary_info.rank_id = master_salary_masterdata.rank_id'
+            ),
+            array(
+                'salary_base' => 'salary_base', // master_salary_masterdata 테이블에서 grade_id 컬럼
+                'salary_timebase' => 'salary_timebase', // master_salary_masterdata 테이블에서 class_id 컬럼
+                'master_rank_id' => 'rank_id',   // master_salary_masterdata 테이블에서 rank_id 컬럼
+                'salary_end_date' => 'salary_end_date', // master_salary_masterdata에서 salary_end_date 컬럼
+            ),
+            'LEFT' // LEFT JOIN
+        )
+        ->where([
+            'employee_salary_info.salary_end_date' => null, // employee_salary_info에서 salary_end_date가 null인 조건
+            'master_salary_masterdata.salary_end_date' => null, // master_salary_masterdata에서 salary_end_date가 null인 조건
+        ]);
+        
+        $qry->join(
+            "employee_salarydata_detail",
+            new Expression(
+                "employee_info_1.employee_idx = employee_salarydata_detail.employee_idx 
+                 AND employee_salarydata_detail.year = ? 
+                 AND employee_salarydata_detail.month = ?",
+                [(int)$params['dates'], (int)$params['month']]
+            ),
+            array(
+                "total_salary_amount" => "total_salary_amount",
+                "total_salary_deduction_amount" => "total_salary_deduction_amount",
+                "salary_expense_amount" => "salary_expense_amount",
+                "salary_total_social_insurance" => "salary_total_social_insurance",
+                "salary_tax_income" => "salary_tax_income",
+                "salary_paid_deduction_amount" => "salary_paid_deduction_amount",
+                "salary_status" => "salary_status",
+                "sending_statement_date" => "sending_statement_date",
+            ),
+            "LEFT"
+        );
+        
+        $qry->group("employee_info_1.employee_idx");
+
+
+        if (!empty($params['search_key'])) {
+            $search = str_replace(['　', ' '], '', $params['search_key']); // 全角スペースと半角スペース削除
+            $qry->where("
+                (
+                    concat(employee_info_1.employee_name_kanji_1, employee_info_1.employee_name_kanji_2) like '%{$search}%'
+                    OR concat(employee_info_1.employee_name_kana_1, employee_info_1.employee_name_kana_2) like '%{$search}%'
+                )
+            ");
+        }
+
+
+        // if($params['sibori_first']=='' && $params['sibori_second']=='' ){
+        //     $qry->where("employee_info_1.employee_type in(1,2,3,4,5)");
+        // }
+        if (!empty($params['sibori_first']) && !empty($params['sibori_second'])) {
+            switch ($params['sibori_first']) {
+                case 'gender':
+                    $qry->where("employee_info_2.gender = '{$params['sibori_second']}'");
+                    break;
+        
+                case 'employee_type':
+                    $qry->where("employee_info_1.employee_type = '{$params['sibori_second']}'");
+                    break;
+        
+                case 'depart_code':
+                    $qry->where("employee_info_1.depart_code = '{$params['sibori_second']}'");
+                    break;
+        
+                case 'position_code':
+                    $qry->where("master_position.position_name = '{$params['sibori_second']}'");
+                    break;
+        
+                default:
+
+                    break;
+            }
+        }
+        
+
+        $sort = $params['sort'] ?? 'depart_asc';
+        $qry->reset('order'); 
+        switch ($sort) {
+            case 'depart_asc':
+                $qry->order("employee_info_1.depart_code asc")
+                    ->order("employee_info_1.position_code asc");
+                break;
+            case 'name_asc':
+                $qry->order("employee_info_1.employee_name_kanji_1 asc")
+                    ->order("employee_info_1.employee_name_kanji_2 asc");
+                break;
+            case 'name_desc':
+                $qry->order("employee_info_1.employee_name_kanji_1 desc")
+                    ->order("employee_info_1.employee_name_kanji_2 desc");
+                break;
+            case 'hire_year_asc':
+                $qry->order("employee_info_1.hire_date asc");
+                break;
+            case 'hire_year_desc':
+                $qry->order("employee_info_1.hire_date desc");
+                break;
+            default:
+                $qry->order("employee_info_1.depart_code asc")
+                    ->order("employee_info_1.position_code asc");
+                break;
+        }
+
         if ($params['allload'] == 'yes') {
             $ret = $this->sql->prepareStatementForSqlObject($qry)->execute();
             $rr = [];
@@ -1195,25 +1419,6 @@ class ResourcesTable {
             $paginator = new Paginator(new ArrayAdapter($ret));
             return $paginator;
         }
-
-
-        // if($params['allload']=='yes'){
-        //     $ret=$this->sql->prepareStatementForSqlObject($qry)->execute();
-        //     $rr=[];
-        //     foreach($ret as $r){
-        //         $qry=$this->sql->select("commute_work_record")->where("employee_idx='".$r['employee_idx']."'")->order("reg_date desc")->limit(1);
-        //         $lastrow=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        //         $r['lastday']=$lastrow['reg_date'];
-        //         $rr[]=$r;
-        //     }
-        //     $ret=$rr;
-        //     // $paginator = new Paginator(new ArrayAdapter($ret));
-        //     return $ret;
-        // }else{
-        //     $paginatorAdapter = new DbSelect($qry,$this->adapter);
-        //     $return = new Paginator($paginatorAdapter);
-        //     return $return;
-        // }
     }
 
     public function getEmployeeInfoSimple($idx){

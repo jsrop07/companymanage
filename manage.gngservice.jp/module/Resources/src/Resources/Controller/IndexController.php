@@ -800,7 +800,7 @@ class IndexController extends AbstractActionController
         
             $q['allload'] = 'yes';
         
-            $employeeData = $restbl->getEmployeeList($q);
+            $employeeData = $restbl->getEmployeeListPagingVer($q);
             if (empty($employeeData)) {
                 return json_encode(["error" => "No data available."]);
             }
@@ -2389,14 +2389,14 @@ class IndexController extends AbstractActionController
 		];
 		$q['allload'] = 'yes';
 		
-		$vm->employeelist = $tbl->getEmployeeList($q);
+		$vm->employeelist = $tbl->getEmployeeListPagingVer($q);
 		$allParams = $q;
 		$allParams['sibori_first'] = '';
 		$allParams['sibori_second'] = '';
 		$allParams['search_key'] = '';
 		$allParams['sort'] = 'depart_asc';
 		$allParams['allload'] = 'yes';
-		$allEmployeeList = $tbl->getEmployeeList($allParams);
+		$allEmployeeList = $tbl->getEmployeeListPagingVer($allParams);
 		$genderArray = [];
 		$typeArray = [];
 		$positionNameArray = [];
