@@ -115,33 +115,6 @@
 				）
 			</div>
 		</div>
-
-				<div class='form-group row' style='border-bottom:0;'>
-    <label class='col-sm-3'>等級・ランク</label>
-    <div class='col-sm-9'>
-        <?php
-        $perm = json_decode($_SESSION['userInfo']['permission']);
-        $gradeFirstChar = isset($this->salary_info['grade_id']) ? substr($this->salary_info['grade_id'], 0, 1) : '';
-
-        if (($perm->edit != 'n' && $perm->delete != 'n') && ($gradeFirstChar == '1' || $gradeFirstChar == '2')) {
-        ?>
-            <a href='/resources/employee_rankpreview?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-primary btn-sm' style='display:inline-block;float:right;'>給与辞令PDF送信</a>
-        <?php } ?>
-        
-        <?php if ($this->salary_info['grade_id'] == ''): ?>
-            <span style='color:#aaaaaa;'>未登録</span>
-        <?php else: ?>
-            <?php
-            if ($gradeFirstChar == '1' || $gradeFirstChar == '2') {
-                echo $this->salary_info['grade_id'] . $this->salary_info['class_id'] . " (" . $this->salary_info['rank_id'] . ") ";
-            } else {
-                echo "対象外";
-            }
-            ?>
-            <span class='badge badge-warning'><?php echo date("Y-m-d", strtotime($this->salary_info['grade_up_date'])) ?>〜</span>
-        <?php endif; ?>
-				</div>
-		</div>
 		<div class='form-group row'>
 					<label class='col-sm-3'>社員区分</label>
 					<div class='col-sm-9'>
@@ -167,7 +140,32 @@
 						}?> )
 					</div>
 				</div>
+				<div class='form-group row' style='border-bottom:0;'>
+					<label class='col-sm-3'>等級・ランク</label>
+					<div class='col-sm-9'>
+							<?php
+							$perm = json_decode($_SESSION['userInfo']['permission']);
+							$gradeFirstChar = isset($this->salary_info['grade_id']) ? substr($this->salary_info['grade_id'], 0, 1) : '';
 
+							if (($perm->edit != 'n' && $perm->delete != 'n') && ($gradeFirstChar == '1' || $gradeFirstChar == '2')) {
+							?>
+									<a href='/resources/employee_rankpreview?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-primary btn-sm' style='display:inline-block;float:right;'>給与辞令PDF送信</a>
+							<?php } ?>
+							
+							<?php if ($this->salary_info['grade_id'] == ''): ?>
+									<span style='color:#aaaaaa;'>未登録</span>
+							<?php else: ?>
+									<?php
+									if ($gradeFirstChar == '1' || $gradeFirstChar == '2') {
+											echo $this->salary_info['grade_id'] . $this->salary_info['class_id'] . " (" . $this->salary_info['rank_id'] . ") ";
+									} else {
+											echo "対象外";
+									}
+									?>
+									<span class='badge badge-warning'><?php echo date("Y-m-d", strtotime($this->salary_info['grade_up_date'])) ?>〜</span>
+							<?php endif; ?>
+							</div>
+					</div>
 				<div class='form-group row' style='border-bottom:0;'>
 					<label class='col-sm-3'>所属</label>
 					<div class='col-sm-9'>
