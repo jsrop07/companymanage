@@ -145,18 +145,17 @@
 					<div class='col-sm-9'>
 							<?php
 							$perm = json_decode($_SESSION['userInfo']['permission']);
-							$gradeFirstChar = isset($this->salary_info['grade_id']) ? substr($this->salary_info['grade_id'], 0, 1) : '';
-
-							if (($perm->edit != 'n' && $perm->delete != 'n') && ($gradeFirstChar == '1' || $gradeFirstChar == '2')) {
+							$employeeNoFirstChar = isset($this->data['data1']['employee_no']) ? substr($this->data['data1']['employee_no'], 0, 1) : '';
+							if (($perm->edit != 'n' && $perm->delete != 'n') && ($employeeNoFirstChar == '1' || $employeeNoFirstChar == '2')) {
 							?>
 									<a href='/resources/employee_rankpreview?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-primary btn-sm' style='display:inline-block;float:right;'>給与辞令PDF送信</a>
 							<?php } ?>
 							
-							<?php if ($this->salary_info['grade_id'] == ''): ?>
+							<?php if ($this->data['data1']['employee_no'] == ''): ?>
 									<span style='color:#aaaaaa;'>未登録</span>
 							<?php else: ?>
 									<?php
-									if ($gradeFirstChar == '1' || $gradeFirstChar == '2') {
+									if ($employeeNoFirstChar == '1' || $employeeNoFirstChar == '2') {
 											echo $this->salary_info['grade_id'] . $this->salary_info['class_id'] . " (" . $this->salary_info['rank_id'] . ") ";
 									} else {
 											echo "対象外";
