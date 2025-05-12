@@ -112,9 +112,124 @@
 				（
 				<?php echo $this->data['data1']['employee_name_kana_1']?> <?php echo $this->data['data1']['employee_name_kana_2']?>,
 				<?php echo $this->data['data1']['employee_name_eng_1']?> <?php echo $this->data['data1']['employee_name_eng_2']?>
-				）<?php echo $this->data['position_name']?>  <?php echo $this->data['position_addname']?>
+				）
 			</div>
 		</div>
+
+				<div class='form-group row' style='border-bottom:0;'>
+    <label class='col-sm-3'>等級・ランク</label>
+    <div class='col-sm-9'>
+        <?php
+        $perm = json_decode($_SESSION['userInfo']['permission']);
+        $gradeFirstChar = isset($this->salary_info['grade_id']) ? substr($this->salary_info['grade_id'], 0, 1) : '';
+
+        if (($perm->edit != 'n' && $perm->delete != 'n') && ($gradeFirstChar == '1' || $gradeFirstChar == '2')) {
+        ?>
+            <a href='/resources/employee_rankpreview?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-primary btn-sm' style='display:inline-block;float:right;'>給与辞令PDF送信</a>
+        <?php } ?>
+        
+        <?php if ($this->salary_info['grade_id'] == ''): ?>
+            <span style='color:#aaaaaa;'>未登録</span>
+        <?php else: ?>
+            <?php
+            if ($gradeFirstChar == '1' || $gradeFirstChar == '2') {
+                echo $this->salary_info['grade_id'] . $this->salary_info['class_id'] . " (" . $this->salary_info['rank_id'] . ") ";
+            } else {
+                echo "対象外";
+            }
+            ?>
+            <span class='badge badge-warning'><?php echo date("Y-m-d", strtotime($this->salary_info['grade_up_date'])) ?>〜</span>
+        <?php endif; ?>
+				</div>
+		</div>
+		<div class='form-group row'>
+					<label class='col-sm-3'>社員区分</label>
+					<div class='col-sm-9'>
+						<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+						$perm = json_decode($_SESSION['userInfo']['permission']);
+						if($perm->edit!='n' && $perm->delete!='n'){?>
+							<a href='#none' onclick="$('#drawmodal').modal('show');" class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+						<?php } ?>
+						<?php switch($this->data['data1']['employee_type']){
+							case "6": echo "役員"; break;
+							case "1": echo "正社員"; break;
+							case "2": echo "契約社員"; break;
+							case "3": echo "アルバイト"; break;
+							case "4": echo "その他"; break;
+							case "5": echo "個人事業主"; break;
+						}
+					?> ( <?php switch($this->data['data1']['work_status']){
+							case "0": echo "在職中"; break;
+							case "1": echo "休職申出中"; break;
+							case "2": echo "休職中"; break;
+							case "3": echo "退職申出中"; break;
+							case "4": echo "退職"; break;
+						}?> )
+					</div>
+				</div>
+
+				<div class='form-group row' style='border-bottom:0;'>
+					<label class='col-sm-3'>所属</label>
+					<div class='col-sm-9'>
+						<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+						$perm = json_decode($_SESSION['userInfo']['permission']);
+						if($perm->edit!='n' && $perm->delete!='n'){?>
+							<a href='/resources/employeewrite3step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+						<?php } ?>
+						<?php if($this->data['depart_name']==''):?>
+							<span style='color:#aaaaaa;'>未登録</span>
+						<?php else:?>
+							<?php echo str_replace("役員 ","",$this->data['depart_name'])?>
+						<?php endif?> 
+					</div>
+				</div>
+				<div class='form-group row'>
+						<label class='col-sm-3'>役職</label>
+						<div class='col-sm-9'>
+						<?php if($this->data['position_name']!=''):?>
+								<?php echo $this->data['position_name']?>  <?php echo $this->data['position_addname']?>
+							<?php else:?>
+								<span style='color:#aaaaaa;'>未登録</span>
+							<?php endif?>
+						</div>
+				</div>
+				<div class='form-group row'>
+				<?php if($this->data['data1']['employee_type']=='1'):?>
+				<label class='col-sm-3'>入社日</label>
+				<div class='col-sm-9'>
+					<?php if($this->data['data1']['hire_date']!=''):?>
+						<?php 
+							$sp1=substr($this->data['data1']['hire_date'],0,4);
+							$sp2=substr($this->data['data1']['hire_date'],4,2);
+							$sp3=substr($this->data['data1']['hire_date'],-2,2);
+							echo $sp1."年 ".$sp2."月 ".$sp3."日";
+						?>
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未登録</span>
+					<?php endif?>
+				</div>
+			<?php else:?>
+				<label class='col-sm-3'>雇用期間</label>
+				<div class='col-sm-9'>
+					<?php if($this->data['data1']['hire_start_date']!=''):?>
+						<?php 
+							$sp1=substr($this->data['data1']['hire_start_date'],0,4);
+							$sp2=substr($this->data['data1']['hire_start_date'],4,2);
+							$sp3=substr($this->data['data1']['hire_start_date'],-2,2);
+							echo $sp1."年 ".$sp2."月 ".$sp3."日";
+						?> ~　<?php 
+							$sp1=substr($this->data['data1']['hire_end_date'],0,4);
+							$sp2=substr($this->data['data1']['hire_end_date'],4,2);
+							$sp3=substr($this->data['data1']['hire_end_date'],-2,2);
+							echo $sp1."年 ".$sp2."月 ".$sp3."日";
+						?> 
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未登録</span>
+					<?php endif?>
+				</div>
+			<?php endif?>
+		</div>
+
 		<div class='form-group row'>
 			<label class='col-sm-3'>メールアドレス</label>
 			<div class='col-sm-9'>
@@ -131,42 +246,6 @@
 					<?php endif?>
 				</div>
 		</div>
-		<div class='form-group row'>
-		<?php if($this->data['data1']['employee_type']=='1'):?>
-		<label class='col-sm-3'>入社日</label>
-		<div class='col-sm-9'>
-			<?php if($this->data['data1']['hire_date']!=''):?>
-				<?php 
-					$sp1=substr($this->data['data1']['hire_date'],0,4);
-					$sp2=substr($this->data['data1']['hire_date'],4,2);
-					$sp3=substr($this->data['data1']['hire_date'],-2,2);
-					echo $sp1."年 ".$sp2."月 ".$sp3."日";
-				?>
-			<?php else:?>
-				<span style='color:#aaaaaa;'>未登録</span>
-			<?php endif?>
-		</div>
-	<?php else:?>
-		<label class='col-sm-3'>雇用期間</label>
-		<div class='col-sm-9'>
-			<?php if($this->data['data1']['hire_start_date']!=''):?>
-				<?php 
-					$sp1=substr($this->data['data1']['hire_start_date'],0,4);
-					$sp2=substr($this->data['data1']['hire_start_date'],4,2);
-					$sp3=substr($this->data['data1']['hire_start_date'],-2,2);
-					echo $sp1."年 ".$sp2."月 ".$sp3."日";
-				?> ~　<?php 
-					$sp1=substr($this->data['data1']['hire_end_date'],0,4);
-					$sp2=substr($this->data['data1']['hire_end_date'],4,2);
-					$sp3=substr($this->data['data1']['hire_end_date'],-2,2);
-					echo $sp1."年 ".$sp2."月 ".$sp3."日";
-				?> 
-			<?php else:?>
-				<span style='color:#aaaaaa;'>未登録</span>
-			<?php endif?>
-		</div>
-	<?php endif?>
-</div>
 		<div class='form-group row'>
 			<label class='col-sm-3'>承認者情報</label>
 			<div class='col-sm-9'>
@@ -229,77 +308,6 @@
 						?>
 				</div>
 		</div>
-
-		<div class='form-group row'>
-			<label class='col-sm-3'>社員区分</label>
-			<div class='col-sm-9'>
-				<?php         /*20240820 - 自分の所属ではない場合表示しない*/
-        $perm = json_decode($_SESSION['userInfo']['permission']);
-        if($perm->edit!='n' && $perm->delete!='n'){?>
-					<a href='#none' onclick="$('#drawmodal').modal('show');" class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
-				<?php } ?>
-				<?php switch($this->data['data1']['employee_type']){
-					case "6": echo "役員"; break;
-					case "1": echo "正社員"; break;
-					case "2": echo "契約社員"; break;
-					case "3": echo "アルバイト"; break;
-					case "4": echo "その他"; break;
-					case "5": echo "個人事業主"; break;
-				}
-			?> ( <?php switch($this->data['data1']['work_status']){
-					case "0": echo "在職中"; break;
-					case "1": echo "休職申出中"; break;
-					case "2": echo "休職中"; break;
-					case "3": echo "退職申出中"; break;
-					case "4": echo "退職"; break;
-				}?> )
-			</div>
-		</div>
-
-		<div class='form-group row' style='border-bottom:0;'>
-			<label class='col-sm-3'>役職</label>
-			<div class='col-sm-9'>
-				<?php         /*20240820 - 自分の所属ではない場合表示しない*/
-        $perm = json_decode($_SESSION['userInfo']['permission']);
-        if($perm->edit!='n' && $perm->delete!='n'){?>
-					<a href='/resources/employeewrite3step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
-				<?php } ?>
-				<?php if($this->data['depart_name']==''):?>
-					<span style='color:#aaaaaa;'>未登録</span>
-				<?php else:?>
-					<?php echo str_replace("役員 ","",$this->data['depart_name'])?>
-				<?php endif?> 
-			</div>
-		</div>
-
-		<div class='form-group row' style='border-bottom:0;'>
-    <label class='col-sm-3'>等級・ランク</label>
-    <div class='col-sm-9'>
-        <?php
-        $perm = json_decode($_SESSION['userInfo']['permission']);
-        $gradeFirstChar = isset($this->salary_info['grade_id']) ? substr($this->salary_info['grade_id'], 0, 1) : '';
-
-        if (($perm->edit != 'n' && $perm->delete != 'n') && ($gradeFirstChar == '1' || $gradeFirstChar == '2')) {
-        ?>
-            <a href='/resources/employee_rankpreview?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-primary btn-sm' style='display:inline-block;float:right;'>給与辞令PDF送信</a>
-        <?php } ?>
-        
-        <?php if ($this->salary_info['grade_id'] == ''): ?>
-            <span style='color:#aaaaaa;'>未登録</span>
-        <?php else: ?>
-            <?php
-            if ($gradeFirstChar == '1' || $gradeFirstChar == '2') {
-                echo $this->salary_info['grade_id'] . $this->salary_info['class_id'] . " (" . $this->salary_info['rank_id'] . ") ";
-            } else {
-                echo "対象外";
-            }
-            ?>
-            <span class='badge badge-warning'><?php echo date("Y-m-d", strtotime($this->salary_info['grade_up_date'])) ?>〜</span>
-        <?php endif; ?>
-				</div>
-		</div>
-
-
 	</div>
 </div>
 

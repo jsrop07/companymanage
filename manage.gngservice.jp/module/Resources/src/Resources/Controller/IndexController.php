@@ -1036,7 +1036,7 @@ class IndexController extends AbstractActionController
                 $html .= '<td>' . htmlspecialchars($bankName) . '</td>';
                 $html .= '<td>' . htmlspecialchars($bank_type . $employee['bank_number']) . '</td>';
                 $html .= '<td style="text-align:center">' . htmlspecialchars($employee['resident_card_name_1'] . $employee['resident_card_name_2']) . '</td>';
-                $html .= '<td style="text-align:left>' . htmlspecialchars($employee['visa_name']) . '</td>';
+                $html .= '<td style="text-align:left">' . htmlspecialchars($employee['visa_name']) . '</td>';
 
                 if (!empty($resident_card_expire1) && !empty($resident_card_expire2) && !empty($resident_card_expire3)) {
                     $html .= '<td style="text-align:center">' . htmlspecialchars($resident_card_expire1 . "年 " . $resident_card_expire2 . "月 " . $resident_card_expire3 . "日") . '</td>';
