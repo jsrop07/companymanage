@@ -118,7 +118,8 @@
 				}
 			?>
 
-			<?php foreach ($departList as $top_idx => $depart): $maxNum = count($depart) ?>
+			<?php foreach ($departList as $top_idx => $depart): $maxNum = count($depart) ;
+        ?>
 				<?php if(!strstr($depart[0]["depart_name"],"テスト")):?>
 					<button class="depart top"><?php echo $depart[0]["depart_name"]; ?></button>
 						<hr class="line" style="height: 12px;"/>
@@ -148,7 +149,8 @@
 
 
 										<div>
-											<?php foreach ($memberList[$top_idx][$seckeys[$i]] as $member): ?>
+											<?php foreach ($memberList[$top_idx][$seckeys[$i]] as $member):
+ ?>
 												<div class="row" style="width: 100%; margin-top: 20px; align-items: center;">
 													<hr class="line" style="width: 30px;position:absolute;z-index:0;margin-left:-140px;margin-top:0px;"/>
 													<button class="depart bottom" style='z-index:3;position:relative;' <?php
