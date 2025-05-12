@@ -61,7 +61,7 @@
 			</div>
 		<?php endif ?>
 		<div style='text-align: center; padding-top: 16px; padding-bottom: 8px; min-width: 200px;'>
-			<button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>写真変更</button>
+			<button class='btn btn-warning btn-sm' onclick='photouploadstart();return false;'>イメージ変更</button>
 		</div>
 	</div>
 	修正後：
@@ -76,7 +76,7 @@
 			<?php         /*20240820 - 自分の所属ではない場合表示しない*/
         $perm = json_decode($_SESSION['userInfo']['permission']);
         if($perm->edit!='n' && $perm->delete!='n'){
-					?>			<a class='btn btn-danger' href='/resources/employeewrite_2step?idx=<?php echo $this->data['data1']['employee_idx']?>'>写真変更</a>
+					?>			<a class='btn btn-danger' href='/resources/employeewrite_2step?idx=<?php echo $this->data['data1']['employee_idx']?>'>イメージ変更</a>
 					<?php } 
 					?>
 		</div>
@@ -115,6 +115,121 @@
 				）<?php echo $this->data['position_name']?>  <?php echo $this->data['position_addname']?>
 			</div>
 		</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>メールアドレス</label>
+			<div class='col-sm-9'>
+			<?php echo $this->data['data1']['company_mail']?>
+			</div>
+		</div>
+		<div class='form-group row'>
+				<label class='col-sm-3'>社用携帯</label>
+				<div class='col-sm-9'>
+				<?php if($this->data['data2']['company_tel_1']!=''):?>
+						<?php echo $this->data['data2']['company_tel_1']?>-<?php echo $this->data['data2']['company_tel_2']?>-<?php echo $this->data['data2']['company_tel_3']?>
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未登録</span>
+					<?php endif?>
+				</div>
+		</div>
+		<div class='form-group row'>
+		<?php if($this->data['data1']['employee_type']=='1'):?>
+		<label class='col-sm-3'>入社日</label>
+		<div class='col-sm-9'>
+			<?php if($this->data['data1']['hire_date']!=''):?>
+				<?php 
+					$sp1=substr($this->data['data1']['hire_date'],0,4);
+					$sp2=substr($this->data['data1']['hire_date'],4,2);
+					$sp3=substr($this->data['data1']['hire_date'],-2,2);
+					echo $sp1."年 ".$sp2."月 ".$sp3."日";
+				?>
+			<?php else:?>
+				<span style='color:#aaaaaa;'>未登録</span>
+			<?php endif?>
+		</div>
+	<?php else:?>
+		<label class='col-sm-3'>雇用期間</label>
+		<div class='col-sm-9'>
+			<?php if($this->data['data1']['hire_start_date']!=''):?>
+				<?php 
+					$sp1=substr($this->data['data1']['hire_start_date'],0,4);
+					$sp2=substr($this->data['data1']['hire_start_date'],4,2);
+					$sp3=substr($this->data['data1']['hire_start_date'],-2,2);
+					echo $sp1."年 ".$sp2."月 ".$sp3."日";
+				?> ~　<?php 
+					$sp1=substr($this->data['data1']['hire_end_date'],0,4);
+					$sp2=substr($this->data['data1']['hire_end_date'],4,2);
+					$sp3=substr($this->data['data1']['hire_end_date'],-2,2);
+					echo $sp1."年 ".$sp2."月 ".$sp3."日";
+				?> 
+			<?php else:?>
+				<span style='color:#aaaaaa;'>未登録</span>
+			<?php endif?>
+		</div>
+	<?php endif?>
+</div>
+		<div class='form-group row'>
+			<label class='col-sm-3'>承認者情報</label>
+			<div class='col-sm-9'>
+			<?php /*20240820 - 自分の所属ではない場合表示しない*/
+				$perm = json_decode($_SESSION['userInfo']['permission']);
+				if($perm->edit!='n' && $perm->delete!='n'){?>
+					<a href='/resources/employeewrite4step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+				<?php } ?>
+				<?php foreach($this->data['mid_consent'] as $pj):?>
+					<a href='/resources/employeeview?idx=<?php echo $pj['employee_idx']?>' target='_blank'><?php echo $pj['name']?></a> (中間承認者) &nbsp; 
+				<?php endforeach?>
+				<?php foreach($this->data['last_consent'] as $pj):?>
+					<a href='/resources/employeeview?idx=<?php echo $pj['employee_idx']?>' target='_blank'><?php echo $pj['name']?></a> (最終承認者) &nbsp; 
+				<?php endforeach;
+				if(sizeof($this->data['mid_consent'])==0 && sizeof($this->data['last_consent'])==0):?>
+					<span style='color:gray;'>承認者がありません。</span>
+				<?php endif?>
+			</div>
+		</div>
+
+		<div class='form-group row' style='border:0;'>
+			<label class='col-sm-3'>プロジェクト情報</label>
+			<div class='col-sm-9'>
+				<?php /*20240820 - 自分の所属ではない場合表示しない*/
+				$perm = json_decode($_SESSION['userInfo']['permission']);
+				if($perm->edit!='n' && $perm->delete!='n'){?>
+					<a href='/resources/employeewrite5step?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-danger btn-sm' style='display:inline-block;float:right;'>変更</a>
+				<?php }?>
+				<?php foreach($this->data['project'] as $pj):?>
+					<?php echo $pj['name']?> (<?php echo $pj['start']?> ~ <?php 
+						$ftime=date("Ymd",time()+60*60*24*365*10);
+						if($pj['end']<$ftime){
+							echo $pj['end'];
+						}?>)<br/>
+				<?php endforeach;
+				if(sizeof($this->data['project'])==0):?>
+					<span style='color:gray;'>プロジェクトがありません。</span>
+				<?php endif?>
+			</div>
+		</div>
+
+		<div class='form-group row'>
+				<label class='col-sm-3'>勤怠チェック</label>
+				<div class='col-sm-9'>
+						<?php
+						$gradeFirstChar = isset($this->salary_info['grade_id']) ? substr($this->salary_info['grade_id'], 0, 1) : '';
+
+						if ($gradeFirstChar == '1' || $gradeFirstChar == '2') {
+								switch($this->data['data1']['kintai_check']) {
+										case "y":
+												echo "チェックする";
+												break;
+										case "n":
+												echo "チェックしない";
+												break;
+								}
+						} else {
+								echo "対象外";
+						}
+						?>
+				</div>
+		</div>
+
 		<div class='form-group row'>
 			<label class='col-sm-3'>社員区分</label>
 			<div class='col-sm-9'>
@@ -158,20 +273,32 @@
 		</div>
 
 		<div class='form-group row' style='border-bottom:0;'>
-			<label class='col-sm-3'>等級・ランク</label>
-			<div class='col-sm-9'>
-				<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+    <label class='col-sm-3'>等級・ランク</label>
+    <div class='col-sm-9'>
+        <?php
         $perm = json_decode($_SESSION['userInfo']['permission']);
-        if($perm->edit!='n' && $perm->delete!='n'){?>
-					<a href='/resources/employee_rankpreview?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-primary btn-sm' style='display:inline-block;float:right;'>給与辞令PDF送信</a>
-				<?php } ?>
-				<?php if($this->salary_info['grade_id']==''):?>
-					<span style='color:#aaaaaa;'>未登録</span>
-				<?php else:?>
-					<?php echo $this->salary_info['grade_id']?><?php echo $this->salary_info['class_id']?> (<?php echo $this->salary_info['rank_id']?>) <span class='badge badge-warning'><?php echo date("Y-m-d",strtotime($this->salary_info['grade_up_date']))?>〜</span>
-				<?php endif?>
-			</div>
+        $gradeFirstChar = isset($this->salary_info['grade_id']) ? substr($this->salary_info['grade_id'], 0, 1) : '';
+
+        if (($perm->edit != 'n' && $perm->delete != 'n') && ($gradeFirstChar == '1' || $gradeFirstChar == '2')) {
+        ?>
+            <a href='/resources/employee_rankpreview?idx=<?php echo $this->data['data1']['employee_idx']?>' class='btn btn-primary btn-sm' style='display:inline-block;float:right;'>給与辞令PDF送信</a>
+        <?php } ?>
+        
+        <?php if ($this->salary_info['grade_id'] == ''): ?>
+            <span style='color:#aaaaaa;'>未登録</span>
+        <?php else: ?>
+            <?php
+            if ($gradeFirstChar == '1' || $gradeFirstChar == '2') {
+                echo $this->salary_info['grade_id'] . $this->salary_info['class_id'] . " (" . $this->salary_info['rank_id'] . ") ";
+            } else {
+                echo "対象外";
+            }
+            ?>
+            <span class='badge badge-warning'><?php echo date("Y-m-d", strtotime($this->salary_info['grade_up_date'])) ?>〜</span>
+        <?php endif; ?>
+				</div>
 		</div>
+
 
 	</div>
 </div>
@@ -182,7 +309,7 @@
 	<div class='card employee_insert' style='margin-top:10px;'>
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">個人情報</div>
 		<div class='card-body'>
-			<div class='form-group row'>
+			<!-- <div class='form-group row'>
 				<?php if($this->data['data1']['employee_type']=='1'):?>
 					<label class='col-sm-3'>入社日</label>
 					<div class='col-sm-9'>
@@ -217,7 +344,7 @@
 						<?php endif?>
 					</div>
 				<?php endif?>
-			</div>
+			</div> -->
 			<div class='form-group row'<?php if($this->data['data4']['nationality']=='01'):?> style='border:0;'<?php endif?>>
 				<label class='col-sm-3'>国籍</label>
 				<div class='col-sm-9'>
@@ -277,7 +404,7 @@
 					<?php endif?>
 				</div>
 			</div>
-			<div class='form-group row'>
+			<!-- <div class='form-group row'>
 				<label class='col-sm-3'>社用携帯</label>
 				<div class='col-sm-9'>
 					<?php if($this->data['data2']['company_tel_1']!=''):?>
@@ -286,7 +413,7 @@
 						<span style='color:#aaaaaa;'>未登録</span>
 					<?php endif?>
 				</div>
-			</div>
+			</div> -->
 			<div class='form-group row'>
 				<label class='col-sm-3'>住所</label>
 				<div class='col-sm-9'>
@@ -300,12 +427,12 @@
 					}?>
 				</div>
 			</div>
-			<div class='form-group row'>
+			<!-- <div class='form-group row'>
 				<label class='col-sm-3'>メールアドレス</label>
 				<div class='col-sm-9'>
 					<?php echo $this->data['data1']['company_mail']?>
 				</div>
-			</div>
+			</div> -->
 			<div class='form-group row'>
 				<label class='col-sm-3'>最寄り駅</label>
 				<div class='col-sm-9'>
@@ -331,7 +458,7 @@
 				</div>
 			</div>
 
-			<div class='form-group row'>
+			<!-- <div class='form-group row'>
 				<label class='col-sm-3'>承認者情報</label>
 				<div class='col-sm-9'>
 					<?php /*20240820 - 自分の所属ではない場合表示しない*/
@@ -349,9 +476,9 @@
 						<span style='color:gray;'>承認者がありません。</span>
 					<?php endif?>
 				</div>
-			</div>
+			</div> -->
 
-			<div class='form-group row' style='border:0;'>
+			<!-- <div class='form-group row' style='border:0;'>
 				<label class='col-sm-3'>プロジェクト情報</label>
 				<div class='col-sm-9'>
 					<?php /*20240820 - 自分の所属ではない場合表示しない*/
@@ -381,7 +508,7 @@
 						case "n": echo "チェックしない"; break;
 					}?>
 				</div>
-			</div>
+			</div> -->
 
 		</div>
 	</div>
@@ -576,7 +703,22 @@
 								<span style='color:#aaaaaa;'>未登録</span>
 							<?php endif?>
 						</div>
-										</div>
+					</div>
+					<div class='form-group row' style="margin-top:30px">
+						<label class='col-sm-3'>在留期間</label>
+						<div class='col-sm-9'>
+							<?php if($this->data['data4']['resident_card_expire']!=''):?>
+								<?php 
+							$sp1=substr($this->data['data4']['resident_card_expire'],0,4);
+							$sp2=substr($this->data['data4']['resident_card_expire'],4,2);
+							$sp3=substr($this->data['data4']['resident_card_expire'],-2,2);
+							echo $sp1."年 ".$sp2."月 ".$sp3."日";
+						?>
+							<?php else:?>
+								<span style='color:#aaaaaa;'>未登録</span>
+							<?php endif?>
+						</div>
+					</div>
 					<div class='form-group row'>
 						<label class='col-sm-3'>在留カード</label>
 						<div class='col-sm-9'>
@@ -597,8 +739,7 @@
 										<span style='color:#aaaaaa;'>未登録</span>
 									<?php endif?>
 								</div>
-											<div class="d-flex align-items-center" style="padding-top:10px;">
-
+								<div class="d-flex align-items-center" style="padding-top:10px;">
 								<div style="height:200px">
                   <?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/resident_front/'.$this->data['data1']['employee_idx'])): ?>
                       <img class='memberImage' src='/resident_front/<?php echo $this->data['data1']['employee_idx']?>' style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
@@ -609,6 +750,7 @@
 										在留カード（表）
                   </div>
 								</div>
+								
                 <div style="height:200px">
                   <?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/resident_back/'.$this->data['data1']['employee_idx'])): ?>
                       <img class='memberImage' src='/resident_back/<?php echo $this->data['data1']['employee_idx']?>' style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
@@ -618,24 +760,15 @@
 									<div style='margin-top:20px;margin-left:10px;padding-bottom: 8px; min-width: 200px;text-align:center'>
 									在留カード（裏）
                   </div>
-									<?php         /*20240820 - 自分の所属ではない場合表示しない*/
-                      $perm = json_decode($_SESSION['userInfo']['permission']);
-                      if($perm->edit!='n' && $perm->delete!='n'){?>
-											<a class='btn btn-danger' href='/resources/employeeresident?idx=<?php echo $this->data['data1']['employee_idx']?>' style="margin-left:-45px;">写真変更</a>
-											<?php } ?>
+								</div>
+								<div>
+										<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+											$perm = json_decode($_SESSION['userInfo']['permission']);
+											if($perm->edit!='n' && $perm->delete!='n'){?>
+											<a class='btn btn-danger' href='/resources/employeeresident?idx=<?php echo $this->data['data1']['employee_idx']?>' style="">イメージ変更</a>
+										<?php } ?>
 								</div>
               </div>
-						</div>
-					</div>
-
-					<div class='form-group row' style="margin-top:30px">
-						<label class='col-sm-3'>在留期間</label>
-						<div class='col-sm-9'>
-							<?php if($this->data['data4']['resident_card_expire']!=''):?>
-								<?php echo $this->data['data4']['resident_card_expire']?>
-							<?php else:?>
-								<span style='color:#aaaaaa;'>未登録</span>
-							<?php endif?>
 						</div>
 					</div>
 <!-- 
@@ -688,6 +821,21 @@
 <div class="maincontent">
 	<div class='card employee_insert' style='margin-top:10px;'>
 		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">パスポート情報</div>
+					<div class='form-group row' style="margin-top:30px">
+						<label class='col-sm-3'>有効期間</label>
+						<div class='col-sm-9'>
+							<?php if($this->data['data4']['passport_expire']!=''):?>
+								<?php 
+							$sp1=substr($this->data['data4']['passport_expire'],0,4);
+							$sp2=substr($this->data['data4']['passport_expire'],4,2);
+							$sp3=substr($this->data['data4']['passport_expire'],-2,2);
+							echo $sp1."年 ".$sp2."月 ".$sp3."日";
+							?>
+						<?php else:?>
+								<span style='color:#aaaaaa;'>未登録</span>
+							<?php endif?>
+						</div>
+					</div>
 					<div class='form-group row' style='border:0;'>
 						<label class='col-sm-3'>パスポート番号</label>
 						<div class='col-sm-9'>
@@ -703,6 +851,8 @@
 								<span style='color:#aaaaaa;'>未登録</span>
 								
 							<?php endif?>
+							<div class="d-flex align-items-center" style="padding-top:10px;">
+
 							<div style="width:200px">
 							<div style="height:200px">
 							<?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/passport/'.$this->data['data1']['employee_idx'])): ?>
@@ -713,25 +863,18 @@
 							<div style='margin-top:10px;padding-bottom: 8px; min-width: 200px;text-align:center'>
 							パスポート
 							</div>
-							<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+							</div>
+							</div>
+							<div>
+								<?php         /*20240820 - 自分の所属ではない場合表示しない*/
 									$perm = json_decode($_SESSION['userInfo']['permission']);
 									if($perm->edit!='n' && $perm->delete!='n'){?>
-											<a class='btn btn-danger' href='/resources/employeepassport?idx=<?php echo $this->data['data1']['employee_idx']?>' style="margin-left:50px;">写真変更</a>
+											<a class='btn btn-danger' href='/resources/employeepassport?idx=<?php echo $this->data['data1']['employee_idx']?>' style="margin-left:10px;">イメージ変更</a>
 											<?php } ?>
 							</div>
 							</div>
-						</div>
-					</div>
-					<div class='form-group row' style="margin-top:30px">
-						<label class='col-sm-3'>有効期間</label>
-						<div class='col-sm-9'>
-							<?php if($this->data['data4']['passport_expire']!=''):?>
-								<?php echo $this->data['data4']['passport_expire']?>
-							<?php else:?>
-								<span style='color:#aaaaaa;'>未登録</span>
-							<?php endif?>
-						</div>
-					</div>
+							</div>
+							</div>
 				</div>
 		</div>
 	</div>
@@ -743,6 +886,21 @@
       <div class="card-header">
         <img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">
         マイナンバー情報
+      </div>
+			<div class="form-group row" style="margin-top:30px">
+        <label class="col-sm-3">有効期間</label>
+        <div class="col-sm-9">
+          <?php if ($this->data['data3']['my_number_expire'] != ''): ?>
+						<?php 
+							$sp1=substr($this->data['data3']['my_number_expire'],0,4);
+							$sp2=substr($this->data['data3']['my_number_expire'],4,2);
+							$sp3=substr($this->data['data3']['my_number_expire'],-2,2);
+							echo $sp1."年 ".$sp2."月 ".$sp3."日";
+						?>
+					<?php else: ?>
+            <span style="color:#aaaaaa;">未登録</span>
+          <?php endif; ?>
+        </div>
       </div>
 
       <div class="form-group row" style="border:0;">
@@ -776,28 +934,18 @@
                   <div style='margin-top:20px;margin-left:10px;padding-bottom: 8px; min-width: 200px;text-align:center'>
 										マイナンバー（表）
                   </div>
-										<?php         /*20240820 - 自分の所属ではない場合表示しない*/
+								</div>
+								<div>
+								<?php         /*20240820 - 自分の所属ではない場合表示しない*/
                       $perm = json_decode($_SESSION['userInfo']['permission']);
                       if($perm->edit!='n' && $perm->delete!='n'){?>
-											<a class='btn btn-danger' href='/resources/employeemynumber?idx=<?php echo $this->data['data1']['employee_idx']?>' style="margin-left:-55px;">写真変更</a>
+											<a class='btn btn-danger' href='/resources/employeemynumber?idx=<?php echo $this->data['data1']['employee_idx']?>' style="margin-left:-25px;">イメージ変更</a>
 											<?php } ?>
 								</div>
 								
           </div>
         </div>
       </div>
-
-      <div class="form-group row" style="margin-top:30px">
-        <label class="col-sm-3">有効期間</label>
-        <div class="col-sm-9">
-          <?php if ($this->data['data3']['my_number_expire'] != ''): ?>
-            <?php echo $this->data['data3']['my_number_expire'] ?>
-          <?php else: ?>
-            <span style="color:#aaaaaa;">未登録</span>
-          <?php endif; ?>
-        </div>
-      </div>
-
     </div> <!-- .card -->
   </div> <!-- .maincontent -->
 </div> <!-- .container-fluid -->

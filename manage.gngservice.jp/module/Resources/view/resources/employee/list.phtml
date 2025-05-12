@@ -168,40 +168,31 @@ function decryptData($encryptedData, $key) {
             </style>
 
 
-        <tr onclick='location.href="/resources/employeeview?idx=<?php echo $l['employee_idx']?>";'
-            title='<?php echo $l['employee_idx']?>' style='cursor:pointer;'>
+        <tr title='<?php echo $l['employee_idx']?>' style=''>
             <td class='text-center'><?php echo $aii?></td>
             <td class='text-center'>
-                <input type="checkbox" class="rowCheckbox" value="<?php echo $l['employee_idx']; ?>" onclick="event.stopPropagation();"style="margin-top:7px;">
+                <input type="checkbox" class="rowCheckbox" value="<?php echo $l['employee_idx']; ?>" onclick="event.stopPropagation(); handleRowCheckbox(this);"style="margin-top:7px;">
             </td>
             <?php if($l['employee_type']!='4'):?>
                 <td class='text-left' style='min-width:120px;'>
-                <span class="link-like">
-                    <?php
-                        if(strlen($l['employee_no']) < 8){
-                            echo "<span style='color:red;'>".$l['employee_no']."</span>";
-                            if(strlen($l['employee_no']) == 0){
-                                echo "<span style='color:red;'>未登録</span>";
+                <div onclick='location.href="/resources/employeeview?idx=<?php echo $l['employee_idx']?>";'>
+                    <span class="link-like">
+                        <?php
+                            if(strlen($l['employee_no']) < 8){
+                                echo "<span style='color:red;'>".$l['employee_no']."</span>";
+                                if(strlen($l['employee_no']) == 0){
+                                    echo "<span style='color:red;'>未登録</span>";
+                                }
+                            } else {
+                                echo $l['employee_no'];
                             }
-                        } else {
-                            echo $l['employee_no'];
-                        }
-                    ?>
-                </span>
-                <?php
-                $check_key_value = 0;
-                foreach ($check_results as $chk) {
+                        ?>
+                    </span>
+                <?php if ($l['check_key'] == 1): ?>
+                <span style="color:red;">未</span>
+                </div>
 
-                    if ($chk['employee_idx'] == $l['employee_idx']) {
-                        $check_key_value = $chk['check_key'];
-                        break;
-                    }
-                }
-
-                ?>
-                <?php if ($check_key_value == 1): ?>
-                    <span style="color:red;">未</span>
-                <?php endif; ?>
+            <?php endif; ?>
                 </td>
             <?php else:?>
                 
@@ -209,8 +200,10 @@ function decryptData($encryptedData, $key) {
             <?php endif?>
             
             <td class='text-center' style='min-width:100px;'>
-            <span class="link-like">
+            <span class="link-like"  style='cursor:pointer;'>
+                <div onclick='location.href="/resources/employeeview?idx=<?php echo $l['employee_idx']?>";'>
                 <?php echo $l['employee_name_kanji_1'] . $l['employee_name_kanji_2']; ?>
+                </div>
             </span>
             </td>
             </td>
@@ -287,19 +280,29 @@ function decryptData($encryptedData, $key) {
         <?php endif; ?>
     </table>
 </div>
-<div class='text-center'>
-    <?php 
-        /*20240820 - 自分の所属ではない場合表示しない*/
-        $perm = json_decode($_SESSION['userInfo']['permission']);
-        if($perm->edit!='n' && $perm->delete!='n'){
-            ?><a href='/resources/employeewrite' class='btn btn-danger'>社員登録</a><?php
-        }
-    ?>
+<div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+    <div style="width: 33%;"></div>
+
+    <div style="width: 33%; display: flex; justify-content: center;">
+        <?php
+        echo $this->paginationControl(
+            $this->employeelist,
+            'sliding',
+            array('layout/pagination', 'Notice'),
+            array('url' => "")
+        );
+        ?>
     </div>
 
-<div class='text-center'>
-    <?php
-	?>
+    <div style="width: 33%; display: flex; justify-content: flex-end;">
+        <a href="#" id="excelDownload" style="margin-right:10px;" class="btn btn-primary" onclick="excelCheck()">エクセルをダウンロード</a>
+        <?php 
+        $perm = json_decode($_SESSION['userInfo']['permission']);
+        if ($perm->edit != 'n' && $perm->delete != 'n') {
+            ?><a href='/resources/employeewrite' class='btn btn-danger'>社員登録</a><?php
+        }
+        ?>
+    </div>
 </div>
 
 <!-- <button id="test" onclick="setEncription()">変更</button> -->
@@ -308,9 +311,97 @@ function decryptData($encryptedData, $key) {
         const checkboxes = document.querySelectorAll('.rowCheckbox');
         for (let i = 0; i < checkboxes.length; i++) {
             checkboxes[i].checked = source.checked;
-            console.log("ASd")
+            console.log('employee_idx:', checkboxes[i].value);
+
         }
     }
+    function handleRowCheckbox(checkbox) {
+        console.log('Clicked employee_idx:', checkbox.value);
+    }
+
+    function getCheckedEmployeeIds() {
+        const checkboxes = document.querySelectorAll('.rowCheckbox');
+        const checkedIds = [];
+        for (let i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].checked) {
+                checkedIds.push(checkboxes[i].value);
+            }
+        }
+        return checkedIds;
+    }
+
+    function excelCheck() {
+        const checkedIds = getCheckedEmployeeIds();
+        if (checkedIds.length === 0) {
+            alert("チェックされた社員がありません。");
+            return;
+        }
+
+        if (confirm("ダウンロードしますか？")) {
+            fetchExcelDownloadUrls(checkedIds)
+                .then(downloadUrls => {
+                    if (downloadUrls.length > 0) {
+                        bulkDownload(downloadUrls);
+                    } else {
+                        alert("ダウンロード可能なファイルがありません。");
+                    }
+                })
+                .catch(error => {
+                    console.error("エラー:", error);
+                    alert("サーバーとの通信中にエラーが発生しました。");
+                });
+        }
+    }
+
+
+
+    function fetchExcelDownloadUrls(checkedEmployeeIdx) {
+        return new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", "downloadAllEmployeeExcel", true);
+
+            const postData = new FormData();
+
+            checkedEmployeeIdx.forEach(idx => postData.append("checkedEmployeeIdx[]", idx));
+
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    try {
+                        const responseData = JSON.parse(xhr.responseText);
+                        const downloadUrls = Array.isArray(responseData)
+                            ? responseData.map(item => item.excel_url).filter(url => url)
+                            : [];
+                        resolve(downloadUrls);
+                    } catch (e) {
+                        console.error("JSON parsing error:", e);
+                        reject("サーバーの応答データが無効です。");
+                    }
+                } else {
+                    reject("サーバーとの接続に失敗しました。");
+                }
+            };
+            
+            xhr.onerror = function () {
+                reject("サーバーとの通信中にエラーが発生しました。");
+            };
+
+            xhr.send(postData);
+        });
+    }
+
+
+    function bulkDownload(downloadUrls) {
+        downloadUrls.forEach(url => {
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "";
+            link.target = "_blank";
+            link.click();
+        });
+    }
+
+
+
 
 //     function setEncription(){
 //         const postData = new FormData();
@@ -389,13 +480,13 @@ function decryptData($encryptedData, $key) {
       }
     ?>
   ]
-};
+};  
 
 function select_sibori(selectedValue) {
     console.log("選択された絞り込み種別:", selectedValue);
   const subSelect = document.getElementById("page_sibori");
   subSelect.innerHTML = "";
-
+ 
   const defaultOption = document.createElement("option");
   defaultOption.value = "";
   defaultOption.text = "すべて";
@@ -473,6 +564,7 @@ function search_start(val){
  		search_start($("#search_key").val());
 	}
  }
+
 
 </script>
 <script>

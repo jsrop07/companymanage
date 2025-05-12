@@ -645,6 +645,7 @@ class IndexController extends AbstractActionController
 							$weekdaysInMonth++;
 					}
 			}
+			
 	
 			// 공휴일 개수와 남은 평일 계산
 			$holidaysInCurrentMonth = isset($monthCounts[$currentMonth]) ? $monthCounts[$currentMonth] : 0;
@@ -785,7 +786,296 @@ class IndexController extends AbstractActionController
         echo json_encode($result);
         exit;
 		}
-		
+
+
+
+		public function downloadAllEmployeeExcelAction() {
+            $p = $this->params()->fromPost();
+            $q = $this->params()->fromQuery();
+            $config=$this->getServiceLocator()->get('config');
+            $param['config'] = $this->getConfig();
+            $encryptionKey = $param['config']['encryptionKey'];
+            $restbl = $this->getServiceLocator()->get('ResourcesTable');
+            $tbl = $this->getServiceLocator()->get('MasterTable');
+        
+            $q['allload'] = 'yes';
+        
+            $employeeData = $restbl->getEmployeeList($q);
+            if (empty($employeeData)) {
+                return json_encode(["error" => "No data available."]);
+            }
+        
+            $employeeData->setItemCountPerPage(1000000); 
+            $employeeData->setCurrentPageNumber(1);    
+            
+            $employeeArray = iterator_to_array($employeeData->getIterator()); 
+
+            $checkedIds = $p['checkedEmployeeIdx'];
+        
+            $filteredData = array_filter($employeeArray, function ($employee) use ($checkedIds) {
+                return in_array($employee['employee_idx'], $checkedIds);
+            });
+
+            $today = date('Ymd');
+            $filename = "労働者名簿_" . $today . ".xls";
+            $dir_route = $_SERVER['DOCUMENT_ROOT'] . "/excel/";
+            if (!file_exists($dir_route)) {
+                mkdir($dir_route, 0777, true);
+            }
+            $file_path = $dir_route . $filename;
+
+            $html = '<meta charset="UTF-8">
+            <style>
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #000; padding: 5px; }
+            </style>
+            <table>
+            <tr style="background:#FFF1CC">
+                <th>No
+                </th><th>社員番号
+                </th><th>氏名
+                </th><th>カナ
+                </th><th>ローマ字
+                </th><th>役職
+                </th><th>メールアドレス
+                </th><th>電話番号
+                </th><th>入社日
+                </th><th>プロジェクト情報
+                </th><th>社員区分
+                </th><th>所属
+                </th><th>等級・ランク
+                </th><th>国籍
+                </th><th>性別
+                </th><th>生年月日
+                </th><th>住所
+                </th><th>最寄り駅
+                </th><th>配偶者
+                </th><th>被保険者整理番号
+                </th><th>基礎年金番号
+                </th><th>雇用保険被保険者番号
+                </th><th>銀行情報
+                </th><th>口座番号
+                </th><th>在留カード記載の英語名
+                </th><th>在留資格
+                </th><th>在留期間
+                </th><th>在留カード
+                </th><th>パスポート番号
+                </th><th>パスポート有効期間
+                </th><th> マイナンバー番号
+                </th><th>マイナンバー有効期間
+                </th></tr>';
+        
+            $no = 1;
+            foreach ($filteredData as $employee) {
+                $myNumber = $this->decryptData($employee['my_number'], $encryptionKey);
+                if (strlen($myNumber) === 12) {
+                    $formatted = substr($myNumber, 0, 4) . '-' . substr($myNumber, 4, 4) . '-' . substr($myNumber, 8, 4);
+                } else {
+                        $formatted = $myNumber; // 길이가 다르면 그대로 출력
+                }
+
+                switch ($employee['employee_type']) {
+                    case "6":
+                            $employeeType = "役員";
+                            break;
+                    case "1":
+                            $employeeType = "正社員";
+                            break;
+                    case "2":
+                            $employeeType = "契約社員";
+                            break;
+                    case "3":
+                            $employeeType = "アルバイト";
+                            break;
+                    case "4":
+                            $employeeType = "その他";
+                            break;
+                    case "5":
+                            $employeeType = "個人事業主";
+                            break;
+                    default:
+                            $employeeType = "不明";
+                }
+
+                switch ($employee['bank_type']) {
+                    case "1":
+                            $bank_type = "普通";
+                            break;
+                    case "2":
+                            $bank_type = "定期";
+                            break;
+                    case "3":
+                            $bank_type = "当座";
+                            break;
+                    default:
+                            $bank_type = "不明";
+                }
+
+                switch ($employee['nationality']) {
+                    case "01":
+                            $nationality = "日本";
+                            break;
+                    case "02":
+                            $nationality = "韓国";
+                            break;
+                    case "03":
+                            $nationality = "中国";
+                            break;
+                    case "04":
+                            $nationality = "大満";
+                            break;
+                    default:
+                            $nationality = "不明";
+                }
+                
+                $hire_date1=substr($employee['hire_date'],0,4);
+                $hire_date2=substr($employee['hire_date'],4,2);
+                $hire_date3=substr($employee['hire_date'],-2,2);
+
+                $birthday1=substr($employee['birthday'],0,4);
+                $birthday2=substr($employee['birthday'],4,2);
+                $birthday3=substr($employee['birthday'],-2,2);
+
+                $resident_card_expire1=substr($employee['resident_card_expire'],0,4);
+                $resident_card_expire2=substr($employee['resident_card_expire'],4,2);
+                $resident_card_expire3=substr($employee['resident_card_expire'],-2,2);
+
+                $passport_expire1=substr($employee['passport_expire'],0,4);
+                $passport_expire2=substr($employee['passport_expire'],4,2);
+                $passport_expire3=substr($employee['passport_expire'],-2,2);
+
+                $my_number_expire1=substr($employee['my_number_expire'],0,4);
+                $my_number_expire2=substr($employee['my_number_expire'],4,2);
+                $my_number_expire3=substr($employee['my_number_expire'],-2,2);
+                
+
+                $depart_first_name = $employee['depart_first_name'];
+                $depart_name = $employee['depart_name'];
+                $combined = trim($depart_first_name . $depart_name);
+
+                $bankCode = $employee['bank_code'];
+                $branchCode = $employee['branch_code'];
+                $bankName = "未登録";
+
+                if (!empty($bankCode)) {
+                    $bankJsonPath = $_SERVER['DOCUMENT_ROOT'] . "/js/zengin-js/source-data/data/banks.json";
+                    $branchJsonPath = $_SERVER['DOCUMENT_ROOT'] . "/js/zengin-js/source-data/data/branches/{$bankCode}.json";
+                
+                    if (file_exists($bankJsonPath)) {
+                        $banks = json_decode(file_get_contents($bankJsonPath), true);
+                        if (isset($banks[$bankCode]['name'])) {
+                            $bankName = $banks[$bankCode]['name'] . '銀行(' . $bankCode . ')';
+                        }
+                    }
+                
+                    if (file_exists($branchJsonPath)) {
+                        $branches = json_decode(file_get_contents($branchJsonPath), true);
+                        if (isset($branches[$branchCode]['name'])) {
+                            $bankName .= ' ' . $branches[$branchCode]['name'] . '支店(' . $branchCode . ')';
+                        }
+                    }
+                }
+
+
+                $html .= '<tr>';
+                $html .= '<td style="text-align:center">' . $no++ . '</td>';
+                $html .= '<td style="text-align:center">' . htmlspecialchars($employee['employee_no']) . '</td>';
+                $html .= '<td style="text-align:center">' . htmlspecialchars($employee['employee_name_kanji_1'] . ' ' . $employee['employee_name_kanji_2']) . '</td>';
+                $html .= '<td style="text-align:center">' . htmlspecialchars($employee['employee_name_kana_1'] . ' ' . $employee['employee_name_kana_2']) . '</td>';
+                $html .= '<td style="text-align:center">' . $employee['employee_name_eng_1'] . ' ' . $employee['employee_name_eng_2'] . '</td>';
+                $html .= '<td>' . htmlspecialchars($employee['position_name']) . '</td>';
+                $html .= '<td>' . $employee['company_mail'] . '</td>';
+
+                if (!empty($employee['company_tel_1']) && !empty($employee['company_tel_2']) && !empty($employee['company_tel_3'])) {
+                    $html .= '<td>' . htmlspecialchars($employee['company_tel_1'] . '-' . $employee['company_tel_2'] . '-' . $employee['company_tel_3']) . '</td>';
+                } else {
+                    $html .= '<td></td>';
+                }
+                
+                    if (!empty($hire_date1) && !empty($hire_date2) && !empty($hire_date3)) {
+                    $html .= '<td style="text-align:center">' . htmlspecialchars($hire_date1 . "年 " . $hire_date2 . "月 " . $hire_date3 . "日") . '</td>';
+                } else {
+                    $html .= '<td style="text-align:center"></td>';
+                }
+                
+                $html .= '<td>' . htmlspecialchars($employee['project_name']) . '</td>';
+                $html .= '<td style="text-align:center">' . htmlspecialchars($employeeType) . '</td>';
+                $html .= '<td>' . htmlspecialchars($combined) . '</td>';
+                $html .= '<td style="text-align:center">' . htmlspecialchars($employee['grade_id'] . $employee['class_id'] . '（' . $employee['rank_id'] . '）') . '</td>';
+                $html .= '<td>' . htmlspecialchars($nationality) . '</td>';
+                $html .= '<td style="text-align:center">' . ($employee['gender'] == 1 ? '男' : '女') . '</td>';
+                $html .= '<td>' . htmlspecialchars($birthday1."年 ".$birthday2."月 ".$birthday3."日") . '</td>';
+                $html .= '<td>' . '〒' . htmlspecialchars($employee['postal_code']) . '<br>' .htmlspecialchars($employee['address_1'] . ' ' . $employee['address_2']) . '</td>';
+                $html .= '<td>' . $employee['near_station'] . '</td>';
+                $html .= '<td style="text-align:center">' . ($employee['married'] == 1 ? '有' : '無') . '</td>';
+                $html .= '<td style="text-align:center">';
+                    if (!empty($employee['health_insurance_no'])) {
+                            $html .= '番号 ' . substr($employee['health_insurance_no'], 8, 5) . '（' . $restbl->wareki($employee['health_insurance_date']) . '）';
+                    } else {
+                            $html .= 'null';
+                    }
+                $html .= '</td>';
+                $html .= '<td style="text-align:center">';
+                    if (!empty($employee['pension_insurance_no'])) {
+                        $html .= substr($employee['pension_insurance_no'], 0, 4) . '-' . substr($employee['pension_insurance_no'], 4, 6);
+                    }
+                    if (!empty($employee['pension_insurance_date'])) {
+                        $html .= '（' . $restbl->wareki($employee['pension_insurance_date']) . '）';
+                    }
+                $html .= '</td>';
+                $html .= '<td style="text-align:center">';
+                    if (!empty($employee['emp_insurance_no'])) {
+                        $html .= substr($employee['emp_insurance_no'], 0, 4) . '-' . 
+                                substr($employee['emp_insurance_no'], 4, 6) . '-' . 
+                                substr($employee['emp_insurance_no'], 10, 1);
+                    }
+                    if (!empty($employee['emp_insurance_date'])) {
+                        $html .= '（' . $restbl->wareki($employee['emp_insurance_date']) . '）';
+                    }
+                $html .= '</td>';
+                $html .= '<td>' . htmlspecialchars($bankName) . '</td>';
+                $html .= '<td>' . htmlspecialchars($bank_type . $employee['bank_number']) . '</td>';
+                $html .= '<td style="text-align:center">' . htmlspecialchars($employee['resident_card_name_1'] . $employee['resident_card_name_2']) . '</td>';
+                $html .= '<td style="text-align:left>' . htmlspecialchars($employee['visa_name']) . '</td>';
+
+                if (!empty($resident_card_expire1) && !empty($resident_card_expire2) && !empty($resident_card_expire3)) {
+                    $html .= '<td style="text-align:center">' . htmlspecialchars($resident_card_expire1 . "年 " . $resident_card_expire2 . "月 " . $resident_card_expire3 . "日") . '</td>';
+                } else {
+                    $html .= '<td></td>';
+                }                $html .= '<td style="text-align:center">' . $this->decryptData($employee['resident_card'], $encryptionKey) . '</td>';
+
+                $html .= '<td style="text-align:center">' . $employee['passport'] . '</td>';
+
+                if (!empty($passport_expire1) && !empty($passport_expire2) && !empty($passport_expire3)) {
+                    $html .= '<td style="text-align:center">' . htmlspecialchars($passport_expire1 . "年 " . $passport_expire2 . "月 " . $passport_expire3 . "日") . '</td>';
+                } else {
+                    $html .= '<td></td>';
+                }               
+                
+                $html .= '<td style="text-align:center">' . $formatted . '</td>';
+
+                if (!empty($my_number_expire1) && !empty($my_number_expire2) && !empty($my_number_expire3)) {
+                    $html .= '<td style="text-align:center">' . htmlspecialchars($my_number_expire1 . "年 " . $my_number_expire2 . "月 " . $my_number_expire3 . "日") . '</td>';
+                } else {
+                    $html .= '<td></td>';
+                }                
+                
+                $html .= '</tr>';
+            }
+            $html .= '</table>';
+            // 파일로 저장
+            file_put_contents($file_path, $html);
+            // print_r($filteredData);exit;
+            $xls_url = "/excel/" . $filename;
+            $result[] = [
+                "excel_url" => $xls_url
+            ];
+        
+            echo json_encode($result);
+            exit;
+        }
+        
+
 		public function getConfig(){
 			if(isset($_SERVER['DOCUMENT_ROOT']) && $_SERVER['DOCUMENT_ROOT']!=''){
 					$droot = $_SERVER['DOCUMENT_ROOT'];
@@ -2078,7 +2368,9 @@ class IndexController extends AbstractActionController
 			'company_tel_1', 'company_tel_2', 'company_tel_3',
 			'near_station',
 			'health_insurance_no',
+			'health_insurance_date',
 			'pension_insurance_no',
+			'pension_insurance_date',
 			'emp_insurance_date',
 			'emp_insurance_no',
 			'bank_code',
@@ -2109,7 +2401,7 @@ class IndexController extends AbstractActionController
 		$typeArray = [];
 		$positionNameArray = [];
 		$departCodeMap = [];
-		
+
 		foreach ($allEmployeeList as $k) {
 			$gender = $k['gender'];
 			$employee_type = $k['employee_type'];
@@ -2118,7 +2410,7 @@ class IndexController extends AbstractActionController
 			$depart_first_name = $k['depart_first_name'];
 			$depart_name = $k['depart_name'];
 			$combined = trim($depart_first_name . $depart_name);
-	
+
 			if ($gender !== null && !in_array($gender, $genderArray)) {
 					$genderArray[] = $gender;
 			}
@@ -2138,26 +2430,28 @@ class IndexController extends AbstractActionController
 		$vm->positionNameArray = $positionNameArray;
 		$vm->departCodeMap = $departCodeMap;
 
-		$check_results = [];
+		// $check_results = [];
 		
-		foreach ($vm->employeelist as $r) {
-			$check_key = 0;
-			foreach ($check_keys as $key) {
-				if (!isset($r[$key]) || trim($r[$key]) === '') {
-					$check_key = 1; // 하나라도 누락되면 1로 설정
-					break;
-				}
-			}
+		// foreach ($allEmployeeList as $r) {
+		// 	$check_key = 0;
+		// 	foreach ($check_keys as $key) {
+		// 		if (!isset($r[$key]) || trim($r[$key]) === '') {
+		// 			$check_key = 1; // 하나라도 누락되면 1로 설정
+		// 			break;
+		// 		}
+		// 	}
 		
-			$check_results[] = [
-				'employee_idx' => $r['employee_idx'],
-				'check_key' => $check_key
-			];
-		}
+		// 	$check_results[] = [
+		// 		'employee_idx' => $r['employee_idx'],
+		// 		'check_key' => $check_key
+		// 	];
+		// }
 		
-		// 결과 출력
-		$vm->check_results = $check_results;
-	
+		// // 결과 출력
+		// $vm->check_results = $check_results;
+		$vm->employeelist->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+		$vm->employeelist->setItemCountPerPage(50);
+
 		$vm->allgroupmaster=$tbl->getAllGroupMaster();
 		$this->layout()->setVariables(array('config'=>$config));
 		$vm->setTemplate("resources/employee/list");
@@ -2491,31 +2785,36 @@ class IndexController extends AbstractActionController
 		foreach($p as $k => $v){
 			if(!is_array($_SESSION['adminInfo']['UW'])){ $_SESSION['adminInfo']['UW']=array(); }
 			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
-		}
-			$data=$tbl->getEmployeeInfo($q['idx']);
-			// $mergedata=array_merge($data['data1'],$data['data2']);
+			}
 
-			// if(is_array($data['data3'])){
-			// 	$mergedata=array_merge($mergedata,$data['data3']);
-			// }
-			// if(is_array($data['data4'])){
-			// 	$mergedata=array_merge($mergedata,$data['data4']);
-			// }
-			// if(is_array($data['data5'])){
-			// 	$mergedata=array_merge($mergedata,$data['data5']);
-			// }
+			if($_SESSION['adminInfo']['UW']['idx']!=''){
+						$data=$tbl->getEmployeeInfo($_SESSION['adminInfo']['UW']['idx']);
+						$mergedata=array_merge($data['data1'],$data['data2']);
 
-			$vm->s=$data;
-			// print_r($vm->s['data1']);exit;
+						if(is_array($data['data3'])){
+										$mergedata=array_merge($mergedata,$data['data3']);
+						}
+						if(is_array($data['data4'])){
+										$mergedata=array_merge($mergedata,$data['data4']);
+						}
+						if(is_array($data['data5'])){
+										$mergedata=array_merge($mergedata,$data['data5']);
+						}
+
+						$vm->s=array_merge($mergedata,$_SESSION['adminInfo']['UW']);
+			}else{
+						$vm->s=$_SESSION['adminInfo']['UW'];
+			}
+
 	
-		
 
-		// if($p['actionstep']=='save'){
-		// 	$last_idx = $tbl->saveEmployeeDataStep1($vm->s);
-    //         header('Content-Type: text/html; charset=utf-8');
-    //         echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/employeeview?idx=".$last_idx."';</script>";
-    //         exit;
-		// }
+
+		if($p['actionstep']=='save'){
+			$last_idx = $tbl->saveEmployeeDataStep1($vm->s);
+            header('Content-Type: text/html; charset=utf-8');
+            echo "<script type='text/javascript'>alert('保存しました。');location.href='/resources/employeeview?idx=".$last_idx."';</script>";
+            exit;
+		}
 		$this->layout()->setVariables(array('config'=>$config));
 		$vm->setTemplate("resources/employee/write_2step");
 		return $vm;

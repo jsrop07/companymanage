@@ -105,6 +105,27 @@
 					<input type='text' class='form-control form-control-sm' name='employee_name_eng_2' value='' placeholder='Tarou' style='display:inline-block;width:248px;'/>
 				</div>
 			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3 text-right'> メールアドレス<span class='red'>必須</span></label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='company_mail_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' <?php if($this->s['employee_idx']!=''):?>readonly='readonly'<?php endif?> name='company_mail' value='' placeholder='test@gngs.co.jp' style='display:inline-block;width:500px;'/>
+				</div>
+			</div>
+			<div class='form-group row'>
+				<label class='col-sm-3 text-right'> 社用携帯</label>
+				<div class='col-sm-9'>
+					<p class='error_text' id='company_tel_msgbox'></p>
+					<input type='text' class='form-control form-control-sm' id='company_tel_1' name='company_tel_1' value='' placeholder='090' maxlength='4' style='display:inline-block;width:50px;'/> -
+					<input type='text' class='form-control form-control-sm' id='company_tel_2' name='company_tel_2' value='' placeholder='1234' maxlength='4' style='display:inline-block;width:60px;'/> -
+					<input type='text' class='form-control form-control-sm' id='company_tel_3' name='company_tel_3' value='' placeholder='5678' maxlength='4' style='display:inline-block;width:60px;'/>
+					<br>
+					<label style="margin-top: 5px;">
+						<input type="checkbox" id="same_tel" name="same_tel_checkbox"> 個人携帯と同じ
+						<input type="hidden" name="same_tel" id="same_tel_hidden" value="0">
+					</label>
+				</div>
+			</div>
 			<div id='employee_1'>
 				<div class='form-group row' style='border-bottom:0;'>
 					<label class='col-sm-3 text-right'> 入社日 <span class='red'>必須</span></label>
@@ -315,7 +336,7 @@
 					<input type='text' class='form-control form-control-sm' id='tel_3' name='tel_3' value='' placeholder='5678' maxlength='4' style='display:inline-block;width:60px;'/>
 				</div>
 			</div>
-			<div class='form-group row'>
+			<!-- <div class='form-group row'>
 				<label class='col-sm-3 text-right'> 社用携帯</label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='company_tel_msgbox'></p>
@@ -328,7 +349,7 @@
 						<input type="hidden" name="same_tel" id="same_tel_hidden" value="0">
 					</label>
 				</div>
-			</div>
+			</div> -->
 			<div class='form-group row'>
 				<label class='col-sm-3 text-right'>郵便番号<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
@@ -352,13 +373,13 @@
 					<input type='text' class='form-control form-control-sm' id='address_2' name='address_2' value='' placeholder='２−２２−１５ＳＴＫビール１Ｆ' style='display:inline-block;'/>
 				</div>
 			</div>
-			<div class='form-group row'>
+			<!-- <div class='form-group row'>
 				<label class='col-sm-3 text-right'> メールアドレス<span class='red'>必須</span></label>
 				<div class='col-sm-9'>
 					<p class='error_text' id='company_mail_msgbox'></p>
 					<input type='text' class='form-control form-control-sm' <?php if($this->s['employee_idx']!=''):?>readonly='readonly'<?php endif?> name='company_mail' value='' placeholder='test@gngs.co.jp' style='display:inline-block;width:500px;'/>
 				</div>
-			</div>
+			</div> -->
 			<div class='form-group row'>
 				<label class='col-sm-3 text-right'> 最寄り駅</label>
 				<div class='col-sm-9'>
