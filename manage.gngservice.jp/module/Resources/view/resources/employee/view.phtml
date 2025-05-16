@@ -140,6 +140,64 @@
 						}?> )
 					</div>
 				</div>
+				<div class='form-group row'>
+				<?php if($this->data['data1']['employee_type']=='1'):?>
+				<label class='col-sm-3'>入社日</label>
+				<div class='col-sm-9'>
+					<?php if($this->data['data1']['hire_date']!=''):?>
+						<?php 
+							$sp1=substr($this->data['data1']['hire_date'],0,4);
+							$sp2=substr($this->data['data1']['hire_date'],4,2);
+							$sp3=substr($this->data['data1']['hire_date'],-2,2);
+							echo $sp1."年 ".$sp2."月 ".$sp3."日";
+						?>
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未登録</span>
+					<?php endif?>
+				</div>
+			<?php else:?>
+				<label class='col-sm-3'>雇用期間</label>
+				<div class='col-sm-9'>
+					<?php if($this->data['data1']['hire_start_date']!=''):?>
+						<?php 
+							$sp1=substr($this->data['data1']['hire_start_date'],0,4);
+							$sp2=substr($this->data['data1']['hire_start_date'],4,2);
+							$sp3=substr($this->data['data1']['hire_start_date'],-2,2);
+							echo $sp1."年 ".$sp2."月 ".$sp3."日";
+						?> ~　<?php 
+							$sp1=substr($this->data['data1']['hire_end_date'],0,4);
+							$sp2=substr($this->data['data1']['hire_end_date'],4,2);
+							$sp3=substr($this->data['data1']['hire_end_date'],-2,2);
+							echo $sp1."年 ".$sp2."月 ".$sp3."日";
+						?> 
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未登録</span>
+					<?php endif?>
+				</div>
+			<?php endif?>
+		</div>
+
+		<div class='form-group row'>
+			<label class='col-sm-3'>メールアドレス</label>
+			<div class='col-sm-9'>
+			<?php echo $this->data['data1']['company_mail']?>
+			</div>
+		</div>
+		</div>
+		</div>
+    <div class="maincontent" style='float:right;width:81%; padding:40px; margin-top:20px'>
+	<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">待遇情報</div>
+	<div class='card-body'>
+		<div class='form-group row'>
+				<label class='col-sm-3'>社用携帯</label>
+				<div class='col-sm-9'>
+				<?php if($this->data['data2']['company_tel_1']!=''):?>
+						<?php echo $this->data['data2']['company_tel_1']?>-<?php echo $this->data['data2']['company_tel_2']?>-<?php echo $this->data['data2']['company_tel_3']?>
+					<?php else:?>
+						<span style='color:#aaaaaa;'>未登録</span>
+					<?php endif?>
+				</div>
+		</div>
 				<div class='form-group row' style='border-bottom:0;'>
 					<label class='col-sm-3'>等級・ランク</label>
 					<div class='col-sm-9'>
@@ -190,59 +248,7 @@
 							<?php endif?>
 						</div>
 				</div>
-				<div class='form-group row'>
-				<?php if($this->data['data1']['employee_type']=='1'):?>
-				<label class='col-sm-3'>入社日</label>
-				<div class='col-sm-9'>
-					<?php if($this->data['data1']['hire_date']!=''):?>
-						<?php 
-							$sp1=substr($this->data['data1']['hire_date'],0,4);
-							$sp2=substr($this->data['data1']['hire_date'],4,2);
-							$sp3=substr($this->data['data1']['hire_date'],-2,2);
-							echo $sp1."年 ".$sp2."月 ".$sp3."日";
-						?>
-					<?php else:?>
-						<span style='color:#aaaaaa;'>未登録</span>
-					<?php endif?>
-				</div>
-			<?php else:?>
-				<label class='col-sm-3'>雇用期間</label>
-				<div class='col-sm-9'>
-					<?php if($this->data['data1']['hire_start_date']!=''):?>
-						<?php 
-							$sp1=substr($this->data['data1']['hire_start_date'],0,4);
-							$sp2=substr($this->data['data1']['hire_start_date'],4,2);
-							$sp3=substr($this->data['data1']['hire_start_date'],-2,2);
-							echo $sp1."年 ".$sp2."月 ".$sp3."日";
-						?> ~　<?php 
-							$sp1=substr($this->data['data1']['hire_end_date'],0,4);
-							$sp2=substr($this->data['data1']['hire_end_date'],4,2);
-							$sp3=substr($this->data['data1']['hire_end_date'],-2,2);
-							echo $sp1."年 ".$sp2."月 ".$sp3."日";
-						?> 
-					<?php else:?>
-						<span style='color:#aaaaaa;'>未登録</span>
-					<?php endif?>
-				</div>
-			<?php endif?>
-		</div>
-
-		<div class='form-group row'>
-			<label class='col-sm-3'>メールアドレス</label>
-			<div class='col-sm-9'>
-			<?php echo $this->data['data1']['company_mail']?>
-			</div>
-		</div>
-		<div class='form-group row'>
-				<label class='col-sm-3'>社用携帯</label>
-				<div class='col-sm-9'>
-				<?php if($this->data['data2']['company_tel_1']!=''):?>
-						<?php echo $this->data['data2']['company_tel_1']?>-<?php echo $this->data['data2']['company_tel_2']?>-<?php echo $this->data['data2']['company_tel_3']?>
-					<?php else:?>
-						<span style='color:#aaaaaa;'>未登録</span>
-					<?php endif?>
-				</div>
-		</div>
+				
 		<div class='form-group row'>
 			<label class='col-sm-3'>承認者情報</label>
 			<div class='col-sm-9'>
@@ -305,9 +311,14 @@
 						?>
 				</div>
 		</div>
+		<div class='form-group row'>
+            <label class='col-sm-3'>初期有給付与日</label>
+            <div class='col-sm-9'>
+                <?php echo($this->data['dataapp']['holidays'])?>日
+            </div>
+        </div>
 	</div>
 </div>
-
 <p class='clearfix'></p>
 
 <div class="maincontent">
@@ -937,7 +948,7 @@
                       <img class='memberImage' src='/img/upload_card.png'style='width: 200px; height: 150px; overflow: hidden;  object-fit: contain; border-radius: 6px;' />
                   <?php endif ?>
                   <div style='margin-top:20px;margin-left:10px;padding-bottom: 8px; min-width: 200px;text-align:center'>
-										マイナンバー（表）
+										マイナンバー（裏）
                   </div>
 								</div>
 								<div>

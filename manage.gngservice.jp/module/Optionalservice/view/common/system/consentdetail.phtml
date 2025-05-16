@@ -409,6 +409,21 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 		<?php endif; ?>
 
 		<?php if ($this->data["consent_type"] == "05"): ?>
+			<?php
+				$column1 = json_decode($this->data["inside_column5"], true); // JSON 문자열 → PHP 배열
+			?>
+						<?php
+				$column2 = json_decode($this->data["inside_column5"], true); // JSON 문자열 → PHP 배열
+			?>
+						<?php
+				$column3 = json_decode($this->data["inside_column5"], true); // JSON 문자열 → PHP 배열
+			?>
+						<?php
+				$column4 = json_decode($this->data["inside_column5"], true); // JSON 문자열 → PHP 배열
+			?>
+						<?php
+				$column5 = json_decode($this->data["inside_column5"], true); // JSON 문자열 → PHP 배열
+			?>
 			<dl class="emegra">
 				<dt>更新内容</dt>
 				<dd>
@@ -521,10 +536,16 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 								<td><?php if ($uf["comment"] != $af[14]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[14]; ?></span></td>
 							</tr>
 							<tr>
-								<th>写真</th>
+								<th>社員イメージ</th>
 								<td><img style="max-height: 200px;" src="/member_face/<?php echo $uf["employee_idx"] . "_old" ?>"/>&nbsp;</td>
-								<td><?php if ($this->data["inside_column5"] != ""): ?><img style="max-height: 200px;" src="data:image/jpg;base64,<?php echo ($this->data["inside_column5"]) ?>"/><?php else: ?>変更無し<?php endif; ?></td>
-							</tr>
+                                <td>
+                                    <?php if (!empty($column5['member_face'])): ?>
+                                            <img style="max-height: 200px;" src="data:image/jpg;base64,<?php echo htmlspecialchars($column5['member_face'], ENT_QUOTES, 'UTF-8'); ?>"/>
+                                    <?php else: ?>
+                                            変更無し
+                                    <?php endif; ?>
+								</td>
+                            </tr>
 						</tbody>
 					</table>
 				</dd>
@@ -546,6 +567,28 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 								<th>マイナンバー</th>
 								<td><?php echo $of[15]=decryptData($of[15],$encryptionKey); ; ?></td>
 								<td><?php if ($of[15] != $af[15]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[15]; ?></span></td>
+							</tr>
+							<tr>
+								<th>マイナンバー<br>イメージ（表）</th>
+								<td><img style="max-height: 200px;" src="/mynumber_front/<?php echo $uf["employee_idx"] . "_old" ?>"/>&nbsp;</td>
+                                <td>
+										<?php if (!empty($column5['mynumber_front'])): ?>
+												<img style="max-height: 200px;" src="data:image/jpg;base64,<?php echo htmlspecialchars($column5['mynumber_front'], ENT_QUOTES, 'UTF-8'); ?>"/>
+										<?php else: ?>
+												変更無し
+										<?php endif; ?>
+								</td>											</tr>
+							<tr>
+								<th>マイナンバー<br>イメージ（裏）</th>
+
+								<td><img style="max-height: 200px;" src="/mynumber_back/<?php echo $uf["employee_idx"] . "_old" ?>"/>&nbsp;</td>
+								<td>
+										<?php if (!empty($column5['mynumber_back'])): ?>
+												<img style="max-height: 200px;" src="data:image/jpg;base64,<?php echo htmlspecialchars($column5['mynumber_back'], ENT_QUOTES, 'UTF-8'); ?>"/>
+										<?php else: ?>
+												変更無し
+										<?php endif; ?>
+								</td>							
 							</tr>
 							<tr>
 								<th>国籍</th>
@@ -585,6 +628,28 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 								<td><?php if ($of[20] != $af[20]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[20]; ?></span></td>
 							</tr>
 							<tr>
+								<th>在留カード<br>イメージ（表）</th>
+								<td><img style="max-height: 200px;" src="/resident_front/<?php echo $uf["employee_idx"] . "_old" ?>"/>&nbsp;</td>
+                                <td>
+                                    <?php if (!empty($column5['resident_front'])): ?>
+                                            <img style="max-height: 200px;" src="data:image/jpg;base64,<?php echo htmlspecialchars($column5['resident_front'], ENT_QUOTES, 'UTF-8'); ?>"/>
+                                    <?php else: ?>
+                                            変更無し
+                                    <?php endif; ?>
+								</td>									
+                            </tr>
+							<tr>
+								<th>在留カード<br>イメージ（裏）</th>
+								<td><img style="max-height: 200px;" src="/resident_back/<?php echo $uf["employee_idx"] . "_old" ?>"/>&nbsp;</td>
+                                <td>
+                                    <?php if (!empty($column5['resident_back'])): ?>
+                                            <img style="max-height: 200px;" src="data:image/jpg;base64,<?php echo htmlspecialchars($column5['resident_back'], ENT_QUOTES, 'UTF-8'); ?>"/>
+                                    <?php else: ?>
+                                            変更無し
+                                    <?php endif; ?>
+								</td>									
+                            </tr>
+							<tr>
 								<th>永住権</th>
 								<td><?php switch ($of[21]){
 										case '0' : echo 'X'; break;
@@ -602,7 +667,17 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 								<td><?php echo $of[22]; ?></td>
 								<td><?php if ($of[22] != $af[22]) { echo "<span style='color: red;'>"; } ?> <?php echo $af[22]; ?></span></td>
 							</tr>
-
+							<tr>
+								<th>パスポート<br>イメージ</th>
+								<td><img style="max-height: 200px;" src="/passport/<?php echo $uf["employee_idx"] . "_old" ?>"/>&nbsp;</td>
+                                <td>
+                                    <?php if (!empty($column5['passport'])): ?>
+                                            <img style="max-height: 200px;" src="data:image/jpg;base64,<?php echo htmlspecialchars($column5['passport'], ENT_QUOTES, 'UTF-8'); ?>"/>
+                                    <?php else: ?>
+                                            変更無し
+                                    <?php endif; ?>
+								</td>									
+                            </tr>
 						</tbody>
 					</table>
 				</dd>

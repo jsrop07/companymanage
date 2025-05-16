@@ -262,9 +262,24 @@
 						</select>
 					</div>
 				</div>
-
+				<div class='form-group row' style='border-bottom:0;'>
+						<?php if($this->s['employee_idx']!=''):?>
+						<?php else:?>
+						<label class='col-sm-3 text-right'> 初期有給付与日数<span class='red'>必須</span></label>
+						<div class='col-sm-9'>
+							<select name='firstVacation' class='form-control form-control-sm' style='width:280px;'>
+								<option value='10'>5ヶ月以下（有給10日）</option>
+								<option value='11'>6ヶ月から1年6か月（有給11日）</option>
+								<option value='12'>1年6ヶ月から2年6か月（有給12日）</option>
+								<option value='14'>2年6ヶ月から3年6か月（有給14日）</option>
+								<option value='16'>3年6ヶ月から4年6か月（有給16日）</option>
+								<option value='18'>4年6ヶ月から5年6か月（有給18日）</option>
+								<option value='20'>5年6ヶ月以上（有給20日）</option>
+							</select>
+						<?php endif?>
+					</div>
+				</div>
 			</div>
-
 		</div>
 	</div>
 </div>

@@ -435,7 +435,7 @@ function tocalctime($time){
                             
                             ＋
                             <p class='cardbox cardboxcasesizesmall'>
-                                休日深夜残業
+                                法定休日深夜残業
                                 <br/>
                                 時間<input type='text' class='form-control cardboxsize2' name='salary_holidaynightwork_mins' id='salary_holidaynightwork_mins' onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_holidaynightwork_mins']!=''){
@@ -446,7 +446,7 @@ function tocalctime($time){
                                 ?>'/><br/>
                                 手当<input type='text' class='form-control cardboxsize2' name='salary_holidaynightwork_amount' id='salary_holidaynightwork_amount'  onfocus='removeCommasOnFocus(this);' onblur='formatWithCommasOnBlur(this);' value='<?php
                                     if($this->data['salary_holidaynightwork_amount']!=''){
-                                        echo ($this->data['salary_holidaynightwork_amount']);
+                                       echo ($this->data['salary_holidaynightwork_amount']);
                                     }else{
                                         echo @ceil(
                                                     (
@@ -1843,11 +1843,11 @@ function tocalctime($time){
         ))return false;
         if(!validateAmount(
                 document.getElementById('salary_holidaynightwork_mins').value,
-                "休日深夜残業（時間）を確認してください。"
+                "法定休日深夜残業（時間）を確認してください。"
         ))return false;
         if(!validateAmount(
                 document.getElementById('salary_holidaynightwork_amount').value,
-                "休日深夜残業（手当）を確認してください。"
+                "法定休日深夜残業（手当）を確認してください。"
         ))return false;
         
 

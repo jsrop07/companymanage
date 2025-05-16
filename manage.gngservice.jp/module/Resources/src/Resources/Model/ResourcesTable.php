@@ -902,7 +902,19 @@ class ResourcesTable {
             if($rchk['wdate']==''){
                 $data['holidays_prevyear']=$uinfo['dataapp']['holidays'];
                 $data['holidays_prevyear_used']=$uinfo['dataapp']['holidays_used'];
-                $data['holidays']=$holidays;
+
+                $presult = $data['holidays_prevyear'];
+                $param['config'] = $this->getConfig();
+                $runchecker = 0;
+               if (isset($param['config']['VACATION_DEFINE']) && is_array($param['config']['VACATION_DEFINE'])) {
+                    foreach($param['config']['VACATION_DEFINE'] as $k => $v){
+                        if($v > $presult && $runchecker == 0){
+                            $runchecker = 1;
+                            $presult = $v;
+                        }
+                    }
+                }
+                $data['holidays']=$presult;
                 $data['holidays_used']=0;
                 $qry=$this->sql->update("employee_info_app")->set($data)->where("employee_idx='".$employee_idx."'");
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
@@ -912,7 +924,7 @@ class ResourcesTable {
                     "reason"=>date("Y")."年度の年次休暇付与",
                     "reason_type"=>date("Y")."YEAR_HOLIDAY",
                     "pm"=>"plus",
-                    "amount"=>$holidays,
+                    "amount"=>$presult,
                     "wdate"=>date("Y-m-d H:i:s")
                 ));
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
@@ -1815,7 +1827,6 @@ class ResourcesTable {
     
 
     public function saveEmployeeDataStep1($s){
-
         $param['config'] = $this->getConfig();
         $encryptionKey = $param['config']['encryptionKey'];			
 
@@ -2161,10 +2172,12 @@ class ResourcesTable {
         if(date("m")>=9 || date("m")<=3){
             $summer=0;
         }
-        $exe_array=$this->config['VACATION_REGISTER'];
-        $recalc_execute=$exe_array[intval(date("m"))];
-        $this->settingHolidays($last_idx,$recalc_execute,$summer);
+        // $exe_array=$this->config['VACATION_REGISTER'];
+        // $recalc_execute=$exe_array[intval(date("m"))];
+        // $this->settingHolidays($last_idx,$recalc_execute,$summer);
 
+        $firstVacation = $s['firstVacation'];
+        $this->settingHolidays($last_idx,$firstVacation,$summer);
 
         // echo "h";
 

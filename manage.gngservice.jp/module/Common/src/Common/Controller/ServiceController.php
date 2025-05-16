@@ -1741,6 +1741,7 @@ class ServiceController extends AbstractActionController
                 $res=$tbl->setConsentBadge($p);
                 break;
             case "setConsentLastOK":
+
                 if($p['consent_idx']==''){
                     $vm->result='error';
                     $vm->resultcode='NOT CONSENT IDX';
@@ -2012,6 +2013,7 @@ class ServiceController extends AbstractActionController
 
 	public function consentdetailAction(){
 		$this->loginCheck();
+		
 		$param['config'] = $this->getConfig();
 		$encryptionKey = $param['config']['encryptionKey'];
 		$tbl=$this->getServiceLocator()->get('CommonTable');

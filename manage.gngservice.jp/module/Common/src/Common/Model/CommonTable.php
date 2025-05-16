@@ -2068,11 +2068,31 @@ class CommonTable {
 
 
 
-                if($ores['inside_column5']!=''){
-                    @unlink($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ores['consent_id']);
-                    file_put_contents($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ores['consent_id'],base64_decode($ores['inside_column5']));
-                }
+                if (!empty($ores['inside_column5'])) {
+                    $jsonData = json_decode($ores['inside_column5'], true);
 
+                    // 이미지 키 목록
+                    $imageKeys = ['resident_front', 'resident_back', 'passport', 'mynumber_front', 'mynumber_back','member_face'];
+
+                    foreach ($imageKeys as $key) {
+                        if (!empty($jsonData[$key])) {
+                            // 최상위 폴더가 이미지 종류명
+                            $dir = $_SERVER['DOCUMENT_ROOT'] . '/' . $key;
+                            $filePath = $dir . '/' . $ores['consent_id'];
+
+                            // 폴더 없으면 생성
+                            if (!is_dir($dir)) {
+                                mkdir($dir, 0755, true);
+                            }
+
+                            // 기존 파일 삭제
+                            @unlink($filePath);
+
+                            // base64 디코딩하여 저장
+                            file_put_contents($filePath, base64_decode($jsonData[$key]));
+                        }
+                    }
+                }
             }
 
 
