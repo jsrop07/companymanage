@@ -462,6 +462,11 @@ class CommonTable {
             $ret['employee_name_eng_1']=$res['employee_name_eng_1'];
             $ret['employee_name_eng_2']=$res['employee_name_eng_2'];
             $ret['employee_photo']="/member_face/".$res['employee_idx'];
+            $ret['resident1_photo']="/resident_front/".$res['employee_idx'];
+            $ret['resident2_photo']="/resident_back/".$res['employee_idx'];
+            $ret['myNumber1_photo']="/mynumber_front/".$res['employee_idx'];
+            $ret['myNumber2_photo']="/mynumber_back/".$res['employee_idx'];
+            $ret['passport_photo']="/passport/".$res['employee_idx'];
 
             $ret['gender']=$res['gender'];
             $ret['gender_open']=$res['gender_open'];
@@ -539,7 +544,6 @@ class CommonTable {
             if(!is_file($_SERVER['DOCUMENT_ROOT']."/member_face/".$res['employee_idx'])){
                 $ret['photo'] = "http://managehome.gngservice.jp/img/user_profile.png";    
             }
-
             $ret['auth_key']=$res['namecard_auth_code'];
 
             $ret['employee_company'] = array(
@@ -2071,24 +2075,19 @@ class CommonTable {
                 if (!empty($ores['inside_column5'])) {
                     $jsonData = json_decode($ores['inside_column5'], true);
 
-                    // 이미지 키 목록
                     $imageKeys = ['resident_front', 'resident_back', 'passport', 'mynumber_front', 'mynumber_back','member_face'];
 
                     foreach ($imageKeys as $key) {
                         if (!empty($jsonData[$key])) {
-                            // 최상위 폴더가 이미지 종류명
                             $dir = $_SERVER['DOCUMENT_ROOT'] . '/' . $key;
                             $filePath = $dir . '/' . $ores['consent_id'];
 
-                            // 폴더 없으면 생성
                             if (!is_dir($dir)) {
                                 mkdir($dir, 0755, true);
                             }
 
-                            // 기존 파일 삭제
                             @unlink($filePath);
 
-                            // base64 디코딩하여 저장
                             file_put_contents($filePath, base64_decode($jsonData[$key]));
                         }
                     }
@@ -2918,7 +2917,6 @@ class CommonTable {
                         $original = $dir . '/' . $ures['employee_idx'];
                         $backup = $original . '_old';
 
-                        // 기존 파일이 있을 경우 old 백업 생성
                         if (@is_file($original)) {
                             @copy($original, $backup);
                         }
