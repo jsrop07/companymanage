@@ -2912,9 +2912,18 @@ class CommonTable {
                     $ures4['resident_card_expire'].":A:A:".
                     $ures4['resident_card_name_1'].":A:A:".$ures4['resident_card_name_2'].":A:A:".
                     $ures4['permanent_residency'].":A:A:".$ures4['passport'].":A:A:";
-                if(@is_file($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ures['employee_idx'])){
-                    @copy($_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ures['employee_idx'],$_SERVER['DOCUMENT_ROOT'].'/member_face/'.$ures['employee_idx']."_old");
-                }
+                    $imageKeys = ['resident_front', 'resident_back', 'passport', 'mynumber_front', 'mynumber_back','member_face'];
+                    foreach ($imageKeys as $key) {
+                        $dir = $_SERVER['DOCUMENT_ROOT'] . '/' . $key;
+                        $original = $dir . '/' . $ures['employee_idx'];
+                        $backup = $original . '_old';
+
+                        // 기존 파일이 있을 경우 old 백업 생성
+                        if (@is_file($original)) {
+                            @copy($original, $backup);
+                        }
+                    }
+
             }
             if($p['last_consent_id']!=''){
                 $data['last_consent_id']=$p['last_consent_id'];
