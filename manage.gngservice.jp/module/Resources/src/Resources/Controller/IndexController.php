@@ -1926,21 +1926,21 @@ class IndexController extends AbstractActionController
 			
 
 			case 'uploadProfilePhotoDirect':
-					$filename = $p['filename']; // 새로 추가된 방식
-					$employee_idx = $p['employee_idx'];
-					$src = $_SERVER['DOCUMENT_ROOT'] . '/upload_preview/' . basename($filename);
-					$dst = $_SERVER['DOCUMENT_ROOT'] . '/member_face/' . $employee_idx; // 또는 .png 등 확장자 판단 가능
-			
-					@mkdir($_SERVER['DOCUMENT_ROOT'] . '/member_face/');
-			
-					if (file_exists($src)) {
-							copy($src, $dst); // 또는 rename()으로 이동도 가능
-							$return = 'OK';
-							$vm->filename = $employee_idx;
-					} else {
-							$return = 'error';
-					}
-					break;
+				$filename = $p['filename']; // 새로 추가된 방식
+				$employee_idx = $p['employee_idx'];
+				$src = $_SERVER['DOCUMENT_ROOT'] . '/upload_preview/' . basename($filename);
+				$dst = $_SERVER['DOCUMENT_ROOT'] . '/member_face/' . $employee_idx; // 또는 .png 등 확장자 판단 가능
+		
+				@mkdir($_SERVER['DOCUMENT_ROOT'] . '/member_face/');
+		
+				if (file_exists($src)) {
+						copy($src, $dst); // 또는 rename()으로 이동도 가능
+						$return = 'OK';
+						$vm->filename = $employee_idx;
+				} else {
+						$return = 'error';
+				}
+				break;
 			
 
 
@@ -2787,24 +2787,32 @@ class IndexController extends AbstractActionController
 			$_SESSION['adminInfo']['UW'][$k]=str_replace("\r","",str_replace("\n","",nl2br($v)));
 			}
 
-			if($_SESSION['adminInfo']['UW']['idx']!=''){
-						$data=$tbl->getEmployeeInfo($_SESSION['adminInfo']['UW']['idx']);
-						$mergedata=array_merge($data['data1'],$data['data2']);
+			if (
+    isset($_SESSION['adminInfo']['UW']) &&
+    is_array($_SESSION['adminInfo']['UW']) &&
+    isset($_SESSION['adminInfo']['UW']['idx']) &&
+    $_SESSION['adminInfo']['UW']['idx'] != ''
+) {
+    $data = $tbl->getEmployeeInfo($_SESSION['adminInfo']['UW']['idx']);
+    $mergedata = array_merge($data['data1'], $data['data2']);
 
-						if(is_array($data['data3'])){
-										$mergedata=array_merge($mergedata,$data['data3']);
-						}
-						if(is_array($data['data4'])){
-										$mergedata=array_merge($mergedata,$data['data4']);
-						}
-						if(is_array($data['data5'])){
-										$mergedata=array_merge($mergedata,$data['data5']);
-						}
+    if (is_array($data['data3'])) {
+        $mergedata = array_merge($mergedata, $data['data3']);
+    }
+    if (is_array($data['data4'])) {
+        $mergedata = array_merge($mergedata, $data['data4']);
+    }
+    if (is_array($data['data5'])) {
+        $mergedata = array_merge($mergedata, $data['data5']);
+    }
 
-						$vm->s=array_merge($mergedata,$_SESSION['adminInfo']['UW']);
-			}else{
-						$vm->s=$_SESSION['adminInfo']['UW'];
-			}
+    $vm->s = array_merge($mergedata, $_SESSION['adminInfo']['UW']);
+} else {
+    // UW가 배열이 아닐 수 있으니 방어 처리
+    $vm->s = is_array($_SESSION['adminInfo']['UW']) ? $_SESSION['adminInfo']['UW'] : [];
+    $vm->idx = isset($q['idx']) ? $q['idx'] : null;
+}
+
 
 	
 
