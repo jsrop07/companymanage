@@ -568,7 +568,6 @@ class ServiceController extends AbstractActionController
 			$qq[$qk]=$qv;
 		}
 		$vm->q=$qq;
-//		echo "<pre>";print_r($config);exit;
 		$vm->range=$config['FORM_DATA']['SYSTEM_ACCESS_RANGE'];
 
 		$vm->loglist=$tbl->getConsentlist($q);
