@@ -2720,7 +2720,24 @@ class CommonTable {
 
 
     public function getConsentlist($q){
-        $qry=$this->sql->select("consent_info");
+        $qry=$this->sql->select("consent_info")->columns([
+                'consent_idx',
+                'consent_type',
+                'consent_status',
+                'consent_id',
+                'mid_consent_id',
+                'last_consent_id',
+                'consent_date',
+                'record_status',
+                'record_update_date',
+                'inside_column1',
+                'inside_column2',
+                'inside_column3',
+                'inside_column4',
+                'pushstatus_consent',
+                'pushstatus_mid',
+                'pushstatus_last'
+            ]);
         $qry->join(array("ei0"=>"employee_info_1"),"consent_info.consent_id=ei0.employee_idx",array("consent_name"=>new Expression("concat(ei0.employee_name_kanji_1,' ',ei0.employee_name_kanji_2)")),"LEFT");
         $qry->join(array("ei1"=>"employee_info_1"),"consent_info.mid_consent_id=ei1.employee_idx",array("middle_consent_name"=>new Expression("concat(ei1.employee_name_kanji_1,' ',ei1.employee_name_kanji_2)")),"LEFT");
         $qry->join(array("fi1"=>"employee_info_1"),"consent_info.last_consent_id=fi1.employee_idx",array("final_consent_name"=>new Expression("concat(fi1.employee_name_kanji_1,' ',fi1.employee_name_kanji_2)")),"LEFT");
@@ -2775,9 +2792,9 @@ class CommonTable {
                 ->or
                 ->like(new Expression('concat(fi1.employee_name_kana_1,fi1.employee_name_kana_2)'),'%'.$q['keyword'].'%');
         }
-
         // paginator
         $paginatorAdapter = new DbSelect($qry,$this->adapter);
+
         $return = new Paginator($paginatorAdapter);
         return $return;
 
