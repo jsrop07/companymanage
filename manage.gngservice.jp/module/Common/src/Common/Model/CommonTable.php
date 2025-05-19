@@ -1512,7 +1512,7 @@ class CommonTable {
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rrr=[];
         foreach($r as $rr){
-            if($rr['consent_type']!='11' && $rr['consent_type'] != '02' && $rr['consent_type'] != '05'){
+            if($rr['consent_type']!='11' && $rr['consent_type'] != '02'){
                 unset($rr['inside_column5']);
             }
 
@@ -1536,7 +1536,7 @@ class CommonTable {
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rrr=[];
         foreach($r as $rr){
-            if($rr['consent_type']!='11' && $rr['consent_type'] != '02' && $rr['consent_type'] != '05'){
+            if($rr['consent_type']!='11' && $rr['consent_type'] != '02'){
                 unset($rr['inside_column5']);
             }
             $rrr[]=$rr;
@@ -2719,7 +2719,7 @@ class CommonTable {
 
 
 
-    public function getConsentlist($q){exit;
+    public function getConsentlist($q){
         $qry=$this->sql->select("consent_info");
         $qry->join(array("ei0"=>"employee_info_1"),"consent_info.consent_id=ei0.employee_idx",array("consent_name"=>new Expression("concat(ei0.employee_name_kanji_1,' ',ei0.employee_name_kanji_2)")),"LEFT");
         $qry->join(array("ei1"=>"employee_info_1"),"consent_info.mid_consent_id=ei1.employee_idx",array("middle_consent_name"=>new Expression("concat(ei1.employee_name_kanji_1,' ',ei1.employee_name_kanji_2)")),"LEFT");
