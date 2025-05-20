@@ -50,7 +50,7 @@
 					</div>
 				</div>
 				<div class='col-sm-9'>
-					<button onclick='document.getElementById("fileuploadfront").click();return false;' class='btn btn-primary' style='margin-top:380px;margin-left:-65px;'>在留カード登録（表）</button>
+					<button onclick='document.getElementById("fileuploadfront").click();return false;' class='btn btn-primary' style='margin-top:310px;margin-left:150px;'>在留カード登録（表）</button>
 				</div>
 			</div>
 
@@ -62,7 +62,7 @@
 					</div>
 				</div>
 				<div class='col-sm-9'>
-					<button onclick='document.getElementById("fileuploadback").click();return false;' class='btn btn-primary' style='margin-top:380px;margin-left:-60px;'>在留カード登録（裏）</button>
+					<button onclick='document.getElementById("fileuploadback").click();return false;' class='btn btn-primary' style='margin-top:310px;margin-left:150px;'>在留カード登録（裏）</button>
 				</div>
 			</div>
 
@@ -105,23 +105,50 @@
 	endif;
 	?>
 
-	<?php if ($s['data1']['employee_idx'] != '' || $imgexists_front == false): ?>
-		<?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/resident_front/'.$s['data1']['employee_idx'])): ?>
-			if (document.getElementById("preview_image_front").src == '' || document.getElementById("preview_image_front").src == location.href) {
-				document.getElementById("preview_image_front").src = '<?php echo '/resident_front/'.$s['data1']['employee_idx'] ?>';
-			}
-		<?php endif; ?>
-	<?php endif; ?>
+	<?php
+		$employee_id = $s['data1']['employee_idx'];
 
-	<?php if ($s['data1']['employee_idx'] != '' || $imgexists_back == false): ?>
-		<?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/resident_back/'.$s['data1']['employee_idx'])): ?>
-			if (document.getElementById("preview_image_back").src == '' || document.getElementById("preview_image_back").src == location.href) {
-				document.getElementById("preview_image_back").src = '<?php echo '/resident_back/'.$s['data1']['employee_idx'] ?>';
-			}
-		<?php endif; ?>
-	<?php endif; ?>
+		// front 이미지 경로
+		$img_path_front = '/resident_front/' . $employee_id;
+		$full_path_front = $_SERVER['DOCUMENT_ROOT'] . $img_path_front;
+		$img_url_front = '';
+		if (is_file($full_path_front)) {
+			$img_url_front = $img_path_front . '?v=' . filemtime($full_path_front);
+		}
+
+		// back 이미지 경로
+		$img_path_back = '/resident_back/' . $employee_id;
+		$full_path_back = $_SERVER['DOCUMENT_ROOT'] . $img_path_back;
+		$img_url_back = '';
+		if (is_file($full_path_back)) {
+			$img_url_back = $img_path_back . '?v=' . filemtime($full_path_back);
+		}
+	?>
 </script>
 
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+    const imgFront = document.getElementById("preview_image_front");
+    const imgBack = document.getElementById("preview_image_back");
+
+    <?php if ($employee_id != '' || $imgexists_front == false): ?>
+        <?php if ($img_url_front): ?>
+            if (imgFront && (imgFront.src === '' || imgFront.src === location.href)) {
+                imgFront.src = '<?php echo $img_url_front; ?>';
+            }
+        <?php endif; ?>
+    <?php endif; ?>
+
+    <?php if ($employee_id != '' || $imgexists_back == false): ?>
+        <?php if ($img_url_back): ?>
+            if (imgBack && (imgBack.src === '' || imgBack.src === location.href)) {
+                imgBack.src = '<?php echo $img_url_back; ?>';
+            }
+        <?php endif; ?>
+    <?php endif; ?>
+});
+</script>
 
 
 

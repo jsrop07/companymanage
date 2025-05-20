@@ -72,32 +72,46 @@
 
 <script type="text/javascript">
     var f = document.getElementById("employee_form");
-    <?php 
-    $imgexists = false;
-    if (isset($s) && is_array($s) && sizeof($s) > 0):
-        foreach ($s as $k => $v): ?>
-            try {
-                f.<?php echo $k ?>.value = '<?php echo str_replace("<br />", "\\n", htmlspecialchars($v, ENT_QUOTES, 'UTF-8')) ?>';
-            } catch (e) {}
+	<?php 
+		$imgexists = false;
+		$jsFieldAssignments = '';
+		$previewImageUrl = '';
 
-            <?php if ($k === 'face_file'): ?>
-                document.getElementById("preview_image").src = '<?php echo htmlspecialchars($v, ENT_QUOTES, 'UTF-8') ?>';
-                <?php $imgexists = true; ?>
-            <?php endif; ?>
-        <?php endforeach; 
-    endif;
+		if (isset($s) && is_array($s) && sizeof($s) > 0):
+			foreach ($s as $k => $v):
+				$safeValue = str_replace("<br />", "\\n", htmlspecialchars($v, ENT_QUOTES, 'UTF-8'));
+				$jsFieldAssignments .= "try { f.{$k}.value = '{$safeValue}'; } catch (e) {}\n";
 
-    if (!empty($this->idx) || $imgexists === false):
-        $imagePath = $_SERVER['DOCUMENT_ROOT'] . '/member_face/' . $this->idx;
-        if (is_file($imagePath)): ?>
-            if (document.getElementById("preview_image").src === '' || document.getElementById("preview_image").src === location.href) {
-                document.getElementById("preview_image").src = '<?php echo '/member_face/' . htmlspecialchars($this->idx, ENT_QUOTES, 'UTF-8') ?>';
-            }
-        <?php endif;
-    endif; ?>
+				if ($k === 'face_file') {
+					$previewImageUrl = htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+					$imgexists = true;
+				}
+			endforeach;
+		endif;
+
+		// 캐시 무효화용 filemtime 사용
+		if (!$imgexists && !empty($this->idx)):
+			$imagePath = $_SERVER['DOCUMENT_ROOT'] . '/member_face/' . $this->idx;
+			if (is_file($imagePath)) {
+				$previewImageUrl = '/member_face/' . htmlspecialchars($this->idx, ENT_QUOTES, 'UTF-8') . '?v=' . filemtime($imagePath);
+			}
+		endif;
+	?>
 </script>
 
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+    const f = document.forms[0]; // 폼 이름이 없을 경우 폼이 하나일 때에 한해서 기본 접근
+    <?php echo $jsFieldAssignments; ?>
 
+    const preview = document.getElementById("preview_image");
+    <?php if ($previewImageUrl): ?>
+        if (preview && (preview.src === '' || preview.src === location.href)) {
+            preview.src = '<?php echo $previewImageUrl; ?>';
+        }
+    <?php endif; ?>
+});
+</script>
 
 <script type='text/javascript'>
 	// function chk_employee_form(f){

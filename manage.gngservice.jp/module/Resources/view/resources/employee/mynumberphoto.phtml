@@ -19,7 +19,7 @@
 	社員登録
 	<?php else:?>
 		社員情報修正
-	<?php endif?>(在留カード)</h1>
+	<?php endif?>(マイナンバー)</h1>
 	<!-- ここまで -->
 <style type='text/css'>
 	.card .card-body dt{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dotted #aaaaaa;}
@@ -40,7 +40,7 @@
 <input type='file' name='fileuploadback' id='fileuploadback' style='display:none;' onchange='upload_back(this);return false;'/>
 <div class='maincontent'>
 	<div class='card employee_insert'>
-		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">在留カード</div>
+		<div class='card-header'><img src="/img/back_admin.svg" height="32px" width="4px" style="border-radius: 100px; margin-right: 16px;">マイナンバー</div>
 		<div class='card-body' style="display:flex">
 			<div class='form-group row'>
 				<div class='col-sm-3'>
@@ -50,7 +50,7 @@
 					</div>
 				</div>
 				<div class='col-sm-9'>
-					<button onclick='document.getElementById("fileuploadfront").click();return false;' class='btn btn-primary' style='margin-top:380px;margin-left:-65px;'>在留カード登録（表）</button>
+					<button onclick='document.getElementById("fileuploadfront").click();return false;' class='btn btn-primary' style='margin-top:310px;margin-left:150px;'>マイナンバー登録（表）</button>
 				</div>
 			</div>
 
@@ -62,7 +62,7 @@
 					</div>
 				</div>
 				<div class='col-sm-9'>
-					<button onclick='document.getElementById("fileuploadback").click();return false;' class='btn btn-primary' style='margin-top:380px;margin-left:-60px;'>在留カード登録（裏）</button>
+					<button onclick='document.getElementById("fileuploadback").click();return false;' class='btn btn-primary' style='margin-top:310px;margin-left:150px;'>マイナンバー登録（裏）</button>
 				</div>
 			</div>
 
@@ -80,47 +80,60 @@
 <input type="hidden" id="uploaded_preview_filename_front" name="uploaded_preview_filename_front" value="">
 <input type="hidden" id="uploaded_preview_filename_back" name="uploaded_preview_filename_back" value="">
 
-<script type='text/javascript'>
-	f = document.getElementById("employee_form");
+<script type="text/javascript">
+window.addEventListener('DOMContentLoaded', function () {
+    const f = document.getElementById("employee_form");
+    const previewFront = document.getElementById("preview_image_front");
+    const previewBack = document.getElementById("preview_image_back");
 
-	<?php 
-	$imgexists_front = false;
-	$imgexists_back = false;
+    <?php 
+    $imgexists_front = false;
+    $imgexists_back = false;
 
-	if (sizeof($s) > 0):
-		foreach ($s as $k => $v): ?>
-			try { f.<?php echo $k ?>.value = '<?php echo str_replace("<br />", "\\n", $v) ?>'; } catch(e) {}
+    if (!empty($s) && is_array($s)) :
+        foreach ($s as $k => $v):
+            if (!is_array($v)) {
+                $escapedValue = str_replace("<br />", "\\n", htmlspecialchars($v, ENT_QUOTES, 'UTF-8'));
+                echo "try { f.{$k}.value = '{$escapedValue}'; } catch(e) {}\n";
 
-			<?php if ($k == 'face_file'): ?>
-				document.getElementById("preview_image_front").src = '<?php echo $v ?>';
-				<?php $imgexists_front = true; ?>
-			<?php endif; ?>
+                if ($k === 'face_file') {
+                    $escapedSrc = htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+                    echo "if (previewFront) previewFront.src = '{$escapedSrc}';\n";
+                    $imgexists_front = true;
+                }
 
-			<?php if ($k == 'face_file_back'): ?>
-				document.getElementById("preview_image_back").src = '<?php echo $v ?>';
-				<?php $imgexists_back = true; ?>
-			<?php endif; ?>
+                if ($k === 'face_file_back') {
+                    $escapedSrcBack = htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+                    echo "if (previewBack) previewBack.src = '{$escapedSrcBack}';\n";
+                    $imgexists_back = true;
+                }
+            }
+        endforeach;
+    endif;
 
-		<?php endforeach;
-	endif;
-	?>
+    $employee_idx = $s['data1']['employee_idx'] ?? '';
 
-	<?php if ($s['data1']['employee_idx'] != '' || $imgexists_front == false): ?>
-		<?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/mynumber_front/'.$s['data1']['employee_idx'])): ?>
-			if (document.getElementById("preview_image_front").src == '' || document.getElementById("preview_image_front").src == location.href) {
-				document.getElementById("preview_image_front").src = '<?php echo '/mynumber_front/'.$s['data1']['employee_idx'] ?>';
-			}
-		<?php endif; ?>
-	<?php endif; ?>
+    // 앞면 대체 이미지
+    if ($employee_idx !== '' && !$imgexists_front):
+        $frontPath = $_SERVER['DOCUMENT_ROOT'] . '/mynumber_front/' . $employee_idx;
+        if (is_file($frontPath)):
+            $frontUrl = '/mynumber_front/' . $employee_idx . '?v=' . filemtime($frontPath);
+            echo "if (previewFront && (previewFront.src === '' || previewFront.src === location.href)) { previewFront.src = '{$frontUrl}'; }\n";
+        endif;
+    endif;
 
-	<?php if ($s['data1']['employee_idx'] != '' || $imgexists_back == false): ?>
-		<?php if (is_file($_SERVER['DOCUMENT_ROOT'].'/mynumber_back/'.$s['data1']['employee_idx'])): ?>
-			if (document.getElementById("preview_image_back").src == '' || document.getElementById("preview_image_back").src == location.href) {
-				document.getElementById("preview_image_back").src = '<?php echo '/mynumber_back/'.$s['data1']['employee_idx'] ?>';
-			}
-		<?php endif; ?>
-	<?php endif; ?>
+    // 뒷면 대체 이미지
+    if ($employee_idx !== '' && !$imgexists_back):
+        $backPath = $_SERVER['DOCUMENT_ROOT'] . '/mynumber_back/' . $employee_idx;
+        if (is_file($backPath)):
+            $backUrl = '/mynumber_back/' . $employee_idx . '?v=' . filemtime($backPath);
+            echo "if (previewBack && (previewBack.src === '' || previewBack.src === location.href)) { previewBack.src = '{$backUrl}'; }\n";
+        endif;
+    endif;
+    ?>
+});
 </script>
+
 
 
 
