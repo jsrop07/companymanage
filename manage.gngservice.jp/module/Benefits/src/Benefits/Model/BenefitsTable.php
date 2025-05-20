@@ -304,7 +304,7 @@ class BenefitsTable {
 
     public function getCommuteList($par){
         $qry=$this->sql->select("commute_expense");
-        $qry->join("employee_info_1","employee_info_1.employee_idx=commute_expense.employee_idx",array("employee_name"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)"),"employee_no"),"left");
+        $qry->join("employee_info_1","employee_info_1.employee_idx=commute_expense.employee_idx",array("employee_name"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)"),"sortname" => new Expression("concat(employee_name_kana_1, employee_name_kana_2)"),"employee_no"),"left");
         if($par['start_date']!=''){
             $sm=substr($par['start_date'],0,2);
             $sd=substr($par['start_date'],-2,2);
@@ -325,6 +325,9 @@ class BenefitsTable {
 
             if($r['employee_name']!=''){
                 $rer[$r['employee_idx']]['employee_name']=$r['employee_name'];
+            }
+            if($r['sortname']!=''){
+                $rer[$r['employee_idx']]['sortname']=$r['sortname'];
             }
             if($r['bill_type']=='0'){
 
@@ -347,11 +350,11 @@ class BenefitsTable {
         }
         $ar=$rre;
 
-
         if($par['sort']=='name_asc'){
-            $ar=$this->sortArrayByKey($ar,'employee_name',SORT_ASC);
+            $ar=$this->sortArrayByKey($ar,'sortname',SORT_ASC);
+
         }else if($par['sort']=='name_desc'){
-            $ar=$this->sortArrayByKey($ar,'employee_name',SORT_DESC);
+            $ar=$this->sortArrayByKey($ar,'sortname',SORT_DESC);
         }else if($par['sort']=='price_asc'){
             $ar=$this->sortArrayByKey($ar,'total_price',SORT_ASC);
         }else if($par['sort']=='price_desc'){

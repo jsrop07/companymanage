@@ -1377,12 +1377,12 @@ class ResourcesTable {
                     ->order("employee_info_1.position_code asc");
                 break;
             case 'name_asc':
-                $qry->order("employee_info_1.employee_name_kanji_1 asc")
-                    ->order("employee_info_1.employee_name_kanji_2 asc");
+                $qry->order("employee_info_1.employee_name_kana_1 asc")
+                    ->order("employee_info_1.employee_name_kana_2 asc");
                 break;
             case 'name_desc':
-                $qry->order("employee_info_1.employee_name_kanji_1 desc")
-                    ->order("employee_info_1.employee_name_kanji_2 desc");
+                $qry->order("employee_info_1.employee_name_kana_1 desc")
+                    ->order("employee_info_1.employee_name_kana_2 desc");
                 break;
             case 'hire_year_asc':
                 $qry->order("employee_info_1.hire_date asc");

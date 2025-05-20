@@ -2362,31 +2362,31 @@ class IndexController extends AbstractActionController
 
 		$vm->siboriFirst = $q['sibori_first'] ?? '';
 		$vm->siboriSecond = $q['sibori_second'] ?? '';
-		$check_keys = [
-			'my_number',
-			'my_number_expire',
-			'company_tel_1', 'company_tel_2', 'company_tel_3',
-			'near_station',
-			'health_insurance_no',
-			'health_insurance_date',
-			'pension_insurance_no',
-			'pension_insurance_date',
-			'emp_insurance_date',
-			'emp_insurance_no',
-			'bank_code',
-			'branch_code',
-			'bank_number',
-			'bank_name_kana_1', 'bank_name_kana_2',
-			'bank_name_kanji_1', 'bank_name_kanji_2',
-			'passport',
-			'passport_expire',
-			'visa_code',
-			'resident_expire',
-			'resident_card',
-			'resident_card_expire',
-			'resident_card_name_1', 'resident_card_name_2',
-			'permanent_residency'
-		];
+		// $check_keys = [
+		// 	'my_number',
+		// 	'my_number_expire',
+		// 	'company_tel_1', 'company_tel_2', 'company_tel_3',
+		// 	'near_station',
+		// 	'health_insurance_no',
+		// 	'health_insurance_date',
+		// 	'pension_insurance_no',
+		// 	'pension_insurance_date',
+		// 	'emp_insurance_date',
+		// 	'emp_insurance_no',
+		// 	'bank_code',
+		// 	'branch_code',
+		// 	'bank_number',
+		// 	'bank_name_kana_1', 'bank_name_kana_2',
+		// 	'bank_name_kanji_1', 'bank_name_kanji_2',
+		// 	'passport',
+		// 	'passport_expire',
+		// 	'visa_code',
+		// 	'resident_expire',
+		// 	'resident_card',
+		// 	'resident_card_expire',
+		// 	'resident_card_name_1', 'resident_card_name_2',
+		// 	'permanent_residency'
+		// ];
 		$q['allload'] = 'yes';
 		
 		$vm->employeelist = $tbl->getEmployeeListPagingVer($q);
