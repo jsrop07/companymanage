@@ -1361,7 +1361,7 @@ delete from commute_holiday where project_no is null;
         $vm->dates=$q['dates'];
         if($q['sort']==''){$q['sort']='depart_asc';}
         $vm->sort=$q['sort'];
-        if($q['sibori']==''){$q['sibori']='';}
+        if (!isset($q['sibori'])) {$q['sibori'] = 'only_employeer';}
         $vm->sibori=$q['sibori'];
         $vm->search_key=str_replace("'",'"',$q['search_key']);
         $vm->attendancelist=$atttbl->getAttendanceList2024($q);

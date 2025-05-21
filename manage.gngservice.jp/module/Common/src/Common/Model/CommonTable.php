@@ -2794,7 +2794,8 @@ class CommonTable {
         }
         // paginator
         $paginatorAdapter = new DbSelect($qry,$this->adapter);
-
+        print_r('a');
+        print_r($paginatorAdapter);exit;
         $return = new Paginator($paginatorAdapter);
         return $return;
 
