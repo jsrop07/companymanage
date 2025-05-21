@@ -10,6 +10,7 @@ use Zend\Db\Sql\Insert;
 use Zend\Db\Sql\Sql;
 use Zend\Authentication\AuthenticationService;
 use Zend\Db\Sql\Predicate\Expression;
+use Zend\Db\Sql\Expression as SqlExpression;
 use Zend\Paginator\Adapter\DbSelect;
 use Zend\Paginator\Paginator;
 use Zend\Session\Container;
@@ -1497,7 +1498,26 @@ class CommonTable {
         }else{
             $employee_idx=$p['consent_id'];
         }
-        $qry=$this->sql->select("consent_info");
+        $qry = $this->sql->select("consent_info")->columns([
+            'consent_idx',
+            'consent_type',
+            'consent_status',
+            'consent_id',
+            'mid_consent_id',
+            'last_consent_id',
+            'consent_date',
+            'record_status',
+            'record_update_date',
+            'inside_column1',
+            'inside_column2',
+            'inside_column3',
+            'inside_column4',
+            'inside_column5' => new SqlExpression("CASE WHEN consent_type IN ('11', '02') THEN inside_column5 ELSE NULL END"),
+            'pushstatus_consent',
+            'pushstatus_mid',
+            'pushstatus_last'
+        ]);
+
         $qry->join(array("ei0"=>"employee_info_1"),"consent_info.consent_id=ei0.employee_idx",array("consent_name"=>new Expression("concat(ei0.employee_name_kanji_1,' ',ei0.employee_name_kanji_2)")),"LEFT");
         $qry->join(array("ei1"=>"employee_info_1"),"consent_info.mid_consent_id=ei1.employee_idx",array("middle_consent_name"=>new Expression("concat(ei1.employee_name_kanji_1,' ',ei1.employee_name_kanji_2)")),"LEFT");
         $qry->join(array("fi1"=>"employee_info_1"),"consent_info.last_consent_id=fi1.employee_idx",array("final_consent_name"=>new Expression("concat(fi1.employee_name_kanji_1,' ',fi1.employee_name_kanji_2)")),"LEFT");
@@ -1506,7 +1526,7 @@ class CommonTable {
         if($p['consent_type']!=''){
             $qry->where("consent_type='".$p['consent_type']."'");
         }
-        print_r("a");
+
         $qry->order('consent_info.consent_idx desc');
 
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute();
@@ -1520,9 +1540,27 @@ class CommonTable {
         }
         $ret['my_consent']=$rrr;
 
-        print_r("b");
 
-        $qry=$this->sql->select("consent_info");
+        $qry = $this->sql->select("consent_info")->columns([
+            'consent_idx',
+            'consent_type',
+            'consent_status',
+            'consent_id',
+            'mid_consent_id',
+            'last_consent_id',
+            'consent_date',
+            'record_status',
+            'record_update_date',
+            'inside_column1',
+            'inside_column2',
+            'inside_column3',
+            'inside_column4',
+            'inside_column5' => new SqlExpression("CASE WHEN consent_type IN ('11', '02') THEN inside_column5 ELSE NULL END"),
+            'pushstatus_consent',
+            'pushstatus_mid',
+            'pushstatus_last'
+        ]);
+
         $qry->join(array("ei0"=>"employee_info_1"),"consent_info.consent_id=ei0.employee_idx",array("consent_name"=>new Expression("concat(ei0.employee_name_kanji_1,' ',ei0.employee_name_kanji_2)")),"LEFT");
         $qry->join(array("ei1"=>"employee_info_1"),"consent_info.mid_consent_id=ei1.employee_idx",array("middle_consent_name"=>new Expression("concat(ei1.employee_name_kanji_1,' ',ei1.employee_name_kanji_2)")),"LEFT");
         $qry->join(array("fi1"=>"employee_info_1"),"consent_info.last_consent_id=fi1.employee_idx",array("final_consent_name"=>new Expression("concat(fi1.employee_name_kanji_1,' ',fi1.employee_name_kanji_2)")),"LEFT");
@@ -1544,9 +1582,27 @@ class CommonTable {
         }
         $ret['middle_consent']=$rrr;
 
-        print_r("c");
 
-        $qry=$this->sql->select("consent_info");
+        $qry = $this->sql->select("consent_info")->columns([
+            'consent_idx',
+            'consent_type',
+            'consent_status',
+            'consent_id',
+            'mid_consent_id',
+            'last_consent_id',
+            'consent_date',
+            'record_status',
+            'record_update_date',
+            'inside_column1',
+            'inside_column2',
+            'inside_column3',
+            'inside_column4',
+            'inside_column5' => new SqlExpression("CASE WHEN consent_type IN ('11', '02') THEN inside_column5 ELSE NULL END"),
+            'pushstatus_consent',
+            'pushstatus_mid',
+            'pushstatus_last'
+        ]);
+
         $qry->join(array("ei0"=>"employee_info_1"),"consent_info.consent_id=ei0.employee_idx",array("consent_name"=>new Expression("concat(ei0.employee_name_kanji_1,' ',ei0.employee_name_kanji_2)")),"LEFT");
         $qry->join(array("ei1"=>"employee_info_1"),"consent_info.mid_consent_id=ei1.employee_idx",array("middle_consent_name"=>new Expression("concat(ei1.employee_name_kanji_1,' ',ei1.employee_name_kanji_2)")),"LEFT");
         $qry->join(array("fi1"=>"employee_info_1"),"consent_info.last_consent_id=fi1.employee_idx",array("final_consent_name"=>new Expression("concat(fi1.employee_name_kanji_1,' ',fi1.employee_name_kanji_2)")),"LEFT");
@@ -1568,7 +1624,6 @@ class CommonTable {
         }
         $ret['last_consent']=$rrr;
 
-        print_r("d");exit;
 
 
         return $ret;
@@ -2797,8 +2852,7 @@ class CommonTable {
         }
         // paginator
         $paginatorAdapter = new DbSelect($qry,$this->adapter);
-        print_r('a');
-        print_r($paginatorAdapter);exit;
+
         $return = new Paginator($paginatorAdapter);
         return $return;
 
