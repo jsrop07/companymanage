@@ -1506,7 +1506,7 @@ class CommonTable {
         if($p['consent_type']!=''){
             $qry->where("consent_type='".$p['consent_type']."'");
         }
-
+        print_r("a");
         $qry->order('consent_info.consent_idx desc');
 
         $r=$this->sql->prepareStatementForSqlObject($qry)->execute();
@@ -1520,6 +1520,7 @@ class CommonTable {
         }
         $ret['my_consent']=$rrr;
 
+        print_r("b");
 
         $qry=$this->sql->select("consent_info");
         $qry->join(array("ei0"=>"employee_info_1"),"consent_info.consent_id=ei0.employee_idx",array("consent_name"=>new Expression("concat(ei0.employee_name_kanji_1,' ',ei0.employee_name_kanji_2)")),"LEFT");
@@ -1543,6 +1544,7 @@ class CommonTable {
         }
         $ret['middle_consent']=$rrr;
 
+        print_r("c");
 
         $qry=$this->sql->select("consent_info");
         $qry->join(array("ei0"=>"employee_info_1"),"consent_info.consent_id=ei0.employee_idx",array("consent_name"=>new Expression("concat(ei0.employee_name_kanji_1,' ',ei0.employee_name_kanji_2)")),"LEFT");
@@ -1566,6 +1568,7 @@ class CommonTable {
         }
         $ret['last_consent']=$rrr;
 
+        print_r("d");exit;
 
 
         return $ret;
