@@ -2679,6 +2679,15 @@ class IndexController extends AbstractActionController
 				$mergedata['hire_date_y']=substr($mergedata['hire_date'],0,4);
 				$mergedata['hire_date_m']=intval(substr($mergedata['hire_date'],4,2));
 				$mergedata['hire_date_d']=intval(substr($mergedata['hire_date'],-2,2));
+				
+				$mergedata['hire_start_date_y']=substr($mergedata['hire_start_date'],0,4);
+				$mergedata['hire_start_date_m']=intval(substr($mergedata['hire_start_date'],4,2));
+				$mergedata['hire_start_date_d']=intval(substr($mergedata['hire_start_date'],-2,2));
+				$mergedata['hire_end_date_y']=substr($mergedata['hire_end_date'],0,4);
+				$mergedata['hire_end_date_m']=intval(substr($mergedata['hire_end_date'],4,2));
+				$mergedata['hire_end_date_d']=intval(substr($mergedata['hire_end_date'],-2,2));
+
+
 				$mergedata['birthday_y']=substr($mergedata['birthday'],0,4);
 				$mergedata['birthday_m']=intval(substr($mergedata['birthday'],4,2));
 				$mergedata['birthday_d']=intval(substr($mergedata['birthday'],-2,2));

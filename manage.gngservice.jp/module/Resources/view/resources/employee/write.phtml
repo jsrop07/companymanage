@@ -846,7 +846,7 @@
 	f=document.getElementById("employee_form");
 
 	function cng_employee_type(ids){
-		if(ids!='1' && ids!='5'){
+		if(ids!='1'){
 			document.getElementById("employee_1").style.display='none';
 			document.getElementById("employee_2").style.display='block';
 		}else{
@@ -1158,7 +1158,7 @@ function chk_employee_form_2(f){
 		return false;
 	}
 
-	if(f.employee_type.value=='1' || f.employee_type.value=='5'){
+	if(f.employee_type.value=='1'){
 		var date = new Date(f.hire_date_y.value,f.hire_date_m.value-1,f.hire_date_d.value);
 		var month = date.getMonth() + 1;
 		if(f.hire_date_m.value!=month && !uselessButton){

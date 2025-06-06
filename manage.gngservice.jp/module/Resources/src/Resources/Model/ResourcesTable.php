@@ -1867,6 +1867,8 @@ class ResourcesTable {
             "employee_name_eng_1"=>$s['employee_name_eng_1'],
             "employee_name_eng_2"=>$s['employee_name_eng_2'],
             "hire_date"=>$s['hire_date'],
+            "hire_start_date"=>$s['hire_start_date'],
+            "hire_end_date"=>$s['hire_end_date'],
             "mid_consent_id_1"=>$s['mid_consent_id_1'],
             "mid_consent_id_2"=>$s['mid_consent_id_2'],
             "mid_consent_id_3"=>$s['mid_consent_id_3'],
@@ -1887,7 +1889,11 @@ class ResourcesTable {
             "kintai_check"=>$s['kintai_check'],
             "record_update_date"=>date("YmdHis"),
         );
-        // echo "c";print_r($s);
+        if (!empty($s['useless_checkbox']) && $s['useless_checkbox'] === "on") {
+            $data1["hire_date"] = "";
+            $data1["hire_start_date"] = "";
+            $data1["hire_end_date"] = "";
+        }
 
         if($s['employee_idx']==''){
             $qry=$this->sql->insert("employee_info_1")->values($data1);
