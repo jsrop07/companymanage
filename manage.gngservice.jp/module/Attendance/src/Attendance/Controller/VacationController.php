@@ -289,14 +289,14 @@ class VacationController extends AbstractActionController
         $prevUsed = isset($yearlyUsage[$fiscalNow - 1]) ? $yearlyUsage[$fiscalNow - 1] : 0;
         $currentUsed = isset($yearlyUsage[$fiscalNow]) ? $yearlyUsage[$fiscalNow] : 0;
 
-        // DB 업데이트
-        echo "\n== 계산 결과 ==\n";
-        echo "holidays_used (current): {$currentUsed}\n";
-        echo "holidays_prevyear_used: {$prevUsed}\n";
-        echo "</pre>";
+        // // DB 업데이트
+        // echo "\n== 계산 결과 ==\n";
+        // echo "holidays_used (current): {$currentUsed}\n";
+        // echo "holidays_prevyear_used: {$prevUsed}\n";
+        // echo "</pre>";
 
-        // 실제 DB 업데이트 전에 중단 (디버깅 시 사용)
-        exit;
+        // // 실제 DB 업데이트 전에 중단 (디버깅 시 사용)
+        // exit;
         $tbl->updateVacationUsage($employee_idx, -$currentUsed, -$prevUsed);
 
         // 리디렉션
