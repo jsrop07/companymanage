@@ -906,7 +906,7 @@ class ResourcesTable {
                 $presult = $data['holidays_prevyear'];
                 $param['config'] = $this->getConfig();
                 $runchecker = 0;
-               if (isset($param['config']['VACATION_DEFINE']) && is_array($param['config']['VACATION_DEFINE'])) {
+                if (isset($param['config']['VACATION_DEFINE']) && is_array($param['config']['VACATION_DEFINE'])) {
                     foreach($param['config']['VACATION_DEFINE'] as $k => $v){
                         if($v > $presult && $runchecker == 0){
                             $runchecker = 1;

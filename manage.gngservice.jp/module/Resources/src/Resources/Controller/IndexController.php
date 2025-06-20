@@ -2449,8 +2449,17 @@ class IndexController extends AbstractActionController
 		
 		// // 결과 출력
 		// $vm->check_results = $check_results;
-		$vm->employeelist->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
-		$vm->employeelist->setItemCountPerPage(50);
+		$workStatus = strip_tags(stripslashes($q['work_status']));
+		$vm->work_status = $workStatus;
+
+		if ($workStatus === '4') {
+				// 퇴사자 모드: 전체 출력
+				$vm->employeelist->setItemCountPerPage(100000); // 임의의 큰 수로 설정 (또는 getEmployeeList 자체 수정)
+		} else {
+				// 일반 모드: 페이지당 50명
+				$vm->employeelist->setCurrentPageNumber((int) $this->params()->fromQuery('page', 1));
+				$vm->employeelist->setItemCountPerPage(50);
+		}
 
 		$vm->allgroupmaster=$tbl->getAllGroupMaster();
 		$this->layout()->setVariables(array('config'=>$config));

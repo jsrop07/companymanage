@@ -131,14 +131,7 @@ class VacationTable {
             $ar=$aax;
         }
         $r=$ar;
-
-
-        // print_r($r);
-
-
-//        exit;
         return $r;
-
     }
 
 
@@ -440,6 +433,18 @@ class VacationTable {
 
 //        echo "<pre>";print_r($r);exit;
         return $r;
+    }
+
+
+    public function updateVacationUsage($employeeIdx, $currentUsed, $prevUsed) {
+        $update = $this->sql->update('employee_info_app')
+            ->set([
+                'holidays_used' => $currentUsed,
+                'holidays_prevyear_used' => $prevUsed
+            ])
+            ->where(['employee_idx' => $employeeIdx]);
+
+        $this->sql->prepareStatementForSqlObject($update)->execute();
     }
 
 

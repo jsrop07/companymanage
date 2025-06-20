@@ -252,8 +252,8 @@ $other_status=0;
             <th class='text-center' rowspan='2' style=''>氏名</th>
             <th class='text-center' colspan='9' style=''><?php echo date("Y年",strtotime($this->dates."-04-01"));?></th>
             <th class='text-center' colspan='3' style=''><?php echo date("Y年",strtotime($this->dates."-04-01")+60*60*24*365);?></th>
-            <th class='text-center' rowspan='2' style=''>有給日数</th>
-            <th class='text-center' rowspan='2' style=''>有給残数<br/>今年（去年）</th>
+            <!-- <th class='text-center' rowspan='2' style=''>有給日数</th>
+            <th class='text-center' rowspan='2' style=''>有給残数<br/>今年（去年）</th> -->
 
         </tr>
         <tr>
@@ -306,12 +306,12 @@ $other_status=0;
                         ?></td>
                     <?php endfor?>
 
-                    <td class='text-center'>
+                    <!-- <td class='text-center'>
                     	<?php echo $uses_days?>
                     </td>
                     <td class='text-center'>
                     	<?php echo (($l['holidays']-$l['holidays_used'])."(".($l['holidays_prevyear']-$l['holidays_prevyear_used'])).")"?>
-                    </td>
+                    </td> -->
                 </tr>
         <?php $aii++;
          endforeach;
