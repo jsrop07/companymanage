@@ -902,7 +902,8 @@ class ResourcesTable {
             if($rchk['wdate']==''){
                 $data['holidays_prevyear']=$uinfo['dataapp']['holidays'];
                 $data['holidays_prevyear_used']=$uinfo['dataapp']['holidays_used'];
-
+                $data['holidays_prevyear_history']=$uinfo['dataapp']['holidays'];
+                $data['holidays_prevyear_used_history']=$uinfo['dataapp']['holidays_used'];
                 $presult = $data['holidays_prevyear'];
                 $param['config'] = $this->getConfig();
                 $runchecker = 0;

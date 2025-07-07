@@ -380,8 +380,6 @@ class BenefitsTable {
 
 
     public function getCommuteInfo($par){
-
-
         $qry=$this->sql->select("commute_expense");
         $qry->join("employee_info_1","employee_info_1.employee_idx=commute_expense.employee_idx",array("employee_name"=>new Expression("concat(employee_name_kanji_1,' ',employee_name_kanji_2)")),"left");
         $qry->where("commute_expense.employee_idx='".$par['employee_idx']."'");
@@ -393,6 +391,8 @@ class BenefitsTable {
             $sy=substr($par['dates'],0,4);
             $qry->where("((use_date>='".$sy.$sm.$sd."' and use_date<='".$sy.$em.$ed."'))");
         }
+        $qry->order("use_date DESC");
+
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute();
         $rr=[];
         $rers=[];

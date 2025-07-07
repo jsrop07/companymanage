@@ -127,7 +127,7 @@ function decryptData($encryptedData, $key) {
             <th class='text-center' >性別</th>
             <th class='text-left' style='min-width:80px;'>社員区分</th>
             <th class='text-left'>所属</th>
-            <th class='text-left'>マイナンバー</th>
+            <!-- <th class='text-left'>マイナンバー</th> -->
             <th class='text-center' >役職</th>
             <th class='text-center' >勤続年数</th>
             <!-- 			<th class='text-center' style='max-width:30%;'>プロジェクト</th>
@@ -235,7 +235,7 @@ function decryptData($encryptedData, $key) {
 							}
 						}?></td>
 
-                        <td style='text-align:left'><?php $number = decryptData($l['my_number'],$encryptionKey); $formattedMyNum = preg_replace("/(\d{4})(?=\d)/", "$1-", $number); echo $formattedMyNum;?></td>
+                        <!-- <td style='text-align:left'><?php $number = decryptData($l['my_number'],$encryptionKey); $formattedMyNum = preg_replace("/(\d{4})(?=\d)/", "$1-", $number); echo $formattedMyNum;?></td> -->
             <td class='text-center' style='min-width:60px;'><?php echo $l['position_name']?></td>
             <!-- 					<td class='text-center' style='font-size:10pt;max-width:200px;'><p style='height:1.2em;overflow:hidden;padding:0;margin:0;'><?php echo $l['project_name']?></p></td>
 					<td class='text-center' style='font-size:8pt;'><?php 

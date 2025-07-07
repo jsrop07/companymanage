@@ -2566,209 +2566,140 @@ class CommonTable {
     }
 
     public function setHolidayHistory($retd){
-    $master_holiday_type=$this->getHolidayTypeMaster();
-    $paid_type='paid';
-    foreach($master_holiday_type as $htm){
-        if($htm['holiday_type']=='unpaid'){
-            if($htm['holiday_code']==$retd['reason_type']){
-                $paid_type='unpaid';
-            }
-        }
-    }
-
-    if($paid_type=='paid'){
-        $qry=$this->sql->select("employee_info_app")->where("employee_idx='".$retd['employee_idx']."'");
-        $ures=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        
-        // 전년도 실제 잔여 휴가 계산 (고정값)
-        $prev_year_remaining = $ures['holidays_prevyear'] - $ures['holidays_prevyear_used'];
-        // 현재년도 실제 잔여 휴가 계산
-        $current_year_remaining = $ures['holidays'] - $ures['holidays_used'];
-        
-        $hol_total = $ures['holidays'] + $ures['holidays_prevyear'];
-        $execute = false;
-        
-        // 🔄 실제 사용할 휴가 일수 계산 (executeConsentResult에서 이미 처리됨)
-        $actual_use_days = $retd['amount'];
-
-        // 전년도 잔여 휴가가 있는 경우
-        if($prev_year_remaining > 0){
-            // 전년도 잔여 휴가가 사용할 휴가보다 많거나 같은 경우
-            if($actual_use_days <= $prev_year_remaining){
-                // ⭐ 핵심 변경: 전년도 사용일수는 변경하지 않고, 현재년도 사용일수만 증가
-                $new_current_used = $ures['holidays_used'] + $actual_use_days;
-                $qry=$this->sql->update("employee_info_app")
-                    ->set(array("holidays_used" => $new_current_used))
-                    ->where("employee_idx='".$retd['employee_idx']."'");
-                $this->sql->prepareStatementForSqlObject($qry)->execute();
-                
-                // 사용된 휴가는 현재년도 사용으로 기록 (전년도 잔여에서 우선 차감되지만 기록은 현재년도)
-                $hol_remain = $new_current_used + $ures['holidays_prevyear_used'];
-                $execute = true;
-
-            // 전년도 잔여 휴가가 사용할 휴가보다 적은 경우
-            }else{
-                $remaining_to_use = $actual_use_days - $prev_year_remaining;
-                
-                // 현재년도 휴가로 나머지를 충당할 수 있는지 확인
-                if($remaining_to_use <= $current_year_remaining){
-                    // ⭐ 핵심 변경: 전체 사용량을 현재년도 사용일수에 추가
-                    $new_current_used = $ures['holidays_used'] + $actual_use_days;
-                    $qry=$this->sql->update("employee_info_app")
-                        ->set(array("holidays_used" => $new_current_used))
-                        ->where("employee_idx='".$retd['employee_idx']."'");
-                    $this->sql->prepareStatementForSqlObject($qry)->execute();
-                    
-                    $hol_remain = $new_current_used + $ures['holidays_prevyear_used'];
-                    $execute = true;
-                }else{
-                    // 휴가 부족 - 에러 로깅
-                    $qry=$this->sql->insert("system_log")->values(array(
-                        "log_level"=>2,
-                        "log_info"=>"登録された有休を適用できません。 employee_idx=".$retd['employee_idx']." target_date=".substr($retd['wdate'],0,10)." required_days=".$actual_use_days." available_days=".($prev_year_remaining + $current_year_remaining),
-                        "log_user"=>"SYSTEM",
-                        "record_status"=>"0",
-                        "record_update_date"=>date("YmdHis")
-                    ));
-                    $this->sql->prepareStatementForSqlObject($qry)->execute();
-                    $execute = false;
+        $master_holiday_type=$this->getHolidayTypeMaster();
+        $paid_type='paid';
+        foreach($master_holiday_type as $htm){
+            if($htm['holiday_type']=='unpaid'){
+                if($htm['holiday_code']==$retd['reason_type']){
+                    $paid_type='unpaid';
                 }
             }
-            
-        // 전년도 잔여 휴가가 없는 경우 - 현재년도 휴가만 사용
-        }else{
-            if($current_year_remaining >= $actual_use_days){
-                $new_current_used = $ures['holidays_used'] + $actual_use_days;
-                $qry=$this->sql->update("employee_info_app")
-                    ->set(array("holidays_used" => $new_current_used))
-                    ->where("employee_idx='".$retd['employee_idx']."'");
-                $this->sql->prepareStatementForSqlObject($qry)->execute();
-                
-                $hol_remain = $new_current_used + $ures['holidays_prevyear_used'];
-                $execute = true;
-            }else{
-                // 휴가 부족 - 에러 로깅
-                $qry=$this->sql->insert("system_log")->values(array(
-                    "log_level"=>2,
-                    "log_info"=>"登録された有休を適用できません。 employee_idx=".$retd['employee_idx']." target_date=".substr($retd['wdate'],0,10)." required_days=".$actual_use_days." available_days=".$current_year_remaining,
-                    "log_user"=>"SYSTEM",
-                    "record_status"=>"0",
-                    "record_update_date"=>date("YmdHis")
-                ));
-                $this->sql->prepareStatementForSqlObject($qry)->execute();
-                $execute = false;
-            }
         }
 
-    // 무급 휴가 처리 (기존과 동일)
-    }else if($paid_type=='unpaid'){
-        $qry=$this->sql->select("project_history")->where("employee_idx='".$retd['employee_idx']."' and start_date<='".date("Ymd",strtotime($retd['wdate']))."' and end_date>='".date("Ymd",strtotime($retd['wdate']))."'");
-        $pjn=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        $qry=$this->sql->insert("commute_holiday")->values(array(
-            "employee_idx"=>$retd['employee_idx'],
-            "project_no"=>$pjn['project_no'],
-            "start_date"=>date("Ymd",strtotime($retd['wdate'])),
-            "end_date"=>date("Ymd",strtotime($retd['edate'])),
-            "holiday_type"=>$retd['reason_type'],
-            "reason"=>$retd['reason'],
-            "reserved"=>$retd['reserved'],
-        ));
-        $this->sql->prepareStatementForSqlObject($qry)->execute();
+        if($paid_type=='paid'){
+            $qry=$this->sql->select("employee_info_app")->where("employee_idx='".$retd['employee_idx']."'");
+            $ures=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $hol_total=$ures['holidays']+$ures['holidays_prevyear'];
 
-        unset($retd['edate']);
-        $qry=$this->sql->insert("holiday_history")->values($retd);
-        return $this->sql->prepareStatementForSqlObject($qry)->execute();
-    }else{
-        $execute=false;
+            //작년도 휴가가 1일이라도 남은 경우
+            if($ures['holidays_prevyear']-$ures['holidays_prevyear_used']>0){
+                //작년도 남은 휴가가 지금 사용할 휴가만큼 존재할 경우
+                if($retd['amount']<=$ures['holidays_prevyear']-$ures['holidays_prevyear_used']){
+
+                    // 남은 휴일을 작년도 사용한 휴가일에 합산
+                    $addprevuses=$ures['holidays_prevyear_used']+intval($retd['amount']);
+                    $qry=$this->sql->update("employee_info_app")->set(array("holidays_prevyear_used"=>$addprevuses))->where("employee_idx='".$retd['employee_idx']."'");
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                    $hol_remain=$addprevuses;
+                    $execute=true;
+
+                //작년도 남은 휴가가 지금 사용할 휴가보다는 적은 경우.
+                }else{
+                    $addnowuses=$retd['amount']-($ures['holidays_prevyear']-$ures['holidays_prevyear_used']);
+
+                    //작년도 사용한 휴가에는 max치를 입력하고,
+                    //금년도 사용한 휴가에는 추가적으로 사용될 휴가일수를 넣어준다.
+                    $qry=$this->sql->update("employee_info_app")->set(array("holidays_prevyear_used"=>$ures['holidays_prevyear'],"holidays_used"=>$addnowuses))->where("employee_idx='".$retd['employee_idx']."'");
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                    $hol_remain=$addnowuses+$ures['holidays_prevyear'];
+                    $execute=true;
+                }
+            //작년도 휴가가 남지 않은 경우
+            }else{
+                //금년도 휴가일수가 금년도 사용한 휴가일수+이번에 사용할 휴가일수보다 큰 경우
+                if($ures['holidays']-($ures['holidays_used']+$retd['amount'])>=0){
+                    //금년도 사용한 휴가일수+이번에 사용할 휴가일수로 계산하고
+                    $addnowuses=$ures['holidays_used']+$retd['amount'];
+                    //업데이트 한다.
+                    $qry=$this->sql->update("employee_info_app")->set(array("holidays_used"=>$addnowuses))->where("employee_idx='".$retd['employee_idx']."'");
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                    $hol_remain=$addnowuses+$ures['holidays_prevyear'];
+                    $execute=true;
+                }else{
+                    $qry=$this->sql->insert("system_log")->values(array("log_level"=>2,"log_info"=>"登録された有休を適用できません。 employee_idx=".$retd['employee_idx']." target_date=".substr($retd['wdate'],0,10),"log_user"=>"SYSTEM","record_status"=>"0","record_update_date"=>date("YmdHis")));
+                    $this->sql->prepareStatementForSqlObject($qry)->execute();
+                }
+            }
+        }else if($paid_type=='unpaid'){
+            $qry=$this->sql->select("project_history")->where("employee_idx='".$retd['employee_idx']."' and start_date<='".date("Ymd",strtotime($retd['wdate']))."' and end_date>='".date("Ymd",strtotime($retd['wdate']))."'");
+            $pjn=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $qry=$this->sql->insert("commute_holiday")->values(array(
+                "employee_idx"=>$retd['employee_idx'],
+                "project_no"=>$pjn['project_no'],
+                "start_date"=>date("Ymd",strtotime($retd['wdate'])),
+                "end_date"=>date("Ymd",strtotime($retd['edate'])),
+                "holiday_type"=>$retd['reason_type'],
+                "reason"=>$retd['reason'],
+                "reserved"=>$retd['reserved'],
+            ));
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+            unset($retd['edate']);
+            $qry=$this->sql->insert("holiday_history")->values($retd);
+            return $this->sql->prepareStatementForSqlObject($qry)->execute();
+        }else{
+            $execute=false;
+        }
+        if($execute==true){
+            $qry=$this->sql->select("project_history")->where("employee_idx='".$retd['employee_idx']."' and start_date<='".date("Ymd",strtotime($retd['wdate']))."' and end_date>='".date("Ymd",strtotime($retd['wdate']))."'");
+            $pjn=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $qry=$this->sql->insert("commute_holiday")->values(array(
+                "employee_idx"=>$retd['employee_idx'],
+                "project_no"=>$pjn['project_no'],
+                "start_date"=>date("Ymd",strtotime($retd['wdate'])),
+                "end_date"=>date("Ymd",strtotime($retd['edate'])),
+                "holiday_type"=>$retd['reason_type'],
+                "reason"=>$retd['reason']
+            ));
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+            $retd['holiday_used']=$hol_remain;
+            $retd['holiday_total']=$hol_total;
+            unset($retd['edate']);
+            $qry=$this->sql->insert("holiday_history")->values($retd);
+            return $this->sql->prepareStatementForSqlObject($qry)->execute();
+        }else{
+            return false;
+        }
     }
 
-    // 유급 휴가 기록 저장
-    if($execute==true){
-        $qry=$this->sql->select("project_history")->where("employee_idx='".$retd['employee_idx']."' and start_date<='".date("Ymd",strtotime($retd['wdate']))."' and end_date>='".date("Ymd",strtotime($retd['wdate']))."'");
-        $pjn=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        $qry=$this->sql->insert("commute_holiday")->values(array(
-            "employee_idx"=>$retd['employee_idx'],
-            "project_no"=>$pjn['project_no'],
-            "start_date"=>date("Ymd",strtotime($retd['wdate'])),
-            "end_date"=>date("Ymd",strtotime($retd['edate'])),
-            "holiday_type"=>$retd['reason_type'],
-            "reason"=>$retd['reason']
-        ));
-        $this->sql->prepareStatementForSqlObject($qry)->execute();
-
-        $retd['holiday_used']=$hol_remain;
-        $retd['holiday_total']=$hol_total;
-        unset($retd['edate']);
-        $qry=$this->sql->insert("holiday_history")->values($retd);
-        return $this->sql->prepareStatementForSqlObject($qry)->execute();
-    }else{
-        return false;
-    }
-}
-    public function removeHolidayHistory($retd, $idx){
+    public function removeHolidayHistory($retd,$idx){
         $qry=$this->sql->select("holiday_history")->where("idx='".$idx."'");
         $data=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        
         if($data['pm']=='minus'){
             $qry=$this->sql->select("employee_info_app")->where("employee_idx='".$retd['employee_idx']."'");
             $ures=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-            
-            // 🔄 실제 복원할 휴가 일수 (executeConsentResult에서 이미 처리된 값 사용)
-            $actual_restore_days = $retd['amount'];
-            
             /*
-            ⭐ 새로운 정책: 전년도 데이터는 절대 변경하지 않음
-            - 승인 시 모든 사용량이 holidays_used에 기록됨
-            - 취소 시에도 holidays_used에서만 차감
-            - holidays_prevyear_used는 변경 금지 (전년도 데이터 고정)
+            작년도 3 / 12
+            올해것 0 / 12
+            이번것 취소할 것 : 4
+
+            올해사용갯수-이번취소건>=0
+            올해사용갯수에서 이번취소건을 뺌.
+
+            올해사용갯수-이번취소건<0
+            올해사용갯수에서 이번취소건을 빼고 남은것을 작년사용갯수에서 뺌.
             */
-            
-            // 현재년도 사용일수에서 차감
-            $new_current_used = $ures['holidays_used'] - $actual_restore_days;
-            
-            // 음수가 되지 않도록 체크
-            if($new_current_used < 0){
-                $new_current_used = 0;
+            if($ures['holidays_used']-$retd['amount']>=0){
+                $remain=$ures['holidays_used']-$retd['amount'];
+                $ret_year=$retd['amount'];
+                $qry=$this->sql->update("employee_info_app")->set(array("holidays_used"=>$ures['holidays_used']-$retd['amount']))->where("employee_idx='".$retd['employee_idx']."'");
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
+            }else{
+                $remain=abs($ures['holidays_used']-$retd['amount']);
+                $prev_remain=$ures['holidays_prevyear_used']-$remain;
+                $ret_year=$retd['amount'];
+                $qry=$this->sql->update("employee_info_app")->set(array("holidays_used"=>0,"holidays_prevyear_used"=>$prev_remain))->where("employee_idx='".$retd['employee_idx']."'");
+                $this->sql->prepareStatementForSqlObject($qry)->execute();
             }
-            
-            $qry=$this->sql->update("employee_info_app")
-                ->set(array("holidays_used" => $new_current_used))
-                ->where("employee_idx='".$retd['employee_idx']."'");
-            $this->sql->prepareStatementForSqlObject($qry)->execute();
-            
-            $ret_year = $actual_restore_days;
         }else{
-            $ret_year = 0;
         }
-        
-        // 취소 후 현재 상태 조회
         $qry=$this->sql->select("employee_info_app")->where("employee_idx='".$retd['employee_idx']."'");
         $ures=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        
-        // 취소 기록을 holiday_history에 추가 (plus 기록)
-        $qry=$this->sql->insert("holiday_history")->values(array(
-            "employee_idx"=>$retd['employee_idx'],
-            "reason"=>"「取り消し」".$retd['reason'],
-            "reason_type"=>$retd['reason_type'],
-            "pm"=>"plus",
-            "amount"=>$ret_year,
-            "wdate"=>date("Y-m-d H:i:s"),
-            "holiday_used"=>$ures['holidays_used']+$ures['holidays_prevyear_used'],
-            "holiday_total"=>$ures['holidays']+$ures['holidays_prevyear']
-        ));
-        $this->sql->prepareStatementForSqlObject($qry)->execute();
-        
-        // commute_holiday 기록 삭제
-        $qry=$this->sql->delete("commute_holiday")->where(array(
-            "employee_idx"=>$retd['employee_idx'],
-            "start_date"=>date("Ymd",strtotime($retd['wdate'])),
-            "end_date"=>date("Ymd",strtotime($retd['edate'])),
-            "holiday_type"=>$retd['reason_type']
-        ));
-        $this->sql->prepareStatementForSqlObject($qry)->execute();
-        
-        return true;
+        $qry=$this->sql->insert("holiday_history")->values(array("employee_idx"=>$retd['employee_idx'],"reason"=>"「取り消し」".$retd['reason'],"reason_type"=>$retd['reason_type'],"pm"=>"plus","amount"=>$ret_year,"wdate"=>date("Y-m-d H:i:s"),"holiday_used"=>$ures['holidays_used']+$ures['holidays_prevyear_used'],"holiday_total"=>$ures['holidays']+$ures['holidays_prevyear']));
+        return $this->sql->prepareStatementForSqlObject($qry)->execute();
     }
+
     public function calcAttandanceHolidays($p){
         $debug=false;
         if($p['start_date']=='' || $p['end_date']==''){
