@@ -228,80 +228,80 @@ class VacationController extends AbstractActionController
         return $vm;
     }
 
-    public function updateVacationUsageAction() {
-        $this->loginCheck();
-        $tbl = $this->getServiceLocator()->get('VacationTable');
-        $q = $this->params()->fromQuery();
-        $employee_idx = $q['employee_idx'] ?? null;
+    // public function updateVacationUsageAction() {
+    //     $this->loginCheck();
+    //     $tbl = $this->getServiceLocator()->get('VacationTable');
+    //     $q = $this->params()->fromQuery();
+    //     $employee_idx = $q['employee_idx'] ?? null;
 
-        if (!$employee_idx) {
-            die('employee_idx is required');
-        }
+    //     if (!$employee_idx) {
+    //         die('employee_idx is required');
+    //     }
 
-        $data = $tbl->getVacationMemberInfo(['employee_idx' => $employee_idx]);
+    //     $data = $tbl->getVacationMemberInfo(['employee_idx' => $employee_idx]);
 
-        // 기준 연도 설정
-        $currentYear = date('Y');
-        $fiscalNow = (date('n') >= 4) ? intval($currentYear) : intval($currentYear) - 1;
-        $targetYears = [$fiscalNow - 1, $fiscalNow];
+    //     // 기준 연도 설정
+    //     $currentYear = date('Y');
+    //     $fiscalNow = (date('n') >= 4) ? intval($currentYear) : intval($currentYear) - 1;
+    //     $targetYears = [$fiscalNow - 1, $fiscalNow];
 
-        $yearlyUsage = [];
+    //     $yearlyUsage = [];
 
-        foreach ($data['holidays_history'] as $entry) {
-            $wdate = strtotime($entry['wdate']);
-            $ymd = date('Y-m-d', $wdate);
-            $month = intval(date('n', $wdate));
-            $year = intval(date('Y', $wdate));
-            $reasonType = $entry['reason_type'];
+    //     foreach ($data['holidays_history'] as $entry) {
+    //         $wdate = strtotime($entry['wdate']);
+    //         $ymd = date('Y-m-d', $wdate);
+    //         $month = intval(date('n', $wdate));
+    //         $year = intval(date('Y', $wdate));
+    //         $reasonType = $entry['reason_type'];
 
-            // 대상 타입만 처리
-            if (!in_array($reasonType, ['10', '11', '12'])) {
-                continue;
-            }
+    //         // 대상 타입만 처리
+    //         if (!in_array($reasonType, ['10', '11', '12'])) {
+    //             continue;
+    //         }
 
-            // 회계연도 계산
-            $fiscalYear = ($month >= 4) ? $year : $year - 1;
+    //         // 회계연도 계산
+    //         $fiscalYear = ($month >= 4) ? $year : $year - 1;
 
-            if (!in_array($fiscalYear, $targetYears)) {
-                continue;
-            }
+    //         if (!in_array($fiscalYear, $targetYears)) {
+    //             continue;
+    //         }
 
-            // amount 계산 방식
-            $amount = floatval($entry['amount']);
-            $pm = $entry['pm'];
+    //         // amount 계산 방식
+    //         $amount = floatval($entry['amount']);
+    //         $pm = $entry['pm'];
 
-            if ($pm === 'minus') {
-                $actualAmount = ($amount < 0) ? $amount : -abs($amount);
-            } elseif ($pm === 'plus') {
-                $actualAmount = abs($amount);
-            } else {
-                $actualAmount = 0;
-            }
+    //         if ($pm === 'minus') {
+    //             $actualAmount = ($amount < 0) ? $amount : -abs($amount);
+    //         } elseif ($pm === 'plus') {
+    //             $actualAmount = abs($amount);
+    //         } else {
+    //             $actualAmount = 0;
+    //         }
 
-            if (!isset($yearlyUsage[$fiscalYear])) {
-                $yearlyUsage[$fiscalYear] = 0;
-            }
+    //         if (!isset($yearlyUsage[$fiscalYear])) {
+    //             $yearlyUsage[$fiscalYear] = 0;
+    //         }
 
-            $yearlyUsage[$fiscalYear] += $actualAmount;
-        }
+    //         $yearlyUsage[$fiscalYear] += $actualAmount;
+    //     }
 
-        // 결과 할당
-        $prevUsed = isset($yearlyUsage[$fiscalNow - 1]) ? $yearlyUsage[$fiscalNow - 1] : 0;
-        $currentUsed = isset($yearlyUsage[$fiscalNow]) ? $yearlyUsage[$fiscalNow] : 0;
+    //     // 결과 할당
+    //     $prevUsed = isset($yearlyUsage[$fiscalNow - 1]) ? $yearlyUsage[$fiscalNow - 1] : 0;
+    //     $currentUsed = isset($yearlyUsage[$fiscalNow]) ? $yearlyUsage[$fiscalNow] : 0;
 
-        // // DB 업데이트
-        // echo "\n== 계산 결과 ==\n";
-        // echo "holidays_used (current): {$currentUsed}\n";
-        // echo "holidays_prevyear_used: {$prevUsed}\n";
-        // echo "</pre>";
+    //     // // DB 업데이트
+    //     // echo "\n== 계산 결과 ==\n";
+    //     // echo "holidays_used (current): {$currentUsed}\n";
+    //     // echo "holidays_prevyear_used: {$prevUsed}\n";
+    //     // echo "</pre>";
 
-        // // 실제 DB 업데이트 전에 중단 (디버깅 시 사용)
-        // exit;
-        $tbl->updateVacationUsage($employee_idx, -$currentUsed, -$prevUsed);
+    //     // // 실제 DB 업데이트 전에 중단 (디버깅 시 사용)
+    //     // exit;
+    //     $tbl->updateVacationUsage($employee_idx, -$currentUsed, -$prevUsed);
 
-        // 리디렉션
-        return $this->redirect()->toUrl("/vacation/memberdetail?employee_idx={$employee_idx}");
-    }
+    //     // 리디렉션
+    //     return $this->redirect()->toUrl("/vacation/memberdetail?employee_idx={$employee_idx}");
+    // }
 
 
 

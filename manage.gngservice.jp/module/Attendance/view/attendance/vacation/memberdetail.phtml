@@ -76,12 +76,12 @@ if($perm->edit=='n' && $perm->delete=='n' && substr($this->data['depart_code'],0
         $prevYear = $currentYear - 1;         // 전년도 (예: 2024)
         $twoYearsAgo = $currentYear - 2;      // 전전년도 (예: 2023)
     ?>
-    <div class='form-group row'>
+    <!-- <div class='form-group row'>
         <label class='col-sm-4'><?php echo $twoYearsAgo ?>年度の残日数</label>
         <div class='col-sm-8'>
             <?php echo rtrim(rtrim(number_format($zenzensum, 1), '0'), '.')?>日
         </div>
-    </div>
+    </div> -->
     <div class='form-group row'>
         <label class='col-sm-4'><?php echo $prevYear ?>年度の付与日数</label>
         <div class='col-sm-8'>
@@ -152,9 +152,7 @@ if($perm->edit=='n' && $perm->delete=='n' && substr($this->data['depart_code'],0
         </table>
     </div>
 </div>
-<a href="/vacation/updateVacationUsage?employee_idx=<?php echo $this->data['employee_idx'] ?>" class="btn btn-warning">
-    使用日数 更新処理
-</a>
+
 
 <p class='text-center' style='margin-top:10px;'>
 <!-- 修正
