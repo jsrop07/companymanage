@@ -79,37 +79,37 @@ if($perm->edit=='n' && $perm->delete=='n' && substr($this->data['depart_code'],0
     <!-- <div class='form-group row'>
         <label class='col-sm-4'><?php echo $twoYearsAgo ?>年度の残日数</label>
         <div class='col-sm-8'>
-            <?php echo rtrim(rtrim(number_format($zenzensum, 1), '0'), '.')?>日
+            <?php echo floatval($zenzensum)?>日
         </div>
     </div> -->
     <div class='form-group row'>
         <label class='col-sm-4'><?php echo $prevYear ?>年度の付与日数</label>
         <div class='col-sm-8'>
-            <?php echo rtrim(rtrim(number_format($this->data['holidays_prevyear'], 1), '0'), '.')?>日
+            <?php echo floatval($this->data['holidays_prevyear'])?>日
         </div>
     </div>
     <div class='form-group row'>
         <label class='col-sm-4'><?php echo $prevYear ?>年度の使用日数</label>
         <div class='col-sm-8'>
-            <?php echo rtrim(rtrim(number_format($this->data['holidays_prevyear_used'], 1), '0'), '.')?>日
+            <?php echo floatval($this->data['holidays_prevyear_used_history'])?>日
         </div>
     </div>
     <div class='form-group row'>
         <label class='col-sm-4'><?php echo $prevYear ?>年度の残日数</label>
         <div class='col-sm-8'> 
-            <?php echo rtrim(rtrim(number_format($remainPrev, 1), '0'), '.')?>日
+            <?php echo floatval($remainPrev)?>日
         </div>
     </div>
     <div class='form-group row'>
         <label class='col-sm-4'><?php echo $currentYear ?>年度の付与日数</label>
         <div class='col-sm-8'> 
-            <?php echo rtrim(rtrim(number_format($this->data['holidays'], 1), '0'), '.')?>日
+            <?php echo floatval($this->data['holidays'])?>日
         </div>
     </div>
     <div class='form-group row'>
         <label class='col-sm-4'><?php echo $currentYear ?>年度の使用日数</label>
         <div class='col-sm-8'>
-        <?php echo rtrim(rtrim(number_format($this->data['holidays_used'], 1), '0'), '.')?>日
+        <?php echo floatval($this->data['holidays_used_history'])?>日
         </div>
     </div>
 </div>

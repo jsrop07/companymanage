@@ -419,7 +419,7 @@ class VacationTable {
 
     public function getVacationMemberInfo($p){
         $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$p['employee_idx']."'");
-        $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("holidays"=>"holidays","holidays_prevyear"=>"holidays_prevyear","holidays_used"=>"holidays_used","holidays_prevyear_used"=>"holidays_prevyear_used","holidays_summer"=>"holidays_summer","holidays_summer_used"=>"holidays_summer_used"),"INNER");
+        $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("holidays"=>"holidays","holidays_prevyear"=>"holidays_prevyear","holidays_used"=>"holidays_used","holidays_prevyear_used"=>"holidays_prevyear_used","holidays_prevyear_used_history"=>"holidays_prevyear_used_history","holidays_used_history"=>"holidays_used_history","holidays_summer"=>"holidays_summer","holidays_summer_used"=>"holidays_summer_used"),"INNER");
         $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
         $r=$res;
 

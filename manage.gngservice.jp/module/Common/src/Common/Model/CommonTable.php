@@ -2587,8 +2587,10 @@ class CommonTable {
                 if($retd['amount']<=$ures['holidays_prevyear']-$ures['holidays_prevyear_used']){
 
                     // 남은 휴일을 작년도 사용한 휴가일에 합산
-                    $addprevuses=$ures['holidays_prevyear_used']+intval($retd['amount']);
-                    $qry=$this->sql->update("employee_info_app")->set(array("holidays_prevyear_used"=>$addprevuses))->where("employee_idx='".$retd['employee_idx']."'");
+                    $addprevuses=$ures['holidays_prevyear_used']+floatval($retd['amount']);
+                    $add_history=$ures['holidays_used_history']+floatval($retd['amount']);
+
+                    $qry=$this->sql->update("employee_info_app")->set(array("holidays_prevyear_used"=>$addprevuses,"holidays_used_history"=>$add_history))->where("employee_idx='".$retd['employee_idx']."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                     $hol_remain=$addprevuses;
                     $execute=true;
@@ -2596,10 +2598,11 @@ class CommonTable {
                 //작년도 남은 휴가가 지금 사용할 휴가보다는 적은 경우.
                 }else{
                     $addnowuses=$retd['amount']-($ures['holidays_prevyear']-$ures['holidays_prevyear_used']);
+                    $add_history=$ures['holidays_used_history']+floatval($retd['amount']);
 
                     //작년도 사용한 휴가에는 max치를 입력하고,
                     //금년도 사용한 휴가에는 추가적으로 사용될 휴가일수를 넣어준다.
-                    $qry=$this->sql->update("employee_info_app")->set(array("holidays_prevyear_used"=>$ures['holidays_prevyear'],"holidays_used"=>$addnowuses))->where("employee_idx='".$retd['employee_idx']."'");
+                    $qry=$this->sql->update("employee_info_app")->set(array("holidays_prevyear_used"=>$ures['holidays_prevyear'],"holidays_used"=>$addnowuses,"holidays_used_history"=>$add_history))->where("employee_idx='".$retd['employee_idx']."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                     $hol_remain=$addnowuses+$ures['holidays_prevyear'];
                     $execute=true;
@@ -2611,7 +2614,8 @@ class CommonTable {
                     //금년도 사용한 휴가일수+이번에 사용할 휴가일수로 계산하고
                     $addnowuses=$ures['holidays_used']+$retd['amount'];
                     //업데이트 한다.
-                    $qry=$this->sql->update("employee_info_app")->set(array("holidays_used"=>$addnowuses))->where("employee_idx='".$retd['employee_idx']."'");
+                    $add_history=$ures['holidays_used_history']+floatval($retd['amount']);
+                    $qry=$this->sql->update("employee_info_app")->set(array("holidays_used"=>$addnowuses,"holidays_used_history"=>$add_history))->where("employee_idx='".$retd['employee_idx']."'");
                     $this->sql->prepareStatementForSqlObject($qry)->execute();
                     $hol_remain=$addnowuses+$ures['holidays_prevyear'];
                     $execute=true;
@@ -2683,13 +2687,15 @@ class CommonTable {
             if($ures['holidays_used']-$retd['amount']>=0){
                 $remain=$ures['holidays_used']-$retd['amount'];
                 $ret_year=$retd['amount'];
-                $qry=$this->sql->update("employee_info_app")->set(array("holidays_used"=>$ures['holidays_used']-$retd['amount']))->where("employee_idx='".$retd['employee_idx']."'");
+                $sub_history=$ures['holidays_used_history']-$retd['amount'];
+                $qry=$this->sql->update("employee_info_app")->set(array("holidays_used"=>$ures['holidays_used']-$retd['amount'],"holidays_used_history"=>$sub_history))->where("employee_idx='".$retd['employee_idx']."'");
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
             }else{
                 $remain=abs($ures['holidays_used']-$retd['amount']);
                 $prev_remain=$ures['holidays_prevyear_used']-$remain;
                 $ret_year=$retd['amount'];
-                $qry=$this->sql->update("employee_info_app")->set(array("holidays_used"=>0,"holidays_prevyear_used"=>$prev_remain))->where("employee_idx='".$retd['employee_idx']."'");
+                $sub_history=$ures['holidays_used_history']-$retd['amount'];
+                $qry=$this->sql->update("employee_info_app")->set(array("holidays_used"=>0,"holidays_prevyear_used"=>$prev_remain,"holidays_used_history"=>$sub_history))->where("employee_idx='".$retd['employee_idx']."'");
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
             }
         }else{

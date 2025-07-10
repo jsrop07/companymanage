@@ -200,7 +200,7 @@ class VacationController extends AbstractActionController
         $vm->sort=$q['sort'];
         $vm->search_key=str_replace("'",'"',$q['search_key']);
         $vm->data=$tbl->getVacationMemberInfo($q);
-        $vm->remainPrev = $vm->data['holidays_prevyear'] - $vm->data['holidays_prevyear_used'];
+        $vm->remainPrev = $vm->data['holidays_prevyear'] - $vm->data['holidays_prevyear_used_history'];
         $vm->remainPrevAndHoliday = $vm->remainPrev + $vm->data['holidays'];
         $zenzen = 0;
         $sum = 0;

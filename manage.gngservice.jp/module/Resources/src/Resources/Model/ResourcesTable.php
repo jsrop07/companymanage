@@ -902,8 +902,7 @@ class ResourcesTable {
             if($rchk['wdate']==''){
                 $data['holidays_prevyear']=$uinfo['dataapp']['holidays'];
                 $data['holidays_prevyear_used']=$uinfo['dataapp']['holidays_used'];
-                $data['holidays_prevyear_history']=$uinfo['dataapp']['holidays'];
-                $data['holidays_prevyear_used_history']=$uinfo['dataapp']['holidays_used'];
+                $data['holidays_prevyear_used_history']=$uinfo['dataapp']['holidays_used_history'];
                 $presult = $data['holidays_prevyear'];
                 $param['config'] = $this->getConfig();
                 $runchecker = 0;
@@ -917,6 +916,8 @@ class ResourcesTable {
                 }
                 $data['holidays']=$presult;
                 $data['holidays_used']=0;
+                $data['holidays_used_history']=0;
+
                 $qry=$this->sql->update("employee_info_app")->set($data)->where("employee_idx='".$employee_idx."'");
                 $this->sql->prepareStatementForSqlObject($qry)->execute();
 
