@@ -493,6 +493,8 @@ if(isset($_SESSION['developer'])){
 							<option value='lastno'>lastno（最終承認却下）</option>
 							<option value='lastcancel'>lastcancel（最終承認後、取り消し）</option>
 							<option value='cancelconfirm'>cancelconfirm（取り消し承認中）</option>
+							<option value='cancelconfirmok'>cancelconfirmok（取り消し申込承認）</option>
+							<option value='cancelconfirmno'>cancelconfirmno（取り消し申込却下）</option>
 						</select>
 				<br/>
 				my_id（今処理してる処理者メールアドレス） : <input type='text' style='width:140px;' name='my_id' value='' placeholder='test@gngs.co.jp'/>
