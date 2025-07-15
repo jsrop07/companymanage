@@ -581,6 +581,16 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
 				endif;
 			endif;
 		break;
+		case "8":
+			if($_SESSION['userInfo']['user_email']==$this->data['last_consenter_email'] || $last_consenter==true):
+				if($this->data['consent_type']!='05'):
+				?>
+				<button onclick='cancel_ok();return false;' class='btn btn-danger'>承認する</button>
+				<button onclick='cancel_no();return false;' class='btn btn-danger'>却下する</button>				
+				<?php
+				endif;
+			endif;
+		break;
 	}
 	?>
 </div>
@@ -704,6 +714,46 @@ if($this->data["consent_status"]=='1' && $this->data['mid_consenter']==''){
     </div>
   </div>
 </div>
+
+
+<div id='cancel_ok_modal' class="modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">承認しますか？</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+        <button type="button" class="btn btn-primary" onclick='cancel_ok_send();return false;'>確認</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id='cancel_no_modal' class="modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">却下しますか？</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      	<h4 style='font-size:11pt;'>却下の理由</h4>
+        <textarea class='form-control' id='cancel_no_comment' rows='3' placeholder='メッセージの入力'></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">キャンセル</button>
+        <button type="button" class="btn btn-primary" onclick='cancel_no_send();return false;'>確認</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <script type='text/javascript'>
 function mid_consent_ok(){
@@ -907,6 +957,73 @@ function last_consent_cancel_send(){
 	});
 }
 
+
+function cancel_ok(){
+	$('#cancel_ok_modal').modal({
+		show: true,
+		backdrop: 'static',
+		focus: true,
+		keyboard: true
+	});
+}
+
+function consent_ok_send(){
+	$.ajax({
+		type: 'POST',
+		url: '/system/consentapi',
+		data: {
+			action:'setConsentCancelConfirmOK',
+			consent_idx:$('#consent_idx').val(),
+		},
+		dataType:"JSON",
+		error: function(){
+		},
+		success: function(response){
+			result=response['result'];
+			if(result=='0'){
+				alert('承認しました。');
+				location.reload();
+			}else{
+				alert('承認に失敗しました。');
+				// location.reload();
+			}
+		},
+	});
+}
+
+
+function cancel_no(){
+	$('#cancel_no_modal').modal({
+		show: true,
+		backdrop: 'static',
+		focus: true,
+		keyboard: true
+	});
+}
+
+function cancel_no_send(){
+	$.ajax({
+		type: 'POST',
+		url: '/system/consentapi',
+		data: {
+			action:'setConsentCancelConfirmNO',
+			consent_idx:$('#consent_idx').val(),
+		},
+		dataType:"JSON",
+		error: function(){
+		},
+		success: function(response){
+			result=response['result'];
+			if(result=='0'){
+				alert('承認しました。');
+				location.reload();
+			}else{
+				alert('承認に失敗しました。');
+				// location.reload();
+			}
+		},
+	});
+}
 
 </script>
 

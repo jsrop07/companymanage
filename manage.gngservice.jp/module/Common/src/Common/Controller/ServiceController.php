@@ -2045,6 +2045,7 @@ class ServiceController extends AbstractActionController
                 $p['user_id']=$_SESSION['userInfo']['user_email'];
                 $res=$tbl->setConsentBadge($p);
                 break;
+
             case "setConsentLastNO":
                 if($p['consent_idx']==''){
                     $vm->result='error';
