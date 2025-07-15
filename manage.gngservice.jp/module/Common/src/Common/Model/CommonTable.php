@@ -2513,11 +2513,11 @@ class CommonTable {
         // consent_status가 8(취소요청중)인 경우에만 처리
         if($ores['consent_idx']!='' && $ores['consent_status']=='8'){
             // consent_status를 3(승인완료)로 되돌리기
-            $qry=$this->sql->update("consent_info")->set(array("consent_status"=>"3","record_update_date"=>date("YmdHis")))->where("consent_idx='".$p['consent_idx']."'");
+            $qry=$this->sql->update("consent_info")->set(array("consent_status"=>"9","record_update_date"=>date("YmdHis")))->where("consent_idx='".$p['consent_idx']."'");
             $this->sql->prepareStatementForSqlObject($qry)->execute();
             
             // 히스토리에 취소거부 기록 (consent_action=9)
-            $qry=$this->sql->insert("consent_history")->values(array("consent_idx"=>$p['consent_idx'],"consent_action"=>"3","consent_id"=>$consenter_idx,"consent_comment"=>$p['consent_comment'],"record_status"=>"0","record_update_date"=>date("YmdHis")));
+            $qry=$this->sql->insert("consent_history")->values(array("consent_idx"=>$p['consent_idx'],"consent_action"=>"9","consent_id"=>$consenter_idx,"consent_comment"=>$p['consent_comment'],"record_status"=>"0","record_update_date"=>date("YmdHis")));
             $this->sql->prepareStatementForSqlObject($qry)->execute();
 
             // 신청자 정보
