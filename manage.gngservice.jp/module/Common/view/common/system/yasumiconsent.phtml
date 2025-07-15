@@ -65,7 +65,8 @@
 				}?>
 
 
-				<tr style='cursor:pointer' onclick='location.href="/system/yasumiconsent/detail?consent_idx=<?php echo $l['consent_idx']?>";'>
+<tr style='cursor:pointer;<?php echo ($consent_status == "8") ? "background-color:#d0e7ff;" : ""; ?>' 
+    onclick='location.href="/system/yasumiconsent/detail?consent_idx=<?php echo $l['consent_idx']?>";'>
 					<td class='text-center'><?php echo date("Y/m/d H:i",strtotime($l['consent_date']))?></td>
 					<td class='text-center'><?php echo $l['consent_name'];?></td>
 					<td class='text-center'><?php foreach ($this->holiday_type as $ht) { if (strstr($l["inside_column3"], $ht["holiday_code"])) { echo $ht["holiday_name"]; }} ?></td>

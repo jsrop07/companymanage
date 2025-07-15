@@ -1292,7 +1292,6 @@ class ServiceController extends AbstractActionController
 
 
                 $chks=$tbl->checkConsenterId($p);
-
                 if($chks==''){
 					$permissions = false;
                     $vm->result='error';
@@ -1616,7 +1615,108 @@ class ServiceController extends AbstractActionController
 	                    $vm->debugdata=$p;
 	                }
 
+                }else if($p['consent_action']=='cancelconfirm'){
+                        $res=$tbl->setConsentCancelConfirm($p);
+                        if($res){
+                            // 신청자에게 알림 - "승인 취소 대기중입니다"
+                            if($res['inserter']['token']!=''){
+                                    $params['token']=$res['inserter']['token'];
+
+                                    switch($res['contents']['consent_type']){
+                                            case"01":case"11":$title_head="勤怠報告";break;
+                                            case"02":$title_head="休暇";break;
+                                            case"03":$title_head="定期券購入";break;
+                                            case"04":$title_head="図書購入";break;
+                                            case"05":$title_head="社員情報修正";break;
+                                    } $title_head.="の";
+                                    $params['title']=$title_head."承認取消待ちの状態です。";  // "승인 취소 대기중입니다"
+
+                                    switch($res['contents']['consent_type']){
+                                            case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+                                            case "02":
+                                                    $htype=''; foreach($holiday_type as $h){
+                                                            if($h['holiday_code']==$res['contents']['inside_column3']){
+                                                                    $htype=$h['holiday_name'];
+                                                            }
+                                                    }
+                                                    $params['body']="【休暇申請】".$htype." 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+                                    }
+                                    $params['push_type']='consent';
+                                    $params['push_idx']=$p['consent_idx'];
+                                    $params['company_mail']=$res['inserter']['company_mail'];
+                                    $params['push_table']=$pushtbl;
+                                    \Batch\Controller\IndexController::send_gcm_notify($params);
+                                }
+                                
+                                // // 중간승인자에게 알림 - "승인취소 의뢰가 도착했습니다"
+                                // if($res['mid_consenter']['token']!=''){
+                                //     $params['token']=$res['mid_consenter']['token'];
+
+                                //     switch($res['contents']['consent_type']){
+                                //             case"01":case"11":$title_head="勤怠報告";break;
+                                //             case"02":$title_head="休暇";break;
+                                //             case"03":$title_head="定期券購入";break;
+                                //             case"04":$title_head="図書購入";break;
+                                //             case"05":$title_head="社員情報修正";break;
+                                //     } $title_head.="の";
+                                //     $params['title']=$title_head."承認取消依頼が届きました。";  // "승인취소 의뢰가 도착했습니다"
+
+                                //     switch($res['contents']['consent_type']){
+                                //             case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['mid_consenter']['consenter']."様";break;
+                                //             case "02":
+                                //                     $htype=''; foreach($holiday_type as $h){
+                                //                             if($h['holiday_code']==$res['contents']['inside_column3']){
+                                //                                     $htype=$h['holiday_name'];
+                                //                             }
+                                //                     }
+                                //                     $params['body']="【休暇申請】".$htype." 申請者：".$res['mid_consenter']['consenter']."様";break;
+                                //     }
+                                //     $params['push_type']='consent';
+                                //     $params['push_idx']=$p['consent_idx'];
+                                //     $params['company_mail']=$res['mid_consenter']['company_mail'];
+                                //     $params['push_table']=$pushtbl;
+                                //     \Batch\Controller\IndexController::send_gcm_notify($params);
+                                // }
+                                
+                                // 최종승인자에게 알림 - "승인취소 의뢰가 도착했습니다"
+                                if($res['last_consenter']['token']!=''){
+                                    $params['token']=$res['last_consenter']['token'];
+
+                                    switch($res['contents']['consent_type']){
+                                            case"01":case"11":$title_head="勤怠報告";break;
+                                            case"02":$title_head="休暇";break;
+                                            case"03":$title_head="定期券購入";break;
+                                            case"04":$title_head="図書購入";break;
+                                            case"05":$title_head="社員情報修正";break;
+                                    } $title_head.="の";
+                                    $params['title']=$title_head."承認取消依頼が届きました。";  // "승인취소 의뢰가 도착했습니다"
+
+                                    switch($res['contents']['consent_type']){
+                                            case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['last_consenter']['consenter']."様";break;
+                                            case "02":
+                                                    $htype=''; foreach($holiday_type as $h){
+                                                            if($h['holiday_code']==$res['contents']['inside_column3']){
+                                                                    $htype=$h['holiday_name'];
+                                                            }
+                                                    }
+                                                    $params['body']="【休暇申請】".$htype." 申請者：".$res['last_consenter']['consenter']."様";break;
+                                    }
+                                    $params['push_type']='consent';
+                                    $params['push_idx']=$p['consent_idx'];
+                                    $params['company_mail']=$res['last_consenter']['company_mail'];
+                                    $params['push_table']=$pushtbl;
+                                    \Batch\Controller\IndexController::send_gcm_notify($params);
+                                }
+
+                            $vm->result='0';
+                            $vm->data=$res['contents'];
+                        }else{
+                            $vm->result='error';
+                            $vm->resultcode='CANT EXECUTED';
+                            $vm->debugdata=$p;
+                        }
                 }
+
 
 
 
@@ -1642,7 +1742,6 @@ class ServiceController extends AbstractActionController
 							case"05":$title_head="社員情報修正";break;
 						} $title_head.="の";
 	                	$params['title']=$title_head."最終承認待ちの状態です。";
-
 	                	switch($res['contents']['consent_type']){
 	                		case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
 	                		case "02":

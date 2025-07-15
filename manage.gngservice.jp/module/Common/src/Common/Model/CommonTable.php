@@ -2330,6 +2330,81 @@ class CommonTable {
         }
     }
 
+public function setConsentCancelConfirm($p){
+    if($p['consenter_id']!=''){
+        $consenter_idx=$p['consenter_id'];
+        $qry=$this->sql->select("employee_info_1")->where("employee_idx='".$p['consenter_id']."'");
+    }else{
+        if($p['my_id']!=''){
+            $qry=$this->sql->select("employee_info_1")->where("company_mail='".$p['my_id']."'");
+        }else{
+            $qry=$this->sql->select("employee_info_1")->where("company_mail='".$_SESSION['userInfo']['user_email']."'");
+        }
+    }
+
+    $ures=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+    $consenter_idx=$ures['employee_idx'];
+
+    $qry=$this->sql->select("consent_info")->where("consent_idx='".$p['consent_idx']."'");
+    $ores=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+    $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$ores['consent_id']."'");
+    $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+    // 승인된 상태(3)에서만 취소 요청 가능하다고 가정
+    // consent_status = 3だけ取り消し申込ができる場合
+    if($ores['consent_idx']!='' && $ores['consent_status']=='3'){
+        // consent_statusを8に変更
+        $qry=$this->sql->update("consent_info")->set(array("consent_status"=>"8","record_update_date"=>date("YmdHis")))->where("consent_idx='".$p['consent_idx']."'");
+        $this->sql->prepareStatementForSqlObject($qry)->execute();
+        
+        // consent_historyに 取り消し申込記録 (consent_action=8)
+        $qry=$this->sql->insert("consent_history")->values(array("consent_idx"=>$p['consent_idx'],"consent_action"=>"8","consent_id"=>$consenter_idx,"consent_comment"=>$p['consent_comment'],"record_status"=>"0","record_update_date"=>date("YmdHis")));
+        $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+        // 申請者情報
+        $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$ores['consent_id']."'");
+        $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("token"=>"token"),"LEFT");
+        $cinfo=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['inserter']['token']=$cinfo['token'];
+        $ret['inserter']['consenter']=$cinfo['employee_name_kanji_1']." ".$cinfo['employee_name_kanji_2'];
+        $ret['inserter']['company_mail']=$cinfo['company_mail'];
+
+        // 中間承認者情報
+        if($ores['mid_consent_id']!=''){
+            $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$ores['mid_consent_id']."'");
+            $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("token"=>"token"),"LEFT");
+            $minfo=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+            $ret['mid_consenter']['token']=$minfo['token'];
+            $ret['mid_consenter']['consenter']=$cinfo['employee_name_kanji_1']." ".$cinfo['employee_name_kanji_2'];
+            $ret['mid_consenter']['mid_consenter']=$minfo['employee_name_kanji_1']." ".$minfo['employee_name_kanji_2'];
+            $ret['mid_consenter']['company_mail']=$minfo['company_mail'];
+            $ret['inserter']['mid_consenter']=$minfo['employee_name_kanji_1']." ".$minfo['employee_name_kanji_2'];
+        }
+        
+        // 最終承認者情報
+        $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$ores['last_consent_id']."'");
+        $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("token"=>"token"),"LEFT");
+        $finfo=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['last_consenter']['token']=$finfo['token'];
+        $ret['last_consenter']['consenter']=$cinfo['employee_name_kanji_1']." ".$cinfo['employee_name_kanji_2'];
+        $ret['last_consenter']['last_consenter']=$finfo['employee_name_kanji_1']." ".$finfo['employee_name_kanji_2'];
+        $ret['last_consenter']['company_mail']=$finfo['company_mail'];
+        $ret['inserter']['last_consenter']=$finfo['employee_name_kanji_1']." ".$finfo['employee_name_kanji_2'];
+
+        $qry=$this->sql->select("consent_info")->where("consent_idx='".$p['consent_idx']."'");
+        $ores=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['contents']=$ores;
+        $ret['company_mail']=$ures['company_mail'];
+
+        return $ret;
+    }else{
+        return false;
+    }
+}
+
+
+
 
     public function executeConsentResult($r,$execute){
         if($r['consent_idx']!=''){
