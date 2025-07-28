@@ -1972,6 +1972,7 @@ class ServiceController extends AbstractActionController
                 $p['user_id']=$_SESSION['userInfo']['user_email'];
                 $res=$tbl->setConsentBadge($p);
                 break;
+
             case "setConsentLastOK":
 
                 if($p['consent_idx']==''){
@@ -2191,6 +2192,166 @@ class ServiceController extends AbstractActionController
                 $res=$tbl->setConsentBadge($p);
                 break;
 
+						case "setConsentCancelConfirmOK":
+								if($p['consent_idx']==''){
+										$vm->result='error';
+										$vm->resultcode='NOT CONSENT IDX';
+										return $vm;
+								}
+								$res=$tbl->setConsentCancelConfirmOK($p);
+								if($res){
+										// 신청자에게 알림 - "승인 취소가 완료되었습니다"
+										if($res['inserter']['token']!=''){
+												$params['token']=$res['inserter']['token'];
+
+												switch($res['contents']['consent_type']){
+														case"01":case"11":$title_head="勤怠報告";break;
+														case"02":$title_head="休暇";break;
+														case"03":$title_head="定期券購入";break;
+														case"04":$title_head="図書購入";break;
+														case"05":$title_head="社員情報修正";break;
+												} $title_head.="の";
+												$params['title']=$title_head."承認取消が完了されました。";  // "승인 취소가 완료되었습니다"
+
+												switch($res['contents']['consent_type']){
+														case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+														case "02":
+																$htype=''; foreach($holiday_type as $h){
+																		if($h['holiday_code']==$res['contents']['inside_column3']){
+																				$htype=$h['holiday_name'];
+																		}
+																}
+																$params['body']="【休暇申請】".$htype." 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+												}
+												$params['push_type']='consent';
+												$params['push_idx']=$p['consent_idx'];
+												$params['company_mail']=$res['inserter']['company_mail'];
+												$params['push_table']=$pushtbl;
+												\Batch\Controller\IndexController::send_gcm_notify($params);
+										}
+										
+										// 최종승인자에게 알림 - "승인 취소가 완료되었습니다" (중간승인자는 제외)
+										if($res['last_consenter']['token']!=''){
+												$params['token']=$res['last_consenter']['token'];
+
+												switch($res['contents']['consent_type']){
+														case"01":case"11":$title_head="勤怠報告";break;
+														case"02":$title_head="休暇";break;
+														case"03":$title_head="定期券購入";break;
+														case"04":$title_head="図書購入";break;
+														case"05":$title_head="社員情報修正";break;
+												} $title_head.="の";
+												$params['title']=$title_head."承認取消が完了されました。";  // "승인 취소가 완료되었습니다"
+
+												switch($res['contents']['consent_type']){
+														case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['last_consenter']['consenter']."様";break;
+														case "02":
+																$htype=''; foreach($holiday_type as $h){
+																		if($h['holiday_code']==$res['contents']['inside_column3']){
+																				$htype=$h['holiday_name'];
+																		}
+																}
+																$params['body']="【休暇申請】".$htype." 申請者：".$res['last_consenter']['consenter']."様";break;
+												}
+												$params['push_type']='consent';
+												$params['push_idx']=$p['consent_idx'];
+												$params['company_mail']=$res['last_consenter']['company_mail'];
+												$params['push_table']=$pushtbl;
+												\Batch\Controller\IndexController::send_gcm_notify($params);
+										}
+
+										$vm->result='0';
+										$vm->data=$res['contents'];
+								}else{
+										$vm->result='error';
+										$vm->resultcode='CANT EXECUTED';
+										$vm->debugdata=$p;
+								}
+								
+								// 배지 업데이트 추가
+								$p['user_id']=$_SESSION['userInfo']['user_email'];
+								$res=$tbl->setConsentBadge($p);
+								break;
+						case "setConsentCancelConfirmNO":
+								if($p['consent_idx']==''){
+										$vm->result='error';
+										$vm->resultcode='NOT CONSENT IDX';
+										return $vm;
+								}
+								$res=$tbl->setConsentCancelConfirmNO($p);
+								if($res){
+										// 신청자에게 알림 - "승인 취소가 각하되었습니다"
+										if($res['inserter']['token']!=''){
+												$params['token']=$res['inserter']['token'];
+
+												switch($res['contents']['consent_type']){
+														case"01":case"11":$title_head="勤怠報告";break;
+														case"02":$title_head="休暇";break;
+														case"03":$title_head="定期券購入";break;
+														case"04":$title_head="図書購入";break;
+														case"05":$title_head="社員情報修正";break;
+												} $title_head.="の";
+												$params['title']=$title_head."承認取消が却下されました。";  // "승인 취소가 각하되었습니다"
+
+												switch($res['contents']['consent_type']){
+														case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 中間承認者：".$res['inserter']['mid_consenter']."様　最終承認者：".$res['inserter']['last_consenter']."様";break;
+														case "02":
+																$htype=''; foreach($holiday_type as $h){
+																		if($h['holiday_code']==$res['contents']['inside_column3']){
+																				$htype=$h['holiday_name'];
+																		}
+																}
+																$params['body']="【休暇申請】".$htype." 中間승인자：".$res['inserter']['mid_consenter']."様　최종승인자：".$res['inserter']['last_consenter']."様";break;
+												}
+												$params['push_type']='consent';
+												$params['push_idx']=$p['consent_idx'];
+												$params['company_mail']=$res['inserter']['company_mail'];
+												$params['push_table']=$pushtbl;
+												\Batch\Controller\IndexController::send_gcm_notify($params);
+										}
+										
+										// 최종승인자에게 알림 - "승인 취소를 각하하였습니다"
+										if($res['last_consenter']['token']!=''){
+												$params['token']=$res['last_consenter']['token'];
+
+												switch($res['contents']['consent_type']){
+														case"01":case"11":$title_head="勤怠報告";break;
+														case"02":$title_head="休暇";break;
+														case"03":$title_head="定期券購入";break;
+														case"04":$title_head="図書購入";break;
+														case"05":$title_head="社員情報修正";break;
+												} $title_head.="の";
+												$params['title']=$title_head."承認取消を却下しました。";  // "승인 취소를 각하하였습니다"
+
+												switch($res['contents']['consent_type']){
+														case "01":case "11":$params['body']="【勤怠情報】".substr($res['contents']['inside_column1'],0,4)."年".intval(substr($res['contents']['inside_column1'],4,2))."月 申請者：".$res['last_consenter']['consenter']."様";break;
+														case "02":
+																$htype=''; foreach($holiday_type as $h){
+																		if($h['holiday_code']==$res['contents']['inside_column3']){
+																				$htype=$h['holiday_name'];
+																		}
+																}
+																$params['body']="【休暇申請】".$htype." 申請者：".$res['last_consenter']['consenter']."様";break;
+												}
+												$params['push_type']='consent';
+												$params['push_idx']=$p['consent_idx'];
+												$params['company_mail']=$res['last_consenter']['company_mail'];
+												$params['push_table']=$pushtbl;
+												\Batch\Controller\IndexController::send_gcm_notify($params);
+										}
+
+										$vm->result='0';
+										$vm->data=$res['contents'];
+								}else{
+										$vm->result='error';
+										$vm->resultcode='CANT EXECUTED';
+										$vm->debugdata=$p;
+								}
+								
+								// 배지 업데이트 추가
+								$p['user_id']=$_SESSION['userInfo']['user_email'];
+								$res=$tbl->setConsentBadge($p);
+								break;
         }
         return $vm;
     }
