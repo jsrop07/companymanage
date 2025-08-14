@@ -2253,102 +2253,120 @@ class CommonTable {
         }
     }
 
-public function setConsentLastCANCEL($p){
-    if($p['consenter_id']!=''){
-        $consenter_idx=$p['consenter_id'];
-        $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$p['consenter_id']."'");
-    }else{
-        if($p['my_id']!=''){
-            $qry=$this->sql->select("employee_info_1")->where("company_mail='".$p['my_id']."'");
+    public function setConsentLastCANCEL($p){
+        if($p['consenter_id']!=''){
+            $consenter_idx=$p['consenter_id'];
+            $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$p['consenter_id']."'");
         }else{
-            $qry=$this->sql->select("employee_info_1")->where("company_mail='".$_SESSION['userInfo']['user_email']."'");
-        }
-    }
-
-    $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("token"=>"token"),"LEFT");
-    $ures=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-    $consenter_idx=$ures['employee_idx'];
-
-    $qry=$this->sql->select("consent_info")->where("consent_idx='".$p['consent_idx']."'");
-    $ores=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-
-    $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$ores['consent_id']."'");
-    $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-
-    if($ores['consent_idx']!='' && $ores['consent_status']=='3'){ 
-        $skip_revert = false;
-        if($ores['consent_type'] == '02') {
-            $target_date = $ores['inside_column1']; // 휴가 날짜
-            
-            // 해당 날짜에 이미 취소된 승인이 있는지 확인
-            $qry_check = $this->sql->select("consent_info")
-                                ->where("consent_id='".$ores['consent_id']."' 
-                                        AND consent_type='02' 
-                                        AND inside_column1='".$target_date."' 
-                                        AND consent_status='7'"); // 7 = 취소 상태
-            
-            $existing_canceled = $this->sql->prepareStatementForSqlObject($qry_check)->execute()->current();
-            
-            if($existing_canceled) {
-                $skip_revert = true;
+            if($p['my_id']!=''){
+                $qry=$this->sql->select("employee_info_1")->where("company_mail='".$p['my_id']."'");
+            }else{
+                $qry=$this->sql->select("employee_info_1")->where("company_mail='".$_SESSION['userInfo']['user_email']."'");
             }
         }
-        
-        $qry=$this->sql->update("consent_info")->set(array("consent_status"=>"7","record_update_date"=>date("YmdHis")))->where("consent_idx='".$p['consent_idx']."'");
-        $this->sql->prepareStatementForSqlObject($qry)->execute();
-        $qry=$this->sql->insert("consent_history")->values(array("consent_idx"=>$p['consent_idx'],"consent_action"=>"7","consent_id"=>$consenter_idx,"consent_comment"=>$p['consent_comment'],"record_status"=>"0","record_update_date"=>date("YmdHis")));
-        $this->sql->prepareStatementForSqlObject($qry)->execute();
 
-        $qry = $this->sql->delete("commute_holiday")->where(["employee_idx" => $ores['consent_id'],"start_date" => $ores['inside_column1'],"end_date" => $ores['inside_column2']]);
-        $this->sql->prepareStatementForSqlObject($qry)->execute();
-
-        $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$ores['consent_id']."'");
         $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("token"=>"token"),"LEFT");
-        $cinfo=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        $ret['inserter']['token']=$cinfo['token'];
-        $ret['inserter']['consenter']=$cinfo['employee_name_kanji_1']." ".$cinfo['employee_name_kanji_2'];
-
-        if($ores['mid_consent_id']!=''){
-            $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$ores['mid_consent_id']."'");
-            $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("token"=>"token"),"LEFT");
-            $minfo=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        }
-        $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$ores['last_consent_id']."'");
-        $qry->join("employee_info_app","employee_info_1.employee_idx=employee_info_app.employee_idx",array("token"=>"token"),"LEFT");
-        $finfo=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-
-        /* 월별 근태 테이블 승인 기록 업데이트 */
-        if($ores['consent_type']=='01'){
-            $qry=$this->sql->update("commute_work_record_monthly")->set(array("consent_status"=>"cancel"))->where("employee_idx='".$res['employee_idx']."' and reg_date='".$ores['inside_column1']."'");
-            $this->sql->prepareStatementForSqlObject($qry)->execute();
-        }
-
-        $ret['inserter']['mid_consenter']=$minfo['employee_name_kanji_1']." ".$minfo['employee_name_kanji_2'];
-        $ret['inserter']['last_consenter']=$finfo['employee_name_kanji_1']." ".$finfo['employee_name_kanji_2'];
-        $ret['inserter']['company_mail']=$cinfo['company_mail'];
-
-        if($ores['mid_consent_id']!=''){
-            $ret['mid_consenter']['token']=$minfo['token'];
-            $ret['mid_consenter']['consenter']=$cinfo['employee_name_kanji_1']." ".$cinfo['employee_name_kanji_2'];
-            $ret['mid_consenter']['mid_consenter']=$minfo['employee_name_kanji_1']." ".$minfo['employee_name_kanji_2'];
-            $ret['mid_consenter']['company_mail']=$minfo['company_mail'];
-        }
+        $ures=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $consenter_idx=$ures['employee_idx'];
 
         $qry=$this->sql->select("consent_info")->where("consent_idx='".$p['consent_idx']."'");
         $ores=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
-        
-        // ⭐ 데이터 변화가 있는 경우에만 executeConsentResult 호출
-        if(!$skip_revert) {
-            $this->executeConsentResult($ores,'revert');
-        }       
 
-        $ret['contents']=$ores;
-        $ret['company_mail']=$ures['company_mail'];
+        $qry=$this->sql->select("employee_info_1")->where("employee_info_1.employee_idx='".$ores['consent_id']."'");
+        $res=$this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+    if ($ores['consent_idx'] != '' && $ores['consent_status'] == '3') {
+
+        $qry = $this->sql->update("consent_info")
+            ->set(array(
+                "consent_status"    => "7",
+                "record_update_date"=> date("YmdHis")
+            ))
+            ->where("consent_idx='" . $p['consent_idx'] . "'");
+        $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+        $qry = $this->sql->insert("consent_history")->values(array(
+            "consent_idx"     => $p['consent_idx'],
+            "consent_action"  => "7",
+            "consent_id"      => $consenter_idx,
+            "consent_comment" => $p['consent_comment'],
+            "record_status"   => "0",
+            "record_update_date" => date("YmdHis")
+        ));
+        $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+        $qry = $this->sql->delete("commute_holiday")->where(array(
+            "employee_idx" => $ores['consent_id'],
+            "start_date"   => $ores['inside_column1'],
+            "end_date"     => $ores['inside_column2']
+        ));
+        $this->sql->prepareStatementForSqlObject($qry)->execute();
+
+        $qry = $this->sql->select("employee_info_1")
+            ->where("employee_info_1.employee_idx='" . $ores['consent_id'] . "'");
+        $qry->join(
+            "employee_info_app",
+            "employee_info_1.employee_idx=employee_info_app.employee_idx",
+            array("token" => "token"),
+            "LEFT"
+        );
+        $cinfo = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $ret['inserter']['token']     = $cinfo['token'];
+        $ret['inserter']['consenter'] = $cinfo['employee_name_kanji_1'] . " " . $cinfo['employee_name_kanji_2'];
+
+        if ($ores['mid_consent_id'] != '') {
+            $qry = $this->sql->select("employee_info_1")
+                ->where("employee_info_1.employee_idx='" . $ores['mid_consent_id'] . "'");
+            $qry->join(
+                "employee_info_app",
+                "employee_info_1.employee_idx=employee_info_app.employee_idx",
+                array("token" => "token"),
+                "LEFT"
+            );
+            $minfo = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        }
+
+        $qry = $this->sql->select("employee_info_1")
+            ->where("employee_info_1.employee_idx='" . $ores['last_consent_id'] . "'");
+        $qry->join(
+            "employee_info_app",
+            "employee_info_1.employee_idx=employee_info_app.employee_idx",
+            array("token" => "token"),
+            "LEFT"
+        );
+        $finfo = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+
+        /* 월별 근태 테이블 승인 기록 업데이트 */
+        if ($ores['consent_type'] == '01') {
+            $qry = $this->sql->update("commute_work_record_monthly")
+                ->set(array("consent_status" => "cancel"))
+                ->where("employee_idx='" . $res['employee_idx'] . "' and reg_date='" . $ores['inside_column1'] . "'");
+            $this->sql->prepareStatementForSqlObject($qry)->execute();
+        }
+
+        $ret['inserter']['mid_consenter']  = $minfo['employee_name_kanji_1'] . " " . $minfo['employee_name_kanji_2'];
+        $ret['inserter']['last_consenter'] = $finfo['employee_name_kanji_1'] . " " . $finfo['employee_name_kanji_2'];
+        $ret['inserter']['company_mail']   = $cinfo['company_mail'];
+
+        if ($ores['mid_consent_id'] != '') {
+            $ret['mid_consenter']['token']         = $minfo['token'];
+            $ret['mid_consenter']['consenter']     = $cinfo['employee_name_kanji_1'] . " " . $cinfo['employee_name_kanji_2'];
+            $ret['mid_consenter']['mid_consenter'] = $minfo['employee_name_kanji_1'] . " " . $minfo['employee_name_kanji_2'];
+            $ret['mid_consenter']['company_mail']  = $minfo['company_mail'];
+        }
+
+        $qry  = $this->sql->select("consent_info")->where("consent_idx='" . $p['consent_idx'] . "'");
+        $ores = $this->sql->prepareStatementForSqlObject($qry)->execute()->current();
+        $this->executeConsentResult($ores, 'revert');
+
+        $ret['contents']     = $ores;
+        $ret['company_mail'] = $ures['company_mail'];
         return $ret;
-    }else{
+
+    } else {
         return false;
     }
-}
+    }
     public function setConsentCancelConfirm($p){
         if($p['consenter_id']!=''){
             $consenter_idx=$p['consenter_id'];
