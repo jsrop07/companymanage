@@ -72,9 +72,9 @@ if($perm->edit=='n' && $perm->delete=='n' && substr($this->data['depart_code'],0
         <div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
 <div class='card-body' style='padding-top:0;padding-top:10px;padding-bottom:0;'>
     <?php
-        $currentYear = date('Y');             // 현재 연도 (예: 2025)
-        $prevYear = $currentYear - 1;         // 전년도 (예: 2024)
-        $twoYearsAgo = $currentYear - 2;      // 전전년도 (예: 2023)
+        $currentYear = date('Y');
+        $nextYearMarch31 = date('Y.m.d', strtotime(($currentYear + 1) . '-03-31'));
+        $nextnextYearMarch31 = date('Y.m.d', strtotime(($currentYear + 2) . '-03-31'));
     ?>
     <!-- <div class='form-group row'>
         <label class='col-sm-4'><?php echo $twoYearsAgo ?>年度の残日数</label>
@@ -82,47 +82,69 @@ if($perm->edit=='n' && $perm->delete=='n' && substr($this->data['depart_code'],0
             <?php echo floatval($zenzensum)?>日
         </div>
     </div> -->
-    <div class='form-group row'>
-        <label class='col-sm-4'><?php echo $prevYear ?>年度の付与日数</label>
-        <div class='col-sm-8'>
-            <?php echo floatval($this->data['holidays_prevyear'])?>日
-        </div>
-    </div>
-    <div class='form-group row'>
-        <label class='col-sm-4'><?php echo $prevYear ?>年度の使用日数</label>
-        <div class='col-sm-8'>
-            <?php echo floatval($this->data['holidays_prevyear_used_history'])?>日
-        </div>
-    </div>
-    <div class='form-group row'>
-        <label class='col-sm-4'><?php echo $prevYear ?>年度の残日数</label>
-        <div class='col-sm-8'> 
-            <?php echo floatval($remainPrev)?>日
-        </div>
-    </div>
-    <div class='form-group row'>
-        <label class='col-sm-4'><?php echo $currentYear ?>年度の付与日数</label>
-        <div class='col-sm-8'> 
-            <?php echo floatval($this->data['holidays'])?>日
-        </div>
-    </div>
-    <div class='form-group row'>
-        <label class='col-sm-4'><?php echo $currentYear ?>年度の使用日数</label>
-        <div class='col-sm-8'>
-        <?php echo floatval($this->data['holidays_used_history'])?>日
-        </div>
-    </div>
+
+
+
+<div>
+<div class='list' style="margin: 10px auto; width: 80%;">
+    <table class='table' style="max-width:100%;">
+        <tr class='thead' style="font-size:15px;">
+            <th class='text-center' >使用期限</th>
+            <th class='text-center' style='min-width:80px;'>付与日数</th>
+            <th class='text-center'>使用日数</th>
+            <th class='text-center' >残日数</th>
+        </tr>
+            <style>
+                .link-like {
+                    color: #007bff;
+                    text-decoration: none;
+                    cursor: pointer;
+                }
+                .link-like:hover {
+                    color: #0056b3;
+                    text-decoration: underline;
+                }
+            </style>
+            <tr>
+                <td class='text-center' style='min-width:80px;'>
+                    <?php echo $nextYearMarch31?>日
+                </td>
+                <td class='text-center' style='min-width:80px;'>
+                    <?php echo floatval($this->data['holidays_prevyear'])?>日
+                </td>
+                <td class='text-center' style='min-width:80px;'>
+                    <?php echo floatval($this->data['holidays_prevyear_used'])?>日
+                </td>
+                <td class='text-center' style='min-width:80px;'>
+                    <?php echo floatval($remainPrev)?>日
+                </td>
+            </tr>
+            <tr>
+                <td class='text-center' style='min-width:80px;'>
+                    <?php echo $nextnextYearMarch31?>日
+                </td>
+                <td class='text-center' style='min-width:80px;'>
+                    <?php echo floatval($this->data['holidays'])?>日
+                </td>
+                <td class='text-center' style='min-width:80px;'>
+                    <?php echo floatval($this->data['holidays_used'])?>日
+                </td>
+                <td class='text-center' style='min-width:80px;'>
+                    <?php echo floatval($remain)?>日
+                </td>
+            </tr>
+            
+    </table>
 </div>
-    </div>
-<!-- 
-    年度별 휴가 사용 일수 출력 버튼 추가
-    <div class='card' style='margin-top:20px;'>
-        <div class='card-header'>
-            <button type="button" class="btn btn-info" onclick="calculateYearlyVacationUsage()">
-                年度별 休暇使用日数 출력 (Console)
-            </button>
+    <div class='form-group row'>
+        <label class='col-sm-3'><?php echo $currentYear ?>年度の使用日数</label>
+        <div class='col-sm-8'>
+            <?php echo $totalUseYasumi?>日
         </div>
-    </div> -->
+    </div>
+
+
+   
 
     <div class='card' style='margin-top:20px;'>
         <table class='table  '>

@@ -201,7 +201,34 @@ class VacationController extends AbstractActionController
         $vm->search_key=str_replace("'",'"',$q['search_key']);
         $vm->data=$tbl->getVacationMemberInfo($q);
         $vm->remainPrev = $vm->data['holidays_prevyear'] - $vm->data['holidays_prevyear_used_history'];
+        $vm->remain = $vm->data['holidays'] - $vm->data['holidays_used_history'];
         $vm->remainPrevAndHoliday = $vm->remainPrev + $vm->data['holidays'];
+
+        $holidaysHistory = $vm->data['holidays_history'];
+        $baseYear = (int)$q['dates'];
+        $fiscalStart = strtotime($baseYear . '-04-01');
+        $fiscalEnd   = strtotime(($baseYear + 1) . '-03-31');
+
+        $minusTotal = 0;
+        $plusTotal = 0;
+
+        foreach ($holidaysHistory as $history) {
+            $wdate = strtotime($history['wdate']);
+
+            if (
+                $wdate >= $fiscalStart && $wdate <= $fiscalEnd &&
+                in_array((int)$history['reason_type'], [10, 11, 12], true)
+            ) {
+                if ($history['pm'] === 'minus') {
+                    $minusTotal += floatval($history['amount']);
+                } elseif ($history['pm'] === 'plus') {
+                    $plusTotal += floatval($history['amount']);
+                }
+            }
+        }
+
+        $vm->totalUseYasumi = $minusTotal - $plusTotal;
+
         $zenzen = 0;
         $sum = 0;
         
